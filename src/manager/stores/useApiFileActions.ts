@@ -20,6 +20,16 @@ export function useFileActions(state: DataManagerType, handleAsyncAction: AsyncA
     }, 'isLoadingFileList')
   }
 
+  // Product プリセット一覧 (本家の接続状態には影響させない)
+  const fetchProductFileList = async () => {
+    try {
+      state.productFiles.value = await configApi.getProductPresetList()
+    } catch (error) {
+      console.warn('Product preset list error:', error)
+      state.productFiles.value = []
+    }
+  }
+
   // ファイル複製
   const duplicateFile = async (fileName: string) => {
     return await handleAsyncAction(async () => {
@@ -129,6 +139,7 @@ export function useFileActions(state: DataManagerType, handleAsyncAction: AsyncA
 
   return {
     fetchFileList,
+    fetchProductFileList,
     duplicateFile,
     renameFile,
     moveFile,

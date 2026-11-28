@@ -7,6 +7,8 @@ export function useManagerState() {
   // ファイル関連
   const saveFileName = ref('')
   const availableFiles = ref<FileItem[]>([])
+  // Product プリセット (開発用・読み取り専用。本家の一覧とは混ぜない)
+  const productFiles = ref<FileItem[]>([])
 
   // 一覧の並び替え
   const sortMode = ref<FileSortMode>('modified')
@@ -31,6 +33,7 @@ export function useManagerState() {
   return {
     saveFileName,
     availableFiles,
+    productFiles,
     sortMode,
     openFolders,
     searchQuery,

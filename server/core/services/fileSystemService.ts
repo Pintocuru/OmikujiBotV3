@@ -78,6 +78,8 @@ interface FileListOptions {
   withMeta?: boolean
   /** サブフォルダも探すか (既定: true)。フォルダを使わない置き場 (packages など) では false にする */
   recursive?: boolean
+  /** true なら置き場が無くても作らず、空の一覧を返す (読み取り専用の置き場用) */
+  readOnly?: boolean
 }
 
 /**
@@ -85,9 +87,13 @@ interface FileListOptions {
  * 読み取りに失敗したときは例外を投げる (空の一覧と区別するため。呼び出し側の guard が 500 にする)
  */
 export async function getFileList(rootName: string | null, options: FileListOptions = {}): Promise<FileItem[]> {
-  const { withMeta = true, recursive = true } = options
+  const { withMeta = true, recursive = true, readOnly = false } = options
   const baseDir = resolveBaseDir(rootName)
-  await ensureDirectory(baseDir)
+  if (readOnly) {
+    if (!(await pathExists(baseDir))) return []
+  } else {
+    await ensureDirectory(baseDir)
+  }
 
   const results = await collectJsonFiles(baseDir, baseDir, withMeta, recursive)
   return results.sort((a, b) => new Date(b.modified).getTime() - new Date(a.modified).getTime())

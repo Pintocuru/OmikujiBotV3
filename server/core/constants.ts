@@ -11,6 +11,7 @@ export const DIR_NAME = {
   streams: 'data/streams', // 1配信ごとのゲームステート (data/streams/<streamId>.json)
   bingoPatterns: 'data/bingo-patterns', // ライバービンゴの保存パターン (data/bingo-patterns/<id>.json)
   gameConfigs: 'data/game-configs', // LiveConsole のゲームの設定 (data/game-configs/<gameKey>.json)
+  productPresets: '../products/server/presets', // Product repo のプリセット (読み取り専用。開発サーバー専用)
 } as const
 
 // 固定ファイル名

@@ -37,7 +37,10 @@
 
         <!-- 一覧 -->
         <div class="p-2 max-h-[60vh] overflow-y-auto">
-          <ManagerFileList v-if="tab === 'presets' && managerStore.isServerConnected" @opened="open = false" />
+          <template v-if="tab === 'presets' && managerStore.isServerConnected">
+            <ManagerFileList @opened="open = false" />
+            <ManagerProductSection v-if="showProductPresets" @opened="open = false" />
+          </template>
           <ManagerPackageList v-else-if="tab === 'packages' && open" :key="packageListKey" @open="onOpenPackage" />
         </div>
       </div>
@@ -57,6 +60,8 @@
   import ManagerHeader from './ManagerHeader.vue'
   import OpenSourceBar from './OpenSourceBar.vue'
   import ManagerFileList from './ManagerFileList.vue'
+  import ManagerProductSection from './ManagerProductSection.vue'
+  import { showProductPresets } from '@/common/AppEnv'
   import ManagerPackageList from './ManagerPackageList.vue'
   import { useManagerStore } from '../stores/useManagerStore'
 
@@ -115,6 +120,7 @@
       managerStore.searchQuery = ''
       packageListKey.value++
       void managerStore.fetchFileList()
+      if (showProductPresets) void managerStore.fetchProductFileList()
     },
     { immediate: true }
   )
