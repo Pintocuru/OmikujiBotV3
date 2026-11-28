@@ -9,12 +9,16 @@ import { dialog } from '@/common/Dialog/dialogState'
 import { notify } from '@/common/Notice/notify'
 import { confirmSaveWithIssues } from '@/editor/helpers/confirmSaveWithIssues'
 import i18n from '@/i18n/editorI18n'
+import { refreshProductFiles } from './useProductFiles'
+import type { PresetScope } from '@server/api/actions'
 
 const t = (key: string, named?: Record<string, unknown>) => (named ? i18n.global.t(key, named) : i18n.global.t(key))
 
 export function useSaveActions(state: DataManagerType, handleAsyncAction: AsyncActionHandler) {
-  // ファイル一覧取得
-  const fetchFileList = async () => {
+  // ファイル一覧取得 (Product は、本家の接続状態に影響させない)
+  const fetchFileList = async (scope: PresetScope = 'data') => {
+    if (scope === 'product') return await refreshProductFiles(state)
+
     const files = await configApi.getFileList()
     state.availableFiles.value = files
     state.isServerConnected.value = true
@@ -22,7 +26,7 @@ export function useSaveActions(state: DataManagerType, handleAsyncAction: AsyncA
   }
 
   // 名前指定で保存
-  const saveConfig = async (fileName: string): Promise<boolean | null> => {
+  const saveConfig = async (fileName: string, scope: PresetScope = 'data'): Promise<boolean | null> => {
     const omikujiStore = useOmikujiStore()
     const trimmedFileName = fileName.trim()
     if (!trimmedFileName) return false
@@ -30,15 +34,15 @@ export function useSaveActions(state: DataManagerType, handleAsyncAction: AsyncA
 
     return await handleAsyncAction(async () => {
       const configData = JSON.stringify(omikujiStore.data)
-      const res = await configApi.saveConfig(trimmedFileName, configData)
+      const res = await configApi.saveConfig(trimmedFileName, configData, scope)
       if (!res) throw new Error(t('manager.messages.saveFailed'))
 
-      await fetchFileList()
+      await fetchFileList(scope)
       const displayName = trimmedFileName.split('/').pop()!.replace('.json', '')
       notify.success(t('manager.messages.fileSaved', { name: displayName }))
 
       omikujiStore.resetChangeState()
-      state.isServerConnected.value = true
+      if (scope === 'data') state.isServerConnected.value = true
 
       return true
     }, 'isSaving')
@@ -85,8 +89,8 @@ export function useSaveActions(state: DataManagerType, handleAsyncAction: AsyncA
   }
 
   // 上書き保存（確認ダイアログ）
-  const overwriteConfig = async (fileName: string) => {
-    const displayName = fileName.replace('.json', '')
+  const overwriteConfig = async (fileName: string, scope: PresetScope = 'data') => {
+    const displayName = (scope === 'product' ? 'Product: ' : '') + fileName.replace('.json', '')
 
     const confirmed = await dialog.confirm({
       tone: 'warning',
@@ -102,14 +106,14 @@ export function useSaveActions(state: DataManagerType, handleAsyncAction: AsyncA
 
     return await handleAsyncAction(async () => {
       const configData = JSON.stringify(omikujiStore.data)
-      await configApi.saveConfig(fileName, configData)
-      await fetchFileList()
+      await configApi.saveConfig(fileName, configData, scope)
+      await fetchFileList(scope)
 
       // 成功トースト
       notify.success(t('manager.messages.fileOverwritten', { name: displayName }))
 
       omikujiStore.resetChangeState()
-      state.isServerConnected.value = true
+      if (scope === 'data') state.isServerConnected.value = true
       return null
     }, 'isSaving')
   }

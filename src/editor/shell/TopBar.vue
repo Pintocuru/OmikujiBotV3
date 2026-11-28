@@ -111,13 +111,14 @@
   const navigationStore = useNavigationStore()
   const { data, dataSource } = storeToRefs(omikujiStore)
   const { toggleDaisyUiTheme } = omikujiStore
-  const { saveFileName } = storeToRefs(useManagerStore())
+  const { saveFileName, saveScope } = storeToRefs(useManagerStore())
   const { toggle: toggleSidebar } = useSidebarDrawer()
 
   // データソース・ファイル名
   const fileLabel = computed(() => {
     if (dataSource.value === 'unknown') return ''
-    return saveFileName.value ? saveFileName.value.replace('.json', '') : data.value.meta.name
+    if (!saveFileName.value) return data.value.meta.name
+    return (saveScope.value === 'product' ? 'Product: ' : '') + saveFileName.value.replace('.json', '')
   })
 
   // バージョン

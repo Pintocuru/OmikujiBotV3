@@ -32,7 +32,7 @@
         <option value="name">{{ t('manager.sort.name') }}</option>
         <option value="history">{{ t('manager.sort.history') }}</option>
       </select>
-      <div v-if="managerStore.sortMode !== 'history' && managerStore.folderNames.length > 0" class="join">
+      <div v-if="managerStore.sortMode !== 'history' && managerStore.folderKeys.length > 0" class="join">
         <button
           @click="expandAllFolders"
           class="btn btn-ghost btn-xs btn-square join-item tooltip tooltip-bottom"
@@ -66,7 +66,7 @@
   const managerStore = useManagerStore()
 
   const expandAllFolders = () => {
-    managerStore.openFolders = new Set(managerStore.folderNames)
+    managerStore.openFolders = new Set(managerStore.folderKeys)
   }
   const collapseAllFolders = () => {
     managerStore.openFolders = new Set()

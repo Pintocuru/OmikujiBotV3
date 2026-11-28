@@ -1,11 +1,11 @@
 <!-- src/manager/components/ManagerFileList.vue -->
 <template>
   <div class="card bg-base-200 p-2 space-y-2">
-    <template v-if="managerStore.availableFiles.length > 0">
-      <div v-if="managerStore.fileBlocks.length === 0" class="text-xs opacity-70 text-center py-4">
+    <template v-if="files.length > 0">
+      <div v-if="blocks.length === 0" class="text-xs opacity-70 text-center py-4">
         {{ t('manager.files.noMatch') }}
       </div>
-      <template v-for="block in managerStore.fileBlocks" :key="block.key">
+      <template v-for="block in blocks" :key="block.key">
         <!-- ルート直下 -->
         <div v-if="block.type === 'files'" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-1">
           <ManagerFileItem
@@ -13,7 +13,8 @@
             :key="file.name"
             :file="file"
             :format-file-date="formatFileDate"
-            :available-folders="managerStore.folderNames"
+            :available-folders="folders"
+            :scope="scope"
             @opened="emit('opened')"
           />
         </div>
@@ -36,7 +37,8 @@
               :key="file.name"
               :file="file"
               :format-file-date="formatFileDate"
-              :available-folders="managerStore.folderNames"
+              :available-folders="folders"
+              :scope="scope"
               @opened="emit('opened')"
             />
           </div>
@@ -44,7 +46,7 @@
       </template>
     </template>
 
-    <div v-else-if="!managerStore.isLoadingFileList" class="text-xs opacity-70 text-center py-4">
+    <div v-else-if="!isLoading" class="text-xs opacity-70 text-center py-4">
       {{ t('manager.files.empty') }}
     </div>
 
@@ -56,25 +58,38 @@
 </template>
 
 <script setup lang="ts">
+  import { computed } from 'vue'
   import { useI18n } from 'vue-i18n'
   import { useManagerStore } from '@/manager/stores/useManagerStore'
   import ManagerFileItem from './ManagerFileItem.vue'
-  import { formatFileDate } from '@/manager/services/apiServiceUtils'
+  import { formatFileDate, scopedKey } from '@/manager/services/apiServiceUtils'
+  import type { PresetScope } from '@server/api/actions'
   import { Folder, ChevronDown, ChevronRight } from '@lucide/vue'
 
+  // scope: 本家の一覧 (data) か、Product の一覧 (product。開発用)
+  const props = withDefaults(defineProps<{ scope?: PresetScope }>(), { scope: 'data' })
   const emit = defineEmits<{ opened: [] }>()
 
   const { t } = useI18n()
   const managerStore = useManagerStore()
 
+  const isProduct = computed(() => props.scope === 'product')
+  const files = computed(() => (isProduct.value ? managerStore.productFiles : managerStore.availableFiles))
+  const blocks = computed(() => (isProduct.value ? managerStore.productFileBlocks : managerStore.fileBlocks))
+  const folders = computed(() => (isProduct.value ? managerStore.productFolderNames : managerStore.folderNames))
+  // Product の一覧は、本家と別のサーバー呼び出しなので、読み込み中の表示は出さない
+  const isLoading = computed(() => !isProduct.value && managerStore.isLoadingFileList)
+
   // 検索中は該当ファイルを見逃さないよう、全フォルダを開いて表示する
-  const isOpen = (folder: string) => managerStore.searchQuery.trim() !== '' || managerStore.openFolders.has(folder)
+  const isOpen = (folder: string) =>
+    managerStore.searchQuery.trim() !== '' || managerStore.openFolders.has(scopedKey(folder, props.scope))
 
   const toggleFolder = (folder: string) => {
-    if (managerStore.openFolders.has(folder)) {
-      managerStore.openFolders.delete(folder)
+    const key = scopedKey(folder, props.scope)
+    if (managerStore.openFolders.has(key)) {
+      managerStore.openFolders.delete(key)
     } else {
-      managerStore.openFolders.add(folder)
+      managerStore.openFolders.add(key)
     }
   }
 </script>

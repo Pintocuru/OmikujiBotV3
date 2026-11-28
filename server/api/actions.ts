@@ -1,6 +1,14 @@
 // server/api/actions.ts
 // クライアント (src/manager/services) とサーバ (server/core/router.ts) が共有する API
 
+/**
+ * プリセットの置き場 (list / load / save / move / delete の scope パラメーター。省略すると 'data')
+ * - data: 本家の presets
+ * - product: Product repo のプリセット (開発サーバー専用 = ctx.allowMock。プラグインでは存在しないアクションと同じ 404 を返す)
+ */
+export const PRESET_SCOPES = ['data', 'product'] as const
+export type PresetScope = (typeof PRESET_SCOPES)[number]
+
 export const API_ACTION = {
   // GET
   health: { method: 'GET', action: 'health' },
@@ -19,8 +27,6 @@ export const API_ACTION = {
   loadBingoPattern: { method: 'GET', action: 'load-bingo-pattern' },
   loadGameConfig: { method: 'GET', action: 'load-game-config' },
   loadAiSettings: { method: 'GET', action: 'load-ai-settings' },
-  listProductPresets: { method: 'GET', action: 'list-product-presets' }, // 開発サーバー専用 (ctx.allowMock)
-  loadProductPreset: { method: 'GET', action: 'load-product-preset' }, // 開発サーバー専用 (ctx.allowMock)
 
   // POST
   move: { method: 'POST', action: 'move' },

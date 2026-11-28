@@ -1,13 +1,15 @@
 // src/manager/types/index.ts
 import { Ref } from 'vue'
 import type { MetaDataType } from '@/types/core/MetaDataSchema'
+import type { PresetScope } from '@server/api/actions'
 
 /**
  * DataManagerType ステータス
  */
 export interface DataManagerType {
   // ファイル関連
-  saveFileName: Ref<string>
+  saveFileName: Ref<string> // 読み込み中 (上書き保存の対象) のファイル名。空なら対象なし
+  saveScope: Ref<PresetScope> // saveFileName がある置き場 (本家 / Product)
   availableFiles: Ref<FileItem[]>
   productFiles: Ref<FileItem[]> // Product プリセット (本家の availableFiles とは別)
 
