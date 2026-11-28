@@ -28,6 +28,12 @@ export const getSoundPath = (relativePath?: string) => {
 export const isDev = import.meta.env?.VITE_IS_DEV === 'true'
 
 /**
+ * Product プリセットを Manager に表示するか (開発用。本番ビルドでは isDev が false なので常に false)
+ * .env.development に VITE_SHOW_PRODUCT_PRESETS=true を書く
+ */
+export const showProductPresets = isDev && import.meta.env?.VITE_SHOW_PRODUCT_PRESETS === 'true'
+
+/**
  * プラグイン
  */
 export const PLUGIN_KEY = 'OmikujiBotPlugin'

@@ -9,6 +9,7 @@ export interface DataManagerType {
   // ファイル関連
   saveFileName: Ref<string>
   availableFiles: Ref<FileItem[]>
+  productFiles: Ref<FileItem[]> // Product プリセット (本家の availableFiles とは別)
 
   // 一覧の並び替え・フォルダ開閉
   sortMode: Ref<FileSortMode>

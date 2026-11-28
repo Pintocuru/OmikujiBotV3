@@ -9,6 +9,7 @@ import * as padHandler from './handlers/padHandler'
 import * as bingoHandler from './handlers/bingoHandler'
 import * as gameConfigHandler from './handlers/gameConfigHandler'
 import * as aiHandler from './handlers/aiHandler'
+import * as productPresetHandler from './handlers/productPresetHandler'
 import { API_ACTION } from '@server/api/actions'
 import { API_VERSION, APP_VERSION } from '@/version'
 import { HTTP } from './constants'
@@ -117,6 +118,15 @@ async function handleGetRequest(
 
     case API_ACTION.loadAiSettings.action:
       return aiHandler.loadAiSettings()
+
+    case API_ACTION.listProductPresets.action:
+      // 開発サーバー専用。プラグインでは、存在しないアクションと同じ応答にする
+      if (!ctx.allowMock) return fail(HTTP.NOT_FOUND, `Unknown GET action: ${action}`)
+      return productPresetHandler.listProductPresets()
+
+    case API_ACTION.loadProductPreset.action:
+      if (!ctx.allowMock) return fail(HTTP.NOT_FOUND, `Unknown GET action: ${action}`)
+      return productPresetHandler.loadProductPreset(params.fileName)
 
     default:
       if (extendedApiRoutes.GET.has(action)) {

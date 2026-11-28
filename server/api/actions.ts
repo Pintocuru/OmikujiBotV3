@@ -19,6 +19,8 @@ export const API_ACTION = {
   loadBingoPattern: { method: 'GET', action: 'load-bingo-pattern' },
   loadGameConfig: { method: 'GET', action: 'load-game-config' },
   loadAiSettings: { method: 'GET', action: 'load-ai-settings' },
+  listProductPresets: { method: 'GET', action: 'list-product-presets' }, // 開発サーバー専用 (ctx.allowMock)
+  loadProductPreset: { method: 'GET', action: 'load-product-preset' }, // 開発サーバー専用 (ctx.allowMock)
 
   // POST
   move: { method: 'POST', action: 'move' },

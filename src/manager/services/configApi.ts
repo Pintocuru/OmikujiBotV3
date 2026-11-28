@@ -35,6 +35,28 @@ class ConfigApiService extends BaseApiClient {
   }
 
   /**
+   * Product プリセット一覧 (開発用・読み取り専用)
+   */
+  async getProductPresetList(): Promise<FileItem[]> {
+    const response = await this.get<{ name: string; modified: string; meta?: MetaDataType }[]>(
+      API_ACTION.listProductPresets.action
+    )
+    this.validateResponse(response, 'Product プリセット一覧の取得に失敗しました')
+
+    return response.data.map(toFileItem)
+  }
+
+  /**
+   * Product プリセットを取得 (開発用・読み取り専用)
+   */
+  async loadProductPreset(fileName: string): Promise<any> {
+    const response = await this.get(API_ACTION.loadProductPreset.action, { fileName: ensureJsonExtension(fileName) })
+    this.validateResponse(response, 'Product プリセットの読み込みに失敗しました')
+
+    return response.data
+  }
+
+  /**
    * ファイル移動
    */
   async moveConfig(fromName: string, toName: string): Promise<void> {

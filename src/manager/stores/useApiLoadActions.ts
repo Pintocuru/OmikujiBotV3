@@ -46,6 +46,35 @@ export function useLoadActions(state: DataManagerType, handleAsyncAction: AsyncA
     }, 'isLoading')
   }
 
+  // Product プリセットを読み込む (保存先は本家と結びつけない)
+  const applyProductFile = async (fileName: string) => {
+    const omikujiStore = useOmikujiStore()
+    const navigationStore = useNavigationStore()
+    const file = state.productFiles.value.find((f) => f.name === fileName)
+    if (file?.meta && getDataVersionStatus(file.meta.dataVersion) === 'unsupported') {
+      notify.error(t('manager.messages.unsupportedData'), {
+        text: t('manager.messages.unsupportedDataText', {
+          fileVersion: file.meta.dataVersion,
+          appVersion: DATA_VERSION,
+        }),
+      })
+      return null
+    }
+
+    if (!(await confirmDiscardChanges(omikujiStore.hasChanged))) return null
+
+    return await handleAsyncAction(async () => {
+      const configData = await configApi.loadProductPreset(fileName)
+
+      if (!omikujiStore.loadData(configData)) return null
+      navigationStore.showTopPage()
+      state.saveFileName.value = '' // 同名の本家ファイルを上書きしないよう、保存名は空にする
+
+      omikujiStore.resetChangeState()
+      return configData
+    }, 'isLoading')
+  }
+
   // ファイルデータのみ取得
   const fetchFileData = async (fileName: string) => {
     return await configApi.loadConfig(fileName)
@@ -53,6 +82,7 @@ export function useLoadActions(state: DataManagerType, handleAsyncAction: AsyncA
 
   return {
     applyConfigFile,
+    applyProductFile,
     fetchFileData,
   }
 }
