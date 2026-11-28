@@ -29,13 +29,13 @@
 <script setup lang="ts">
   import { computed } from 'vue'
   import { useI18n } from 'vue-i18n'
-  import { uiLayouts, GameScriptKey, UiKind } from '@/types/OmikujiData'
+  import { GameScriptKey, UiKind } from '@/types/OmikujiData'
   import FeatureCard from './FeatureCard.vue'
   import SubSectionHeader from '@/editor/parts/SubSectionHeader.vue'
   import { getGameScriptLoader } from '@/games/gameScriptRegistry'
   import { uiKindIcons } from '@/maps/OmikujiData'
   import { gameIcons } from '@/maps/games'
-  import { getLayoutLoader, getUiLoader } from '@/ui/uiRegistry'
+  import { getRegisteredLayoutKeys, getUiLoader } from '@/ui/uiRegistry'
   import type { LucideIconName } from '@/common/LucideIcon/useLucideIcon'
 
   type FeatureItem = { key: string; title: string; icon: LucideIconName; description: string }
@@ -56,14 +56,12 @@
   )
 
   const layoutItems = computed<FeatureItem[]>(() =>
-    uiLayouts
-      .filter((key) => getLayoutLoader(key))
-      .map((key) => ({
-        key,
-        title: t(`mapText.uiLayout.${key}.label`),
-        icon: 'LayoutGrid',
-        description: t(`mapText.uiLayout.${key}.description`),
-      }))
+    getRegisteredLayoutKeys().map((key) => ({
+      key,
+      title: t(`mapText.uiLayout.${key}.label`),
+      icon: 'LayoutGrid',
+      description: t(`mapText.uiLayout.${key}.description`),
+    }))
   )
 
   const gameScriptItems = computed<FeatureItem[]>(() =>

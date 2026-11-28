@@ -12,6 +12,8 @@ const layouts: Partial<Record<LayoutKey, UiLoader>> = {}
 // レジストリ操作
 export const registerLayout = (map: Partial<Record<LayoutKey, UiLoader>>) => Object.assign(layouts, map)
 export const getLayoutLoader = (key: LayoutKey) => layouts[key]
+/** 登録済みのレイアウトのキー (Product 側で追加されたものも含む。登録順) */
+export const getRegisteredLayoutKeys = (): LayoutKey[] => Object.keys(layouts)
 
 // UIコンポーネントのレジストリ
 const loaders: Partial<Record<UiKind, UiLoader>> = {}
