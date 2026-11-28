@@ -1,13 +1,15 @@
 // src/manager/stores/useManagerState.ts
 import { ref, reactive } from 'vue'
 import { FileItem, FileSortMode } from '@/manager/types'
+import type { PresetScope } from '@server/api/actions'
 import { isExpressMode } from '@/manager/services/baseApiClient'
 
 export function useManagerState() {
   // ファイル関連
   const saveFileName = ref('')
+  const saveScope = ref<PresetScope>('data')
   const availableFiles = ref<FileItem[]>([])
-  // Product プリセット (開発用・読み取り専用。本家の一覧とは混ぜない)
+  // Product プリセット (開発用。本家の一覧とは混ぜない)
   const productFiles = ref<FileItem[]>([])
 
   // 一覧の並び替え
@@ -32,6 +34,7 @@ export function useManagerState() {
 
   return {
     saveFileName,
+    saveScope,
     availableFiles,
     productFiles,
     sortMode,

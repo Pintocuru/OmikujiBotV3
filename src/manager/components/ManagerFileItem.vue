@@ -44,12 +44,13 @@
         :folders="availableFolders"
         :current-folder="file.folder"
         :show-move="isDev"
-        :disable-delete="managerStore.isDeletingFile(file.name) || managerStore.isAnyLoading"
+        :scope="scope"
+        :disable-delete="managerStore.isDeletingFile(file.name, scope) || managerStore.isAnyLoading"
         :disabled="managerStore.isAnyLoading"
-        @move="(folder) => managerStore.moveFile(file.name, folder)"
-        @duplicate="managerStore.duplicateFile(file.name)"
-        @delete="managerStore.deleteFile(file.name)"
-        @rename="(name) => managerStore.renameFile(file.name, name)"
+        @move="(folder) => managerStore.moveFile(file.name, folder, scope)"
+        @duplicate="managerStore.duplicateFile(file.name, scope)"
+        @delete="managerStore.deleteFile(file.name, scope)"
+        @rename="(name) => managerStore.renameFile(file.name, name, scope)"
       />
     </div>
   </div>
@@ -59,17 +60,22 @@
   import { computed } from 'vue'
   import { useI18n } from 'vue-i18n'
   import type { FileItem } from '@/manager/types'
+  import type { PresetScope } from '@server/api/actions'
   import { isDev } from '@/common/AppEnv'
   import FileMenuDropdown from './FileMenuDropdown.vue'
   import { useManagerStore } from '@/manager/stores/useManagerStore'
   import { getDataVersionStatus } from '@/manager/services/apiServiceUtils'
   import { Download } from '@lucide/vue'
 
-  const props = defineProps<{
-    file: FileItem
-    formatFileDate: (date: string) => string
-    availableFolders: string[]
-  }>()
+  const props = withDefaults(
+    defineProps<{
+      file: FileItem
+      formatFileDate: (date: string) => string
+      availableFolders: string[]
+      scope?: PresetScope
+    }>(),
+    { scope: 'data' }
+  )
 
   const emit = defineEmits<{ opened: [] }>()
 
@@ -78,7 +84,7 @@
 
   // 読み込めたら親(ダイアログ)に知らせる。同じファイルを読み直しても閉じられるよう、戻り値で判定する
   const onApply = async () => {
-    if (await managerStore.applyConfigFile(props.file.name)) emit('opened')
+    if (await managerStore.applyConfigFile(props.file.name, props.scope)) emit('opened')
   }
   // meta が無いファイルは状態なし(従来どおり読み込める)
   const status = computed(() => (props.file.meta ? getDataVersionStatus(props.file.meta.dataVersion) : null))

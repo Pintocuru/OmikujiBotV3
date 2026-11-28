@@ -110,6 +110,7 @@
   import { ref, nextTick, watch } from 'vue'
   import { useI18n } from 'vue-i18n'
   import type { FileItem } from '@/manager/types'
+  import type { PresetScope } from '@server/api/actions'
   import { useManagerStore } from '@/manager/stores/useManagerStore'
   import { useImportManager } from '@/editor/helpers/presetsImport/composables/useImportManager'
   import ConfigImportModal from '@/editor/helpers/presetsImport/ConfigImportModal.vue'
@@ -118,14 +119,18 @@
   import { isValidPresetName } from '@/manager/services/apiServiceUtils'
   import { Menu, Copy, Trash2, Folder, FolderInput, FolderPlus, Check, FileText, Edit } from '@lucide/vue'
 
-  const props = defineProps<{
-    file: FileItem
-    folders: string[]
-    currentFolder: string | null
-    showMove?: boolean
-    disableDelete?: boolean
-    disabled?: boolean
-  }>()
+  const props = withDefaults(
+    defineProps<{
+      file: FileItem
+      folders: string[]
+      currentFolder: string | null
+      showMove?: boolean
+      disableDelete?: boolean
+      disabled?: boolean
+      scope?: PresetScope
+    }>(),
+    { scope: 'data' }
+  )
 
   const emit = defineEmits<{
     move: [folder: string]
@@ -187,7 +192,7 @@
   // 部分読み込み
   const handlePartialLoad = async () => {
     try {
-      const fileData = await managerStore.fetchFileData(props.file.name)
+      const fileData = await managerStore.fetchFileData(props.file.name, props.scope)
       const result = await importManager.loadFromJsonData(fileData)
 
       if (!result.success) {

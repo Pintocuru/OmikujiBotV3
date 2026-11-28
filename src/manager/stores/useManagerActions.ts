@@ -6,6 +6,7 @@ import { useSaveActions } from './useApiSaveActions'
 import { useLoadActions } from './useApiLoadActions'
 import { configApi } from '@/manager/services/configApi'
 import { isDev } from '@/common/AppEnv'
+import type { PresetScope } from '@server/api/actions'
 
 export function useManagerActions(state: DataManagerType) {
   const { handleAsyncAction } = useApiCore(state)
@@ -13,8 +14,9 @@ export function useManagerActions(state: DataManagerType) {
   const saveActions = useSaveActions(state, handleAsyncAction)
   const loadActions = useLoadActions(state, handleAsyncAction)
 
-  const setSaveFileName = (name: string = '') => {
+  const setSaveFileName = (name: string = '', scope: PresetScope = 'data') => {
     state.saveFileName.value = name
+    state.saveScope.value = scope
   }
 
   // サーバモード切り替え

@@ -120,7 +120,7 @@
       managerStore.searchQuery = ''
       packageListKey.value++
       void managerStore.fetchFileList()
-      if (showProductPresets) void managerStore.fetchProductFileList()
+      if (showProductPresets) void managerStore.fetchFileList('product')
     },
     { immediate: true }
   )

@@ -1,8 +1,8 @@
 // src/manager/services/apiServiceUtils.ts
-import { DataVersionStatus, FileItem } from '@/manager/types'
+import type { DataManagerType, DataVersionStatus, FileItem } from '@/manager/types'
 import type { MetaDataType } from '@/types/core/MetaDataSchema'
 import { DATA_VERSION } from '@/version'
-import type { ApiActionName } from '@server/api/actions'
+import type { ApiActionName, PresetScope } from '@server/api/actions'
 
 /**
  * 日付文字列をフォーマットする
@@ -64,6 +64,20 @@ export function ensureJsonExtension(fileName: string): string {
 }
 
 /**
+ * scope ごとの一覧 (本家 / Product)
+ */
+export function filesOf(state: Pick<DataManagerType, 'availableFiles' | 'productFiles'>, scope: PresetScope) {
+  return scope === 'product' ? state.productFiles : state.availableFiles
+}
+
+/**
+ * scope をまたいでも重ならないキー (削除中の管理・フォルダの開閉用)。本家はそのままの名前
+ */
+export function scopedKey(name: string, scope: PresetScope): string {
+  return scope === 'data' ? name : `${scope}:${name}`
+}
+
+/**
  * エラーメッセージマップ (アクション追加時の書き忘れを型で検出する)
  */
 const ERROR_MESSAGES: Record<ApiActionName, string> = {
@@ -106,8 +120,6 @@ const ERROR_MESSAGES: Record<ApiActionName, string> = {
   'load-ai-settings': 'AI設定の読み込みに失敗しました',
   'save-ai-settings': 'AI設定の保存に失敗しました',
   'ask-ai': 'AIへの問い合わせに失敗しました',
-  'list-product-presets': 'Product プリセット一覧の取得に失敗しました',
-  'load-product-preset': 'Product プリセットの読み込みに失敗しました',
 }
 
 /**

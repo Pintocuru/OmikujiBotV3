@@ -9,7 +9,6 @@ import * as padHandler from './handlers/padHandler'
 import * as bingoHandler from './handlers/bingoHandler'
 import * as gameConfigHandler from './handlers/gameConfigHandler'
 import * as aiHandler from './handlers/aiHandler'
-import * as productPresetHandler from './handlers/productPresetHandler'
 import { API_ACTION } from '@server/api/actions'
 import { API_VERSION, APP_VERSION } from '@/version'
 import { HTTP } from './constants'
@@ -81,10 +80,10 @@ async function handleGetRequest(
       return ok({ status: 'OK', message: 'API is running', apiVersion: API_VERSION, appVersion: APP_VERSION })
 
     case API_ACTION.list.action:
-      return configHandler.listFiles()
+      return configHandler.listFiles(params.scope, ctx)
 
     case API_ACTION.load.action:
-      return configHandler.loadConfig(params.fileName)
+      return configHandler.loadConfig(params.fileName, params.scope, ctx)
 
     case API_ACTION.loadGenerator.action:
       return generatorHandler.loadGeneratorConfig(params.fileName ?? null)
@@ -119,15 +118,6 @@ async function handleGetRequest(
     case API_ACTION.loadAiSettings.action:
       return aiHandler.loadAiSettings()
 
-    case API_ACTION.listProductPresets.action:
-      // 開発サーバー専用。プラグインでは、存在しないアクションと同じ応答にする
-      if (!ctx.allowMock) return fail(HTTP.NOT_FOUND, `Unknown GET action: ${action}`)
-      return productPresetHandler.listProductPresets()
-
-    case API_ACTION.loadProductPreset.action:
-      if (!ctx.allowMock) return fail(HTTP.NOT_FOUND, `Unknown GET action: ${action}`)
-      return productPresetHandler.loadProductPreset(params.fileName)
-
     default:
       if (extendedApiRoutes.GET.has(action)) {
         return extendedApiRoutes.GET.get(action)!(params, {}, ctx)
@@ -147,13 +137,13 @@ async function handlePostRequest(
 ): Promise<ApiResult> {
   switch (action) {
     case API_ACTION.move.action:
-      return configHandler.moveConfig(body.fromName, body.toName)
+      return configHandler.moveConfig(body.fromName, body.toName, body.scope, ctx)
 
     case API_ACTION.save.action:
-      return configHandler.saveConfig(body.fileName, body.data)
+      return configHandler.saveConfig(body.fileName, body.data, body.scope, ctx)
 
     case API_ACTION.delete.action:
-      return configHandler.deleteConfig(params.fileName || body.fileName)
+      return configHandler.deleteConfig(params.fileName || body.fileName, params.scope || body.scope, ctx)
 
     case API_ACTION.saveGenerator.action:
       return generatorHandler.saveGeneratorConfig(body.data, body.fileName)
