@@ -30,9 +30,8 @@
   import { useI18n } from 'vue-i18n'
   import { computed } from 'vue'
   import { storeToRefs } from 'pinia'
-  import { uiLayouts } from '@/types/OmikujiData'
   import type { UiLayoutType } from '@/types/OmikujiData'
-  import { getLayoutLoader } from '@/ui/uiRegistry'
+  import { getRegisteredLayoutKeys } from '@/ui/uiRegistry'
   import SettingItem from '@/editor/parts/SettingItem.vue'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
   import {
@@ -47,7 +46,7 @@
   const { data } = storeToRefs(omikujiStore)
 
   const layout = computed(() => data.value.ui.layout)
-  const availableLayouts = uiLayouts.filter((key) => getLayoutLoader(key))
+  const availableLayouts = getRegisteredLayoutKeys()
   const isLayoutAvailable = computed(() => availableLayouts.some((key) => key === layout.value))
   const mismatchMessage = computed(() => formatBuildMismatchMessage([{ type: 'layout', key: layout.value }], translate))
 
