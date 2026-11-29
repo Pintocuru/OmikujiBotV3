@@ -6,8 +6,7 @@ import vue from '@vitejs/plugin-vue'
 import tailwindcss from '@tailwindcss/vite'
 import checker from 'vite-plugin-checker'
 import { createViteAliases } from './tools/viteConfig/CreateViteAliases.ts'
-import { imageAssetsPlugin } from './tools/viteConfig/imageAssetsPlugin.ts'
-import { soundAssetsPlugin } from './tools/viteConfig/soundAssetsPlugin.ts'
+import { imageAssetsPlugin, soundAssetsPlugin } from './tools/viteConfig/assetResolverPlugin.ts'
 
 // projectRoot の設定
 const __filename = fileURLToPath(import.meta.url)
