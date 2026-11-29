@@ -9,8 +9,10 @@ import { uiLayoutMap } from '@/ui/uiLayoutMap'
 export const findUnusedUiKinds = (ui: OmikujiDataType['ui'] | undefined): UiKind[] => {
   // ビルドでは zod を通る前の生 JSON が来るため、ui / settings が無い場合も考慮する
   if (!ui?.settings) return []
+  // 未知のレイアウト (本家のビルドに登録されていないものなど) では何も消さない
+  // (プロトタイプ上のキー 'constructor' などを拾わないよう、自前のキーかを確認する)
+  if (!Object.hasOwn(uiLayoutMap, ui.layout)) return []
   const used = uiLayoutMap[ui.layout] ?? []
-  if (!used) return [] // 未知のレイアウトでは何も消さない
   return (Object.keys(ui.settings) as UiKind[]).filter(
     (kind) => ui.settings[kind] !== undefined && !used.includes(kind)
   )

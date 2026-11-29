@@ -1,14 +1,19 @@
 // tools/viteBuild/projectFactory/findJsonPath.ts
 import fs from 'fs'
 import path from 'path'
+import { isSafeSourcePath, UnsafeSourcePathError } from '@/common/JsonMerge/sourcePath'
 
 /**
  * presets/<templateName>.json を自動探索
+ * templateName は presetsRoot の中の相対パスに限る (外へ出る指定は UnsafeSourcePathError)
  */
 export function findJsonPath(presetsRoot: string, templateName: string): string {
+  if (!isSafeSourcePath(templateName)) throw new UnsafeSourcePathError(templateName)
+
   // 1. まず「相対パスとして」そのまま試す
   const directPath = path.join(presetsRoot, templateName)
   if (fs.existsSync(directPath)) {
+    assertInsideRoot(presetsRoot, directPath, templateName)
     return path.relative(presetsRoot, directPath).replace(/\\/g, '/')
   }
 
@@ -18,8 +23,19 @@ export function findJsonPath(presetsRoot: string, templateName: string): string 
   if (!fullPath) {
     throw new Error(`JSON not found for template: ${templateName}`)
   }
+  assertInsideRoot(presetsRoot, fullPath, templateName)
 
   return path.relative(presetsRoot, fullPath).replace(/\\/g, '/')
+}
+
+/**
+ * 実体 (symlink / junction を解決した後) が presetsRoot の中にあることを確認する
+ */
+function assertInsideRoot(presetsRoot: string, target: string, templateName: string): void {
+  const relative = path.relative(fs.realpathSync(presetsRoot), fs.realpathSync(target))
+  if (relative === '..' || relative.startsWith(`..${path.sep}`) || path.isAbsolute(relative)) {
+    throw new UnsafeSourcePathError(templateName)
+  }
 }
 
 /**
@@ -35,7 +51,9 @@ export function findJsonPathInRoots(
     if (!fs.existsSync(root)) continue
     try {
       return { root, relativePath: findJsonPath(root, templateName) }
-    } catch {
+    } catch (error) {
+      // 置き場の外を指す指定は、次の置き場を探さずに失敗させる
+      if (error instanceof UnsafeSourcePathError) throw error
       // この置き場にはない。次の置き場を探す
     }
   }
