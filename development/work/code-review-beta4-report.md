@@ -369,7 +369,7 @@ if (!used) return []
 API エラー時のログでは、`errorDetails(response.data)` と `safeErrorBody(response.data)` の両方を出力している。
 
 - `errorDetails()` は provider のエラーメッセージを最大 1000 文字、そのまま返す。API キーを含むエラーメッセージが返った場合、ここからキーがログに出る可能性がある。
-- `safeErrorBody()` は Bearer 形式の文字列をマスクする意図だが、正規表現が `\\s` ではなく `\\\\s` になっており、通常の空白を含む `Bearer <token>` に一致しないことを確認した。
+- `safeErrorBody()` は Bearer 形式の文字列をマスクする意図だが、正規表現が `\s` ではなく `\\s` になっており、通常の空白を含む `Bearer <token>` に一致しないことを確認した。
 
 **影響**
 
