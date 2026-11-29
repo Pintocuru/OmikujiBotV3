@@ -19,3 +19,5 @@ export const getRegisteredLayoutKeys = (): LayoutKey[] => Object.keys(layouts)
 const loaders: Partial<Record<UiKind, UiLoader>> = {}
 export const registerUi = (map: Partial<Record<UiKind, UiLoader>>) => Object.assign(loaders, map)
 export const getUiLoader = (kind: UiKind) => loaders[kind]
+/** 登録済みの UI 種別のキー (Product 側で追加されたものも含む。登録順) */
+export const getRegisteredUiKinds = (): UiKind[] => Object.keys(loaders)

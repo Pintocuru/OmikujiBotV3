@@ -7,24 +7,21 @@ const MAIN = `${DOCS}/blob/main`
 const RAW = `${DOCS}/raw/main`
 
 /**
- * ゲームスクリプトのアイコン
+ * ゲームスクリプトのアイコン(各スクリプトの definition.ts が登録する)
  * label は src/i18n/editor/maps/ScenarioMapMessages.ts にあります
  */
-export const gameIcons: Partial<Record<GameScriptKey, LucideIconName>> = {
-  GouseiSuika: 'Apple',
-  CommentBot: 'Bot',
-}
+export const gameIcons: Partial<Record<GameScriptKey, LucideIconName>> = {}
 
 /**
- * ゲームスクリプトのリンク情報
+ * ゲームスクリプトのリンク情報(各スクリプトの definition.ts が登録する)
  */
-export const gameLinksMap: Partial<Record<GameScriptKey, { url: string; banner: string }>> = {
-  GouseiSuika: {
-    url: `${MAIN}/2025-Q4/GouseiSuika/GouseiSuika.md`,
-    banner: `${RAW}/2025-Q4/GouseiSuika/GouseiSuika.webp`,
-  },
-  CommentBot: { url: '', banner: '' },
-}
+export const gameLinksMap: Partial<Record<GameScriptKey, { url: string; banner: string }>> = {}
+
+/** 解説ページとバナー画像の URL を作る(Docs リポジトリ内のパスを渡す) */
+export const docsLink = (docPath: string, bannerPath: string) => ({
+  url: `${MAIN}/${docPath}`,
+  banner: `${RAW}/${bannerPath}`,
+})
 
 export const registerGameScriptMetadata = (
   icons: Partial<Record<GameScriptKey, LucideIconName>>,

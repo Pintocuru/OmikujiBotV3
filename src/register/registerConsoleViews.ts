@@ -1,13 +1,9 @@
 // src/register/registerConsoleViews.ts
 // 開発用(src/console/main.ts)の「全部入り」登録。配布パッケージは packages/*/console.ts で、必要な画面だけを登録する
-import { registerConsoleView, type ConsoleViewLoader } from '@/console/consoleRegistry'
-import type { ConsoleViewKey } from '@/console/maps/ConsoleViewMap'
+import { registerConsoleViewDefinitions } from '@/register/defineConsoleView'
+import { eventPadsView } from '@/console/control/EventPads/definition'
+import { usersConsoleView } from '@/console/control/UsersConsole/definition'
+import { gameLogView } from '@/console/log/GameLog/definition'
 
-export const registerAllConsoleViews = () =>
-  registerConsoleView({
-    // control
-    eventPads: () => import('@/console/control/EventPads/EventPads.vue'),
-    usersConsole: () => import('@/console/control/UsersConsole/UsersConsole.vue'),
-    // log
-    gameLog: () => import('@/console/log/GameLog/GameLog.vue'),
-  } satisfies Partial<Record<ConsoleViewKey, ConsoleViewLoader>>)
+/** タブの並び順は、この配列の並び順 */
+export const registerAllConsoleViews = () => registerConsoleViewDefinitions([eventPadsView, usersConsoleView, gameLogView])

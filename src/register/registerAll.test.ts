@@ -1,0 +1,70 @@
+// src/register/registerAll.test.ts
+import { describe, it, expect, vi } from 'vitest'
+
+// .vue の読み込みを避ける(登録の検証には不要)
+vi.mock('@/common/buildValidation/guardedAsyncComponent', () => ({
+  defineGuardedAsyncComponent: (loader: unknown) => loader,
+}))
+
+import { registerAll } from '@/register/registerAll'
+import { registerAllConsoleViews } from '@/register/registerConsoleViews'
+import { collectRegistrationProblems } from '@/register/checkRegistration'
+import { registerUiDefinitions, defineUi } from '@/register/defineUi'
+import { registerGameScriptDefinitions, defineGameScript } from '@/register/defineGameScript'
+import { registerConsoleViewDefinitions, defineConsoleView } from '@/register/defineConsoleView'
+import { knownUiKinds } from '@/types/OmikujiData'
+import { getRegisteredUiKinds } from '@/ui/uiRegistry'
+import { getUiEditorEntries } from '@/editor/ui/uiEditorRegistry'
+import { uiKindIcons } from '@/maps/OmikujiData'
+import { getRegisteredGameScriptKeys } from '@/games/gameScriptRegistry'
+import { getConsoleViewKeys } from '@/console/consoleRegistry'
+
+describe('registerAll(本家の登録)', () => {
+  registerAll()
+  registerAllConsoleViews() // コンソールは registerAll に含まれない(console/main.ts が別に呼ぶ)
+
+  it('登録情報に同期漏れがない', () => {
+    expect(collectRegistrationProblems()).toEqual([])
+  })
+
+  it('既知の UI がすべて登録されている', () => {
+    const registered = getRegisteredUiKinds()
+    for (const kind of knownUiKinds) {
+      expect(registered).toContain(kind)
+      expect(getUiEditorEntries()[kind]?.icon).toBe(uiKindIcons[kind])
+    }
+  })
+
+  it('ゲームスクリプトとコンソール画面が登録されている', () => {
+    expect(getRegisteredGameScriptKeys().sort()).toEqual(['CommentBot', 'GouseiSuika'])
+    expect(getConsoleViewKeys()).toEqual(['eventPads', 'usersConsole', 'gameLog'])
+  })
+})
+
+describe('定義の登録ヘルパー', () => {
+  it('UI の kind が重複したら例外を投げる', () => {
+    const def = defineUi({ kind: 'testDup', icon: 'Package', loader: async () => ({ default: {} }), editor: async () => ({ default: {} }) })
+    expect(() => registerUiDefinitions([def, def])).toThrow('testDup')
+  })
+
+  it('ゲームスクリプトの key が重複したら例外を投げる', () => {
+    const def = defineGameScript({ key: 'TestDup', loader: async () => ({ default: {} as never }), meta: { inputs: [], outputs: [] } as never, icon: 'Package' })
+    expect(() => registerGameScriptDefinitions([def, def])).toThrow('TestDup')
+  })
+
+  it('コンソール画面の key が重複したら例外を投げる', () => {
+    const def = defineConsoleView({
+      key: 'testDup',
+      loader: async () => ({ default: {} }),
+      meta: { label: 'x', icon: 'Package', category: 'control', launch: 'embedded' },
+    })
+    expect(() => registerConsoleViewDefinitions([def, def])).toThrow('testDup')
+  })
+
+  it('同期漏れ(アイコン・メッセージ仕様なし)を検出できる', () => {
+    registerUiDefinitions([
+      defineUi({ kind: 'testNoSpec', icon: 'Package', loader: async () => ({ default: {} }), editor: async () => ({ default: {} }) }),
+    ])
+    expect(collectRegistrationProblems().join('\n')).toContain('UI testNoSpec: メッセージ仕様が未登録')
+  })
+})
