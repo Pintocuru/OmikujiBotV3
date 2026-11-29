@@ -1,8 +1,9 @@
 // server/core/services/aiService.ts
 // 生成 AI への中継 (OpenAI 互換 API / Anthropic)。接続先は「メイン → サブ」の順に試す。
-// キーとプロンプトは、ログに出さない
+// キー・プロンプト・URL は、ログに出さない (返事の本文だけ、開発時の console.debug に出す。製品ビルドでは除去される)
 import axios from 'axios'
 import type { AiProviderType, AiSlotKeyType } from '@/types/api'
+import { redactSecrets } from '@server/core/utils/redact'
 
 export type AiSlotConfig = { provider: AiProviderType; baseUrl: string; model: string; apiKey: string }
 export type AiSettingsStored = { main: AiSlotConfig | null; sub: AiSlotConfig | null }
@@ -102,8 +103,8 @@ const parseRetryAfterMs = (headers: Record<string, unknown>): number | undefined
 /** 本文に、トークン数の指定名の違いを示す文があるか (新しい OpenAI のモデルは max_tokens を受け付けず、max_completion_tokens を求める) */
 const wantsCompletionTokens = (data: unknown): boolean => JSON.stringify(data ?? '').includes('max_completion_tokens')
 
-/** API エラー本文から、診断に必要な情報だけを取り出す (レスポンス本文全体や生成内容はログに出さない) */
-const errorDetails = (data: unknown): unknown => {
+/** API エラー本文から、診断に必要な情報だけを取り出す (レスポンス本文全体や生成内容はログに出さない。message は秘密情報をマスクする) */
+const errorDetails = (data: unknown, secrets: readonly string[]): unknown => {
   if (!data || typeof data !== 'object') return undefined
   const error = (data as Record<string, unknown>).error
   if (!error || typeof error !== 'object') return undefined
@@ -111,22 +112,8 @@ const errorDetails = (data: unknown): unknown => {
   return {
     code: typeof details.code === 'string' || typeof details.code === 'number' ? details.code : undefined,
     status: typeof details.status === 'string' ? details.status : undefined,
-    message: typeof details.message === 'string' ? details.message.slice(0, 1000) : undefined,
+    message: typeof details.message === 'string' ? redactSecrets(details.message, secrets).slice(0, 1000) : undefined,
   }
-}
-
-/** HTTP エラー本文の診断用ログ (長さ制限と秘密情報のマスキングを行う) */
-const safeErrorBody = (data: unknown): string => {
-  let raw: string
-  try {
-    raw = typeof data === 'string' ? data : JSON.stringify(data)
-  } catch {
-    raw = String(data)
-  }
-  return raw
-    .replace(/(Bearer\\s+)[^\\s"']+/gi, '$1[REDACTED]')
-    .replace(/(api[_-]?key["'\\s:=]+)[^\\s,"'&]+/gi, '$1[REDACTED]')
-    .slice(0, 2000)
 }
 
 /** 成功レスポンスでも、想定した形式でテキストを取り出せない場合に形式情報だけをログに出す */
@@ -210,8 +197,7 @@ export class AiRelay {
       if (response.status < 200 || response.status >= 300) {
         console.error(`AI (${slot.provider}) HTTP failure`, {
           status: response.status,
-          error: errorDetails(response.data),
-          rawBody: safeErrorBody(response.data),
+          error: errorDetails(response.data, [slot.apiKey]),
           headers: {
             contentType: response.headers['content-type'],
             requestId: response.headers['x-goog-request-id'] ?? response.headers['x-request-id'],
@@ -233,14 +219,14 @@ export class AiRelay {
       if (axios.isAxiosError(error)) {
         console.error(`AI (${slot.provider}) request error`, {
           code: error.code,
-          message: error.message.slice(0, 500),
+          message: redactSecrets(error.message, [slot.apiKey]).slice(0, 500),
           status: error.response?.status,
-          error: error.response ? errorDetails(error.response.data) : undefined,
+          error: error.response ? errorDetails(error.response.data, [slot.apiKey]) : undefined,
         })
       } else {
         console.error(
           `AI (${slot.provider}) unexpected error`,
-          error instanceof Error ? error.message.slice(0, 500) : typeof error
+          error instanceof Error ? redactSecrets(error.message, [slot.apiKey]).slice(0, 500) : typeof error
         )
       }
       return { ok: false, kind: 'error' }
@@ -248,9 +234,8 @@ export class AiRelay {
   }
   private async send(slot: AiSlotConfig, prompt: string, tokenParam: 'max_tokens' | 'max_completion_tokens') {
     const { url, headers, body } = buildRequest(slot, prompt, tokenParam)
-    // 診断用: APIキー/ヘッダーは出さず、実際のリクエスト body を表示する。
-    console.debug(`AI (${slot.provider}) request`)
-    console.dir({ url, body }, { depth: null })
+    // 診断用: プロンプト本文・URL・APIキー/ヘッダーは出さない (プロンプトは長さだけ)
+    console.debug(`AI (${slot.provider}) request`, { model: slot.model, tokenParam, promptLength: prompt.length })
     const response = await this.post(url, body, headers, TIMEOUT_MS)
     const data = response.data as Record<string, unknown> | null
     const choices = Array.isArray(data?.choices) ? data?.choices : undefined
@@ -258,10 +243,11 @@ export class AiRelay {
     const message = choice?.message as Record<string, unknown> | undefined
     const content = message?.content
     const reasoning = message?.reasoning
+    // 返事の本文は、開発時の調査用 (console.debug は、プラグインの製品ビルドでは除去される: vite.botPlugin.build.ts)
     console.debug(`AI (${slot.provider}) response diagnostics`, {
       status: response.status,
       finishReason: choice?.finish_reason,
-      content: typeof content === 'string' ? content : undefined,
+      content: typeof content === 'string' ? redactSecrets(content, [slot.apiKey]).slice(0, 2000) : undefined,
       reasoningLength: typeof reasoning === 'string' ? reasoning.length : undefined,
       usage: data?.usage,
       usageBreakdown: data?.usage_breakdown,

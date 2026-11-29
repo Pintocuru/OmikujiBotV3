@@ -1,5 +1,6 @@
 // server/core/services/aiService.test.ts
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { AxiosError } from 'axios'
 import { AiRelay, type AiHttpPost, type AiHttpResponse, type AiSettingsStored, type AiSlotConfig } from './aiService'
 
 const main: AiSlotConfig = { provider: 'openai', baseUrl: 'https://api.example.com/v1/', model: 'm1', apiKey: 'sk-main-1234' }
@@ -141,5 +142,47 @@ describe('AiRelay: すべて使えないとき', () => {
     await relay.ask(both, 'p')
     expect(await relay.ask(both, 'p')).toEqual({ ok: false, reason: 'rateLimited' })
     expect(calls).toHaveLength(2)
+  })
+})
+
+describe('AiRelay: ログに秘密情報・プロンプトを出さない', () => {
+  const PROMPT = 'PROMPT-BODY-MUST-NOT-APPEAR'
+  const spyOnConsole = () =>
+    (['debug', 'dir', 'info', 'log', 'warn', 'error'] as const).map((method) => vi.spyOn(console, method).mockImplementation(() => {}))
+  const logged = (spies: ReturnType<typeof spyOnConsole>) => JSON.stringify(spies.flatMap((spy) => spy.mock.calls))
+
+  afterEach(() => vi.restoreAllMocks())
+
+  it('リクエスト: プロンプト本文・URL・キーは出さず、本文の長さだけ出す', async () => {
+    const spies = spyOnConsole()
+    await new AiRelay({ post: fake(openaiOk('ok')).post }).ask({ main, sub: null }, PROMPT)
+    const out = logged(spies)
+    expect(out).not.toContain(PROMPT)
+    expect(out).not.toContain('api.example.com')
+    expect(out).not.toContain(main.apiKey)
+    expect(out).toContain(`"promptLength":${PROMPT.length}`)
+  })
+  it('HTTP エラー: message 内のキー・Bearer がマスクされ、レスポンス本文全体は出ない', async () => {
+    const spies = spyOnConsole()
+    const data = {
+      error: { code: 'invalid_api_key', message: `Incorrect key ${main.apiKey}. Authorization: Bearer ${main.apiKey}` },
+      echoedField: 'WHOLE-BODY-MARKER',
+    }
+    await new AiRelay({ post: fake(status(401, {}, data)).post }).ask({ main, sub: null }, PROMPT)
+    const out = logged(spies)
+    expect(out).not.toContain(main.apiKey)
+    expect(out).toContain('[REDACTED]')
+    expect(out).toContain('invalid_api_key')
+    expect(out).not.toContain('WHOLE-BODY-MARKER')
+    expect(out).not.toContain(PROMPT)
+  })
+  it('通信エラー・想定外のエラー: message 内のキーがマスクされる', async () => {
+    const spies = spyOnConsole()
+    const axiosError = new AxiosError(`connect failed (key ${main.apiKey})`, 'ECONNRESET')
+    await new AiRelay({ post: fake(axiosError, new Error(`boom ${sub.apiKey}`)).post }).ask(both, PROMPT)
+    const out = logged(spies)
+    expect(out).not.toContain(main.apiKey)
+    expect(out).not.toContain(sub.apiKey)
+    expect(out).toContain('ECONNRESET')
   })
 })
