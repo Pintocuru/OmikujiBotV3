@@ -137,6 +137,8 @@ export class ServiceAPI {
       console.log(`[ServiceAPI] Service created successfully: ${input.frameId}`)
       return response.data
     } catch (error) {
+      // 失敗した原因が「すでに存在していた」ことがあるので、次の一覧取得は最新にする
+      invalidateServicesCache()
       warn(`わんコメの枠を作成できませんでした ${error}`)
       return null
     }

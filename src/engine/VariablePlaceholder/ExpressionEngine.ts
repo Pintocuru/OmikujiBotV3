@@ -41,6 +41,48 @@ export function normalizeExpressionText(code: string): string {
   return out
 }
 
+// 行コメントの終わり (JavaScript の改行と同じ)
+const LINE_BREAK_PATTERN = /[\n\r\u2028\u2029]/
+
+/**
+ * 式のコメント (行コメントの「//」と、ブロックコメントの「/*」から「*」「/」まで) を取り除く
+ * '...' と "..." の中の文字列は変更しない ('https://example.com' の // や、'a/*b' を壊さないため)
+ * 閉じていないブロックコメントは、そのまま残す (評価でエラーになり、書き間違いに気づける)
+ */
+export function stripExpressionComments(code: string): string {
+  let out = ''
+  let quote = ''
+  for (let i = 0; i < code.length; i++) {
+    const ch = code[i]
+    if (quote) {
+      out += ch
+      if (ch === '\\' && i + 1 < code.length)
+        out += code[++i] // エスケープされた文字は、そのまま通す
+      else if (ch === quote) quote = ''
+      continue
+    }
+    if (ch === "'" || ch === '"') {
+      quote = ch
+      out += ch
+      continue
+    }
+    if (ch === '/' && code[i + 1] === '/') {
+      // 行末まで読み飛ばす (改行そのものは残す)
+      while (i + 1 < code.length && !LINE_BREAK_PATTERN.test(code[i + 1])) i++
+      continue
+    }
+    if (ch === '/' && code[i + 1] === '*') {
+      const end = code.indexOf('*/', i + 2)
+      if (end !== -1) {
+        i = end + 1
+        continue
+      }
+    }
+    out += ch
+  }
+  return out
+}
+
 /**
  * expr-eval-fork ベースの式評価エンジン
  */
