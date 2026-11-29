@@ -107,6 +107,7 @@ export function soundAssetsPlugin(projectRoot: string): Plugin {
   return assetResolverPlugin(projectRoot, {
     publicPrefix: '/sounds/',
     roots: [],
-    intermediateFolders: ['core', 'wip'],\n    discoverPackageAssets: 'sounds',
+    intermediateFolders: ['core', 'wip'],
+    discoverPackageAssets: 'sounds',
   })
 }
