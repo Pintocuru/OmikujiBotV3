@@ -84,7 +84,9 @@ export default defineConfig({
     minify: 'terser',
     terserOptions: {
       compress: {
-        drop_console: false, // console.log を残す
+        drop_console: false, // console.log / warn / error は残す
+        // 診断用の debug / dir (AI の返事の本文など) は、製品ビルドから除去する
+        pure_funcs: ['console.debug', 'console.dir'],
         drop_debugger: true,
       },
     },
