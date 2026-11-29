@@ -27,7 +27,6 @@ export const categoryIconMap: Record<CategoryType, LucideIconName> = {
   ui: 'LayoutGrid',
 
   // settings
-  dataPacks: 'Download',
   orphans: 'Search',
   cooldown: 'Timer',
   appInfo: 'Settings',

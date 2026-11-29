@@ -6,7 +6,6 @@ import { LucideIconName } from '@/common/LucideIcon/useLucideIcon'
 import { categoryIconMap } from './CategoryIconMap'
 
 import JsonMergeEditor from '@/editor/apps/JsonMerge/JsonMergeEditor.vue'
-import DataPacks from '@/editor/apps/dataPacks/DataPacks.vue'
 import AppInfoEditor from '@/editor/apps/appInfo/AppInfoEditor.vue'
 import OrphanItemsEditor from '@/editor/apps/orphans/OrphanItemsEditor.vue'
 import CooldownOverviewEditor from '@/editor/apps/cooldown/CooldownOverviewEditor.vue'
@@ -124,7 +123,6 @@ export const categoryContentMap: Record<CategoryType, CategoryContentDef> = {
   ui: { icon: categoryIconMap.ui, editor: UiEditor },
 
   // settings
-  dataPacks: { icon: categoryIconMap.dataPacks, editor: DataPacks },
   orphans: { icon: categoryIconMap.orphans, editor: OrphanItemsEditor },
   cooldown: { icon: categoryIconMap.cooldown, editor: CooldownOverviewEditor },
   appInfo: { icon: categoryIconMap.appInfo, editor: AppInfoEditor },
