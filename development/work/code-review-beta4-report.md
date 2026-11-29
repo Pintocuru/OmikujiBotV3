@@ -475,6 +475,14 @@ API エラー時のログでは、`errorDetails(response.data)` と `safeErrorBo
 
 どの挙動が望ましいかは、変数を複数コメント間で共有する現在の仕様を前提に判断する。現時点では修正していない。
 
+
+## 追加の観察（不要コード・テスト運用）
+
+- `vitest` と複数の `*.test.ts` は存在するが、`package.json` に test script がなく、`CheckRunner` も `vue-tsc` と Dependency Cruiser の実行に限られる。本家リポジトリには `.github/workflows` も確認できなかったため、現状の標準ビルド経路ではユニットテストが自動実行されない。
+- `src/common/migrations/v3/stepsArrayToRecord.ts` のコメントには「まだ接続していない」とあるが、現行の `migrations/index.ts` から呼び出されている。実装状態とコメントが不一致。
+- `src/ui/comment/index.ts` は空に近い作成中ファイルで、本家内からの参照がない。
+- `createAppOneSDK`、`getUiComponent`、`uiLayouts` など、本家内では参照を確認できない公開関数・定数がある。ただし Product 側からの利用可能性があるため、今回の対象外リポジトリを確認せずに削除対象とはしない。
+
 ## 4. 今回の確認範囲と次の作業
 
 ここまでに確認した範囲:
