@@ -41,6 +41,9 @@ export function normalizeExpressionText(code: string): string {
   return out
 }
 
+// 改行のあとで、前の式が続いているとみなす末尾の文字 (演算子・区切り・開き括弧)
+const CONTINUATION_END_PATTERN = /[-+*/%^=<>!&|?:,.([]$/
+
 // 行コメントの終わり (JavaScript の改行と同じ)
 const LINE_BREAK_PATTERN = /[\n\r\u2028\u2029]/
 
@@ -81,6 +84,51 @@ export function stripExpressionComments(code: string): string {
     out += ch
   }
   return out
+}
+
+/**
+ * 改行を取り除いて 1 行にする。次の行が「代入の書き出し」(name = / name += など) で始まるときは、
+ * 書き忘れやすい ; を補う。それ以外の改行は、従来どおり連結するだけなので、複数行にまたがる式
+ * (? : の改行、演算子で終わる行、演算子で始まる行、括弧の中) は、そのまま書ける。
+ * 補うのは、文字列と括弧の外の改行で、前の行が ; や演算子で終わっていないときだけ。
+ * コメントは、stripExpressionComments で取り除いたあとの文字列を渡すこと。
+ */
+export function joinExpressionLines(code: string): string {
+  let out = ''
+  let quote = ''
+  let depth = 0
+  for (let i = 0; i < code.length; i++) {
+    const ch = code[i]
+    if (quote) {
+      if (ch === '\n') continue // 文字列の中の改行は取り除く (従来どおり)
+      out += ch
+      if (ch === '\\' && i + 1 < code.length) {
+        const escaped = code[++i] // エスケープされた文字は、そのまま通す (改行だけは取り除く)
+        if (escaped !== '\n') out += escaped
+      } else if (ch === quote) quote = ''
+      continue
+    }
+    if (ch === "'" || ch === '"') {
+      quote = ch
+      out += ch
+      continue
+    }
+    if (ch === '(' || ch === '[') depth++
+    else if ((ch === ')' || ch === ']') && depth > 0) depth--
+    if (ch === '\n') {
+      if (depth === 0 && needsStatementSeparator(out, code.slice(i + 1))) out += ';'
+      continue
+    }
+    out += ch
+  }
+  return out
+}
+
+/** 改行の前後が、別々の文なら true (前の行が終わっていて、次の行が代入で始まる) */
+function needsStatementSeparator(before: string, after: string): boolean {
+  const previous = before.trimEnd().slice(-1)
+  if (previous === '' || previous === ';' || CONTINUATION_END_PATTERN.test(previous)) return false
+  return ASSIGNMENT_HEAD_PATTERN.test(after.trimStart())
 }
 
 /**
