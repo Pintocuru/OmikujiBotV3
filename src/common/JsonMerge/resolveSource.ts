@@ -1,5 +1,6 @@
 // src/common/JsonMerge/resolveSource.ts
 import type { PresetScope } from '@server/api/actions'
+import { isSafeSourcePath } from './sourcePath'
 
 /**
  * マージ元ファイルの置き場の解決 (エディター側)
@@ -19,6 +20,8 @@ const basename = (name: string): string => name.slice(name.lastIndexOf('/') + 1)
 /** 1つの置き場の中で、sourceFile に当たるファイル名 (なければ null) */
 export function findInScope(sourceFile: string, files: string[]): string | null {
   if (!sourceFile) return null
+  // ビルドと同じく、置き場の外へ出る指定 ('..' や絶対パス) は解決しない (ビルドではエラーになる)
+  if (!isSafeSourcePath(sourceFile)) return null
   if (files.includes(sourceFile)) return sourceFile
   const base = basename(sourceFile)
   return files.find((file) => basename(file) === base) ?? null
