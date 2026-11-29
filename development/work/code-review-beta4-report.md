@@ -101,16 +101,63 @@
 
 このレビューではコード修正および `npm run build` の実行は行っていない。GitHub 上のファイル配置と import 経路に基づく静的確認である。
 
+
+### CR-002: パッケージ配置変更後、category の自動判定結果が変わる
+
+<badge color="warning">Medium</badge> <badge color="success">コード上の事実を確認</badge>
+
+**対象ファイル**
+
+- `tools/viteBuild/definePackage.ts`
+- `tools/viteBuild/core/ConfigResolver.ts`
+- `packages/*/build.ts`
+
+**確認した内容**
+
+`definePackage()` は `build.ts` の配置から `key` と `category` を取得している。
+
+```ts
+return {
+  key: path.basename(dir),
+  category: path.basename(path.dirname(dir)),
+  // ...
+}
+```
+
+この処理は従来の `packages/<category>/<key>/build.ts` という階層を前提にしている。一方、現在の本家リポジトリのパッケージ定義は `packages/OmikujiBot/build.ts` など、`packages/<key>/build.ts` の直下配置になっている。
+
+そのため、現在の配置で得られる値は次のようになる。
+
+| 項目 | 現在の値 |
+|---|---|
+| `key` | 製品フォルダ名（例: `OmikujiBot`） |
+| `category` | `packages` |
+
+**影響する処理**
+
+`ConfigResolver.ts` は `category` と `project.series ?? key` から `docsBase` を作り、バナーURLとREADME URLに使用している。
+
+現在の配置では、各製品の `series` が未指定の場合、URLの基点は `.../packages/<key>/` になる。従来の `common` や `2026-Q4` といったカテゴリ名を引き継ぐ処理は確認できなかった。
+
+**評価**
+
+ディレクトリ配置変更後も `definePackage()` の階層前提が残っていることは確認できた。生成されるREADME・バナーURLが意図した配置先と一致するかは、Docs側の現在の配置・運用方針との照合が必要なため、URLが実際に壊れているとはまだ断定しない。
+
+**対応検討**
+
+- category をフォルダ階層から取得する方式を維持するなら、旧カテゴリ階層を戻す。
+- 直下配置を維持するなら、category / series を明示的に指定できる形にするなど、定義方法を見直す。
+
+現時点では修正していない。
+
 ## 4. 今回の確認範囲と次の作業
 
-今回確認したのは主にリポジトリ構成、分離方式、直近の履歴、パッケージビルドの入口まで。
+今回確認したのはリポジトリ構成、分離方式、直近の履歴、パッケージビルドの入口、登録経路、型定義と Engine の接続部分まで。
 
 次は以下を順に確認する。
 
-1. `src/register` と各機能の登録経路
-2. `src/types` と `src/engine` の責務・依存関係
-3. `src/ui`、`src/games` の構成と共通化
-4. `src/common`、`src/sdk`、`src/manager` の依存関係
-5. 不使用コード・重複定義・不要依存
+1. `src/ui`、`src/games` の構成と共通化
+2. `src/common`、`src/sdk`、`src/manager` の依存関係
+3. 不使用コード・重複定義・不要依存
 
-今回の CR-001 は、修正方針の判断待ちとする。
+CR-001 はユーザー側で修正予定。CR-002 は Docs 側の配置方針との照合が必要なため、判断待ちとする。
