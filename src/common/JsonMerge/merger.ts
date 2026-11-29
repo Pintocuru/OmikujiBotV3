@@ -1,4 +1,4 @@
-// tools/JsonMerge/merger.ts
+// src/common/JsonMerge/merger.ts
 import { OmikujiDataType, eventCategory, assetCategory } from '@/types/OmikujiData'
 
 /**

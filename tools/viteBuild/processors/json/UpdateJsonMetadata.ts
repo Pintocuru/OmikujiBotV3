@@ -11,12 +11,15 @@ import { assembleBuildJson } from '@tools/JsonMerge/JsonMergeProcessor'
  * (ソースの JSON は書き換えない。ソースへの反映は tools/presetMeta の役割)
  */
 export async function loadBuildJson(
-  { jsonPath, jsonPathRoot }: JsonConfig,
+  { jsonPath, jsonPathRoot, jsonSearchRoots }: JsonConfig,
   config: ResolvedPackageBuildConfig
 ): Promise<PackageJsonType> {
   const original = readJsonFile(path.resolve(jsonPathRoot, jsonPath))
   // PackageJsonType は meta だけ必須の緩い型なので、OmikujiDataType として渡す
-  return assembleBuildJson(applyMetadata(original, config) as OmikujiDataType, jsonPathRoot) as Promise<PackageJsonType>
+  return assembleBuildJson(
+    applyMetadata(original, config) as OmikujiDataType,
+    jsonSearchRoots
+  ) as Promise<PackageJsonType>
 }
 
 export function readJsonFile(filePath: string): PackageJsonType {

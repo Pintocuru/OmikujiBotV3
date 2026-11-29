@@ -60,6 +60,8 @@ export interface TemplateConfig {
 export interface JsonConfig {
   jsonPath: string
   jsonPathRoot: string
+  /** マージ元 (jsonMerge の sourceFile) を探す置き場。先に書いたものが優先 (Product のメインは Product → 本家) */
+  jsonSearchRoots: string[]
 }
 
 /**

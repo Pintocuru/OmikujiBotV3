@@ -90,5 +90,7 @@ function resolveJson(jsonFileName: string, packageDir: string) {
   const productPresetRoot = path.resolve(PROJECT_ROOT, 'products/server/presets/')
   const hasProductPreset = isProductPackage && fs.existsSync(path.resolve(productPresetRoot, jsonFileName))
   const jsonPathRoot = hasProductPreset ? productPresetRoot : publicPresetRoot
-  return { jsonPathRoot, jsonPath: findJsonPath(jsonPathRoot, jsonFileName) }
+  // マージ元は、メインが Product にあれば Product → 本家 の順に探す (本家のプリセットを取り込む商品があるため)
+  const jsonSearchRoots = hasProductPreset ? [productPresetRoot, publicPresetRoot] : [publicPresetRoot]
+  return { jsonPathRoot, jsonSearchRoots, jsonPath: findJsonPath(jsonPathRoot, jsonFileName) }
 }

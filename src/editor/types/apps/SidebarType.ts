@@ -8,12 +8,6 @@ import { BaseRecordType } from '@/types/core'
  * ここでは「サイドバーでの見せ方」に必要な型だけを定義する
  */
 
-/** jsonMerge の一覧の1行 */
-export type SidebarStaticItem = {
-  key: string
-  label: string
-}
-
 /** ドラッグ可能なサブアイテム（Events / Assets） */
 export type DraggableSubItem = {
   key: string
