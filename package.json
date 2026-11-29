@@ -8,7 +8,9 @@
     "dev": "tsx server/start-dev-server.ts",
     "fix": "tsx tools/runFix.ts",
     "tsc": "npx vue-tsc --noEmit",
+    "tsc:standalone": "npx vue-tsc --noEmit -p tsconfig.standalone.json",
     "build": "tsx packages/build.ts",
+    "build:standalone": "cross-env OMIKUJI_STANDALONE=1 tsx packages/build.ts",
     "build:private": "tsx products/packages/build.ts",
     "build:plugin": "vite build --config tools/viteConfig/vite.botPlugin.build.ts"
   },
@@ -48,6 +50,7 @@
     "@vue/eslint-config-typescript": "^14.9.0",
     "archiver": "^8.0.0",
     "cors": "^2.8.6",
+    "cross-env": "^10.1.0",
     "dependency-cruiser": "^18.9.0",
     "eslint": "^10.16.0",
     "eslint-import-resolver-typescript": "^4.4.5",
