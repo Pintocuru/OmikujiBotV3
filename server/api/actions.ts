@@ -21,10 +21,6 @@ export const API_ACTION = {
   loadUserStats: { method: 'GET', action: 'load-user-stats' },
   loadUsers: { method: 'GET', action: 'load-users' },
   loadPadStatus: { method: 'GET', action: 'load-pad-status' },
-  loadBingoCommands: { method: 'GET', action: 'load-bingo-commands' },
-  loadBingoSnapshot: { method: 'GET', action: 'load-bingo-snapshot' },
-  listBingoPatterns: { method: 'GET', action: 'list-bingo-patterns' },
-  loadBingoPattern: { method: 'GET', action: 'load-bingo-pattern' },
   loadGameConfig: { method: 'GET', action: 'load-game-config' },
   loadAiSettings: { method: 'GET', action: 'load-ai-settings' },
 
@@ -45,14 +41,16 @@ export const API_ACTION = {
   resetUsers: { method: 'POST', action: 'reset-users' },
   seedMockUsers: { method: 'POST', action: 'seed-mock-users' }, // 開発サーバー専用 (ctx.allowMock)
   triggerPad: { method: 'POST', action: 'trigger-pad' },
-  sendBingoCommand: { method: 'POST', action: 'send-bingo-command' },
-  saveBingoSnapshot: { method: 'POST', action: 'save-bingo-snapshot' },
-  saveBingoPattern: { method: 'POST', action: 'save-bingo-pattern' },
-  deleteBingoPattern: { method: 'POST', action: 'delete-bingo-pattern' },
   saveGameConfig: { method: 'POST', action: 'save-game-config' },
   saveAiSettings: { method: 'POST', action: 'save-ai-settings' },
   askAi: { method: 'POST', action: 'ask-ai' },
 } as const
+
+/**
+ * Engine の外 (Product など) が registerApiRoutes で足すアクション名。
+ * Engine は中身を知らないので string。Product 側が自分のアクション表 (as const) で型を守る
+ */
+export type ExtensionActionName = string & Record<never, never>
 
 type ApiActionEntry = (typeof API_ACTION)[keyof typeof API_ACTION]
 

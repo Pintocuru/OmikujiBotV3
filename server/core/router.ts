@@ -6,7 +6,6 @@ import * as omikujiHandler from './handlers/omikujiHandler'
 import * as gameStateHandler from './handlers/gameStateHandler'
 import * as userStatsHandler from './handlers/userStatsHandler'
 import * as padHandler from './handlers/padHandler'
-import * as bingoHandler from './handlers/bingoHandler'
 import * as gameConfigHandler from './handlers/gameConfigHandler'
 import * as aiHandler from './handlers/aiHandler'
 import { API_ACTION } from '@server/api/actions'
@@ -106,12 +105,6 @@ async function handleGetRequest(
     case API_ACTION.loadPadStatus.action:
       return padHandler.loadPadStatus(params.since)
 
-    case API_ACTION.loadBingoCommands.action:
-      return bingoHandler.loadBingoCommands(params.since)
-
-    case API_ACTION.loadBingoSnapshot.action:
-      return bingoHandler.loadBingoSnapshot()
-
     case API_ACTION.loadGameConfig.action:
       return gameConfigHandler.loadGameConfig(params.gameKey)
 
@@ -185,12 +178,6 @@ async function handlePostRequest(
 
     case API_ACTION.triggerPad.action:
       return padHandler.triggerPad(body)
-
-    case API_ACTION.sendBingoCommand.action:
-      return bingoHandler.sendBingoCommand(body)
-
-    case API_ACTION.saveBingoSnapshot.action:
-      return bingoHandler.saveBingoSnapshot(body)
 
     case API_ACTION.saveGameConfig.action:
       return gameConfigHandler.saveGameConfig(body)

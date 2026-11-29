@@ -9,7 +9,6 @@ export const DIR_NAME = {
   // meta.id ごとの Generator 設定 (packages/<id>.json)。fileName なしの Generator 設定は server 直下の generator.json
   packages: 'packages',
   streams: 'data/streams', // 1配信ごとのゲームステート (data/streams/<streamId>.json)
-  bingoPatterns: 'data/bingo-patterns', // ライバービンゴの保存パターン (data/bingo-patterns/<id>.json)
   gameConfigs: 'data/game-configs', // LiveConsole のゲームの設定 (data/game-configs/<gameKey>.json)
   productPresets: '../products/server/presets', // Product repo のプリセット (scope=product。開発サーバー専用)
 } as const
