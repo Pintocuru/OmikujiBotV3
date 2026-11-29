@@ -105,7 +105,7 @@ export class PostOmikujiService {
   // サービス管理
   /**
    * キャラクターの frameId を解決し、未作成なら新規作成して返す。
-   * 利用可能な枠がない場合は null を返す。
+   * 利用可能な枠がない場合と、枠を作成できなかった場合は null を返す (呼び出し元は読み上げにする)。
    */
   private async resolveFrameId(character: CharacterType | null): Promise<string | null> {
     const frameId = character?.displayOption.frameId || this.services[0]?.id || null
@@ -113,26 +113,36 @@ export class PostOmikujiService {
 
     const alreadyExists = this.services.some((s) => s.id === frameId) || this.createdServiceIds.has(frameId)
 
-    if (!alreadyExists) {
-      await this.createService(character, frameId)
-    }
+    // 作れなかった枠は、存在しないので投稿先にしない
+    if (!alreadyExists && !(await this.createService(character, frameId))) return null
     return frameId
   }
 
-  private async createService(character: CharacterType | null, frameId: string): Promise<void> {
+  /**
+   * 枠を作成する。枠が使える状態になったら true を返す
+   * (作成の失敗は ServiceAPI が通知する。呼び出し元は、false の枠に投稿しないこと)
+   */
+  private async createService(character: CharacterType | null, frameId: string): Promise<boolean> {
     const name = character?.name ?? '新しい枠'
     const backgroundColor = character?.color.background
 
     if (!backgroundColor) {
       console.warn('背景色が設定されていないため、作成に失敗しました')
-      return
+      return false
     }
 
     const newService = await this.serviceAPI.createService(name, frameId, backgroundColor)
     if (newService) {
       this.createdServiceIds.add(frameId)
       this.services = (await this.serviceAPI.getServices()) ?? []
+      return true
     }
+
+    // 作成に失敗しても、同じ枠がすでに作られていたなら使える (一覧を取り直して確かめる)
+    const latest = (await this.serviceAPI.getServices()) ?? []
+    if (!latest.some((s) => s.id === frameId)) return false
+    this.services = latest
+    return true
   }
 
   // ユーティリティ
