@@ -1,7 +1,7 @@
 {
   "name": "omikuji-bot",
   "version": "3.0.0-beta4",
-  "data_version": 3.0000002004,
+  "data_version": 3.0000002004001,
   "api_version": 3.0000002004,
   "description": "おみくじ付きBOTジェネレーターとエディター",
   "scripts": {
