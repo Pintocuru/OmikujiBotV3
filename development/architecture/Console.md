@@ -9,7 +9,6 @@
 - 画面: `src/console/LiveConsole.vue`
 - エントリーポイント: `src/console/main.ts`
 - `src/console/control/EventPads/`: ポン出し操作
-- `src/console/control/BingoConsole/`: ビンゴの進行操作
 - `src/console/control/UsersConsole/`: ユーザー一覧・ユーザー操作
 - `src/console/log/GameLog/`: ゲームログやランキング等の閲覧
 - `src/console/game/UserRace/`: ブラウザゲーム「ユーザーレース」（別ウィンドウで開く）

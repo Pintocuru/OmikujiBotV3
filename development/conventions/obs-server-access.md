@@ -27,7 +27,7 @@ OBS のブラウザソースで動く部分（Generator、`src/ui/`、`src/games
 
 ### 現在の例外
 
-- LiverBingo は、LiveConsole との同期のために、ビンゴのカードの写し（`save-bingo-snapshot`）を送り、LiveConsole の命令（`load-bingo-commands`）を取りに行く。表示の同期だけで、サーバーがなければ何もしない。
+- LiverBingo(Product側。APIもProduct側が登録する)は、LiveConsole との同期のために、ビンゴのカードの写し（`save-bingo-snapshot`）を送り、LiveConsole の命令（`load-bingo-commands`）を取りに行く。表示の同期だけで、サーバーがなければ何もしない。
 
 OBS 側が書き込むものを新しく増やすときは、この文書に例外として書く。
 
