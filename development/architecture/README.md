@@ -17,3 +17,4 @@ OmikujiBotV3 の開発者向け構成・設計資料です。
 | [Console](./Console.md)     | LiveConsoleの構成と機能                    |
 | [Server](./Server.md)       | 共通API処理と開発用Expressサーバー         |
 | [Packages](./Packages.md)   | 配布パッケージ、エントリーポイント、ビルド |
+| [Registration](./Registration.md) | UI・ゲームスクリプト・コンソール画面の登録と追加手順 |

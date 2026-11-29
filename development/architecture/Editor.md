@@ -11,7 +11,7 @@ Generatorが使用する設定データをGUIで作成・編集するアプリ�
 - アプリの切り替えを含むルート: `src/editor/App.vue`
 - エディター画面: `src/editor/EditorApp.vue`
 - データの中心Store: `src/editor/stores/useOmikujiStore.ts`
-- UI編集機能の登録: `src/register/registerUiEditor.ts`、レジストリ: `src/editor/ui/uiEditorRegistry.ts`
+- UI編集機能の登録: 各UIの `definition.ts`(`defineUi` の `editor`)、レジストリ: `src/editor/ui/uiEditorRegistry.ts`
 
 開発用の `src/main.ts` は `registerAll()` で全機能を登録してから、`createAppNotOneSDK()` で `App.vue` を起動します。
 
@@ -29,7 +29,7 @@ Generatorが使用する設定データをGUIで作成・編集するアプリ�
 
 ## UI編集
 
-UIごとの編集画面・プレビュー・スロット編集画面は `registerUiEditor` で登録します。開発用登録は `src/register/registerUiEditor.ts` にあり、`Record<UiKind, EditorDef>` によってUI種別ごとの登録漏れを型で検出します。
+UIごとの編集画面・プレビュー・スロット編集画面は、各UIの `definition.ts` の `editor` に書き、`registerUiDefinitions` が `registerUiEditor` へ登録します。本体のUIは `src/register/registerUi.ts` の `Record<KnownUiKind, UiDefinition>` で、UI種別ごとの登録漏れを型で検出します。詳しくは [登録の仕組み](./Registration.md) を参照してください。
 
 パッケージ用の登録は `packages/common/OmikujiBot/register.ts` の `registerEditor()` が担当し、配布対象のUIに必要な編集機能だけを登録します。
 

@@ -15,9 +15,10 @@
 - `src/console/game/OshikuraChain/`: ブラウザゲーム「おしくらチェイン」（別ウィンドウで開く。仕様は同フォルダの `SPEC.md`）
 - `src/console/game/WordAlchemy/`: ブラウザゲーム「ワードアルケミー」（別ウィンドウで開く）
 - `src/console/common/`・`src/console/types/`: 画面をまたぐ共通部品・型
-- `src/console/maps/ConsoleViewMap.ts`: 全画面の表示名・カテゴリ・起動方式
+- `src/console/maps/ConsoleViewMap.ts`: 画面の表示名・カテゴリ・起動方式の保管場所(中身は各画面の `definition.ts` が登録する)
+- `src/console/**/definition.ts`: 画面ごとの登録情報(key・loader・meta)
 - `src/console/consoleRegistry.ts`: 画面のレジストリ（key → loader）
-- `src/register/registerConsoleViews.ts`: 開発用の全部入り登録
+- `src/register/registerConsoleViews.ts`: 開発用の全部入り登録(画面の定義の一覧)
 
 画面はカテゴリ（`control`: 配信中の操作 / `log`: 記録・閲覧 / `game`: ブラウザゲーム）のフォルダに置きます。カテゴリはフォルダ分けだけに使い、フォルダ名は UI（`src/ui`）に合わせて PascalCase、画面の本体は `<フォルダ名>/<フォルダ名>.vue` です。
 
@@ -27,16 +28,18 @@ LiveConsoleはURLのハッシュに選択中の画面を保存し、再読み込
 
 UIの登録（`uiRegistry.ts` と `UiKind`）と同じ考え方です。
 
-- **全画面の定義**: `ConsoleViewMap.ts` に、画面のキー（camelCase）ごとに表示名・カテゴリ・起動方式を書きます。キーの型 `ConsoleViewKey` はここから作られ、タブの並び順もこのマップの順です。
-- **loader の登録**: `registerConsoleView` に「キー → loader（動的 import）」を渡します。全画面分は不要で、登録した画面だけがタブに並びます。
+- **画面の定義**: 画面のフォルダの `definition.ts`(`defineConsoleView`)に、キー（camelCase）・loader（動的 import）・meta（表示名・アイコン・カテゴリ・起動方式）を1つにまとめます。
+- **登録**: `registerConsoleViewDefinitions` に定義の配列を渡します。全画面分は不要で、登録した画面だけがタブに並びます。タブの並び順は、渡した配列の順です。
 - **開発用**: `src/console/main.ts` が `registerAllConsoleViews`（全部入り）を呼びます。
-- **配布パッケージ**: `packages/*/console.ts` が、そのパッケージに必要な画面だけを登録します。登録しない画面のコードは配布物に含まれません。
+- **配布パッケージ**: `packages/*/console.ts` が、そのパッケージに必要な画面の定義だけを登録します。登録しない画面のコードは配布物に含まれません。
 
 画面を追加するときは、次の3か所に足します。
 
 1. `src/console/<カテゴリ>/<画面名>/` に画面を作る（本体は `<画面名>.vue`）
-2. `ConsoleViewMap.ts` に表示名・カテゴリ・起動方式を足す
-3. `registerConsoleViews.ts` と、使うパッケージの `console.ts` に loader を足す
+2. 同じフォルダに `definition.ts` を作る（key・loader・meta）
+3. `registerConsoleViews.ts` の配列と、使うパッケージの `console.ts` に定義を足す
+
+手順と同期漏れの検査は [登録の仕組み](./Registration.md) を参照してください。
 
 ### 起動方式（`launch`）
 

@@ -9,8 +9,8 @@
 - `src/ui/`: UI本体、編集画面、プレビュー、関連処理
 - `src/layout/`: 複数のUIを組み合わせた画面全体のレイアウト
 - `src/types/ui/`: UI設定データのスキーマ・型
-- `src/register/registerUi.ts`: Generator側のUI登録
-- `src/register/registerUiEditor.ts`: Editor側のUI編集機能登録
+- `src/register/defineUi.ts`: UI 1種類ぶんの登録情報(`defineUi`)と、まとめて登録する `registerUiDefinitions`
+- `src/register/registerUi.ts`: 本体のUI定義の一覧(各UIの `definition.ts`)
 - `src/register/registerLayouts.ts`: レイアウト登録
 - `src/ui/uiRegistry.ts`: Generator側のUIローダー登録先
 - `src/editor/ui/uiEditorRegistry.ts`: Editor側のUI編集機能登録先
@@ -80,7 +80,7 @@
 
 ## 登録と表示
 
-`src/register/registerAll.ts` からUI・レイアウト等の登録処理を呼び出します。`registerUi.ts` はGenerator側のUIローダーとUI内部の部品を登録し、`registerUiEditor.ts` はEditor側の編集機能を登録します。どのUIを登録するかは登録定義に記載され、Generator用とEditor用で対応する定義を管理します。
+`src/register/registerAll.ts` からUI・レイアウト等の登録処理を呼び出します。UIは1種類ごとに、フォルダの `definition.ts`(`defineUi`)に、Generator側のloader・Editor側の編集機能・アイコン・メッセージ仕様・UI内部の部品の登録をまとめています。`registerUi.ts` の一覧に足した定義を `registerUiDefinitions` が一括で登録します。追加の手順と検査は [登録の仕組み](./Registration.md) を参照してください。
 
 Generatorは設定データの `ui.settings` に有効化されたUIをRegistryから取得して表示します。レイアウトが指定されている場合は、通常の個別UI表示に代えてレイアウトコンポーネントを表示します。
 
@@ -88,4 +88,4 @@ Generatorは設定データの `ui.settings` に有効化されたUIをRegistry�
 
 OBS側はサーバーなしでも動く前提です。UI・ゲームがサーバーへ書くのは記録(ゲームログ)が中心で、ユーザーの得点は変えません(得点はLiveConsoleの手動操作だけ)。詳しくは [OBS側のサーバーアクセス](../conventions/obs-server-access.md) を参照してください。
 
-関連: [Generator](./Generator.md)、[Editor](./Editor.md)、[Packages](./Packages.md)
+関連: [Generator](./Generator.md)、[Editor](./Editor.md)、[Packages](./Packages.md)、[登録の仕組み](./Registration.md)
