@@ -1,5 +1,5 @@
 // src/register/registerLayouts.ts
-import { registerLayout, type UiLoader } from '@/ui/uiRegistry'
+import { registerLayout } from '@/ui/uiRegistry'
 
 // Layout
 export const registerAllLayouts = () =>
