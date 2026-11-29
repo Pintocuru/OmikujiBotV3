@@ -8,8 +8,7 @@ Generator、Editor、LiveConsoleなどを配布用の製品として組み立て
 
 - `packages/build.ts`: ビルドの起点。ビルド対象を読み込み、プリセットJSONのmeta同期後にビルドを実行
 - `packages/index.ts`: 現在ビルドするパッケージの一覧
-- `packages/common/`、`packages/2026-Q4/`: 製品ごとの定義とエントリーポイント
-- `packages/_shared/`: 複数パッケージで共有する登録処理
+- `packages/`: 製品ごとの定義とエントリーポイント
 - `tools/viteBuild/`: Viteを使ったパッケージビルド処理
 - `tools/viteConfig/`: Vite設定
 
