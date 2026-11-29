@@ -1,6 +1,6 @@
 // src/engine/VariablePlaceholder/ExpressionEngine.test.ts
 import { describe, expect, it } from 'vitest'
-import { ExpressionEngine, normalizeExpressionText, stripExpressionComments } from './ExpressionEngine'
+import { ExpressionEngine, joinExpressionLines, normalizeExpressionText, stripExpressionComments } from './ExpressionEngine'
 
 describe('normalizeExpressionText', () => {
   it('式の外の不可視文字を取り除く', () => {
@@ -82,5 +82,49 @@ describe('stripExpressionComments', () => {
 
   it('コメントがなければ、変えない', () => {
     expect(stripExpressionComments('a = score >= 10 ? 1 : 0')).toBe('a = score >= 10 ? 1 : 0')
+  })
+})
+
+describe('joinExpressionLines', () => {
+  it('次の行が代入で始まるとき、; を補う', () => {
+    expect(joinExpressionLines('a = 1\nb = 2')).toBe('a = 1;b = 2')
+    expect(joinExpressionLines('a = 1\n  b += 2\nc -= 1')).toBe('a = 1;  b += 2;c -= 1')
+  })
+
+  it('すでに ; があれば、重ねない。空行が続いても 1 つだけ', () => {
+    expect(joinExpressionLines('a = 1;\nb = 2')).toBe('a = 1;b = 2')
+    expect(joinExpressionLines('a = 1\n\n\n  b = 2')).toBe('a = 1;  b = 2')
+  })
+
+  it('CRLF でも補う', () => {
+    expect(joinExpressionLines('a = 1\r\nb = 2')).toBe('a = 1\r;b = 2')
+  })
+
+  it('複数行にまたがる式は、これまでどおり連結するだけ (? : の改行)', () => {
+    expect(joinExpressionLines('c = x >= 1\n  ? 1\n  : 0')).toBe('c = x >= 1  ? 1  : 0')
+  })
+
+  it('演算子で終わる行・演算子で始まる行は、続きとして連結する', () => {
+    expect(joinExpressionLines('a = 1 +\n  b')).toBe('a = 1 +  b')
+    expect(joinExpressionLines('a = 1\n  + 2')).toBe('a = 1  + 2')
+    expect(joinExpressionLines('a =\nb = 2')).toBe('a =b = 2') // 前の行が = で終わっている
+  })
+
+  it('括弧の中の改行では、補わない', () => {
+    expect(joinExpressionLines('a = rand(\n1,\n6)')).toBe('a = rand(1,6)')
+    expect(joinExpressionLines('a = (1 +\nb = 2)')).toBe('a = (1 +b = 2)')
+  })
+
+  it('文字列の中の改行は、取り除くだけ (従来どおり)', () => {
+    expect(joinExpressionLines("a = 'x\ny'\nb = 2")).toBe("a = 'xy';b = 2")
+  })
+
+  it('比較演算子 (==, <=, >=, !=) で始まる行は、代入とみなさない', () => {
+    expect(joinExpressionLines('c = x\n==1')).not.toContain(';')
+    expect(joinExpressionLines('c = x\ny <= 1')).not.toContain(';')
+  })
+
+  it('改行がなければ、変えない', () => {
+    expect(joinExpressionLines('a = 1; b = 2')).toBe('a = 1; b = 2')
   })
 })
