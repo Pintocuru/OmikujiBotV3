@@ -1,7 +1,7 @@
 // src/register/registerUiEditor.ts
 import { type Component } from 'vue'
 import { UiEditorDef, registerUiEditor } from '@/editor/ui/uiEditorRegistry'
-import type { UiKind } from '@/types/OmikujiData'
+import type { KnownUiKind } from '@/types/OmikujiData'
 
 type EditorLoader = () => Promise<{ default: Component }>
 type EditorDef = EditorLoader | UiEditorDef
@@ -23,5 +23,5 @@ export const registerAllUiEditor = () => {
       editor: () => import('@/ui/bot/KujibikiPanel/editor/KujibikiPanelEditor.vue'),
       preview: () => import('@/ui/bot/KujibikiPanel/editor/KujibikiPanelMessagePreview.vue'),
     },
-  } satisfies Partial<Record<UiKind, EditorDef>>)
+  } satisfies Record<KnownUiKind, EditorDef>)
 }
