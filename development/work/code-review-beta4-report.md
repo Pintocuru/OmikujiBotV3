@@ -490,9 +490,12 @@ API エラー時のログでは、`errorDetails(response.data)` と `safeErrorBo
 - リポジトリ構成、分離方式、直近の履歴、パッケージビルドの入口
 - `src/register`、`src/types`、`src/engine` の接続
 - `src/ui`、`src/games` の登録・構成
-- `src/common`、`src/sdk`、`src/manager`、Server API の主要経路
+- `src/common`、`src/sdk`、`src/manager)、Server API の主要経路
 - JSON マージ、AI 中継、ユーザー統計、ゲームログの実装
+- Editor の Store / CRUD / データ入出力
+- Generator のイベント処理、共有状態、メッセージ表示
+- 不使用候補、依存パッケージ、テスト実行経路
 
-次は、不使用コード・重複定義・不要依存を確認する。あわせて、テストがどのように実行されるか、ビルド前チェックの対象範囲も確認する。
+次は、キー変更・参照更新などの Editor 操作と、残る Generator / Server の境界を確認する。その後、指摘の重複・優先度を整理して最終レビュー結果にまとめる。
 
 CR-001 はユーザー側で修正予定。CR-002 は Docs 側の配置方針との照合が必要なため、判断待ち。今回の調査は GitHub 上の静的確認であり、ローカルでのビルド・テスト実行は行っていない。
