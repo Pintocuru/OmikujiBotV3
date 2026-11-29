@@ -15,7 +15,7 @@
           v-model="stepChoice"
           i18n-prefix="mapText.scenarioStepKind"
           :i18n-base-of="stepChoiceI18nBase"
-          :icons="stepChoiceIcons"
+          :icons="getStepChoiceIcons()"
           :keys="stepChoiceKeys"
           :aria-label="t('scenarioStep.stepItem.typeLabel')"
         />
@@ -57,7 +57,7 @@
   import ScenarioStepPreview from '../preview/ScenarioStepPreview.vue'
   import { useScenarioStepItem } from './useScenarioStepItem'
   import { settingsComponentMap } from './ScenarioStepKindMap'
-  import { stepChoiceI18nBase, stepChoiceIcons, type StepChoice } from './stepChoice'
+  import { stepChoiceI18nBase, getStepChoiceIcons, type StepChoice } from './stepChoice'
   import { getRegisteredGameScriptKeys } from '@/games/gameScriptRegistry'
 
   const { t } = useI18n()

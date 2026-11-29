@@ -13,8 +13,11 @@ export type StepChoice = Exclude<ScenarioStepKind, 'message'> | UiKind
 export const isUiKindChoice = (choice: StepChoice): choice is UiKind =>
   !scenarioStepKinds.includes(choice as ScenarioStepKind)
 
-/** 選択肢のアイコン (UiKind と kind のキーは重ならない) */
-export const stepChoiceIcons: Partial<Record<StepChoice, LucideIconName>> = { ...scenarioStepKindIcons, ...uiKindIcons }
+/** 選択肢のアイコン (UiKind と kind のキーは重ならない。UI の登録後に評価するため関数にしている) */
+export const getStepChoiceIcons = (): Partial<Record<StepChoice, LucideIconName>> => ({
+  ...scenarioStepKindIcons,
+  ...uiKindIcons,
+})
 
 /**
  * 選択肢の i18n base (`<base>.label` / `.description`)
