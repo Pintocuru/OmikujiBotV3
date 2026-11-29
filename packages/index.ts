@@ -1,12 +1,14 @@
 // packages/index.ts
 // ビルドするパッケージの一覧。不要なものはコメントアウトして絞る
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import OmikujiBot from './common/OmikujiBot/build'
-import StrawberryChocolate from './common/StrawberryChocolate/build'
-import GouseiSuika from './2026-Q4/GouseiSuika/build'
+import OmikujiBot from './OmikujiBot/build'
+import StrawberryChocolate from './StrawberryChocolate/build'
+import GouseiSuika from './GouseiSuika/build'
+import HondaJanken from './HondaJanken/build'
 
 export default [
   OmikujiBot, // コアプロジェクト
-  // StrawberryChocolate, // ショコラ
-  // GouseiSuika, // スイカジェネレーター
+  // StrawberryChocolate,
+  // GouseiSuika,
+  // HondaJanken,
 ]
