@@ -442,6 +442,39 @@ API エラー時のログでは、`errorDetails(response.data)` と `safeErrorBo
 
 現時点では修正していない。
 
+
+### CR-012: コメントイベント間で共有変数の評価が並行し、ステップ順序が崩れる可能性
+
+<badge color="warning">Medium</badge> <badge color="success">コード上の経路を確認</badge>
+
+**対象ファイル**
+
+- `src/generator/scripts/EventProcess/CommentProcessor.ts`
+- `src/engine/OmikujiResult/OmikujiResultProcessor.ts`
+- `src/generator/stores/createAppServices.ts`
+- `src/engine/types/VariablePlaceholder.ts`
+
+**確認した内容**
+
+`EventCommentProcessor.respondToComments()` は受信した複数コメントを `Promise.all()` で並行処理する。
+
+一方、すべての `OmikujiProcessor` は `createAppServices()` が生成した同一の `PlaceholderVariable` を参照する。これはセッション単位の共有状態として実装されている。
+
+各コメントの `processTimeline()` はステップごとに `await this.process(step)` を行うため、変数ステップの同期的な評価後にも処理が一度 yield する。この間に別コメントの変数ステップが実行され得る。
+
+**影響**
+
+例えば、コメントAとBが同時に `count = count + 1` と、その直後の `[[count]]` を含むシナリオを実行すると、Aの変数更新後にBが更新し、AのメッセージがBの更新後の値を読む可能性がある。
+
+セッション共有変数を使う仕様自体は維持できるが、コメント単位のステップ順序は保証されない。
+
+**対応検討**
+
+- コメントイベントの処理を受信順に直列化する。
+- 直列化が性能上難しい場合は、変数ブロックの評価と、その値を使うステップの準備を一つの同期区間として扱うなど、共有状態へのアクセス方法を設計する。
+
+どの挙動が望ましいかは、変数を複数コメント間で共有する現在の仕様を前提に判断する。現時点では修正していない。
+
 ## 4. 今回の確認範囲と次の作業
 
 ここまでに確認した範囲:
