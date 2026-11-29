@@ -182,6 +182,75 @@ LifeHourglass などが Product 側へ移されたことを踏まえると、資
 - UI コンポーネントの型定義と登録内容は、CommentBubble / GameRanking / KujibikiPanel の各セットで一致していた。
 - `GameScriptKey` と `UiKind` は未知キーを許容する拡張可能な型で、Product 側からの追加を考慮した構成と読み取れる。現時点では不整合と判断しない。
 
+
+### CR-004: AI リクエストのプロンプト本文を console に出力している
+
+<badge color="warning">Medium</badge> <badge color="success">確認済み</badge>
+
+**対象ファイル**
+
+- `server/core/services/aiService.ts`
+- `tools/viteConfig/vite.botPlugin.build.ts`
+
+**確認した内容**
+
+`aiService.ts` のファイル冒頭には「キーとプロンプトは、ログに出さない」と記載されている。しかし `AiRelay.send()` 内で、リクエストの `body` 全体を `console.dir({ url, body })` で出力している。
+
+`body.messages[0].content` には利用者から渡されたプロンプトが入るため、プロンプト本文がログに出る。
+
+さらに、わんコメプラグインのビルド設定は Terser の `drop_console: false` であり、製品ビルドでも console 出力を残す設定になっている。
+
+**影響**
+
+AI に渡した文章が、開発時だけでなくプラグイン実行時のログにも出力される。ファイル冒頭に書かれた情報取扱い方針と矛盾する。
+
+**対応案**
+
+リクエスト本文そのものは出力せず、必要なら provider・HTTP status・レスポンス形状など、本文を含まない診断情報だけを残す。
+
+現時点では修正していない。
+
+### CR-005: Bingo Pattern API のアクション定義が実装・利用箇所と切り離されている
+
+<badge color="secondary">Low</badge> <badge color="success">確認済み</badge>
+
+**対象ファイル**
+
+- `server/api/actions.ts`
+- `server/core/router.ts`
+- `server/core/handlers/`
+- `development/architecture/Manager.md`
+- `development/architecture/Server.md`
+
+**確認した内容**
+
+`API_ACTION` には次のアクションが定義されている。
+
+- `list-bingo-patterns`
+- `load-bingo-pattern`
+- `save-bingo-pattern`
+- `delete-bingo-pattern`
+
+しかし、現行の `router.ts` にこれらのルートはなく、対応する `bingoPatternHandler` も `server/core/handlers/` に存在しない。また、本家リポジトリ内でこれらのアクションを利用するコードも検索で確認できなかった。
+
+一方、アーキテクチャ資料には `bingoPatternHandler` と `bingoApi.ts` の記載が残っている。
+
+**影響**
+
+現状の実行経路には影響しないが、未実装のアクションが有効なAPI定義として残り、資料も現行実装と一致していない。将来これらの定義を使うと、ルーターで未知アクションとして扱われる。
+
+**対応検討**
+
+機能を再導入する予定がなければ、アクション定義と資料の記述を整理する。将来実装予定なら、その旨を明記する。
+
+現時点では修正していない。
+
+## 追加の観察（指摘扱いにはしない）
+
+- `axios` は `src/sdk`、`src/manager`、`server` から直接 import されているが、`package.json` の直接依存には含まれていない。現在は `@onecomme.com/onesdk` の依存として lockfile に存在する。直接利用している依存として明示するのが安全だが、現状のビルドが失敗するという確認ではない。
+- APIレスポンス形式は、Plugin Adapter と Express Adapter の両方が `{ code, response: JSON文字列 }` を返し、Manager 側の `normalizeApiResponse` と整合している。
+- OBS側のユーザー得点書き込み禁止は、依存関係チェック `ui-no-user-stats-api` とコード上のコメントの両方で扱われている。GameRanking のログ保存は `gameStateApi` 経由で、得点更新APIとは分離されている。
+
 ## 4. 今回の確認範囲と次の作業
 
 今回確認したのはリポジトリ構成、分離方式、直近の履歴、パッケージビルドの入口、登録経路、型定義と Engine の接続部分まで。
