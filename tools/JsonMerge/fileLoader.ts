@@ -25,8 +25,14 @@ export function loadSourceFile(sourceFile: string, jsonPathRoot: string): Omikuj
  * ビルド用のソース読み込み。jsonSearchRoots の順 (Product → 本家) で探す
  */
 export function createFsSourceLoader(jsonSearchRoots: string[]): SourceLoader {
-  return async (sourceFile) => {
+  const loader: SourceLoader = async (sourceFile) => {
     const { root, relativePath } = findJsonPathInRoots(jsonSearchRoots, sourceFile)
     return loadSourceFile(relativePath, root)
   }
+  // 循環参照の検出用: 書き方が違っても (ファイル名だけ・フォルダつき)、同じファイルなら同じ値にする
+  loader.identify = (sourceFile) => {
+    const { root, relativePath } = findJsonPathInRoots(jsonSearchRoots, sourceFile)
+    return fs.realpathSync.native(path.resolve(root, relativePath))
+  }
+  return loader
 }

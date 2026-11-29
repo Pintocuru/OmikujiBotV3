@@ -1,7 +1,7 @@
 // src/common/JsonMerge/jsonMerge.test.ts
 import { describe, expect, it } from 'vitest'
 import { OmikujiDataSchema, JsonMergeSchema, type OmikujiDataType } from '@/types/OmikujiData'
-import { processMerge, createEmptyReport, type SourceLoader } from './pipeline'
+import { processMerge, createEmptyReport, JsonMergeCycleError, type SourceLoader } from './pipeline'
 import { listSourceCandidates, resolveSource, searchScopesOf } from './resolveSource'
 
 // 最小のおみくじデータ (スキーマの既定値で埋める)
@@ -185,5 +185,94 @@ describe('resolveSource (Product → 本家 の探索)', () => {
       { scope: 'data', name: 'Omikuji.json' },
       { scope: 'data', name: 'GouseiSuika.json' },
     ])
+  })
+})
+
+describe('processMerge: 循環参照', () => {
+  /** ファイル名 → そのファイルが参照するマージ元 (keySuffix つきでもよい) */
+  const graph = (files: Record<string, (string | { sourceFile: string; keySuffix: string })[]>) => {
+    const refs = (name: string) =>
+      (files[name] ?? []).map((ref) => (typeof ref === 'string' ? { sourceFile: ref } : ref))
+    const loaded: string[] = []
+    const loader: SourceLoader = async (name) => {
+      if (!(name in files)) throw new Error(`JSON not found for template: ${name}`)
+      loaded.push(name)
+      return makeData({
+        events: { comments: [{ id: `c-${name}`, key: `cmt${name.replace(/\W/g, '')}`, order: 1 }] },
+        jsonMerge: refs(name),
+      })
+    }
+    return { loader, loaded, main: (...sourceFiles: string[]) => makeData({ jsonMerge: sourceFiles.map((sourceFile) => ({ sourceFile })) }) }
+  }
+
+  it('A → B → A: 参照の経路つきのエラーにする', async () => {
+    const { loader, main } = graph({ 'a.json': ['b.json'], 'b.json': ['a.json'] })
+    await expect(processMerge(main('b.json'), loader)).rejects.toThrow(
+      'Circular jsonMerge reference: b.json -> a.json -> b.json'
+    )
+  })
+
+  it('A → B → C → B: 途中から始まる循環も検出する', async () => {
+    const { loader, main } = graph({ 'b.json': ['c.json'], 'c.json': ['b.json'] })
+    await expect(processMerge(main('b.json'), loader)).rejects.toThrow('b.json -> c.json -> b.json')
+  })
+
+  it('自分自身を参照するファイルも検出する', async () => {
+    const { loader, main } = graph({ 'self.json': ['self.json'] })
+    await expect(processMerge(main('self.json'), loader)).rejects.toThrow('self.json -> self.json')
+  })
+
+  it('エラーは JsonMergeCycleError で、経路を chain に持つ', async () => {
+    const { loader, main } = graph({ 'b.json': ['c.json'], 'c.json': ['b.json'] })
+    const error = await processMerge(main('b.json'), loader).catch((e: unknown) => e)
+    expect(error).toBeInstanceOf(JsonMergeCycleError)
+    expect((error as JsonMergeCycleError).chain).toEqual(['b.json', 'c.json', 'b.json'])
+  })
+
+  it('書き方が違っても identify が同じ値を返せば、同じファイルとして検出する', async () => {
+    // 'b.json' と 'sub/b.json' は同じファイル (ファイル名だけの指定でも、ビルドは同じファイルを選ぶ)
+    const { loader, main } = graph({ 'b.json': ['sub/b.json'], 'sub/b.json': ['b.json'] })
+    loader.identify = (name) => name.split('/').pop()!
+    await expect(processMerge(main('b.json'), loader)).rejects.toThrow('b.json -> sub/b.json')
+  })
+
+  it('循環を検出したら、それ以上は読み込まない (無限に続かない)', async () => {
+    const { loader, loaded, main } = graph({ 'b.json': ['c.json'], 'c.json': ['b.json'] })
+    await processMerge(main('b.json'), loader).catch(() => {})
+    expect(loaded).toEqual(['b.json', 'c.json'])
+  })
+
+  it('プレビュー: 例外にせず、失敗したマージ元として記録する', async () => {
+    const { loader, main } = graph({ 'b.json': ['c.json'], 'c.json': ['b.json'], 'ok.json': [] })
+    const report = createEmptyReport()
+    await processMerge(main('b.json', 'ok.json'), loader, report)
+    expect(report.items[0].error).toContain('Circular jsonMerge reference: b.json -> c.json -> b.json')
+    expect(report.items[1].error).toBeUndefined() // 循環していない他のマージ元は、そのまま処理する
+  })
+
+  it('同じファイルを別の枝から再利用する (ダイヤモンド) のは、循環ではない', async () => {
+    // main → b, c / b → d / c → d
+    const { loader, main } = graph({ 'b.json': ['d.json'], 'c.json': ['d.json'], 'd.json': [] })
+    const report = createEmptyReport()
+    await expect(processMerge(main('b.json', 'c.json'), loader, report)).resolves.toBeDefined()
+    expect(report.items.map((item) => item.error)).toEqual([undefined, undefined])
+  })
+
+  it('同じ親が同じファイルを、接尾辞を変えて2回取り込むのも、循環ではない', async () => {
+    const { loader } = graph({ 'd.json': [] })
+    const data = makeData({
+      jsonMerge: [
+        { sourceFile: 'd.json', keySuffix: 'one' },
+        { sourceFile: 'd.json', keySuffix: 'two' },
+      ],
+    })
+    const merged = await processMerge(data, loader)
+    expect(merged.events.comments.map((e) => e.key)).toEqual(['cmtdjsonOne', 'cmtdjsonTwo'])
+  })
+
+  it('循環していない多段の参照 (A → B → C) は、これまでどおり取り込める', async () => {
+    const { loader, main } = graph({ 'b.json': ['c.json'], 'c.json': [] })
+    const merged = await processMerge(main('b.json'), loader)
+    expect(merged.events.comments.map((e) => e.key).sort()).toEqual(['cmtbjson', 'cmtcjson'])
   })
 })

@@ -75,7 +75,7 @@ export function useJsonMergeSources() {
   /** プレビュー用のソース読み込み (1回の実行の間は同じファイルを読み直さない) */
   const createLoader = (): SourceLoader => {
     const cache = new Map<string, Promise<OmikujiDataType>>()
-    return (sourceFile) => {
+    const loader: SourceLoader = (sourceFile) => {
       const resolved = resolve(sourceFile)
       if (!resolved) return Promise.reject(new Error(`JSON not found for template: ${sourceFile}`))
       if (main.value && resolved.scope === main.value.scope && resolved.name === main.value.name) {
@@ -85,6 +85,12 @@ export function useJsonMergeSources() {
       if (!cache.has(cacheKey)) cache.set(cacheKey, configApi.loadConfig(resolved.name, resolved.scope))
       return cache.get(cacheKey)!
     }
+    // 循環参照の検出用: 書き方が違っても (ファイル名だけ・フォルダつき)、同じファイルなら同じ値にする
+    loader.identify = (sourceFile) => {
+      const resolved = resolve(sourceFile)
+      return resolved ? `${resolved.scope}:${resolved.name}` : sourceFile
+    }
+    return loader
   }
 
   return { searchScopes, candidates, isLoaded, hasError, refresh, resolve, statusOf, createLoader }

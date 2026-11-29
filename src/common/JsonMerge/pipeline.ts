@@ -9,7 +9,37 @@ import { diagnoseMerge, type MergeDiagnosis } from './diagnose'
 /**
  * ソースファイルの読み込み (ビルドは fs、エディターは API。置き場の探索もここに閉じ込める)
  */
-export type SourceLoader = (sourceFile: string) => Promise<OmikujiDataType>
+export type SourceLoader = {
+  (sourceFile: string): Promise<OmikujiDataType>
+  /**
+   * sourceFile が実際に指すファイルの識別子 (循環参照の検出用)。
+   * 'b.json' と 'sub/b.json' のように書き方が違っても、同じファイルなら同じ値を返す。
+   * 省略時は sourceFile の文字列そのものを使う (書き方の違いまでは見分けられない)
+   */
+  identify?: (sourceFile: string) => string
+}
+
+/**
+ * マージ元の参照が循環している (A → B → A など)。message と chain に、たどった経路を含める
+ * chain: 読み込んだ順のファイル名 (書かれたとおり)。最後が、再び現れたファイル
+ */
+export class JsonMergeCycleError extends Error {
+  constructor(readonly chain: string[]) {
+    super(`Circular jsonMerge reference: ${chain.join(' -> ')}`)
+    this.name = 'JsonMergeCycleError'
+  }
+}
+
+/** 今たどっているマージ元の経路 (循環の検出用)。id は同じファイルかの比較用、label は書かれたとおりの名前 */
+type MergeTrail = readonly { id: string; label: string }[]
+
+const identifySource = (loadSource: SourceLoader, sourceFile: string): string => {
+  try {
+    return loadSource.identify?.(sourceFile) ?? sourceFile
+  } catch {
+    return sourceFile // 識別できないときは文字列で比べる (読み込みの失敗は、loadSource が報告する)
+  }
+}
 
 /** マージ元1件ぶんの結果 (プレビュー用) */
 export interface MergeItemReport {
@@ -44,11 +74,22 @@ export const createEmptyReport = (): MergeReport => ({
  * jsonMerge がある場合にマージ処理を実行 (ビルドとエディターのプレビューで共通)
  * - ビルド: report なし。失敗は例外にする
  * - プレビュー: report を渡すと、失敗したマージ元を記録して続行し、件数・診断も集める
+ * - 循環参照 (A → B → A など) は JsonMergeCycleError にする。同じファイルを別の枝から再利用するのは正当なので、
+ *   検出するのは「今たどっている経路の上に、同じファイルが再び現れたとき」だけ
  */
-export async function processMerge(
+export function processMerge(
   jsonData: OmikujiDataType,
   loadSource: SourceLoader,
   report?: MergeReport
+): Promise<OmikujiDataType> {
+  return mergeWithTrail(jsonData, loadSource, report, [])
+}
+
+async function mergeWithTrail(
+  jsonData: OmikujiDataType,
+  loadSource: SourceLoader,
+  report: MergeReport | undefined,
+  trail: MergeTrail
 ): Promise<OmikujiDataType> {
   // ビルドは生の JSON を読むので、旧形式 (remaps) でも読めるようスキーマを通す
   const mergeItems = JsonMergeSchema.parse(jsonData.jsonMerge)
@@ -62,6 +103,12 @@ export async function processMerge(
   // 各マージアイテムについて、ファイル読み込み→リマップ→接尾辞→再帰マージ→順序付与を実行
   for (const [index, mergeItem] of mergeItems.entries()) {
     try {
+      // 0. 経路の上に同じファイルがあれば循環 (読み込む前に止める)
+      const id = identifySource(loadSource, mergeItem.sourceFile)
+      if (trail.some((visited) => visited.id === id)) {
+        throw new JsonMergeCycleError([...trail.map((visited) => visited.label), mergeItem.sourceFile])
+      }
+
       // 1. ソースファイルを読み込む
       const sourceData = await loadSource(mergeItem.sourceFile)
 
@@ -72,7 +119,10 @@ export async function processMerge(
       const suffixedData = applyKeySuffix(remappedData, mergeItem.keySuffix)
 
       // 4. 再帰的にマージ処理（ソースファイルにもjsonMergeがある場合）
-      const processedSourceData = await processMerge(suffixedData, loadSource)
+      const processedSourceData = await mergeWithTrail(suffixedData, loadSource, undefined, [
+        ...trail,
+        { id, label: mergeItem.sourceFile },
+      ])
 
       // 5. orderに +100 * index を付与して競合を防止
       orderOffset += 100
