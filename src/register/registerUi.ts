@@ -1,44 +1,19 @@
 // src/register/registerUi.ts
 // UI 関係の登録をすべてこのファイルに集約する窓口
-import { registerUi, type UiLoader } from '@/ui/uiRegistry'
 import type { KnownUiKind } from '@/types/OmikujiData'
-import { registerBubbleBubbleComponents } from '@/ui/bot/CommentBubble/components/bubble/register'
-import { registerMessageBoardBubbleComponents } from '@/ui/bot/CommentBubble/components/messageBoard/register'
-import { registerStandardRankingComponents } from '@/ui/game/GameRanking/components/standard/register'
-import { registerStandardKujibikiComponents } from '@/ui/bot/KujibikiPanel/components/standard/register'
-import { registerFortuneKujibikiComponents } from '@/ui/bot/KujibikiPanel/components/fortune/register'
-import { registerSpecialKujibikiComponents } from '@/ui/bot/KujibikiPanel/components/special/register'
+import { registerUiDefinitions, type UiDefinition } from '@/register/defineUi'
+import { characterStageUi } from '@/ui/bot/CharacterStage/definition'
+import { commentBubbleUi } from '@/ui/bot/CommentBubble/definition'
+import { kujibikiPanelUi } from '@/ui/bot/KujibikiPanel/definition'
+import { gameRankingUi } from '@/ui/game/GameRanking/definition'
 
-/** UI 種別本体の登録 */
-const registerUiKinds = () =>
-  registerUi({
-    characterStage: () => import('@/ui/bot/CharacterStage/CharacterStage.vue'),
-    commentBubble: () => import('@/ui/bot/CommentBubble/CommentBubble.vue'),
-    gameRanking: () => import('@/ui/game/GameRanking/GameRanking.vue'),
-    kujibikiPanel: () => import('@/ui/bot/KujibikiPanel/KujibikiPanel.vue'),
-  } satisfies Record<KnownUiKind, UiLoader>)
+/** Public の UI 定義(KnownUiKind の追加漏れは型エラーになる) */
+const knownUiDefinitions = {
+  characterStage: characterStageUi,
+  commentBubble: commentBubbleUi,
+  gameRanking: gameRankingUi,
+  kujibikiPanel: kujibikiPanelUi,
+} satisfies Record<KnownUiKind, UiDefinition>
 
-// CommentBubble
-const registerBubbleComponents = () => {
-  registerBubbleBubbleComponents()
-  registerMessageBoardBubbleComponents()
-}
-
-// GameRanking
-const registerRankingComponents = () => {
-  registerStandardRankingComponents()
-}
-
-// KujibikiPanel
-const registerKujibikiComponents = () => {
-  registerStandardKujibikiComponents()
-  registerFortuneKujibikiComponents()
-  registerSpecialKujibikiComponents()
-}
-
-export const registerAllUi = () => {
-  registerUiKinds()
-  registerBubbleComponents()
-  registerRankingComponents()
-  registerKujibikiComponents()
-}
+/** UI 種別・エディター・アイコン・コンポーネントの登録 */
+export const registerAllUi = () => registerUiDefinitions(Object.values(knownUiDefinitions))
