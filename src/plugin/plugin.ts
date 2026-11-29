@@ -6,6 +6,14 @@ import { postSystemMessage } from '@/sdk/post/PostOneComme'
 import { PLUGIN_KEY, PLUGIN_NAME } from '@/common/AppEnv'
 import { pluginRequest } from '@server/adapters/pluginAdapter'
 import { recordUserComment, resetCommentUsers } from '@server/core/services/userListService'
+import { registerProductRoutesOnce } from '@server/core/productRoutes'
+
+// Product独自のAPIルートを登録する。products/ が無いビルドでは glob が空になり、何も登録しない
+const productRoutes = import.meta.glob<{ registerPrivateServerRoutes: () => void }>(
+  '../../products/server/registerPrivateRoutes.ts',
+  { eager: true }
+)
+registerProductRoutesOnce(Object.values(productRoutes).map((module) => module.registerPrivateServerRoutes))
 
 const plugin: OnePlugin = {
   name: `${PLUGIN_NAME}`,

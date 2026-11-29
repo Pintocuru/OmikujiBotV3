@@ -8,10 +8,15 @@ import { SERVER_ROOT } from './constants'
 import { DEV_API, DIR_NAME } from './core/constants'
 import { seedCommentUsers } from './core/services/userListService'
 import { generateDummyUserStats } from '@/common/MockUser/MockGenerators'
-import { registerPrivateServerRoutes } from '../products/server/registerPrivateRoutes'
+import { registerProductRoutesOnce } from './core/productRoutes'
 
-// Product独自のAPIルートを開発用APIサーバーに追加
-registerPrivateServerRoutes()
+// Product独自のAPIルートを開発用APIサーバーに追加 (products/ が無いときは何もしない)
+try {
+  const productRoutes = await import('../products/server/registerPrivateRoutes')
+  registerProductRoutesOnce([productRoutes.registerPrivateServerRoutes])
+} catch (error) {
+  if ((error as NodeJS.ErrnoException).code !== 'ERR_MODULE_NOT_FOUND') throw error
+}
 
 let server: Server | null = null
 
