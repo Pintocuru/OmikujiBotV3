@@ -2,70 +2,93 @@ English | [日本語](README.ja.md)
 
 # OmikujiBot
 
-OmikujiBot is a project for building an omikuji (fortune-drawing) bot dedicated to the streaming app "OneComme".
-It consists of the "Generator", which runs the bot, and the "Editor", which edits its data.
+OmikujiBot is software for building and providing applications that run in "OneComme", an app for streamers.
+The shared OmikujiBot engine consists of various components, including the Generator, Console, and Plugin, as well as shared features, and each distribution package differs in purpose and functionality. Some packages run on the Generator alone without requiring the Plugin, while others use the Plugin and a server to provide features such as the Console.
 
-## Overview
+## Components
 
-### Generator : the bot itself (`src/generator`)
+### Generator : Display and generation features (`src/generator`)
 
-Loads the configuration data (JSON) created in the Editor, then reacts to comments, draws omikuji, runs games, and displays effects.
+Loads configuration data and processes events such as comments and timers. It runs lotteries and various other processes according to trigger conditions, and generates messages and other content to display on the stream screen. The Generator can be used without the Plugin.
 
-### Editor : the configuration editor (`src/editor`)
+[Details: Generator](docs/architecture/Generator.md)
 
-An editor for creating and editing the Generator's configuration data.
-Omikuji results, probabilities, effects, reactions to comments, and more can be set through a GUI.
+### Editor : Configuration editor (`src/editor`)
 
-### Games : game scripts (`src/games`)
+Creates and edits, through a GUI, the configuration data used by the Generator. You can configure omikuji, events, triggers, characters, UI, and more.
 
-Game scripts executed by the bot. They can handle complex logic and run when a trigger fires.
+[Details: Editor](docs/architecture/Editor.md)
 
-### UI : on-screen UI for streams (`src/ui`)
+### UI : Stream screen UI (`src/ui`)
 
-UI components displayed on the stream screen (such as CommentBubble), categorized by role (`bot/`, `counter/`, `game/`, `user/`).
+Provides UI components displayed on the stream screen, such as comment bubbles, rankings, and counters. They are organized into role-based folders (`bot/`, `counter/`, `game/`, `user/`), and include layouts and configuration screens for each UI.
 
-### Manager : data manager (`src/manager`)
+[Details: UI](docs/architecture/UI.md)
 
-Centrally manages the data used by the Editor.
-Available once the editor plugin is installed.
+### Manager : Data manager (`src/manager`)
 
-### Plugin : editor plugin (`src/plugin`)
+Manages, via the server API, the configuration files and stream data used by the Editor, Generator, and LiveConsole.
 
-An OneComme plugin dedicated to OmikujiBot.
-Required to use the data manager.
-It can also save game results (such as rankings for Suika Generator).
+[Details: Manager](docs/architecture/Manager.md)
 
-### Packages : distribution packages (`packages`)
+### Games : Game scripts (`src/games`)
 
-Products for distribution. Each package selects its UI and layout in `main.ts` and is built with webpack.
-The free edition ships the Generator only; the paid edition ships both the Generator and the Editor.
+Game and tool scripts executed by the Generator. They return steps, ranking messages, and other results of their execution.
+
+[Details: Games](docs/architecture/Games.md)
+
+### Plugin : OneComme plugin (`src/plugin`)
+
+A OneComme plugin dedicated to OmikujiBot. It provides the server API, and handles management of Generator information and user information, integration with the Console, and feature extensions.
+
+[Details: Plugin](docs/architecture/Plugin.md)
+
+### Console : Operation and management environment (`src/console`)
+
+A general-purpose web app for operating and managing user management, viewing Generator information, games, and more from a browser. Using it requires the Plugin and a server.
+
+[Details: Console](docs/architecture/Console.md)
+
+### Server : Server processing (`server`)
+
+Provides API processing shared by the OneComme plugin and the development Express server. During development, it starts the Express API server and the Vite development server.
+
+[Details: Server](docs/architecture/Server.md)
+
+### Packages : Distribution packages (`packages`)
+
+Defines the configuration, entry points, and build targets for each product. It combines the Generator, Editor, Console, and other components according to the product, and builds them with Vite.
+
+[Details: Packages](docs/architecture/Packages.md)
 
 ## Directory Structure
 
-| Directory   | Description                                                   |
-| ----------- | ------------------------------------------------------------- |
-| `src/`      | All source code                                               |
-| `packages/` | Distribution packages (grouped by release period)             |
-| `tools/`    | Development tools such as build and JSON merge                |
-| `docs/`     | Manuals (README) for each product                             |
-| `assets/`   | Character images, sounds, and other image assets              |
-| `server/`   | Development server (Express) and the editor plugin            |
-| `build/`    | Legacy build folder (migrating to `packages/`, to be removed) |
+| Directory    | Contents                                               |
+| ------------ | ------------------------------------------------------ |
+| `src/`       | Application source code                                |
+| `packages/`  | Distribution package definitions and entry points      |
+| `tools/`     | Development tools for building, JSON merging, and more |
+| `docs/`      | User manuals and developer documentation               |
+| `assets/`    | Assets such as character images and sounds             |
+| `server/`    | Shared API processing and the development Express server |
 
 ### Inside `src`
 
-| Directory    | Description                                                       |
-| ------------ | ----------------------------------------------------------------- |
-| `generator/` | The bot itself (stores, event processing, trigger checks)         |
-| `editor/`    | The editor itself                                                 |
-| `engine/`    | Core logic: omikuji drawing, placeholders, posting                |
-| `games/`     | Game scripts                                                      |
-| `ui/`        | On-screen UI for streams (such as CommentBubble)                  |
-| `layout/`    | UI layouts. Each package can have its own dedicated layout        |
-| `plugin/`    | Editor plugin                                                     |
-| `manager/`   | Data manager                                                      |
-| `sdk/`       | Connecting to, subscribing to, and posting to OneComme            |
-| `common/`    | Parts shared by the Generator and the Editor (such as migrations) |
-| `maps/`      | Definition maps corresponding to the types                        |
-| `i18n/`      | Internationalization (Japanese and English)                       |
-| `types/`     | Type definitions                                                  |
+| Directory    | Contents                                                                 |
+| ------------ | ------------------------------------------------------------------------ |
+| `generator/` | BOT initialization, event processing, and state management               |
+| `editor/`    | Configuration editor                                                     |
+| `engine/`    | Processing foundation for omikuji lotteries, step execution, placeholders, and more |
+| `games/`     | Game and tool scripts                                                    |
+| `ui/`        | Stream screen UI, and editing and layouts for each UI                    |
+| `layout/`    | Screen layouts that combine multiple UIs                                 |
+| `plugin/`    | OneComme plugin                                                          |
+| `manager/`   | Data management screens and API client                                   |
+| `console/`   | LiveConsole                                                              |
+| `sdk/`       | Connection to OneComme, comment subscription, and posting                |
+| `common/`    | Processing shared by multiple features                                   |
+| `maps/`      | Definition maps for UI displays, choices, and more                       |
+| `i18n/`      | Internationalization                                                     |
+| `types/`     | Zod schemas and type definitions                                         |
+
+For developer details, see the [architecture documentation](docs/architecture/README.md).
