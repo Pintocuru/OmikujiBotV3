@@ -19,27 +19,26 @@ Generator、Editor、LiveConsoleなどを配布用の製品として組み立て
 
 ここに記載する製品はパッケージ定義が存在するものです。実際にビルドされるかどうかは `packages/index.ts` の配列への登録状態で決まります。
 
-| カテゴリ | key | 製品名 | BOOTH ID | バリエーション | 現在のビルド |
-| --- | --- | --- | --- | --- | --- |
-| common | OmikujiBot | おみくじBOT | なし | 通常（Editor・Console込み、プリセットJSONなし） | 対象 |
-| common | StrawberryChocolate | ストロベリーショコラ | 7733810 | 通常（Editor・Console込み） | 対象外 |
-| 2026-Q4 | GouseiSuika | スイカジェネレーター +カボチャ&クジラ | 5813323 | 通常 / Adv（ともにConsole付き。AdvのみEditor込み） | 対象外 |
-| 2026-Q4 | HondaJanken | じゃんけん HondaJanken | 7383088 | 通常（Editor込み） | 対象外 |
-| 2026-Q4 | LifeHourglass | 命の砂時計 LifeHourglass | 9219010 | 通常 / Adv（AdvのみEditor込み） | 対象 |
-| 2026-Q4 | MaidenOmikuji | 巫女さんのおみくじ | 5471598 | 通常（Editor込み） | 対象外 |
+| カテゴリ | key                 | 製品名                                | BOOTH ID | バリエーション                                     | 現在のビルド |
+| -------- | ------------------- | ------------------------------------- | -------- | -------------------------------------------------- | ------------ |
+| common   | OmikujiBot          | おみくじBOT                           | なし     | 通常（Editor・Console込み、プリセットJSONなし）    | 対象         |
+| common   | StrawberryChocolate | ストロベリーショコラ                  | 7733810  | 通常（Editor・Console込み）                        | 対象外       |
+| 2026-Q4  | GouseiSuika         | スイカジェネレーター +カボチャ&クジラ | 5813323  | 通常 / Adv（ともにConsole付き。AdvのみEditor込み） | 対象外       |
+| 2026-Q4  | HondaJanken         | じゃんけん HondaJanken                | 7383088  | 通常（Editor込み）                                 | 対象外       |
+| 2026-Q4  | LifeHourglass       | 命の砂時計 LifeHourglass              | 9219010  | 通常 / Adv（AdvのみEditor込み）                    | 対象         |
+| 2026-Q4  | MaidenOmikuji       | 巫女さんのおみくじ                    | 5471598  | 通常（Editor込み）                                 | 対象外       |
 
 - `packages/index.ts` では現在、OmikujiBotとLifeHourglassのみを有効にしています。
-- `packages/2026-Q4/LiverBingo/` のように製品フォルダが存在していても、定義がビルド一覧に登録されていなければビルド対象にはなりません。
 - BOOTH ID は各製品の `build.ts` にある `boothId` です。URLは `https://booth.pm/ja/items/<BOOTH ID>` の形式です。
 
 ## エントリーポイント
 
 エントリーポイントやコピー対象ファイルなどのビルド設定は `tools/viteBuild/core/ConfigResolver.ts` が解決します。keyとcategoryはフォルダ名(`packages/<category>/<key>/build.ts`)から決まります。
 
-| ファイル | 用途 |
-| --- | --- |
-| `main.ts` | Generator |
-| `editor.ts` | Editor |
+| ファイル     | 用途        |
+| ------------ | ----------- |
+| `main.ts`    | Generator   |
+| `editor.ts`  | Editor      |
 | `console.ts` | LiveConsole |
 
 EditorやConsoleを含めるかは、各バリエーションの `withEditor` / `withConsole` で指定します。指定されたエントリーポイントだけがビルド設定に含まれます。

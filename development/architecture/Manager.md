@@ -29,7 +29,6 @@ API通信は `src/manager/services/` が担当します。各ドメインのAPI�
 主なサービスは次のとおりです。
 
 - `aiApi.ts`: AI設定・問い合わせ
-- `bingoApi.ts`: ビンゴ
 - `configApi.ts`: 設定ファイル
 - `gameConfigApi.ts`、`gameStateApi.ts`: ゲーム設定・状態
 - `generatorApi.ts`: Generator設定・パッケージ
