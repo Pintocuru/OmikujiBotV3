@@ -36,7 +36,7 @@
   import FontFamilyEditor from './common/FontFamilyEditor.vue'
   import UnusedUiSettingsEditor from './conditions/UnusedUiSettingsEditor.vue'
   import { LucideIconName } from '@/common/LucideIcon/useLucideIcon'
-  import { isFullBuild } from '@/common/buildValidation/fullBuild'
+  import { getRegisteredLayoutKeys } from '@/ui/uiRegistry'
   import { isDev } from '@/common/AppEnv'
 
   type UiEditorSection = {
@@ -49,6 +49,9 @@
 
   // 選択中レイアウトが使う UI のうち、main.ts で登録済みのものだけ表示
   const visibleUiKinds = useVisibleUiKinds()
+
+  // 登録済みレイアウトが2つ以上あるときだけ、レイアウト選択を出す
+  const hasMultipleLayouts = getRegisteredLayoutKeys().length >= 2
 
   // セクション定義(表示順)。タブはここから生成する
   const sections = computed<UiEditorSection[]>(() => [
@@ -66,8 +69,8 @@
       descriptionKey: 'uiSettings.editorSections.common.description',
       component: markRaw(FontFamilyEditor),
     },
-    // フルパッケージ: レイアウト
-    ...(isFullBuild() || isDev
+    // レイアウト選択: 登録済みレイアウトが2つ以上のとき
+    ...(hasMultipleLayouts
       ? [
           {
             section: 'dev',

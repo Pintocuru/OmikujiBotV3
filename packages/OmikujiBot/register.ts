@@ -3,7 +3,6 @@ import type { UiKind } from '@/types/OmikujiData'
 import { registerLayout, registerUi, type UiLoader } from '@/ui/uiRegistry'
 import { registerGameScript } from '@/games/gameScriptRegistry'
 import { registerUiEditor } from '@/editor/ui/uiEditorRegistry'
-import { markFullBuild } from '@/common/buildValidation/fullBuild'
 
 // 各種コンポーネント登録
 import { registerBubbleBubbleComponents } from '@/ui/bot/CommentBubble/components/bubble/register'
@@ -71,9 +70,6 @@ export const registerMain = () => {
     GouseiSuika: () => import('@/games/scripts/game/GouseiSuika/execute'),
     CommentBot: () => import('@/games/scripts/tool/CommentBot/execute'),
   })
-
-  // 「これまでリリースしたもの全部入り」のビルド
-  markFullBuild()
 }
 
 export const registerEditor = () => {

@@ -1,6 +1,5 @@
 // src/register/registerAll.ts
 import { registerAllGameScripts } from '@/register/registerGameScripts'
-import { markFullBuild } from '@/common/buildValidation/fullBuild'
 import { registerAllLayouts } from './registerLayouts'
 import { registerAllUi } from './registerUi'
 import { registerAllUiEditor } from './registerUiEditor'
@@ -11,7 +10,4 @@ export const registerAll = () => {
   registerAllUi()
   registerAllUiEditor()
   registerAllGameScripts()
-
-  // 全部入りの印(レイアウト選択の表示に使う)
-  markFullBuild()
 }
