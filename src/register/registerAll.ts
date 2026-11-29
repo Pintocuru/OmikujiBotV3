@@ -12,6 +12,6 @@ export const registerAll = () => {
   registerAllUiEditor()
   registerAllGameScripts()
 
-  // 全部入りの印(DataPacks のダウンロード、レイアウト選択の表示に使う)
+  // 全部入りの印(レイアウト選択の表示に使う)
   markFullBuild()
 }

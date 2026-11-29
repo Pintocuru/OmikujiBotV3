@@ -49,7 +49,7 @@ export const useImportManager = () => {
 
       return { success: true, data: validatedData }
     } catch (error) {
-      const message = error instanceof Error ? error.message : i18n.global.t('dataPacks.loadError.unknown')
+      const message = error instanceof Error ? error.message : i18n.global.t('importManager.unknownError')
       return { success: false, error: message }
     } finally {
       isLoading.value = false
@@ -94,7 +94,6 @@ export const useImportManager = () => {
    */
   const updateCategoryConfig = (category: DataCategoryType, config: Partial<CategoryImportConfig>) => {
     if (!previewData.value?.recordCategories[category]) return
-
     previewData.value.recordCategories[category] = {
       ...previewData.value.recordCategories[category],
       ...config,

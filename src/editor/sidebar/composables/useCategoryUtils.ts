@@ -16,8 +16,6 @@ import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
 import { categoryContentMap, type CategoryContentDef } from '@/editor/maps/category/CategoryContentMap'
 import { useGetAssetData } from '@/editor/stores/useGetAssetData'
 import { useGetEventData } from '@/editor/stores/useGetEventData'
-import { isFullBuild } from '@/common/buildValidation/fullBuild'
-import { templateList } from '@/editor/constants'
 
 export const useCategoryUtils = () => {
   const omikujiStore = useOmikujiStore()
@@ -29,7 +27,6 @@ export const useCategoryUtils = () => {
    * ナビゲーションのアイテム数バッジ表示
    */
   const getCategoryItemCount = (category: CategoryType): number => {
-    if (category === 'dataPacks') return templateList.length
     if (category === 'appInfo' || category === 'ui' || category === 'orphans' || category === 'cooldown') return 0
     if (category === 'jsonMerge') return data.value.jsonMerge.length
     // 残りは Event か Asset のどちらか
@@ -44,9 +41,6 @@ export const useCategoryUtils = () => {
 
     // 開発者のみの機能
     if (!isDev) excludeKeys.push('jsonMerge')
-
-    // 全部入りでないビルドでは、DataPacks(パッケージのダウンロード)を出さない
-    if (!isFullBuild()) excludeKeys.push('dataPacks')
 
     return Object.fromEntries(
       Object.entries(categoryContentMap).filter(([key]) => !excludeKeys.includes(key as CategoryType))
@@ -75,7 +69,7 @@ export const useCategoryUtils = () => {
     const groups: CategoryGroup<SettingsCategoryType>[] = [
       { id: 'ui', keys: pick(['ui']) as SettingsCategoryType[] },
       { id: 'check', keys: pick(['orphans', 'cooldown']) as SettingsCategoryType[] }, // 全体を見渡して整えるページ
-      { id: 'other', keys: pick(['jsonMerge', 'dataPacks', 'appInfo']) as SettingsCategoryType[] }, // 表示順は categoryContentMap に従う
+      { id: 'other', keys: pick(['jsonMerge', 'appInfo']) as SettingsCategoryType[] }, // 表示順は categoryContentMap に従う
     ]
     return groups.filter((group) => group.keys.length > 0)
   })

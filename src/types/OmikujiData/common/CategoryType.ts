@@ -8,7 +8,7 @@ import type { EventCategoryType } from '@/types/OmikujiData/events'
 /**
  * settingsCategory
  */
-export const settingsCategoryLabel = ['jsonMerge', 'ui', 'dataPacks', 'orphans', 'cooldown', 'appInfo'] as const
+export const settingsCategoryLabel = ['jsonMerge', 'ui', 'orphans', 'cooldown', 'appInfo'] as const
 export type SettingsCategoryType = (typeof settingsCategoryLabel)[number]
 
 /**
