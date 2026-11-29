@@ -355,6 +355,34 @@ if (!used) return []
 
 現時点では修正していない。
 
+
+### CR-009: AI のエラー診断ログで API キーをマスクできない場合がある
+
+<badge color="warning">Medium</badge> <badge color="success">確認済み</badge>
+
+**対象ファイル**
+
+- `server/core/services/aiService.ts`
+
+**確認した内容**
+
+API エラー時のログでは、`errorDetails(response.data)` と `safeErrorBody(response.data)` の両方を出力している。
+
+- `errorDetails()` は provider のエラーメッセージを最大 1000 文字、そのまま返す。API キーを含むエラーメッセージが返った場合、ここからキーがログに出る可能性がある。
+- `safeErrorBody()` は Bearer 形式の文字列をマスクする意図だが、正規表現が `\\s` ではなく `\\\\s` になっており、通常の空白を含む `Bearer <token>` に一致しないことを確認した。
+
+**影響**
+
+認証エラーなどで provider の応答本文にキーが含まれた場合、診断ログから API キーが漏れる可能性がある。ファイル冒頭および `server/core/constants.ts` には、API キーをログに出さない方針が明記されている。
+
+**対応案**
+
+- `errorDetails()` の message も、必ずマスク処理を通してからログに出す。
+- Bearer / API key のマスキングを専用関数に集約し、テストで実際の文字列を使って確認する。
+- 必要なら、エラー message 自体をログに出さず code / status のみに限定する。
+
+現時点では修正していない。
+
 ## 4. 今回の確認範囲と次の作業
 
 今回確認したのはリポジトリ構成、分離方式、直近の履歴、パッケージビルドの入口、登録経路、型定義と Engine の接続部分まで。
