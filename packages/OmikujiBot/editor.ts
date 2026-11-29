@@ -1,11 +1,16 @@
 // packages/OmikujiBot/editor.ts
 import EditorApp from '@/editor/App.vue'
 import { createAppNotOneSDK } from '@/common/EntryCore/editorCore'
-import { registerMain, registerEditor } from './register'
+import { registerMain } from './register'
+import { registerUiEditors } from '@/register/defineUi'
+import { characterStageUi } from '@/ui/bot/CharacterStage/definition'
+import { commentBubbleUi } from '@/ui/bot/CommentBubble/definition'
+import { kujibikiPanelUi } from '@/ui/bot/KujibikiPanel/definition'
+import { gameRankingUi } from '@/ui/game/GameRanking/definition'
 import '@assets/styles/DaisyUi.css'
 
 registerMain()
-registerEditor()
+registerUiEditors([characterStageUi, commentBubbleUi, gameRankingUi, kujibikiPanelUi])
 
 window.OmikujiBot = window.OmikujiBot ?? {}
 window.OmikujiBot.mountEditor = () => {
