@@ -7,7 +7,7 @@ Generatorが使用する設定データをGUIで作成・編集するアプリ�
 ## 起動と画面構成
 
 - 開発用エントリーポイント: `src/main.ts`
-- パッケージのエントリーポイント: `packages/common/OmikujiBot/editor.ts`
+- パッケージのエントリーポイント: `packages/OmikujiBot/editor.ts`
 - アプリの切り替えを含むルート: `src/editor/App.vue`
 - エディター画面: `src/editor/EditorApp.vue`
 - データの中心Store: `src/editor/stores/useOmikujiStore.ts`
@@ -15,7 +15,7 @@ Generatorが使用する設定データをGUIで作成・編集するアプリ�
 
 開発用の `src/main.ts` は `registerAll()` で全機能を登録してから、`createAppNotOneSDK()` で `App.vue` を起動します。
 
-パッケージ用の `packages/common/OmikujiBot/editor.ts` は、`registerMain()` と `registerEditor()` を実行して必要な機能を登録します。その後、`window.OmikujiBot.mountEditor` を公開し、呼び出し時に `createAppNotOneSDK()` でEditorを起動します。
+パッケージ用の `packages/OmikujiBot/editor.ts` は、`registerMain()` と `registerEditor()` を実行して必要な機能を登録します。その後、`window.OmikujiBot.mountEditor` を公開し、呼び出し時に `createAppNotOneSDK()` でEditorを起動します。
 
 ルートの `App.vue` はEditor画面とGenerator表示を切り替えます。Generator表示は初回表示時に遅延ロードされます。実際の編集画面は `EditorApp.vue` で、ナビゲーションに応じてトップページや各編集画面を表示します。
 
@@ -31,6 +31,6 @@ Generatorが使用する設定データをGUIで作成・編集するアプリ�
 
 UIごとの編集画面・プレビュー・スロット編集画面は、各UIの `definition.ts` の `editor` に書き、`registerUiDefinitions` が `registerUiEditor` へ登録します。本体のUIは `src/register/registerUi.ts` の `Record<KnownUiKind, UiDefinition>` で、UI種別ごとの登録漏れを型で検出します。詳しくは [登録の仕組み](./Registration.md) を参照してください。
 
-パッケージ用の登録は `packages/common/OmikujiBot/register.ts` の `registerEditor()` が担当し、配布対象のUIに必要な編集機能だけを登録します。
+パッケージ用の登録は `packages/OmikujiBot/register.ts` の `registerEditor()` が担当し、配布対象のUIに必要な編集機能だけを登録します。
 
 関連: [Generator](./Generator.md)、[UI](./UI.md)、[Manager](./Manager.md)
