@@ -319,6 +319,42 @@ if (fs.existsSync(directPath)) {
 
 現時点では修正していない。
 
+
+### CR-008: 未知のレイアウトを、全 UI 設定が未使用として扱ってしまう
+
+<badge color="danger">High</badge> <badge color="success">確認済み</badge>
+
+**対象ファイル**
+
+- `src/common/UnusedUiSettings.ts`
+- `src/ui/uiLayoutMap.ts`
+- `tools/JsonMerge/JsonMergeProcessor.ts`
+
+**確認した内容**
+
+`findUnusedUiKinds()` には「未知のレイアウトでは何も消さない」というコメントがあるが、実装は次のとおり。
+
+```ts
+const used = uiLayoutMap[ui.layout] ?? []
+if (!used) return []
+```
+
+未知のレイアウトでは `used` が空配列になる。JavaScript では空配列は truthy のため、`if (!used)` には入らず、その後の判定で設定済み UI がすべて未使用扱いになる。
+
+`UiLayoutSchema` は `z.string()` であり、未知のレイアウトキーを許容している。また、`registerUiLayoutMap()` で拡張する設計にもなっている。
+
+**影響**
+
+この関数は Editor の `UnusedUiSettingsEditor.vue` と、ビルド時の `pruneUnusedUiSettings()` の両方から使われる。
+
+そのため、現在のビルドに登録されていないレイアウトを含むデータでは、Editor 上で全 UI 設定が削除候補として表示され、ビルド時には UI 設定が自動的に削除される可能性がある。
+
+**対応案**
+
+空配列を既定値にせず、レイアウトキーの存在を先に判定する。マップに存在しない場合は、コメントどおり空配列を返して何も削除しない。
+
+現時点では修正していない。
+
 ## 4. 今回の確認範囲と次の作業
 
 今回確認したのはリポジトリ構成、分離方式、直近の履歴、パッケージビルドの入口、登録経路、型定義と Engine の接続部分まで。
