@@ -1,4 +1,4 @@
-// packages/2026-Q4/GouseiSuika/console.ts
+// packages/GouseiSuika/console.ts
 import LiveConsole from '@/console/App.vue'
 import { createBaseApp } from '@/common/EntryCore/core'
 import { registerConsoleView } from '@/console/consoleRegistry'

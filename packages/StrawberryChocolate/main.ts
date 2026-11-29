@@ -1,4 +1,4 @@
-// packages/common/StrawberryChocolate/main.ts
+// packages/StrawberryChocolate/main.ts
 import App from '@/generator/App.vue'
 import { createAppOneSDK } from '@/common/EntryCore/core'
 import { registerCommentBubble } from '@packages/_shared/commentBubble'

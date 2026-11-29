@@ -1,4 +1,4 @@
-// packages/common/OmikujiBot/build.ts
+// packages/OmikujiBot/build.ts
 import { definePackage } from '@tools/viteBuild'
 import { PackageProject, PackageVariant } from '@tools/types'
 

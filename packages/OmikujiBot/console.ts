@@ -1,4 +1,4 @@
-// packages/common/OmikujiBot/console.ts
+// packages/OmikujiBot/console.ts
 import LiveConsole from '@/console/App.vue'
 import { createBaseApp } from '@/common/EntryCore/core'
 import { registerConsoleView } from '@/console/consoleRegistry'

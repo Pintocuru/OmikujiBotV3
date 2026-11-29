@@ -1,4 +1,4 @@
-// packages/common/OmikujiBot/main.ts
+// packages/OmikujiBot/main.ts
 import App from '@/generator/App.vue'
 import { createAppOneSDK } from '@/common/EntryCore/core'
 import { registerMain } from './register'

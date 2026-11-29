@@ -1,4 +1,4 @@
-// packages/common/OmikujiBot/register.ts
+// packages/OmikujiBot/register.ts
 import type { UiKind } from '@/types/OmikujiData'
 import { registerLayout, registerUi, type UiLoader } from '@/ui/uiRegistry'
 import { registerGameScript } from '@/games/gameScriptRegistry'

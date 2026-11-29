@@ -1,4 +1,4 @@
-// packages/common/OmikujiBot/editor.ts
+// packages/OmikujiBot/editor.ts
 import EditorApp from '@/editor/App.vue'
 import { createAppNotOneSDK } from '@/common/EntryCore/editorCore'
 import { registerMain, registerEditor } from './register'
