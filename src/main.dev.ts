@@ -1,4 +1,4 @@
 // src/main.dev.ts
-import '@packages/common/StrawberryChocolate/editor'
+import '@packages/StrawberryChocolate/editor'
 
 window.OmikujiBot!.mountEditor!()
