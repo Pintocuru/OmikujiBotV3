@@ -7,7 +7,7 @@ interface AssetResolverOptions {
   publicPrefix: '/images/' | '/sounds/'
   roots: string[]
   intermediateFolders: string[]
-  discoverPackageImages?: boolean
+  discoverPackageAssets?: 'images' | 'sounds'
 }
 
 function isIntermediateFolder(name: string, configured: string[]): boolean {
@@ -17,13 +17,13 @@ function isIntermediateFolder(name: string, configured: string[]): boolean {
 function getRoots(projectRoot: string, options: AssetResolverOptions): string[] {
   const roots = options.roots.map((root) => path.resolve(projectRoot, root))
 
-  if (options.discoverPackageImages) {
+  if (options.discoverPackageAssets) {
     const packagesDir = path.resolve(projectRoot, 'packages')
     if (fs.existsSync(packagesDir)) {
       for (const entry of fs.readdirSync(packagesDir, { withFileTypes: true })) {
         if (!entry.isDirectory()) continue
-        const imagesDir = path.resolve(packagesDir, entry.name, 'images')
-        if (fs.existsSync(imagesDir) && fs.statSync(imagesDir).isDirectory()) roots.push(imagesDir)
+        const assetDir = path.resolve(packagesDir, entry.name, options.discoverPackageAssets)
+        if (fs.existsSync(assetDir) && fs.statSync(assetDir).isDirectory()) roots.push(assetDir)
       }
     }
   }
@@ -99,14 +99,14 @@ export function imageAssetsPlugin(projectRoot: string): Plugin {
     publicPrefix: '/images/',
     roots: [],
     intermediateFolders: ['common', 'wip'],
-    discoverPackageImages: true,
+    discoverPackageAssets: 'images',
   })
 }
 
 export function soundAssetsPlugin(projectRoot: string): Plugin {
   return assetResolverPlugin(projectRoot, {
     publicPrefix: '/sounds/',
-    roots: ['packages/OmikujiBot/sounds'],
-    intermediateFolders: ['core', 'wip'],
+    roots: [],
+    intermediateFolders: ['core', 'wip'],\n    discoverPackageAssets: 'sounds',
   })
 }
