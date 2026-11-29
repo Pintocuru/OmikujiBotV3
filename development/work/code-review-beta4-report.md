@@ -251,6 +251,74 @@ AI に渡した文章が、開発時だけでなくプラグイン実行時の�
 - APIレスポンス形式は、Plugin Adapter と Express Adapter の両方が `{ code, response: JSON文字列 }` を返し、Manager 側の `normalizeApiResponse` と整合している。
 - OBS側のユーザー得点書き込み禁止は、依存関係チェック `ui-no-user-stats-api` とコード上のコメントの両方で扱われている。GameRanking のログ保存は `gameStateApi` 経由で、得点更新APIとは分離されている。
 
+
+### CR-006: JSON マージ元のパスにディレクトリ外への参照を許している
+
+<badge color="danger">High</badge> <badge color="success">コード上の経路を確認</badge>
+
+**対象ファイル**
+
+- `src/types/OmikujiData/common/JsonMergeType.ts`
+- `tools/viteBuild/projectFactory/findJsonPath.ts`
+- `tools/JsonMerge/fileLoader.ts`
+
+**確認した内容**
+
+`JsonMergeItemSchema` の `sourceFile` は単なる `z.string()` で、相対パスの `..` などを拒否していない。
+
+ビルド時の `findJsonPath()` は、まず次の形でパスを結合し、存在すればそのまま採用する。
+
+```ts
+const directPath = path.join(presetsRoot, templateName)
+if (fs.existsSync(directPath)) {
+  return path.relative(presetsRoot, directPath).replace(/\\/g, '/')
+}
+```
+
+このため、`sourceFile` に `../` を含めてプリセット置き場の外に出るパスを指定し、対象ファイルが存在すれば、置き場外のファイルが読み込み対象になり得る。`loadSourceFile()` は返された相対パスを `path.resolve(jsonPathRoot, sourceFile)` で解決して読み込むため、読み込み先がプリセット置き場内に限定されていない。
+
+一方、エディター側の `resolveSource()` は取得済みファイル一覧から名前を解決するため、通常の選択 UI では置き場外のパスを選べない。ビルド側とエディター側で許可範囲が一致していない。
+
+**影響**
+
+第三者から入手した JSON をビルドする場合などに、細工された `jsonMerge.sourceFile` によって、プリセット置き場外の JSON ファイルを読み込ませる余地がある。読み込んだデータがマージされるため、意図せずローカルデータを配布物へ含める危険がある。
+
+実際にどのファイルを読み込めるかは、実行ユーザーの権限とファイル内容に依存する。
+
+**対応案**
+
+- `sourceFile` をプリセット置き場内の相対パスに限定する。
+- 解決後の絶対パスが許可された root 配下にあることを、`path.relative` 等で検証する。
+- ビルド側とエディター側で同じパス解決ルールを共有する。
+
+現時点では修正していない。
+
+### CR-007: JSON マージの再帰処理に循環参照の検出がない
+
+<badge color="warning">Medium</badge> <badge color="success">確認済み</badge>
+
+**対象ファイル**
+
+- `src/common/JsonMerge/pipeline.ts`
+- `src/editor/apps/JsonMerge/useJsonMergeSources.ts`
+- `tools/JsonMerge/fileLoader.ts`
+
+**確認した内容**
+
+`processMerge()` は、マージ元データにも `jsonMerge` がある場合、同じ `processMerge()` を再帰呼び出しする。しかし、現在の処理経路に読み込み済みファイルの追跡や循環検出はない。
+
+エディター側の `useJsonMergeSources` は、現在編集中のメインファイルを直接選ぶことは防ぐが、A → B → C → B のような複数ファイルを経由する循環は検出しない。ビルド側の `createFsSourceLoader` にも循環検出はない。
+
+**影響**
+
+マージ元同士が相互参照する設定では、再帰処理が終了せず、プレビューやパッケージビルドが完了しない可能性がある。
+
+**対応案**
+
+再帰呼び出しに現在の読み込み経路（または訪問済みファイル集合）を渡し、同じファイルが経路上に再登場した時点で、循環経路を示すエラーにする。単純なグローバル visited では、同じソースを別の枝から再利用する正当なケースまで拒否するため、再帰経路単位の検出が適切。
+
+現時点では修正していない。
+
 ## 4. 今回の確認範囲と次の作業
 
 今回確認したのはリポジトリ構成、分離方式、直近の履歴、パッケージビルドの入口、登録経路、型定義と Engine の接続部分まで。
