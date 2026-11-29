@@ -416,6 +416,32 @@ API エラー時のログでは、`errorDetails(response.data)` と `safeErrorBo
 
 現時点では修正していない。
 
+
+### CR-011: コメント枠の作成失敗後も、その枠 ID で投稿を続ける
+
+<badge color="warning">Medium</badge> <badge color="success">確認済み</badge>
+
+**対象ファイル**
+
+- `src/engine/PostOmikuji/PostOmikujiService.ts`
+- `src/sdk/service/ServiceAPI.ts`
+
+**確認した内容**
+
+`PostOmikujiService.resolveFrameId()` は、指定された `frameId` が既存サービスにない場合、`createService()` を呼び出してから、そのまま `frameId` を返す。
+
+しかし `ServiceAPI.createService()` は、入力検証や API 呼び出しに失敗した場合、例外ではなく `null` を返す。呼び出し側の `PostOmikujiService.createService()` は戻り値を確認せず、失敗しても `resolveFrameId()` に失敗を伝えない。
+
+**影響**
+
+枠の作成に失敗した場合でも、存在しない可能性のある `frameId` を使ってコメント投稿を試みる。結果として投稿失敗の追加通知が発生し、ユーザーが設定したコメント表示が機能しない可能性がある。
+
+**対応案**
+
+サービス作成結果を呼び出し元へ返し、作成失敗時は `null` を返すなど、投稿へ進まない経路を明示する。音声投稿へフォールバックするかどうかは、現在の仕様に合わせて判断する。
+
+現時点では修正していない。
+
 ## 4. 今回の確認範囲と次の作業
 
 今回確認したのはリポジトリ構成、分離方式、直近の履歴、パッケージビルドの入口、登録経路、型定義と Engine の接続部分まで。
