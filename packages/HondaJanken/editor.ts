@@ -1,4 +1,4 @@
-// products/packages/2026-Q4/HondaJanken/editor.ts
+// packages/HondaJanken/editor.ts
 import EditorApp from '@/editor/App.vue'
 import { createAppNotOneSDK } from '@/common/EntryCore/editorCore'
 import { registerCommentBubble } from '@packages/_shared/commentBubble'

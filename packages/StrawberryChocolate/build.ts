@@ -1,4 +1,4 @@
-// packages/common/StrawberryChocolate/build.ts
+// packages/StrawberryChocolate/build.ts
 import { definePackage } from '@tools/viteBuild'
 import { PackageProject, PackageVariant } from '@tools/types'
 

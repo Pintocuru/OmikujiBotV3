@@ -1,4 +1,4 @@
-// packages/2026-Q4/GouseiSuika/build.ts
+// packages/GouseiSuika/build.ts
 import { definePackage } from '@tools/viteBuild'
 import { PackageProject, PackageVariant } from '@tools/types'
 

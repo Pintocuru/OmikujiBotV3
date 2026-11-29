@@ -1,4 +1,4 @@
-// packages/common/StrawberryChocolate/editor.ts
+// packages/StrawberryChocolate/editor.ts
 // 有料版のエディター用アクセスポイント。ジェネレーター(main.ts)と同じ UI の絞り方をする
 import EditorApp from '@/editor/App.vue'
 import { createAppNotOneSDK } from '@/common/EntryCore/editorCore'

@@ -1,4 +1,4 @@
-// packages/2026-Q4/GouseiSuika/main.ts
+// packages/GouseiSuika/main.ts
 import App from '@/generator/App.vue'
 import { createAppOneSDK } from '@/common/EntryCore/core'
 import { definePackage } from '@/register/definePackage'

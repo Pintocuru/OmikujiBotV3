@@ -1,4 +1,4 @@
-// packages/2026-Q4/GouseiSuika/editor.ts
+// packages/GouseiSuika/editor.ts
 import EditorApp from '@/editor/App.vue'
 import { createAppNotOneSDK } from '@/common/EntryCore/editorCore'
 import { definePackage } from '@/register/definePackage'
