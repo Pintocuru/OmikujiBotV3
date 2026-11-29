@@ -1,4 +1,4 @@
-// tools/JsonMerge/KeySuffix.ts
+// src/common/JsonMerge/keySuffix.ts
 import { OmikujiDataType, eventCategory } from '@/types/OmikujiData'
 
 /**

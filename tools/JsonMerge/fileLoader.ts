@@ -2,6 +2,8 @@
 import fs from 'fs'
 import path from 'path'
 import { OmikujiDataType } from '@/types/OmikujiData'
+import type { SourceLoader } from '@/common/JsonMerge/pipeline'
+import { findJsonPathInRoots } from '../viteBuild/projectFactory/findJsonPath'
 
 /**
  * ソースファイルをファイルシステムから読み込み、パースする
@@ -16,5 +18,15 @@ export function loadSourceFile(sourceFile: string, jsonPathRoot: string): Omikuj
     return jsonData
   } catch (error) {
     throw new Error(`Failed to load source file: ${filePath}. Error: ${error}`)
+  }
+}
+
+/**
+ * ビルド用のソース読み込み。jsonSearchRoots の順 (Product → 本家) で探す
+ */
+export function createFsSourceLoader(jsonSearchRoots: string[]): SourceLoader {
+  return async (sourceFile) => {
+    const { root, relativePath } = findJsonPathInRoots(jsonSearchRoots, sourceFile)
+    return loadSourceFile(relativePath, root)
   }
 }
