@@ -383,6 +383,39 @@ API エラー時のログでは、`errorDetails(response.data)` と `safeErrorBo
 
 現時点では修正していない。
 
+
+### CR-010: 変数式のコメント除去が文字列リテラル内にも適用される
+
+<badge color="warning">Medium</badge> <badge color="success">コード上の挙動を確認</badge>
+
+**対象ファイル**
+
+- `src/engine/VariablePlaceholder/VariableProcessor.ts`
+- `src/engine/VariablePlaceholder/ExpressionEngine.ts`
+
+**確認した内容**
+
+`VariablePlaceholderProcessor.preprocess()` は、式を評価する前に次の正規表現でコメントを削除する。
+
+```ts
+.replace(/\/\*[\s\S]*?\*\//g, '')
+.replace(/\/\/.*$/gm, '')
+```
+
+この処理は引用符の状態を考慮しないため、文字列リテラル内の `//` や `/* ... */` もコメントとして削除する。
+
+一方、`ExpressionEngine` は文字列代入をサポートしており、テストでも `b = 'x'` の評価を確認している。
+
+**影響**
+
+例えば `url = 'https://example.com'` のような式は、コメント除去時に `//example.com'` 以降が削除され、文字列が壊れて評価エラーになる。文字列中に `/*` が含まれる場合も同様。
+
+**対応案**
+
+コメント除去を引用符の状態を追跡する処理に変更し、文字列リテラル内の文字は保持する。文字列のエスケープにも対応する必要がある。
+
+現時点では修正していない。
+
 ## 4. 今回の確認範囲と次の作業
 
 今回確認したのはリポジトリ構成、分離方式、直近の履歴、パッケージビルドの入口、登録経路、型定義と Engine の接続部分まで。
