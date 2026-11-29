@@ -483,6 +483,97 @@ API エラー時のログでは、`errorDetails(response.data)` と `safeErrorBo
 - `src/ui/comment/index.ts` は空に近い作成中ファイルで、本家内からの参照がない。
 - `createAppOneSDK`、`getUiComponent`、`uiLayouts` など、本家内では参照を確認できない公開関数・定数がある。ただし Product 側からの利用可能性があるため、今回の対象外リポジトリを確認せずに削除対象とはしない。
 
+
+### CR-013: キャラクターキー変更時に CommentBubble の常時表示キャラクターを更新しない
+
+<badge color="warning">Medium</badge> <badge color="success">確認済み</badge>
+
+**対象ファイル**
+
+- `src/editor/helpers/KeyEditor/keyUpdateReferences.ts`
+- `src/types/ui/bot/CommentBubbleSchema.ts`
+- `src/ui/bot/CommentBubble/editor/CommentBubbleEditor.vue`
+
+**確認した内容**
+
+キャラクターキーの変更戦略 `updateCharacterReferences()` は、シナリオ内の `message` / `gameScript` ステップの `characterKey` だけを更新する。
+
+一方、CommentBubble の設定には `ui.settings.commentBubble.persistentCharacter` があり、常時表示キャラクターのキーを保持している。CommentBubble Editor から選択・保存でき、表示側もこのキーを参照する。
+
+しかし、キャラクターキー変更時にこの設定は更新されない。また、KeyEditor の `getCharacterUsage()` もシナリオ内の参照だけを調べているため、常時表示キャラクターとして使われていることを表示しない。
+
+**影響**
+
+常時表示キャラクターのキーを変更すると、CommentBubble の設定には旧キーが残る。表示側で該当キャラクターを解決できなくなり、常時表示が消える可能性がある。
+
+**対応案**
+
+キャラクターキー変更時に `ui.settings.commentBubble.persistentCharacter` も更新する。KeyEditor の使用箇所表示にも、この参照を含める。
+
+現時点では修正していない。
+
+### CR-014: プレースホルダーキー変更時に一部の式・クエリ内の参照を更新しない
+
+<badge color="warning">Medium</badge> <badge color="success">確認済み</badge>
+
+**対象ファイル**
+
+- `src/editor/helpers/KeyEditor/keyUpdateReferences.ts`
+- `src/editor/helpers/referenceGraph/useReferenceGraph.ts`
+- `src/types/OmikujiData/assets/ScenarioStepSchema.ts`
+- `src/types/OmikujiData/assets/OmikujiItemSchema.ts`
+- `src/types/OmikujiData/events/EventSchema.ts`
+
+**確認した内容**
+
+`updatePlaceholderReferences()` が置換するのは、プレースホルダー自身の `values` と、シナリオの `message` / `variable` ステップの `message` だけ。
+
+しかし、参照グラフ側のコメントでは、プレースホルダーが使われる場所として、少なくとも次を挙げている。
+
+- おみくじ制御アイテムの `variable`
+- `gameScript` ステップの `queryString`
+- イベントの条件式（タイマーの `expression` など）
+
+これらは `updatePlaceholderReferences()` の置換対象に含まれていない。
+
+**影響**
+
+プレースホルダーキーを変更すると、一部の式・クエリには旧キーが残り、評価時に新しいキーの値を参照できなくなる。KeyEditor 上ではキー変更が成功したように見えるため、後から原因を特定しにくい。
+
+**対応案**
+
+プレースホルダー参照の更新対象を、参照グラフが認識している実際の利用箇所と一致させる。文字列全体の置換ではなく、式・クエリの構文上安全な方法で置換する必要がある。
+
+現時点では修正していない。
+
+### CR-015: Generator の初期化完了前に新着コメントのイベント処理を開始する
+
+<badge color="warning">Medium</badge> <badge color="success">コード上の経路を確認</badge>
+
+**対象ファイル**
+
+- `src/generator/composables/useAppInitializer.ts`
+- `src/sdk/subscribe/OmikenComment/GetOmikenComments.ts`
+- `src/generator/scripts/EventProcess/CommentProcessor.ts`
+
+**確認した内容**
+
+`useAppInitializer.initialize()` は、先に `GetOmikenComments()` を開始し、そのコールバック内で初回履歴以外のコメントを受け取ると、すぐに `commentProcessor.respondToComments()` を呼び出す。
+
+一方、サーバーから Generator 設定を読み込む `syncWithServer()` は、`GetOmikenComments()` が接続成功を返した後に実行される。コメントコールバック側には `appStore.status === 'ready'` などの初期化完了チェックや、処理を保留するキューがない。
+
+そのため、OneSDK 接続後から `syncWithServer()` 完了までの間に新着コメントが届くと、サーバー設定が反映される前のデータでイベント処理される。
+
+**影響**
+
+サーバー側の設定を使う環境で、初期化中に届いたコメントは、旧データまたは初期データで判定される可能性がある。該当コメントのイベントが発火しない、または意図しない設定で実行される可能性がある。
+
+**対応案**
+
+初期化完了までは新着コメントを保留し、サーバー設定の読み込みと状態同期が完了してから順に処理する。初回履歴の除外・コメント応答期限の判定は維持する。
+
+現時点では修正していない。
+
 ## 4. 今回の確認範囲と次の作業
 
 ここまでに確認した範囲:
