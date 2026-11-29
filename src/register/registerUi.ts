@@ -1,7 +1,7 @@
 // src/register/registerUi.ts
 // UI 関係の登録をすべてこのファイルに集約する窓口
 import { registerUi, type UiLoader } from '@/ui/uiRegistry'
-import type { UiKind } from '@/types/OmikujiData'
+import type { KnownUiKind } from '@/types/OmikujiData'
 import { registerBubbleBubbleComponents } from '@/ui/bot/CommentBubble/components/bubble/register'
 import { registerMessageBoardBubbleComponents } from '@/ui/bot/CommentBubble/components/messageBoard/register'
 import { registerStandardRankingComponents } from '@/ui/game/GameRanking/components/standard/register'
@@ -16,7 +16,7 @@ const registerUiKinds = () =>
     commentBubble: () => import('@/ui/bot/CommentBubble/CommentBubble.vue'),
     gameRanking: () => import('@/ui/game/GameRanking/GameRanking.vue'),
     kujibikiPanel: () => import('@/ui/bot/KujibikiPanel/KujibikiPanel.vue'),
-  } satisfies Partial<Record<UiKind, UiLoader>>)
+  } satisfies Record<KnownUiKind, UiLoader>)
 
 // CommentBubble
 const registerBubbleComponents = () => {
