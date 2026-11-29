@@ -6,14 +6,7 @@ import StrawberryChocolate from './common/StrawberryChocolate/build'
 import GouseiSuika from './2026-Q4/GouseiSuika/build'
 
 export default [
-  /**
-   * common
-   */
   OmikujiBot, // コアプロジェクト
-   StrawberryChocolate, // ショコラ
-
-  /**
-   * 2026-Q4
-   */
-   GouseiSuika, // スイカジェネレーター
+  // StrawberryChocolate, // ショコラ
+  // GouseiSuika, // スイカジェネレーター
 ]
