@@ -1,10 +1,7 @@
 // src/register/registerGameScripts.ts
-import { registerGameScript, type GameScriptLoader } from '@/games/gameScriptRegistry'
-import type { GameScriptKey } from '@/types/OmikujiData'
+import { registerGameScriptDefinitions } from '@/register/defineGameScript'
+import { gouseiSuikaGame } from '@/games/scripts/game/GouseiSuika/definition'
+import { commentBotGame } from '@/games/scripts/tool/CommentBot/definition'
 
-// GameScript
-export const registerAllGameScripts = () =>
-  registerGameScript({
-    GouseiSuika: () => import('@/games/scripts/game/GouseiSuika/execute'),
-    CommentBot: () => import('@/games/scripts/tool/CommentBot/execute'),
-  } satisfies Partial<Record<GameScriptKey, GameScriptLoader>>)
+/** ゲームスクリプトの登録(loader・meta・アイコン・リンクを定義から一括で登録する) */
+export const registerAllGameScripts = () => registerGameScriptDefinitions([gouseiSuikaGame, commentBotGame])

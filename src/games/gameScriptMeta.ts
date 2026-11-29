@@ -1,13 +1,9 @@
 // src/games/gameScriptMeta.ts
 import type { GameScriptKey } from '@/types/OmikujiData'
 import type { GameScriptMeta } from '@/games/types'
-import { gouseiSuikaMeta } from '@/games/scripts/game/GouseiSuika/meta'
-import { commentBotMeta } from '@/games/scripts/tool/CommentBot/meta'
 
-const metas: Partial<Record<GameScriptKey, GameScriptMeta>> = {
-  GouseiSuika: gouseiSuikaMeta,
-  CommentBot: commentBotMeta,
-}
+/** ゲームスクリプトの meta(各スクリプトの definition.ts が登録する) */
+const metas: Partial<Record<GameScriptKey, GameScriptMeta>> = {}
 
 export const getGameScriptMeta = (key: GameScriptKey): GameScriptMeta | undefined => metas[key]
 

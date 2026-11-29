@@ -4,11 +4,10 @@ import { createAppNotOneSDK } from '@/common/EntryCore/editorCore'
 import { definePackage } from '@/register/definePackage'
 import { registerStandardRankingComponents } from '@/ui/game/GameRanking/components/standard/register'
 import '@assets/styles/DaisyUi.css'
-import { registerGameScript } from '@/games/gameScriptRegistry'
+import { registerGameScriptDefinitions } from '@/register/defineGameScript'
+import { gouseiSuikaGame } from '@/games/scripts/game/GouseiSuika/definition'
 
-registerGameScript({
-  GouseiSuika: () => import('@/games/scripts/game/GouseiSuika/execute'),
-})
+registerGameScriptDefinitions([gouseiSuikaGame])
 
 definePackage({
   kind: 'gameRanking',

@@ -1,7 +1,9 @@
 // packages/OmikujiBot/register.ts
 import type { UiKind } from '@/types/OmikujiData'
 import { registerLayout, registerUi, type UiLoader } from '@/ui/uiRegistry'
-import { registerGameScript } from '@/games/gameScriptRegistry'
+import { registerGameScriptDefinitions } from '@/register/defineGameScript'
+import { gouseiSuikaGame } from '@/games/scripts/game/GouseiSuika/definition'
+import { commentBotGame } from '@/games/scripts/tool/CommentBot/definition'
 import { registerUiEditor } from '@/editor/ui/uiEditorRegistry'
 
 // 各種コンポーネント登録
@@ -66,10 +68,7 @@ export const registerMain = () => {
   registerSpecialKujibikiComponents()
 
   // スクリプト
-  registerGameScript({
-    GouseiSuika: () => import('@/games/scripts/game/GouseiSuika/execute'),
-    CommentBot: () => import('@/games/scripts/tool/CommentBot/execute'),
-  })
+  registerGameScriptDefinitions([gouseiSuikaGame, commentBotGame])
 }
 
 export const registerEditor = () => {
