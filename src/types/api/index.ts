@@ -4,6 +4,5 @@
 export * from './game'
 export * from './userStats'
 export * from './pad'
-export * from './bingo'
 export * from './gameConfig'
 export * from './ai'

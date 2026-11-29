@@ -3,7 +3,7 @@ import { ref } from 'vue'
 import axios, { AxiosInstance, AxiosError } from 'axios'
 import { getErrorMessage, normalizeApiResponse, NormalizedResponse } from './apiServiceUtils'
 import { SERVER_EXPRESS_URL, SERVER_PLUGIN_URL, isDev } from '@/common/AppEnv'
-import { API_ACTION, GetActionName, PostActionName } from '@server/api/actions'
+import { API_ACTION, ExtensionActionName, GetActionName, PostActionName } from '@server/api/actions'
 
 export class ConnectionError extends Error {
   constructor() {
@@ -97,7 +97,7 @@ export abstract class BaseApiClient {
    * GET リクエストの共通処理
    */
   protected async get<T>(
-    action: GetActionName,
+    action: GetActionName | ExtensionActionName,
     additionalParams: Record<string, any> = {}
   ): Promise<NormalizedResponse<T>> {
     const { data } = await this.client.get('', { params: { action, ...additionalParams } })
@@ -107,7 +107,7 @@ export abstract class BaseApiClient {
   /**
    * POST リクエストの共通処理
    */
-  protected async post<T>(action: PostActionName, body: Record<string, any>): Promise<NormalizedResponse<T>> {
+  protected async post<T>(action: PostActionName | ExtensionActionName, body: Record<string, any>): Promise<NormalizedResponse<T>> {
     // ? わんコメの仕様?により、bodyのほうにparamsを入れる必要がある…？設定ミスかも
     const { data } = await this.client.post('', { action, ...body }, { params: { action } })
     return normalizeApiResponse<T>(data)

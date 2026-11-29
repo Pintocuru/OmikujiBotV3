@@ -107,14 +107,6 @@ const ERROR_MESSAGES: Record<ApiActionName, string> = {
   'seed-mock-users': 'テスト用ユーザーの追加に失敗しました',
   'load-pad-status': 'ポン出しの状態の取得に失敗しました',
   'trigger-pad': 'ポン出しの発火に失敗しました',
-  'load-bingo-commands': 'ビンゴの命令の取得に失敗しました',
-  'load-bingo-snapshot': 'ビンゴの状態の取得に失敗しました',
-  'send-bingo-command': 'ビンゴの命令の送信に失敗しました',
-  'save-bingo-snapshot': 'ビンゴの状態の送信に失敗しました',
-  'list-bingo-patterns': 'ビンゴの保存パターン一覧の取得に失敗しました',
-  'load-bingo-pattern': 'ビンゴの保存パターンの読み込みに失敗しました',
-  'save-bingo-pattern': 'ビンゴの保存パターンの保存に失敗しました',
-  'delete-bingo-pattern': 'ビンゴの保存パターンの削除に失敗しました',
   'load-game-config': 'ゲームの設定の読み込みに失敗しました',
   'save-game-config': 'ゲームの設定の保存に失敗しました',
   'load-ai-settings': 'AI設定の読み込みに失敗しました',
@@ -123,10 +115,21 @@ const ERROR_MESSAGES: Record<ApiActionName, string> = {
 }
 
 /**
+ * Engine の外 (Product など) が足したアクションのエラーメッセージ
+ */
+const EXTENSION_ERROR_MESSAGES: Record<string, string> = {}
+
+export function registerActionErrorMessages(messages: Record<string, string>): void {
+  Object.assign(EXTENSION_ERROR_MESSAGES, messages)
+}
+
+/**
  * アクション名からエラーメッセージを取得
  */
 export function getErrorMessage(action: string | undefined, status: number): string {
-  const message = action ? (ERROR_MESSAGES as Record<string, string>)[action] : undefined
+  const message = action
+    ? ((ERROR_MESSAGES as Record<string, string>)[action] ?? EXTENSION_ERROR_MESSAGES[action])
+    : undefined
   return message ? `${message} (${status})` : `APIリクエストに失敗しました (${status})`
 }
 

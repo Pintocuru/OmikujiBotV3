@@ -24,9 +24,12 @@ Manager、Generator、LiveConsoleからのAPIリクエストを処理し、設�
 | `gameStateHandler` | ゲームログ・ゲームステートの記録と取得 |
 | `userStatsHandler` | ユーザーの操作結果(得点・チーム・タグ・バッジ・表示順など)と手動ユーザーの管理、LiveConsole用ユーザー一覧の構築 |
 | `padHandler` | ポン出し(EventPads)の状態と操作 |
-| `bingoHandler` / `bingoPatternHandler` | ビンゴの進行(LiverBingoとの同期)と保存パターンの管理 |
 | `gameConfigHandler` | ブラウザゲームごとの設定ファイルの読み書き |
 | `aiHandler` | AI設定の保存と問い合わせ(WordAlchemyなどで使用) |
+
+### Product(商品)側のルート
+
+LiverBingoのAPI(`bingoHandler` / `bingoPatternHandler`)は Engine には置かず、Product側が `registerApiRoutes()` で登録します。アクション定義(`BINGO_ACTION`)もProduct側です。登録は `src/plugin/plugin.ts`(本番)と `server/dev-api.ts`(開発)が、`products/` があるときだけ行います(`server/core/productRoutes.ts` で1回だけ実行)。`products/` がなくても Engine 単体でビルドできます。
 
 ### サービス
 
@@ -54,6 +57,6 @@ Express側は `server/dev-api.ts` で起動し、`server/adapters/expressAdapter
 
 設定ファイル、Generator設定、おみくじデータ、ゲームログ・ゲームステート、ユーザー操作結果、ポン出しの状態、ビンゴパターン、ゲームごとの設定、AI設定などをファイルに保存します。具体的な保存先やファイル形式は各ハンドラー・サービスの実装を参照してください。
 
-一方、`bingoHandler` が保持するビンゴ命令キューとカードのスナップショットはメモリ上の状態であり、サーバー再起動時に失われます。ビンゴパターンは別の `bingoPatternHandler` がファイルに保存します。また、コメント由来ユーザーの一覧も `userListService` がメモリ上で管理します。
+一方、Product側の `bingoHandler` が保持するビンゴ命令キューとカードのスナップショットはメモリ上の状態であり、サーバー再起動時に失われます。ビンゴパターンは `bingoPatternHandler` がファイルに保存します。また、コメント由来ユーザーの一覧も `userListService` がメモリ上で管理します。
 
 関連: [Plugin](./Plugin.md)、[Manager](./Manager.md)、[Console](./Console.md)、[OBS側のサーバーアクセス](../conventions/obs-server-access.md)
