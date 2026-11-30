@@ -120,7 +120,7 @@ export function assetResolverPlugin(projectRoot: string, options: AssetResolverO
         const selected = matches[0]
         if (!selected) return next()
 
-        req.url = `/${path.relative(projectRootResolved, selected).replace(/\\\\/g, '/')}${originalUrl.includes('?') ? originalUrl.slice(originalUrl.indexOf('?')) : ''}`
+        req.url = `/${path.relative(projectRootResolved, selected).replace(/\\/g, '/')}${originalUrl.includes('?') ? originalUrl.slice(originalUrl.indexOf('?')) : ''}`
         next()
       })
     },
