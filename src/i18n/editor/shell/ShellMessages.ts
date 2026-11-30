@@ -5,8 +5,6 @@ export const shellMessages = {
       contentTabs: { dev: '開発' },
       topBar: {
         sidebar: 'メニューを開閉',
-        versionNew: '新しいバージョンがあります',
-        versionInfo: 'バージョン情報',
         themeLight: 'ライトモードに切り替え',
         themeDark: 'ダークモードに切り替え',
         open: '開く',
@@ -71,8 +69,6 @@ export const shellMessages = {
       contentTabs: { dev: 'Dev' },
       topBar: {
         sidebar: 'Toggle menu',
-        versionNew: 'A new version is available',
-        versionInfo: 'Version information',
         themeLight: 'Switch to light mode',
         themeDark: 'Switch to dark mode',
         open: 'Open',
