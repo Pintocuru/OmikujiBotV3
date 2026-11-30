@@ -1,4 +1,4 @@
-// aaa
+// tools/find-unused-icons.ts
 
 // src/common/LucideIcon/useLucideIcon.ts から使用されていないアイコンを検出するスクリプト
 //

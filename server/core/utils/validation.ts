@@ -43,7 +43,7 @@ export function validatePackageFileName(fileName: string): boolean {
   if (fileName.includes('..') || /[/\\\0]/.test(fileName)) {
     return false
   }
-   
+
   if (/[\x00-\x1f]/.test(fileName)) {
     return false
   }
