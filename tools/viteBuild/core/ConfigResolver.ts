@@ -2,7 +2,7 @@
 import fs from 'fs'
 import path from 'path'
 import { PackageDefinition, PackageVariant, ResolvedPackageBuildConfig } from '@tools/types'
-import { APP_VERSION, BUILD_DATE } from '@/version'
+import { APP_VERSION, BUILD_DATE_SHORT } from '@/version'
 import { DOCS_RAW_BASE } from '../constants/repositoryUrls'
 import { PROJECT_ROOT, SYSTEM_COMMON_DATA } from '../constants/system'
 import { CONSOLE_FILES_TO_COPY, DEFAULT_FILES_TO_COPY, EDITOR_FILES_TO_COPY } from '../projectFactory/defaults'
@@ -32,7 +32,7 @@ function resolveVariant(def: PackageDefinition, v: PackageVariant): ResolvedPack
   const id = `${key}${variant}`
   const variantLabel = variant ? `${variant} ` : ''
   const series = project.series ?? key
-  const version = `${BUILD_DATE}-${APP_VERSION}`
+  const version = `${APP_VERSION}+${BUILD_DATE_SHORT}`
   const docsBase = `${DOCS_RAW_BASE}${category}/${series}/`
 
   return {
