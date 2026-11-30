@@ -18,6 +18,7 @@ export type PackageProject = {
 /**
  * パッケージのバリエーション定義
    variant: パッケージ名に付ける識別子
+   withGenerator: main.ts (ジェネレーター) を同梱する (既定: true。false のとき index.html は console.html への入口になり、withConsole: true が必須)
    withEditor: editor.ts (エディター) を同梱する
    withConsole: console.ts (LiveConsole。ポン出し・ユーザー操作・ゲームの記録) を同梱する
    jsonFileName: 読み込むプリセットJSON (既定: `${key}.json`。null ならJSONなし = アップデート用)
@@ -25,6 +26,7 @@ export type PackageProject = {
  */
 export interface PackageVariant {
   variant: string
+  withGenerator?: boolean
   withEditor?: boolean
   withConsole?: boolean
   jsonFileName?: string | null
