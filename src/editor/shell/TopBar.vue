@@ -27,21 +27,8 @@
 
         <!-- バージョン -->
         <div class="-mt-3 -mb-2 text-right">
-          <button
-            class="shrink-0 badge badge-xs border-0"
-            :class="versionInfo.hasNewVersion ? 'badge-warning' : ''"
-            :title="versionInfo.hasNewVersion ? t('shell.topBar.versionNew') : t('shell.topBar.versionInfo')"
-            @click="showUpdateDialog"
-          >
-            {{ versionInfo.current }}
-          </button>
-
-          <span
-            v-if="versionInfo.error"
-            class="badge badge-sm badge-error border-0 shrink-0"
-            :title="versionInfo.error"
-          >
-            !
+          <span class="shrink-0 badge badge-xs border-0">
+            {{ currentVersion }}
           </span>
         </div>
       </div>
@@ -99,7 +86,6 @@
   import { useSidebarDrawer } from '@/editor/sidebar/composables/useSidebarDrawer'
   import IssuesBadge from './IssuesBadge.vue'
   import SaveMenu from './SaveMenu.vue'
-  import { useVersionCheck } from './useVersionCheck'
   import type { GeneratorState } from './shellTypes'
 
   const props = defineProps<{ showGenerator: boolean; generatorState: GeneratorState }>()
@@ -123,8 +109,6 @@
 
   // バージョン
   const currentVersion = computed(() => data.value.meta.generatorVersion)
-  const { versionInfo, checkVersion, showUpdateDialog } = useVersionCheck(currentVersion)
-  void checkVersion()
 
   // テーマ
   const isDark = computed(() => data.value.settings.developer.daisyUiTheme === 'dark')

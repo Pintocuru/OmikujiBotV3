@@ -3,10 +3,6 @@ export const appItemsCharactersMessages = {
   ja: {
     appHeader: {
       title: 'おみくじBOT エディター',
-      versionNotFound: 'バージョン情報を取得できません',
-      versionFetchFailed: 'バージョン情報を取得できませんでした',
-      updateAvailable: '新しいバージョンがあります\n現在: {current}\n最新: {latest}',
-      openGithub: 'GitHubを開く',
     },
     appPreview: {
       count: '{n}件',
@@ -157,7 +153,7 @@ export const appItemsCharactersMessages = {
         label: 'わんコメPost',
         come: 'わんコメへのPost',
         desc: 'Post（投稿）の種類',
-        note1: 'キャラクター専用の枠を作成すると、各キャラクターごとに',
+        note1: 'わんコメに専用の枠を作成すると、各キャラクターごとに',
         noteCode: '「読み上げ」設定',
         note2: 'を個別に設定できます。',
         seeAlso: '詳しくは',
@@ -186,10 +182,6 @@ export const appItemsCharactersMessages = {
   en: {
     appHeader: {
       title: 'Omikuji Bot Editor',
-      versionNotFound: 'Could not retrieve version information',
-      versionFetchFailed: 'Failed to retrieve version information',
-      updateAvailable: 'A new version is available!\nCurrent: {current}\nLatest: {latest}',
-      openGithub: 'Open GitHub',
     },
     appPreview: {
       count: '{n} items',
