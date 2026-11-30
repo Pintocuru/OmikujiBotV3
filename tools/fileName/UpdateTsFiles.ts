@@ -55,7 +55,12 @@ async function processFile(filePath: string) {
   const isCss = filePath.endsWith('.css')
   const header = isTs ? `// ${relativePath}` : isCss ? `/* ${relativePath} */` : `<!-- ${relativePath} -->`
   // 「既存のヘッダー行」だけを置き換え対象にする(任意のコメントを消さない)
-  const headerPattern = isTs ? /^\/\/ \S.*$/ : isCss ? /^\/\* \S.*\*\/$/ : /^<!-- \S.*-->$/
+  const PATH = String.raw`[\w@.\-\[\]()/]+\.(?:ts|vue|css)`
+  const headerPattern = isTs
+    ? new RegExp(`^// ${PATH}$`)
+    : isCss
+      ? new RegExp(`^/\\* ${PATH} \\*/$`)
+      : new RegExp(`^<!-- ${PATH} -->$`)
 
   const lines = content.split('\n')
   let changed = false
