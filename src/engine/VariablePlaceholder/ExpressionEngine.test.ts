@@ -1,6 +1,11 @@
 // src/engine/VariablePlaceholder/ExpressionEngine.test.ts
 import { describe, expect, it } from 'vitest'
-import { ExpressionEngine, joinExpressionLines, normalizeExpressionText, stripExpressionComments } from './ExpressionEngine'
+import {
+  ExpressionEngine,
+  joinExpressionLines,
+  normalizeExpressionText,
+  stripExpressionComments,
+} from './ExpressionEngine'
 
 describe('normalizeExpressionText', () => {
   it('式の外の不可視文字を取り除く', () => {
@@ -49,7 +54,7 @@ describe('stripExpressionComments', () => {
     expect(stripExpressionComments('a = 10 / 2 / 5')).toBe('a = 10 / 2 / 5')
   })
 
-  it("文字列の中の // は壊さない ('...' と \"...\")", () => {
+  it('文字列の中の // は壊さない (\'...\' と "...")', () => {
     expect(stripExpressionComments("url = 'https://example.com/a?b=1'")).toBe("url = 'https://example.com/a?b=1'")
     expect(stripExpressionComments('url = "https://example.com"')).toBe('url = "https://example.com"')
   })
@@ -68,7 +73,7 @@ describe('stripExpressionComments', () => {
     expect(stripExpressionComments('a = "q\\"// まだ文字列" // コメント')).toBe('a = "q\\"// まだ文字列" ')
   })
 
-  it("別の種類の引用符は、文字列の中ではただの文字 (\"don't\")", () => {
+  it('別の種類の引用符は、文字列の中ではただの文字 ("don\'t")', () => {
     expect(stripExpressionComments('a = "don\'t // 文字列" // コメント')).toBe('a = "don\'t // 文字列" ')
   })
 

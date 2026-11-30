@@ -35,7 +35,7 @@
 
 <script setup lang="ts">
   import { computed, onMounted, onUnmounted } from 'vue'
-  import { uiKinds, type UiKind } from '@/types/OmikujiData'
+  import { UiKind } from '@/types/OmikujiData'
   import { useFontFamily } from '@/common/FontFamily/fontFamily'
   import { useAppInitializer } from '@/generator/composables/useAppInitializer'
   import { useRuleProcessor } from '@/generator/composables/useRuleProcessor'

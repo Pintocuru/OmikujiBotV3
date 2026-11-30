@@ -50,7 +50,10 @@ export const defineUi = (def: UiDefinition): UiDefinition => def
  * main.ts は fooRuntime だけを import する。fooUi に `@__PURE__` を付けるので、使われなければ同梱されない
  */
 export const defineUiRuntime = (def: UiRuntimeDefinition): UiRuntimeDefinition => def
-export const withUiEditor = (runtime: UiRuntimeDefinition, editor: UiEditorEntry): UiDefinition => ({ ...runtime, editor })
+export const withUiEditor = (runtime: UiRuntimeDefinition, editor: UiEditorEntry): UiDefinition => ({
+  ...runtime,
+  editor,
+})
 
 const assertNoDuplicate = (defs: readonly { kind: string }[]) => {
   const seen = new Set<string>()

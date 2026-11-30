@@ -36,7 +36,6 @@ export class VariablePlaceholderProcessor {
    */
   private preprocess(code: string): string {
     // ブロックコメント (/* ... */) と行コメント (// ...) を削除し、改行を除去して 1 行に連結する
-    return joinExpressionLines(stripExpressionComments(code))
-      .trim() // 前後の余計な空白を削除
+    return joinExpressionLines(stripExpressionComments(code)).trim() // 前後の余計な空白を削除
   }
 }

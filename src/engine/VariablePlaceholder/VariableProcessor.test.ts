@@ -6,7 +6,11 @@ import { VariablePlaceholderProcessor } from './VariableProcessor'
 const setup = () => {
   const variable = new PlaceholderVariable()
   const processor = new VariablePlaceholderProcessor(variable)
-  return { variable, run: (code: string) => processor.run(code), get: (key: string) => variable.getEvaluator().get(key) }
+  return {
+    variable,
+    run: (code: string) => processor.run(code),
+    get: (key: string) => variable.getEvaluator().get(key),
+  }
 }
 
 describe('VariablePlaceholderProcessor: コメント', () => {

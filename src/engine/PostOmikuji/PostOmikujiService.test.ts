@@ -35,13 +35,23 @@ const makeService = (frameId = FRAME_ID) =>
       meta: {},
       assets: {
         characters: {
-          c1: { key: 'c1', name: 'キャラ1', displayName: 'キャラ1', displayOption: { mode: 'comment', frameId, imageBase64: '' } },
+          c1: {
+            key: 'c1',
+            name: 'キャラ1',
+            displayName: 'キャラ1',
+            displayOption: { mode: 'comment', frameId, imageBase64: '' },
+          },
         },
       },
     })
   )
 
-const step = { kind: 'message', message: 'こんにちは', characterKey: 'c1', delaySeconds: 0 } as unknown as ScenarioStepType
+const step = {
+  kind: 'message',
+  message: 'こんにちは',
+  characterKey: 'c1',
+  delaySeconds: 0,
+} as unknown as ScenarioStepType
 
 beforeEach(() => {
   vi.clearAllMocks()

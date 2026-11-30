@@ -1,6 +1,6 @@
 // src/games/gameScriptRegistry.ts
 import type { ScriptClass } from '@/games/types'
-import { gameScriptKeys, type GameScriptKey } from '@/types/OmikujiData'
+import { GameScriptKey } from '@/types/OmikujiData'
 
 export type GameScriptLoader = () => Promise<{ default: ScriptClass }>
 
