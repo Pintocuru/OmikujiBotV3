@@ -12,6 +12,7 @@ export const editorUiMessages = {
       colorPicker: {
         preset: 'プリセット {number}',
         tabs: {
+          ai: '生成AI',
           my: 'マイカラー',
           cute: 'キュート',
           cool: 'クール',
@@ -29,6 +30,17 @@ export const editorUiMessages = {
           removeFavorite: 'お気に入りから外す',
           emptyFavorites: '☆を押してお気に入りに追加',
           emptyRecent: '選択した色の履歴を表示',
+        },
+        ai: {
+          description: '生成AIに配色を考えてもらい、その回答(JSON)を貼って4色に適用できます。',
+          step1: '1. 依頼文をコピーして、生成AIに送る',
+          copyPrompt: '依頼文をコピー',
+          copied: '依頼文をコピーしました',
+          copyFailed: 'コピーに失敗しました。上の欄を選択してコピーしてください',
+          themeHint: '末尾の「Theme:」の後ろに、好きな雰囲気(例: 秋の夕暮れ、サイバー風)を書き足してください。',
+          step2: '2. 生成AIの回答を貼る',
+          apply: '適用',
+          invalid: '色を読み取れませんでした。4色(name / text / background / accent)の JSON を貼ってください。',
         },
         fields: {
           name: '名前の色',
@@ -51,6 +63,7 @@ export const editorUiMessages = {
       colorPicker: {
         preset: 'Preset {number}',
         tabs: {
+          ai: 'AI',
           my: 'My Colors',
           cute: 'Cute',
           cool: 'Cool',
@@ -68,6 +81,17 @@ export const editorUiMessages = {
           removeFavorite: 'Remove from favorites',
           emptyFavorites: 'Press the star to save colors here.',
           emptyRecent: 'Colors you pick will appear here.',
+        },
+        ai: {
+          description: 'Ask a generative AI for a palette, then paste its JSON answer to apply the 4 colors.',
+          step1: '1. Copy the prompt and send it to an AI',
+          copyPrompt: 'Copy prompt',
+          copied: 'Prompt copied',
+          copyFailed: 'Failed to copy. Select the text above and copy it manually.',
+          themeHint: 'Add the mood you want after "Theme:" at the end (e.g. autumn sunset, cyber).',
+          step2: '2. Paste the AI answer',
+          apply: 'Apply',
+          invalid: 'Could not read the colors. Paste JSON with 4 colors (name / text / background / accent).',
         },
         fields: {
           name: 'Name color',
