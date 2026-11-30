@@ -43,12 +43,22 @@ describe('registerAll(本家の登録)', () => {
 
 describe('定義の登録ヘルパー', () => {
   it('UI の kind が重複したら例外を投げる', () => {
-    const def = defineUi({ kind: 'testDup', icon: 'Package', loader: async () => ({ default: {} }), editor: async () => ({ default: {} }) })
+    const def = defineUi({
+      kind: 'testDup',
+      icon: 'Package',
+      loader: async () => ({ default: {} }),
+      editor: async () => ({ default: {} }),
+    })
     expect(() => registerUiDefinitions([def, def])).toThrow('testDup')
   })
 
   it('ゲームスクリプトの key が重複したら例外を投げる', () => {
-    const def = defineGameScript({ key: 'TestDup', loader: async () => ({ default: {} as never }), meta: { inputs: [], outputs: [] } as never, icon: 'Package' })
+    const def = defineGameScript({
+      key: 'TestDup',
+      loader: async () => ({ default: {} as never }),
+      meta: { inputs: [], outputs: [] } as never,
+      icon: 'Package',
+    })
     expect(() => registerGameScriptDefinitions([def, def])).toThrow('TestDup')
   })
 
@@ -63,7 +73,12 @@ describe('定義の登録ヘルパー', () => {
 
   it('同期漏れ(アイコン・メッセージ仕様なし)を検出できる', () => {
     registerUiDefinitions([
-      defineUi({ kind: 'testNoSpec', icon: 'Package', loader: async () => ({ default: {} }), editor: async () => ({ default: {} }) }),
+      defineUi({
+        kind: 'testNoSpec',
+        icon: 'Package',
+        loader: async () => ({ default: {} }),
+        editor: async () => ({ default: {} }),
+      }),
     ])
     expect(collectRegistrationProblems().join('\n')).toContain('UI testNoSpec: メッセージ仕様が未登録')
   })

@@ -6,4 +6,5 @@ import { usersConsoleView } from '@/console/control/UsersConsole/definition'
 import { gameLogView } from '@/console/log/GameLog/definition'
 
 /** タブの並び順は、この配列の並び順 */
-export const registerAllConsoleViews = () => registerConsoleViewDefinitions([eventPadsView, usersConsoleView, gameLogView])
+export const registerAllConsoleViews = () =>
+  registerConsoleViewDefinitions([eventPadsView, usersConsoleView, gameLogView])

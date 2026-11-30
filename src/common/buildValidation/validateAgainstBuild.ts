@@ -1,5 +1,5 @@
 // src/common/buildValidation/validateAgainstBuild.ts
-import { uiKinds, isGameScriptKey, type OmikujiDataType, type UiKind } from '@/types/OmikujiData'
+import { isGameScriptKey, OmikujiDataType, UiKind } from '@/types/OmikujiData'
 import { getLayoutLoader, getUiLoader } from '@/ui/uiRegistry'
 import { getGameScriptLoader } from '@/games/gameScriptRegistry'
 import { dialog } from '@/common/Dialog/dialogState'
