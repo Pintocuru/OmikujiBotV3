@@ -23,19 +23,21 @@ entryPoints: {
 - Console 専用パッケージを `packages/index.ts` で有効化すると、設定解決の時点で `[Package] main.ts が見つかりません` で失敗する。
 - 失敗はそのパッケージだけに閉じない。`packages/build.ts` の `syncPresetMeta` も同じ `resolvePackageBuildConfigs` を使うため、有効化した途端に `build:private` 全体（他のパッケージのビルドも）が止まる。
 
-## 検討事項（案）
+## 対応内容（2026-12-01）
 
-1. `PackageVariant` に Generator を持つかどうかを指定できるようにする（例: `withGenerator` のようなフラグ。既定は従来どおり Generator ありで互換を維持する）。
-2. Generator なしのときは `entryPoints` に `main` を含めない。あわせて、出力に Generator 用の `index.html` を含めないようにする（`DEFAULT_FILES_TO_COPY` の扱い）。`script.js` は `console.html` も使う共通ローダーのため残す。
-3. あわせて確認する点:
-   - `ViteRunner` は `entryPoints` を汎用的に回しており、`PostBuildProcessor` も JSON の有無で分岐しているため、この 2 か所は `main` 前提ではなさそう（確認済み）。他に `main` の存在を前提にする処理が残っていないか。
-   - `console.html` は `omikujiData.js` を読み込む。`jsonFileName: null` のパッケージは `omikujiData.js` を出さないが、これは OmikujiBot パッケージ（`jsonFileName: null` + `withConsole: true`）の前例があり、Console 専用化で新たに生じる問題ではない。
-   - 型チェック（vue-tsc）の対象に `packages` 配下が含まれるため、`main.ts` の無いパッケージでも型エラーにならないこと。
+1. `PackageVariant` に `withGenerator`（既定 `true`）を追加した。`false` のときは `main.ts` を解決しない。`withConsole: true` が必須で、無ければ設定解決で throw する。
+2. `withGenerator: false` のパッケージの `index.html` は、`console.html` へ振り分けるだけの入口（`assets/entry/console-gate.html`）にする。file / localhost を区別せず、例外なく `console.html` を開く。
+3. `DEFAULT_FILES_TO_COPY` から `index.html` を外し、`GENERATOR_FILES_TO_COPY` / `CONSOLE_GATE_FILES_TO_COPY` に分けた。`script.js` と効果音は `console.html` も使う共通のため残す。
+4. `main` を前提にする処理が他に残っていないかを確認した（`ConfigResolver` と `index.html` のコピー以外にはない）。
+   - `ViteRunner` は `entryPoints` を汎用的に回しており、`PostBuildProcessor` も JSON の有無で分岐している。`script.js` ローダーも `entry` 名を引数で受けるため、`main` 前提ではない。
+   - `console.html` は `omikujiData.js` を読み込む。`jsonFileName: null` のパッケージは `omikujiData.js` を出さないが、OmikujiBot パッケージ（`jsonFileName: null` + `withConsole: true`）の前例があり、Console 専用化で新たに生じる問題ではない。
+   - 型チェック（vue-tsc）は `packages` 配下を対象にするだけで、`main.ts` の有無は関係しない。depcruise は `src` のみ対象。
 
-## 対応が終わるまでの運用
+## 未確認
 
-- wip の 2 パッケージは Product の `packages/index.ts` でコメントアウトのままにし、有効化しない。
-- 課題が直ったら、コメントアウトを外してビルドできることを確認し、この文書を更新する。
+- わんコメのテンプレートとして `custom` フォルダに入れたときの認識。配布は「テンプレートとして入れる」運用にする。
+- OBS のブラウザソースでゲームが動くか（実機で試せていない）。動かない場合は、ブラウザで `console.html` を開いてウィンドウキャプチャする。
+- 有効化後の `npm run build:private` 全体の確認。
 
 ## 関連
 

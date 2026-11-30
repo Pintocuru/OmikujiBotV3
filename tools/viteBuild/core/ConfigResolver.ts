@@ -5,7 +5,13 @@ import { PackageDefinition, PackageVariant, ResolvedPackageBuildConfig } from '@
 import { APP_VERSION, BUILD_DATE_SHORT } from '@/version'
 import { DOCS_RAW_BASE } from '../constants/repositoryUrls'
 import { PROJECT_ROOT, SYSTEM_COMMON_DATA } from '../constants/system'
-import { CONSOLE_FILES_TO_COPY, DEFAULT_FILES_TO_COPY, EDITOR_FILES_TO_COPY } from '../projectFactory/defaults'
+import {
+  CONSOLE_FILES_TO_COPY,
+  CONSOLE_GATE_FILES_TO_COPY,
+  DEFAULT_FILES_TO_COPY,
+  EDITOR_FILES_TO_COPY,
+  GENERATOR_FILES_TO_COPY,
+} from '../projectFactory/defaults'
 import { findJsonPath } from '../projectFactory/findJsonPath'
 
 const sanitizeName = (str: string) => str.replace(/[<>:"/\\|?*]/g, '_')
@@ -27,7 +33,12 @@ export function resolvePackageBuildConfigs(definitions: PackageDefinition[]): Re
 
 function resolveVariant(def: PackageDefinition, v: PackageVariant): ResolvedPackageBuildConfig {
   const { key, category, dir, project } = def
-  const { variant, withEditor = false, withConsole = false } = v
+  const { variant, withGenerator = true, withEditor = false, withConsole = false } = v
+
+  // Console 専用 (withGenerator: false) は index.html が console.html への入口になるため、console.ts が必須
+  if (!withGenerator && !withConsole) {
+    throw new Error(`[Package] withGenerator: false には withConsole: true が必要です: ${key}${variant}`)
+  }
 
   const id = `${key}${variant}`
   const variantLabel = variant ? `${variant} ` : ''
@@ -49,7 +60,7 @@ function resolveVariant(def: PackageDefinition, v: PackageVariant): ResolvedPack
 
     // Vite のアクセスポイント (ジェネレーター・エディター・コンソールは別の entry = 別ページ)
     entryPoints: {
-      main: resolveEntry(dir, 'main.ts'),
+      ...(withGenerator ? { main: resolveEntry(dir, 'main.ts') } : {}),
       ...(withEditor ? { editor: resolveEntry(dir, 'editor.ts') } : {}),
       ...(withConsole ? { console: resolveEntry(dir, 'console.ts') } : {}),
     },
@@ -68,6 +79,7 @@ function resolveVariant(def: PackageDefinition, v: PackageVariant): ResolvedPack
     filesToCopy: [
       ...(v.extraFiles ?? []),
       ...DEFAULT_FILES_TO_COPY,
+      ...(withGenerator ? GENERATOR_FILES_TO_COPY : CONSOLE_GATE_FILES_TO_COPY),
       ...(withEditor ? EDITOR_FILES_TO_COPY : []),
       ...(withConsole ? CONSOLE_FILES_TO_COPY : []),
     ],
