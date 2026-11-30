@@ -16,7 +16,9 @@ describe('redactSecrets: パターンによるマスク', () => {
     expect(out).toContain('x-api-key: [REDACTED]')
   })
   it('クエリ形式 (キーだけ消して、続くパラメーターは残す)', () => {
-    expect(redactSecrets('https://h.example/v1?api_key=zzz-12345678&x=1')).toBe('https://h.example/v1?api_key=[REDACTED]&x=1')
+    expect(redactSecrets('https://h.example/v1?api_key=zzz-12345678&x=1')).toBe(
+      'https://h.example/v1?api_key=[REDACTED]&x=1'
+    )
   })
   it('JSON 形式', () => {
     expect(redactSecrets('{"api_key":"abc-12345","other":1}')).toBe('{"api_key":"[REDACTED]","other":1}')

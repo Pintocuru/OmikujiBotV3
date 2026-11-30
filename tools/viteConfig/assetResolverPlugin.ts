@@ -80,7 +80,8 @@ export function assetResolverPlugin(projectRoot: string, options: AssetResolverO
         } catch {
           return next()
         }
-        if (!requested || requested.split('/').some((part) => part === '..') || path.isAbsolute(requested)) return next()
+        if (!requested || requested.split('/').some((part) => part === '..') || path.isAbsolute(requested))
+          return next()
 
         const roots = getRoots(projectRootResolved, options)
         const matches: string[] = []
@@ -94,7 +95,8 @@ export function assetResolverPlugin(projectRoot: string, options: AssetResolverO
             candidates.push(path.resolve(root.path, requested.slice(root.requestPrefix.length + 1)))
           }
 
-          const topFolders = fs.readdirSync(root.path, { withFileTypes: true })
+          const topFolders = fs
+            .readdirSync(root.path, { withFileTypes: true })
             .filter((entry) => entry.isDirectory() && isIntermediateFolder(entry.name, options.intermediateFolders))
             .map((entry) => entry.name)
 

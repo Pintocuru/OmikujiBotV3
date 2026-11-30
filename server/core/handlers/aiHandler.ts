@@ -60,7 +60,9 @@ const toResponse = (stored: AiSettingsStored): LoadAiSettingsResponseType => ({
 
 /** 保存されている接続先を取得 (キーは含まない。まだなければ、どちらも null) */
 export async function loadAiSettings(): Promise<ApiResult> {
-  return guard<unknown>('Load AI settings', 'Failed to load AI settings', async () => ok(toResponse(await readStored())))
+  return guard<unknown>('Load AI settings', 'Failed to load AI settings', async () =>
+    ok(toResponse(await readStored()))
+  )
 }
 
 /**
