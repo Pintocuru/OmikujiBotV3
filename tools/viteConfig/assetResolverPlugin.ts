@@ -17,15 +17,20 @@ interface AssetRoot {
 }
 
 function isIntermediateFolder(name: string, configured: string[]): boolean {
-  return configured.includes(name) || /^\d{4}-Q\d+$/.test(name)
+  return configured.includes(name)
 }
 
 function getRoots(projectRoot: string, options: AssetResolverOptions): AssetRoot[] {
   const roots: AssetRoot[] = options.roots.map((root) => ({ path: path.resolve(projectRoot, root) }))
 
   if (options.discoverPackageAssets) {
-    const packagesDir = path.resolve(projectRoot, 'packages')
-    if (fs.existsSync(packagesDir)) {
+    // 本体 packages と Product サブモジュール内 packages の両方を検索する。
+    // 配下のカテゴリ名・パッケージ名は固定しない。
+    const packagesDirs = ['packages', 'products/packages'].map((root) => path.resolve(projectRoot, root))
+
+    for (const packagesDir of packagesDirs) {
+      if (!fs.existsSync(packagesDir) || !fs.statSync(packagesDir).isDirectory()) continue
+
       for (const category of fs.readdirSync(packagesDir, { withFileTypes: true })) {
         if (!category.isDirectory()) continue
 
@@ -93,7 +98,7 @@ export function assetResolverPlugin(projectRoot: string, options: AssetResolverO
             .filter((entry) => entry.isDirectory() && isIntermediateFolder(entry.name, options.intermediateFolders))
             .map((entry) => entry.name)
 
-          // Allow URLs with or without common/core/wip/quarter folder prefixes.
+          // Allow URLs with or without configured common/core/wip folder prefixes.
           for (const folder of topFolders) {
             if (requested === folder || requested.startsWith(folder + '/')) continue
             candidates.push(path.resolve(root.path, folder, requested))

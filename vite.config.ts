@@ -26,7 +26,7 @@ export default defineConfig({
       overlay: { initialIsOpen: 'error' },
       terminal: true,
     }),
-    // common/ または YYYY-QN/ フォルダから探して返す独自プラグイン
+    // 設定済みの共通フォルダと packages / products/packages 内からアセットを探す独自プラグイン
     imageAssetsPlugin(projectRoot),
     soundAssetsPlugin(projectRoot),
   ],
