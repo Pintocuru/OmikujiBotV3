@@ -17,7 +17,7 @@ interface AssetRoot {
 }
 
 function isIntermediateFolder(name: string, configured: string[]): boolean {
-  return configured.includes(name) || /^\\d{4}-Q\\d+$/.test(name)
+  return configured.includes(name) || /^\d{4}-Q\d+$/.test(name)
 }
 
 function getRoots(projectRoot: string, options: AssetResolverOptions): AssetRoot[] {
@@ -115,7 +115,7 @@ export function assetResolverPlugin(projectRoot: string, options: AssetResolverO
         const selected = matches[0]
         if (!selected) return next()
 
-        req.url = `/${path.relative(projectRootResolved, selected).replace(/\\\\/g, '/')}${originalUrl.includes('?') ? originalUrl.slice(originalUrl.indexOf('?')) : ''}`
+        req.url = `/${path.relative(projectRootResolved, selected).replace(/\\/g, '/')}${originalUrl.includes('?') ? originalUrl.slice(originalUrl.indexOf('?')) : ''}`
         next()
       })
     },
