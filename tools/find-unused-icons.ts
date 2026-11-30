@@ -9,7 +9,7 @@ import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 
 const MAP_FILE = 'src/common/LucideIcon/useLucideIcon.ts'
-const ROOTS: readonly string[] = ['src', 'server', 'packages'] // JSON のプリセットも検索対象
+const ROOTS: readonly string[] = ['src', 'server', 'packages', 'products'] // JSON のプリセットも検索対象
 const EXTS = /\.(ts|tsx|js|mjs|vue|json)$/
 const KEEP: ReadonlySet<string> = new Set(['Package']) // resolver の既定値
 const fix = process.argv.includes('--fix')

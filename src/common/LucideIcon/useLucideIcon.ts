@@ -51,7 +51,6 @@ export const lucideIconMap = {
   // ── 操作 ──
   Pencil: L.Pencil,
   Trash2: L.Trash2,
-  Download: L.Download,
   Send: L.Send,
   Search: L.Search,
   Filter: L.Filter,
@@ -90,7 +89,6 @@ export const lucideIconMap = {
   Rabbit: L.Rabbit,
   Flower2: L.Flower2,
   Clover: L.Clover,
-  Cookie: L.Cookie,
   Shuffle: L.Shuffle,
   Armchair: L.Armchair,
   DraftingCompass: L.DraftingCompass,
