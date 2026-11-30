@@ -6,6 +6,16 @@
       <button
         type="button"
         role="tab"
+        class="tab gap-1"
+        :class="{ 'tab-active': activeTab === 'ai' }"
+        @click="activeTab = 'ai'"
+      >
+        <Sparkles class="size-3.5" />
+        {{ t('editorUi.colorPicker.tabs.ai') }}
+      </button>
+      <button
+        type="button"
+        role="tab"
         class="tab"
         :class="{ 'tab-active': activeTab === 'my' }"
         @click="activeTab = 'my'"
@@ -25,8 +35,11 @@
       </button>
     </div>
 
+    <!-- 生成AI(依頼文をコピー → 回答のJSONを貼って適用) -->
+    <ColorAiPanel v-if="activeTab === 'ai'" @apply="applyAiSet" />
+
     <!-- マイカラー(お気に入り + 最近使った色) -->
-    <div v-if="activeTab === 'my'" class="flex flex-col gap-3">
+    <div v-else-if="activeTab === 'my'" class="flex flex-col gap-3">
       <section class="flex flex-col gap-2">
         <div class="flex items-center justify-between">
           <h4 class="text-sm font-bold">{{ t('editorUi.colorPicker.my.favorites') }}</h4>
@@ -108,10 +121,12 @@
 <script setup lang="ts">
   import { computed, onBeforeUnmount, ref } from 'vue'
   import { useI18n } from 'vue-i18n'
+  import { Sparkles } from '@lucide/vue'
   import type { CharacterColorType } from '@/types/OmikujiData'
   import { COLOR_PRESET_TABS, type ColorSet, type PresetTabKey } from './presets'
   import { colorFields } from '@/editor/maps/parts/ColorPicker'
   import ColorThemeChip from './ColorThemeChip.vue'
+  import ColorAiPanel from './ColorAiPanel.vue'
   import { useColorHistory } from './useColorHistory'
 
   const { t } = useI18n()
@@ -136,7 +151,7 @@
   const currentSet = computed(() => toSet(props.modelValue))
 
   // 保存があれば「マイカラー」、なければ最初のプリセットタブから開く
-  const activeTab = ref<'my' | PresetTabKey>(
+  const activeTab = ref<'ai' | 'my' | PresetTabKey>(
     recent.value.length || favorites.value.length ? 'my' : COLOR_PRESET_TABS[0].key
   )
   const activeThemes = computed(() => COLOR_PRESET_TABS.find((tab) => tab.key === activeTab.value)?.themes ?? [])
@@ -157,6 +172,12 @@
     clearTimeout(recentTimer)
     emit('update:modelValue', { ...props.modelValue, ...toSet(set) })
     pushRecent(toSet(set))
+  }
+
+  // 生成AIの回答を適用したら、最近使った色に入ったことが見えるようマイカラーへ切り替える
+  const applyAiSet = (set: ColorSet) => {
+    applySet(set)
+    activeTab.value = 'my'
   }
 
   onBeforeUnmount(() => {
