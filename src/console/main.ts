@@ -2,7 +2,8 @@
 // LiveConsole のエントリーポイント。サーバー(プラグイン / 開発用 API)が必須。
 import App from './App.vue'
 import { createBaseApp } from '@/common/EntryCore/core'
-import { registerAllConsoleViews } from '@/register/registerConsoleViews'
+import { registerConsoleViewDefinitions } from '@/register/defineConsoleView'
+import { coreConsoleViews } from '@/register/coreManifest'
 import i18n from '@/i18n/consoleI18n'
 import '@assets/styles/DaisyUi.css'
 
@@ -11,7 +12,7 @@ if (import.meta.env.DEV) {
   const { registerAllPrivate } = await import('@product/register/registerPrivate')
   registerAllPrivate()
 } else {
-  registerAllConsoleViews()
+  registerConsoleViewDefinitions(coreConsoleViews)
 }
 
 const app = createBaseApp(App)

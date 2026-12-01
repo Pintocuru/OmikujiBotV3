@@ -2,7 +2,10 @@
 import { UiKind, UiLayoutType } from '@/types/OmikujiData'
 
 /**
- * レイアウトプリセットのUI表示マップ
+ * 本体のレイアウト → UI の静的な対応表。ビルドツール(Node)専用。
+ * tools は registry(Vue を含む定義)を import できず、導出した表を使えないため、ビルド時の
+ * 余計な UI 設定の除去(pruneUnusedUiSettings)用にだけ残している。
+ * 登録には使わない(登録は defineLayout の uis から導出)。coreManifest.test.ts が導出結果との一致を検査する。
  * label は editor/i18n/maps/UiMapMessages.ts にあります
  */
 export const uiLayoutMap: Partial<Record<NonNullable<UiLayoutType>, UiKind[]>> = {
@@ -14,12 +17,9 @@ export const uiLayoutMap: Partial<Record<NonNullable<UiLayoutType>, UiKind[]>> =
   kujibikiPanel: ['kujibikiPanel', 'characterStage'],
 }
 
-export const registerUiLayoutMap = (layouts: Partial<Record<NonNullable<UiLayoutType>, UiKind[]>>) =>
-  Object.assign(uiLayoutMap, layouts)
-
 /**
  * マニフェスト(defineLayout の uis)から導出した、レイアウト → UI の対応表。
- * 旧 uiLayoutMap と並存している間は、導出した表を先に見る(旧 API の削除時に uiLayoutMap は無くなる)
+ * 導出した表を先に見て、無ければ静的な uiLayoutMap(ビルドツール用)を見る
  */
 const derivedLayoutUis: Record<string, readonly UiKind[]> = {}
 
