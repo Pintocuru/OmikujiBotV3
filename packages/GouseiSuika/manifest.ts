@@ -1,0 +1,10 @@
+// packages/GouseiSuika/manifest.ts
+// このパッケージが使うもの(ここに書いたものだけが登録・同梱される)
+import { defineManifest } from '@/register/defineManifest'
+import { gameRankingLayout } from '@/layout/layouts'
+import { gouseiSuikaGame } from '@/games/scripts/game/GouseiSuika/definition'
+
+export const manifest = defineManifest({
+  layouts: [gameRankingLayout],
+  games: [gouseiSuikaGame],
+})
