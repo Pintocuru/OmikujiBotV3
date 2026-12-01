@@ -46,7 +46,8 @@ Console を日本語・英語に対応させ、メイン画面から言語を切
 - 対応言語は `ja` と `en`。
 - 初期言語・fallback は `ja`。
 - Editor の i18n インスタンスや Editor の言語設定とは共有しない。
-- Console のエントリーポイントで i18n を登録し、Console 配下のコンポーネントから `useI18n()` を利用できるようにする。
+- Console のエントリーポイントで i18n を登録し、Console 配下のコンポーネント・setup 内 composable では Editor と同じ `const { t } = useI18n()` を利用する。
+- 独自の `useConsoleT()` ラッパーは作らない。setup 外から翻訳が必要な場合のみ、Console 専用 i18n インスタンスの global composer を直接利用する。
 - `createBaseApp` は Editor 以外のアプリも使う共通処理のため、そこに Console 専用 i18n を組み込まない。
 
 ### 2. 翻訳メッセージの統合と Product 拡張
@@ -177,6 +178,7 @@ Console を日本語・英語に対応させ、メイン画面から言語を切
   - おしくらチェイン
   - 言葉の錬金術
 - Product の別ウィンドウ画面で、現在の Console locale に追従する翻訳表示
+- 本体・Product の setup 内翻訳取得を `useI18n()` に統一（独自 `useConsoleT()` を削除）
 
 ### 未検証
 
