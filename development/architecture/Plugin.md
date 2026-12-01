@@ -2,33 +2,32 @@
 
 ## 役割
 
-わんコメに読み込ませるOmikujiBot専用プラグインです。OneSDKのプラグインインターフェースを実装し、次の役割を受け持ちます。
+わんコメに読み込ませる OmikujiBot 専用 Plugin です。OneSDK の Plugin インターフェースを実装し、コメント処理と本番 API の受付を担当します。
 
-- わんコメのコメントをOmikujiBot用のコメント型に変換し、コメント由来のユーザーを記録する
-- サーバーAPI(データ管理API)の本番側の受付
+おみくじのトリガー判定や実行は Generator 側の責務です。
 
-おみくじのトリガー判定や実行はGenerator側の責務です。
-
-## エントリーポイントと登録
+## エントリーポイント
 
 - 実装: `src/plugin/plugin.ts`
 - コメント変換: `src/sdk/subscribe/OmikenComment/OmikenCommentProcessor.ts`
+- API アダプター: `server/adapters/pluginAdapter.ts`
 - ビルド設定: `tools/viteConfig/vite.botPlugin.config.ts`
-- ビルドコマンド: `npm run build:plugin`
 
-プラグインは `OnePlugin` として名前・UID・バージョン・権限(`filter.comment` / `clear`)などを定義し、初期化、コメントフィルター、購読イベント、リクエスト、終了処理を提供します。
+Plugin は OneSDK の初期化、コメントフィルター、購読イベント、リクエスト、終了処理を提供します。
 
 ## コメント処理とユーザーリスト
 
-- `filterComment` でコメントを受け取り、`processOmikenComment` でOmikujiBot用の `OmikenCommentType` に変換します。変換できないコメントはユーザーリストへの記録対象になりません。
-- 変換できたコメントの投稿者を、サーバーのユーザーリスト(`userListService`)に記録します。おみくじが反応したかどうかは記録条件ではありません。このリストはLiveConsoleのユーザー一覧で使われます。
-- コメント自体は加工せず、そのまま返します。
-- わんコメの「クリア」購読(`clear`)で、コメント由来のユーザーだけを空にします。手動で追加したユーザーや手動の操作結果は残します。
+- コメントを `processOmikenComment` で OmikujiBot 用の型に変換します。
+- 変換できたコメントの投稿者を Server の `userListService` に記録します。
+- コメント本文自体は加工せず、そのまま OneComme に返します。
+- わんコメの `clear` 購読では、コメント由来のユーザー一覧をリセットします。
 
-## API連携
+## API 連携
 
-`request` は `pluginRequest` に処理を委譲します。プラグイン用アダプターはOneSDKのリクエストを共通リクエスト形式へ変換し、`server/core/router.ts` に渡します。
+Plugin の `request` は `pluginRequest` に処理を委譲します。Plugin Adapter が OneSDK のリクエストを共通形式へ変換し、Server の共通 Router に渡します。
 
-本番環境では、OBS側(Generator・UI)とブラウザ側(LiveConsole)のデータ管理APIの接続先がこのプラグインです。LiveConsoleからはAxios経由のHTTPリクエストとして届きます。開発時には同じルーターをExpressアダプターから利用できます。
+本家は標準 API を提供し、Product は拡張ルートを追加できます。`plugin.ts` は `products/server/registerPrivateRoutes.ts` が存在する場合に登録関数を読み込み、`registerProductRoutesOnce` を通じて Product のルートを一度だけ登録します。
 
-関連: [Manager](./Manager.md)、[Server](./Server.md)、[Console](./Console.md)
+Product 固有 API の実装は Product リポジトリで管理します。本家の Plugin に商品固有のハンドラーを追加しないでください。
+
+関連: [Server](./Server.md)、[Manager](./Manager.md)
