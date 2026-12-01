@@ -1,12 +1,7 @@
 // packages/HondaJanken/main.ts
 import App from '@/generator/App.vue'
-import { createAppOneSDK } from '@/common/EntryCore/core'
-import { registerCommentBubble } from '@packages/_shared/commentBubble'
+import { startGenerator } from '@/register/startGenerator'
+import { manifest } from './manifest'
 import '@assets/styles/DaisyUiObs.css'
 
-registerCommentBubble()
-
-window.OmikujiBot = window.OmikujiBot ?? {}
-window.OmikujiBot.mountGenerator = () => {
-  createAppOneSDK(App)
-}
+startGenerator(manifest, App)
