@@ -66,7 +66,7 @@
   import { resolveLucideIcon } from '@/common/LucideIcon/useLucideIcon'
   import { useConsoleTheme } from '../composables/useConsoleTheme'
   import { useConsoleLocale, type ConsoleLocale } from '../composables/useConsoleLocale'
-    import { useServerConnection } from '../composables/useServerConnection'
+  import { useServerConnection } from '../composables/useServerConnection'
   import { consoleCategoryMap, getConsoleViewMeta, type ConsoleViewKey } from '../maps/ConsoleViewMap'
   import type { ConsoleViewCategory } from '../types'
   import ServerStatus from './ServerStatus.vue'
