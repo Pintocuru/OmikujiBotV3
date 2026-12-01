@@ -2,7 +2,7 @@
 <template>
   <!-- 画像 -->
   <CharacterStage />
-  <!-- おみくじパネル -->
+  <!-- フキダシ -->
   <CommentBubble />
 </template>
 
