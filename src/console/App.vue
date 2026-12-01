@@ -10,6 +10,7 @@
 </template>
 
 <script setup lang="ts">
+  import { useI18n } from 'vue-i18n'
   import { computed, defineAsyncComponent, h, type Component } from 'vue'
   import ToastHost from '@/common/Notice/ToastHost.vue'
   import DialogHost from '@/common/Dialog/DialogHost.vue'
@@ -18,8 +19,7 @@
   import { useConsoleNavigation } from './composables/useConsoleNavigation'
   import { useConsoleTheme } from './composables/useConsoleTheme'
   import { useConsoleLocale } from './composables/useConsoleLocale'
-  import { useConsoleT } from './composables/useConsoleT'
-  import { useServerConnection } from './composables/useServerConnection'
+    import { useServerConnection } from './composables/useServerConnection'
   import type { ConsoleViewKey } from './maps/ConsoleViewMap'
   import { getConsoleViewLoader } from './consoleRegistry'
 
@@ -27,7 +27,7 @@
   useConsoleLocale()
   useServerConnection()
 
-  const t = useConsoleT()
+  const { t } = useI18n()
   configureDialogLabels(() => ({
     ok: t('console.dialog.ok'),
     cancel: t('console.dialog.cancel'),
