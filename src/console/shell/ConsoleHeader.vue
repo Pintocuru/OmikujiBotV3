@@ -3,20 +3,39 @@
   <header class="flex items-center justify-between p-2 bg-primary text-primary-content shadow-md z-40">
     <div class="flex items-center gap-4 min-w-0">
       <h1 class="font-extrabold text-lg whitespace-nowrap">{{ t('console.title') }}</h1>
-      <nav :role="isDev ? undefined : 'tablist'" :aria-label="t('console.header.navLabel')" class="flex items-center gap-1 min-w-0">
+      <nav
+        :role="isDev ? undefined : 'tablist'"
+        :aria-label="t('console.header.navLabel')"
+        class="flex items-center gap-1 min-w-0"
+      >
         <template v-for="group in groups" :key="group.category ?? 'all'">
           <div v-if="group.category" class="dropdown">
-            <div tabindex="0" role="button" class="flex items-center gap-1 px-2 py-1 text-sm border-b-2 transition-colors whitespace-nowrap cursor-pointer"
-              :class="isActive(group) ? 'border-primary-content font-semibold' : 'border-transparent opacity-80 hover:opacity-100'">
+            <div
+              tabindex="0"
+              role="button"
+              class="flex items-center gap-1 px-2 py-1 text-sm border-b-2 transition-colors whitespace-nowrap cursor-pointer"
+              :class="
+                isActive(group)
+                  ? 'border-primary-content font-semibold'
+                  : 'border-transparent opacity-80 hover:opacity-100'
+              "
+            >
               {{ t(group.label) }}
               <template v-if="isActive(group) && current">
                 <span class="opacity-60" aria-hidden="true">›</span>
-                <component :is="resolveLucideIcon(getConsoleViewMeta(current).icon)" class="w-4 h-4" aria-hidden="true" />
+                <component
+                  :is="resolveLucideIcon(getConsoleViewMeta(current).icon)"
+                  class="w-4 h-4"
+                  aria-hidden="true"
+                />
                 {{ viewLabel(current) }}
               </template>
               <ChevronDown class="w-3 h-3" aria-hidden="true" />
             </div>
-            <ul tabindex="0" class="dropdown-content menu bg-base-100 text-base-content rounded-box z-50 mt-1 w-56 p-1 shadow-lg">
+            <ul
+              tabindex="0"
+              class="dropdown-content menu bg-base-100 text-base-content rounded-box z-50 mt-1 w-56 p-1 shadow-lg"
+            >
               <li v-for="key in group.keys" :key="key">
                 <button type="button" :class="{ 'menu-active': key === current }" @click="selectAndClose(key)">
                   <component :is="resolveLucideIcon(getConsoleViewMeta(key).icon)" class="w-4 h-4" aria-hidden="true" />
@@ -27,10 +46,20 @@
             </ul>
           </div>
           <template v-else>
-            <button v-for="key in group.keys" :key="key" type="button" role="tab" :aria-selected="key === current"
+            <button
+              v-for="key in group.keys"
+              :key="key"
+              type="button"
+              role="tab"
+              :aria-selected="key === current"
               class="flex items-center gap-1 px-2 py-1 text-sm border-b-2 transition-colors whitespace-nowrap"
-              :class="key === current ? 'border-primary-content font-semibold' : 'border-transparent opacity-80 hover:opacity-100'"
-              @click="emit('select', key)">
+              :class="
+                key === current
+                  ? 'border-primary-content font-semibold'
+                  : 'border-transparent opacity-80 hover:opacity-100'
+              "
+              @click="emit('select', key)"
+            >
               <component :is="resolveLucideIcon(getConsoleViewMeta(key).icon)" class="w-4 h-4" aria-hidden="true" />
               {{ viewLabel(key) }}
               <span v-if="getConsoleViewMeta(key).launch === 'window'" aria-hidden="true">↗</span>
@@ -43,8 +72,12 @@
       <ServerStatus />
       <label class="tooltip tooltip-left" :data-tip="t('console.header.language')">
         <span class="sr-only">{{ t('console.header.language') }}</span>
-        <select class="select select-xs bg-primary text-primary-content border-primary-content/40 w-24"
-          :value="locale" :aria-label="t('console.header.language')" @change="onLocaleChange">
+        <select
+          class="select select-xs bg-primary text-primary-content border-primary-content/40 w-24"
+          :value="locale"
+          :aria-label="t('console.header.language')"
+          @change="onLocaleChange"
+        >
           <option value="ja">日本語</option>
           <option value="en">English</option>
         </select>
@@ -78,12 +111,18 @@
   const { isDark, toggleTheme } = useConsoleTheme()
   const themeTitle = computed(() => t(isDark.value ? 'console.header.themeToLight' : 'console.header.themeToDark'))
   const { connected } = useServerConnection()
-  const visibleKeys = computed(() => props.keys.filter((key) => getConsoleViewMeta(key).launch !== 'window' || connected.value))
+  const visibleKeys = computed(() =>
+    props.keys.filter((key) => getConsoleViewMeta(key).launch !== 'window' || connected.value)
+  )
   type TabGroup = { category?: ConsoleViewCategory; label: string; keys: ConsoleViewKey[] }
   const groups = computed<TabGroup[]>(() => {
     if (!isDev) return [{ label: '', keys: visibleKeys.value }]
     return (Object.keys(consoleCategoryMap) as ConsoleViewCategory[])
-      .map((category) => ({ category, label: consoleCategoryMap[category], keys: visibleKeys.value.filter((key) => getConsoleViewMeta(key).category === category) }))
+      .map((category) => ({
+        category,
+        label: consoleCategoryMap[category],
+        keys: visibleKeys.value.filter((key) => getConsoleViewMeta(key).category === category),
+      }))
       .filter((group) => group.keys.length > 0)
   })
   const isActive = (group: TabGroup) => !!props.current && group.keys.includes(props.current)
