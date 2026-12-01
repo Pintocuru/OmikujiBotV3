@@ -2,35 +2,34 @@
 
 ## 役割
 
-Generatorが使用する設定データをGUIで作成・編集するアプリケーションです。おみくじ、イベント、トリガー、キャラクター、UI、各種設定などを編集します。
+Generator が使用する設定データを GUI で作成・編集するアプリケーションです。おみくじ、イベント、トリガー、キャラクター、UI などの設定を編集します。
+
+Editor の共通画面・Store・編集基盤は本家が担当します。商品固有 UI の編集画面や追加機能は、それぞれの Product 定義から登録します。
 
 ## 起動と画面構成
 
 - 開発用エントリーポイント: `src/main.ts`
-- パッケージのエントリーポイント: `packages/OmikujiBot/editor.ts`
-- アプリの切り替えを含むルート: `src/editor/App.vue`
-- エディター画面: `src/editor/EditorApp.vue`
-- データの中心Store: `src/editor/stores/useOmikujiStore.ts`
-- UI編集機能の登録: 各UIの `definition.ts`(`defineUi` の `editor`)、レジストリ: `src/editor/ui/uiEditorRegistry.ts`
+- アプリのルート: `src/editor/App.vue`
+- 編集画面: `src/editor/EditorApp.vue`
+- データの中心 Store: `src/editor/stores/useOmikujiStore.ts`
+- 共通起動処理: `src/register/startEditor.ts`
 
-開発用の `src/main.ts` は `registerAll()` で全機能を登録してから、`createAppNotOneSDK()` で `App.vue` を起動します。
-
-パッケージ用の `packages/OmikujiBot/editor.ts` は、`registerMain()` と `registerEditor()` を実行して必要な機能を登録します。その後、`window.OmikujiBot.mountEditor` を公開し、呼び出し時に `createAppNotOneSDK()` でEditorを起動します。
-
-ルートの `App.vue` はEditor画面とGenerator表示を切り替えます。Generator表示は初回表示時に遅延ロードされます。実際の編集画面は `EditorApp.vue` で、ナビゲーションに応じてトップページや各編集画面を表示します。
+パッケージの `editor.ts` は `startEditor(manifest, editors, App)` を呼び出します。Manifest が利用する UI と、引数で渡す Editor 定義が一致しているかを起動時に検査します。
 
 ## データ管理
 
-`useOmikujiStore` が設定データの状態を保持します。データ入出力、マージ、イベント・アセットのCRUD、プロパティ操作、並び替え、設定操作は、それぞれのcomposableに分割してStoreから組み立てています。
+`useOmikujiStore` が設定データの状態を保持します。データ入出力、マージ、イベント・アセットの CRUD、プロパティ操作、並び替え、設定操作などを Store と composable に分けて管理します。
 
-データ形式の検証・既定値補完は `src/types/OmikujiData/` のスキーマを基盤とします。
+データ形式の検証と既定値補完は `src/types/` の Zod スキーマを基盤とします。
 
-`EditorApp.vue` ではサーバーの接続状態を確認し、利用できる場合はGenerator設定を読み込みます。読み込みできない場合はローカルの `omikujiData.js` を開きます。
+設定データの保存・読み込みは、サーバー接続が利用できる場合は Manager の API サービスを使用します。接続できない場合のローカルデータ読み込みなど、編集画面自体の基本動作は Editor 側が担当します。
 
-## UI編集
+## UI 編集機能の登録
 
-UIごとの編集画面・プレビュー・スロット編集画面は、各UIの `definition.ts` の `editor` に書き、`registerUiDefinitions` が `registerUiEditor` へ登録します。本体のUIは `src/register/registerUi.ts` の `Record<KnownUiKind, UiDefinition>` で、UI種別ごとの登録漏れを型で検出します。詳しくは [登録の仕組み](./Registration.md) を参照してください。
+UI の編集画面・プレビュー・スロット編集画面は、UI の定義に含まれる Editor 情報から登録します。
 
-パッケージ用の登録は `packages/OmikujiBot/register.ts` の `registerEditor()` が担当し、配布対象のUIに必要な編集機能だけを登録します。
+- 配信画面側の UI Runtime と Editor 定義は分離して登録できます。
+- `startEditor` は Manifest が使用する UI と Editor 定義の過不足を検査します。
+- Product 固有 UI の Editor 定義は Product 側で管理し、Product の Editor エントリーポイントから渡します。
 
-関連: [Generator](./Generator.md)、[UI](./UI.md)、[Manager](./Manager.md)
+登録の詳細は [Registration](./Registration.md)、UI の共通仕様は [UI](./UI.md) を参照してください。
