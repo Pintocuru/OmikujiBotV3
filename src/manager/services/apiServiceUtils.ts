@@ -1,6 +1,7 @@
 // src/manager/services/apiServiceUtils.ts
 import type { DataManagerType, DataVersionStatus, FileItem } from '@/manager/types'
 import type { MetaDataType } from '@/types/core/MetaDataSchema'
+import type { PresetRequirements } from '@/common/buildValidation/collectRequirements'
 import { DATA_VERSION } from '@/version'
 import type { ApiActionName, PresetScope } from '@server/api/actions'
 
@@ -136,7 +137,12 @@ export function getErrorMessage(action: string | undefined, status: number): str
 /**
  * APIのレスポンスをファイルアイテムに変換
  */
-export function toFileItem(raw: { name: string; modified: string; meta?: MetaDataType }): FileItem {
+export function toFileItem(raw: {
+  name: string
+  modified: string
+  meta?: MetaDataType
+  requirements?: PresetRequirements
+}): FileItem {
   const parts = raw.name.split('/')
   const displayName = parts[parts.length - 1].replace(/\.json$/, '')
   const folder = parts.length > 1 ? parts.slice(0, -1).join('/') : null
@@ -146,6 +152,7 @@ export function toFileItem(raw: { name: string; modified: string; meta?: MetaDat
     folder,
     modified: raw.modified,
     meta: raw.meta,
+    requirements: raw.requirements,
   }
 }
 

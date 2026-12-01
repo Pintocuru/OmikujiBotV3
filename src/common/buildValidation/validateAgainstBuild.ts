@@ -1,5 +1,6 @@
 // src/common/buildValidation/validateAgainstBuild.ts
 import { isGameScriptKey, OmikujiDataType, UiKind } from '@/types/OmikujiData'
+import { collectRequirements, type PresetRequirements } from './collectRequirements'
 import { getLayoutLoader, getUiLoader } from '@/ui/uiRegistry'
 import { getGameScriptLoader } from '@/games/gameScriptRegistry'
 import { dialog } from '@/common/Dialog/dialogState'
@@ -39,65 +40,21 @@ export const formatBuildMismatchMessage = (items: UnsupportedKey[], translate?: 
   return translate(`${key}.message`, { details })
 }
 
-/** データ内の step(kind: 'gameScript')から scriptKey を集める。assets 配下のどこにあっても拾える */
-const collectGameScriptKeys = (node: unknown, found: Set<string>): void => {
-  if (Array.isArray(node)) {
-    node.forEach((child) => collectGameScriptKeys(child, found))
-    return
-  }
-  if (node === null || typeof node !== 'object') return
-
-  const record = node as Record<string, unknown>
-  if (record.kind === 'gameScript' && typeof record.scriptKey === 'string' && record.scriptKey) {
-    found.add(record.scriptKey)
-  }
-  Object.values(record).forEach((child) => collectGameScriptKeys(child, found))
-}
-
-/** データ内の step(kind: 'message')から uiKey を集める。assets 配下のどこにあっても拾える */
-const collectUiKeys = (node: unknown, found: Set<string>): void => {
-  if (Array.isArray(node)) {
-    node.forEach((child) => collectUiKeys(child, found))
-    return
-  }
-  if (node === null || typeof node !== 'object') return
-
-  const record = node as Record<string, unknown>
-  if (record.kind === 'message' && typeof record.uiKey === 'string' && record.uiKey) {
-    found.add(record.uiKey)
-  }
-  Object.values(record).forEach((child) => collectUiKeys(child, found))
-}
-
 /**
- * データが、このビルドで未登録のキーを使っていないか検証する
+ * 使用機能のうち、このビルドで未登録のものを返す
  * @returns 未対応キーの一覧(空配列なら問題なし)
  */
-export const validateAgainstBuild = (data: OmikujiDataType): UnsupportedKey[] => {
+export const findUnsupported = ({ ui, layouts, gameScripts }: PresetRequirements): UnsupportedKey[] => {
   const unsupported: UnsupportedKey[] = []
 
-  // UI 種別: settings に設定がある種別だけが「使用中」
-  for (const kind of Object.keys(data.ui.settings) as UiKind[]) {
-    if (data.ui.settings[kind] && !getUiLoader(kind)) unsupported.push({ type: 'ui', key: kind })
+  for (const kind of ui) {
+    if (!getUiLoader(kind as UiKind)) unsupported.push({ type: 'ui', key: kind })
   }
-
-  // レイアウト
-  const { layout } = data.ui
-  if (layout && !getLayoutLoader(layout)) unsupported.push({ type: 'layout', key: layout })
-
-  // シナリオステップで指定された UI 種別
-  const uiKeys = new Set<string>()
-  collectUiKeys(data.assets, uiKeys)
-  for (const uiKey of uiKeys) {
-    if (!getUiLoader(uiKey as UiKind) && !unsupported.some((u) => u.type === 'ui' && u.key === uiKey)) {
-      unsupported.push({ type: 'ui', key: uiKey })
-    }
+  for (const layout of layouts) {
+    if (!getLayoutLoader(layout)) unsupported.push({ type: 'layout', key: layout })
   }
-
   // gameScript: scriptKey は文字列なので、gameScriptKeys にない値も未対応として扱う
-  const scriptKeys = new Set<string>()
-  collectGameScriptKeys(data.assets, scriptKeys)
-  for (const scriptKey of scriptKeys) {
+  for (const scriptKey of gameScripts) {
     if (!isGameScriptKey(scriptKey) || !getGameScriptLoader(scriptKey)) {
       unsupported.push({ type: 'gameScript', key: scriptKey })
     }
@@ -105,6 +62,14 @@ export const validateAgainstBuild = (data: OmikujiDataType): UnsupportedKey[] =>
 
   return unsupported
 }
+
+/**
+ * データが、このビルドで未登録のキーを使っていないか検証する
+ * (使用機能の抽出は collectRequirements。Manager の一覧でも同じ抽出を使う)
+ * @returns 未対応キーの一覧(空配列なら問題なし)
+ */
+export const validateAgainstBuild = (data: OmikujiDataType): UnsupportedKey[] =>
+  findUnsupported(collectRequirements(data))
 
 /**
  * 「データ不一致」エラー

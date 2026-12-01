@@ -1,7 +1,7 @@
 // tools/viteConfig/CreateViteAliases.ts
 import fs from 'fs'
 import path from 'path'
-import tsconfig from '../../tsconfig.json'
+import tsconfig from '../../tsconfig.json' with { type: 'json' }
 
 // tsconfig.json の paths をVite の resolve.alias 形式に変換する関数
 export function createViteAliases(baseDir: string): Record<string, string> {

@@ -32,7 +32,10 @@ export async function listFiles(scope: unknown, ctx: RequestContext): Promise<Ap
   if (!target.ok) return target.result
 
   return guard('List files', 'Failed to list files', async () => {
-    const files = await fileSystem.getFileList(target.dir, { readOnly: target.readOnlyList })
+    const files = await fileSystem.getFileList(target.dir, {
+      readOnly: target.readOnlyList,
+      withRequirements: true,
+    })
     return ok(files)
   })
 }

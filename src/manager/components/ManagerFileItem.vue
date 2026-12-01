@@ -25,6 +25,13 @@
         <span v-else-if="status === 'unsupported'" class="badge badge-error badge-xs">{{
           t('manager.files.unsupported')
         }}</span>
+        <!-- このビルドに無い UI / gameScript / レイアウトを使っている -->
+        <span
+          v-if="buildMismatchTip"
+          class="badge badge-error badge-xs tooltip tooltip-top"
+          :data-tip="buildMismatchTip"
+          >{{ t('manager.files.buildUnsupported') }}</span
+        >
       </div>
     </div>
 
@@ -32,9 +39,13 @@
       <!-- 設定を読み込む -->
       <button
         @click="onApply"
-        :disabled="managerStore.isLoading || managerStore.isAnyLoading || status === 'unsupported'"
+        :disabled="
+          managerStore.isLoading || managerStore.isAnyLoading || status === 'unsupported' || !!buildMismatchTip
+        "
         class="btn btn-xs btn-primary tooltip tooltip-top"
-        :data-tip="status === 'unsupported' ? t('manager.files.unsupportedTip') : t('manager.files.load')"
+        :data-tip="
+          buildMismatchTip ?? (status === 'unsupported' ? t('manager.files.unsupportedTip') : t('manager.files.load'))
+        "
       >
         <Download class="w-3 h-3" />
       </button>
@@ -65,6 +76,7 @@
   import FileMenuDropdown from './FileMenuDropdown.vue'
   import { useManagerStore } from '@/manager/stores/useManagerStore'
   import { getDataVersionStatus } from '@/manager/services/apiServiceUtils'
+  import { findUnsupported, formatBuildMismatchMessage } from '@/common/buildValidation/validateAgainstBuild'
   import { Download } from '@lucide/vue'
 
   const props = withDefaults(
@@ -88,4 +100,13 @@
   }
   // meta が無いファイルは状態なし(従来どおり読み込める)
   const status = computed(() => (props.file.meta ? getDataVersionStatus(props.file.meta.dataVersion) : null))
+
+  // このビルドで未登録の機能を使っていれば、読み込みを拒否する理由の文言。問題なし・判定できない(requirements なし)ときは undefined
+  // (判定できないものは従来どおり押せる。読み込み時の validateAgainstBuild が最終的に弾く)
+  const buildMismatchTip = computed(() => {
+    if (!props.file.requirements) return undefined
+    const unsupported = findUnsupported(props.file.requirements)
+    if (unsupported.length === 0) return undefined
+    return formatBuildMismatchMessage(unsupported, (key, values) => t(key, values ?? {}))
+  })
 </script>
