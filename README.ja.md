@@ -11,55 +11,55 @@ OmikujiBotは、配信向けアプリ「わんコメ」で動作するアプリ�
 
 設定データを読み込み、コメントやタイマーなどのイベントを処理します。トリガー条件に応じて抽選や各種処理を実行し、配信画面に表示するメッセージなどを生成します。Generator は Plugin がなくても利用できます。
 
-[詳細: Generator](docs/architecture/Generator.md)
+[詳細: Generator](development/architecture/Generator.md)
 
 ### Editor : 設定エディター (`src/editor`)
 
 Generatorが使用する設定データをGUIで作成・編集します。おみくじ、イベント、トリガー、キャラクター、UIなどを設定できます。
 
-[詳細: Editor](docs/architecture/Editor.md)
+[詳細: Editor](development/architecture/Editor.md)
 
 ### UI : 配信画面UI (`src/ui`)
 
 コメント吹き出し、ランキング、カウンターなど、配信画面に表示するUIコンポーネントを提供します。役割別フォルダ(`bot/`, `counter/`, `game/`, `user/`)に分類されており、UIごとのレイアウトや設定画面も含みます。
 
-[詳細: UI](docs/architecture/UI.md)
+[詳細: UI](development/architecture/UI.md)
 
 ### Manager : データマネージャー (`src/manager`)
 
 EditorやGenerator、LiveConsoleが利用する設定ファイルや配信データを、サーバーAPI経由で管理します。
 
-[詳細: Manager](docs/architecture/Manager.md)
+[詳細: Manager](development/architecture/Manager.md)
 
 ### Games : ゲームスクリプト (`src/games`)
 
 Generatorから実行されるゲーム・ツール用スクリプトです。実行結果としてステップやランキングメッセージなどを返します。
 
-[詳細: Games](docs/architecture/Games.md)
+[詳細: Games](development/architecture/Games.md)
 
 ### Plugin : わんコメプラグイン (`src/plugin`)
 
 OmikujiBot 専用のわんコメプラグインです。サーバー API を提供し、Generator の情報やユーザー情報などの管理、Console との連携、機能拡張を担います。
 
-[詳細: Plugin](docs/architecture/Plugin.md)
+[詳細: Plugin](development/architecture/Plugin.md)
 
 ### Console : 操作・管理環境 (`src/console`)
 
 ユーザー管理、Generator の情報閲覧、ゲームなどをブラウザから操作・管理する汎用 Web アプリです。利用には Plugin とサーバーが必要です。
 
-[詳細: Console](docs/architecture/Console.md)
+[詳細: Console](development/architecture/Console.md)
 
 ### Server : サーバー処理 (`server`)
 
 わんコメプラグインと開発用Expressサーバーから共通利用されるAPI処理を提供します。開発時にはExpress APIサーバーとVite開発サーバーを起動します。
 
-[詳細: Server](docs/architecture/Server.md)
+[詳細: Server](development/architecture/Server.md)
 
 ### Packages : 配布パッケージ (`packages`)
 
 製品ごとの構成やエントリーポイント、ビルド対象を定義します。Generator・Editor・Consoleなどを製品に応じて組み合わせ、Viteでビルドします。
 
-[詳細: Packages](docs/architecture/Packages.md)
+[詳細: Packages](development/architecture/Packages.md)
 
 ## ディレクトリ構造
 
@@ -91,4 +91,4 @@ OmikujiBot 専用のわんコメプラグインです。サーバー API を提�
 | `i18n/`      | 多言語対応                                                 |
 | `types/`     | Zodスキーマ・型定義                                        |
 
-開発者向けの詳細は [アーキテクチャ資料](docs/architecture/README.md) を参照してください。
+開発者向けの詳細は [アーキテクチャ資料](development/architecture/README.md) を参照してください。
