@@ -2,7 +2,7 @@
 // 登録情報(loader・editor・アイコン・メタ・レイアウト対応表)の同期漏れを集める。
 // registerAll / registerAllPrivate の後に呼ぶ。問題がなければ空配列を返す (テストから使う)
 import { getRegisteredUiKinds, getRegisteredLayoutKeys } from '@/ui/uiRegistry'
-import { uiLayoutMap } from '@/ui/uiLayoutMap'
+import { uiLayoutMap, getLayoutUis } from '@/ui/uiLayoutMap'
 import { getUiEditorEntries } from '@/editor/ui/uiEditorRegistry'
 import { uiKindIcons } from '@/maps/OmikujiData'
 import { getUiMessageSpec } from '@/types/generator/scripts/BotMessageSlotMap'
@@ -32,7 +32,7 @@ export const collectRegistrationProblems = (): string[] => {
   // レイアウト: 対応表と登録の食い違い
   const layoutKeys = getRegisteredLayoutKeys()
   for (const layout of layoutKeys) {
-    if (!uiLayoutMap[layout]) problems.push(`レイアウト ${layout}: 対応表(uiLayoutMap)に未登録`)
+    if (!getLayoutUis(layout)) problems.push(`レイアウト ${layout}: 対応表(uiLayoutMap)に未登録`)
   }
   for (const [layout, kinds] of Object.entries(uiLayoutMap)) {
     for (const kind of kinds ?? []) {

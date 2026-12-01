@@ -1,11 +1,11 @@
 // src/register/startConsole.ts
-// LiveConsole の入口。登録と、window.OmikujiBot.mountConsole の設定を行う
+// LiveConsole の入口。コンソール画面の登録と、window.OmikujiBot.mountConsole の設定を行う
+// (コンソール画面はマニフェストに入れず、ここに別に渡す。タブの並び順は、配列の並び順)
 import { createBaseApp } from '@/common/EntryCore/core'
-import type { Manifest } from '@/register/defineManifest'
-import { registerForConsole } from '@/register/registerManifest'
+import { registerConsoleViewDefinitions, type ConsoleViewDefinition } from '@/register/defineConsoleView'
 
-export const startConsole = (manifest: Manifest, App: Parameters<typeof createBaseApp>[0]) => {
-  registerForConsole(manifest)
+export const startConsole = (views: readonly ConsoleViewDefinition[], App: Parameters<typeof createBaseApp>[0]) => {
+  registerConsoleViewDefinitions(views)
   window.OmikujiBot = window.OmikujiBot ?? {}
   window.OmikujiBot.mountConsole = () => {
     createBaseApp(App).mount('#App')

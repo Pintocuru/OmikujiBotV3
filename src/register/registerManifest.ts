@@ -4,7 +4,6 @@ import type { Manifest } from '@/register/defineManifest'
 import type { LayoutDefinition } from '@/register/defineLayout'
 import { registerUiRuntimes, registerUiEditors, type UiDefinition, type UiRuntimeDefinition } from '@/register/defineUi'
 import { registerGameScriptDefinitions } from '@/register/defineGameScript'
-import { registerConsoleViewDefinitions } from '@/register/defineConsoleView'
 import { registerLayout } from '@/ui/uiRegistry'
 import { registerLayoutUis } from '@/ui/uiLayoutMap'
 
@@ -71,10 +70,4 @@ export const registerForEditor = (manifest: Manifest, editors: readonly UiDefini
   }
   registerRuntime(manifest)
   registerUiEditors(editors)
-}
-
-/** コンソール側の登録(コンソール画面と、必要なゲームスクリプト) */
-export const registerForConsole = (manifest: Manifest) => {
-  if (manifest.consoleViews?.length) registerConsoleViewDefinitions(manifest.consoleViews)
-  if (manifest.games?.length) registerGameScriptDefinitions(manifest.games)
 }
