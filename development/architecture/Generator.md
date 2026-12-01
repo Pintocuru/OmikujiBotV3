@@ -2,32 +2,38 @@
 
 ## 役割
 
-配信中に動作するBOT本体です。設定データを読み込み、コメントやタイマーなどのイベントを処理し、条件に合ったおみくじ・ステップを実行してUIへメッセージを渡します。
+配信中に動作する BOT 本体です。設定データを読み込み、コメントやタイマーなどのイベントを処理し、トリガー条件に応じて抽選やステップを実行して配信画面に表示するメッセージを生成します。
 
-## 起動と初期化
+Generator の起動と実行基盤は本家が担当します。どの UI・レイアウト・ゲームスクリプトを利用するかは、パッケージの Manifest で決まります。
 
-- パッケージのエントリーポイント: `packages/OmikujiBot/main.ts`
+## 起動
+
 - アプリ本体: `src/generator/App.vue`
-- OneSDKを利用する起動処理: `src/common/EntryCore/core.ts`
+- 共通起動処理: `src/register/startGenerator.ts`
+- Manifest による登録: `src/register/registerManifest.ts`
+- OneSDK を利用する共通 Entry: `src/common/EntryCore/core.ts`
 - 初期化: `src/generator/composables/useAppInitializer.ts`
 
-`packages/OmikujiBot/main.ts` は起動時に `registerMain()` を呼び出し、リリース対象のUI・レイアウト・コンポーネント・ゲームスクリプトを登録します。`mountGenerator()` は `createAppOneSDK()` を呼び、OneSDKの `ready()` 完了後に `App.vue` をマウントします。
-
-`useAppInitializer` は初期化中にコメント取得を開始します。初回コメントの受信後、サーバーからGenerator設定を同期し、ユーザー統計のポーリングを開始してから状態を `ready` にします。初回ロード時のコメントは統計に記録しますが、コメントイベントへの応答は行いません。
+パッケージの `main.ts` は `startGenerator(manifest, App)` を呼び出します。起動時に Manifest の内容を登録し、OneSDK の準備完了後に Generator をマウントします。
 
 ## イベント処理
 
 主な実装:
 
-- `src/generator/scripts/EventProcess/`: コメント、タイマー、サービス、リアクション、パッド等のイベント処理
+- `src/generator/scripts/EventProcess/`: コメント、タイマー、サービス、リアクション、パッドなどのイベント処理
 - `src/generator/scripts/trigger/TriggerChecker.ts`: 複合トリガー条件の判定
-- `src/engine/DrawOmikuji/`: おみくじ抽選
-- `src/engine/`: ステップやプレースホルダー等の実行基盤
+- `src/engine/`: おみくじ抽選、ステップ実行、プレースホルダーなどの共通処理基盤
 
-コメントイベントでは、有効なルールを順番に確認し、トリガー条件を満たした場合におみくじアイテムを抽選します。通常のステップ実行対象であれば、ステップを処理してBOTメッセージを生成します。
+コメントイベントでは、有効なルールを確認し、トリガー条件を満たした場合におみくじアイテムを抽選します。対象のステップを実行し、BOT メッセージなどの結果を生成します。
 
-## UI表示
+## UI・レイアウトの表示
 
-`src/generator/App.vue` は設定されたUIをUI Registryから解決して表示します。レイアウトが指定されている場合はレイアウトを優先します。ビルドに登録されていないUI・レイアウト・ゲームスクリプトがデータに含まれる場合は、不一致として通知します。
+`src/generator/App.vue` は設定データと Registry を照合し、有効な UI またはレイアウトを読み込んで表示します。
 
-関連: [UI](./UI.md)、[Games](./Games.md)、[Manager](./Manager.md)
+- UI 単位の表示では、UI Registry から loader を取得します。
+- レイアウトが指定されている場合は、レイアウトを優先します。
+- ビルドに登録されていない UI・レイアウト・ゲームスクリプトが設定データに含まれる場合は、データ不一致として通知します。
+
+実際に利用できる UI・レイアウト・ゲームスクリプトは、パッケージの Manifest と Product 側の登録定義によって異なります。
+
+関連: [UI](./UI.md)、[Games](./Games.md)、[Registration](./Registration.md)

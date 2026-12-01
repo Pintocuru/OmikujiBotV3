@@ -2,61 +2,54 @@
 
 ## 役割
 
-Manager、Generator、LiveConsoleからのAPIリクエストを処理し、設定ファイル・ゲーム状態・ユーザー情報などを管理するサーバー側の共通処理です。
+Manager、Generator、Console などからの API リクエストを処理し、設定ファイル・ゲーム状態・ユーザー情報などを管理する共通サーバー機能です。
+
+本家は標準 API と共通 Router / Handler / Service を提供します。Product 固有の API ルートと処理は Product 側で実装し、拡張登録の仕組みを利用します。
 
 ## 共通処理
 
-- `server/api/actions.ts`: クライアントとサーバーが共有するAPIアクション定義
-- `server/core/router.ts`: 共通ルーター
-- `server/core/handlers/`: APIアクションごとの処理
-- `server/core/services/`: ファイルシステムやコメントユーザーリスト等のサービス
-- `server/adapters/`: 呼び出し元ごとのリクエスト・レスポンス変換
+- `server/api/actions.ts`: 標準 API アクション定義
+- `server/core/router.ts`: 共通 Router と拡張ルート登録
+- `server/core/handlers/`: 標準 API アクションごとの処理
+- `server/core/services/`: ファイルシステムやユーザーリストなどの共通 Service
+- `server/adapters/`: Plugin / Express のリクエスト・レスポンス変換
+- `server/types/`: リクエスト・レスポンス・実行コンテキストの型
 
-共通ルーターは、呼び出し元に応じたコンテキストを受け取り、同じAPI処理を実行します。
+共通 Router は呼び出し元ごとの Context を受け取り、同じ標準 API 処理を実行します。
 
-### ハンドラー
+## 標準 Handler
 
-| ハンドラー | 役割 |
+| Handler | 役割 |
 | --- | --- |
 | `configHandler` | 設定ファイルの読み書き・移動・削除 |
-| `generatorHandler` | Generator設定・パッケージの読み書き |
+| `generatorHandler` | Generator 設定・パッケージの読み書き |
 | `omikujiHandler` | おみくじデータの保存 |
 | `gameStateHandler` | ゲームログ・ゲームステートの記録と取得 |
-| `userStatsHandler` | ユーザーの操作結果(得点・チーム・タグ・バッジ・表示順など)と手動ユーザーの管理、LiveConsole用ユーザー一覧の構築 |
-| `padHandler` | ポン出し(EventPads)の状態と操作 |
-| `gameConfigHandler` | ブラウザゲームごとの設定ファイルの読み書き |
-| `aiHandler` | AI設定の保存と問い合わせ(WordAlchemyなどで使用) |
+| `userStatsHandler` | ユーザー統計・手動ユーザーの管理 |
+| `padHandler` | ポン出しの状態と操作 |
+| `gameConfigHandler` | ゲーム設定ファイルの読み書き |
+| `aiHandler` | AI 設定の保存と問い合わせ |
 
-### Product(商品)側のルート
+## Product API の拡張
 
-LiverBingoのAPI(`bingoHandler` / `bingoPatternHandler`)は Engine には置かず、Product側が `registerApiRoutes()` で登録します。アクション定義(`BINGO_ACTION`)もProduct側です。登録は `src/plugin/plugin.ts`(本番)と `server/dev-api.ts`(開発)が、`products/` があるときだけ行います(`server/core/productRoutes.ts` で1回だけ実行)。`products/` がなくても Engine 単体でビルドできます。
+共通 Router の `registerApiRoutes()` は、標準アクション以外の GET / POST ルートを追加登録するための仕組みです。同じメソッド・アクションの重複登録はエラーになります。
 
-### サービス
+Product の登録関数は `products/server/registerPrivateRoutes.ts` から提供され、Plugin 起動時と開発用 Express API 起動時に読み込まれます。登録の多重実行は `server/core/productRoutes.ts` の `registerProductRoutesOnce()` で防ぎます。
 
-- `fileSystemService` / `directoryService`: ファイルの読み書きと保存先の管理
-- `userListService`: プラグインが受け取ったコメント由来ユーザーの記録・取得・リセット。メモリ上で管理する
-- `aiService`: AI問い合わせの本体
+Product の Handler / Service / API 定義は Product リポジトリで管理します。本家の標準 Handler に商品固有処理を混在させないでください。
 
-ユーザー情報は、コメント由来ユーザーを `userListService` が管理し、得点などの操作結果や手動ユーザーを `userStatsHandler` がファイルに保存します。LiveConsole用の一覧は両者の情報を組み合わせて構築します。
+## 本番: OneComme Plugin
 
-## 本番: わんコメプラグイン
-
-`src/plugin/plugin.ts` から `server/adapters/pluginAdapter.ts` を経由して共通ルーターを呼び出します。プラグイン用コンテキストを使って処理します。
-
-LiveConsoleはブラウザページのため、Axios経由のHTTPリクエストとしてわんコメに届き、プラグインが受け取ります。
+`src/plugin/plugin.ts` から Plugin Adapter を経由して共通 Router を呼び出します。OneSDK のリクエストは共通形式へ変換され、Plugin 用 Context で処理されます。
 
 ## 開発: Express API
 
-`npm run dev` は `server/start-dev-server.ts` を起動します。このスクリプトは開発用Express APIサーバーとVite開発サーバーを起動します。
+`npm run dev` は `server/start-dev-server.ts` を起動し、開発用 Express API と Vite 開発サーバーを起動します。`server/dev-api.ts` は Express Adapter を通じて共通 Router を利用します。
 
-Express側は `server/dev-api.ts` で起動し、`server/adapters/expressAdapter.ts` が共通ルーターへ接続します。開発環境ではわんコメがなくても動作確認できるよう、ダミーユーザーの投入など開発専用のAPI(`seed-mock-users`)も許可されます。これらの開発専用アクションはExpressコンテキスト(`allowMock`)でのみ有効で、プラグイン経由では存在しないアクションとして扱われます。
+開発用 API は localhost からのアクセスに限定されます。開発環境では、わんコメに接続しなくても動作確認できるよう、開発専用のモックユーザー関連処理も利用できます。
 
-開発用APIサーバーはlocalonlyです。`localhost`以外のHost / Originからのリクエストを403にします(他サイトからのfetchやDNSリバインディング対策)。
+## 状態と保存
 
-## 保存データとメモリ上の状態
+標準 API の保存先やファイル形式は、各 Handler / Service の実装を参照してください。メモリ上で管理する状態とファイルへ保存する状態は、各機能の実装で区別されています。
 
-設定ファイル、Generator設定、おみくじデータ、ゲームログ・ゲームステート、ユーザー操作結果、ポン出しの状態、ビンゴパターン、ゲームごとの設定、AI設定などをファイルに保存します。具体的な保存先やファイル形式は各ハンドラー・サービスの実装を参照してください。
-
-一方、Product側の `bingoHandler` が保持するビンゴ命令キューとカードのスナップショットはメモリ上の状態であり、サーバー再起動時に失われます。ビンゴパターンは `bingoPatternHandler` がファイルに保存します。また、コメント由来ユーザーの一覧も `userListService` がメモリ上で管理します。
-
-関連: [Plugin](./Plugin.md)、[Manager](./Manager.md)、[Console](./Console.md)、[OBS側のサーバーアクセス](../conventions/obs-server-access.md)
+関連: [Plugin](./Plugin.md)、[Manager](./Manager.md)
