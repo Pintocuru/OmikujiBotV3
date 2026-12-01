@@ -17,8 +17,8 @@
 
 <script setup lang="ts">
   import { ConsoleStatus } from '@/console/types'
-  import { useConsoleT } from '@/console/composables/useConsoleT'
+  import { useI18n } from 'vue-i18n'
 
   defineProps<{ status: ConsoleStatus; errorMessage: string }>()
-  const t = useConsoleT()
+  const { t } = useI18n()
 </script>
