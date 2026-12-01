@@ -11,55 +11,55 @@ The shared OmikujiBot engine consists of various components, including the Gener
 
 Loads configuration data and processes events such as comments and timers. It runs lotteries and various other processes according to trigger conditions, and generates messages and other content to display on the stream screen. The Generator can be used without the Plugin.
 
-[Details: Generator](docs/architecture/Generator.md)
+[Details: Generator](development/architecture/Generator.md)
 
 ### Editor : Configuration editor (`src/editor`)
 
 Creates and edits, through a GUI, the configuration data used by the Generator. You can configure omikuji, events, triggers, characters, UI, and more.
 
-[Details: Editor](docs/architecture/Editor.md)
+[Details: Editor](development/architecture/Editor.md)
 
 ### UI : Stream screen UI (`src/ui`)
 
 Provides UI components displayed on the stream screen, such as comment bubbles, rankings, and counters. They are organized into role-based folders (`bot/`, `counter/`, `game/`, `user/`), and include layouts and configuration screens for each UI.
 
-[Details: UI](docs/architecture/UI.md)
+[Details: UI](development/architecture/UI.md)
 
 ### Manager : Data manager (`src/manager`)
 
 Manages, via the server API, the configuration files and stream data used by the Editor, Generator, and LiveConsole.
 
-[Details: Manager](docs/architecture/Manager.md)
+[Details: Manager](development/architecture/Manager.md)
 
 ### Games : Game scripts (`src/games`)
 
 Game and tool scripts executed by the Generator. They return steps, ranking messages, and other results of their execution.
 
-[Details: Games](docs/architecture/Games.md)
+[Details: Games](development/architecture/Games.md)
 
 ### Plugin : OneComme plugin (`src/plugin`)
 
 A OneComme plugin dedicated to OmikujiBot. It provides the server API, and handles management of Generator information and user information, integration with the Console, and feature extensions.
 
-[Details: Plugin](docs/architecture/Plugin.md)
+[Details: Plugin](development/architecture/Plugin.md)
 
 ### Console : Operation and management environment (`src/console`)
 
 A general-purpose web app for operating and managing user management, viewing Generator information, games, and more from a browser. Using it requires the Plugin and a server.
 
-[Details: Console](docs/architecture/Console.md)
+[Details: Console](development/architecture/Console.md)
 
 ### Server : Server processing (`server`)
 
 Provides API processing shared by the OneComme plugin and the development Express server. During development, it starts the Express API server and the Vite development server.
 
-[Details: Server](docs/architecture/Server.md)
+[Details: Server](development/architecture/Server.md)
 
 ### Packages : Distribution packages (`packages`)
 
 Defines the configuration, entry points, and build targets for each product. It combines the Generator, Editor, Console, and other components according to the product, and builds them with Vite.
 
-[Details: Packages](docs/architecture/Packages.md)
+[Details: Packages](development/architecture/Packages.md)
 
 ## Directory Structure
 
@@ -91,4 +91,4 @@ Defines the configuration, entry points, and build targets for each product. It 
 | `i18n/`      | Internationalization                                                     |
 | `types/`     | Zod schemas and type definitions                                         |
 
-For developer details, see the [architecture documentation](docs/architecture/README.md).
+For developer details, see the [architecture documentation](development/architecture/README.md).
