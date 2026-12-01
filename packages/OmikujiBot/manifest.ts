@@ -1,0 +1,11 @@
+// packages/OmikujiBot/manifest.ts
+// このパッケージが使うもの(ここに書いたものだけが登録・同梱される)
+import { defineManifest } from '@/register/defineManifest'
+import { commentBubbleLayout, gameRankingLayout, kujibikiPanelLayout } from '@/layout/layouts'
+import { gouseiSuikaGame } from '@/games/scripts/game/GouseiSuika/definition'
+import { commentBotGame } from '@/games/scripts/tool/CommentBot/definition'
+
+export const manifest = defineManifest({
+  layouts: [commentBubbleLayout, gameRankingLayout, kujibikiPanelLayout],
+  games: [gouseiSuikaGame, commentBotGame],
+})

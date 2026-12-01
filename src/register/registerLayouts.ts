@@ -1,10 +1,7 @@
 // src/register/registerLayouts.ts
+// 開発用の全部入り registerAll が使う。配布パッケージは、マニフェストからレイアウトを登録する
 import { registerLayout } from '@/ui/uiRegistry'
+import { coreLayouts } from '@/layout/layouts'
 
-// Layout
 export const registerAllLayouts = () =>
-  registerLayout({
-    commentBubble: () => import('@/layout/CommentBubble.vue'),
-    gameRanking: () => import('@/layout/GameRanking.vue'),
-    kujibikiPanel: () => import('@/layout/KujibikiPanel.vue'),
-  })
+  registerLayout(Object.fromEntries(coreLayouts.map((layout) => [layout.key, layout.loader])))

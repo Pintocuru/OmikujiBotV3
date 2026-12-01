@@ -1,7 +1,6 @@
 // src/register/defineManifest.ts
 import type { LayoutDefinition } from '@/register/defineLayout'
 import type { GameScriptDefinition } from '@/register/defineGameScript'
-import type { ConsoleViewDefinition } from '@/register/defineConsoleView'
 
 /**
  * パッケージ 1 つぶんの「何を使うか」の定義(ここに書いたものだけが登録・同梱される)。
@@ -11,8 +10,8 @@ export type Manifest = {
   layouts: readonly [LayoutDefinition, ...LayoutDefinition[]]
   /** 使うゲームスクリプト */
   games?: readonly GameScriptDefinition[]
-  /** 使うコンソール画面(タブの並び順は、この配列の並び順) */
-  consoleViews?: readonly ConsoleViewDefinition[]
+  // コンソール画面は、ここに入れない。配布ビルドはコード分割をしないため、
+  // main.ts が import するマニフェストに入れると、コンソールのコードが OBS 配布物に同梱される(startConsole に別に渡す)
 }
 
 /** 型推論のためのヘルパー(実体は恒等関数。レイアウトキーのリテラル型を保つ) */
