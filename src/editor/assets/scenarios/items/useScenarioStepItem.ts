@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue'
 import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
 import type { ScenarioStepKind, ScenarioStepType, ScenarioStepWithIdType, UiKind } from '@/types/OmikujiData'
-import { uiLayoutMap } from '@/ui/uiLayoutMap'
+import { getLayoutUis } from '@/ui/uiLayoutMap'
 import { postUiKinds } from '@/types/generator'
 import { createDefaultStep } from './createDefaultStep'
 import { stepSchemaMap } from './ScenarioStepKindMap'
@@ -60,7 +60,7 @@ export const useScenarioStepItem = (props: Props, emit: Emit) => {
   // 表示先の UI: 現在のレイアウトで投稿を受け取れるもの
   // 現在のステップの表示先が含まれない場合(レイアウト変更など)も、選択状態を見せるため末尾に足す
   const selectableUiKinds = computed<UiKind[]>(() => {
-    const kinds = (uiLayoutMap[omikujiStore.data.ui.layout] ?? []).filter((kind) => postUiKinds.includes(kind))
+    const kinds = (getLayoutUis(omikujiStore.data.ui.layout) ?? []).filter((kind) => postUiKinds.includes(kind))
     const current = props.step.kind === 'message' ? props.step.uiKey : undefined
     return current && !kinds.includes(current) ? [...kinds, current] : kinds
   })

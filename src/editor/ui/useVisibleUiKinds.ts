@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import { storeToRefs } from 'pinia'
 import type { UiKind } from '@/types/OmikujiData'
-import { uiLayoutMap } from '@/ui/uiLayoutMap'
+import { getLayoutUis } from '@/ui/uiLayoutMap'
 import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
 import { getUiEditorEntries } from './uiEditorRegistry'
 
@@ -11,7 +11,7 @@ export const useVisibleUiKinds = () => {
   const { data } = storeToRefs(useOmikujiStore())
 
   return computed(() => {
-    const kinds: readonly UiKind[] = uiLayoutMap[data.value.ui.layout] ?? []
+    const kinds: readonly UiKind[] = getLayoutUis(data.value.ui.layout) ?? []
     const entries = getUiEditorEntries()
     return (Object.keys(entries) as UiKind[])
       .filter((kind) => kinds.includes(kind) && entries[kind] !== undefined)

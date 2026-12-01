@@ -1,6 +1,6 @@
 // src/common/UnusedUiSettings.ts
 import type { OmikujiDataType, UiKind } from '@/types/OmikujiData'
-import { uiLayoutMap } from '@/ui/uiLayoutMap'
+import { getLayoutUis } from '@/ui/uiLayoutMap'
 
 /**
  * 設定が入っていて、現在のレイアウトが使わない UI の一覧
@@ -10,9 +10,8 @@ export const findUnusedUiKinds = (ui: OmikujiDataType['ui'] | undefined): UiKind
   // ビルドでは zod を通る前の生 JSON が来るため、ui / settings が無い場合も考慮する
   if (!ui?.settings) return []
   // 未知のレイアウト (本家のビルドに登録されていないものなど) では何も消さない
-  // (プロトタイプ上のキー 'constructor' などを拾わないよう、自前のキーかを確認する)
-  if (!Object.hasOwn(uiLayoutMap, ui.layout)) return []
-  const used = uiLayoutMap[ui.layout] ?? []
+  const used = getLayoutUis(ui.layout)
+  if (!used) return []
   return (Object.keys(ui.settings) as UiKind[]).filter(
     (kind) => ui.settings[kind] !== undefined && !used.includes(kind)
   )

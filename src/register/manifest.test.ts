@@ -1,0 +1,73 @@
+// src/register/manifest.test.ts
+// マニフェストからの登録(レイアウト・UI・対応表・エディターの過不足)を検査する
+import { describe, it, expect, vi } from 'vitest'
+
+// .vue の読み込みを避ける(登録の検証には不要)
+vi.mock('@/common/buildValidation/guardedAsyncComponent', () => ({
+  defineGuardedAsyncComponent: (loader: unknown) => loader,
+}))
+
+import { defineLayout } from './defineLayout'
+import { defineManifest } from './defineManifest'
+import { defineUiRuntime, withUiEditor } from './defineUi'
+import {
+  collectManifestEditorProblems,
+  collectManifestUis,
+  registerForEditor,
+  registerForGenerator,
+} from './registerManifest'
+import { getLayoutUis } from '@/ui/uiLayoutMap'
+import { getRegisteredLayoutKeys, getRegisteredUiKinds } from '@/ui/uiRegistry'
+import { getUiEditorEntries } from '@/editor/ui/uiEditorRegistry'
+
+const loader = async () => ({ default: {} })
+const runtimeA = defineUiRuntime({ kind: 'manifestTestA', loader })
+const runtimeB = defineUiRuntime({ kind: 'manifestTestB', loader })
+const editorA = withUiEditor(runtimeA, loader)
+const editorB = withUiEditor(runtimeB, loader)
+
+const layoutAB = defineLayout({ key: 'manifestTestAB', loader, uis: [runtimeA, runtimeB] })
+const layoutA = defineLayout({ key: 'manifestTestOnlyA', loader, uis: [runtimeA] })
+const manifest = defineManifest({ layouts: [layoutAB, layoutA] })
+
+describe('マニフェストの登録', () => {
+  it('複数のレイアウトが同じ UI 定義を使っても、UI は 1 回だけ登録対象になる', () => {
+    expect(collectManifestUis(manifest).map((ui) => ui.kind)).toEqual(['manifestTestA', 'manifestTestB'])
+  })
+
+  it('同じ kind を別の定義オブジェクトで書くと例外になる', () => {
+    const another = defineUiRuntime({ kind: 'manifestTestA', loader })
+    const bad = defineManifest({
+      layouts: [layoutAB, defineLayout({ key: 'manifestTestBad', loader, uis: [another] })],
+    })
+    expect(() => collectManifestUis(bad)).toThrow('manifestTestA')
+  })
+
+  it('配信画面側の登録で、レイアウトと対応表が導出される', () => {
+    registerForGenerator(manifest)
+    expect(getRegisteredLayoutKeys()).toEqual(expect.arrayContaining(['manifestTestAB', 'manifestTestOnlyA']))
+    expect(getRegisteredUiKinds()).toEqual(expect.arrayContaining(['manifestTestA', 'manifestTestB']))
+    expect(getLayoutUis('manifestTestAB')).toEqual(['manifestTestA', 'manifestTestB'])
+    expect(getLayoutUis('manifestTestOnlyA')).toEqual(['manifestTestA'])
+    expect(getLayoutUis('manifestTestUnknown')).toBeUndefined()
+  })
+
+  it('エディターが足りないと、レイアウトキーと UI kind を示して例外になる', () => {
+    expect(collectManifestEditorProblems(manifest, [editorA])).toEqual([
+      'manifestTestAB: manifestTestB のエディターが未登録',
+    ])
+    expect(() => registerForEditor(manifest, [editorA])).toThrow('manifestTestAB: manifestTestB のエディターが未登録')
+  })
+
+  it('どのレイアウトも使わないエディターは、過剰登録として例外になる', () => {
+    const only = defineManifest({ layouts: [layoutA] })
+    expect(collectManifestEditorProblems(only, [editorA, editorB])).toEqual([
+      'manifestTestB: どのレイアウトも使っていないエディターが渡されている(過剰登録)',
+    ])
+  })
+
+  it('過不足がなければ、エディターまで登録される', () => {
+    registerForEditor(manifest, [editorA, editorB])
+    expect(Object.keys(getUiEditorEntries())).toEqual(expect.arrayContaining(['manifestTestA', 'manifestTestB']))
+  })
+})
