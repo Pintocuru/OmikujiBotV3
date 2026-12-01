@@ -179,6 +179,7 @@ Console を日本語・英語に対応させ、メイン画面から言語を切
   - 言葉の錬金術
 - Product の別ウィンドウ画面で、現在の Console locale に追従する翻訳表示
 - 本体・Product の setup 内翻訳取得を `useI18n()` に統一（独自 `useConsoleT()` を削除）
+- Product のビンゴ画面に残っていた `useConsoleT()` を `useI18n()` に修正
 
 ### 未検証
 
