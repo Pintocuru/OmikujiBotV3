@@ -1,5 +1,4 @@
 <!-- src/console/shell/ServerStatus.vue -->
-<!-- サーバー(わんコメのプラグイン / 開発用 Express)との接続状態。開発時(isDev)は、ボタンでサーバーを切り替えられる -->
 <template>
   <div class="flex items-center gap-2 text-xs whitespace-nowrap" role="status" aria-live="polite">
     <span class="flex items-center gap-1.5">
