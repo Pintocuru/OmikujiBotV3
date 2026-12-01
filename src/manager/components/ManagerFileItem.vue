@@ -19,19 +19,20 @@
           >Ver2</span
         >
         <!-- TODO:製品版の際には名称を修正すること -->
-        <span v-else-if="status === 'legacy'" class="badge badge-error text-error-content badge-xs">{{
-          t('manager.files.legacy')
-        }}</span>
-        <span v-else-if="status === 'unsupported'" class="badge badge-error badge-xs">{{
-          t('manager.files.unsupported')
-        }}</span>
+        <span v-else-if="status === 'legacy'" class="badge badge-error text-error-content badge-xs">
+          {{ t('manager.files.legacy') }}
+        </span>
+        <span v-else-if="status === 'unsupported'" class="badge badge-error badge-xs">
+          {{ t('manager.files.unsupported') }}
+        </span>
         <!-- このビルドに無い UI / gameScript / レイアウトを使っている -->
         <span
           v-if="buildMismatchTip"
           class="badge badge-error badge-xs tooltip tooltip-top"
           :data-tip="buildMismatchTip"
-          >{{ t('manager.files.buildUnsupported') }}</span
         >
+          {{ t('manager.files.buildUnsupported') }}
+        </span>
       </div>
     </div>
 
