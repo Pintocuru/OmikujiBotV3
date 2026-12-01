@@ -3,6 +3,7 @@
 import App from './App.vue'
 import { createBaseApp } from '@/common/EntryCore/core'
 import { registerAllConsoleViews } from '@/register/registerConsoleViews'
+import i18n from '@/i18n/consoleI18n'
 import '@assets/styles/DaisyUi.css'
 
 if (import.meta.env.DEV) {
@@ -13,4 +14,6 @@ if (import.meta.env.DEV) {
   registerAllConsoleViews()
 }
 
-createBaseApp(App).mount('#App')
+const app = createBaseApp(App)
+app.use(i18n)
+app.mount('#App')
