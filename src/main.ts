@@ -1,7 +1,8 @@
 // src/main.ts
 import App from './editor/App.vue'
 import { createAppNotOneSDK } from '@/common/EntryCore/editorCore'
-import { registerAll } from '@/register/registerAll'
+import { coreManifest, coreEditors } from '@/register/coreManifest'
+import { registerForEditor } from '@/register/registerManifest'
 import '@assets/styles/DaisyUiAll.css'
 
 if (import.meta.env.DEV) {
@@ -9,7 +10,7 @@ if (import.meta.env.DEV) {
   const { registerAllPrivate } = await import('@product/register/registerPrivate')
   registerAllPrivate()
 } else {
-  registerAll()
+  registerForEditor(coreManifest, coreEditors)
 }
 
 createAppNotOneSDK(App)

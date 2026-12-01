@@ -1,0 +1,11 @@
+// src/layout/kujibikiPanel.layout.ts
+// おみくじのレイアウト
+import { defineLayout } from '@/register/defineLayout'
+import { characterStageRuntime } from '@/ui/bot/CharacterStage/definition'
+import { kujibikiPanelRuntime } from '@/ui/bot/KujibikiPanel/definition'
+
+export const kujibikiPanelLayout = defineLayout({
+  key: 'kujibikiPanel',
+  loader: () => import('@/layout/KujibikiPanel.vue'),
+  uis: [kujibikiPanelRuntime, characterStageRuntime],
+})
