@@ -2,41 +2,40 @@
 
 ## 役割
 
-Generatorから呼び出されるゲームスクリプト群です。おみくじのステップからゲームスクリプトを実行し、結果に応じたステップやランキングメッセージ、ゲーム状態を返します。
+Generator から呼び出されるゲーム・ツール用スクリプトの共通実行基盤です。おみくじのステップからスクリプトを実行し、結果に応じたステップ列やランキングメッセージなどを返します。
+
+本家が管理するスクリプトと Product が追加するスクリプトは、共通の定義・Registry・実行契約を利用します。Product 固有スクリプトの一覧と仕様は [Product の構成資料](https://github.com/Pintocuru/OmikujiBotV3-Product/tree/main/development/architecture) を参照してください。
+
+## 本家のスクリプト
+
+本家の `src/register/registerGameScripts.ts` では、現在次のスクリプトを登録します。
+
+- Game: `GouseiSuika`
+- Tool: `CommentBot`
+
+この一覧は本家の登録定義に基づきます。Product 側のスクリプトは含みません。
 
 ## 構成
 
-- `src/games/scripts/game/`: ゲーム系スクリプト
-- `src/games/scripts/tool/`: コメントBOTやランキング等のツール系スクリプト
+- `src/games/scripts/game/`: ゲームスクリプト
+- `src/games/scripts/tool/`: ツール系スクリプト
 - `src/games/shared/`: 複数スクリプトで共有する処理
-- `src/games/types/GameScriptTypes.ts`: スクリプトの実行契約
-- `src/games/types/GameScriptMetaTypes.ts`: 入出力の宣言(`GameScriptMeta`)の型
-- `src/games/gameScriptMeta.ts`: 宣言(`meta`)の保管場所と取得(`getGameScriptMeta`)。中身は各スクリプトの `definition.ts` が登録する
-- `src/games/scripts/**/definition.ts`: スクリプトごとの登録情報(key・loader・meta・アイコン・リンク)
-- `src/games/scripts/**/meta.ts`: スクリプトごとの入出力の宣言
-- `src/games/gameScriptRegistry.ts`: スクリプトローダーの登録・取得
+- `src/games/types/`: スクリプトの実行契約・メタ情報の型
+- `src/games/gameScriptMeta.ts`: スクリプトのメタ情報 Registry
+- `src/games/gameScriptRegistry.ts`: スクリプト loader Registry
+- `src/register/defineGameScript.ts`: スクリプト定義と一括登録
 - `src/engine/GameScriptPlay/GameScriptManager.ts`: スクリプトの読み込み・実行管理
 
-## 実行の流れ
+## 定義と実行
 
-`src/register/registerGameScripts.ts` の `registerAllGameScripts()` が、利用可能なスクリプトの定義(`definition.ts`)を `registerGameScriptDefinitions` で登録し、動的ローダー・宣言・アイコン・リンクをそれぞれのレジストリに同時に入れます。この登録処理は `src/register/registerAll.ts` から呼び出されます。`GameScriptManager` はスクリプトIDからローダーを取得し、初回に読み込んだインスタンスをキャッシュします。
+各スクリプトは `definition.ts` でキー、loader、Editor 用メタ情報、アイコンなどを定義します。登録関数は loader・meta・アイコン・リンクをまとめて Registry に登録します。
 
-スクリプトは `run` を実装し、`ScriptResult` としてステップ列とランキングメッセージを返します。任意でサンプル実行やゲーム状態取得にも対応します。
+スクリプトは実行契約に従って `run` を実装し、`ScriptResult` として実行結果を返します。設定画面はメタ情報を利用して入力欄や出力変数を構成します。
 
-ビルドに含まれていないスクリプトIDはデータ不一致として扱われます。
+ビルドに含まれていないスクリプト ID が設定データに存在する場合は、データ不一致として扱われます。
 
-## 入出力の宣言
+## 追加・登録
 
-エディターの設定画面は、スクリプトごとの `meta.ts`(`GameScriptMeta`)から入力欄と「使える変数」を作ります。
+本家の標準スクリプトは本家側の登録定義に追加します。Product 固有スクリプトは Product 側の登録入口で追加し、本家の一覧へ混在させません。
 
-- `inputs`: `queryString` の項目ごとの入力欄(`enum` / `number` / `text`)。選択肢や既定値は、`params.ts` の定数を再利用します。
-- `outputs`: ゲームが書き込む変数(`perUser: true` のときは、名前の末尾に `_<userId>` が付く)。
-- `dynamicOutputs`: 入力値で名前が決まる変数(例: FortuneRanking)。
-
-`queryString` は文字列のままです。入力欄の値は `src/games/shared/queryFields.ts` で `key=value&...` に組み立てます。`URLSearchParams#toString` は使いません。`[[変数名]]` と `<<userId>>` は、実行前に文字列として置換されるため、`%` エンコードせずに保存する必要があります(`% & = +` だけエスケープします)。宣言にないキーは、そのまま残します。
-
-結果の変数は、`variable` ステップ(評価ブロック)として `steps` に含めて返します(`buildVariableStep`)。`GameScriptsHandler` が、スクリプトの実行直後に評価します。ゲームが返すステップでは `<<userId>>` が置換されないので、ユーザー別の変数名はゲーム側で組み立てます。ID が変数名に使えない文字を含むとき(コメントなしを含む)は `test` を使います。
-
-新しいスクリプトを足すときは、`meta.ts` と `definition.ts` を作って `registerGameScripts.ts` の配列に足し、ja / en の文言(`mapText.gameParams` / `mapText.gameOutputs`)を追加します。手順は [登録の仕組み](./Registration.md) を参照してください。
-
-関連: [Generator](./Generator.md)、[Console](./Console.md)、[登録の仕組み](./Registration.md)
+関連: [Generator](./Generator.md)、[Registration](./Registration.md)
