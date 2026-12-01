@@ -12,7 +12,7 @@ registerGameScriptDefinitions([gouseiSuikaGame])
 definePackage({
   kind: 'gameRanking',
   layout: 'gameRanking',
-  loader: () => import('@/layout/common/GameRanking/GameRanking.vue'),
+  loader: () => import('@/layout/GameRanking.vue'),
   registerComponents: registerStandardRankingComponents,
   editor: () => import('@/ui/game/GameRanking/editor/GameRankingEditor.vue'),
 })

@@ -2,7 +2,7 @@
 import { registerLayout, registerUi } from '@/ui/uiRegistry'
 import { registerBubbleBubbleComponents } from '@/ui/bot/CommentBubble/components/bubble/register'
 
-const commentBubbleLayout = () => import('@/layout/common/CommentBubble/CommentBubble.vue')
+const commentBubbleLayout = () => import('@/layout/CommentBubble.vue')
 
 /**
  * レイアウトの登録

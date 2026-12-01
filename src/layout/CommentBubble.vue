@@ -1,0 +1,12 @@
+<!-- src/layout/CommentBubble.vue -->
+<template>
+  <!-- 画像 -->
+  <CharacterStage />
+  <!-- フキダシ -->
+  <CommentBubble />
+</template>
+
+<script setup lang="ts">
+  import CommentBubble from '@/ui/bot/CommentBubble/CommentBubble.vue'
+  import CharacterStage from '@/ui/bot/CharacterStage/CharacterStage.vue'
+</script>
