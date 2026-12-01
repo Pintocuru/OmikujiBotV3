@@ -14,7 +14,7 @@ export const consoleMessages = {
       },
       server: {
         online: '接続中', offline: '未接続', checking: '確認中',
-        switchTo: (mode: string) => `${mode}に切り替え`,
+        switchTo: '{mode}に切り替え',
       },
       dialog: {
         ok: 'OK', cancel: 'キャンセル', confirm: '実行する',
@@ -46,7 +46,7 @@ export const consoleMessages = {
       },
       server: {
         online: 'Connected', offline: 'Disconnected', checking: 'Checking',
-        switchTo: (mode: string) => `Switch to ${mode}`,
+        switchTo: 'Switch to {mode}',
       },
       dialog: {
         ok: 'OK', cancel: 'Cancel', confirm: 'Confirm',
