@@ -6,16 +6,10 @@ import { UiKind, UiLayoutType } from '@/types/OmikujiData'
  * label は editor/i18n/maps/UiMapMessages.ts にあります
  */
 export const uiLayoutMap: Partial<Record<NonNullable<UiLayoutType>, UiKind[]>> = {
-  /**
-   * common
-   */
-
   // フキダシ
   commentBubble: ['commentBubble', 'characterStage'],
-
   // ゲームランキング
   gameRanking: ['gameRanking'],
-
   // おみくじ
   kujibikiPanel: ['kujibikiPanel', 'characterStage'],
 }
