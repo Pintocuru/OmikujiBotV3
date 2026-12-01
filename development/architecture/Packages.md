@@ -2,59 +2,47 @@
 
 ## 役割
 
-Generator、Editor、LiveConsoleなどを配布用の製品として組み立てるためのパッケージ定義とビルド処理です。
+配布パッケージの構成・エントリーポイント・ビルド対象を定義し、共通ビルド基盤を使って成果物を生成します。
+
+本家リポジトリでは共通ビルド処理と、本家で管理するパッケージ定義を扱います。Product の商品定義・バリエーション・固有ファイルは Product リポジトリで管理します。
 
 ## 構成
 
-- `packages/build.ts`: ビルドの起点。ビルド対象を読み込み、プリセットJSONのmeta同期後にビルドを実行
-- `packages/index.ts`: 現在ビルドするパッケージの一覧
-- `packages/`: 製品ごとの定義とエントリーポイント
-- `tools/viteBuild/`: Viteを使ったパッケージビルド処理
-- `tools/viteConfig/`: Vite設定
+- `packages/index.ts`: 本家リポジトリでビルドするパッケージの一覧
+- `packages/build.ts`: ビルド実行の入口
+- `packages/*/`: 本家側のパッケージ定義とエントリーポイント
+- `tools/viteBuild/`: パッケージ構成の解決とビルド処理
+- `tools/viteConfig/`: Vite 設定
+- `tools/types/`: パッケージ定義の型
 
-## パッケージ定義とビルド対象
+## パッケージ定義
 
-各製品の `build.ts` は製品情報(`PROJECT`)とバリエーション(`VARIANTS`)を定義し、`definePackage(import.meta.url, PROJECT, VARIANTS)` を default export します。
+各パッケージの `build.ts` は、製品情報とバリエーションを定義し、共通の `definePackage()` に渡します。
 
-ここに記載する製品はパッケージ定義が存在するものです。実際にビルドされるかどうかは `packages/index.ts` の配列への登録状態で決まります。
-
-| カテゴリ | key                 | 製品名                                | BOOTH ID | バリエーション                                     | 現在のビルド |
-| -------- | ------------------- | ------------------------------------- | -------- | -------------------------------------------------- | ------------ |
-| common   | OmikujiBot          | おみくじBOT                           | なし     | 通常（Editor・Console込み、プリセットJSONなし）    | 対象         |
-| common   | StrawberryChocolate | ストロベリーショコラ                  | 7733810  | 通常（Editor・Console込み）                        | 対象外       |
-| 2026-Q4  | GouseiSuika         | スイカジェネレーター +カボチャ&クジラ | 5813323  | 通常 / Adv（ともにConsole付き。AdvのみEditor込み） | 対象外       |
-| 2026-Q4  | HondaJanken         | じゃんけん HondaJanken                | 7383088  | 通常（Editor込み）                                 | 対象外       |
-| 2026-Q4  | LifeHourglass       | 命の砂時計 LifeHourglass              | 9219010  | 通常 / Adv（AdvのみEditor込み）                    | 対象         |
-| 2026-Q4  | MaidenOmikuji       | 巫女さんのおみくじ                    | 5471598  | 通常（Editor込み）                                 | 対象外       |
-
-- `packages/index.ts` では現在、OmikujiBotとLifeHourglassのみを有効にしています。
-- BOOTH ID は各製品の `build.ts` にある `boothId` です。URLは `https://booth.pm/ja/items/<BOOTH ID>` の形式です。
+パッケージ定義が存在することと、現在のビルド対象であることは別です。実際の対象は `packages/index.ts` の配列で管理します。
 
 ## エントリーポイント
 
-エントリーポイントやコピー対象ファイルなどのビルド設定は `tools/viteBuild/core/ConfigResolver.ts` が解決します。keyとcategoryはフォルダ名(`packages/<category>/<key>/build.ts`)から決まります。
+| ファイル | 用途 |
+| --- | --- |
+| `main.ts` | Generator |
+| `editor.ts` | Editor |
+| `console.ts` | Console |
 
-| ファイル     | 用途        |
-| ------------ | ----------- |
-| `main.ts`    | Generator   |
-| `editor.ts`  | Editor      |
-| `console.ts` | LiveConsole |
+各エントリーポイントは、対象パッケージで利用する機能だけを登録します。Editor / Console を含めるかどうかなどの構成は、パッケージのバリエーション定義で指定します。
 
-EditorやConsoleを含めるかは、各バリエーションの `withEditor` / `withConsole` で指定します。指定されたエントリーポイントだけがビルド設定に含まれます。
+Generator の登録対象は Manifest で定義します。Editor は Manifest が利用する UI に対応する Editor 定義を渡し、Console は必要な画面定義を個別に渡します。
 
 ## ビルド処理
 
-ルートの `npm run build` は `packages/build.ts` を実行します。
+ルートのビルドコマンドは `packages/build.ts` を実行します。ビルド対象を取得し、必要なメタ情報の同期を行った後、共通ビルド処理へ渡します。
 
-1. `packages/index.ts` からビルド対象を取得
-2. `syncPresetMeta(packages)` で対象パッケージのプリセットJSONのmetaを同期
-3. `buildPackages(packages)` を実行
-4. ビルド設定の解決、distの掃除、型チェック、各エントリーポイントのビルド、ファイルコピー、生成物の後処理、ZIP化
+共通ビルド基盤は、設定解決、dist の整理、型チェック、各エントリーポイントのビルド、ファイルコピー、生成物の後処理、ZIP 化などを担当します。
 
-現在のパッケージビルドはViteを使用します。
+## Product との境界
 
-## README
+Product 側のパッケージ定義・商品固有のエントリーポイントは Product リポジトリで管理します。本家の `packages/index.ts` や `packages/*/build.ts` に Product 固有の定義を移さないでください。
 
-`ConfigResolver.ts` はパッケージのREADME URLを `docs/<category>/<series>/README.ja.md` として生成します。一方、リポジトリ内で確認できるLifeHourglassのドキュメントは `docs/2026-Q4/LifeHourglass/README.md` です。URLと実ファイル名が一致していないため、READMEを配布ページから参照する場合は整合性の確認が必要です。
+Product 側のビルド構成は [Product の構成資料](https://github.com/Pintocuru/OmikujiBotV3-Product/tree/main/development/architecture) を参照してください。
 
-関連: [Generator](./Generator.md)、[Editor](./Editor.md)、[Server](./Server.md)
+関連: [Registration](./Registration.md)、[Generator](./Generator.md)、[Editor](./Editor.md)
