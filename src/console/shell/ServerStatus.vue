@@ -15,12 +15,12 @@
 </template>
 
 <script setup lang="ts">
+  import { useI18n } from 'vue-i18n'
   import { computed } from 'vue'
   import { ArrowLeftRight } from '@lucide/vue'
-  import { useConsoleT } from '../composables/useConsoleT'
-  import { useServerConnection } from '../composables/useServerConnection'
+    import { useServerConnection } from '../composables/useServerConnection'
 
-  const t = useConsoleT()
+  const { t } = useI18n()
   const { state, canSwitch, switching, modeName, nextModeName, toggleMode } = useServerConnection()
   const statusLabel = computed(() => t(`console.server.${state.value}`))
   const dotClass = computed(() => ({ online: 'bg-success', offline: 'bg-error', checking: 'bg-warning animate-pulse' })[state.value])
