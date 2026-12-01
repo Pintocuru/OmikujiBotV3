@@ -19,7 +19,7 @@
   import { useConsoleNavigation } from './composables/useConsoleNavigation'
   import { useConsoleTheme } from './composables/useConsoleTheme'
   import { useConsoleLocale } from './composables/useConsoleLocale'
-    import { useServerConnection } from './composables/useServerConnection'
+  import { useServerConnection } from './composables/useServerConnection'
   import type { ConsoleViewKey } from './maps/ConsoleViewMap'
   import { getConsoleViewLoader } from './consoleRegistry'
 
