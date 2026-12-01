@@ -1,6 +1,7 @@
 // src/manager/types/index.ts
 import { Ref } from 'vue'
 import type { MetaDataType } from '@/types/core/MetaDataSchema'
+import type { PresetRequirements } from '@/common/buildValidation/collectRequirements'
 import type { PresetScope } from '@server/api/actions'
 
 /**
@@ -40,6 +41,7 @@ export interface FileItem {
   folder: string | null // "category" or null
   modified: string
   meta?: MetaDataType // description / version / dataVersion の表示用
+  requirements?: PresetRequirements // 使っている機能。判定できないものは undefined (「なし」ではない)
 }
 
 /**

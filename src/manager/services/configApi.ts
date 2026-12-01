@@ -1,6 +1,7 @@
 // src/manager/services/configApi.ts
 import { FileItem } from '@/manager/types'
 import type { MetaDataType } from '@/types/core/MetaDataSchema'
+import type { PresetRequirements } from '@/common/buildValidation/collectRequirements'
 import { API_ACTION, type PresetScope } from '@server/api/actions'
 import { BaseApiClient, isExpressMode } from './baseApiClient'
 import { ensureJsonExtension, toFileItem } from './apiServiceUtils'
@@ -23,10 +24,9 @@ class ConfigApiService extends BaseApiClient {
    * ファイル一覧を取得
    */
   async getFileList(scope: PresetScope = 'data'): Promise<FileItem[]> {
-    const response = await this.get<{ name: string; modified: string; meta?: MetaDataType }[]>(
-      API_ACTION.list.action,
-      scopeParams(scope)
-    )
+    const response = await this.get<
+      { name: string; modified: string; meta?: MetaDataType; requirements?: PresetRequirements }[]
+    >(API_ACTION.list.action, scopeParams(scope))
     this.validateResponse(response, 'ファイル一覧の取得に失敗しました')
 
     return response.data.map(toFileItem)

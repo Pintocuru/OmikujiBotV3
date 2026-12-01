@@ -4,6 +4,7 @@ import path from 'path'
 import { nanoid } from 'nanoid'
 import { FileItem } from '@server/types'
 import { MetaDataSchema, type MetaDataType } from '@/types/core/MetaDataSchema'
+import { collectRequirementsOfJson, type PresetRequirements } from '@/common/buildValidation/collectRequirements'
 import { ensureDirectory } from './directoryService'
 import { generateJsContent } from '@/common/presetsExport/generateContent'
 import { SERVER_ROOT } from '@server/constants'
@@ -80,6 +81,8 @@ interface FileListOptions {
   recursive?: boolean
   /** true なら置き場が無くても作らず、空の一覧を返す (読み取り専用の置き場用) */
   readOnly?: boolean
+  /** 各ファイルが使っている機能 (UI / gameScript / レイアウト) も返すか (既定: false)。withMeta が true のときだけ有効 */
+  withRequirements?: boolean
 }
 
 /**
@@ -87,7 +90,7 @@ interface FileListOptions {
  * 読み取りに失敗したときは例外を投げる (空の一覧と区別するため。呼び出し側の guard が 500 にする)
  */
 export async function getFileList(rootName: string | null, options: FileListOptions = {}): Promise<FileItem[]> {
-  const { withMeta = true, recursive = true, readOnly = false } = options
+  const { withMeta = true, recursive = true, readOnly = false, withRequirements = false } = options
   const baseDir = resolveBaseDir(rootName)
   if (readOnly) {
     if (!(await pathExists(baseDir))) return []
@@ -95,7 +98,7 @@ export async function getFileList(rootName: string | null, options: FileListOpti
     await ensureDirectory(baseDir)
   }
 
-  const results = await collectJsonFiles(baseDir, baseDir, withMeta, recursive)
+  const results = await collectJsonFiles(baseDir, baseDir, withMeta, recursive, withRequirements)
   return results.sort((a, b) => new Date(b.modified).getTime() - new Date(a.modified).getTime())
 }
 
@@ -105,12 +108,14 @@ export async function getFileList(rootName: string | null, options: FileListOpti
  * @param baseDir ルートディレクトリ（相対パス計算用）
  * @param withMeta meta も読むか
  * @param recursive サブフォルダも探すか
+ * @param withRequirements 使っている機能も返すか
  */
 async function collectJsonFiles(
   currentDir: string,
   baseDir: string,
   withMeta: boolean,
-  recursive: boolean
+  recursive: boolean,
+  withRequirements: boolean
 ): Promise<FileItem[]> {
   const entries = await fs.readdir(currentDir, { withFileTypes: true })
   const results: FileItem[] = []
@@ -121,7 +126,9 @@ async function collectJsonFiles(
     if (entry.isDirectory()) {
       if (!recursive) continue
       // サブフォルダを再帰探索 (探索中に消えたフォルダは飛ばす)
-      const nested = await collectJsonFiles(fullPath, baseDir, withMeta, recursive).catch(skipVanished)
+      const nested = await collectJsonFiles(fullPath, baseDir, withMeta, recursive, withRequirements).catch(
+        skipVanished
+      )
       if (nested) results.push(...nested)
     } else if (entry.isFile() && entry.name.endsWith('.json')) {
       // 探索中に消えたファイルは飛ばす
@@ -129,10 +136,12 @@ async function collectJsonFiles(
       if (!stats) continue
       // baseDir からの相対パスを name として返す（例: "folder/file.json"）
       const relativePath = path.relative(baseDir, fullPath).replace(/\\/g, '/')
+      const info = withMeta ? await readPresetInfo(fullPath, withRequirements) : undefined
       results.push({
         name: relativePath,
         modified: stats.mtime.toISOString(),
-        meta: withMeta ? await readMeta(fullPath) : undefined,
+        meta: info?.meta,
+        requirements: info?.requirements,
       })
     }
   }
@@ -147,15 +156,23 @@ function skipVanished(error: any): undefined {
 }
 
 /**
- * meta だけを取り出す。壊れた JSON・meta なしでも一覧全体は失敗させない
+ * meta と、(求められたら) 使っている機能を取り出す。壊れた JSON・meta なしでも一覧全体は失敗させない
+ * - 使っている機能は、保存せずに JSON 本体から毎回求める (編集で古くならない)
+ * - 判定できないもの (meta が読めない・旧形式など) は requirements を付けない。「使っている機能がない」とは別
  */
-async function readMeta(fullPath: string): Promise<MetaDataType | undefined> {
+async function readPresetInfo(
+  fullPath: string,
+  withRequirements: boolean
+): Promise<{ meta?: MetaDataType; requirements?: PresetRequirements }> {
   try {
     const parsed = JSON.parse(await fs.readFile(fullPath, 'utf8'))
     const result = MetaDataSchema.safeParse(parsed?.meta)
-    return result.success ? result.data : undefined
+    if (!result.success) return {}
+
+    const meta = result.data
+    return { meta, requirements: withRequirements ? collectRequirementsOfJson(parsed, meta.dataVersion) : undefined }
   } catch {
-    return undefined
+    return {}
   }
 }
 

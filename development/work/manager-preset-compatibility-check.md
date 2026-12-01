@@ -46,42 +46,21 @@ UI だけでなく、少なくとも次の 3 種類を同時に対象にする�
 
 一部だけを判定すると、別の未対応機能によって同じ問題が残る。
 
-## 検討する方向性
+## 決定した方針
 
-meta に、プリセットが実際に使用している機能の一覧を保持する案を検討する。
+meta には何も足さない。プリセットが使っている機能(requirements)は保存せず、**一覧取得時にサーバーが JSON 本体から毎回導出**して、meta とは別のフィールドで返す。
 
-例:
+- 抽出は `src/common/buildValidation/collectRequirements.ts`(純粋関数)。`validateAgainstBuild()` も同じ抽出を使うので、一覧の判定と読み込み時の判定がずれない。
+- サーバーは `fileSystemService` の一覧で、`meta` を読むために既に行っている `JSON.parse` の結果から抽出する(追加の I/O なし)。`FileItem.requirements` として返す。
+- Manager は `requirements` を `findUnsupported()` でビルドの登録内容と照合し、未対応があれば「このビルド未対応」バッジを出して**読み込みボタンを無効化**する。
+- 保存経路(`configHandler`、エディターの保存)、`syncPresetMeta`、既存 JSON は変更しない。導出なので編集後に古くならない。
 
-```json
-{
-  "meta": {
-    "requirements": {
-      "ui": ["characterStage", "commentBubble"],
-      "gameScripts": ["wordAlchemy"],
-      "layouts": ["commentBubble"]
-    }
-  }
-}
-```
+### 判定できない場合
 
-これは「ビルドが実装している全機能」ではなく、「このプリセットが必要とする機能」を表す情報とする。
-
-Manager は一覧 API から受け取った requirements と、現在のビルドに登録されている UI / gameScript / layout を照合し、未対応項目がある場合は読み込み不可または警告として表示する。実際の読み込み時の `validateAgainstBuild()` は安全対策として残す。
-
-## 実装前に調査・決定すること
-
-- requirements を手動記述せず、JSON 本体から自動生成できるか。
-  - UI settings と message step の uiKey
-  - gameScript step の scriptKey
-  - ui.layout
-- 既存の `validateAgainstBuild()` と、requirements 抽出処理を共通化できるか。
-- パッケージプリセットは `syncPresetMeta` で requirements を生成・更新できるか。
-- Manager から保存・上書きされる JSON について、編集後の requirements をどの時点で更新するか。
-  - 現状の保存処理は JSON をそのまま保存するため、meta に一度記録した requirements は、データ編集後に古くなる可能性がある。
-- requirements を持たない既存 JSON / 古いプリセットをどう表示するか。
-  - requirements がないことを「依存機能なし」と解釈してはならない。
-  - 少なくとも「互換性を判定できない」状態と、対応済み状態を区別する必要がある。
-- requirements と JSON 本体の不一致・改ざんに備え、読み込み時の `validateAgainstBuild()` を維持する。
+- `requirements` が無い(undefined)ことは「判定できない」であり、「依存なし」(空の配列)とは別。判定できないファイルは従来どおり読み込みボタンを押せる。
+- 判定するのは dataVersion が 3.0000001007 以上、現行以下のファイルだけ。それより前は読み込み時の変換(V2→V3、steps の Record 化、scriptId→scriptKey)で形が変わり、生 JSON のままでは正しく拾えない(旧形式は既存の Ver2 / 未更新バッジで扱う)。
+- `ui.layout` が無い JSON は、読み込み時に UiSchema の既定値になる。抽出も同じスキーマで解決するので、既定値の扱いが変わっても追従する。
+- 読み込み時の `validateAgainstBuild()` は、最終的な安全対策として残す。
 
 ## 対象範囲
 
@@ -98,4 +77,4 @@ Manager は一覧 API から受け取った requirements と、現在のビル�
 
 ## 状態
 
-調査・設計検討。実装方針は未決定。
+方針決定。上記の方針で実装済み(patch で提出)。
