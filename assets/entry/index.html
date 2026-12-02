@@ -3,9 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="referrer" content="no-referrer" />
-    <!-- Vue -->
+    <!-- Vue (バンドルが Vue をグローバル参照する。わんコメから読むので、読めない = わんコメ未起動。
+         classic script は CORS の対象外なので、file:// でも読み込める) -->
     <script src="http://localhost:11180/templates/custom/__origin/js/vue3.min.js"></script>
-    <!-- わんコメ SDK -->
+    <!-- わんコメ SDK (同上。バンドルが OneSDK をグローバル参照する) -->
     <script
       src="http://localhost:11180/templates/custom/__origin/js/onesdk.js"
       onload="window.__onesdkLoaded = true"
@@ -22,6 +23,8 @@
       document.addEventListener('DOMContentLoaded', function () {
         OmikujiLoader.run({
           entry: 'main',
+          // true のまま: generator は Vue / OneSDK(どちらも わんコメから読む)なしでは起動できない。
+          // 読めない場合の案内は script.js の showConnectionError(file:// を前提にした文面)
           requireOneComme: true,
           mountFn() {
             if (window.OmikujiBot?.mountGenerator) {
