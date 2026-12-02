@@ -6,5 +6,6 @@ import { gouseiSuikaGame } from '@/games/scripts/game/GouseiSuika/definition'
 
 export const manifest = defineManifest({
   layouts: [gameRankingLayout],
+  componentSets: {},
   games: [gouseiSuikaGame],
 })
