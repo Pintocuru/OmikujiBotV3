@@ -10,5 +10,5 @@ const standardComponents = {
   suikaGame: { labelKey: 'uiComponents.gameRanking.suikaGame.label', loader: () => import('./SuikaGame.vue') },
 } satisfies Record<RankingComponentOf<'standard'>, GameRankingComponent>
 
-export const registerStandardRankingComponents = (select?: ReadonlySet<string>) =>
+export const registerStandardRankingComponents = (select: ReadonlySet<string>) =>
   registerGameRankingComponents({ standard: standardComponents }, select)
