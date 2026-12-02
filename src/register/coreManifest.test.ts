@@ -6,8 +6,9 @@ vi.mock('@/common/buildValidation/guardedAsyncComponent', () => ({
   defineGuardedAsyncComponent: (loader: unknown) => loader,
 }))
 
-import { coreManifest, coreEditors, coreConsoleViews } from '@/register/coreManifest'
+import { coreManifest, coreConsoleViews } from '@/register/coreManifest'
 import { registerForEditor } from '@/register/registerManifest'
+import { resolveManifestEditors } from '@/register/uiEditorAttachments'
 import { collectRegistrationProblems } from '@/register/checkRegistration'
 import { registerUiDefinitions, defineUi } from '@/register/defineUi'
 import { registerGameScriptDefinitions, defineGameScript } from '@/register/defineGameScript'
@@ -21,7 +22,7 @@ import { getRegisteredGameScriptKeys } from '@/games/gameScriptRegistry'
 import { getConsoleViewKeys } from '@/console/consoleRegistry'
 
 describe('coreManifest(本体の全部入り)', () => {
-  registerForEditor(coreManifest, coreEditors)
+  registerForEditor(coreManifest, resolveManifestEditors(coreManifest))
   registerConsoleViewDefinitions(coreConsoleViews) // コンソールはマニフェストに含まれない(console/main.ts が別に登録する)
 
   it('登録情報に同期漏れがない', () => {
