@@ -6,7 +6,7 @@ import { postSystemMessage } from '@/sdk/post/PostOneComme'
 import { api } from '@/sdk/client'
 import { fetchServices, invalidateServicesCache } from './fetchServices'
 
-// ServiceMetaWatcher(0.5秒ごとに取得)の結果を再利用できる時間
+// HTTP で取得した枠一覧を再利用できる時間(OneSDK で受け取った最新の一覧があるときは、それを使う)
 const SERVICES_CACHE_MS = 1000
 const DEFAULT_POLLING_MS = 10000
 

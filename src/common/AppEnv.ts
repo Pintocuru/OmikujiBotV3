@@ -23,6 +23,11 @@ export const getSoundPath = (relativePath?: string) => {
 }
 
 /**
+ * file:// で開かれているか(この場合、わんコメの HTTP API には届かない。WebSocket の受信は使える)
+ */
+export const isFileProtocol = typeof location !== 'undefined' && location.protocol === 'file:'
+
+/**
  * developer mode
  */
 export const isDev = import.meta.env?.VITE_IS_DEV === 'true'
