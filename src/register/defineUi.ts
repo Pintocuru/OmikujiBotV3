@@ -74,7 +74,7 @@ const iconsOf = (defs: readonly UiRuntimeDefinition[]) =>
   Object.fromEntries(defs.filter((d) => d.icon).map((d) => [d.kind, d.icon!]))
 
 /** 配信画面側の登録(アイコン・loader・メッセージ仕様・UI 内コンポーネント)。エディターは含まない */
-export const registerUiRuntimes = (defs: readonly UiRuntimeDefinition[], componentSets: UiComponentSetSelection = {}) => {
+export const registerUiRuntimes = (defs: readonly UiRuntimeDefinition[], componentSets: UiComponentSetSelection) => {
   assertNoDuplicate(defs)
   const kinds = new Set<string>(defs.map((d) => d.kind))
   // UI kind の指定ミスは、登録処理による副作用が起きる前に検出する。
@@ -108,7 +108,7 @@ export const registerUiEditors = (defs: readonly UiDefinition[]) => {
 }
 
 /** 配信画面側とエディターを、まとめて登録する */
-export const registerUiDefinitions = (defs: readonly UiDefinition[]) => {
-  registerUiRuntimes(defs)
+export const registerUiDefinitions = (defs: readonly UiDefinition[], componentSets: UiComponentSetSelection) => {
+  registerUiRuntimes(defs, componentSets)
   registerUiEditors(defs)
 }
