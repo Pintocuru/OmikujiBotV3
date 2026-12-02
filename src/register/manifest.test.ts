@@ -110,6 +110,11 @@ describe('componentSets(UI 内コンポーネントのセット選択)', () => {
     expect(registered.at(-1)).toBe('bubble')
   })
 
+  it('空配列はセット未選択として例外になる', () => {
+    expect(() => registerForGenerator(defineManifest({ layouts: [layoutC], componentSets: { manifestTestC: [] } })))
+      .toThrow('Component set selection is required for manifestTestC')
+  })
+
   it('select に存在しないセット名があれば例外になる', () => {
     const def = (labelKey: string) => ({ labelKey, loader })
     const sets = { setA: { a: def('a') }, setB: { b: def('b') } }
