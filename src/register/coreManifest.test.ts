@@ -20,6 +20,7 @@ import { getUiEditorEntries } from '@/editor/ui/uiEditorRegistry'
 import { uiKindIcons } from '@/maps/OmikujiData'
 import { getRegisteredGameScriptKeys } from '@/games/gameScriptRegistry'
 import { getConsoleViewKeys } from '@/console/consoleRegistry'
+import { getUiComponentSets } from '@/ui/common/uiComponentRegistry'
 
 describe('coreManifest(本体の全部入り)', () => {
   registerForEditor(coreManifest, resolveManifestEditors(coreManifest))
@@ -35,6 +36,10 @@ describe('coreManifest(本体の全部入り)', () => {
       expect(registered).toContain(kind)
       expect(getUiEditorEntries()[kind]?.icon).toBe(uiKindIcons[kind])
     }
+  })
+
+  it('GameRanking の標準セットも選択されている', () => {
+    expect(Object.keys(getUiComponentSets('gameRanking'))).toEqual(['standard'])
   })
 
   it('ゲームスクリプトとコンソール画面が登録されている', () => {
