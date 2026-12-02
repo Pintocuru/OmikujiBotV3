@@ -1,5 +1,5 @@
 // src/ui/bot/KujibikiPanel/definition.ts
-import { defineUiRuntime } from '@/register/defineUi'
+import { defineUiRuntime } from '@/register/define/defineUi'
 import { registerStandardKujibikiComponents } from '@/ui/bot/KujibikiPanel/components/standard/register'
 import { registerFortuneKujibikiComponents } from '@/ui/bot/KujibikiPanel/components/fortune/register'
 import { registerSpecialKujibikiComponents } from '@/ui/bot/KujibikiPanel/components/special/register'

@@ -23,7 +23,7 @@ Generator から呼び出されるゲーム・ツール用スクリプトの共�
 - `src/games/types/`: スクリプトの実行契約・メタ情報の型
 - `src/games/gameScriptMeta.ts`: スクリプトのメタ情報 Registry
 - `src/games/gameScriptRegistry.ts`: スクリプト loader Registry
-- `src/register/defineGameScript.ts`: スクリプト定義と一括登録
+- `src/register/define/defineGameScript.ts`: スクリプト定義と一括登録
 - `src/engine/GameScriptPlay/GameScriptManager.ts`: スクリプトの読み込み・実行管理
 
 ## 定義と実行

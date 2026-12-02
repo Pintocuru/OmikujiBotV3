@@ -1,6 +1,6 @@
 // src/register/defineManifest.ts
-import type { LayoutDefinition } from '@/register/defineLayout'
-import type { GameScriptDefinition } from '@/register/defineGameScript'
+import type { LayoutDefinition } from '@/register/define/defineLayout'
+import type { GameScriptDefinition } from '@/register/define/defineGameScript'
 
 /**
  * パッケージ 1 つぶんの「何を使うか」の定義(ここに書いたものだけが登録・同梱される)。

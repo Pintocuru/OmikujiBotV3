@@ -1,5 +1,5 @@
 // src/console/control/UsersConsole/definition.ts
-import { defineConsoleView } from '@/register/defineConsoleView'
+import { defineConsoleView } from '@/register/define/defineConsoleView'
 
 export const usersConsoleView = defineConsoleView({
   key: 'usersConsole',

@@ -1,9 +1,9 @@
 // src/main.ts
 import App from './editor/App.vue'
 import { createAppNotOneSDK } from '@/common/EntryCore/editorCore'
-import { coreManifest } from '@/register/coreManifest'
-import { registerForEditor } from '@/register/registerManifest'
-import { resolveManifestEditors } from '@/register/uiEditorAttachments'
+import { coreManifest } from '@/register/manifest/coreManifest'
+import { registerForEditor } from '@/register/manifest/registerManifest'
+import { resolveManifestEditors } from '@/register/editor/uiEditorAttachments'
 import '@assets/styles/DaisyUiAll.css'
 
 if (import.meta.env.DEV) {

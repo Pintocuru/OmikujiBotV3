@@ -8,7 +8,7 @@
 
 ## Generator の Manifest
 
-`src/register/defineManifest.ts` の `Manifest` は、パッケージが利用するレイアウトとゲームスクリプトを定義します。
+`src/register/manifest/defineManifest.ts` の `Manifest` は、パッケージが利用するレイアウトとゲームスクリプトを定義します。
 
 - `layouts`: 利用するレイアウト。必須
 - `games`: 利用するゲームスクリプト。任意
@@ -22,11 +22,11 @@
 
 ## Generator / Editor の登録
 
-- `src/register/startGenerator.ts`: Manifest を登録して Generator を起動
-- `src/register/startEditor.ts`: Manifest を受け取り、エディター定義を導出して検査・登録したうえで Editor を起動
-- `src/register/registerManifest.ts`: Manifest のレイアウト、UI Runtime、ゲームスクリプトを登録(componentSets の選択もここで渡す)
+- `src/register/start/startGenerator.ts`: Manifest を登録して Generator を起動
+- `src/register/start/startEditor.ts`: Manifest を受け取り、エディター定義を導出して検査・登録したうえで Editor を起動
+- `src/register/manifest/registerManifest.ts`: Manifest のレイアウト、UI Runtime、ゲームスクリプトを登録(componentSets の選択もここで渡す)
 
-Generator 側は Manifest が指定する Runtime のみを登録します。Editor 側は、エディター定義を `src/register/uiEditorAttachments.ts` の添付表から導出し、Manifest が使用する UI と過不足なく一致することを確認してから登録します。
+Generator 側は Manifest が指定する Runtime のみを登録します。Editor 側は、エディター定義を `src/register/editor/uiEditorAttachments.ts` の添付表から導出し、Manifest が使用する UI と過不足なく一致することを確認してから登録します。
 
 エディター定義の一覧をパッケージ側で手書きする必要はありません。Product 固有 UI は、Product 側の添付登録モジュール(`registerUiEditorAttachment()`)で kind → editor を登録します。
 

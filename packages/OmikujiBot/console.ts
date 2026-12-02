@@ -1,6 +1,6 @@
 // packages/OmikujiBot/console.ts
 import LiveConsole from '@/console/App.vue'
-import { startConsole } from '@/register/startConsole'
+import { startConsole } from '@/register/start/startConsole'
 import { eventPadsView } from '@/console/control/EventPads/definition'
 import { usersConsoleView } from '@/console/control/UsersConsole/definition'
 import { gameLogView } from '@/console/log/GameLog/definition'

@@ -1,9 +1,9 @@
 // src/register/registerManifest.ts
 // マニフェストから、レイアウト・UI・対応表・ゲームスクリプト・コンソール画面・エディターを登録する
-import type { Manifest } from '@/register/defineManifest'
-import type { LayoutDefinition } from '@/register/defineLayout'
-import { registerUiRuntimes, registerUiEditors, type UiDefinition, type UiRuntimeDefinition } from '@/register/defineUi'
-import { registerGameScriptDefinitions } from '@/register/defineGameScript'
+import type { Manifest } from '@/register/manifest/defineManifest'
+import type { LayoutDefinition } from '@/register/define/defineLayout'
+import { registerUiRuntimes, registerUiEditors, type UiDefinition, type UiRuntimeDefinition } from '@/register/define/defineUi'
+import { registerGameScriptDefinitions } from '@/register/define/defineGameScript'
 import { registerLayout } from '@/ui/uiRegistry'
 import { registerLayoutUis } from '@/ui/uiLayoutMap'
 

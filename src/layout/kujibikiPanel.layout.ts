@@ -1,6 +1,6 @@
 // src/layout/kujibikiPanel.layout.ts
 // おみくじのレイアウト
-import { defineLayout } from '@/register/defineLayout'
+import { defineLayout } from '@/register/define/defineLayout'
 import { characterStageRuntime } from '@/ui/bot/CharacterStage/definition'
 import { kujibikiPanelRuntime } from '@/ui/bot/KujibikiPanel/definition'
 

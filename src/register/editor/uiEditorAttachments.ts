@@ -3,9 +3,9 @@
 // import されない。配信画面(main.ts)の配布ビルドはコード分割をしないため、ここから import すると
 // エディターのコードが OBS 配布物に同梱される(loaders は lazy import なので、このモジュール自体も
 // 配信画面側からは import しないこと)
-import type { Manifest } from '@/register/defineManifest'
-import type { UiEditorEntry, UiDefinition } from '@/register/defineUi'
-import { collectManifestEditorProblems, collectManifestUis } from '@/register/registerManifest'
+import type { Manifest } from '@/register/manifest/defineManifest'
+import type { UiEditorEntry, UiDefinition } from '@/register/define/defineUi'
+import { collectManifestEditorProblems, collectManifestUis } from '@/register/manifest/registerManifest'
 import type { UiKind } from '@/types/OmikujiData'
 
 /** 本体の既知 UI のエディター添付。Product 固有 UI は registerUiEditorAttachment() で追加する */

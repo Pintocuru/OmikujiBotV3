@@ -1,6 +1,6 @@
 // src/register/defineLayout.ts
 import type { UiLoader } from '@/ui/uiRegistry'
-import type { UiRuntimeDefinition } from '@/register/defineUi'
+import type { UiRuntimeDefinition } from '@/register/define/defineUi'
 
 /**
  * レイアウト 1 つぶんの定義。

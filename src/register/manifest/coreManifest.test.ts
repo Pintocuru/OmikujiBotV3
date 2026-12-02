@@ -6,13 +6,13 @@ vi.mock('@/common/buildValidation/guardedAsyncComponent', () => ({
   defineGuardedAsyncComponent: (loader: unknown) => loader,
 }))
 
-import { coreManifest, coreConsoleViews } from '@/register/coreManifest'
-import { registerForEditor } from '@/register/registerManifest'
-import { resolveManifestEditors } from '@/register/uiEditorAttachments'
+import { coreManifest, coreConsoleViews } from '@/register/manifest/coreManifest'
+import { registerForEditor } from '@/register/manifest/registerManifest'
+import { resolveManifestEditors } from '@/register/editor/uiEditorAttachments'
 import { collectRegistrationProblems } from '@/register/checkRegistration'
-import { registerUiDefinitions, defineUi } from '@/register/defineUi'
-import { registerGameScriptDefinitions, defineGameScript } from '@/register/defineGameScript'
-import { registerConsoleViewDefinitions, defineConsoleView } from '@/register/defineConsoleView'
+import { registerUiDefinitions, defineUi } from '@/register/define/defineUi'
+import { registerGameScriptDefinitions, defineGameScript } from '@/register/define/defineGameScript'
+import { registerConsoleViewDefinitions, defineConsoleView } from '@/register/define/defineConsoleView'
 import { knownUiKinds } from '@/types/OmikujiData'
 import { getRegisteredUiKinds, getRegisteredLayoutKeys } from '@/ui/uiRegistry'
 import { getLayoutUis, uiLayoutMap } from '@/ui/uiLayoutMap'
