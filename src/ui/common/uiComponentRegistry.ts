@@ -25,7 +25,7 @@ const ERR = '[UI Component Registry]'
 
 /**
  * UI 内部の表示コンポーネントをセット単位で登録する。
- * select を渡すと、manifest.componentSets で選ばれたセットだけを登録する(未選択のセットは同梱されない)。
+ * select は必須。manifest.componentSets で選ばれたセットだけを登録する(未選択のセットは同梱されない)。
  * select に存在しないセット名の検証は、分割登録を終えた後に validateUiComponentSetSelection() で行う。
  */
 export function registerUiComponents<TMeta extends object>(
