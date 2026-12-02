@@ -59,7 +59,7 @@ describe('定義の登録ヘルパー', () => {
       loader: async () => ({ default: {} }),
       editor: async () => ({ default: {} }),
     })
-    expect(() => registerUiDefinitions([def, def])).toThrow('testDup')
+    expect(() => registerUiDefinitions([def, def], {})).toThrow('testDup')
   })
 
   it('ゲームスクリプトの key が重複したら例外を投げる', () => {
@@ -89,7 +89,7 @@ describe('定義の登録ヘルパー', () => {
         loader: async () => ({ default: {} }),
         editor: async () => ({ default: {} }),
       }),
-    ])
+    ], {})
     expect(collectRegistrationProblems().join('\n')).toContain('UI testNoSpec: メッセージ仕様が未登録')
   })
 })
