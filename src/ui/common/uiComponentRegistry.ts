@@ -31,13 +31,8 @@ export function registerUiComponents<TMeta extends object>(
   sets: UiComponentSets<TMeta>,
   select?: ReadonlySet<string>
 ): void {
-  if (select) {
-    for (const setName of select) {
-      if (!Object.hasOwn(sets, setName)) {
-        throw new Error(`${ERR} Unknown component set "${setName}" in ${uiName}`)
-      }
-    }
-  }
+  // 一つの UI のセット定義が複数ファイルに分割される場合があるため、
+  // この呼び出しに含まれないセット名の検証は、全セット登録後に行う。
   const current = registries.get(uiName) ?? new Map<string, Map<string, Stored>>()
 
   // 置き換え対象外のセットが持つ ID(重複検査用): id → セット名
@@ -90,3 +85,17 @@ export function getUiComponent<TMeta extends object = object>(
 }
 
 export const hasUiComponent = (uiName: string, id: string): boolean => getUiComponent(uiName, id) !== undefined
+
+
+/**
+ * 分割登録されたセットをすべて登録した後、選択名が実在するか検証する。
+ * registerUiComponents() の各呼び出しでは部分集合しか見えないため、登録完了後に呼ぶ。
+ */
+export function validateUiComponentSetSelection(uiName: string, select: ReadonlySet<string>): void {
+  const registered = registries.get(uiName)
+  for (const setName of select) {
+    if (!registered?.has(setName)) {
+      throw new Error(`${ERR} Unknown component set "${setName}" in ${uiName}`)
+    }
+  }
+}
