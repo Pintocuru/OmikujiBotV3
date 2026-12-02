@@ -5,10 +5,10 @@
     <meta name="referrer" content="no-referrer" />
     <!-- Vue (バンドルが Vue をグローバル参照する。わんコメから読むので、読めない = わんコメ未起動。
          classic script は CORS の対象外なので、file:// でも読み込める) -->
-    <script src="http://localhost:11180/templates/custom/__origin/js/vue3.min.js"></script>
+    <script src="../__origin/js/vue3.min.js"></script>
     <!-- わんコメ SDK (同上。バンドルが OneSDK をグローバル参照する) -->
     <script
-      src="http://localhost:11180/templates/custom/__origin/js/onesdk.js"
+      src="../__origin/js/onesdk.js"
       onload="window.__onesdkLoaded = true"
       onerror="window.__onesdkLoaded = false"
     ></script>
