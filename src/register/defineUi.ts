@@ -32,7 +32,7 @@ export type UiRuntimeDefinition = {
    * UI 内コンポーネント(標準セットなど)の登録。
    * select は manifest.componentSets で選ばれたセット名。セット側にそのまま渡す
    */
-  registerComponents?: (select: ReadonlySet<string> | undefined) => void
+  registerComponents?: (select: ReadonlySet<string>) => void
 }
 
 /**
