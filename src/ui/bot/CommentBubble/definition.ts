@@ -1,5 +1,5 @@
 // src/ui/bot/CommentBubble/definition.ts
-import { defineUiRuntime } from '@/register/defineUi'
+import { defineUiRuntime } from '@/register/define/defineUi'
 import { registerBubbleBubbleComponents } from '@/ui/bot/CommentBubble/components/bubble/register'
 import { registerMessageBoardBubbleComponents } from '@/ui/bot/CommentBubble/components/messageBoard/register'
 

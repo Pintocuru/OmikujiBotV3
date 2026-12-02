@@ -1,6 +1,6 @@
 // packages/HondaJanken/editor.ts
 import EditorApp from '@/editor/App.vue'
-import { startEditor } from '@/register/startEditor'
+import { startEditor } from '@/register/start/startEditor'
 import { manifest } from './manifest'
 import '@assets/styles/DaisyUi.css'
 

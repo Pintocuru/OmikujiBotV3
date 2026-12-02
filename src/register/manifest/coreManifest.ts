@@ -1,7 +1,7 @@
 // src/register/coreManifest.ts
 // 本体の「全部入り」定義。全部入りエディター(src/main.ts)と、LiveConsole(src/console/main.ts)が使う。
 // 配布パッケージは import しない(配布ビルドはコード分割をしないため、import すると全部同梱される)
-import { defineManifest } from '@/register/defineManifest'
+import { defineManifest } from '@/register/manifest/defineManifest'
 import { commentBubbleLayout } from '@/layout/commentBubble.layout'
 import { gameRankingLayout } from '@/layout/gameRanking.layout'
 import { kujibikiPanelLayout } from '@/layout/kujibikiPanel.layout'

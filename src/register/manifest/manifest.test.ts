@@ -7,9 +7,9 @@ vi.mock('@/common/buildValidation/guardedAsyncComponent', () => ({
   defineGuardedAsyncComponent: (loader: unknown) => loader,
 }))
 
-import { defineLayout } from './defineLayout'
+import { defineLayout } from '@/register/define/defineLayout'
 import { defineManifest } from './defineManifest'
-import { defineUiRuntime, registerUiRuntimes, withUiEditor } from './defineUi'
+import { defineUiRuntime, registerUiRuntimes, withUiEditor } from '@/register/define/defineUi'
 import { commentBubbleRuntime } from '@/ui/bot/CommentBubble/definition'
 import { kujibikiPanelRuntime } from '@/ui/bot/KujibikiPanel/definition'
 import {
@@ -18,7 +18,7 @@ import {
   registerForEditor,
   registerForGenerator,
 } from './registerManifest'
-import { resolveManifestEditors } from './uiEditorAttachments'
+import { resolveManifestEditors } from '@/register/editor/uiEditorAttachments'
 import { registerUiComponents, getUiComponentSets, validateUiComponentSetSelection } from '@/ui/common/uiComponentRegistry'
 import { getLayoutUis } from '@/ui/uiLayoutMap'
 import { getRegisteredLayoutKeys, getRegisteredUiKinds } from '@/ui/uiRegistry'

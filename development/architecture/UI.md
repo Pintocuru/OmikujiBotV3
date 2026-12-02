@@ -24,7 +24,7 @@
 - `src/ui/`: 標準 UI 本体と共通 UI 機能
 - `src/layout/`: レイアウトコンポーネント
 - `src/types/ui/`: UI 設定データのスキーマ・型
-- `src/register/defineUi.ts`: UI Runtime / Editor 定義と登録関数
+- `src/register/define/defineUi.ts`: UI Runtime / Editor 定義と登録関数
 - `src/register/registerUi.ts`: 本家の標準 UI 定義一覧
 - `src/register/registerLayouts.ts`: 本家の標準レイアウト登録
 - `src/ui/uiRegistry.ts`: UI・レイアウトの loader Registry

@@ -25,7 +25,7 @@ Console は、配信中の状態やデータをブラウザから確認・操作
 - `src/console/shell/`: 共通ヘッダーなどの画面シェル
 - `src/console/composables/`: ナビゲーション、テーマ、言語、サーバー接続など
 - `src/console/consoleRegistry.ts`: 画面 loader の Registry
-- `src/register/defineConsoleView.ts`: Console 画面の定義と登録
+- `src/register/define/defineConsoleView.ts`: Console 画面の定義と登録
 - `src/register/registerConsoleViews.ts`: 本家の標準画面一覧
 
 各画面は `definition.ts` でキー、loader、表示メタ情報を定義します。登録された画面だけがナビゲーションに表示されます。

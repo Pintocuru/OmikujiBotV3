@@ -1,5 +1,5 @@
 // src/console/control/EventPads/definition.ts
-import { defineConsoleView } from '@/register/defineConsoleView'
+import { defineConsoleView } from '@/register/define/defineConsoleView'
 
 export const eventPadsView = defineConsoleView({
   key: 'eventPads',

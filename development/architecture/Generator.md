@@ -9,8 +9,8 @@ Generator の起動と実行基盤は本家が担当します。どの UI・レ�
 ## 起動
 
 - アプリ本体: `src/generator/App.vue`
-- 共通起動処理: `src/register/startGenerator.ts`
-- Manifest による登録: `src/register/registerManifest.ts`
+- 共通起動処理: `src/register/start/startGenerator.ts`
+- Manifest による登録: `src/register/manifest/registerManifest.ts`
 - OneSDK を利用する共通 Entry: `src/common/EntryCore/core.ts`
 - 初期化: `src/generator/composables/useAppInitializer.ts`
 

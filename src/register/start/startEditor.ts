@@ -3,9 +3,9 @@
 // エディター定義は manifest のレイアウトから導出し、uiEditorAttachments の添付表から解決する
 // (Product 固有 UI を使うパッケージは、この import の前に @product 側の添付登録を読み込むこと)
 import { createAppNotOneSDK } from '@/common/EntryCore/editorCore'
-import type { Manifest } from '@/register/defineManifest'
-import { registerForEditor } from '@/register/registerManifest'
-import { resolveManifestEditors } from '@/register/uiEditorAttachments'
+import type { Manifest } from '@/register/manifest/defineManifest'
+import { registerForEditor } from '@/register/manifest/registerManifest'
+import { resolveManifestEditors } from '@/register/editor/uiEditorAttachments'
 
 export const startEditor = (
   manifest: Manifest,

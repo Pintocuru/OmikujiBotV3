@@ -12,7 +12,7 @@ Editor の共通画面・Store・編集基盤は本家が担当します。商�
 - アプリのルート: `src/editor/App.vue`
 - 編集画面: `src/editor/EditorApp.vue`
 - データの中心 Store: `src/editor/stores/useOmikujiStore.ts`
-- 共通起動処理: `src/register/startEditor.ts`
+- 共通起動処理: `src/register/start/startEditor.ts`
 
 パッケージの `editor.ts` は `startEditor(manifest, editors, App)` を呼び出します。Manifest が利用する UI と、引数で渡す Editor 定義が一致しているかを起動時に検査します。
 

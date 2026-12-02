@@ -1,5 +1,5 @@
 // src/games/scripts/tool/CommentBot/definition.ts
-import { defineGameScript } from '@/register/defineGameScript'
+import { defineGameScript } from '@/register/define/defineGameScript'
 import { commentBotMeta } from './meta'
 
 export const commentBotGame = defineGameScript({
