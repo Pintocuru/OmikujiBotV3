@@ -15,6 +15,10 @@ import { gameLogView } from '@/console/log/GameLog/definition'
 export const coreManifest = defineManifest({
   layouts: [commentBubbleLayout, gameRankingLayout, kujibikiPanelLayout],
   games: [gouseiSuikaGame, commentBotGame],
+  componentSets: {
+    commentBubble: ['bubble', 'messageBoard'],
+    kujibikiPanel: ['standard', 'fortune', 'special'],
+  },
 })
 
 /** 本体のコンソール画面。タブの並び順は、この配列の並び順 */
