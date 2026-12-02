@@ -30,7 +30,7 @@ export type CommentBubbleComponent = UiComponentDefinition<Meta>
 export type CommentBubbleComponentSets = UiComponentSets<Meta>
 
 // 共通 UI コンポーネント登録(select は manifest.componentSets の選択。省略時は全セット)
-export const registerCommentBubbleComponents = (sets: CommentBubbleComponentSets, select?: ReadonlySet<string>) =>
+export const registerCommentBubbleComponents = (sets: CommentBubbleComponentSets, select: ReadonlySet<string>) =>
   registerUiComponents(UI_NAME, sets, select)
 export const getCommentBubbleComponentSets = () => getUiComponentSets<Meta>(UI_NAME)
 export const getCommentBubbleComponent = (id: string) => getUiComponent<Meta>(UI_NAME, id)
