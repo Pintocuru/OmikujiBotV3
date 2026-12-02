@@ -54,7 +54,10 @@ const registerRuntime = (manifest: Manifest) => {
   registerUiRuntimes(uis)
   registerLayout(Object.fromEntries(layouts.map((l) => [l.key, l.loader])))
   for (const layout of layouts) {
-    registerLayoutUis(layout.key, layout.uis.map((ui) => ui.kind))
+    registerLayoutUis(
+      layout.key,
+      layout.uis.map((ui) => ui.kind)
+    )
   }
   if (manifest.games?.length) registerGameScriptDefinitions(manifest.games)
 }
