@@ -12,9 +12,11 @@
 
 - `layouts`: 利用するレイアウト。必須
 - `games`: 利用するゲームスクリプト。任意
-- `componentSets`: UI 内コンポーネントの「セット」を、UI kind ごとに選ぶ。任意。省略時は全セット(従来どおり)
+- `componentSets`: UI 内コンポーネントのセット選択。必須。セットを持つ UI を使う場合、その UI kind の選択も必須
 
-`componentSets` の例:`{ commentBubble: ['bubble'] }` → CommentBubble はフキダシセットだけを登録・同梱し、messageBoard セットは含まれない。存在しないセット名は登録時に例外になる。
+`componentSets` の例:`{ commentBubble: ['bubble'] }` → CommentBubble はフキダシセットだけを登録・同梱し、messageBoard セットは含まれない。存在しないセット名、選択漏れ、空配列は登録時に例外になる。
+
+セットを持たない UI は `componentSets` に記述しません。セット選択が不要なパッケージも、`componentSets: {}` を指定します。本体の開発用 `coreManifest` では、利用する全セットを明示します。
 
 レイアウト定義は `defineLayout()` で作成し、利用する UI Runtime 定義も保持します。Manifest のレイアウトから UI Runtime が収集されるため、レイアウトと UI の対応表を別途重複して記述する必要はありません。
 
