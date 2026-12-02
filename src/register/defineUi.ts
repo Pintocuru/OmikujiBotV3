@@ -76,6 +76,16 @@ const iconsOf = (defs: readonly UiRuntimeDefinition[]) =>
 /** 配信画面側の登録(アイコン・loader・メッセージ仕様・UI 内コンポーネント)。エディターは含まない */
 export const registerUiRuntimes = (defs: readonly UiRuntimeDefinition[], componentSets?: UiComponentSetSelection) => {
   assertNoDuplicate(defs)
+  const kinds = new Set(defs.map((d) => d.kind))
+  // UI kind の指定ミスは、登録処理による副作用が起きる前に検出する。
+  if (componentSets) {
+    for (const kind of Object.keys(componentSets)) {
+      if (!kinds.has(kind as UiKind)) {
+        throw new Error(`manifest.componentSets: UI "${kind}" はこのパッケージで使われていません`)
+      }
+    }
+  }
+
   registerUiKindIcons(iconsOf(defs))
   registerUi(Object.fromEntries(defs.map((d) => [d.kind, d.loader])))
   registerUiMessageSpecs(Object.fromEntries(defs.filter((d) => d.messageSpec).map((d) => [d.kind, d.messageSpec!])))
@@ -85,13 +95,9 @@ export const registerUiRuntimes = (defs: readonly UiRuntimeDefinition[], compone
   }
   for (const d of defs) d.registerComponents?.(selectOf(d.kind))
 
-  // 選択対象 UI が存在することを確認し、分割登録されたセット名を登録完了後に検証する。
+  // セット定義が複数ファイルに分割されているため、全登録関数の実行後に選択名を検証する。
   if (componentSets) {
-    const kinds = new Set(defs.map((d) => d.kind))
     for (const [kind, selected] of Object.entries(componentSets)) {
-      if (!kinds.has(kind as UiKind)) {
-        throw new Error(`manifest.componentSets: UI "${kind}" はこのパッケージで使われていません`)
-      }
       validateUiComponentSetSelection(kind, new Set(selected))
     }
   }
