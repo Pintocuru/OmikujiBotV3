@@ -18,6 +18,13 @@ const services = createAppServices()
 setActivePinia(createPinia())
 const store = defineStore('createAppServices-test', () => services)()
 
+type ServiceReader<T> = T extends (...args: infer A) => infer R
+  ? (...args: A) => R
+  : T extends object
+    ? Pick<T, keyof T>
+    : T
+type AppServicesReader = { [K in keyof typeof services]: ServiceReader<(typeof services)[K]> }
+
 const comment = (userId: string, tc: number, lc: number, giftPrice = 0) =>
   ({
     userId,
@@ -29,7 +36,7 @@ const comment = (userId: string, tc: number, lc: number, giftPrice = 0) =>
   }) as OmikenCommentType
 
 // 読み取り側は、ストア経由と生のインスタンスの両方で作る (どちらで読んでも追跡される)
-const readers = <T>(read: (s: typeof services) => T) => {
+const readers = <T>(read: (s: AppServicesReader) => T) => {
   const viaStore = computed(() => read(store))
   const viaRaw = computed(() => read(services))
   return () => {

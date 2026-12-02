@@ -1,6 +1,6 @@
 // src/register/checkRegistration.ts
 // 登録情報(loader・editor・アイコン・メタ・レイアウト対応表)の同期漏れを集める。
-// registerAll / registerAllPrivate の後に呼ぶ。問題がなければ空配列を返す (テストから使う)
+// 登録処理の後に呼ぶ。問題がなければ空配列を返す (テストから使う)
 import { getRegisteredUiKinds, getRegisteredLayoutKeys } from '@/ui/uiRegistry'
 import { getLayoutUis } from '@/ui/uiLayoutMap'
 import { getUiEditorEntries } from '@/editor/ui/uiEditorRegistry'
