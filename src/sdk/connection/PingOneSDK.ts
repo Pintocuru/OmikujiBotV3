@@ -19,14 +19,14 @@ export async function PingOneSDK(): Promise<boolean> {
       await axios.get(`${POST_SETTINGS.baseUrl}/info`, { timeout: TIMEOUT_MS })
       console.info('わんコメ起動OK')
       return true
-    } catch (err) {
-      console.warn(`Ping失敗 (attempt ${attempt}/${MAX_RETRIES})`, err)
+    } catch {
+      // わんコメ未起動は想定内の状態なので、個別のエラー内容は出さない
     }
 
     // 最終試行でなければ待機して再試行 (500ms → 1000ms)
     if (attempt < MAX_RETRIES) await sleep(RETRY_BASE_DELAY_MS * attempt)
   }
 
-  console.error('わんコメ接続なし')
+  console.info('わんコメ接続なし')
   return false
 }
