@@ -121,7 +121,6 @@ describe('componentSets(UI 内コンポーネントのセット選択)', () => {
     expect(Object.keys(getUiComponentSets('manifestTestUI'))).toEqual(['setB'])
   })
 
-
   it('複数回に分けて登録されるセットも、全登録後にまとめて選択を検証できる', () => {
     const def = (labelKey: string) => ({ labelKey, loader })
     const selection = new Set(['bubble'])
@@ -138,7 +137,13 @@ describe('componentSets(UI 内コンポーネントのセット選択)', () => {
   })
 
   it('resolveManifestEditors は、manifest のレイアウトからエディターを導出する', () => {
-    const editors = resolveManifestEditors(manifest)
-    expect(editors.map((e) => e.kind).sort()).toEqual(['manifestTestA', 'manifestTestB'])
+    const editorLayout = defineLayout({
+      key: 'manifestTestEditorLayout',
+      loader,
+      uis: [commentBubbleRuntime, kujibikiPanelRuntime],
+    })
+    const editorManifest = defineManifest({ layouts: [editorLayout] })
+    const editors = resolveManifestEditors(editorManifest)
+    expect(editors.map((e) => e.kind).sort()).toEqual(['commentBubble', 'kujibikiPanel'])
   })
 })
