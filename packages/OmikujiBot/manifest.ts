@@ -10,4 +10,8 @@ import { commentBotGame } from '@/games/scripts/tool/CommentBot/definition'
 export const manifest = defineManifest({
   layouts: [commentBubbleLayout, gameRankingLayout, kujibikiPanelLayout],
   games: [gouseiSuikaGame, commentBotGame],
+  componentSets: {
+    commentBubble: ['bubble', 'messageBoard'],
+    kujibikiPanel: ['standard', 'fortune', 'special'],
+  },
 })
