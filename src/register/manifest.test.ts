@@ -17,8 +17,7 @@ import {
   registerForGenerator,
 } from './registerManifest'
 import { resolveManifestEditors } from './uiEditorAttachments'
-import { registerUiComponents } from '@/ui/common/uiComponentRegistry'
-import { getUiComponentSets } from '@/ui/common/uiComponentRegistry'
+import { registerUiComponents, getUiComponentSets, validateUiComponentSetSelection } from '@/ui/common/uiComponentRegistry'
 import { getLayoutUis } from '@/ui/uiLayoutMap'
 import { getRegisteredLayoutKeys, getRegisteredUiKinds } from '@/ui/uiRegistry'
 import { getUiEditorEntries } from '@/editor/ui/uiEditorRegistry'
@@ -77,11 +76,13 @@ describe('マニフェストの登録', () => {
 
 describe('componentSets(UI 内コンポーネントのセット選択)', () => {
   const registered: string[] = []
+  const componentDef = (labelKey: string) => ({ labelKey, loader })
   const runtimeC = defineUiRuntime({
     kind: 'manifestTestC',
     loader,
     registerComponents: (select) => {
       registered.push(select ? [...select].sort().join(',') : 'all')
+      registerUiComponents('manifestTestC', { bubble: { standard: componentDef('standard') } }, select)
     },
   })
   const layoutC = defineLayout({ key: 'manifestTestC', loader, uis: [runtimeC] })
@@ -97,12 +98,31 @@ describe('componentSets(UI 内コンポーネントのセット選択)', () => {
   })
 
   it('select に存在しないセット名があれば例外になる', () => {
-    const def = (labelKey: string) => ({ labelKey, loader: async () => ({ default: {} }) })
-    expect(() => registerUiComponents('manifestTestUI', { a: def('a'), b: def('b') }, new Set(['a', 'nope']))).toThrow(
-      'nope'
-    )
-    expect(() => registerUiComponents('manifestTestUI', { a: def('a'), b: def('b') }, new Set(['b']))).not.toThrow()
-    expect(Object.keys(getUiComponentSets('manifestTestUI'))).toEqual(['b'])
+    const def = (labelKey: string) => ({ labelKey, loader })
+    const sets = { setA: { a: def('a') }, setB: { b: def('b') } }
+    expect(() => {
+      registerUiComponents('manifestTestUI', sets, new Set(['setA', 'nope']))
+      validateUiComponentSetSelection('manifestTestUI', new Set(['setA', 'nope']))
+    }).toThrow('nope')
+    registerUiComponents('manifestTestUI', sets, new Set(['setB']))
+    validateUiComponentSetSelection('manifestTestUI', new Set(['setB']))
+    expect(Object.keys(getUiComponentSets('manifestTestUI'))).toEqual(['setB'])
+  })
+
+
+  it('複数回に分けて登録されるセットも、全登録後にまとめて選択を検証できる', () => {
+    const def = (labelKey: string) => ({ labelKey, loader })
+    const selection = new Set(['bubble'])
+    registerUiComponents('manifestTestSplit', { bubble: { standard: def('standard') } }, selection)
+    registerUiComponents('manifestTestSplit', { messageBoard: { woodBoard: def('woodBoard') } }, selection)
+    expect(() => validateUiComponentSetSelection('manifestTestSplit', selection)).not.toThrow()
+    expect(Object.keys(getUiComponentSets('manifestTestSplit'))).toEqual(['bubble'])
+  })
+
+  it('componentSets に存在しない UI kind を指定すると例外になる', () => {
+    expect(() =>
+      registerForGenerator(defineManifest({ layouts: [layoutC], componentSets: { manifestTestMissing: ['bubble'] } }))
+    ).toThrow('manifestTestMissing')
   })
 
   it('resolveManifestEditors は、manifest のレイアウトからエディターを導出する', () => {
