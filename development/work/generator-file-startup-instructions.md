@@ -134,3 +134,13 @@ HTTP が使えない環境は file:// と定義する(`src/sdk/http/httpAvailabi
 - StrawberryChocolate / HondaJanken(commentBubble のみ): 受信＋表示で完結する。投稿が要るのは、データ側でコメント・読み上げ・WordParty を使っている場合だけ。
 - GouseiSuika(gameRanking + ゲーム): 受信＋表示で完結する。LiveConsole の操作の取り込みだけが使えない。
 - meta 由来のカウンター・プレースホルダー・`repeat: viewer/upVote`: WebSocket(フェーズ2)で届くので、file:// でも動く。
+
+## 実施記録: フェーズ5(入口の整理)
+
+- `requireOneComme: true` は維持する。generator は Vue / OneSDK(どちらも わんコメから classic script で読み、バンドルがグローバル参照する)なしでは起動できないため。false 化するとロード失敗が実行時エラーに化けるだけで、案内が出なくなる。
+- `showConnectionError`(`assets/entry/script.js`)の文面を file:// 前提に直した。「②『ここをドラッグしてOBSに入れる』を使った → 入れ直し」の案内を削除した。classic script は CORS の対象外で file:// でも読み込めるため、読み込めない原因は わんコメの未起動。ローカルファイルで開いている場合は「わんコメが起動していれば動作する(一部の機能を除く)」と補足する。この変更は共通ローダーのため、editor / console の入口で Vue が読めないときの文面にも及ぶ(起動仕様は変更していない)。
+- 3ケースの入口の表示:
+  - 通常起動(http): 従来どおり。
+  - file:// で わんコメ起動中: 起動し、右上に「一部の機能が使えません」(約10秒)。
+  - わんコメ未起動で開く: Vue が読めないため「わんコメが起動していません」の画面(再読み込みが必要)。起動後に再読み込みなしで回復するのは、ページを開いたあとに わんコメが停止・再起動した場合(受信の状態表示と再接続)。
+- `src/generator/index.html` は変更していない(削除は所有者判断)。

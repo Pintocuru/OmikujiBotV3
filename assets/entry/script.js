@@ -27,42 +27,28 @@ window.OmikujiLoader = {
     for (const js of jsFiles) await this.loadScript(base + js)
   },
 
-  showOneCommeError() {
+  showOneCommeError(note = '') {
     document.body.innerHTML = `
       <div style="padding:40px;font-family:sans-serif;text-align:center">
         <p style="font-size:48px;margin:0 0 16px">🐕</p>
         <h1 style="color:#d33;margin:0 0 12px">わんコメが起動していません</h1>
         <p style="color:#666;margin:0">わんコメを起動してから、このページを再読み込みしてください。</p>
+        ${note ? `<p style="color:#888;margin:16px 0 0;font-size:13px">${note}</p>` : ''}
       </div>
     `
   },
 
   // わんコメ(Vue / onesdk)を読み込めなかったときの共通表示
-  // わんコメ経由 (http://localhost:...) で開いているのに失敗 = 未起動
-  // それ以外 (file:// や OBS の http://absolute/ など) = ローカル読み込み
+  // Vue / onesdk.js は わんコメ(http://localhost:11180)から classic script で読む。classic script は CORS の対象外なので、
+  // file:// や OBS のローカルファイル(http://absolute/ など)で開いても読み込めるはず。読み込めない = わんコメが未起動
   showConnectionError() {
     const host = location.hostname
-    if (host === 'localhost' || host === '127.0.0.1') {
-      this.showOneCommeError()
-      return
-    }
-    document.body.innerHTML = `
-      <div style="padding:24px;font-family:sans-serif;text-align:center;color:#333">
-        <p style="font-size:40px;margin:0 0 8px">🐕</p>
-        <h1 style="color:#d33;margin:0 0 12px;font-size:22px">わんコメと通信できません</h1>
-        <p style="margin:0 0 12px">次のどちらかが原因です。</p>
-        <p style="margin:0 0 8px">① わんコメが起動していない<br>→ 起動してから、再読み込みしてください。</p>
-        <p style="margin:0 0 16px">
-          ② 「ここをドラッグしてOBSに入れる」を使った<br>
-          →「ブラウザで開く」を OBS のソースにドラッグして入れ直してください。
-        </p>
-        <img
-          src="https://github.com/Pintocuru/OmikujiBotV3/raw/main/docs/images/installation-1792992840724.webp"
-          alt="わんコメでの導入方法"
-          style="max-width:100%;height:auto"
-        />
-      </div>
-    `
+    const isViaOneComme = host === 'localhost' || host === '127.0.0.1'
+    this.showOneCommeError(
+      isViaOneComme
+        ? ''
+        : 'ローカルファイルとして開いている場合も、わんコメが起動していれば動作します(投稿などの一部の機能を除く)。'
+    )
   },
 
   showLoadError(detail = '') {
