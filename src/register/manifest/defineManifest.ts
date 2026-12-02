@@ -1,4 +1,4 @@
-// src/register/defineManifest.ts
+// src/register/manifest/defineManifest.ts
 import type { LayoutDefinition } from '@/register/define/defineLayout'
 import type { GameScriptDefinition } from '@/register/define/defineGameScript'
 

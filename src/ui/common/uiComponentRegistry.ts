@@ -92,7 +92,6 @@ export function getUiComponent<TMeta extends object = object>(
 
 export const hasUiComponent = (uiName: string, id: string): boolean => getUiComponent(uiName, id) !== undefined
 
-
 /**
  * 分割登録されたセットをすべて登録した後、選択名が実在するか検証する。
  * registerUiComponents() の各呼び出しでは部分集合しか見えないため、登録完了後に呼ぶ。

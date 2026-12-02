@@ -1,4 +1,4 @@
-// src/register/startConsole.ts
+// src/register/start/startConsole.ts
 // LiveConsole の入口。コンソール画面の登録と、window.OmikujiBot.mountConsole の設定を行う
 // (コンソール画面はマニフェストに入れず、ここに別に渡す。タブの並び順は、配列の並び順)
 import { createBaseApp } from '@/common/EntryCore/core'

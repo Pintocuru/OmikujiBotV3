@@ -1,4 +1,4 @@
-// src/register/defineGameScript.ts
+// src/register/define/defineGameScript.ts
 import type { LucideIconName } from '@/common/LucideIcon/useLucideIcon'
 import type { GameScriptKey } from '@/types/OmikujiData'
 import type { GameScriptMeta } from '@/games/types'

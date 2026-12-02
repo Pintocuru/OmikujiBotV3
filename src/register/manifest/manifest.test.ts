@@ -1,4 +1,4 @@
-// src/register/manifest.test.ts
+// src/register/manifest/manifest.test.ts
 // マニフェストからの登録(レイアウト・UI・対応表・エディターの過不足・componentSets)を検査する
 import { describe, it, expect, vi } from 'vitest'
 
@@ -19,7 +19,11 @@ import {
   registerForGenerator,
 } from './registerManifest'
 import { resolveManifestEditors } from '@/register/editor/uiEditorAttachments'
-import { registerUiComponents, getUiComponentSets, validateUiComponentSetSelection } from '@/ui/common/uiComponentRegistry'
+import {
+  registerUiComponents,
+  getUiComponentSets,
+  validateUiComponentSetSelection,
+} from '@/ui/common/uiComponentRegistry'
 import { getLayoutUis } from '@/ui/uiLayoutMap'
 import { getRegisteredLayoutKeys, getRegisteredUiKinds } from '@/ui/uiRegistry'
 import { getUiEditorEntries } from '@/editor/ui/uiEditorRegistry'
@@ -101,8 +105,9 @@ describe('componentSets(UI 内コンポーネントのセット選択)', () => {
   const layoutC = defineLayout({ key: 'manifestTestC', loader, uis: [runtimeC] })
 
   it('セットを持つ UI の選択を省略すると例外になる', () => {
-    expect(() => registerForGenerator(defineManifest({ layouts: [layoutC], componentSets: {} })))
-      .toThrow('Component set selection is required for manifestTestC')
+    expect(() => registerForGenerator(defineManifest({ layouts: [layoutC], componentSets: {} }))).toThrow(
+      'Component set selection is required for manifestTestC'
+    )
   })
 
   it('componentSets で選んだセットだけが渡される', () => {
@@ -111,8 +116,9 @@ describe('componentSets(UI 内コンポーネントのセット選択)', () => {
   })
 
   it('空配列はセット未選択として例外になる', () => {
-    expect(() => registerForGenerator(defineManifest({ layouts: [layoutC], componentSets: { manifestTestC: [] } })))
-      .toThrow('Component set selection is required for manifestTestC')
+    expect(() =>
+      registerForGenerator(defineManifest({ layouts: [layoutC], componentSets: { manifestTestC: [] } }))
+    ).toThrow('Component set selection is required for manifestTestC')
   })
 
   it('select に存在しないセット名があれば例外になる', () => {
