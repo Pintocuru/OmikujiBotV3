@@ -30,6 +30,20 @@ export function showErrorNotice(message: string): void {
 }
 
 /**
+ * HTTP が使えない環境(file://)で、その機能が使えないことを知らせる(setHttpUnavailableReporter に登録して使う)。
+ * 同じ機能については httpAvailability 側で1回しか呼ばれないので、繰り返し出続けない
+ */
+export function showHttpUnavailableNotice(feature: string): void {
+  pushNotice({
+    kind: 'warning',
+    scope: 'stage',
+    title: `${feature}は使えません`,
+    text: 'file:// で開いているため、わんコメの HTTP が使えません (コメントの受信と表示は動作します)',
+    durationMs: NOTICE_DISPLAY_MS.error,
+  })
+}
+
+/**
  * 例外を、通知に出す短い文字列にする
  */
 export function describeError(error: unknown): string {

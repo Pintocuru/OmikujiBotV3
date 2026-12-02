@@ -6,6 +6,7 @@ import { parseQueryString } from '@/games/shared/parseQueryString'
 import { createMockUserPool, MockUserPool, pickTestComment } from '@/common/MockUser'
 import { getAvatarUrl } from '@/common/DiceBear/getAvatarUrl'
 import { postComment } from '@/sdk/post/PostOneComme'
+import { isHttpUnavailable, reportHttpUnavailable } from '@/sdk/http/httpAvailability'
 import { POST_SETTINGS } from '@/sdk/PostSettings'
 import { getPostServiceId, resetPostServiceId } from '@/sdk/service/getPostServiceId'
 import { clampUserCount, DEFAULT_THEME, isCommentThemeKey } from './params'
@@ -27,6 +28,12 @@ export class ExecuteScript implements ScriptClass {
    * userId は botUserId 固定: 投稿は BOT のコメントとして扱われ、エンジンの処理対象にならない
    */
   async run(queryString: string, _characterKey: string, _omiken?: OmikenCommentType): Promise<ScriptResult> {
+    // HTTP が使えない環境では、BOT のコメントを投稿できない(1回だけ伝える)
+    if (isHttpUnavailable()) {
+      reportHttpUnavailable('CommentBot(コメントの投稿)')
+      return EMPTY_RESULT
+    }
+
     const serviceId = await getPostServiceId()
     if (!serviceId) {
       this.reportError('投稿先の枠を取得できません(わんコメを確認してください)')

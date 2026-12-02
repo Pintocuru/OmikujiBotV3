@@ -4,6 +4,7 @@ import type { Service } from '@onecomme.com/onesdk/types/Service'
 import type { RGBColor } from '@onecomme.com/onesdk/types/Color'
 import { postSystemMessage } from '@/sdk/post/PostOneComme'
 import { api } from '@/sdk/client'
+import { isHttpUnavailable, reportHttpUnavailable } from '@/sdk/http/httpAvailability'
 import { fetchServices, invalidateServicesCache } from './fetchServices'
 
 // HTTP で取得した枠一覧を再利用できる時間(OneSDK で受け取った最新の一覧があるときは、それを使う)
@@ -119,6 +120,12 @@ export class ServiceAPI {
    * 実際のサービス作成処理(例外は投げず、失敗時は警告を出して null を返す。通知は1回だけ)
    */
   private async executeCreateService(input: CreateServiceInput): Promise<Service | null> {
+    // HTTP が使えない環境では、枠を作成できない(失敗の警告を繰り返さず、使えないことを1回だけ伝える)
+    if (isHttpUnavailable()) {
+      reportHttpUnavailable('わんコメの枠の作成')
+      return null
+    }
+
     console.log(`[ServiceAPI] Creating service: ${input.name} (${input.frameId})`)
 
     try {

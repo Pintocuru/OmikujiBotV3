@@ -108,3 +108,29 @@
 - `src/engine/PostOmikuji/PostOmikujiService.ts`
 - `src/common/ErrorInfo/ConnectionStatusIndicator.vue` / `ErrorInfo.vue` / `NoDataInfo.vue`
 - `src/generator/scripts/Notice/showNotice.ts`
+
+## 実施記録: フェーズ4(HTTP 機能の機能単位の劣化)
+
+HTTP が使えない環境は file:// と定義する(`src/sdk/http/httpAvailability.ts` の `isHttpUnavailable()`)。通常起動で、わんコメ未起動などにより HTTP が失敗する場合は従来どおり(各所のエラー通知)。
+
+### file:// 時の振る舞い一覧
+
+| 機能 | file:// 時の振る舞い | 通知 |
+| --- | --- | --- |
+| おみくじ投稿(コメント・読み上げ) | `PostOmikujiService.post` が投稿せずに戻る。画面の表示(BotMessage)は別経路で動く | 右下に1回(機能名つき) |
+| WordParty | `executeWordParty` が何も送らない | 右下に1回 |
+| 枠の作成 | `ServiceAPI.createService` が null を返す(枠一覧の読み取りは WebSocket で動く) | 右下に1回 |
+| CommentBot(ゲーム) | 投稿せずに戻る | 右下に1回 |
+| システムメッセージ投稿・読み上げ | `postSystemMessage` が何もせず戻る。スクリプトエラーは画面にも出す | 右下に1回 |
+| プラグイン同期 | 行わない(omikujiData.js のデータで動く) | コンソール |
+| UserStats ポーリング | 始めない(LiveConsole の操作の取り込みだけが使えない) | コンソール |
+| `api`(`src/sdk/client.ts`) | 送信せず `HttpUnavailableError` で失敗。コンソールにエラーを出さない | 呼び出し側による |
+
+通知は機能ごとに1回だけ(`reportHttpUnavailable`)。繰り返し警告を出し続けない。
+
+### パッケージごとの影響
+
+- OmikujiBot(commentBubble / gameRanking / kujibikiPanel、ゲーム: GouseiSuika・CommentBot): 受信＋表示は動く。CommentBot と、キャラクターの表示方法がコメント・読み上げのおみくじ投稿は使えない。
+- StrawberryChocolate / HondaJanken(commentBubble のみ): 受信＋表示で完結する。投稿が要るのは、データ側でコメント・読み上げ・WordParty を使っている場合だけ。
+- GouseiSuika(gameRanking + ゲーム): 受信＋表示で完結する。LiveConsole の操作の取り込みだけが使えない。
+- meta 由来のカウンター・プレースホルダー・`repeat: viewer/upVote`: WebSocket(フェーズ2)で届くので、file:// でも動く。

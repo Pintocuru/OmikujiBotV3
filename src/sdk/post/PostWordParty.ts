@@ -1,5 +1,6 @@
 // src/sdk/post/PostWordParty.ts
 import { postWordPartyId } from './PostOneComme'
+import { isHttpUnavailable, reportHttpUnavailable } from '@/sdk/http/httpAvailability'
 
 /**
  * WordParty を実行する。
@@ -15,6 +16,12 @@ export async function executeWordParty({
   delaySeconds?: number
 }): Promise<void> {
   if (!wordPartyId) return
+
+  // HTTP が使えない環境では実行できない。黙って失敗せず、使えないことを1回だけ伝える
+  if (isHttpUnavailable()) {
+    reportHttpUnavailable('WordParty')
+    return
+  }
 
   const count = Number.isFinite(repeat) ? Math.max(1, Math.floor(repeat)) : 1
 

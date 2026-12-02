@@ -1,5 +1,6 @@
 // src/sdk/post/PostOneComme.ts
 import { api } from '@/sdk/client'
+import { HttpUnavailableError, isHttpUnavailable, reportHttpUnavailable } from '@/sdk/http/httpAvailability'
 import { SendCommentType, SendTestCommentSchema, SendTestCommentType } from '@/types/subscribe'
 
 /**
@@ -42,6 +43,12 @@ export async function postSystemMessage(
 ): Promise<void> {
   const { username, delaySeconds = 0, speech = true, throttle = false } = options
 
+  // HTTP が使えない環境では投稿できない(読み上げも同じ)。黙って捨てず、使えないことを1回だけ伝える
+  if (isHttpUnavailable()) {
+    reportHttpUnavailable('わんコメへのシステムメッセージ投稿・読み上げ')
+    return
+  }
+
   if (throttle) {
     const now = Date.now()
     if (now - lastPostedAt < THROTTLE_MS) return
@@ -66,6 +73,9 @@ export async function postSystemMessage(
  * 遅延付き POST
  */
 function delayPost(endpoint: string, data: unknown, delaySeconds: number, errorMessage: string): Promise<void> {
+  // HTTP が使えない環境では、待たずに失敗させる(呼び出し側が HttpUnavailableError で見分けられる。ログも出さない)
+  if (isHttpUnavailable()) return Promise.reject(new HttpUnavailableError())
+
   return new Promise((resolve, reject) => {
     setTimeout(async () => {
       try {

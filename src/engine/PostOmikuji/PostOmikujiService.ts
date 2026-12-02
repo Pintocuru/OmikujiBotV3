@@ -11,6 +11,7 @@ import { SendCommentSchema, SendCommentType } from '@/types/subscribe'
 import { POST_SETTINGS } from '@/sdk/PostSettings'
 import { stripUserIconMarkup } from '@/common/UserIconMarkup/userIconMarkup'
 import { describeError, showErrorNotice } from '@/generator/scripts/Notice/showNotice'
+import { HttpUnavailableError, isHttpUnavailable, reportHttpUnavailable } from '@/sdk/http/httpAvailability'
 
 const MAX_REPEAT_COUNT = 30
 
@@ -34,6 +35,13 @@ export class PostOmikujiService {
    * 複数の投稿ステップを並列実行
    */
   async post(posts: ScenarioStepType[]): Promise<void> {
+    // HTTP が使えない環境では、わんコメへの投稿(コメント・読み上げ・WordParty)はできない。
+    // 画面の表示(BotMessage)は別経路なので影響しない。使えないことは1回だけ伝える
+    if (isHttpUnavailable() && posts.length > 0) {
+      reportHttpUnavailable('わんコメへの投稿(コメント・読み上げ)')
+      return
+    }
+
     this.services = (await this.serviceAPI.getServices()) ?? []
     await Promise.all(posts.map((post) => this.processPost(post)))
   }
@@ -164,6 +172,10 @@ export class PostOmikujiService {
 
 /** 待たずに投げた投稿の失敗を通知する(同じ文言は通知側で 1 件にまとまる) */
 function notifyPostError(error: unknown): void {
+  if (error instanceof HttpUnavailableError) {
+    reportHttpUnavailable('わんコメへの投稿(コメント・読み上げ)')
+    return
+  }
   showErrorNotice(`わんコメへの投稿に失敗しました: ${describeError(error)}`)
 }
 
