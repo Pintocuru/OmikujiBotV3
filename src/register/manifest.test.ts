@@ -11,6 +11,7 @@ import { defineLayout } from './defineLayout'
 import { defineManifest } from './defineManifest'
 import { defineUiRuntime, registerUiRuntimes, withUiEditor } from './defineUi'
 import { commentBubbleRuntime } from '@/ui/bot/CommentBubble/definition'
+import { kujibikiPanelRuntime } from '@/ui/bot/KujibikiPanel/definition'
 import {
   collectManifestEditorProblems,
   collectManifestUis,
@@ -79,6 +80,11 @@ describe('componentSets(UI 内コンポーネントのセット選択)', () => {
   it('CommentBubble の分割された登録関数でも、bubble だけを選択できる', () => {
     registerUiRuntimes([commentBubbleRuntime], { commentBubble: ['bubble'] })
     expect(Object.keys(getUiComponentSets('commentBubble'))).toEqual(['bubble'])
+  })
+
+  it('KujibikiPanel の分割された登録関数でも、standard だけを選択できる', () => {
+    registerUiRuntimes([kujibikiPanelRuntime], { kujibikiPanel: ['standard'] })
+    expect(Object.keys(getUiComponentSets('kujibikiPanel'))).toEqual(['standard'])
   })
 
   const registered: string[] = []
