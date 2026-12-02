@@ -13,6 +13,7 @@ import { collectRegistrationProblems } from '@/register/checkRegistration'
 import { resolveManifestEditors } from '@/register/uiEditorAttachments'
 import { getRegisteredLayoutKeys, getRegisteredUiKinds } from '@/ui/uiRegistry'
 import { getLayoutUis } from '@/ui/uiLayoutMap'
+import { getUiComponentSets } from '@/ui/common/uiComponentRegistry'
 
 const editors = resolveManifestEditors(manifest)
 
@@ -31,4 +32,5 @@ describe('packages/StrawberryChocolate の登録(main + editor)', () => {
     expect(getRegisteredUiKinds().sort()).toEqual(['characterStage', 'commentBubble'])
     expect(getRegisteredLayoutKeys()).toEqual(['commentBubble'])
     expect(getLayoutUis('commentBubble')).toEqual(['commentBubble', 'characterStage'])
+    expect(Object.keys(getUiComponentSets('commentBubble'))).toEqual(['bubble'])
   })})
