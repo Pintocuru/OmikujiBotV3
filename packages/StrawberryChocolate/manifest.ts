@@ -5,4 +5,5 @@ import { commentBubbleLayout } from '@/layout/commentBubble.layout'
 
 export const manifest = defineManifest({
   layouts: [commentBubbleLayout],
+  componentSets: { commentBubble: ['bubble', 'messageBoard'] },
 })
