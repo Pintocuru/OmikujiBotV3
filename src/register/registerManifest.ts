@@ -51,7 +51,7 @@ export const collectManifestEditorProblems = (manifest: Manifest, editors: reado
 const registerRuntime = (manifest: Manifest) => {
   const layouts = collectLayouts(manifest)
   const uis = collectManifestUis(manifest)
-  // manifest.componentSets があれば、UI 内コンポーネントの登録を選ばれたセットに絞る
+  // manifest.componentSets で、UI 内コンポーネントの登録セットを明示的に選ぶ
   registerUiRuntimes(uis, manifest.componentSets)
   registerLayout(Object.fromEntries(layouts.map((l) => [l.key, l.loader])))
   for (const layout of layouts) {
