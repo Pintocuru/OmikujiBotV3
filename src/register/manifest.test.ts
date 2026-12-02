@@ -32,7 +32,7 @@ const editorB = withUiEditor(runtimeB, loader)
 
 const layoutAB = defineLayout({ key: 'manifestTestAB', loader, uis: [runtimeA, runtimeB] })
 const layoutA = defineLayout({ key: 'manifestTestOnlyA', loader, uis: [runtimeA] })
-const manifest = defineManifest({ layouts: [layoutAB, layoutA] })
+const manifest = defineManifest({ layouts: [layoutAB, layoutA], componentSets: {} })
 
 describe('マニフェストの登録', () => {
   it('複数のレイアウトが同じ UI 定義を使っても、UI は 1 回だけ登録対象になる', () => {
@@ -64,7 +64,7 @@ describe('マニフェストの登録', () => {
   })
 
   it('どのレイアウトも使わないエディターは、過剰登録として例外になる', () => {
-    const only = defineManifest({ layouts: [layoutA] })
+    const only = defineManifest({ layouts: [layoutA], componentSets: {} })
     expect(collectManifestEditorProblems(only, [editorA, editorB])).toEqual([
       'manifestTestB: どのレイアウトも使っていないエディターが渡されている(過剰登録)',
     ])
@@ -93,15 +93,15 @@ describe('componentSets(UI 内コンポーネントのセット選択)', () => {
     kind: 'manifestTestC',
     loader,
     registerComponents: (select) => {
-      registered.push(select ? [...select].sort().join(',') : 'all')
+      registered.push([...select].sort().join(','))
       registerUiComponents('manifestTestC', { bubble: { standard: componentDef('standard') } }, select)
     },
   })
   const layoutC = defineLayout({ key: 'manifestTestC', loader, uis: [runtimeC] })
 
-  it('componentSets を省略すると、全セットが登録対象になる', () => {
-    registerForGenerator(defineManifest({ layouts: [layoutC] }))
-    expect(registered.at(-1)).toBe('all')
+  it('セットを持つ UI の選択を省略すると例外になる', () => {
+    expect(() => registerForGenerator(defineManifest({ layouts: [layoutC], componentSets: {} })))
+      .toThrow('Component set selection is required for manifestTestC')
   })
 
   it('componentSets で選んだセットだけが渡される', () => {
@@ -142,7 +142,7 @@ describe('componentSets(UI 内コンポーネントのセット選択)', () => {
       loader,
       uis: [commentBubbleRuntime, kujibikiPanelRuntime],
     })
-    const editorManifest = defineManifest({ layouts: [editorLayout] })
+    const editorManifest = defineManifest({ layouts: [editorLayout], componentSets: {} })
     const editors = resolveManifestEditors(editorManifest)
     expect(editors.map((e) => e.kind).sort()).toEqual(['commentBubble', 'kujibikiPanel'])
   })
