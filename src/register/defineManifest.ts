@@ -6,9 +6,9 @@ import type { GameScriptDefinition } from '@/register/defineGameScript'
  * パッケージ 1 つぶんの「何を使うか」の定義(ここに書いたものだけが登録・同梱される)。
  */
 export type Manifest = {
-  /** 使うレイアウト(必須)。複数レイアウトを持つパッケージも、ここに並べる */
+  // レイアウト Dev など、複数必要な場合もあるので配列になっている
   layouts: readonly [LayoutDefinition, ...LayoutDefinition[]]
-  /** 使うゲームスクリプト */
+  // ゲームスクリプト
   games?: readonly GameScriptDefinition[]
   /**
    * 使う UI 内コンポーネントのセットを UI kind ごとに明示する。
@@ -16,8 +16,6 @@ export type Manifest = {
    * セット選択が不要なパッケージも空オブジェクトを指定する。
    */
   componentSets: { readonly [kind: string]: readonly string[] }
-  // コンソール画面は、ここに入れない。配布ビルドはコード分割をしないため、
-  // main.ts が import するマニフェストに入れると、コンソールのコードが OBS 配布物に同梱される(startConsole に別に渡す)
 }
 
 /** 型推論のためのヘルパー(実体は恒等関数。レイアウトキーのリテラル型を保つ) */
