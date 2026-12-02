@@ -21,8 +21,23 @@ const registries = new Map<string, Map<string, Map<string, Stored>>>()
 const ID_PATTERN = /^[a-z][A-Za-z0-9]*$/
 const ERR = '[UI Component Registry]'
 
-/** UI 内部の表示コンポーネントをセット単位で登録する。 */
-export function registerUiComponents<TMeta extends object>(uiName: string, sets: UiComponentSets<TMeta>): void {
+/**
+ * UI 内部の表示コンポーネントをセット単位で登録する。
+ * select を渡すと、manifest.componentSets で選ばれたセットだけを登録する(未選択のセットは同梱されない)。
+ * select に存在しないセット名が含まれる場合は例外になる(タイポの検出)。
+ */
+export function registerUiComponents<TMeta extends object>(
+  uiName: string,
+  sets: UiComponentSets<TMeta>,
+  select?: ReadonlySet<string>
+): void {
+  if (select) {
+    for (const setName of select) {
+      if (!Object.hasOwn(sets, setName)) {
+        throw new Error(`${ERR} Unknown component set "${setName}" in ${uiName}`)
+      }
+    }
+  }
   const current = registries.get(uiName) ?? new Map<string, Map<string, Stored>>()
 
   // 置き換え対象外のセットが持つ ID(重複検査用): id → セット名
@@ -35,6 +50,7 @@ export function registerUiComponents<TMeta extends object>(uiName: string, sets:
   // 検証しながら次の状態を組み立てる(途中で throw しても current は無傷)
   const next = new Map<string, Map<string, Stored>>()
   for (const [setName, defs] of Object.entries(sets)) {
+    if (select && !select.has(setName)) continue
     const entries = new Map<string, Stored>()
     for (const [id, def] of Object.entries(defs)) {
       if (!ID_PATTERN.test(id)) {

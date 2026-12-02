@@ -12,6 +12,9 @@ type UiEditorLoader = () => Promise<{ default: Component }>
 /** エディター(preview / slotsEditor を持つ場合は UiEditorDef) */
 export type UiEditorEntry = UiEditorLoader | UiEditorDef
 
+/** manifest.componentSets の選択(UI kind → 使うセット名のリスト。省略時は全セット) */
+export type UiComponentSetSelection = { readonly [kind: string]: readonly string[] }
+
 /**
  * UI の「配信画面(OBS)側」の登録情報。エディターを含まない。
  */
@@ -24,13 +27,18 @@ export type UiRuntimeDefinition = {
   loader: UiLoader
   /** メッセージのスロット仕様(src/types/generator の UiMessageSpecs に未登録の UI だけ指定する) */
   messageSpec?: UiMessageSpec
-  /** UI 内コンポーネント(標準セットなど)の登録 */
-  registerComponents?: () => void
+  /**
+   * UI 内コンポーネント(標準セットなど)の登録。
+   * select は manifest.componentSets で選ばれたセット名(未指定は全セット)。セット側にそのまま渡す
+   */
+  registerComponents?: (select: ReadonlySet<string> | undefined) => void
 }
 
 /**
  * UI 1 種類ぶんの登録情報(1 UI = 1 定義)。
- * 各 UI のフォルダに definition.ts として置き、registerUi.ts の一覧に足す。
+ * 各 UI のフォルダに definition.ts として置く。エディターの情報は uiEditorAttachments が持つ
+ * (配布パッケージの配信画面(main.ts)にエディターのコードを含めないため)。
+ * Product 固有 UI では withUiEditor で 1 定義にまとめてもよい(後方互換)。
  */
 export type UiDefinition = UiRuntimeDefinition & {
   editor: UiEditorEntry
@@ -40,14 +48,12 @@ export type UiDefinition = UiRuntimeDefinition & {
 export const defineUi = (def: UiDefinition): UiDefinition => def
 
 /**
- * 配信画面側とエディターを、別の export に分けて定義するためのヘルパー。
- * 配布パッケージの配信画面(main.ts)にエディターのコードを含めたくない UI に使う
- * (配布ビルドはコード分割をしないので、定義にエディターの loader があると、登録しなくても同梱される)
+ * 配信画面側とエディターを、別の export に分けて定義するためのヘルパー(後方互換)。
+ * 返すオブジェクトの editor loader は、エディター側の入口からしか import されないこと。
+ * 共有側の既知 UI は uiEditorAttachments に移行済みなので、新規の共有 UI では使わない
  *
  *   export const fooRuntime = defineUiRuntime({ ... })
  *   export const fooUi = /* @__PURE__ *\/ withUiEditor(fooRuntime, () => import('./editor/FooEditor.vue'))
- *
- * main.ts は fooRuntime だけを import する。fooUi に `@__PURE__` を付けるので、使われなければ同梱されない
  */
 export const defineUiRuntime = (def: UiRuntimeDefinition): UiRuntimeDefinition => def
 export const withUiEditor = (runtime: UiRuntimeDefinition, editor: UiEditorEntry): UiDefinition => ({
@@ -67,12 +73,16 @@ const iconsOf = (defs: readonly UiRuntimeDefinition[]) =>
   Object.fromEntries(defs.filter((d) => d.icon).map((d) => [d.kind, d.icon!]))
 
 /** 配信画面側の登録(アイコン・loader・メッセージ仕様・UI 内コンポーネント)。エディターは含まない */
-export const registerUiRuntimes = (defs: readonly UiRuntimeDefinition[]) => {
+export const registerUiRuntimes = (defs: readonly UiRuntimeDefinition[], componentSets?: UiComponentSetSelection) => {
   assertNoDuplicate(defs)
   registerUiKindIcons(iconsOf(defs))
   registerUi(Object.fromEntries(defs.map((d) => [d.kind, d.loader])))
   registerUiMessageSpecs(Object.fromEntries(defs.filter((d) => d.messageSpec).map((d) => [d.kind, d.messageSpec!])))
-  for (const d of defs) d.registerComponents?.()
+  const selectOf = (kind: string): ReadonlySet<string> | undefined => {
+    const sets = componentSets?.[kind]
+    return sets ? new Set(sets) : undefined
+  }
+  for (const d of defs) d.registerComponents?.(selectOf(d.kind))
 }
 
 /**

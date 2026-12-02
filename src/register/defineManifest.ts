@@ -10,6 +10,12 @@ export type Manifest = {
   layouts: readonly [LayoutDefinition, ...LayoutDefinition[]]
   /** 使うゲームスクリプト */
   games?: readonly GameScriptDefinition[]
+  /**
+   * 使う UI 内コンポーネントの「セット」を、UI kind ごとに選ぶ。省略時は全セット(従来どおり)
+   * 例: { commentBubble: ['bubble'] } → フキダシセットだけを登録・同梱する
+   * 存在しないセット名は、登録時に例外になる
+   */
+  componentSets?: { readonly [kind: string]: readonly string[] }
   // コンソール画面は、ここに入れない。配布ビルドはコード分割をしないため、
   // main.ts が import するマニフェストに入れると、コンソールのコードが OBS 配布物に同梱される(startConsole に別に渡す)
 }
