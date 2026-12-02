@@ -11,6 +11,7 @@ import {
 } from '@/common/buildValidation/validateAgainstBuild'
 import i18n from '@/i18n/editorI18n'
 import { postSystemMessage } from '@/sdk/post/PostOneComme'
+import { notify } from '@/common/Notice/notify'
 
 const translateBuildMismatch = (key: string, values?: Record<string, string>) =>
   String(i18n.global.t(key, values ?? {}))
@@ -59,6 +60,8 @@ export class GameScriptManager {
         return null
       }
       console.error(`スクリプトエラー (${scriptKey}):`, error)
+      // わんコメへの投稿は HTTP が使えない環境では届かないので、画面にも出す
+      notify.error('スクリプトエラー', { text: error instanceof Error ? error.message : String(error), scope: 'stage' })
       postSystemMessage(`❌ スクリプトエラー: ${error}`, { username: 'error' })
       return null
     }

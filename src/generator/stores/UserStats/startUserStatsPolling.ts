@@ -2,6 +2,7 @@
 import { userStatsApi } from '@/manager/services/userStatsApi'
 import type { UserStatsControlSync } from './UserStatsControlSync'
 import { USER_STATS_POLL_INTERVAL_MS } from '@/generator/GeneratorConstants'
+import { isHttpUnavailable } from '@/sdk/http/httpAvailability'
 
 // Pinia ストア経由だと private メンバーが型に合わなくなるため、必要なメンバーだけで受ける
 type UserStatsSync = Pick<UserStatsControlSync, 'revision' | 'apply' | 'restoreManualUsers'>
@@ -9,9 +10,15 @@ type UserStatsSync = Pick<UserStatsControlSync, 'revision' | 'apply' | 'restoreM
 /**
  * サーバーの操作結果 (load-user-stats) を、前回の revision 付きでポーリングして取り込む
  * - サーバー (プラグイン) がない・つながらないときは、静かに無視して、次の周期でもう一度試す
+ * - HTTP が使えない環境 (file://) では始めない(LiveConsole の操作の取り込みだけが使えない。通知は出さず、コンソールに記す)
  * - 戻り値は、ポーリングを止める関数
  */
 export function startUserStatsPolling(sync: UserStatsSync, intervalMs = USER_STATS_POLL_INTERVAL_MS): () => void {
+  if (isHttpUnavailable()) {
+    console.info('[HTTP] LiveConsole の操作の取り込みは、この環境(file://)では使えません')
+    return () => undefined
+  }
+
   let running = false // 前回の取得が終わる前に、次を始めない
 
   const tick = async () => {

@@ -11,7 +11,8 @@ import { GetOmikenComments } from '@/sdk/subscribe/OmikenComment/GetOmikenCommen
 import { OmikenCommentType } from '@/types/OmikenComment'
 import { startUserStatsPolling } from '@/generator/stores/UserStats/startUserStatsPolling'
 import { formatParseIssuesSummary } from '@/types/core/ParseIssues'
-import { describeError, showErrorNotice } from '../scripts/Notice/showNotice'
+import { describeError, showErrorNotice, showHttpUnavailableNotice } from '../scripts/Notice/showNotice'
+import { setHttpUnavailableReporter } from '@/sdk/http/httpAvailability'
 import { COMMENT_RESPONSE_WINDOW_MS } from '@/generator/GeneratorConstants'
 import { createOmikenHistory } from '@/common/OmikenHistory'
 
@@ -78,11 +79,14 @@ export function useAppInitializer() {
   const initialize = async () => {
     const { setStatus, setError, setHttpStatus, setReceiveStatus } = appStore
     setStatus('initializing')
+    // HTTP を使う機能が「使えない」ことを、右下の通知で(機能ごとに1回だけ)伝える
+    setHttpUnavailableReporter(showHttpUnavailableNotice)
     if (isFileProtocol) setHttpStatus('unavailable')
 
     try {
       // 1. データ読み込み (受信とは独立。file:// ではプラグインに届かないので、omikujiData.js のデータで進める)
-      if (!isFileProtocol) await syncWithServer()
+      if (isFileProtocol) console.info('[HTTP] プラグインとの同期は、この環境(file://)では行いません')
+      else await syncWithServer()
       // omikujiData.js もサーバーもデータなし: 画面(App.vue)に表示し、わんコメにも伝える
       if (!appStore.hasData) {
         postToOneComme('おみくじデータを読み込めませんでした(omikujiData.js もサーバーのデータもありません)', {
@@ -126,6 +130,7 @@ export function useAppInitializer() {
     stopPolling = null
     cancelReceiveRetry?.()
     cancelReceiveRetry = null
+    setHttpUnavailableReporter(null)
   }
 
   return { initialize, dispose }
