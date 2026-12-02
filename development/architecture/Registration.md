@@ -12,26 +12,31 @@
 
 - `layouts`: 利用するレイアウト。必須
 - `games`: 利用するゲームスクリプト。任意
+- `componentSets`: UI 内コンポーネントの「セット」を、UI kind ごとに選ぶ。任意。省略時は全セット(従来どおり)
+
+`componentSets` の例:`{ commentBubble: ['bubble'] }` → CommentBubble はフキダシセットだけを登録・同梱し、messageBoard セットは含まれない。存在しないセット名は登録時に例外になる。
 
 レイアウト定義は `defineLayout()` で作成し、利用する UI Runtime 定義も保持します。Manifest のレイアウトから UI Runtime が収集されるため、レイアウトと UI の対応表を別途重複して記述する必要はありません。
 
 ## Generator / Editor の登録
 
 - `src/register/startGenerator.ts`: Manifest を登録して Generator を起動
-- `src/register/startEditor.ts`: Manifest と Editor 定義を検査・登録して Editor を起動
-- `src/register/registerManifest.ts`: Manifest のレイアウト、UI Runtime、ゲームスクリプトを登録
+- `src/register/startEditor.ts`: Manifest を受け取り、エディター定義を導出して検査・登録したうえで Editor を起動
+- `src/register/registerManifest.ts`: Manifest のレイアウト、UI Runtime、ゲームスクリプトを登録(componentSets の選択もここで渡す)
 
-Generator 側は Manifest が指定する Runtime のみを登録します。Editor 側は、Manifest が使用する UI と渡された Editor 定義が過不足なく一致することを確認してから登録します。
+Generator 側は Manifest が指定する Runtime のみを登録します。Editor 側は、エディター定義を `src/register/uiEditorAttachments.ts` の添付表から導出し、Manifest が使用する UI と過不足なく一致することを確認してから登録します。
+
+エディター定義の一覧をパッケージ側で手書きする必要はありません。Product 固有 UI は、Product 側の添付登録モジュール(`registerUiEditorAttachment()`)で kind → editor を登録します。
 
 ## UI の定義
 
-UI は `definition.ts` に Runtime と Editor の情報を定義します。
+UI は `definition.ts` に Runtime の情報を定義します。
 
 - Runtime: 配信画面の loader、アイコン、メッセージ仕様、UI 内部コンポーネント登録
-- Editor: 編集画面・プレビューなどの loader
+- Editor: 編集画面・プレビューなどの loader(`uiEditorAttachments` が持つ)
 - Layout: 利用する UI Runtime とレイアウトコンポーネント
 
-配布ビルドではコード分割を行わないため、Generator 用エントリーポイントから Editor の loader を import しない構成にします。Runtime と Editor を分ける場合は `defineUiRuntime()` / `withUiEditor()` を利用します。
+配布ビルドではコード分割を行わないため、Generator 用エントリーポイントから Editor の loader を import しない構成にします。本体の既知 UI のエディターは `uiEditorAttachments.ts` に、lazy import で添付します。Product 固有 UI では `defineUiRuntime()` / `withUiEditor()` を使って 1 定義にまとめてよい(その場合、Product 側の添付登録モジュールが editor を登録する)。
 
 ## ゲームスクリプトの定義
 
