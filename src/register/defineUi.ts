@@ -4,6 +4,7 @@ import type { UiKind } from '@/types/OmikujiData'
 import type { UiMessageSpec } from '@/types/generator/scripts/BotMessageSlotMap'
 import type { LucideIconName } from '@/common/LucideIcon/useLucideIcon'
 import { registerUi, type UiLoader } from '@/ui/uiRegistry'
+import { validateUiComponentSetSelection } from '@/ui/common/uiComponentRegistry'
 import { registerUiEditor, type UiEditorDef } from '@/editor/ui/uiEditorRegistry'
 import { registerUiKindIcons } from '@/maps/OmikujiData/ui/UiKindMap'
 import { registerUiMessageSpecs } from '@/types/generator/scripts/BotMessageSlotMap'
@@ -83,6 +84,17 @@ export const registerUiRuntimes = (defs: readonly UiRuntimeDefinition[], compone
     return sets ? new Set(sets) : undefined
   }
   for (const d of defs) d.registerComponents?.(selectOf(d.kind))
+
+  // 選択対象 UI が存在することを確認し、分割登録されたセット名を登録完了後に検証する。
+  if (componentSets) {
+    const kinds = new Set(defs.map((d) => d.kind))
+    for (const [kind, selected] of Object.entries(componentSets)) {
+      if (!kinds.has(kind as UiKind)) {
+        throw new Error(`manifest.componentSets: UI "${kind}" はこのパッケージで使われていません`)
+      }
+      validateUiComponentSetSelection(kind, new Set(selected))
+    }
+  }
 }
 
 /**
