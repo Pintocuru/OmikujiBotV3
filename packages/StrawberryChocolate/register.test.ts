@@ -33,4 +33,5 @@ describe('packages/StrawberryChocolate の登録(main + editor)', () => {
     expect(getRegisteredLayoutKeys()).toEqual(['commentBubble'])
     expect(getLayoutUis('commentBubble')).toEqual(['commentBubble', 'characterStage'])
     expect(Object.keys(getUiComponentSets('commentBubble'))).toEqual(['bubble'])
-  })})
+  })
+})

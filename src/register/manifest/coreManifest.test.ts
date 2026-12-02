@@ -1,4 +1,4 @@
-// src/register/coreManifest.test.ts
+// src/register/manifest/coreManifest.test.ts
 import { describe, it, expect, vi } from 'vitest'
 
 // .vue の読み込みを避ける(登録の検証には不要)
@@ -87,14 +87,17 @@ describe('定義の登録ヘルパー', () => {
   })
 
   it('同期漏れ(アイコン・メッセージ仕様なし)を検出できる', () => {
-    registerUiDefinitions([
-      defineUi({
-        kind: 'testNoSpec',
-        icon: 'Package',
-        loader: async () => ({ default: {} }),
-        editor: async () => ({ default: {} }),
-      }),
-    ], {})
+    registerUiDefinitions(
+      [
+        defineUi({
+          kind: 'testNoSpec',
+          icon: 'Package',
+          loader: async () => ({ default: {} }),
+          editor: async () => ({ default: {} }),
+        }),
+      ],
+      {}
+    )
     expect(collectRegistrationProblems().join('\n')).toContain('UI testNoSpec: メッセージ仕様が未登録')
   })
 })

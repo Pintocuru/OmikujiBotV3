@@ -1,4 +1,4 @@
-// src/register/startGenerator.ts
+// src/register/start/startGenerator.ts
 // 配信画面(OBS)の入口。登録と、window.OmikujiBot.mountGenerator の設定をまとめて行う
 // (共通の entry の index.html が window.OmikujiBot.mountGenerator を呼ぶ)
 import { createAppOneSDK } from '@/common/EntryCore/core'

@@ -1,4 +1,4 @@
-// src/register/defineUi.ts
+// src/register/define/defineUi.ts
 import type { Component } from 'vue'
 import type { UiKind } from '@/types/OmikujiData'
 import type { UiMessageSpec } from '@/types/generator/scripts/BotMessageSlotMap'

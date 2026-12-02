@@ -1,4 +1,4 @@
-// src/register/defineLayout.ts
+// src/register/define/defineLayout.ts
 import type { UiLoader } from '@/ui/uiRegistry'
 import type { UiRuntimeDefinition } from '@/register/define/defineUi'
 

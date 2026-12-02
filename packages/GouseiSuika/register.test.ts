@@ -33,4 +33,5 @@ describe('packages/GouseiSuika の登録(main + editor)', () => {
     expect(getRegisteredLayoutKeys()).toEqual(['gameRanking'])
     expect(getLayoutUis('gameRanking')).toEqual(['gameRanking'])
     expect(Object.keys(getUiComponentSets('gameRanking'))).toEqual(['standard'])
-  })})
+  })
+})

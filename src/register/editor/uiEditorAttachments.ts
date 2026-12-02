@@ -1,4 +1,4 @@
-// src/register/uiEditorAttachments.ts
+// src/register/editor/uiEditorAttachments.ts
 // UI kind → エディター定義の添付表。このモジュールは、エディター側の入口(startEditor / テスト)からしか
 // import されない。配信画面(main.ts)の配布ビルドはコード分割をしないため、ここから import すると
 // エディターのコードが OBS 配布物に同梱される(loaders は lazy import なので、このモジュール自体も

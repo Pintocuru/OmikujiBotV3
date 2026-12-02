@@ -1,4 +1,4 @@
-// src/register/defineConsoleView.ts
+// src/register/define/defineConsoleView.ts
 import type { ConsoleViewMeta } from '@/console/types'
 import { registerConsoleView, type ConsoleViewLoader } from '@/console/consoleRegistry'
 import { registerConsoleViewMetadata, type ConsoleViewKey } from '@/console/maps/ConsoleViewMap'

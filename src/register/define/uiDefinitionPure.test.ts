@@ -1,4 +1,4 @@
-// src/register/uiDefinitionPure.test.ts
+// src/register/define/uiDefinitionPure.test.ts
 // withUiEditor を使う definition.ts は、呼び出しに @__PURE__ が必要。
 // 付いていないと、配信画面(main.ts)の配布ビルドにエディターのコードが同梱される(コード分割をしないため)
 import { describe, it, expect } from 'vitest'

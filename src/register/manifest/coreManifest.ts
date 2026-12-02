@@ -1,4 +1,4 @@
-// src/register/coreManifest.ts
+// src/register/manifest/coreManifest.ts
 // 本体の「全部入り」定義。全部入りエディター(src/main.ts)と、LiveConsole(src/console/main.ts)が使う。
 // 配布パッケージは import しない(配布ビルドはコード分割をしないため、import すると全部同梱される)
 import { defineManifest } from '@/register/manifest/defineManifest'

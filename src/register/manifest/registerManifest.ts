@@ -1,8 +1,13 @@
-// src/register/registerManifest.ts
+// src/register/manifest/registerManifest.ts
 // マニフェストから、レイアウト・UI・対応表・ゲームスクリプト・コンソール画面・エディターを登録する
 import type { Manifest } from '@/register/manifest/defineManifest'
 import type { LayoutDefinition } from '@/register/define/defineLayout'
-import { registerUiRuntimes, registerUiEditors, type UiDefinition, type UiRuntimeDefinition } from '@/register/define/defineUi'
+import {
+  registerUiRuntimes,
+  registerUiEditors,
+  type UiDefinition,
+  type UiRuntimeDefinition,
+} from '@/register/define/defineUi'
 import { registerGameScriptDefinitions } from '@/register/define/defineGameScript'
 import { registerLayout } from '@/ui/uiRegistry'
 import { registerLayoutUis } from '@/ui/uiLayoutMap'
@@ -55,7 +60,10 @@ const registerRuntime = (manifest: Manifest) => {
   registerUiRuntimes(uis, manifest.componentSets)
   registerLayout(Object.fromEntries(layouts.map((l) => [l.key, l.loader])))
   for (const layout of layouts) {
-    registerLayoutUis(layout.key, layout.uis.map((ui) => ui.kind))
+    registerLayoutUis(
+      layout.key,
+      layout.uis.map((ui) => ui.kind)
+    )
   }
   if (manifest.games?.length) registerGameScriptDefinitions(manifest.games)
 }
