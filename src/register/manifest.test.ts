@@ -1,5 +1,5 @@
 // src/register/manifest.test.ts
-// マニフェストからの登録(レイアウト・UI・対応表・エディターの過不足)を検査する
+// マニフェストからの登録(レイアウト・UI・対応表・エディターの過不足・componentSets)を検査する
 import { describe, it, expect, vi } from 'vitest'
 
 // .vue の読み込みを避ける(登録の検証には不要)
@@ -16,6 +16,9 @@ import {
   registerForEditor,
   registerForGenerator,
 } from './registerManifest'
+import { resolveManifestEditors } from './uiEditorAttachments'
+import { registerUiComponents } from '@/ui/common/uiComponentRegistry'
+import { getUiComponentSets } from '@/ui/common/uiComponentRegistry'
 import { getLayoutUis } from '@/ui/uiLayoutMap'
 import { getRegisteredLayoutKeys, getRegisteredUiKinds } from '@/ui/uiRegistry'
 import { getUiEditorEntries } from '@/editor/ui/uiEditorRegistry'
@@ -69,5 +72,41 @@ describe('マニフェストの登録', () => {
   it('過不足がなければ、エディターまで登録される', () => {
     registerForEditor(manifest, [editorA, editorB])
     expect(Object.keys(getUiEditorEntries())).toEqual(expect.arrayContaining(['manifestTestA', 'manifestTestB']))
+  })
+})
+
+describe('componentSets(UI 内コンポーネントのセット選択)', () => {
+  const registered: string[] = []
+  const runtimeC = defineUiRuntime({
+    kind: 'manifestTestC',
+    loader,
+    registerComponents: (select) => {
+      registered.push(select ? [...select].sort().join(',') : 'all')
+    },
+  })
+  const layoutC = defineLayout({ key: 'manifestTestC', loader, uis: [runtimeC] })
+
+  it('componentSets を省略すると、全セットが登録対象になる', () => {
+    registerForGenerator(defineManifest({ layouts: [layoutC] }))
+    expect(registered.at(-1)).toBe('all')
+  })
+
+  it('componentSets で選んだセットだけが渡される', () => {
+    registerForGenerator(defineManifest({ layouts: [layoutC], componentSets: { manifestTestC: ['bubble'] } }))
+    expect(registered.at(-1)).toBe('bubble')
+  })
+
+  it('select に存在しないセット名があれば例外になる', () => {
+    const def = (labelKey: string) => ({ labelKey, loader: async () => ({ default: {} }) })
+    expect(() => registerUiComponents('manifestTestUI', { a: def('a'), b: def('b') }, new Set(['a', 'nope']))).toThrow(
+      'nope'
+    )
+    expect(() => registerUiComponents('manifestTestUI', { a: def('a'), b: def('b') }, new Set(['b']))).not.toThrow()
+    expect(Object.keys(getUiComponentSets('manifestTestUI'))).toEqual(['b'])
+  })
+
+  it('resolveManifestEditors は、manifest のレイアウトからエディターを導出する', () => {
+    const editors = resolveManifestEditors(manifest)
+    expect(editors.map((e) => e.kind).sort()).toEqual(['manifestTestA', 'manifestTestB'])
   })
 })
