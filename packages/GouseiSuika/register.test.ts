@@ -13,6 +13,7 @@ import { collectRegistrationProblems } from '@/register/checkRegistration'
 import { resolveManifestEditors } from '@/register/uiEditorAttachments'
 import { getRegisteredLayoutKeys, getRegisteredUiKinds } from '@/ui/uiRegistry'
 import { getLayoutUis } from '@/ui/uiLayoutMap'
+import { getUiComponentSets } from '@/ui/common/uiComponentRegistry'
 
 const editors = resolveManifestEditors(manifest)
 
@@ -31,4 +32,5 @@ describe('packages/GouseiSuika の登録(main + editor)', () => {
     expect(getRegisteredUiKinds()).toEqual(['gameRanking'])
     expect(getRegisteredLayoutKeys()).toEqual(['gameRanking'])
     expect(getLayoutUis('gameRanking')).toEqual(['gameRanking'])
+    expect(Object.keys(getUiComponentSets('gameRanking'))).toEqual(['standard'])
   })})
