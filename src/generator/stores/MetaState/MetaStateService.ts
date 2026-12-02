@@ -1,10 +1,10 @@
 // src/generator/stores/MetaState/MetaStateService.ts
 import { shallowReactive } from 'vue'
 import { MetaFetchStatus, MetaUpdateEvent, NormalizedMeta, ServiceMetaStoreType } from '@/types/generator'
-import { postSystemMessage } from '@/sdk/post/PostOneComme'
+import { retryUntilSuccess } from '@/sdk/connection/retryUntilSuccess'
 import { ServiceMetaWatcher } from '@/sdk/subscribe/GetServiceMeta'
 import { isDev } from '@/common/AppEnv'
-import { META_OFFLINE_CONFIRM_COUNT } from '@/generator/GeneratorConstants'
+import { META_OFFLINE_GRACE_MS } from '@/generator/GeneratorConstants'
 import { ServiceMeta } from '@onecomme.com/onesdk/types/Service'
 
 const DEV_DEFAULT_META: NormalizedMeta = {
@@ -42,7 +42,8 @@ export class ServiceMetaStore implements ServiceMetaStoreType {
   private subscribers: Array<(meta: MetaUpdateEvent) => void> = []
   private errorSubscribers: Array<(error: unknown) => void> = []
   private isVirtual = false // 仮想配信パネルから値を上書き中(配信が始まるまで実データで上書きしない)
-  private offlineStreak = 0 // 配信中のあと、連続で「配信していない」と取得した回数
+  private offlineTimer: ReturnType<typeof setTimeout> | null = null // 配信中→非配信を反映するまでの猶予タイマー
+  private pendingOffline: ServiceMeta | null = null // 猶予のあいだに届いた、最新の「配信していない」メタ
 
   /**
    * メタステートサービスのインスタンスを取得する
@@ -73,29 +74,28 @@ export class ServiceMetaStore implements ServiceMetaStoreType {
     }
 
     const service = ServiceMetaWatcher.getInstance()
-    const result = await service.fetchMeta(
-      (raw) => {
-        try {
-          // 配信中のサービスの先頭を使う(いなければ先頭)
-          const incoming = raw.find((meta) => meta.isLive) ?? raw[0] ?? null
-          if (this.isVirtual) {
-            if (!incoming?.isLive) return // 仮想中は、実際に配信が始まるまで値を保つ
-            this.isVirtual = false
-          }
-          if (this.shouldHoldLive(incoming)) return
-          this.handleMeta(this.normalize(incoming))
-          if (this.state.status === 'loading') this.setStatus('ready')
-        } catch (e) {
-          this.notifyError(e)
+    const onMeta = (raw: ServiceMeta[]) => {
+      try {
+        // 配信中のサービスの先頭を使う(いなければ先頭)
+        const incoming = raw.find((meta) => meta.isLive) ?? raw[0] ?? null
+        if (this.isVirtual) {
+          if (!incoming?.isLive) return // 仮想中は、実際に配信が始まるまで値を保つ
+          this.isVirtual = false
         }
-      },
-      (e) =>
-        console.warn('[MetaStateService] サービスメタの取得に失敗し続けています(取得できるまで、前回の値を使います)', e)
-    )
+        if (this.shouldHoldLive(incoming)) return
+        this.handleMeta(this.normalize(incoming))
+        if (this.state.status === 'loading') this.setStatus('ready')
+      } catch (e) {
+        this.notifyError(e)
+      }
+    }
 
-    if (!result?.ok) {
-      postSystemMessage(`❌ Meta取得失敗`, { username: 'error', speech: false, throttle: true })
-      this.notifyError(new Error('Meta initialization failed'))
+    const result = await service.fetchMeta(onMeta)
+    if (!result.ok) {
+      // OneSDK に接続できない(わんコメ未起動など)。状態は 'loading'(取得できていない)のまま、つながるまで裏で再試行する。
+      // 通知はしない(HTTP が使えない環境でも失敗が連鎖しないよう、受信の状態は画面のインジケーターで伝える)
+      console.warn('[MetaStateService] OneSDK に接続できません。つながるまで再試行します')
+      retryUntilSuccess(async () => (await service.fetchMeta(onMeta)).ok)
     }
   }
 
@@ -108,24 +108,42 @@ export class ServiceMetaStore implements ServiceMetaStoreType {
 
   /**
    * 配信中から非配信への切り替えを、すぐには反映しない
-   * 連続で META_OFFLINE_CONFIRM_COUNT 回確認できてから反映する。
-   * 一時的な取得の揺らぎで「配信終了→開始」と判断され、配信開始のリセットが走るのを防ぐ。
-   * @returns true のあいだは、取得した値を反映せず前回の値を保つ
+   * META_OFFLINE_GRACE_MS のあいだに配信中へ戻らなければ、そのとき届いている最新の値で反映する。
+   * 一時的な揺らぎ(再接続など)で「配信終了→開始」と判断され、配信開始のリセットが走るのを防ぐ。
+   * @returns true のあいだは、届いた値を反映せず前回の値を保つ
    */
   private shouldHoldLive(incoming: ServiceMeta | null): boolean {
     if (incoming?.isLive || !this.state.current?.isLive) {
-      this.offlineStreak = 0
+      this.clearOfflineTimer()
       return false
     }
-    this.offlineStreak++
-    return this.offlineStreak < META_OFFLINE_CONFIRM_COUNT
+    this.pendingOffline = incoming
+    if (!this.offlineTimer) {
+      this.offlineTimer = setTimeout(() => {
+        this.offlineTimer = null
+        const offline = this.pendingOffline
+        this.pendingOffline = null
+        try {
+          this.handleMeta(this.normalize(offline))
+        } catch (e) {
+          this.notifyError(e)
+        }
+      }, META_OFFLINE_GRACE_MS)
+    }
+    return true
+  }
+
+  private clearOfflineTimer() {
+    if (this.offlineTimer) clearTimeout(this.offlineTimer)
+    this.offlineTimer = null
+    this.pendingOffline = null
   }
 
   /**
    * メタの更新
    */
   private handleMeta(normalized: NormalizedMeta) {
-    this.offlineStreak = 0
+    this.clearOfflineTimer()
     this.state.previous = this.state.current
     this.state.current = normalized
 

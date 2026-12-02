@@ -1,8 +1,13 @@
 <!-- src/generator/App.vue -->
 <template>
   <div class="bg-base-100 transparent-bg overflow-hidden">
-    <!-- 接続状態インジケーター（全状態で常時マウント） -->
-    <ConnectionStatusIndicator :status="appStore.status" />
+    <!-- 接続状態インジケーター（全状態で常時マウント。表示・受信・HTTP の層ごとの状態を集約して出す） -->
+    <ConnectionStatusIndicator
+      :status="appStore.status"
+      :receive="appStore.receiveStatus"
+      :http="appStore.httpStatus"
+      :is-file="isFileProtocol"
+    />
 
     <!-- クールダウンのブロックやエラーの通知(右下。設定がオンのときだけ中身が出る。UI・layout の設定に関係なく表示) -->
     <NoticeWidget :class="fontFamily" />
@@ -29,6 +34,7 @@
     <!-- 初期化は完了したが、omikujiData.js もサーバーもデータがない -->
     <NoDataInfo v-else-if="appStore.status === 'ready'" :error-detail="appStore.dataErrorDetail ?? undefined" />
 
+    <!-- 画面を出せない致命的な失敗(わんコメ未接続・HTTP 不可では、ここに来ない。それらはインジケーターで伝える) -->
     <ErrorInfo v-else-if="appStore.status === 'error'" />
   </div>
 </template>
@@ -37,6 +43,7 @@
   import { computed, onMounted, onUnmounted } from 'vue'
   import { UiKind } from '@/types/OmikujiData'
   import { useFontFamily } from '@/common/FontFamily/fontFamily'
+  import { isFileProtocol } from '@/common/AppEnv'
   import { useAppInitializer } from '@/generator/composables/useAppInitializer'
   import { useRuleProcessor } from '@/generator/composables/useRuleProcessor'
   import { useAppStore } from '@/generator/stores/useAppStore'

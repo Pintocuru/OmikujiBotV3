@@ -3,51 +3,71 @@
   <Transition name="fade">
     <div
       v-if="isVisible"
-      class="fixed top-4 right-4 z-50 flex items-center gap-2 px-3 py-2 rounded-full shadow-md text-sm font-medium bg-base-200/80 backdrop-blur-sm select-none"
-      :class="statusConfig.badgeClass"
+      class="fixed top-4 right-4 z-50 flex max-w-sm items-start gap-2 px-3 py-2 shadow-md text-sm font-medium bg-base-200/80 backdrop-blur-sm select-none"
+      :class="[badgeClass, badge.detail ? 'rounded-2xl' : 'rounded-full items-center']"
     >
-      <component :is="statusConfig.icon" class="w-4 h-4" :class="{ 'animate-spin': props.status === 'initializing' }" />
-      <span>{{ statusConfig.label }}</span>
+      <component :is="icon" class="w-4 h-4 shrink-0" :class="{ 'animate-spin': badge.kind === 'connecting' }" />
+      <div class="flex flex-col gap-0.5">
+        <span>{{ badge.label }}</span>
+        <span v-if="badge.detail" class="text-xs font-normal opacity-80">{{ badge.detail }}</span>
+      </div>
     </div>
   </Transition>
 </template>
 
 <script setup lang="ts">
-  import { computed, ref, watch } from 'vue'
-  import { AppStatus } from '@/types/core'
-  import { statusConfigMap } from '@/maps/common/StatusConfigMap'
+  import { computed, onUnmounted, ref, watch } from 'vue'
+  import { AlertTriangle, Loader, Wifi, WifiOff } from '@lucide/vue'
+  import type { AppStatus, HttpStatus, ReceiveStatus } from '@/types/core'
+  import { resolveConnectionBadge, type ConnectionBadgeKind } from './connectionBadge'
 
-  const props = defineProps<{
-    status: AppStatus
-  }>()
-
-  // ready 時の自動非表示タイマー
-  const readyVisible = ref(true)
-  let hideTimer: ReturnType<typeof setTimeout> | null = null
-
-  watch(
-    () => props.status,
-    (val) => {
-      if (val === 'ready') {
-        readyVisible.value = true
-        hideTimer = setTimeout(() => {
-          readyVisible.value = false
-        }, 3000)
-      } else {
-        if (hideTimer) clearTimeout(hideTimer)
-        readyVisible.value = true
-      }
-    }
+  // status は表示の状態、receive は受信の状態、http は HTTP の状態 (層ごとに独立。省略時は「問題なし」扱い)
+  const props = withDefaults(
+    defineProps<{
+      status: AppStatus
+      receive?: ReceiveStatus
+      http?: HttpStatus
+      isFile?: boolean
+    }>(),
+    { receive: 'connected', http: 'unknown', isFile: false }
   )
 
-  // 1つのcomputedで設定を取得
-  const statusConfig = computed(() => statusConfigMap[props.status])
+  const badge = computed(() =>
+    resolveConnectionBadge({ status: props.status, receive: props.receive, http: props.http, isFile: props.isFile })
+  )
 
-  // 表示状態の判定（特別な処理はここに残す）
-  const isVisible = computed(() => {
-    if (props.status === 'ready') return readyVisible.value
-    return statusConfig.value.isAlwaysVisible ?? true
-  })
+  const BADGE_STYLE: Record<ConnectionBadgeKind, { icon: typeof Wifi; badgeClass: string }> = {
+    connecting: { icon: Loader, badgeClass: 'text-warning border border-warning/40' },
+    connected: { icon: Wifi, badgeClass: 'text-success border border-success/40' },
+    'receive-lost': { icon: WifiOff, badgeClass: 'text-error border border-error/40' },
+    'http-limited': { icon: AlertTriangle, badgeClass: 'text-warning border border-warning/40' },
+    error: { icon: WifiOff, badgeClass: 'text-error border border-error/40' },
+  }
+  const icon = computed(() => BADGE_STYLE[badge.value.kind].icon)
+  const badgeClass = computed(() => BADGE_STYLE[badge.value.kind].badgeClass)
+
+  // autoHideMs のあるバッジは、その時間で消す。バッジの種類が変わったら出し直す
+  const hidden = ref(false)
+  let hideTimer: ReturnType<typeof setTimeout> | null = null
+
+  const clearHideTimer = () => {
+    if (hideTimer) clearTimeout(hideTimer)
+    hideTimer = null
+  }
+
+  watch(
+    () => badge.value.kind,
+    () => {
+      clearHideTimer()
+      hidden.value = false
+      const { autoHideMs } = badge.value
+      if (autoHideMs) hideTimer = setTimeout(() => (hidden.value = true), autoHideMs)
+    },
+    { immediate: true }
+  )
+  onUnmounted(clearHideTimer)
+
+  const isVisible = computed(() => !hidden.value)
 </script>
 
 <style scoped>

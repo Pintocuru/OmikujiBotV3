@@ -5,32 +5,51 @@
 //   (別々に setup すると、あとから呼んだ側の設定で権限が上書きされる可能性があるため)
 // - 購読(subscribe)もここで1回ずつ行い、GetComments / GetReactions はリスナーとして参加する
 // - 接続直後に届く履歴コメントは、コメントのリスナーが付くまで預かる(呼び出し順に依存しない)
+// - meta / services も同じ接続で購読する(file:// でも使えるよう、HTTP のポーリングに頼らない)
+// - 接続の成否は OneSDK.connect() 自体で決める(HTTP の Ping は接続可否の判定に使わない)
 import OneSDK from '@onecomme.com/onesdk'
 import type { PublishActions } from '@onecomme.com/onesdk/types/ApiActions'
 import type { Comment } from '@onecomme.com/onesdk/types/Comment'
 import type { OneSDKConfig } from '@onecomme.com/onesdk/types/SDK'
-import { PingOneSDK } from './PingOneSDK'
+import type { Service } from '@onecomme.com/onesdk/types/Service'
 
 export type ReactionsPayload = PublishActions['reactions']
 type CommentListener = (comments: Comment[]) => void
 type ReactionListener = (payload: ReactionsPayload) => void
+export type MetaPayload = PublishActions['meta']
+type MetaListener = (payload: MetaPayload) => void
+type ServicesListener = (services: Service[]) => void
+/** meta.clear: 枠の ID(その枠のメタを消す)。null は meta.clear.all(すべて消す) */
+type MetaClearListener = (serviceId: string | null) => void
 
 // 接続直後に履歴として受け取るコメント数の上限
 const COMMENT_LIMIT_INITIAL = 99999
+// meta のリスナーが付く前に届いた分を預かる上限
+const META_PENDING_LIMIT = 100
 // 履歴を受け取ったあとの通常の保持数
 export const COMMENT_LIMIT_NORMAL = 100
 
 const commentListeners = new Set<CommentListener>()
 const reactionListeners = new Set<ReactionListener>()
+const metaListeners = new Set<MetaListener>()
+const servicesListeners = new Set<ServicesListener>()
+const metaClearListeners = new Set<MetaClearListener>()
 
 let startPromise: Promise<boolean> | null = null
 let subscriberIds: number[] = []
 let historyReceived = false // 最初のコメント受信(履歴。空でも1回と数える)を済ませたか
 let pendingComments: Comment[] | null = null // コメントのリスナーが付く前に届いた分
+let pendingMeta: MetaPayload[] | null = null // meta のリスナーが付く前に届いた分
+let latestServices: Service[] | null = null // 最新の枠一覧(connected / services で更新。後から付くリスナーにも渡す)
 
 function buildConfig(commentLimit: number): Partial<OneSDKConfig> {
   return {
-    permissions: OneSDK.usePermission([OneSDK.PERM.COMMENT, OneSDK.PERM.REACTION]),
+    permissions: OneSDK.usePermission([
+      OneSDK.PERM.COMMENT,
+      OneSDK.PERM.REACTION,
+      OneSDK.PERM.META,
+      OneSDK.PERM.SERVICE,
+    ]),
     mode: 'all',
     commentLimit,
   }
@@ -63,10 +82,25 @@ function handleComments(comments: Comment[]): void {
   notify(commentListeners, comments)
 }
 
+function handleMeta(payload: MetaPayload): void {
+  if (metaListeners.size === 0) {
+    pendingMeta = [...(pendingMeta ?? []), payload].slice(-META_PENDING_LIMIT)
+    return
+  }
+  notify(metaListeners, payload)
+}
+
+function handleMetaClear(serviceId: string | null): void {
+  notify(metaClearListeners, serviceId)
+}
+
+function handleServices(services: Service[]): void {
+  latestServices = services
+  notify(servicesListeners, services)
+}
+
 async function connect(): Promise<boolean> {
   try {
-    if (!(await PingOneSDK())) return false
-
     await OneSDK.setup(buildConfig(COMMENT_LIMIT_INITIAL))
 
     // 履歴は接続直後に届くので、購読 → 接続 の順にする
@@ -75,6 +109,17 @@ async function connect(): Promise<boolean> {
       OneSDK.subscribe({
         action: 'reactions',
         callback: (payload: ReactionsPayload) => notify(reactionListeners, payload),
+      }),
+      OneSDK.subscribe({ action: 'meta', callback: handleMeta }),
+      OneSDK.subscribe({ action: 'meta.clear', callback: (id: string) => handleMetaClear(id) }),
+      OneSDK.subscribe({ action: 'meta.clear.all', callback: () => handleMetaClear(null) }),
+      OneSDK.subscribe({ action: 'services', callback: handleServices }),
+      // 接続直後の services を初期値として受け取る(services の購読だけでは初期状態が届かない場合に備える)
+      OneSDK.subscribe({
+        action: 'connected',
+        callback: (payload: { services?: Service[] }) => {
+          if (payload?.services) handleServices(payload.services)
+        },
       }),
     ]
     await OneSDK.connect()
@@ -93,6 +138,8 @@ function release(): void {
   startPromise = null
   historyReceived = false
   pendingComments = null
+  pendingMeta = null
+  latestServices = null
 }
 
 /** OneSDK に接続する(接続済み・接続中なら、その結果を共有する。失敗したら次回やり直せる) */
@@ -138,10 +185,43 @@ export function addReactionListener(listener: ReactionListener): () => void {
   }
 }
 
+/** meta のリスナーを追加する。預かっている分があれば、すぐに渡す。戻り値は解除関数 */
+export function addMetaListener(listener: MetaListener): () => void {
+  metaListeners.add(listener)
+  if (pendingMeta) {
+    const pending = pendingMeta
+    pendingMeta = null
+    for (const payload of pending) notify([listener], payload)
+  }
+  return () => {
+    metaListeners.delete(listener)
+  }
+}
+
+/** meta.clear のリスナーを追加する。戻り値は解除関数 */
+export function addMetaClearListener(listener: MetaClearListener): () => void {
+  metaClearListeners.add(listener)
+  return () => {
+    metaClearListeners.delete(listener)
+  }
+}
+
+/** services のリスナーを追加する。最新の枠一覧があれば、すぐに渡す。戻り値は解除関数 */
+export function addServicesListener(listener: ServicesListener): () => void {
+  servicesListeners.add(listener)
+  if (latestServices) notify([listener], latestServices)
+  return () => {
+    servicesListeners.delete(listener)
+  }
+}
+
 if (import.meta.hot) {
   import.meta.hot.dispose(() => {
     release()
     commentListeners.clear()
     reactionListeners.clear()
+    metaListeners.clear()
+    servicesListeners.clear()
+    metaClearListeners.clear()
   })
 }
