@@ -43,6 +43,7 @@ describe('マニフェストの登録', () => {
     const another = defineUiRuntime({ kind: 'manifestTestA', loader })
     const bad = defineManifest({
       layouts: [layoutAB, defineLayout({ key: 'manifestTestBad', loader, uis: [another] })],
+      componentSets: {},
     })
     expect(() => collectManifestUis(bad)).toThrow('manifestTestA')
   })
