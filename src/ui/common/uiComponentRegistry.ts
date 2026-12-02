@@ -17,6 +17,8 @@ type Stored = UiComponentDefinition<object>
 
 // uiName → setName → id → 定義
 const registries = new Map<string, Map<string, Map<string, Stored>>>()
+// 選択で登録されなかったセットも含め、定義として存在するセット名を保持する。
+const knownComponentSets = new Map<string, Set<string>>()
 
 const ID_PATTERN = /^[a-z][A-Za-z0-9]*$/
 const ERR = '[UI Component Registry]'
@@ -33,6 +35,10 @@ export function registerUiComponents<TMeta extends object>(
 ): void {
   // 一つの UI のセット定義が複数ファイルに分割される場合があるため、
   // この呼び出しに含まれないセット名の検証は、全セット登録後に行う。
+  const known = knownComponentSets.get(uiName) ?? new Set<string>()
+  for (const setName of Object.keys(sets)) known.add(setName)
+  knownComponentSets.set(uiName, known)
+
   const current = registries.get(uiName) ?? new Map<string, Map<string, Stored>>()
 
   // 置き換え対象外のセットが持つ ID(重複検査用): id → セット名
@@ -92,9 +98,9 @@ export const hasUiComponent = (uiName: string, id: string): boolean => getUiComp
  * registerUiComponents() の各呼び出しでは部分集合しか見えないため、登録完了後に呼ぶ。
  */
 export function validateUiComponentSetSelection(uiName: string, select: ReadonlySet<string>): void {
-  const registered = registries.get(uiName)
+  const known = knownComponentSets.get(uiName)
   for (const setName of select) {
-    if (!registered?.has(setName)) {
+    if (!known?.has(setName)) {
       throw new Error(`${ERR} Unknown component set "${setName}" in ${uiName}`)
     }
   }
