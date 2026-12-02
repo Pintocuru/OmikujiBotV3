@@ -31,7 +31,7 @@ const ERR = '[UI Component Registry]'
 export function registerUiComponents<TMeta extends object>(
   uiName: string,
   sets: UiComponentSets<TMeta>,
-  select?: ReadonlySet<string>
+  select: ReadonlySet<string>
 ): void {
   // 一つの UI のセット定義が複数ファイルに分割される場合があるため、
   // この呼び出しに含まれないセット名の検証は、全セット登録後に行う。
