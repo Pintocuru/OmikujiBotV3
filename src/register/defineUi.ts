@@ -13,7 +13,7 @@ type UiEditorLoader = () => Promise<{ default: Component }>
 /** エディター(preview / slotsEditor を持つ場合は UiEditorDef) */
 export type UiEditorEntry = UiEditorLoader | UiEditorDef
 
-/** manifest.componentSets の選択(UI kind → 使うセット名のリスト。省略時は全セット) */
+/** manifest.componentSets の選択(UI kind → 使うセット名のリスト) */
 export type UiComponentSetSelection = { readonly [kind: string]: readonly string[] }
 
 /**
@@ -30,7 +30,7 @@ export type UiRuntimeDefinition = {
   messageSpec?: UiMessageSpec
   /**
    * UI 内コンポーネント(標準セットなど)の登録。
-   * select は manifest.componentSets で選ばれたセット名(未指定は全セット)。セット側にそのまま渡す
+   * select は manifest.componentSets で選ばれたセット名。セット側にそのまま渡す
    */
   registerComponents?: (select: ReadonlySet<string> | undefined) => void
 }
@@ -74,7 +74,7 @@ const iconsOf = (defs: readonly UiRuntimeDefinition[]) =>
   Object.fromEntries(defs.filter((d) => d.icon).map((d) => [d.kind, d.icon!]))
 
 /** 配信画面側の登録(アイコン・loader・メッセージ仕様・UI 内コンポーネント)。エディターは含まない */
-export const registerUiRuntimes = (defs: readonly UiRuntimeDefinition[], componentSets?: UiComponentSetSelection) => {
+export const registerUiRuntimes = (defs: readonly UiRuntimeDefinition[], componentSets: UiComponentSetSelection = {}) => {
   assertNoDuplicate(defs)
   const kinds = new Set<string>(defs.map((d) => d.kind))
   // UI kind の指定ミスは、登録処理による副作用が起きる前に検出する。
@@ -89,18 +89,11 @@ export const registerUiRuntimes = (defs: readonly UiRuntimeDefinition[], compone
   registerUiKindIcons(iconsOf(defs))
   registerUi(Object.fromEntries(defs.map((d) => [d.kind, d.loader])))
   registerUiMessageSpecs(Object.fromEntries(defs.filter((d) => d.messageSpec).map((d) => [d.kind, d.messageSpec!])))
-  const selectOf = (kind: string): ReadonlySet<string> | undefined => {
-    const sets = componentSets?.[kind]
-    return sets ? new Set(sets) : undefined
-  }
+  const selectOf = (kind: string): ReadonlySet<string> => new Set(componentSets[kind] ?? [])
   for (const d of defs) d.registerComponents?.(selectOf(d.kind))
 
-  // セット定義が複数ファイルに分割されているため、全登録関数の実行後に選択名を検証する。
-  if (componentSets) {
-    for (const [kind, selected] of Object.entries(componentSets)) {
-      validateUiComponentSetSelection(kind, new Set(selected))
-    }
-  }
+  // セット定義が複数ファイルに分割されているため、全登録関数の実行後に選択名と必須選択を検証する。
+  for (const d of defs) validateUiComponentSetSelection(d.kind, selectOf(d.kind))
 }
 
 /**
