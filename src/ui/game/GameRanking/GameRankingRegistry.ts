@@ -18,8 +18,9 @@ type Meta = object
 export type GameRankingComponent = UiComponentDefinition<Meta>
 export type GameRankingComponentSets = UiComponentSets<Meta>
 
-// 共通 UI コンポーネント登録
-export const registerGameRankingComponents = (sets: GameRankingComponentSets) => registerUiComponents(UI_NAME, sets)
+// 共通 UI コンポーネント登録(select は manifest.componentSets の選択。省略時は全セット)
+export const registerGameRankingComponents = (sets: GameRankingComponentSets, select?: ReadonlySet<string>) =>
+  registerUiComponents(UI_NAME, sets, select)
 export const getGameRankingComponentSets = () => getUiComponentSets<Meta>(UI_NAME)
 export const getGameRankingComponent = (id: string) => getUiComponent<Meta>(UI_NAME, id)
 

@@ -13,4 +13,5 @@ const specialComponents = {
   },
 } satisfies Record<KujibikiComponentOf<'special'>, KujibikiPanelComponent>
 
-export const registerSpecialKujibikiComponents = () => registerKujibikiPanelComponents({ special: specialComponents })
+export const registerSpecialKujibikiComponents = (select?: ReadonlySet<string>) =>
+  registerKujibikiPanelComponents({ special: specialComponents }, select)

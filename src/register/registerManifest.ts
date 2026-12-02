@@ -51,13 +51,11 @@ export const collectManifestEditorProblems = (manifest: Manifest, editors: reado
 const registerRuntime = (manifest: Manifest) => {
   const layouts = collectLayouts(manifest)
   const uis = collectManifestUis(manifest)
-  registerUiRuntimes(uis)
+  // manifest.componentSets があれば、UI 内コンポーネントの登録を選ばれたセットに絞る
+  registerUiRuntimes(uis, manifest.componentSets)
   registerLayout(Object.fromEntries(layouts.map((l) => [l.key, l.loader])))
   for (const layout of layouts) {
-    registerLayoutUis(
-      layout.key,
-      layout.uis.map((ui) => ui.kind)
-    )
+    registerLayoutUis(layout.key, layout.uis.map((ui) => ui.kind))
   }
   if (manifest.games?.length) registerGameScriptDefinitions(manifest.games)
 }

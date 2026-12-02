@@ -14,4 +14,5 @@ const fortuneComponents = {
   },
 } satisfies Record<KujibikiComponentOf<'fortune'>, KujibikiPanelComponent>
 
-export const registerFortuneKujibikiComponents = () => registerKujibikiPanelComponents({ fortune: fortuneComponents })
+export const registerFortuneKujibikiComponents = (select?: ReadonlySet<string>) =>
+  registerKujibikiPanelComponents({ fortune: fortuneComponents }, select)
