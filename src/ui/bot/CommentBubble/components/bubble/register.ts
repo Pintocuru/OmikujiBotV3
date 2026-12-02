@@ -19,5 +19,5 @@ const bubbleComponents = {
   },
 } satisfies Record<BubbleComponentOf<'bubble'>, CommentBubbleComponent>
 
-export const registerBubbleBubbleComponents = (select?: ReadonlySet<string>) =>
+export const registerBubbleBubbleComponents = (select: ReadonlySet<string>) =>
   registerCommentBubbleComponents({ bubble: bubbleComponents }, select)
