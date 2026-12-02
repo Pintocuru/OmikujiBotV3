@@ -9,7 +9,8 @@ vi.mock('@/common/buildValidation/guardedAsyncComponent', () => ({
 
 import { defineLayout } from './defineLayout'
 import { defineManifest } from './defineManifest'
-import { defineUiRuntime, withUiEditor } from './defineUi'
+import { defineUiRuntime, registerUiRuntimes, withUiEditor } from './defineUi'
+import { commentBubbleRuntime } from '@/ui/bot/CommentBubble/definition'
 import {
   collectManifestEditorProblems,
   collectManifestUis,
@@ -75,6 +76,11 @@ describe('マニフェストの登録', () => {
 })
 
 describe('componentSets(UI 内コンポーネントのセット選択)', () => {
+  it('CommentBubble の分割された登録関数でも、bubble だけを選択できる', () => {
+    registerUiRuntimes([commentBubbleRuntime], { commentBubble: ['bubble'] })
+    expect(Object.keys(getUiComponentSets('commentBubble'))).toEqual(['bubble'])
+  })
+
   const registered: string[] = []
   const componentDef = (labelKey: string) => ({ labelKey, loader })
   const runtimeC = defineUiRuntime({
