@@ -101,8 +101,8 @@ describe('componentSets(UI 内コンポーネントのセット選択)', () => {
     const def = (labelKey: string) => ({ labelKey, loader })
     const sets = { setA: { a: def('a') }, setB: { b: def('b') } }
     expect(() => {
-      registerUiComponents('manifestTestUI', sets, new Set(['setA', 'nope']))
-      validateUiComponentSetSelection('manifestTestUI', new Set(['setA', 'nope']))
+      registerUiComponents('manifestTestInvalid', sets, new Set(['setA', 'nope']))
+      validateUiComponentSetSelection('manifestTestInvalid', new Set(['setA', 'nope']))
     }).toThrow('nope')
     registerUiComponents('manifestTestUI', sets, new Set(['setB']))
     validateUiComponentSetSelection('manifestTestUI', new Set(['setB']))
