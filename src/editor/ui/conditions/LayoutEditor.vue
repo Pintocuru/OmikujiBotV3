@@ -3,7 +3,7 @@
   <div class="flex flex-col gap-3">
     <SettingItem icon="LayoutGrid" labelKey="uiSettings.layout.label" descriptionKey="uiSettings.layout.description">
       <div class="flex flex-wrap gap-2">
-        <!-- main.ts / registerAll で登録済みのレイアウトのみ -->
+        <!-- 現在のエントリーポイントで登録済みのレイアウトのみ -->
         <button
           v-for="key in availableLayouts"
           :key="key"

@@ -4,7 +4,7 @@ import { LucideIconName } from '@/common/LucideIcon/useLucideIcon'
 
 /**
  * 本体の既知 UI のアイコン(KnownUiKind の足し漏れは型エラーになる)。
- * 配布パッケージのエディターは registerAll を通らないので、定義の登録に頼らず、ここに静的に持つ
+ * 配布パッケージのエディターは各マニフェストで個別に登録するため、標準 UI のアイコンはここに静的に持つ
  */
 const knownUiKindIcons = {
   characterStage: 'UserSquare',

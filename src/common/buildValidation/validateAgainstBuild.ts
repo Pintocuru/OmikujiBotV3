@@ -9,7 +9,7 @@ import { postSystemMessage } from '@/sdk/post/PostOneComme'
 
 /**
  * ビルド未対応データの検証
- * - registerAll() などで登録されていない UI / レイアウト / gameScript をデータが使っていないかを調べる
+ * - 現在のビルドで登録されていない UI / レイアウト / gameScript をデータが使っていないかを調べる
  */
 
 type UnsupportedKeyType = 'ui' | 'layout' | 'gameScript'

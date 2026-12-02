@@ -43,7 +43,7 @@
 
   const { t } = useI18n()
 
-  // main.ts(registerAll)で登録済みのものだけを表示する
+  // 現在のエントリーポイントで登録済みのものだけを表示する
   const uiItems = computed<FeatureItem[]>(() =>
     (Object.keys(uiKindIcons) as UiKind[])
       .filter((kind) => getUiLoader(kind))

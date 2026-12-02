@@ -1,5 +1,5 @@
 // packages/OmikujiBot/register.test.ts
-// 配布パッケージ(registerAll を通らない)の登録でも、同期漏れとアイコン欠けがないことを検査する
+// 配布パッケージのマニフェスト登録でも、同期漏れとアイコン欠けがないことを検査する
 import { describe, it, expect, vi } from 'vitest'
 
 // .vue の読み込みを避ける(登録の検証には不要)
