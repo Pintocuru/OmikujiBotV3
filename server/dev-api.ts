@@ -7,6 +7,7 @@ import path from 'path'
 import { SERVER_ROOT } from './constants'
 import { DEV_API, DIR_NAME } from './core/constants'
 import { seedCommentUsers } from './core/services/userListService'
+import { startSingleStreamActivity } from './core/services/streamActivityService'
 import { generateDummyUserStats } from '@/common/MockUser/MockGenerators'
 import { registerProductRoutesOnce } from './core/productRoutes'
 
@@ -58,6 +59,8 @@ export function startDevApiServer(): Server | null {
   const port = DEV_API.port
 
   // 開発サーバーにはわんコメがなく、コメントを受け取れないため、ダミーのユーザーを入れておく
+  // meta も来ないので、枠はプロセス起動時の単一枠にする (ダミーの活動値を入れる前に確定させる)
+  startSingleStreamActivity()
   seedCommentUsers(generateDummyUserStats(DEV_API.dummyUserCount))
 
   // ミドルウェア設定

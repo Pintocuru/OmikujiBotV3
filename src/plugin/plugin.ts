@@ -6,6 +6,7 @@ import { postSystemMessage } from '@/sdk/post/PostOneComme'
 import { PLUGIN_KEY, PLUGIN_NAME } from '@/common/AppEnv'
 import { pluginRequest } from '@server/adapters/pluginAdapter'
 import { recordUserComment, resetCommentUsers } from '@server/core/services/userListService'
+import { recordServiceMeta } from '@server/core/services/streamActivityService'
 import { registerProductRoutesOnce } from '@server/core/productRoutes'
 
 // Product独自のAPIルートを登録する。products/ が無いビルドでは glob が空になり、何も登録しない
@@ -21,7 +22,7 @@ const plugin: OnePlugin = {
   version: APP_VERSION,
   author: 'Pintocuru',
   url: 'https://pintocuru.booth.pm/items/8025642',
-  permissions: ['filter.comment', 'clear'],
+  permissions: ['filter.comment', 'clear', 'meta'],
   defaultState: {},
 
   async init(_api, _initialData) {
@@ -45,9 +46,11 @@ const plugin: OnePlugin = {
     return comment
   },
 
-  // わんコメの「クリア」で、コメント由来のユーザーリストを空にする (手動の操作結果・手動ユーザーは残す)
-  subscribe(type) {
+  // - clear: わんコメの「クリア」で、コメント由来のユーザーリストを空にする (手動の操作結果・手動ユーザーは残す)
+  // - meta: 配信 (枠) の状態。枠ごとのコメント数・ギフト金額の集計 (枠管理) に、そのまま渡す
+  subscribe(type, ...args) {
     if (type === 'clear') resetCommentUsers()
+    else if (type === 'meta') recordServiceMeta(args[0])
   },
 
   async request(req: PluginRequest): Promise<PluginResponse> {

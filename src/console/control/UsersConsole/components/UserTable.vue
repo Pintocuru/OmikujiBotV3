@@ -40,7 +40,14 @@
               </span>
               <span class="truncate">{{ user.userName }}</span>
               <span v-if="user.isManual" class="badge badge-outline badge-sm">{{ usersMessages.table.manual }}</span>
-              <span v-else class="text-xs opacity-50">{{ usersMessages.table.commentCount(user.commentCount) }}</span>
+              <template v-else>
+                <span class="text-xs opacity-50">
+                  {{ usersMessages.table.commentCount(user.commentCount, user.streamCommentCount) }}
+                </span>
+                <span v-if="user.giftPrice > 0" class="text-xs opacity-50">
+                  {{ usersMessages.table.giftPrice(formatNumber(user.giftPrice)) }}
+                </span>
+              </template>
             </div>
           </td>
 
@@ -111,6 +118,7 @@
   import type { UserListItemType } from '@/types/api'
   import type { DaisyUIColorType } from '@/types/core'
   import { dialog } from '@/common/Dialog/dialogState'
+  import { formatNumber } from '@/console/common/scripts/formatters'
   import { usersMessages } from '../maps/UsersMessageMap'
   import { TEAM_STYLE } from '../scripts/usersConsole'
   import { X } from '@lucide/vue'
