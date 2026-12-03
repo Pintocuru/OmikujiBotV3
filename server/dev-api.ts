@@ -114,7 +114,7 @@ function logMiddleware(req: Request, res: Response, next: NextFunction): void {
   const startedAt = Date.now()
   const actionValue = req.query.action
   const rawAction = typeof actionValue === 'string' ? actionValue : '(none)'
-  const action = rawAction.replace(/[\\r\\n\\t]/g, ' ').slice(0, 80)
+  const action = rawAction.replace(/[\r\n\t]/g, ' ').slice(0, 80)
   let apiCode: number | undefined
   const originalJson = res.json.bind(res)
   res.json = ((body: unknown) => {
