@@ -23,11 +23,11 @@
 
 ## エントリーポイント
 
-| ファイル | 用途 |
-| --- | --- |
-| `main.ts` | Generator |
-| `editor.ts` | Editor |
-| `console.ts` | Console |
+| ファイル     | 用途      |
+| ------------ | --------- |
+| `main.ts`    | Generator |
+| `editor.ts`  | Editor    |
+| `console.ts` | Console   |
 
 各エントリーポイントは、対象パッケージで利用する機能だけを登録します。Editor / Console を含めるかどうかなどの構成は、パッケージのバリエーション定義で指定します。
 

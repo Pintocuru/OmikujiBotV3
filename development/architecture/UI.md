@@ -10,12 +10,12 @@
 
 現在、本家の `src/register/registerUi.ts` で標準 UI として登録するものは次のとおりです。
 
-| UI | 役割 |
-| --- | --- |
-| CharacterStage | キャラクターをステージ配置で表示 |
-| CommentBubble | BOT メッセージを吹き出しで表示 |
-| KujibikiPanel | BOT メッセージをパネル形式で表示 |
-| GameRanking | BOT メッセージをランキング形式で表示 |
+| UI             | 役割                                 |
+| -------------- | ------------------------------------ |
+| CharacterStage | キャラクターをステージ配置で表示     |
+| CommentBubble  | BOT メッセージを吹き出しで表示       |
+| KujibikiPanel  | BOT メッセージをパネル形式で表示     |
+| GameRanking    | BOT メッセージをランキング形式で表示 |
 
 この一覧は本家の登録定義に基づきます。Product 側で追加される UI は含みません。
 
