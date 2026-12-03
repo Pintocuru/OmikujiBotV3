@@ -57,6 +57,7 @@ export const lucideIconMap = {
   Merge: L.Merge,
   Repeat: L.Repeat,
   Link: L.Link,
+  RotateCw: L.RotateCw,
 
   // ── コード・識別子 ──
   Brackets: L.Brackets,
