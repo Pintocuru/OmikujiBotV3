@@ -22,17 +22,13 @@ try {
 let server: Server | null = null
 
 const LOCAL_HOSTNAMES = new Set(['localhost', '127.0.0.1', '[::1]'])
-const REQUEST_LOG_FLUSH_INTERVAL_MS = 3000
+const REQUEST_LOG_FLUSH_INTERVAL_MS = 60_000
 
 type RequestLogEntry = {
   method: string
   path: string
   action: string
-  status: number
-  apiCode?: number
   count: number
-  totalDuration: number
-  maxDuration: number
 }
 
 const requestLogEntries = new Map<string, RequestLogEntry>()
@@ -135,23 +131,17 @@ function logMiddleware(req: Request, res: Response, next: NextFunction): void {
       return
     }
 
-    const key = JSON.stringify([req.method, req.path, action, status, apiCode])
+    const key = JSON.stringify([req.method, req.path, action])
     const entry = requestLogEntries.get(key)
 
     if (entry) {
       entry.count += 1
-      entry.totalDuration += duration
-      entry.maxDuration = Math.max(entry.maxDuration, duration)
     } else {
       requestLogEntries.set(key, {
         method: req.method,
         path: req.path,
         action,
-        status,
-        apiCode,
         count: 1,
-        totalDuration: duration,
-        maxDuration: duration,
       })
     }
 
@@ -163,21 +153,19 @@ function logMiddleware(req: Request, res: Response, next: NextFunction): void {
   next()
 }
 
-/** 集約したAPIログを出力する */
+/** 60秒間に発生した正常なAPIリクエストを1行にまとめて出力する */
 function flushRequestLogs(): void {
   if (requestLogTimer) {
     clearTimeout(requestLogTimer)
     requestLogTimer = null
   }
 
-  for (const entry of requestLogEntries.values()) {
-    const averageDuration = Math.round(entry.totalDuration / entry.count)
-    const count = entry.count > 1 ? ` × ${entry.count}` : ''
-    const apiCodeLabel = entry.apiCode === undefined ? '' : ` · API code ${entry.apiCode}`
-    console.log(
-      `📡 [DEV API] ${entry.method} ${entry.path} · action=${entry.action}${count} · HTTP ${entry.status}${apiCodeLabel} · avg ${averageDuration}ms / max ${entry.maxDuration}ms`,
-    )
-  }
+  if (requestLogEntries.size === 0) return
 
+  const summary = [...requestLogEntries.values()]
+    .map((entry) => `${entry.method} ${entry.action} × ${entry.count}`)
+    .join(' / ')
+
+  console.log(`📡 [DEV API] 60秒集計: ${summary}`)
   requestLogEntries.clear()
 }
