@@ -29,6 +29,7 @@ type RequestLogEntry = {
   path: string
   action: string
   status: number
+  apiCode?: number
   count: number
   totalDuration: number
   maxDuration: number
@@ -112,19 +113,29 @@ export function startDevApiServer(): Server | null {
 function logMiddleware(req: Request, res: Response, next: NextFunction): void {
   const startedAt = Date.now()
   const actionValue = req.query.action
-  const action = typeof actionValue === 'string' ? actionValue : '(none)'
+  const rawAction = typeof actionValue === 'string' ? actionValue : '(none)'
+  const action = rawAction.replace(/[\\r\\n\\t]/g, ' ').slice(0, 80)
+  let apiCode: number | undefined
+  const originalJson = res.json.bind(res)
+  res.json = ((body: unknown) => {
+    if (body && typeof body === 'object' && 'code' in body && typeof body.code === 'number') {
+      apiCode = body.code
+    }
+    return originalJson(body)
+  }) as Response['json']
 
   res.once('finish', () => {
     const duration = Date.now() - startedAt
     const status = res.statusCode
 
     // HTTPエラーは集約せず、発生ごとに確認できるようにする。
-    if (status >= 400) {
-      console.error(`❌ [DEV API] ${req.method} ${req.path} · action=${action} · HTTP ${status} · ${duration}ms`)
+    if (status >= 400 || (apiCode !== undefined && apiCode >= 400)) {
+      const apiCodeLabel = apiCode === undefined ? '' : ` · API code ${apiCode}`
+      console.error(`❌ [DEV API] ${req.method} ${req.path} · action=${action} · HTTP ${status}${apiCodeLabel} · ${duration}ms`)
       return
     }
 
-    const key = JSON.stringify([req.method, req.path, action, status])
+    const key = JSON.stringify([req.method, req.path, action, status, apiCode])
     const entry = requestLogEntries.get(key)
 
     if (entry) {
@@ -137,6 +148,7 @@ function logMiddleware(req: Request, res: Response, next: NextFunction): void {
         path: req.path,
         action,
         status,
+        apiCode,
         count: 1,
         totalDuration: duration,
         maxDuration: duration,
@@ -161,8 +173,9 @@ function flushRequestLogs(): void {
   for (const entry of requestLogEntries.values()) {
     const averageDuration = Math.round(entry.totalDuration / entry.count)
     const count = entry.count > 1 ? ` × ${entry.count}` : ''
+    const apiCodeLabel = entry.apiCode === undefined ? '' : ` · API code ${entry.apiCode}`
     console.log(
-      `📡 [DEV API] ${entry.method} ${entry.path} · action=${entry.action}${count} · HTTP ${entry.status} · avg ${averageDuration}ms / max ${entry.maxDuration}ms`,
+      `📡 [DEV API] ${entry.method} ${entry.path} · action=${entry.action}${count} · HTTP ${entry.status}${apiCodeLabel} · avg ${averageDuration}ms / max ${entry.maxDuration}ms`,
     )
   }
 
