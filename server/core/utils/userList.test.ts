@@ -1,0 +1,52 @@
+// server/core/utils/userList.test.ts
+import { describe, expect, it } from 'vitest'
+import type { UserStatsControlType, UserStatsRecord } from '@/types/api'
+import { buildUserList } from './userList'
+
+const record = (userId: string, tc: number): UserStatsRecord =>
+  ({
+    userId,
+    userName: userId,
+    profileImage: '',
+    timestamp: 1,
+    tc,
+    no: 0,
+    isSyoken: false,
+    team: null,
+    score: 0,
+    tags: [],
+    badges: [],
+    giftPrice: 0,
+    lastVisit: 1,
+  }) as UserStatsRecord
+
+describe('buildUserList', () => {
+  it('活動マップの値 (この枠でのコメント数・ギフト金額) を、各ユーザーに合流させる。tc は commentCount のまま', () => {
+    const activity = new Map([['u1', { tc: 1234, no: 5, giftPrice: 5000 }]])
+    const [item] = buildUserList([record('u1', 1234)], new Map(), activity)
+    expect(item).toMatchObject({ userId: 'u1', commentCount: 1234, streamCommentCount: 5, giftPrice: 5000 })
+  })
+
+  it('活動マップにないユーザーと、手動ユーザーは 0', () => {
+    const controls = new Map<string, UserStatsControlType>([
+      ['manual:1', { rev: 1, updatedAt: 1, isManual: true, userName: '手動さん' }],
+    ])
+    const list = buildUserList([record('u2', 10)], controls, new Map())
+    expect(list.find((u) => u.userId === 'u2')).toMatchObject({ commentCount: 10, streamCommentCount: 0, giftPrice: 0 })
+    expect(list.find((u) => u.userId === 'manual:1')).toMatchObject({
+      isManual: true,
+      commentCount: 0,
+      streamCommentCount: 0,
+      giftPrice: 0,
+    })
+  })
+
+  it('手動ユーザーは、活動マップに同じ userId があっても 0 のまま (コメント由来のユーザーだけが対象)', () => {
+    const controls = new Map<string, UserStatsControlType>([
+      ['manual:1', { rev: 1, updatedAt: 1, isManual: true, userName: '手動さん' }],
+    ])
+    const activity = new Map([['manual:1', { tc: 9, no: 9, giftPrice: 900 }]])
+    const [item] = buildUserList([], controls, activity)
+    expect(item).toMatchObject({ isManual: true, streamCommentCount: 0, giftPrice: 0 })
+  })
+})

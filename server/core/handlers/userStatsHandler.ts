@@ -10,6 +10,7 @@ import { withLock } from '@server/core/utils/mutex'
 import { FILE_NAME } from '@server/core/constants'
 import { randomUUID } from 'node:crypto'
 import { getCommentUsers, resetCommentUsers, seedCommentUsers } from '@server/core/services/userListService'
+import { getStreamActivity } from '@server/core/services/streamActivityService'
 import { buildUserList } from '@server/core/utils/userList'
 import { isSafeRecordKey, parseSince } from '@server/core/utils/validation'
 import {
@@ -147,13 +148,13 @@ export async function resetUserStats(): Promise<ApiResult> {
 
 /**
  * ユーザーリストを取得 (LiveConsole 用)
- * コメント由来のユーザー + 手動で追加したユーザー に、操作結果を合わせて返す
+ * コメント由来のユーザー + 手動で追加したユーザー に、操作結果と、この枠でのコメント数・ギフト金額を合わせて返す
  */
 export async function loadUsers(): Promise<ApiResult> {
   return withLock(LOCK_KEY, () =>
     guard('Load users', 'Failed to load users', async () => {
       const state = await getState()
-      return ok({ revision: state.revision, users: buildUserList(getCommentUsers(), state.users) })
+      return ok({ revision: state.revision, users: buildUserList(getCommentUsers(), state.users, getStreamActivity()) })
     })
   )
 }

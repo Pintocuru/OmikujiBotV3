@@ -1,16 +1,19 @@
 // server/core/utils/userList.ts
 // ユーザーリスト (load-users) を作る純粋関数
 import type { UserListItemType, UserStatsControlType, UserStatsRecord } from '@/types/api'
+import type { StreamActivity } from '@server/core/services/streamActivityService'
 
 /**
  * コメント由来のユーザー + 手動ユーザー に、操作結果 (score / team / order / pinned / tags / badges) を合わせる
  * - 並びは、最後のコメントが新しい順 (手動ユーザーは最後)。LiveConsole 側で並べ替えて使う
  * - 操作結果がないユーザーは、score 0 / team なし。コメント由来の score は使わない (サーバーの操作結果が正)
  * - 削除済み (isRemoved) の手動ユーザーは含めない
+ * - 枠ごとの活動 (この枠でのコメント数・ギフト金額) は、活動マップから合わせる。マップにないユーザー (手動ユーザーなど) は 0
  */
 export function buildUserList(
   commentUsers: UserStatsRecord[],
-  controls: ReadonlyMap<string, UserStatsControlType>
+  controls: ReadonlyMap<string, UserStatsControlType>,
+  activity: ReadonlyMap<string, StreamActivity>
 ): UserListItemType[] {
   const fromComments: UserListItemType[] = commentUsers.map((user) => {
     const control = controls.get(user.userId)
@@ -20,6 +23,8 @@ export function buildUserList(
       profileImage: user.profileImage ?? '',
       isManual: false,
       commentCount: user.tc,
+      streamCommentCount: activity.get(user.userId)?.no ?? 0,
+      giftPrice: activity.get(user.userId)?.giftPrice ?? 0,
       lastCommentAt: user.lastVisit,
       score: control?.score ?? 0,
       team: control?.team ?? null,
@@ -41,6 +46,8 @@ export function buildUserList(
       profileImage: '',
       isManual: true,
       commentCount: 0,
+      streamCommentCount: 0,
+      giftPrice: 0,
       lastCommentAt: 0,
       score: control.score ?? 0,
       team: control.team ?? null,

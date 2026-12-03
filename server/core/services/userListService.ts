@@ -5,6 +5,7 @@ import { UserStatsManager } from '@/common/UserStats/UserStatsManager'
 import type { OmikenCommentType } from '@/types/OmikenComment'
 import { POST_SETTINGS } from '@/sdk/PostSettings'
 import type { UserStatsRecord } from '@/types/api'
+import { recordStreamActivity, seedStreamActivity } from '@server/core/services/streamActivityService'
 
 const manager = new UserStatsManager()
 
@@ -12,6 +13,7 @@ const manager = new UserStatsManager()
 export function recordUserComment(omiken: OmikenCommentType): void {
   if (omiken.userId === POST_SETTINGS.botUserId) return // OmikujiBot 自身のコメントは、ユーザーとして数えない (generator と同じ)
   manager.recordComment(omiken)
+  recordStreamActivity(omiken) // 枠ごとのコメント数・ギフト金額 (名簿とは別に持つ。更新はこの経路だけ)
 }
 
 /** コメント由来のユーザーを全件取得 */
@@ -22,6 +24,7 @@ export function getCommentUsers(): UserStatsRecord[] {
 /**
  * コメント由来のユーザーを空にする (わんコメの「クリア」時など)
  * 手動の操作結果 (score / team / order) と、手動で追加したユーザーは残す
+ * 枠ごとの活動 (コメント数・ギフト金額) は消さない (枠の開始までは保持する。再びコメントしたユーザーは、その枠の値を持ったまま戻る)
  */
 export function resetCommentUsers(): void {
   manager.reset()
@@ -30,4 +33,5 @@ export function resetCommentUsers(): void {
 /** 開発用のダミーユーザーを登録する (わんコメがない Express の開発サーバー用) */
 export function seedCommentUsers(users: UserStatsRecord[]): void {
   for (const user of users) manager.upsert({ ...user, score: 0 }) // score は操作結果が正なので、ダミーの値は使わない
+  seedStreamActivity(users) // 枠ごとのコメント数・ギフト金額も、ダミーの値で表示確認できるようにする
 }

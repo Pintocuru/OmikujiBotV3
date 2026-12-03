@@ -56,7 +56,10 @@ export const usersMessages = {
     team: 'チーム',
     score: '得点',
     manual: '手動',
-    commentCount: (count: number) => `${count}回`,
+    // 「1234コメ(+5)」: 総コメント数 (+この配信でのコメント数)。この配信でのコメントがなければ、かっこは付けない
+    commentCount: (total: number, stream: number) => `${total}コメ${stream > 0 ? `(+${stream})` : ''}`,
+    // この配信でのギフト金額 (桁区切りに整形したものを受け取る)
+    giftPrice: (formattedPrice: string) => `🎁 ${formattedPrice}`,
     pinOn: 'ピン留めする (常に先頭に表示)',
     pinOff: 'ピン留めを外す',
     remove: 'このユーザーを削除',

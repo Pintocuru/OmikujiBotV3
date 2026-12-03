@@ -15,6 +15,8 @@ export const UserListItemSchema = z.object({
   profileImage: z.string().default(''),
   isManual: z.boolean().default(false),
   commentCount: z.number().default(0), // コメント数(総合)
+  streamCommentCount: z.number().default(0), // この配信 (枠) でのコメント数。手動ユーザーは 0
+  giftPrice: z.number().default(0), // この配信 (枠) でのギフト金額の累計 (円に概算)。手動ユーザーは 0
   lastCommentAt: z.number().default(0), // 最後のコメントの時刻 (ms)。コメントしていなければ 0
   score: z.number().default(0),
   team: z.enum(daisyUIColor).nullable().default(null),
