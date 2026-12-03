@@ -22,6 +22,20 @@ try {
 let server: Server | null = null
 
 const LOCAL_HOSTNAMES = new Set(['localhost', '127.0.0.1', '[::1]'])
+const REQUEST_LOG_FLUSH_INTERVAL_MS = 3000
+
+type RequestLogEntry = {
+  method: string
+  path: string
+  action: string
+  status: number
+  count: number
+  totalDuration: number
+  maxDuration: number
+}
+
+const requestLogEntries = new Map<string, RequestLogEntry>()
+let requestLogTimer: NodeJS.Timeout | null = null
 
 // Origin / Host が、自分の PC (localhost) のものか
 function isLocalUrl(value: string): boolean {
@@ -80,17 +94,77 @@ export function startDevApiServer(): Server | null {
 
   // プロセス終了時の処理
   process.on('SIGTERM', () => {
+    flushRequestLogs()
     if (server) {
       server.close()
       server = null
     }
   })
+  process.once('SIGINT', flushRequestLogs)
 
   return server
 }
 
-// ログ用ミドルウェア
+/**
+ * 同じ種類のAPIリクエストを一定時間まとめて表示する。
+ * リクエスト本文やクエリ全体は出力せず、action のみを表示する。
+ */
 function logMiddleware(req: Request, res: Response, next: NextFunction): void {
-  console.log(`[DEV API] ${req.method} ${req.path}`)
+  const startedAt = Date.now()
+  const actionValue = req.query.action
+  const action = typeof actionValue === 'string' ? actionValue : '(none)'
+
+  res.once('finish', () => {
+    const duration = Date.now() - startedAt
+    const status = res.statusCode
+
+    // HTTPエラーは集約せず、発生ごとに確認できるようにする。
+    if (status >= 400) {
+      console.error(`❌ [DEV API] ${req.method} ${req.path} · action=${action} · HTTP ${status} · ${duration}ms`)
+      return
+    }
+
+    const key = JSON.stringify([req.method, req.path, action, status])
+    const entry = requestLogEntries.get(key)
+
+    if (entry) {
+      entry.count += 1
+      entry.totalDuration += duration
+      entry.maxDuration = Math.max(entry.maxDuration, duration)
+    } else {
+      requestLogEntries.set(key, {
+        method: req.method,
+        path: req.path,
+        action,
+        status,
+        count: 1,
+        totalDuration: duration,
+        maxDuration: duration,
+      })
+    }
+
+    if (!requestLogTimer) {
+      requestLogTimer = setTimeout(flushRequestLogs, REQUEST_LOG_FLUSH_INTERVAL_MS)
+    }
+  })
+
   next()
+}
+
+/** 集約したAPIログを出力する */
+function flushRequestLogs(): void {
+  if (requestLogTimer) {
+    clearTimeout(requestLogTimer)
+    requestLogTimer = null
+  }
+
+  for (const entry of requestLogEntries.values()) {
+    const averageDuration = Math.round(entry.totalDuration / entry.count)
+    const count = entry.count > 1 ? ` × ${entry.count}` : ''
+    console.log(
+      `📡 [DEV API] ${entry.method} ${entry.path} · action=${entry.action}${count} · HTTP ${entry.status} · avg ${averageDuration}ms / max ${entry.maxDuration}ms`,
+    )
+  }
+
+  requestLogEntries.clear()
 }
