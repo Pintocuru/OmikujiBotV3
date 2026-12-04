@@ -1,6 +1,6 @@
 <!-- src/console/control/UsersConsole/UsersConsole.vue -->
 <!-- ユーザーの得点・チーム・ピン留めを操作する画面 (OBS の表示に反映される) -->
-<!-- 画面の部品: UsersToolbar / StatusNotice / TeamBars / UsersToolbox / UsersActions / UserTable。ここは組み立てと状態の受け渡しだけ -->
+<!-- 画面の部品: UsersToolbar / StatusNotice / TeamBars / UsersActions / UserTable。ここは組み立てと状態の受け渡しだけ -->
 <template>
   <div class="flex flex-col">
     <!-- ツールバー -->
@@ -18,26 +18,13 @@
         <span class="break-all">{{ usersMessages.errors.mock(mockError) }}</span>
       </div>
 
-      <!-- ツールボックス -->
-      <UsersToolbox
-        v-if="teamSettingsReady"
-        v-model:query="query"
-        v-model:sortKey="sortKey"
-        v-model:scoreStep="scoreStep"
-        :visibleCount="visibleUsers.length"
-        :totalCount="users.length"
-      />
-
       <!-- チームごとの得点 -->
       <TeamBars
         :totals="teamTotals"
         :teamLabel="teamLabel"
         :teamFilter="teamFilter"
-        :step="scoreStep"
         @filterTeam="teamFilter = $event"
         @editTeamSettings="teamNameDialog?.open()"
-        @addTeamScore="addTeamScore"
-        @addMemberScore="addTeamMemberScore"
       />
 
       <!-- 操作バー (ユーザー追加・記録してリセット・その他の操作) -->
@@ -58,7 +45,10 @@
         :users="visibleUsers"
         :teams="teams"
         :teamLabel="teamLabel"
-        :step="scoreStep"
+        v-model:query="query"
+        :sortKey="sortKey"
+        :totalCount="users.length"
+        @sort="sortKey = $event"
         @addScore="addScore"
         @setScore="setScore"
         @setTeam="setTeam"
@@ -94,7 +84,6 @@
   import UsersActions from './components/UsersActions.vue'
   import UserTable from './components/UserTable.vue'
   import UsersToolbar from './components/UsersToolbar.vue'
-  import UsersToolbox from './components/UsersToolbox.vue'
 
   const {
     users,
@@ -106,8 +95,6 @@
     autoRefresh,
     refresh,
     addScore,
-    addTeamScore,
-    addTeamMemberScore,
     setScore,
     setTeam,
     setPinned,
@@ -126,9 +113,8 @@
   }
 
   const query = ref('')
-  const sortKey = ref<UserSortKey>('recent')
+  const sortKey = ref<UserSortKey>('name')
   const teamFilter = ref<TeamFilter>('all')
-  const scoreStep = ref<number>(1) // 各ユーザーの −/+ ボタンで加減する点
 
   // チームの数 (0 = チーム区分なし)。使わなくなったチームで絞り込んだままにならないよう、「すべてのチーム」に戻す
   const { teamCount, teams, teamLabel, saveTeamNames, ready: teamSettingsReady } = useTeamSettings()
@@ -173,5 +159,5 @@
   const visibleUsers = computed(() =>
     sortUsers(filterUsers(users.value, { query: query.value, team: teamFilter.value }), sortKey.value)
   )
-  const teamTotals = computed(() => buildTeamTotals(users.value, teams.value, teamScores.value))
+  const teamTotals = computed(() => buildTeamTotals(users.value, teams.value))
 </script>
