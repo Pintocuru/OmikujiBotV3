@@ -95,7 +95,7 @@ export const usersMessages = {
     badgeLabel: 'バッジ名',
     addBadge: '追加',
     removeBadge: (label: string) => `「${label}」を削除`,
-    imageHint: 'PNG / JPEG / WebP、元画像 2 MB 以下。登録時に最大 128 px に縮小します。',
+    imageHint: 'PNG / JPEG / WebP、元画像 2 MB 以下。登録時に最大 24 × 24 px に縮小します。',
     imageTypeError: 'PNG / JPEG / WebP の画像を選択してください。',
     imageSizeError: '画像は 2 MB 以下にしてください。',
     imageReadError: '画像を読み込めませんでした。別の画像を選択してください。',
