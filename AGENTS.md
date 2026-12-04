@@ -75,3 +75,24 @@ successfully downloaded text file (SHA: c47f2686e2f3028e4a3e0c0ba1bb318f24c5ca2c
   - 今回の GitHub API 経由の作業環境では、変更後の tsc / vitest は実行していない
 - 残っている作業:
   - なし
+
+## user-stats-console-editing（作業ブランチ: user-stats-console-editing）
+
+- 状態: 完了（実装・テスト追加・ブランチへの反映済み。テスト／型チェック／ビルドは未実行）
+- 開始日: 2026-12-04
+- ベース: main（依頼者より分割 2・3 とも main マージ済みとの確認あり）
+- 実施した内容:
+  - UsersConsole の UserTable に編集ボタンを追加。アプリ付与バッジ（badges）と称号（title）を、わんコメ由来バッジ（platformBadges）と別に表示
+  - UserBadgeTitleDialog.vue を追加。バッジの追加・削除と称号の設定・変更・クリアをダイアログ内で編集し、保存時にまとめて送る
+  - useUsersConsole に setUserBadgeTitle を追加。既存 mutate / patchUser / sendUpdates の流れで楽観的反映し、失敗時は既存どおり再取得
+  - badgeImage.ts / badgeImage.test.ts を追加。PNG / JPEG / WebP を受け付け、元画像 2 MiB 以下を検証
+- 判断した点:
+  - UI はユーザー行の編集ボタンから開く専用ダイアログ。score / team の行内操作を増やしすぎず、バッジ一覧と称号を一括編集できる
+  - 画像は PNG / JPEG / WebP のみ。元ファイル 2 MiB 以下。読み込み後に縦横比を維持して最大辺 128 px に縮小し、透過を維持できる PNG data URL に変換して保存
+  - 外部 URL の直接入力は追加しない。方針メモの画像ファイル取り込みを優先
+  - バッジと称号は同じ set でまとめて置き換える。空の称号は空文字で保存
+- 残っている作業:
+  - ローカルで tsc / vitest / build を実行して確認する
+  - 実機でダイアログ表示、画像読み込み、保存後の再読み込み、既存 score / team / pinned 操作を確認する
+- ブロック要因:
+  - GitHub API 経由の作業環境のため、ローカルの npm scripts は実行できない

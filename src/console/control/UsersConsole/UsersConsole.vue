@@ -55,16 +55,19 @@
         @setTeam="setTeam"
         @setPinned="setPinned"
         @remove="removeManualUser"
+        @edit="openUserEditor"
       />
     </main>
 
     <!-- チーム名の編集ダイアログ -->
     <TeamNameDialog ref="teamNameDialog" :teams="teams" :teamLabel="teamLabel" @save="saveTeamNames" />
+    <UserBadgeTitleDialog ref="userBadgeTitleDialog" :user="editingUser" @save="setUserBadgeTitle" />
   </div>
 </template>
 
 <script setup lang="ts">
-  import { computed, ref, watch } from 'vue'
+  import { computed, nextTick, ref, watch } from 'vue'
+  import type { UserListItemType } from '@/types/api'
   import type { TeamFilter, UserSortKey } from '@/console/types'
   import StatusNotice from '@/console/common/components/StatusNotice.vue'
   import { useMockUsers } from './composables/useMockUsers'
@@ -75,6 +78,7 @@
   import { buildTeamTotals, filterUsers, sortUsers } from './scripts/usersConsole'
   import TeamBars from './components/TeamBars.vue'
   import TeamNameDialog from './components/TeamNameDialog.vue'
+  import UserBadgeTitleDialog from './components/UserBadgeTitleDialog.vue'
   import UserAddRemove from './components/UserAddRemove.vue'
   import UserTable from './components/UserTable.vue'
   import UsersToolbar from './components/UsersToolbar.vue'
@@ -92,6 +96,7 @@
     setScore,
     setTeam,
     setPinned,
+    setUserBadgeTitle,
     addManualUser,
     removeManualUser,
     resetCommentUsers,
@@ -118,6 +123,13 @@
   // チーム名 (チーム色の名前は出さず、「チーム1」や、付けた名前を表示する)
   const { teamLabel, saveTeamNames } = useTeamNames()
   const teamNameDialog = ref<InstanceType<typeof TeamNameDialog>>()
+  const userBadgeTitleDialog = ref<InstanceType<typeof UserBadgeTitleDialog>>()
+  const editingUser = ref<UserListItemType | null>(null)
+
+  const openUserEditor = (userId: string) => {
+    editingUser.value = users.value.find((user) => user.userId === userId) ?? null
+    void nextTick(() => userBadgeTitleDialog.value?.open())
+  }
 
   // ピン留めしたユーザーは、どの並びでも先頭 (sortUsers)
   const visibleUsers = computed(() =>
