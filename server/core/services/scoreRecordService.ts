@@ -42,6 +42,25 @@ export async function appendScoreRecord(
   })
 }
 
+/** 保存済みの記録を取得する */
+export async function listScoreRecords(): Promise<ScoreRecordType[]> {
+  return withLock(LOCK_KEY, async () => (await readStore()).records)
+}
+
+/** 記録を削除する。nextNumber は維持して欠番を再利用しない */
+export async function deleteScoreRecord(number: number): Promise<boolean> {
+  return withLock(LOCK_KEY, async () => {
+    const previous = await readStore()
+    if (!previous.records.some((record) => record.number === number)) return false
+    const next: ScoreRecordStoreType = {
+      ...previous,
+      records: previous.records.filter((record) => record.number !== number),
+    }
+    await fileSystem.saveFile('data', FILE_NAME.scoreRecords, JSON.stringify(next))
+    return true
+  })
+}
+
 /** 記録保存後に UserStats の保存が失敗した場合のロールバック */
 export async function rollbackScoreRecords(previous: unknown): Promise<void> {
   const validated = StoreSchema.parse(previous)
