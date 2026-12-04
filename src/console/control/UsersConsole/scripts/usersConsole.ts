@@ -1,7 +1,7 @@
 // src/console/control/UsersConsole/scripts/usersConsole.ts
 // LiveConsole のユーザー操作画面で使う、並び替え・絞り込み・集計 (純粋関数)
 import { TeamCountType, TeamFilter, TeamTotal, UserSortKey } from '@/console/types'
-import { TEAM_COLOR_ORDER, TeamScoresType, UserListItemType, UserStatsUpdateType } from '@/types/api'
+import { TEAM_COLOR_ORDER, UserListItemType } from '@/types/api'
 import { DaisyUIColorType } from '@/types/core'
 
 /** 各ユーザーの得点ボタン (−/+) で、1回に加減できる点の選択肢 */
@@ -17,6 +17,8 @@ const byName = (a: UserListItemType, b: UserListItemType) => a.userName.localeCo
 export function sortUsers(users: UserListItemType[], key: UserSortKey): UserListItemType[] {
   const compare = (a: UserListItemType, b: UserListItemType): number => {
     switch (key) {
+      case 'team':
+        return (a.team === null ? 999 : TEAM_COLOR_ORDER.indexOf(a.team)) - (b.team === null ? 999 : TEAM_COLOR_ORDER.indexOf(b.team)) || byName(a, b)
       case 'team':
         return (a.team === null ? 999 : TEAM_COLOR_ORDER.indexOf(a.team)) - (b.team === null ? 999 : TEAM_COLOR_ORDER.indexOf(b.team)) || byName(a, b)
       case 'score':
@@ -72,19 +74,6 @@ export function buildTeamTotals(
     total.memberCount += 1
   }
   return [...map.values()].sort((a, b) => TEAM_COLOR_ORDER.indexOf(a.team) - TEAM_COLOR_ORDER.indexOf(b.team))
-}
-
-/**
- * 指定チームの全メンバーに対する得点加算更新を作る (マイナス値は減算)。
- * 対象は呼び出し時点のユーザー一覧に含まれる所属メンバー。
- */
-export function buildTeamScoreUpdates(
-  users: UserListItemType[],
-  team: DaisyUIColorType,
-  delta: number
-): UserStatsUpdateType[] {
-  if (!Number.isFinite(delta) || delta === 0) return []
-  return users.filter((user) => user.team === team).map((user) => ({ userId: user.userId, addScore: delta }))
 }
 
 /**
