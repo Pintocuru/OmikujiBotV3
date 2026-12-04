@@ -6,8 +6,9 @@ import { registerConsoleViewDefinitions } from '@/register/define/defineConsoleV
 import { coreConsoleViews } from '@/register/manifest/coreManifest'
 import i18n from '@/i18n/consoleI18n'
 import '@assets/styles/DaisyUi.css'
+import { showProductPresets } from '@/common/AppEnv.ts'
 
-if (import.meta.env.DEV) {
+if (import.meta.env.DEV && showProductPresets) {
   // 開発用は Product 側の登録入口が本体登録も含めて行う(src/main.ts と同じ方式)
   const { registerAllPrivate } = await import('@product/register/registerPrivate')
   registerAllPrivate()

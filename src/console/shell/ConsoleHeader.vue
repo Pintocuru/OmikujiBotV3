@@ -2,9 +2,11 @@
 <template>
   <header class="flex items-center justify-between p-2 bg-primary text-primary-content shadow-md z-40">
     <div class="flex items-center gap-4 min-w-0">
+      <!-- コンソールタイトル -->
       <h1 class="font-extrabold text-lg whitespace-nowrap">{{ t('console.title') }}</h1>
+      <!-- ナビゲーションメニュー -->
       <nav
-        :role="isDev ? undefined : 'tablist'"
+        :role="isDev && showProductPresets ? undefined : 'tablist'"
         :aria-label="t('console.header.navLabel')"
         class="flex items-center gap-1 min-w-0"
       >
@@ -69,18 +71,21 @@
       </nav>
     </div>
     <div class="flex items-center gap-2 shrink-0">
-      <ServerStatus />
+      <!-- サーバー状態 -->
+      <ServerStatus v-if="isDev" />
+
+      <!-- Language -->
       <label class="tooltip tooltip-left" :data-tip="t('console.header.language')">
         <span class="sr-only">{{ t('console.header.language') }}</span>
-        <select
-          class="select select-xs bg-primary text-primary-content border-primary-content/40 w-24"
-          :value="locale"
+        <button
+          type="button"
+          class="btn btn-xs bg-primary text-primary-content border-primary-content/60 gap-1"
           :aria-label="t('console.header.language')"
-          @change="onLocaleChange"
+          @click="onLocaleChange(locale === 'ja' ? 'en' : 'ja')"
         >
-          <option value="ja">日本語</option>
-          <option value="en">English</option>
-        </select>
+          <Languages class="size-3.5" />
+          {{ locale === 'ja' ? '日本語' : 'English' }}
+        </button>
       </label>
       <div class="tooltip tooltip-left" :data-tip="themeTitle">
         <button type="button" class="btn btn-sm btn-square" :aria-label="themeTitle" @click="toggleTheme">
@@ -95,7 +100,7 @@
   import { useI18n } from 'vue-i18n'
   import { computed } from 'vue'
   import { ChevronDown, Moon, Sun } from '@lucide/vue'
-  import { isDev } from '@/common/AppEnv'
+  import { isDev, showProductPresets } from '@/common/AppEnv'
   import { resolveLucideIcon } from '@/common/LucideIcon/useLucideIcon'
   import { useConsoleTheme } from '../composables/useConsoleTheme'
   import { useConsoleLocale, type ConsoleLocale } from '../composables/useConsoleLocale'
@@ -103,6 +108,7 @@
   import { consoleCategoryMap, getConsoleViewMeta, type ConsoleViewKey } from '../maps/ConsoleViewMap'
   import type { ConsoleViewCategory } from '../types'
   import ServerStatus from './ServerStatus.vue'
+  import { Languages } from '@lucide/vue'
 
   const props = defineProps<{ keys: ConsoleViewKey[]; current: ConsoleViewKey | undefined }>()
   const emit = defineEmits<{ select: [key: ConsoleViewKey] }>()
@@ -116,7 +122,7 @@
   )
   type TabGroup = { category?: ConsoleViewCategory; label: string; keys: ConsoleViewKey[] }
   const groups = computed<TabGroup[]>(() => {
-    if (!isDev) return [{ label: '', keys: visibleKeys.value }]
+    if (!(isDev && showProductPresets)) return [{ label: '', keys: visibleKeys.value }]
     return (Object.keys(consoleCategoryMap) as ConsoleViewCategory[])
       .map((category) => ({
         category,
@@ -130,7 +136,7 @@
     const meta = getConsoleViewMeta(key)
     return meta.labelKey ? t(meta.labelKey) : meta.label
   }
-  const onLocaleChange = (event: Event) => setLocale((event.target as HTMLSelectElement).value as ConsoleLocale)
+  const onLocaleChange = (value: string) => setLocale(value as ConsoleLocale)
   const selectAndClose = (key: ConsoleViewKey) => {
     emit('select', key)
     if (document.activeElement instanceof HTMLElement) document.activeElement.blur()
