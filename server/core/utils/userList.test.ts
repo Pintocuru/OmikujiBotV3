@@ -14,6 +14,8 @@ const record = (userId: string, tc: number): UserStatsEntry =>
     isSyoken: false,
     giftPrice: 0,
     lastVisit: 1,
+    platformBadges: [{ url: 'https://example.com/member.png', label: 'メンバー' }],
+    platformAccessLevel: 'member',
   }) as UserStatsEntry
 
 describe('buildUserList', () => {
@@ -28,7 +30,22 @@ describe('buildUserList', () => {
     expect(list.find((u) => u.userId === 'manual:1')).toMatchObject({ title: '常連', badges: [] })
   })
 
-  it('操作結果にないユーザーの称号は空文字、バッジは空配列', () => {
+  it('プラットフォーム由来バッジとアクセスレベルをコメントユーザーだけに合成する', () => {
+    const controls = new Map<string, UserStatsControlType>([
+      ['manual:1', { rev: 1, updatedAt: 1, isManual: true, userName: '手動さん' }],
+    ])
+    const list = buildUserList([record('u1', 5)], controls, new Map())
+    expect(list.find((u) => u.userId === 'u1')).toMatchObject({
+      platformBadges: [{ url: 'https://example.com/member.png', label: 'メンバー' }],
+      platformAccessLevel: 'member',
+    })
+    expect(list.find((u) => u.userId === 'manual:1')).toMatchObject({
+      platformBadges: [],
+      platformAccessLevel: 'basic',
+    })
+  })
+
+  it('操作結果にないユーザーの称号は空文字、アプリ付与バッジは空配列', () => {
     const [item] = buildUserList([record('u2', 1)], new Map(), new Map())
     expect(item).toMatchObject({ title: '', badges: [] })
   })
