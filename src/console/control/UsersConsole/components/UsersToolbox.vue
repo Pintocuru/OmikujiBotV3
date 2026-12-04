@@ -28,7 +28,6 @@
     </label>
 
     <span class="text-sm opacity-60">{{ usersMessages.toolbox.userCount(visibleCount, totalCount) }}</span>
-    <button type="button" class="btn btn-ghost btn-xs" @click="emit('editTeamSettings')">{{ usersMessages.toolbox.teamSettings }}</button>
   </div>
 </template>
 
@@ -39,7 +38,6 @@
   import { SCORE_STEPS } from '../scripts/usersConsole'
 
   defineProps<{ visibleCount: number; totalCount: number }>()
-  const emit = defineEmits<{ editTeamSettings: [] }>()
   const query = defineModel<string>('query', { required: true })
   const sortKey = defineModel<UserSortKey>('sortKey', { required: true })
   const scoreStep = defineModel<number>('scoreStep', { required: true })
