@@ -5,8 +5,6 @@ import { TEAM_COLOR_ORDER, UserListItemType } from '@/types/api'
 import { DaisyUIColorType } from '@/types/core'
 
 /** 各ユーザーの得点ボタン (−/+) で、1回に加減できる点の選択肢 */
-export const SCORE_STEPS = [1, 5, 10, 50, 100] as const
-
 const byName = (a: UserListItemType, b: UserListItemType) => a.userName.localeCompare(b.userName, 'ja')
 
 /**
@@ -17,8 +15,6 @@ const byName = (a: UserListItemType, b: UserListItemType) => a.userName.localeCo
 export function sortUsers(users: UserListItemType[], key: UserSortKey): UserListItemType[] {
   const compare = (a: UserListItemType, b: UserListItemType): number => {
     switch (key) {
-      case 'team':
-        return (a.team === null ? 999 : TEAM_COLOR_ORDER.indexOf(a.team)) - (b.team === null ? 999 : TEAM_COLOR_ORDER.indexOf(b.team)) || byName(a, b)
       case 'team':
         return (a.team === null ? 999 : TEAM_COLOR_ORDER.indexOf(a.team)) - (b.team === null ? 999 : TEAM_COLOR_ORDER.indexOf(b.team)) || byName(a, b)
       case 'score':
@@ -39,8 +35,7 @@ export function filterUsers(
 ): UserListItemType[] {
   const query = options.query.trim().toLowerCase()
   return users.filter((user) => {
-    if (options.team === 'none' && user.team !== null) return false
-    if (options.team !== 'all' && options.team !== 'none' && user.team !== options.team) return false
+    if (options.team !== 'all' && user.team !== options.team) return false
     return query === '' || user.userName.toLowerCase().includes(query) || user.userId.toLowerCase().includes(query)
   })
 }
@@ -60,8 +55,7 @@ export function pickTeams(count: TeamCountType): DaisyUIColorType[] {
 export function buildTeamTotals(
   users: UserListItemType[],
   teams: readonly DaisyUIColorType[],
-  _teamScores: TeamScoresType = {}
-): TeamTotal[] {
+  ): TeamTotal[] {
   const map = new Map<DaisyUIColorType, TeamTotal>()
   for (const team of teams) {
     map.set(team, { team, memberScore: 0, teamScore: 0, totalScore: 0, memberCount: 0 })
