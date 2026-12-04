@@ -156,6 +156,23 @@ export function useUsersConsole() {
       () => userStatsApi.resetUserStats(scope)
     )
 
+  /** 記録保存と得点リセットはサーバー側の1アクションで実行する */
+  const saveScoreRecord = async (title: string, description: string): Promise<boolean> => {
+    pending += 1
+    actionError.value = ''
+    let succeeded = false
+    try {
+      await userStatsApi.saveScoreRecord({ title, description })
+      succeeded = true
+    } catch (error) {
+      actionError.value = messageOf(error)
+    } finally {
+      pending -= 1
+    }
+    await refresh()
+    return succeeded
+  }
+
   /** コメント由来のユーザーを空にする (手動の操作結果と手動ユーザーは残る) */
   const resetCommentUsers = () =>
     mutate(
