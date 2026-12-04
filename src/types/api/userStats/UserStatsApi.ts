@@ -67,6 +67,12 @@ export const UserStatsUpdateResponseSchema = z.object({
 })
 export type UserStatsUpdateResponseType = z.infer<typeof UserStatsUpdateResponseSchema>
 
+/** 操作結果のリセット範囲 */
+export const UserStatsResetScopeSchema = z.enum(['score', 'management', 'awards', 'all'])
+export type UserStatsResetScopeType = z.infer<typeof UserStatsResetScopeSchema>
+
+export const UserStatsResetRequestSchema = z.object({ scope: UserStatsResetScopeSchema })
+
 /**
  * サーバが保持する、ユーザーごとの操作結果 (永続化される。合成ビューの UserStatsRecord とは違い保存形式)
  * rev: 最後に変更されたときのリビジョン (差分取得に使う)
