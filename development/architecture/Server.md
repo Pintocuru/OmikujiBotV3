@@ -19,17 +19,17 @@ Manager、Generator、Console などからの API リクエストを処理し、
 
 ## 標準 Handler
 
-| Handler | 役割 |
-| --- | --- |
-| `configHandler` | 設定ファイルの読み書き・移動・削除 |
-| `generatorHandler` | Generator 設定・パッケージの読み書き |
-| `omikujiHandler` | おみくじデータの保存 |
-| `gameStateHandler` | ゲームログ・ゲームステートの記録と取得 |
-| `userStatsHandler` | ユーザー統計・手動ユーザーの管理 |
-| `padHandler` | ポン出しの状態と操作 |
-| `gameConfigHandler` | ゲーム設定ファイルの読み書き |
-| `aiHandler` | AI 設定の保存と問い合わせ |
-| `teamSettingsHandler` | UsersConsole のチーム設定 API |
+| Handler             | 役割                                   |
+| ------------------- | -------------------------------------- |
+| `configHandler`     | 設定ファイルの読み書き・移動・削除     |
+| `generatorHandler`  | Generator 設定・パッケージの読み書き   |
+| `omikujiHandler`    | おみくじデータの保存                   |
+| `gameStateHandler`  | ゲームログ・ゲームステートの記録と取得 |
+| `userStatsHandler`  | ユーザー統計・手動ユーザーの管理       |
+| `padHandler`        | ポン出しの状態と操作                   |
+| `gameConfigHandler` | ゲーム設定ファイルの読み書き           |
+| `aiHandler`         | AI 設定の保存と問い合わせ              |
+| `teamSettingsHandler` | UsersConsole のチーム設定 API          |
 
 ## Product API の拡張
 
