@@ -3,7 +3,6 @@
 
 export * from './game'
 export * from './userStats'
-export * from './streamActivity'
 export * from './pad'
 export * from './gameConfig'
 export * from './ai'
