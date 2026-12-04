@@ -4,7 +4,7 @@
 対象: OmikujiBotV3 本体
 全体方針: `development/work/score-records-overview.md`
 作業ブランチ: `score-record-save`
-依存: 分割 3（score-record-save）がマージ済みであること（記録の保存形式と読み取り手段が定まっていること）。
+依存: 分割 3 の変更を含む `score-record-save` ブランチ上で継続実装。
 
 ## 目的
 
