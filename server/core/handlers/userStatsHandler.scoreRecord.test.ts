@@ -29,11 +29,21 @@ vi.mock('@server/core/services/fileSystemService', () => ({
 }))
 
 vi.mock('@server/core/services/userListService', () => ({
-  getCommentUsers: () => [{
-    userId: 'u1', userName: 'たろう', profileImage: 'https://example.com/user.png',
-    timestamp: 1, tc: 10, no: 0, isSyoken: false, giftPrice: 0, lastVisit: 1,
-    platformBadges: [], platformAccessLevel: 'basic',
-  }],
+  getCommentUsers: () => [
+    {
+      userId: 'u1',
+      userName: 'たろう',
+      profileImage: 'https://example.com/user.png',
+      timestamp: 1,
+      tc: 10,
+      no: 0,
+      isSyoken: false,
+      giftPrice: 0,
+      lastVisit: 1,
+      platformBadges: [],
+      platformAccessLevel: 'basic',
+    },
+  ],
   resetCommentUsers: () => undefined,
   seedCommentUsers: () => undefined,
 }))
@@ -54,14 +64,26 @@ vi.mock('@server/core/services/scoreRecordService', () => ({
       previous: { nextNumber: 1, records: [] },
     }
   },
-  rollbackScoreRecords: async () => { state.rollbackCount += 1 },
+  rollbackScoreRecords: async () => {
+    state.rollbackCount += 1
+  },
 }))
 
 const initialStats = {
   revision: 4,
   baseRevision: 0,
   users: {
-    u1: { rev: 4, updatedAt: 1, score: 45, team: 'primary', pinned: true, order: 2, tags: ['常連'], title: '常連さん', badges: [] },
+    u1: {
+      rev: 4,
+      updatedAt: 1,
+      score: 45,
+      team: 'primary',
+      pinned: true,
+      order: 2,
+      tags: ['常連'],
+      title: '常連さん',
+      badges: [],
+    },
     'manual:1': { rev: 4, updatedAt: 1, isManual: true, userName: '手動さん', team: null },
   },
 }
@@ -88,14 +110,23 @@ describe('userStatsHandler.saveScoreRecord', () => {
     expect(result.code).toBe(HTTP.OK)
     expect(result.data.record.users).toEqual([
       {
-        userId: 'u1', userName: 'たろう', profileImage: 'https://example.com/user.png',
-        score: 45, team: 'primary',
+        userId: 'u1',
+        userName: 'たろう',
+        profileImage: 'https://example.com/user.png',
+        score: 45,
+        team: 'primary',
       },
       { userId: 'manual:1', userName: '手動さん', profileImage: '', score: 0, team: null },
     ])
     expect(result.data.record.teamNames.primary).toBe('紅組')
     expect(state.savedUserStats.users.u1).toMatchObject({
-      team: 'primary', pinned: true, order: 2, tags: ['常連'], title: '常連さん', badges: [], rev: 5,
+      team: 'primary',
+      pinned: true,
+      order: 2,
+      tags: ['常連'],
+      title: '常連さん',
+      badges: [],
+      rev: 5,
     })
     expect(state.savedUserStats.users.u1).not.toHaveProperty('score')
   })

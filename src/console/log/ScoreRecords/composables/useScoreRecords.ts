@@ -19,9 +19,7 @@ export function useScoreRecords() {
   let timer: ReturnType<typeof setInterval> | undefined
   let requestId = 0
 
-  const selectedRecord = computed(
-    () => records.value.find((record) => record.number === selectedNumber.value) ?? null
-  )
+  const selectedRecord = computed(() => records.value.find((record) => record.number === selectedNumber.value) ?? null)
 
   const handleError = (error: unknown) => {
     if (error instanceof ConnectionError) {

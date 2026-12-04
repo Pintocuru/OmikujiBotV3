@@ -21,8 +21,14 @@ const input = {
   description: '概要',
   users: [{ userId: 'u1', userName: 'ユーザー', profileImage: '', score: 12, team: 'primary' as const }],
   teamNames: {
-    primary: '赤組', secondary: 'チーム2', accent: 'チーム7', neutral: 'チーム8',
-    info: 'チーム5', success: 'チーム4', warning: 'チーム3', error: 'チーム1',
+    primary: '赤組',
+    secondary: 'チーム2',
+    accent: 'チーム7',
+    neutral: 'チーム8',
+    info: 'チーム5',
+    success: 'チーム4',
+    warning: 'チーム3',
+    error: 'チーム1',
   },
 }
 

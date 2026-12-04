@@ -1,9 +1,6 @@
 // src/manager/services/scoreRecordApi.ts
 import { API_ACTION } from '@server/api/actions'
-import {
-  ScoreRecordListResponseSchema,
-  type ScoreRecordType,
-} from '@/types/api'
+import { ScoreRecordListResponseSchema, type ScoreRecordType } from '@/types/api'
 import { BaseApiClient } from './baseApiClient'
 
 /** 得点・チームの記録帳 API */

@@ -1,3 +1,4 @@
+// src/types/api/scoreRecords/ScoreRecordApi.ts
 import { z } from 'zod'
 import { daisyUIColor } from '@/types/core/DaisyUiTheme'
 

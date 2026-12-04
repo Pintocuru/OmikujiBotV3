@@ -1,3 +1,4 @@
+<!-- src/console/control/UsersConsole/components/ScoreRecordDialog.vue -->
 <!-- 記録タイトル・概要を入力して、記録保存と得点リセットを実行する -->
 <template>
   <dialog ref="dialogRef" class="modal">

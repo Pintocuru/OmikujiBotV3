@@ -1,10 +1,6 @@
 // src/manager/services/teamSettingsApi.ts
 import { API_ACTION } from '@server/api/actions'
-import {
-  TeamSettingsResponseSchema,
-  TeamSettingsResponseType,
-  TeamSettingsType,
-} from '@/types/api'
+import { TeamSettingsResponseSchema, TeamSettingsResponseType, TeamSettingsType } from '@/types/api'
 import { BaseApiClient } from './baseApiClient'
 
 class TeamSettingsApiService extends BaseApiClient {
