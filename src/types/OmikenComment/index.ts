@@ -1,6 +1,7 @@
 // src/types/OmikenComment/index.ts
 import { z } from 'zod'
 import { idSchema } from '@/types/core/BaseSchema'
+import { CommentBadgeSchema } from '@/types/core/CommentBadge'
 import { AccessConditionValueSchema, GiftKindValueSchema, type AccessConditionType } from '@/types/engine'
 
 /**
@@ -39,6 +40,7 @@ export type CommentMetaType = z.infer<typeof CommentMetaSchema>
 export const OmikenCommentSchema = UserNameSchema.extend({
   id: idSchema,
   accessLevel: UserAccessLevelSchema,
+  platformBadges: z.array(CommentBadgeSchema).default([]), // プラットフォーム由来バッジ（アプリ付与とは別）
   giftPrice: z.number().nullable().default(null), // 金額(円に概算)。ギフトでなければ null、無料・メンバー/サブスクは 0
   giftKind: GiftKindValueSchema.nullable().default(null), // ギフトの種類。ギフトでなければ null
   giftCount: z.number().default(0), // ギフトの個数。ギフトでなければ 0
