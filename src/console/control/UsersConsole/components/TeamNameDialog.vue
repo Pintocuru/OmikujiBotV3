@@ -9,9 +9,9 @@
       <section class="mb-4">
         <label class="mb-2 flex items-center justify-between text-sm font-semibold">
           <span>{{ usersMessages.toolbox.team }}</span>
-          <span>{{ teamCount === 0 ? usersMessages.toolbox.teamNone : teamCount }}</span>
+          <span>{{ draftTeamCount === 0 ? usersMessages.toolbox.teamNone : draftTeamCount }}</span>
         </label>
-        <input type="range" class="range range-sm" min="0" max="8" step="1" v-model.number="teamCount" />
+        <input type="range" class="range range-sm" min="0" max="8" step="1" v-model.number="draftTeamCount" />
         <div class="mt-1 flex justify-between px-1 text-xs opacity-60">
           <span>{{ usersMessages.toolbox.teamNone }}</span>
           <span v-for="n in 8" :key="n">{{ n }}</span>
@@ -52,9 +52,10 @@
   import { onEnter } from '@/console/common/scripts/imeEnter'
   import { TEAM_STYLE } from '../scripts/usersConsole'
 
-  const props = defineProps<{ teams: readonly DaisyUIColorType[]; teamLabel: (team: DaisyUIColorType) => string }>()
+  const props = defineProps<{ teams: readonly DaisyUIColorType[]; teamLabel: (team: DaisyUIColorType) => string; teamCount: TeamCountType }>()
+  const draftTeamCount = ref<TeamCountType>(props.teamCount)
   const teamCount = defineModel<TeamCountType>('teamCount', { required: true })
-  const emit = defineEmits<{ save: [names: Partial<Record<DaisyUIColorType, string>>] }>()
+  const emit = defineEmits<{ save: [settings: { teamCount: TeamCountType; names: Partial<Record<DaisyUIColorType, string>> }] }>()
 
   const dialogRef = ref<HTMLDialogElement>()
   const draft = ref<Partial<Record<DaisyUIColorType, string>>>({})
@@ -66,6 +67,7 @@
     draft.value = Object.fromEntries(props.teams.map((team) => [team, '']))
   }
   const open = () => {
+    draftTeamCount.value = props.teamCount
     loadDraft()
     dialogRef.value?.showModal()
   }
@@ -76,7 +78,7 @@
       const value = (draft.value[team] ?? '').trim()
       names[team] = value === defaultTeamName(team) ? '' : value
     }
-    emit('save', names)
+    emit('save', { teamCount: draftTeamCount.value, names })
     close()
   }
 
