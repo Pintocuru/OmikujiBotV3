@@ -1,0 +1,57 @@
+// server/core/services/scoreRecordService.test.ts
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+
+const state = vi.hoisted(() => ({ files: new Map<string, unknown>() }))
+
+vi.mock('@server/core/services/fileSystemService', () => ({
+  loadFile: async (_root: string | null, name: string) => {
+    if (!state.files.has(name)) throw Object.assign(new Error('not found'), { code: 'ENOENT' })
+    return state.files.get(name)
+  },
+  saveFile: async (_root: string | null, name: string, value: string) => {
+    state.files.set(name, JSON.parse(value))
+  },
+}))
+
+const { appendScoreRecord, rollbackScoreRecords } = await import('./scoreRecordService')
+
+const input = {
+  recordedAt: '2026-12-04T10:00:00.000Z',
+  title: 'テスト記録',
+  description: '概要',
+  users: [{ userId: 'u1', userName: 'ユーザー', profileImage: '', score: 12, team: 'primary' as const }],
+  teamNames: {
+    primary: '赤組', secondary: 'チーム2', accent: 'チーム7', neutral: 'チーム8',
+    info: 'チーム5', success: 'チーム4', warning: 'チーム3', error: 'チーム1',
+  },
+}
+
+describe('scoreRecordService', () => {
+  beforeEach(() => state.files.clear())
+
+  it('通し番号を保存し、連続記録で増やす', async () => {
+    const first = await appendScoreRecord(input)
+    const second = await appendScoreRecord(input)
+
+    expect(first.record.number).toBe(1)
+    expect(second.record.number).toBe(2)
+    expect(state.files.get('score-records.json')).toMatchObject({
+      nextNumber: 3,
+      records: [{ number: 1 }, { number: 2 }],
+    })
+  })
+
+  it('ロールバック後は未確定の番号を消費しない', async () => {
+    const saved = await appendScoreRecord(input)
+    await rollbackScoreRecords(saved.previous)
+
+    const next = await appendScoreRecord(input)
+    expect(next.record.number).toBe(1)
+  })
+
+  it('記録帳が壊れている場合は空で上書きせず失敗する', async () => {
+    state.files.set('score-records.json', { invalid: true })
+    await expect(appendScoreRecord(input)).rejects.toThrow()
+    expect(state.files.get('score-records.json')).toEqual({ invalid: true })
+  })
+})
