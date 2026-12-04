@@ -8,9 +8,9 @@
     <table class="table table-sm">
       <thead><tr>
         <th class="w-10" />
-        <th><button type="button" class="inline-flex items-center gap-1" @click="emit('sort', 'name')">{{ usersMessages.table.user }}<ArrowUpDown class="h-3.5 w-3.5" :class="{ 'text-primary': sortKey === 'name' }" /></button></th>
-        <th v-if="teams.length > 0"><button type="button" class="inline-flex items-center gap-1" @click="emit('sort', 'team')">{{ usersMessages.table.team }}<ArrowUpDown class="h-3.5 w-3.5" :class="{ 'text-primary': sortKey === 'team' }" /></button></th>
-        <th class="text-right"><button type="button" class="inline-flex items-center gap-1" @click="emit('sort', 'score')">{{ usersMessages.table.score }}<ArrowUpDown class="h-3.5 w-3.5" :class="{ 'text-primary': sortKey === 'score' }" /></button></th>
+        <th><button type="button" class="inline-flex items-center gap-1" @click="emit('sort', 'name')">{{ usersMessages.table.user }}<component :is="sortIcon('name')" class="h-3.5 w-3.5" :class="{ 'text-primary': sortKey === 'name' }" /></button></th>
+        <th v-if="teams.length > 0"><button type="button" class="inline-flex items-center gap-1" @click="emit('sort', 'team')">{{ usersMessages.table.team }}<component :is="sortIcon('team')" class="h-3.5 w-3.5" :class="{ 'text-primary': sortKey === 'team' }" /></button></th>
+        <th class="text-right"><button type="button" class="inline-flex items-center gap-1" @click="emit('sort', 'score')">{{ usersMessages.table.score }}<component :is="sortIcon('score')" class="h-3.5 w-3.5" :class="{ 'text-primary': sortKey === 'score' }" /></button></th>
         <th class="w-10" />
       </tr></thead>
       <tbody>
@@ -49,13 +49,13 @@
   import type { UserListItemType } from '@/types/api'
   import type { DaisyUIColorType } from '@/types/core'
   import type { UserAccessLevelType } from '@/types/OmikenComment'
-  import type { UserSortKey } from '@/console/types'
+  import type { UserSortDirection, UserSortKey } from '@/console/types'
   import { dialog } from '@/common/Dialog/dialogState'
   import { formatNumber } from '@/console/common/scripts/formatters'
   import { usersMessages } from '../maps/UsersMessageMap'
   import { TEAM_STYLE } from '../scripts/usersConsole'
-  import { ArrowUpDown, Pencil, X } from '@lucide/vue'
-  const props = defineProps<{ users: UserListItemType[]; teams: readonly DaisyUIColorType[]; teamLabel: (team: DaisyUIColorType) => string; sortKey: UserSortKey; totalCount: number }>()
+  import { ArrowDown, ArrowUp, Pencil, X } from '@lucide/vue'
+  const props = defineProps<{ users: UserListItemType[]; teams: readonly DaisyUIColorType[]; teamLabel: (team: DaisyUIColorType) => string; sortKey: UserSortKey; sortDirection: UserSortDirection; totalCount: number }>()
   const query = defineModel<string>('query', { required: true })
   const emit = defineEmits<{
     sort: [key: UserSortKey]
@@ -66,6 +66,7 @@
     remove: [userId: string]
     edit: [userId: string]
   }>()
+  const sortIcon = (key: UserSortKey) => props.sortKey !== key ? ArrowUpDown : props.sortDirection === 'asc' ? ArrowUp : ArrowDown
   const platformAccessLabel = (level: UserAccessLevelType): string | null => {
     switch (level) {
       case 'owner': return usersMessages.table.owner
