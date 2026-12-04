@@ -117,6 +117,9 @@ const ERROR_MESSAGES: Record<ApiActionName, string> = {
   'load-team-settings': 'チーム設定の読み込みに失敗しました',
   'save-team-settings': 'チーム設定の保存に失敗しました',
   'save-score-record': '得点・チームの記録に失敗しました',
+  'update-score-record': '記録の修正に失敗しました',
+  'delete-score-record': '記録の削除に失敗しました',
+  'update-team-scores': 'チームの得点の更新に失敗しました',
 }
 
 /**

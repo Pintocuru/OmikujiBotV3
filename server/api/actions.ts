@@ -48,6 +48,9 @@ export const API_ACTION = {
   askAi: { method: 'POST', action: 'ask-ai' },
   saveTeamSettings: { method: 'POST', action: 'save-team-settings' },
   saveScoreRecord: { method: 'POST', action: 'save-score-record' },
+  updateScoreRecord: { method: 'POST', action: 'update-score-record' },
+  deleteScoreRecord: { method: 'POST', action: 'delete-score-record' },
+  updateTeamScores: { method: 'POST', action: 'update-team-scores' },
 } as const
 
 /**

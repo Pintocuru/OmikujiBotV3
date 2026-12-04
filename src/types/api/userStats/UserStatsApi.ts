@@ -45,19 +45,22 @@ export type _PatchMatchesControlFields = Assert<
  * 1ユーザーぶんの更新
  * - set: 指定したフィールドを上書き (tags / badges は配列ごと置き換え)
  * - addScore: score に加算 (複数の操作元から同時に加点しても、取りこぼさない)
+ * - removeBadges: badges から削除 (url + label が一致するもの)
  * - addBadges: badges に追加 (url + label の和集合)
- * 指定された操作は set → addScore → addBadges の順に適用する
+ * 指定された操作は set → addScore → removeBadges → addBadges の順に適用する
+ * (画面でバッジを編集するときは、置き換え (set) ではなく追加・削除の差分を送る。Generator が同時に付与したバッジを消さないため)
  */
 export const UserStatsUpdateSchema = z
   .object({
     userId: z.string().min(1),
     set: UserStatsPatchSchema.optional(),
     addScore: z.number().finite().optional(),
+    removeBadges: z.array(CommentBadgeSchema).optional(),
     addBadges: z.array(CommentBadgeSchema).optional(),
   })
   .refine(
-    (u) => u.set !== undefined || u.addScore !== undefined || u.addBadges !== undefined,
-    'set / addScore / addBadges のいずれかが必要です'
+    (u) => u.set !== undefined || u.addScore !== undefined || u.removeBadges !== undefined || u.addBadges !== undefined,
+    'set / addScore / removeBadges / addBadges のいずれかが必要です'
   )
 export type UserStatsUpdateType = z.infer<typeof UserStatsUpdateSchema>
 
@@ -75,7 +78,38 @@ export const UserStatsUpdateResponseSchema = z.object({
 })
 export type UserStatsUpdateResponseType = z.infer<typeof UserStatsUpdateResponseSchema>
 
-/** 操作結果のリセット範囲 */
+/**
+ * チーム自体の得点 (ユーザーに依らない)。チーム色ごとの値で、0 のチームは持たなくてよい
+ * メンバーの得点とは別に保存し、チームの合計は「メンバーの合計 + チーム得点」で表示する
+ */
+export const TeamScoresSchema = z.partialRecord(z.enum(daisyUIColor), z.number().finite())
+export type TeamScoresType = z.infer<typeof TeamScoresSchema>
+
+/**
+ * update-team-scores: リクエスト / レスポンス
+ * - set: チーム得点を上書き / addScore: 加算 (マイナスで減算)。set → addScore の順に適用する
+ */
+export const TeamScoreUpdateSchema = z
+  .object({
+    team: z.enum(daisyUIColor),
+    set: z.number().finite().optional(),
+    addScore: z.number().finite().optional(),
+  })
+  .refine((u) => u.set !== undefined || u.addScore !== undefined, 'set / addScore のいずれかが必要です')
+export type TeamScoreUpdateType = z.infer<typeof TeamScoreUpdateSchema>
+
+export const TeamScoresUpdateRequestSchema = z.object({
+  updates: z.array(TeamScoreUpdateSchema).min(1).max(daisyUIColor.length),
+})
+export type TeamScoresUpdateRequestType = z.infer<typeof TeamScoresUpdateRequestSchema>
+
+export const TeamScoresUpdateResponseSchema = z.object({
+  revision: z.number(),
+  teamScores: TeamScoresSchema,
+})
+export type TeamScoresUpdateResponseType = z.infer<typeof TeamScoresUpdateResponseSchema>
+
+/** 操作結果のリセット範囲 (score / all はチーム得点も 0 に戻す) */
 export const UserStatsResetScopeSchema = z.enum(['score', 'management', 'awards', 'all'])
 export type UserStatsResetScopeType = z.infer<typeof UserStatsResetScopeSchema>
 

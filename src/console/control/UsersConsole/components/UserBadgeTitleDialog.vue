@@ -1,11 +1,25 @@
 <!-- src/console/control/UsersConsole/components/UserBadgeTitleDialog.vue -->
-<!-- ユーザーごとのアプリ付与バッジ・称号を編集する -->
+<!-- ユーザーごとの二つ名 (title)・アプリ付与バッジを編集する。変更した分だけを差分で保存する -->
 <template>
   <dialog ref="dialogRef" class="modal">
     <div class="modal-box max-w-lg">
       <h3 class="text-lg font-bold">{{ usersMessages.editor.title(user?.userName ?? '') }}</h3>
 
       <section class="mt-4">
+        <label class="form-control">
+          <span class="label-text mb-1 text-sm font-semibold">{{ usersMessages.editor.titleLabel }}</span>
+          <input
+            v-model="draftTitle"
+            type="text"
+            class="input input-bordered input-sm w-full"
+            :maxlength="usersMessages.editor.titleMaxLength"
+            :placeholder="usersMessages.editor.titlePlaceholder"
+            @keydown.enter="onEnter($event, save)"
+          />
+        </label>
+      </section>
+
+      <section class="mt-5">
         <h4 class="mb-2 text-sm font-semibold">{{ usersMessages.editor.badges }}</h4>
         <ul v-if="draftBadges.length > 0" class="mb-3 flex flex-wrap gap-3">
           <li
@@ -45,7 +59,7 @@
               type="text"
               class="input input-bordered input-sm min-w-0 grow"
               :placeholder="usersMessages.editor.badgeLabel"
-              @keydown.enter.prevent="addBadge"
+              @keydown.enter="onEnter($event, addBadge)"
             />
             <button class="btn btn-primary btn-sm" :disabled="!pendingImage || !badgeLabel.trim()" @click="addBadge">
               {{ usersMessages.editor.addBadge }}
@@ -53,19 +67,6 @@
           </div>
           <p class="text-xs opacity-60">{{ usersMessages.editor.imageHint }}</p>
         </div>
-      </section>
-
-      <section class="mt-5">
-        <label class="form-control">
-          <span class="label-text mb-1 text-sm font-semibold">{{ usersMessages.editor.titleLabel }}</span>
-          <input
-            v-model="draftTitle"
-            type="text"
-            class="input input-bordered input-sm w-full"
-            :placeholder="usersMessages.editor.titlePlaceholder"
-            @keydown.enter="save"
-          />
-        </label>
       </section>
 
       <div class="modal-action">
@@ -81,12 +82,15 @@
   import { ref } from 'vue'
   import type { UserListItemType } from '@/types/api'
   import { X } from '@lucide/vue'
+  import { onEnter } from '@/console/common/scripts/imeEnter'
   import { usersMessages } from '../maps/UsersMessageMap'
+  import { diffBadges, type BadgeDiff } from '../scripts/badgeDiff'
   import { MAX_BADGE_IMAGE_EDGE, validateBadgeImageFile } from '../scripts/badgeImage'
 
   const props = defineProps<{ user: UserListItemType | null }>()
+  // 変更した分だけを渡す (title は変えたときだけ、バッジは追加・削除の差分)
   const emit = defineEmits<{
-    save: [userId: string, values: { badges: UserListItemType['badges']; title: string }]
+    save: [userId: string, changes: { title?: string; badges: BadgeDiff }]
   }>()
 
   const dialogRef = ref<HTMLDialogElement>()
@@ -178,9 +182,10 @@
 
   const save = () => {
     if (!props.user) return
+    const title = draftTitle.value.trim()
     emit('save', props.user.userId, {
-      badges: draftBadges.value.map((badge) => ({ ...badge })),
-      title: draftTitle.value.trim(),
+      ...(title !== props.user.title ? { title } : {}),
+      badges: diffBadges(props.user.badges, draftBadges.value),
     })
     close()
   }

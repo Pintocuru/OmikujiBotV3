@@ -6,20 +6,41 @@
     </aside>
 
     <section class="flex min-w-0 flex-col gap-3">
-      <p v-if="status === 'loading'" class="py-8 text-center opacity-60">読み込み中...</p>
-      <p v-else-if="records.length === 0" class="py-8 text-center opacity-60">まだ得点・チームの記録がありません</p>
-      <p v-else-if="!selectedRecord" class="py-8 text-center opacity-60">左の一覧から記録を選択してください</p>
+      <p v-if="status === 'loading'" class="py-8 text-center opacity-60">{{ scoreRecordsMessages.body.loading }}</p>
+      <p v-else-if="records.length === 0" class="py-8 text-center opacity-60">
+        {{ scoreRecordsMessages.body.noRecords }}
+      </p>
+      <p v-else-if="!selectedRecord" class="py-8 text-center opacity-60">
+        {{ scoreRecordsMessages.body.selectRecord }}
+      </p>
       <template v-else>
         <header class="flex flex-col gap-1">
-          <h2 class="text-lg font-bold">
-            第{{ selectedRecord.number }}回：{{ selectedRecord.title || '（タイトルなし）' }}
-          </h2>
+          <div class="flex items-start justify-between gap-2">
+            <h2 class="text-lg font-bold">
+              {{ scoreRecordsMessages.record.heading(selectedRecord.number, selectedRecord.title) }}
+            </h2>
+            <!-- 記録の修正 (タイトル・概要) / 削除 -->
+            <div class="flex shrink-0 gap-1">
+              <button
+                class="btn btn-ghost btn-xs gap-1"
+                :title="scoreRecordsMessages.record.editTitle"
+                @click="emit('edit', selectedRecord)"
+              >
+                <Pencil class="h-3 w-3" />
+                {{ scoreRecordsMessages.record.edit }}
+              </button>
+              <button class="btn btn-ghost btn-xs gap-1 text-error" @click="emit('remove', selectedRecord)">
+                <Trash2 class="h-3 w-3" />
+                {{ scoreRecordsMessages.record.remove }}
+              </button>
+            </div>
+          </div>
           <p class="text-xs opacity-60">{{ formatDateTime(Date.parse(selectedRecord.recordedAt)) }}</p>
           <p v-if="selectedRecord.description" class="whitespace-pre-wrap text-sm">{{ selectedRecord.description }}</p>
         </header>
 
         <section class="flex flex-col gap-2">
-          <h3 class="font-semibold">チーム合計</h3>
+          <h3 class="font-semibold">{{ scoreRecordsMessages.body.teamTotals }}</h3>
           <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
             <div
               v-for="team in teamTotals"
@@ -27,23 +48,34 @@
               class="flex items-center justify-between gap-3 rounded-box bg-base-200 px-3 py-2"
             >
               <span class="min-w-0 truncate">{{ team.name }}</span>
-              <strong class="shrink-0 font-mono">{{ formatNumber(team.score) }} 点</strong>
+              <span class="flex shrink-0 flex-col items-end leading-tight">
+                <strong class="font-mono">{{ scoreRecordsMessages.body.points(formatNumber(team.score)) }}</strong>
+                <span v-if="team.teamScore !== 0" class="text-xs opacity-60">
+                  {{
+                    scoreRecordsMessages.body.breakdown(formatNumber(team.memberScore), formatNumber(team.teamScore))
+                  }}
+                </span>
+              </span>
             </div>
           </div>
           <p v-if="unassignedScore !== null" class="text-sm opacity-70">
-            チーム未所属：{{ formatNumber(unassignedScore) }} 点
+            {{ scoreRecordsMessages.body.unassigned(formatNumber(unassignedScore)) }}
           </p>
         </section>
 
         <section class="flex flex-col gap-2">
-          <h3 class="font-semibold">ユーザー別（{{ selectedRecord.users.length }}人）</h3>
-          <div class="overflow-x-auto">
+          <h3 class="font-semibold">{{ scoreRecordsMessages.body.usersTitle(selectedRecord.users.length) }}</h3>
+          <p class="text-xs opacity-60">{{ scoreRecordsMessages.body.usersNote }}</p>
+          <p v-if="selectedRecord.users.length === 0" class="py-2 text-sm opacity-60">
+            {{ scoreRecordsMessages.body.noUsers }}
+          </p>
+          <div v-else class="overflow-x-auto">
             <table class="table table-zebra table-sm">
               <thead>
                 <tr>
-                  <th>ユーザー</th>
-                  <th>チーム</th>
-                  <th class="text-right">得点</th>
+                  <th>{{ scoreRecordsMessages.body.columnUser }}</th>
+                  <th>{{ scoreRecordsMessages.body.columnTeam }}</th>
+                  <th class="text-right">{{ scoreRecordsMessages.body.columnScore }}</th>
                 </tr>
               </thead>
               <tbody>
@@ -54,7 +86,7 @@
                       <span>{{ user.userName || user.userId }}</span>
                     </div>
                   </td>
-                  <td>{{ user.team ? selectedRecord.teamNames[user.team] : '未所属' }}</td>
+                  <td>{{ user.team ? selectedRecord.teamNames[user.team] : scoreRecordsMessages.body.noTeam }}</td>
                   <td class="text-right font-mono">{{ formatNumber(user.score) }}</td>
                 </tr>
               </tbody>
@@ -73,6 +105,8 @@
   import { daisyUIColor } from '@/types/core/DaisyUiTheme'
   import { formatDateTime, formatNumber } from '@/console/common/scripts/formatters'
   import UserIcon from '@/console/common/components/UserIcon.vue'
+  import { Pencil, Trash2 } from '@lucide/vue'
+  import { scoreRecordsMessages } from '../maps/ScoreRecordsMessageMap'
   import ScoreRecordList from './ScoreRecordList.vue'
 
   const props = defineProps<{
@@ -84,21 +118,30 @@
 
   const emit = defineEmits<{
     select: [number: number]
+    edit: [record: ScoreRecordType]
+    remove: [record: ScoreRecordType]
   }>()
 
+  // チーム合計 = メンバーの得点の合計 + チーム自体の得点 (古い記録には、チーム自体の得点がない)
+  // メンバーもチーム得点もないチームは出さない
   const teamTotals = computed(() => {
-    if (!props.selectedRecord) return []
+    const record = props.selectedRecord
+    if (!record) return []
     return daisyUIColor
       .map((color) => {
-        const users = props.selectedRecord!.users.filter((user) => user.team === color)
+        const users = record.users.filter((user) => user.team === color)
+        const memberScore = users.reduce((sum, user) => sum + user.score, 0)
+        const teamScore = record.teamScores[color] ?? 0
         return {
           color,
-          name: props.selectedRecord!.teamNames[color],
-          score: users.reduce((sum, user) => sum + user.score, 0),
+          name: record.teamNames[color],
+          memberScore,
+          teamScore,
+          score: memberScore + teamScore,
           count: users.length,
         }
       })
-      .filter((team) => team.count > 0)
+      .filter((team) => team.count > 0 || team.teamScore !== 0)
       .sort((a, b) => b.score - a.score)
   })
 

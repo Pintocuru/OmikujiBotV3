@@ -85,7 +85,10 @@ const initialStats = {
       badges: [],
     },
     'manual:1': { rev: 4, updatedAt: 1, isManual: true, userName: '手動さん', team: null },
+    // 名簿にいない (「ユーザーを空にする」のあと) が、得点がある人
+    gone: { rev: 4, updatedAt: 1, score: 8, team: 'info' },
   },
+  teamScores: { primary: 12, info: 0 },
 }
 
 describe('userStatsHandler.saveScoreRecord', () => {
@@ -116,8 +119,10 @@ describe('userStatsHandler.saveScoreRecord', () => {
         score: 45,
         team: 'primary',
       },
-      { userId: 'manual:1', userName: '手動さん', profileImage: '', score: 0, team: null },
+      // 得点もチームもない手動ユーザーは記録しない。名簿にいない人は、得点があれば記録する
+      { userId: 'gone', userName: '', profileImage: '', score: 8, team: 'info' },
     ])
+    expect(result.data.record.teamScores).toEqual({ primary: 12 })
     expect(result.data.record.teamNames.primary).toBe('紅組')
     expect(state.savedUserStats.users.u1).toMatchObject({
       team: 'primary',
@@ -129,6 +134,8 @@ describe('userStatsHandler.saveScoreRecord', () => {
       rev: 5,
     })
     expect(state.savedUserStats.users.u1).not.toHaveProperty('score')
+    expect(state.savedUserStats.users.gone).not.toHaveProperty('score')
+    expect(state.savedUserStats.teamScores).toEqual({}) // チーム自体の得点もリセットされる
   })
 
   it('記録保存に失敗した場合は UserStats を保存・リセットしない', async () => {

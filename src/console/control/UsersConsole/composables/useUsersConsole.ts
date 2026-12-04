@@ -2,8 +2,9 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { userStatsApi } from '@/manager/services/userStatsApi'
 import { ConnectionError } from '@/manager/services/baseApiClient'
-import type { UserListItemType, UserStatsResetScopeType, UserStatsUpdateType } from '@/types/api'
+import type { TeamScoresType, UserListItemType, UserStatsResetScopeType, UserStatsUpdateType } from '@/types/api'
 import type { DaisyUIColorType } from '@/types/core'
+import { applyBadgeDiff, type BadgeDiff } from '../scripts/badgeDiff'
 import { buildTeamScoreUpdates, chunkUpdates } from '../scripts/usersConsole'
 import { ConsoleStatus } from '@/console/types'
 
@@ -16,6 +17,7 @@ const REFRESH_INTERVAL_MS = 3000
  */
 export function useUsersConsole() {
   const users = ref<UserListItemType[]>([])
+  const teamScores = ref<TeamScoresType>({}) // チーム自体の得点 (ユーザーに依らない)
   const status = ref<ConsoleStatus>('loading')
   const errorMessage = ref('') // 読み込みの失敗
   const actionError = ref('') // 操作の失敗 (画面は残したまま、メッセージだけ出す)
@@ -33,6 +35,7 @@ export function useUsersConsole() {
       const response = await userStatsApi.loadUsers()
       if (pending > 0) return // 取得中に操作が始まっていたら、古い内容で上書きしない
       users.value = response.users
+      teamScores.value = response.teamScores
       status.value = 'online'
       errorMessage.value = ''
       lastLoadedAt.value = Date.now()
@@ -79,8 +82,17 @@ export function useUsersConsole() {
       () => sendUpdates([{ userId, addScore: delta }])
     )
 
-  /** 指定チームの現在の所属メンバー全員に得点を加算 (マイナスで減算) */
+  /** チーム自体に得点を加算 (マイナスで減算)。メンバーの得点とは別に持ち、チームの合計は「メンバーの合計 + チーム得点」 */
   const addTeamScore = (team: DaisyUIColorType, delta: number) => {
+    if (!Number.isFinite(delta) || delta === 0) return
+    return mutate(
+      () => (teamScores.value = { ...teamScores.value, [team]: (teamScores.value[team] ?? 0) + delta }),
+      () => userStatsApi.updateTeamScores([{ team, addScore: delta }])
+    )
+  }
+
+  /** 指定チームの現在の所属メンバー全員に得点を加算 (マイナスで減算) */
+  const addTeamMemberScore = (team: DaisyUIColorType, delta: number) => {
     const updates = buildTeamScoreUpdates(users.value, team, delta)
     if (updates.length === 0) return
 
@@ -114,12 +126,32 @@ export function useUsersConsole() {
       () => sendUpdates([{ userId, set: { pinned } }])
     )
 
-  /** アプリ付与バッジと称号を、編集後の値で置き換える */
-  const setUserBadgeTitle = (userId: string, values: Pick<UserListItemType, 'badges' | 'title'>) =>
-    mutate(
-      () => patchUser(userId, { badges: values.badges, title: values.title }),
-      () => sendUpdates([{ userId, set: { badges: values.badges, title: values.title } }])
+  /**
+   * 二つ名 (title) とアプリ付与バッジを変更する。バッジは置き換えず、追加・削除の差分だけを送る
+   * (編集中に Generator が付与したバッジを消さないため。title は変えたときだけ送る)
+   */
+  const updateUserAwards = (userId: string, changes: { title?: string; badges: BadgeDiff }) => {
+    const { title, badges } = changes
+    const update: UserStatsUpdateType = {
+      userId,
+      ...(title !== undefined ? { set: { title } } : {}),
+      ...(badges.removed.length ? { removeBadges: badges.removed } : {}),
+      ...(badges.added.length ? { addBadges: badges.added } : {}),
+    }
+    if (!update.set && !update.removeBadges && !update.addBadges) return
+
+    return mutate(
+      () => {
+        const user = find(userId)
+        if (!user) return
+        patchUser(userId, {
+          ...(title !== undefined ? { title } : {}),
+          badges: applyBadgeDiff(user.badges, badges),
+        })
+      },
+      () => sendUpdates([update])
     )
+  }
 
   const addManualUser = (userName: string) =>
     mutate(
@@ -133,10 +165,11 @@ export function useUsersConsole() {
       () => userStatsApi.removeManualUser(userId)
     )
 
-  /** 操作結果を指定範囲でリセットする */
+  /** 操作結果を指定範囲でリセットする (得点のリセットでは、チーム自体の得点も 0 に戻る) */
   const resetUserStats = (scope: UserStatsResetScopeType) =>
     mutate(
       () => {
+        if (scope === 'score' || scope === 'all') teamScores.value = {}
         users.value = users.value.map((user) => {
           const next = { ...user }
           if (scope === 'score' || scope === 'all') next.score = 0
@@ -190,6 +223,7 @@ export function useUsersConsole() {
 
   return {
     users,
+    teamScores,
     status,
     errorMessage,
     actionError,
@@ -198,10 +232,11 @@ export function useUsersConsole() {
     refresh,
     addScore,
     addTeamScore,
+    addTeamMemberScore,
     setScore,
     setTeam,
     setPinned,
-    setUserBadgeTitle,
+    updateUserAwards,
     resetUserStats,
     saveScoreRecord,
     addManualUser,

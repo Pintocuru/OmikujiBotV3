@@ -42,8 +42,14 @@ describe('teamSettingsHandler', () => {
     expect(loaded.data).toEqual(settings)
   })
 
+  it('チーム数 1 (1チームだけ使う) も保存できる', async () => {
+    const saved = await saveTeamSettings({ teamCount: 1, teamNames: {} })
+    expect(saved.code).toBe(HTTP.OK)
+    expect(state.settings).toEqual({ teamCount: 1, teamNames: {} })
+  })
+
   it('不正なチーム数やチーム色を拒否する', async () => {
-    expect((await saveTeamSettings({ teamCount: 1, teamNames: {} })).code).toBe(HTTP.BAD_REQUEST)
+    expect((await saveTeamSettings({ teamCount: 9, teamNames: {} })).code).toBe(HTTP.BAD_REQUEST)
     expect((await saveTeamSettings({ teamCount: 4, teamNames: { red: '赤組' } })).code).toBe(HTTP.BAD_REQUEST)
     expect(state.settings).toBeNull()
   })

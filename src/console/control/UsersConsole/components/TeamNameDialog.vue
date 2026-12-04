@@ -15,7 +15,7 @@
             class="input input-sm input-bordered grow"
             :maxlength="usersMessages.teamNameDialog.maxLength"
             :placeholder="defaultTeamName(team)"
-            @keydown.enter="save"
+            @keydown.enter="onEnter($event, save)"
           />
         </li>
       </ul>
@@ -37,7 +37,9 @@
   import { ref } from 'vue'
   import type { DaisyUIColorType } from '@/types/core'
   import { usersMessages } from '../maps/UsersMessageMap'
-  import { defaultTeamName, TEAM_STYLE } from '../scripts/usersConsole'
+  import { defaultTeamName } from '@/types/api'
+  import { onEnter } from '@/console/common/scripts/imeEnter'
+  import { TEAM_STYLE } from '../scripts/usersConsole'
 
   const props = defineProps<{
     teams: readonly DaisyUIColorType[]

@@ -53,3 +53,34 @@ export async function rollbackScoreRecords(previous: unknown): Promise<void> {
   const validated = StoreSchema.parse(previous)
   await withLock(LOCK_KEY, () => fileSystem.saveFile('data', FILE_NAME.scoreRecords, JSON.stringify(validated)))
 }
+
+/** 記録のタイトル・概要を直す。指定しなかった項目はそのまま。その番号の記録がなければ null */
+export async function updateScoreRecord(
+  number: number,
+  patch: { title?: string; description?: string }
+): Promise<ScoreRecordType | null> {
+  return withLock(LOCK_KEY, async () => {
+    const store = await readStore()
+    const index = store.records.findIndex((record) => record.number === number)
+    if (index < 0) return null
+    const record = ScoreRecordSchema.parse({
+      ...store.records[index],
+      ...(patch.title !== undefined ? { title: patch.title } : {}),
+      ...(patch.description !== undefined ? { description: patch.description } : {}),
+    })
+    const records = store.records.map((current, i) => (i === index ? record : current))
+    await fileSystem.saveFile('data', FILE_NAME.scoreRecords, JSON.stringify({ ...store, records }))
+    return record
+  })
+}
+
+/** 記録を削除する。nextNumber は減らさない (通し番号を再利用しない)。その番号の記録がなければ false */
+export async function deleteScoreRecord(number: number): Promise<boolean> {
+  return withLock(LOCK_KEY, async () => {
+    const store = await readStore()
+    if (!store.records.some((record) => record.number === number)) return false
+    const records = store.records.filter((record) => record.number !== number)
+    await fileSystem.saveFile('data', FILE_NAME.scoreRecords, JSON.stringify({ ...store, records }))
+    return true
+  })
+}

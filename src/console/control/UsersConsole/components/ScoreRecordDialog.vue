@@ -7,29 +7,14 @@
       <p class="py-2 text-sm opacity-70">{{ usersMessages.scoreRecord.description }}</p>
       <div v-if="error" class="alert alert-error my-2 py-2 text-sm">{{ error }}</div>
 
-      <label class="form-control w-full gap-1">
-        <span class="label-text">{{ usersMessages.scoreRecord.titleLabel }}</span>
-        <input
-          v-model="title"
-          type="text"
-          class="input input-bordered input-sm w-full"
-          :maxlength="usersMessages.scoreRecord.titleMaxLength"
-          :placeholder="usersMessages.scoreRecord.titlePlaceholder"
-          :disabled="saving"
-        />
-      </label>
-
-      <label class="form-control mt-3 w-full gap-1">
-        <span class="label-text">{{ usersMessages.scoreRecord.descriptionLabel }}</span>
-        <textarea
-          v-model="description"
-          class="textarea textarea-bordered w-full"
-          rows="4"
-          :maxlength="usersMessages.scoreRecord.descriptionMaxLength"
-          :placeholder="usersMessages.scoreRecord.descriptionPlaceholder"
-          :disabled="saving"
-        />
-      </label>
+      <ScoreRecordFields
+        ref="fieldsRef"
+        v-model:title="title"
+        v-model:description="description"
+        :suggestions="recentTitles"
+        :disabled="saving"
+        @submit="save"
+      />
 
       <div class="modal-action">
         <button class="btn btn-ghost btn-sm" :disabled="saving" @click="close">
@@ -46,23 +31,33 @@
 </template>
 
 <script setup lang="ts">
-  import { ref } from 'vue'
+  import { nextTick, ref } from 'vue'
+  import ScoreRecordFields from '@/console/common/components/ScoreRecordFields.vue'
   import { usersMessages } from '../maps/UsersMessageMap'
+  import type { RecordTitleSuggestion } from '../composables/useRecordTitleSuggestion'
 
-  defineProps<{ saving: boolean; error: string }>()
+  const props = defineProps<{ saving: boolean; error: string }>()
   const emit = defineEmits<{ save: [input: { title: string; description: string }] }>()
 
   const dialogRef = ref<HTMLDialogElement>()
+  const fieldsRef = ref<InstanceType<typeof ScoreRecordFields>>()
   const title = ref('')
   const description = ref('')
+  const recentTitles = ref<string[]>([])
 
-  const open = () => {
-    title.value = ''
+  /** タイトルには前回の候補 (番号を +1 したもの) を入れて開く。概要は毎回空 */
+  const open = (suggestion?: RecordTitleSuggestion) => {
+    title.value = suggestion?.title ?? ''
     description.value = ''
+    recentTitles.value = suggestion?.recent ?? []
     dialogRef.value?.showModal()
+    void nextTick(() => fieldsRef.value?.focusTitle())
   }
   const close = () => dialogRef.value?.close()
-  const save = () => emit('save', { title: title.value.trim(), description: description.value.trim() })
+  const save = () => {
+    if (props.saving) return
+    emit('save', { title: title.value.trim(), description: description.value.trim() })
+  }
 
   defineExpose({ open, close })
 </script>

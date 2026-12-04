@@ -53,7 +53,7 @@ describe('teamSettingsService', () => {
   })
 
   it('壊れた設定ファイルは読み込みエラーにする', async () => {
-    stored = { teamCount: 1, teamNames: {} }
+    stored = { teamCount: 9, teamNames: {} }
     exists = true
     await expect(getTeamSettings()).rejects.toThrow()
   })
