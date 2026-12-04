@@ -4,7 +4,7 @@ import * as configHandler from './handlers/configHandler'
 import * as generatorHandler from './handlers/generatorHandler'
 import * as omikujiHandler from './handlers/omikujiHandler'
 import * as gameStateHandler from './handlers/gameStateHandler'
-import * as streamActivityHandler from './handlers/streamActivityHandler'
+import * as scoreRecordHandler from './handlers/scoreRecordHandler'
 import * as userStatsHandler from './handlers/userStatsHandler'
 import * as padHandler from './handlers/padHandler'
 import * as gameConfigHandler from './handlers/gameConfigHandler'
@@ -98,11 +98,8 @@ async function handleGetRequest(
     case API_ACTION.loadGameState.action:
       return gameStateHandler.loadGameState(params.streamId, params.eventKey)
 
-    case API_ACTION.listStreamActivities.action:
-      return streamActivityHandler.listStreamActivities()
-
-    case API_ACTION.loadStreamActivity.action:
-      return streamActivityHandler.loadStreamActivity(params.streamId)
+    case API_ACTION.listScoreRecords.action:
+      return scoreRecordHandler.list()
 
     case API_ACTION.loadUserStats.action:
       return userStatsHandler.loadUserStats(params.since)
@@ -167,8 +164,8 @@ async function handlePostRequest(
     case API_ACTION.deleteGameState.action:
       return gameStateHandler.deleteGameState(params.streamId || body.streamId)
 
-    case API_ACTION.deleteStreamActivity.action:
-      return streamActivityHandler.deleteStreamActivity(params.streamId || body.streamId)
+    case API_ACTION.deleteScoreRecord.action:
+      return scoreRecordHandler.remove(body)
 
     case API_ACTION.updateUserStats.action:
       return userStatsHandler.updateUserStats(body)
