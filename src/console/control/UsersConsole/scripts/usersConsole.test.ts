@@ -40,14 +40,14 @@ describe('chunkUpdates', () => {
 })
 
 describe('buildTeamTotals', () => {
-  it('合計をメンバーの得点とチーム得点に分け、合計の高い順に並べる', () => {
+  it('合計をメンバーの得点とチーム得点に分け、色順に並べる', () => {
     const users = [user('a', 'error', 5), user('b', 'error', 3), user('c', 'info', 10), user('d', null, 99)]
     const totals = buildTeamTotals(users, pickTeams(3), { info: 4, warning: 20 })
 
     expect(totals.map((t) => [t.team, t.totalScore])).toEqual([
-      ['warning', 20], // メンバーがいなくても、チーム得点があれば並ぶ
-      ['info', 14],
       ['error', 8],
+      ['info', 14],
+      ['warning', 20], // メンバーがいなくても、チーム得点があれば並ぶ
     ])
     expect(totals[1]).toMatchObject({ memberScore: 10, teamScore: 4, memberCount: 1 })
   })
