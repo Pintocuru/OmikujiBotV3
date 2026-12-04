@@ -8,7 +8,6 @@ import { SERVER_ROOT } from './constants'
 import { DEV_API, DIR_NAME } from './core/constants'
 import { seedCommentUsers } from './core/services/userListService'
 import { startSingleStreamActivity } from './core/services/streamActivityService'
-import { seedDemoStreamActivities } from './core/services/streamActivityDemo'
 import { generateDummyUserStats } from '@/common/MockUser/MockGenerators'
 import { registerProductRoutesOnce } from './core/productRoutes'
 
@@ -75,10 +74,6 @@ export function startDevApiServer(): Server | null {
   startSingleStreamActivity()
   const dummyUsers = generateDummyUserStats(DEV_API.dummyUserCount)
   seedCommentUsers(dummyUsers)
-  // 活動の記録 (閲覧画面) の確認用に、過去の配信ぶんのダミーを保存しておく (保存済みの枠がないときだけ)
-  void seedDemoStreamActivities(dummyUsers).catch((error) =>
-    console.error('Failed to seed demo stream activities:', error)
-  )
 
   // ミドルウェア設定
   app.use(localOnlyMiddleware)
