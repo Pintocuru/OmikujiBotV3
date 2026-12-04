@@ -1,6 +1,7 @@
 // server/core/services/teamSettingsService.test.ts
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { FILE_NAME } from '@server/core/constants'
+import type { TeamSettingsType } from '@/types/api'
 
 let stored: unknown = null
 let exists = false
@@ -31,7 +32,7 @@ describe('teamSettingsService', () => {
   })
 
   it('チーム設定をファイルへ保存し、読み込める', async () => {
-    const settings = { teamCount: 3, teamNames: { success: '緑チーム' } }
+    const settings: TeamSettingsType = { teamCount: 3, teamNames: { success: '緑チーム' } }
     await saveTeamSettings(settings)
     expect(stored).toEqual(settings)
     await expect(getTeamSettings()).resolves.toEqual(settings)
