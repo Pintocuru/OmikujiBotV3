@@ -13,6 +13,7 @@ import {
   UserStatsUpdateResponseSchema,
   UserStatsUpdateResponseType,
   UserStatsUpdateType,
+  UserStatsResetScopeType,
 } from '@/types/api'
 import { BaseApiClient } from './baseApiClient'
 
@@ -109,11 +110,10 @@ class UserStatsApiService extends BaseApiClient {
   }
 
   /**
-   * 操作結果を全件リセット
-   * LiveConsole の手動操作だけから呼ぶ (UI・ゲーム・Generator からは呼ばない)
+   * 操作結果を指定範囲でリセットする (LiveConsole の手動操作専用)
    */
-  async resetUserStats(): Promise<void> {
-    const response = await this.post(API_ACTION.resetUserStats.action, {})
+  async resetUserStats(scope: UserStatsResetScopeType): Promise<void> {
+    const response = await this.post(API_ACTION.resetUserStats.action, { scope })
     this.validateResponse(response, 'ユーザー統計のリセットに失敗しました')
   }
 }
