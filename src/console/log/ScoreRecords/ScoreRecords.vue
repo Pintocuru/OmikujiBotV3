@@ -7,9 +7,6 @@
       :lastLoadedAt="lastLoadedAt"
       @refresh="refresh"
     />
-    <div v-if="actionError" class="alert alert-warning mx-4 mt-3 py-2 text-sm">
-      <span class="break-all">{{ actionError }}</span>
-    </div>
     <StatusNotice :status="status" :errorMessage="errorMessage" />
     <ScoreRecordsBody
       v-if="status === 'loading' || status === 'online'"
@@ -33,7 +30,6 @@
     selectedRecord,
     status,
     errorMessage,
-    actionError,
     lastLoadedAt,
     autoRefresh,
     refresh,
