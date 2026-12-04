@@ -6,16 +6,20 @@ import { withLock } from '@server/core/utils/mutex'
 import { TeamSettingsSchema, type TeamSettingsType } from '@/types/api'
 
 const DEFAULT_SETTINGS: TeamSettingsType = { teamCount: 8, teamNames: {} }
+let cache: TeamSettingsType | null = null
 
 /** チーム設定を取得。ファイル未作成なら既定値を返す */
 export async function getTeamSettings(): Promise<TeamSettingsType> {
+  if (cache) return cache
   return withLock('team-settings', async () => {
+    if (cache) return cache
     try {
-      return TeamSettingsSchema.parse(await fileSystem.loadFile('data', FILE_NAME.teamSettings))
+      cache = TeamSettingsSchema.parse(await fileSystem.loadFile('data', FILE_NAME.teamSettings))
     } catch (error: any) {
-      if (error?.code === 'ENOENT') return DEFAULT_SETTINGS
-      throw error
+      if (error?.code === 'ENOENT') cache = DEFAULT_SETTINGS
+      else throw error
     }
+    return cache
   })
 }
 
@@ -24,5 +28,6 @@ export async function saveTeamSettings(settings: TeamSettingsType): Promise<void
   const validated = TeamSettingsSchema.parse(settings)
   return withLock('team-settings', async () => {
     await fileSystem.saveFile('data', FILE_NAME.teamSettings, JSON.stringify(validated))
+    cache = validated
   })
 }
