@@ -23,12 +23,10 @@
         v-if="teamSettingsReady"
         v-model:query="query"
         v-model:sortKey="sortKey"
-        v-model:teamCount="teamCount"
         v-model:scoreStep="scoreStep"
-        :teams="teams"
-        :teamLabel="teamLabel"
         :visibleCount="visibleUsers.length"
         :totalCount="users.length"
+        @editTeamSettings="teamNameDialog?.open()"
       />
 
       <!-- チームごとの得点 -->
@@ -72,7 +70,7 @@
     </main>
 
     <!-- チーム名の編集ダイアログ -->
-    <TeamNameDialog ref="teamNameDialog" v-model:teamCount="teamCount" :teams="teams" :teamLabel="teamLabel" @save="saveTeamNames" />
+    <TeamNameDialog ref="teamNameDialog" :teamCount="teamCount" :teams="teams" :teamLabel="teamLabel" @save="saveTeamSettings" />
     <UserBadgeTitleDialog ref="userBadgeTitleDialog" :user="editingUser" @save="updateUserAwards" />
     <ScoreRecordDialog ref="scoreRecordDialog" :saving="savingRecord" :error="actionError" @save="handleSaveRecord" />
   </div>
@@ -82,6 +80,7 @@
   import { computed, nextTick, ref, watch } from 'vue'
   import type { UserListItemType } from '@/types/api'
   import type { TeamFilter, UserSortKey } from '@/console/types'
+  import type { DaisyUIColorType } from '@/types/core'
   import StatusNotice from '@/console/common/components/StatusNotice.vue'
   import { useMockUsers } from './composables/useMockUsers'
   import { useTeamSettings } from './composables/useTeamSettings'
@@ -139,6 +138,11 @@
       teamFilter.value = 'all'
     if (value.length === 0) teamFilter.value = 'all'
   })
+
+  const saveTeamSettings = async (settings: { teamCount: typeof teamCount.value; names: Partial<Record<DaisyUIColorType, string>> }) => {
+    teamCount.value = settings.teamCount
+    await saveTeamNames(settings.names)
+  }
 
   // チーム名 (チーム色の名前は出さず、「チーム1」や、付けた名前を表示する)
   const teamNameDialog = ref<InstanceType<typeof TeamNameDialog>>()
