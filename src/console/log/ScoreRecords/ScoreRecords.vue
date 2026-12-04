@@ -10,6 +10,7 @@
     <StatusNotice :status="status" :errorMessage="errorMessage" />
     <ScoreRecordsBody
       v-if="status === 'loading' || status === 'online'"
+      :status="status"
       :records="records"
       :selectedNumber="selectedNumber"
       :selectedRecord="selectedRecord"
