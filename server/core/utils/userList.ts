@@ -33,6 +33,8 @@ export function buildUserList(
       tags: control?.tags ?? [],
       title: control?.title ?? '',
       badges: control?.badges ?? [],
+      platformBadges: user.platformBadges,
+      platformAccessLevel: user.platformAccessLevel,
     }
   })
   fromComments.sort((a, b) => b.lastCommentAt - a.lastCommentAt)
@@ -57,6 +59,8 @@ export function buildUserList(
       tags: control.tags ?? [],
       title: control.title ?? '',
       badges: control.badges ?? [],
+      platformBadges: [],
+      platformAccessLevel: 'basic',
     })
   }
   manual.sort((a, b) => a.userName.localeCompare(b.userName, 'ja'))
