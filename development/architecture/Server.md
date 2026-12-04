@@ -29,6 +29,7 @@ Manager、Generator、Console などからの API リクエストを処理し、
 | `padHandler`        | ポン出しの状態と操作                   |
 | `gameConfigHandler` | ゲーム設定ファイルの読み書き           |
 | `aiHandler`         | AI 設定の保存と問い合わせ              |
+| `teamSettingsHandler` | UsersConsole のチーム設定 API          |
 
 ## Product API の拡張
 
@@ -51,5 +52,7 @@ Product の Handler / Service / API 定義は Product リポジトリで管理�
 ## 状態と保存
 
 標準 API の保存先やファイル形式は、各 Handler / Service の実装を参照してください。メモリ上で管理する状態とファイルへ保存する状態は、各機能の実装で区別されています。
+
+チーム設定は `teamSettingsService.getTeamSettings()` / `saveTeamSettings()` から読み書きできます。保存先は `server/data/teamSettings.json` で、未保存時は既定値を返します。
 
 関連: [Plugin](./Plugin.md)、[Manager](./Manager.md)
