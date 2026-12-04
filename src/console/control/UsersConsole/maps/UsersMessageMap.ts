@@ -46,6 +46,21 @@ export const usersMessages = {
     mock: '🧪 テストユーザーを追加',
     mockTitle: '開発用: コメントしたユーザーとして、テスト用のユーザーを追加します(本番では表示されません)',
   },
+  editor: {
+    title: (userName: string) => `「${userName}」のバッジ・称号`,
+    badges: 'アプリ付与バッジ',
+    noBadges: 'バッジはありません',
+    image: '画像ファイル',
+    badgeLabel: 'バッジ名',
+    addBadge: '追加',
+    removeBadge: (label: string) => `「${label}」を削除`,
+    imageHint: 'PNG / JPEG / WebP、元画像 2 MB 以下。登録時に最大 128 px に縮小します。',
+    imageTypeError: 'PNG / JPEG / WebP の画像を選択してください。',
+    imageSizeError: '画像は 2 MB 以下にしてください。',
+    imageReadError: '画像を読み込めませんでした。別の画像を選択してください。',
+    titleLabel: '称号',
+    titlePlaceholder: '空欄にすると称号を外します',
+  },
   table: {
     loading: '読み込み中...',
     noUsers:
@@ -65,6 +80,7 @@ export const usersMessages = {
     giftPrice: (formattedPrice: string) => `🎁 ${formattedPrice}`,
     pinOn: 'ピン留めする (常に先頭に表示)',
     pinOff: 'ピン留めを外す',
+    edit: 'バッジ・称号を編集',
     remove: 'このユーザーを削除',
   },
   confirm: {

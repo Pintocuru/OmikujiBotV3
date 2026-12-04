@@ -47,6 +47,17 @@
               >
                 <img :src="badge.url" alt="" class="h-4 w-4 object-contain" />
               </span>
+              <span
+                v-for="badge in user.badges"
+                :key="'app:' + badge.url + badge.label"
+                class="inline-flex shrink-0"
+                :title="badge.label"
+              >
+                <img :src="badge.url" alt="" class="h-4 w-4 object-contain" />
+              </span>
+              <span v-if="user.title" class="badge badge-primary badge-outline badge-xs shrink-0" :title="user.title">
+                {{ user.title }}
+              </span>
               <span v-if="platformAccessLabel(user.platformAccessLevel)" class="badge badge-outline badge-xs shrink-0">
                 {{ platformAccessLabel(user.platformAccessLevel) }}
               </span>
@@ -109,14 +120,24 @@
 
           <!-- 削除 (手動ユーザーのみ) -->
           <td>
-            <div v-if="user.isManual" class="tooltip tooltip-top" :data-tip="usersMessages.table.remove">
+            <div class="flex items-center gap-1">
               <button
                 class="btn btn-ghost btn-xs btn-square"
-                :aria-label="usersMessages.table.remove"
-                @click="confirmRemove(user)"
+                :aria-label="usersMessages.table.edit"
+                :title="usersMessages.table.edit"
+                @click="emit('edit', user.userId)"
               >
-                <X class="w-3 h-3" />
+                <Pencil class="h-3 w-3" />
               </button>
+              <div v-if="user.isManual" class="tooltip tooltip-top" :data-tip="usersMessages.table.remove">
+                <button
+                  class="btn btn-ghost btn-xs btn-square"
+                  :aria-label="usersMessages.table.remove"
+                  @click="confirmRemove(user)"
+                >
+                  <X class="w-3 h-3" />
+                </button>
+              </div>
             </div>
           </td>
         </tr>
@@ -133,7 +154,7 @@
   import { formatNumber } from '@/console/common/scripts/formatters'
   import { usersMessages } from '../maps/UsersMessageMap'
   import { TEAM_STYLE } from '../scripts/usersConsole'
-  import { X } from '@lucide/vue'
+  import { Pencil, X } from '@lucide/vue'
 
   const props = defineProps<{
     users: UserListItemType[]
@@ -147,6 +168,7 @@
     setTeam: [userId: string, team: DaisyUIColorType | null]
     setPinned: [userId: string, pinned: boolean]
     remove: [userId: string]
+    edit: [userId: string]
   }>()
 
   const platformAccessLabel = (level: UserAccessLevelType): string | null => {
