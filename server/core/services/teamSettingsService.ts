@@ -18,13 +18,15 @@ export async function getTeamSettings(): Promise<TeamSettingsType> {
   if (cache) return cloneSettings(cache)
   return withLock('team-settings', async () => {
     if (cache) return cloneSettings(cache)
+    let loaded: TeamSettingsType
     try {
-      cache = TeamSettingsSchema.parse(await fileSystem.loadFile('data', FILE_NAME.teamSettings))
+      loaded = TeamSettingsSchema.parse(await fileSystem.loadFile('data', FILE_NAME.teamSettings))
     } catch (error: any) {
-      if (error?.code === 'ENOENT') cache = DEFAULT_SETTINGS
+      if (error?.code === 'ENOENT') loaded = DEFAULT_SETTINGS
       else throw error
     }
-    return cloneSettings(cache)
+    cache = loaded
+    return cloneSettings(loaded)
   })
 }
 
