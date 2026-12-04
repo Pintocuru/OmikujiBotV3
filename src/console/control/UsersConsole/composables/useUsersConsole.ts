@@ -2,7 +2,7 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { userStatsApi } from '@/manager/services/userStatsApi'
 import { ConnectionError } from '@/manager/services/baseApiClient'
-import type { TeamScoresType, UserListItemType, UserStatsResetScopeType, UserStatsUpdateType } from '@/types/api'
+import type { UserListItemType, UserStatsResetScopeType, UserStatsUpdateType } from '@/types/api'
 import type { DaisyUIColorType } from '@/types/core'
 import { applyBadgeDiff, type BadgeDiff } from '../scripts/badgeDiff'
 import { chunkUpdates } from '../scripts/usersConsole'
@@ -17,7 +17,6 @@ const REFRESH_INTERVAL_MS = 3000
  */
 export function useUsersConsole() {
   const users = ref<UserListItemType[]>([])
-  const teamScores = ref<TeamScoresType>({}) // チーム自体の得点 (ユーザーに依らない)
   const status = ref<ConsoleStatus>('loading')
   const errorMessage = ref('') // 読み込みの失敗
   const actionError = ref('') // 操作の失敗 (画面は残したまま、メッセージだけ出す)
@@ -35,7 +34,6 @@ export function useUsersConsole() {
       const response = await userStatsApi.loadUsers()
       if (pending > 0) return // 取得中に操作が始まっていたら、古い内容で上書きしない
       users.value = response.users
-      teamScores.value = response.teamScores
       status.value = 'online'
       errorMessage.value = ''
       lastLoadedAt.value = Date.now()
@@ -144,7 +142,6 @@ export function useUsersConsole() {
   const resetUserStats = (scope: UserStatsResetScopeType) =>
     mutate(
       () => {
-        if (scope === 'score' || scope === 'all') teamScores.value = {}
         users.value = users.value.map((user) => {
           const next = { ...user }
           if (scope === 'score' || scope === 'all') next.score = 0
@@ -198,7 +195,6 @@ export function useUsersConsole() {
 
   return {
     users,
-    teamScores,
     status,
     errorMessage,
     actionError,
