@@ -41,6 +41,14 @@ describe('scoreRecordService', () => {
     })
   })
 
+  it('記録が削除されても nextNumber を維持して欠番を再利用しない', async () => {
+    await appendScoreRecord(input)
+    state.files.set('score-records.json', { nextNumber: 2, records: [] })
+
+    const next = await appendScoreRecord(input)
+    expect(next.record.number).toBe(2)
+  })
+
   it('ロールバック後は未確定の番号を消費しない', async () => {
     const saved = await appendScoreRecord(input)
     await rollbackScoreRecords(saved.previous)
