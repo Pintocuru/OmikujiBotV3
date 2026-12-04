@@ -4,6 +4,7 @@
 <template>
   <div class="flex flex-wrap items-center gap-2 rounded-box bg-base-200 p-3">
     <!-- 手動でユーザーを追加 (コメントしない ROM 勢など) -->
+    <span class="label label-text text-sm">手動追加</span>
     <input
       v-model="newUserName"
       type="text"
