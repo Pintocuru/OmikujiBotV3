@@ -26,17 +26,16 @@
         v-model:scoreStep="scoreStep"
         :visibleCount="visibleUsers.length"
         :totalCount="users.length"
-        @editTeamSettings="teamNameDialog?.open()"
       />
 
       <!-- チームごとの得点 -->
       <TeamBars
-        v-if="teams.length > 0"
         :totals="teamTotals"
         :teamLabel="teamLabel"
         :teamFilter="teamFilter"
         :step="scoreStep"
         @filterTeam="teamFilter = $event"
+        @editTeamSettings="teamNameDialog?.open()"
         @addTeamScore="addTeamScore"
         @addMemberScore="addTeamMemberScore"
       />
