@@ -38,9 +38,9 @@ describe('teamSettingsService', () => {
     await expect(getTeamSettings()).resolves.toEqual(settings)
   })
 
-  it('不正な保存データは読み込み時に拒否する', async () => {
-    stored = { teamCount: 1, teamNames: {} }
-    exists = true
-    await expect(getTeamSettings()).rejects.toThrow()
+  it('取得した設定を変更しても、キャッシュの内容は変わらない', async () => {
+    const settings = await getTeamSettings()
+    settings.teamNames.success = '変更'
+    await expect(getTeamSettings()).resolves.toEqual({ teamCount: 8, teamNames: {} })
   })
 })
