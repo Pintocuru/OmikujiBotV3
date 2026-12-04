@@ -13,7 +13,6 @@ export function useScoreRecords() {
   const selectedNumber = ref<number | null>(null)
   const status = ref<ConsoleStatus>('loading')
   const errorMessage = ref('')
-  const actionError = ref('')
   const lastLoadedAt = ref(0)
   const autoRefresh = ref(true)
 
@@ -55,7 +54,6 @@ export function useScoreRecords() {
     selectedNumber.value = number
   }
 
-
   const stopTimer = () => {
     if (timer) clearInterval(timer)
     timer = undefined
@@ -82,7 +80,6 @@ export function useScoreRecords() {
     selectedRecord,
     status,
     errorMessage,
-    actionError,
     lastLoadedAt,
     autoRefresh,
     refresh,
