@@ -9,20 +9,22 @@
 //   (保存されるのは UserStatsControlSchema)。実行時の形はフラットのまま (ネスト化はしない)
 import { daisyUIColor } from '@/types/core'
 import { CommentBadgeSchema } from '@/types/core/CommentBadge'
-import { UserNameSchema } from '@/types/OmikenComment'
+import { UserAccessLevelSchema, UserNameSchema } from '@/types/OmikenComment'
 import { z } from 'zod'
 
 /** ユーザー識別 (UserName 由来) */
 export const UserStatsIdentitySchema = z.object({ ...UserNameSchema.shape })
 export type UserStatsIdentityType = z.infer<typeof UserStatsIdentitySchema>
 
-/** コメント由来の統計 (tc / no / isSyoken / giftPrice / lastVisit)。操作結果は含まない */
+/** コメント由来の統計・プラットフォーム情報。操作結果は含まない */
 export const UserStatsCommentStatsSchema = z.object({
   tc: z.number().default(0), // コメント数(総合)
   no: z.number().default(0), // コメント数(配信内)
   isSyoken: z.boolean().default(false), // その配信で初見かどうか
   giftPrice: z.number().default(0), // 個人ギフト金額
   lastVisit: z.number().default(() => Date.now()),
+  platformBadges: z.array(CommentBadgeSchema).default([]), // わんコメ由来バッジ（観測値）
+  platformAccessLevel: UserAccessLevelSchema, // わんコメ由来のアクセスレベル（観測値）
 })
 export type UserStatsCommentStatsType = z.infer<typeof UserStatsCommentStatsSchema>
 
