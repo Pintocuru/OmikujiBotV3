@@ -30,6 +30,11 @@ export const consoleMessages = {
         eventPads: { label: 'ポン出し' },
         gameLog: { label: 'ゲームの記録' },
       },
+      eventPads: {
+        layout: 'ボタン構成',
+        layoutOption: '{count}個 ({size}×{size})',
+        help: '使い方',
+      },
       status: {
         offlineTitle: 'サーバーに接続できません',
         offlineBody:
@@ -67,6 +72,11 @@ export const consoleMessages = {
       views: {
         eventPads: { label: 'Soundboard' },
         gameLog: { label: 'Game Log' },
+      },
+      eventPads: {
+        layout: 'Button layout',
+        layoutOption: '{count} buttons ({size}×{size})',
+        help: 'How to use',
       },
       status: {
         offlineTitle: 'Cannot connect to the server',
