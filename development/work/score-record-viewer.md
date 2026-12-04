@@ -3,7 +3,7 @@
 状態: 方針決定済み（未実装） / 2026-12-04
 対象: OmikujiBotV3 本体
 全体方針: `development/work/score-records-overview.md`
-作業ブランチ案: `score-record-viewer`
+作業ブランチ案: `score-record-save`
 依存: 分割 3（score-record-save）がマージ済みであること（記録の保存形式と読み取り手段が定まっていること）。
 
 ## 目的
