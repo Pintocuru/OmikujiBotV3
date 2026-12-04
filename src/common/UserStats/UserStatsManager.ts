@@ -10,7 +10,7 @@ type StatsEventListener = (record: UserStatsEntry) => void
 
 /**
  * 配信全体のユーザー名簿を管理するクラス
- * コメント受信のたびに更新され、コメント由来の値 (tc / no / isSyoken / giftPrice / lastVisit) を保持する
+ * コメント受信のたびに更新され、コメント由来の値とプラットフォーム情報を保持する
  */
 export class UserStatsManager {
   private readonly listeners = new Set<StatsEventListener>()
@@ -24,7 +24,7 @@ export class UserStatsManager {
 
   // コメントを受け取った時に呼び出す
   recordComment(omiken: OmikenCommentType): UserStatsEntry {
-    const { userId, userName, profileImage, timestamp } = omiken
+    const { userId, userName, profileImage, timestamp, accessLevel, platformBadges } = omiken
     const { tc, no } = omiken.meta
     const giftPrice = omiken.giftPrice ?? 0
 
@@ -40,6 +40,8 @@ export class UserStatsManager {
           profileImage,
           giftPrice: existing.giftPrice + giftPrice,
           lastVisit: timestamp,
+          platformBadges,
+          platformAccessLevel: accessLevel,
         }
       : {
           userId,
@@ -51,6 +53,8 @@ export class UserStatsManager {
           isSyoken: tc === 1,
           giftPrice,
           lastVisit: timestamp,
+          platformBadges,
+          platformAccessLevel: accessLevel,
         }
 
     this.stats.set(userId, record)
