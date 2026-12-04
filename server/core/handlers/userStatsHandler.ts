@@ -13,6 +13,7 @@ import { getCommentUsers, resetCommentUsers, seedCommentUsers } from '@server/co
 import { getStreamActivity } from '@server/core/services/streamActivityService'
 import { buildUserList } from '@server/core/utils/userList'
 import { isSafeRecordKey, parseSince } from '@server/core/utils/validation'
+import { mergeUserStatsBadges } from '@server/core/utils/mergeUserStatsBadges'
 import {
   AddManualUserRequestSchema,
   RemoveManualUserRequestSchema,
@@ -119,9 +120,7 @@ export async function updateUserStats(body: unknown): Promise<ApiResult> {
         const next: UserStatsControlType = { ...previous, ...set, rev: revision, updatedAt: now }
         if (addScore !== undefined) next.score = (next.score ?? 0) + addScore
         if (addBadges?.length) {
-          const badges = new Map((next.badges ?? []).map((badge) => [JSON.stringify([badge.url, badge.label]), badge]))
-          for (const badge of addBadges) badges.set(JSON.stringify([badge.url, badge.label]), badge)
-          next.badges = [...badges.values()]
+          next.badges = mergeUserStatsBadges(next.badges ?? [], addBadges)
         }
         // Infinity は JSON で null になり、次回から読めなくなるため、保存前に弾く
         if (next.score !== undefined && !Number.isFinite(next.score)) return badRequest('score is out of range')
