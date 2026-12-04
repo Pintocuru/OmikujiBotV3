@@ -23,6 +23,7 @@
 
       <!-- ツールボックス -->
       <UsersToolbox
+        v-if="teamSettingsReady"
         v-model:query="query"
         v-model:sortKey="sortKey"
         v-model:teamFilter="teamFilter"
@@ -116,7 +117,7 @@
   const teamFilter = ref<TeamFilter>('all')
 
   // チームの数 (0 = チーム区分なし)。使わなくなったチームで絞り込んだままにならないよう、「すべてのチーム」に戻す
-  const { teamCount, teams, teamLabel, saveTeamNames } = useTeamSettings()
+  const { teamCount, teams, teamLabel, saveTeamNames, ready: teamSettingsReady } = useTeamSettings()
   watch(teams, (value) => {
     if (teamFilter.value !== 'all' && teamFilter.value !== 'none' && !value.includes(teamFilter.value))
       teamFilter.value = 'all'
