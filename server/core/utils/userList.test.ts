@@ -1,4 +1,4 @@
-// server/core/utils/userList.test.ts
+successfully downloaded text file (SHA: a53b84d11fd597aece201b293327ab5925f6875e)// server/core/utils/userList.test.ts
 import { describe, expect, it } from 'vitest'
 import type { UserStatsControlType, UserStatsEntry } from '@/types/api'
 import { buildUserList } from './userList'
@@ -17,6 +17,22 @@ const record = (userId: string, tc: number): UserStatsEntry =>
   }) as UserStatsEntry
 
 describe('buildUserList', () => {
+  it('称号 (title) とアプリ付与バッジ ({ url, label }[]) を操作結果から合わせる', () => {
+    const badges = [{ url: 'https://example.com/badge.png', label: '優勝' }]
+    const controls = new Map<string, UserStatsControlType>([
+      ['u1', { rev: 1, updatedAt: 1, title: '不滅の挑戦者', badges }],
+      ['manual:1', { rev: 1, updatedAt: 1, isManual: true, userName: '手動さん', title: '常連' }],
+    ])
+    const list = buildUserList([record('u1', 5)], controls, new Map())
+    expect(list.find((u) => u.userId === 'u1')).toMatchObject({ title: '不滅の挑戦者', badges })
+    expect(list.find((u) => u.userId === 'manual:1')).toMatchObject({ title: '常連', badges: [] })
+  })
+
+  it('操作結果にないユーザーの称号は空文字、バッジは空配列', () => {
+    const [item] = buildUserList([record('u2', 1)], new Map(), new Map())
+    expect(item).toMatchObject({ title: '', badges: [] })
+  })
+
   it('活動マップの値 (この枠でのコメント数・ギフト金額) を、各ユーザーに合流させる。tc は commentCount のまま', () => {
     const activity = new Map([['u1', { userName: '', profileImage: '', tc: 1234, no: 5, giftPrice: 5000 }]])
     const [item] = buildUserList([record('u1', 1234)], new Map(), activity)

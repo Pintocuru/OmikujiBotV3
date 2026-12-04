@@ -1,4 +1,3 @@
-// src/generator/stores/UserStats/UserStatsControlSync.test.ts
 // 合成ビュー (UserStatsRecord) が、コメント由来の名簿 (UserStatsManager) と操作結果 (load-user-stats) から
 // 作られることの確認。Manager のレコードには操作結果のフィールドがないことも検査する。
 import { describe, expect, it } from 'vitest'
@@ -38,17 +37,18 @@ describe('UserStatsControlSync', () => {
       score: 7,
       team: 'success',
       tags: ['x'],
+      title: '',
       badges: [],
     })
     expect(sync.getRecord('missing')).toBeNull()
   })
 
-  it('操作結果がないユーザーは、既定値 (score 0 / team なし) で合成する', () => {
+  it('操作結果がないユーザーは、既定値 (score 0 / team なし / 称号なし) で合成する', () => {
     const manager = new UserStatsManager()
     const sync = new UserStatsControlSync(manager)
     manager.recordComment(comment('b'))
 
-    expect(sync.getRecord('b')).toMatchObject({ userId: 'b', tc: 1, score: 0, team: null, tags: [], badges: [] })
+    expect(sync.getRecord('b')).toMatchObject({ userId: 'b', tc: 1, score: 0, team: null, tags: [], title: '', badges: [] })
   })
 
   it('名簿 (Manager) のレコードには、操作結果のフィールドがない', () => {
@@ -60,6 +60,38 @@ describe('UserStatsControlSync', () => {
     const entry = manager.get('a')
     expect(entry).not.toHaveProperty('score')
     expect(entry).not.toHaveProperty('team')
+    expect(entry).not.toHaveProperty('title')
+  })
+
+  it('称号 (title) とバッジ ({ url, label }[]) は、操作結果から合成ビューに載る', () => {
+    const manager = new UserStatsManager()
+    const sync = new UserStatsControlSync(manager)
+    manager.recordComment(comment('a'))
+
+    const badges = [{ url: 'https://example.com/badge.png', label: '優勝' }]
+    sync.apply({ revision: 1, isFull: true, users: { a: control({ title: '不滅の挑戦者', badges }) } })
+
+    expect(sync.getRecord('a')).toMatchObject({ title: '不滅の挑戦者', badges })
+  })
+
+  it('称号とバッジの差分 (since ポーリングの取り込み) が反映される', () => {
+    const manager = new UserStatsManager()
+    const sync = new UserStatsControlSync(manager)
+    manager.recordComment(comment('a'))
+    manager.recordComment(comment('b'))
+
+    sync.apply({ revision: 1, isFull: true, users: { a: control({ rev: 1, updatedAt: 1, badges: [{ url: 'u1', label: 'l1' }] }) } })
+    sync.apply({
+      revision: 2,
+      isFull: false,
+      users: {
+        a: control({ rev: 2, updatedAt: 2, title: '栄光の覇者', badges: [{ url: 'u2', label: 'l2' }] }),
+        b: control({ rev: 2, updatedAt: 2, title: '常連' }),
+      },
+    })
+
+    expect(sync.getRecord('a')).toMatchObject({ title: '栄光の覇者', badges: [{ url: 'u2', label: 'l2' }] })
+    expect(sync.getRecord('b')).toMatchObject({ title: '常連', badges: [] })
   })
 
   it('手動ユーザーは、コメントしなくても名簿に作られ、削除 (isRemoved) で消える', () => {
@@ -87,11 +119,11 @@ describe('UserStatsControlSync', () => {
     const manager = new UserStatsManager()
     const sync = new UserStatsControlSync(manager)
     manager.recordComment(comment('a'))
-    sync.apply({ revision: 1, isFull: true, users: { a: control({ score: 7 }) } })
-    expect(sync.getRecord('a')).toMatchObject({ score: 7 })
+    sync.apply({ revision: 1, isFull: true, users: { a: control({ score: 7, title: '覇者', badges: [{ url: 'u', label: 'l' }] }) } })
+    expect(sync.getRecord('a')).toMatchObject({ score: 7, title: '覇者' })
 
     sync.apply({ revision: 2, isFull: true, users: {} })
-    expect(sync.getRecord('a')).toMatchObject({ score: 0, team: null })
+    expect(sync.getRecord('a')).toMatchObject({ score: 0, team: null, title: '', badges: [] })
   })
 
   it('getAll は、名簿にいるユーザーの合成ビューを返す', () => {
