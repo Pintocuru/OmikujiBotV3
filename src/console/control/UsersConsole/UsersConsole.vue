@@ -23,6 +23,7 @@
         :totals="teamTotals"
         :teamLabel="teamLabel"
         :teamFilter="teamFilter"
+        @addTeamScore="addTeamScore"
         @filterTeam="teamFilter = $event"
         @editTeamSettings="teamNameDialog?.open()"
       />
@@ -47,8 +48,9 @@
         :teamLabel="teamLabel"
         v-model:query="query"
         :sortKey="sortKey"
+        :sortDirection="sortDirection"
         :totalCount="users.length"
-        @sort="sortKey = $event"
+        @sort="changeSort"
         @addScore="addScore"
         @setScore="setScore"
         @setTeam="setTeam"
@@ -68,7 +70,7 @@
 <script setup lang="ts">
   import { computed, nextTick, ref, watch } from 'vue'
   import type { UserListItemType } from '@/types/api'
-  import type { TeamFilter, UserSortKey } from '@/console/types'
+  import type { TeamFilter, UserSortDirection, UserSortKey } from '@/console/types'
   import type { DaisyUIColorType } from '@/types/core'
   import StatusNotice from '@/console/common/components/StatusNotice.vue'
   import { useMockUsers } from './composables/useMockUsers'
@@ -87,6 +89,7 @@
 
   const {
     users,
+    teamScores,
     status,
     errorMessage,
     actionError,
@@ -94,6 +97,7 @@
     autoRefresh,
     refresh,
     addScore,
+    addTeamScore,
     setScore,
     setTeam,
     setPinned,
@@ -113,6 +117,14 @@
 
   const query = ref('')
   const sortKey = ref<UserSortKey>('name')
+  const sortDirection = ref<UserSortDirection>('asc')
+  const changeSort = (key: UserSortKey) => {
+    if (sortKey.value === key) sortDirection.value = sortDirection.value === 'asc' ? 'desc' : 'asc'
+    else {
+      sortKey.value = key
+      sortDirection.value = key === 'score' ? 'desc' : 'asc'
+    }
+  }
   const teamFilter = ref<TeamFilter>('all')
 
   // チームの数 (0 = チーム区分なし)。使わなくなったチームで絞り込んだままにならないよう、「すべてのチーム」に戻す
@@ -156,7 +168,7 @@
 
   // ピン留めしたユーザーは、どの並びでも先頭 (sortUsers)
   const visibleUsers = computed(() =>
-    sortUsers(filterUsers(users.value, { query: query.value, team: teamFilter.value }), sortKey.value)
+    sortUsers(filterUsers(users.value, { query: query.value, team: teamFilter.value }), sortKey.value, sortDirection.value)
   )
-  const teamTotals = computed(() => buildTeamTotals(users.value, teams.value))
+  const teamTotals = computed(() => buildTeamTotals(users.value, teams.value, teamScores.value))
 </script>
