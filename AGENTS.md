@@ -1,4 +1,4 @@
-# AGENTS.md
+successfully downloaded text file (SHA: c47f2686e2f3028e4a3e0c0ba1bb318f24c5ca2c)# AGENTS.md
 
 ## user-stats-layer-separation（作業ブランチ: user-stats-layer-separation）
 
@@ -22,3 +22,30 @@
   - なし（コードは完了）。テスト・ビルドの実行は下記ブロック要因により未実施
 - ブロック要因:
   - この環境からは vitest / typecheck / build を実行できない（GitHub API 経由のみの作業のため）。受け入れ条件の「既存テストが通り」は未検証。マージ前にテストの実行を推奨
+
+## user-stats-badges-title（作業ブランチ: user-stats-badges-title）
+
+- 状態: 作業中（コード変更・テスト追加・プッシュ済み。マージは依頼者が確認して行う。テスト・ビルドは未実行）
+- 開始日: 2026-12-04
+- ベース: main ではなく user-stats-layer-separation（分割 1 が未マージのため、依頼者の指示で同ブランチをベースにした）
+- 実施した内容:
+  - src/types/core/CommentBadge.ts（新規）: バッジ型 { url, label } の共通スキーマ CommentBadgeSchema（+ type CommentBadgeType）を定義。src/types/core/index.ts で export
+  - src/types/subscribe/SendCommentSchema.ts: ローカル定義だった CommentBadgeSchema を src/types/core から import する形に変更（形・名前は変更なし）
+  - src/types/api/userStats/UserStatsRecordSchema.ts: UserStatsControlFieldsSchema の badges を z.array(CommentBadgeSchema).default([]) に変更。称号 title: z.string().default('') を追加
+  - src/types/api/userStats/UserStatsApi.ts: UserStatsPatchSchema の badges を z.array(CommentBadgeSchema).optional() に、title: z.string().optional() を追加。型アサート (_PatchMatchesRecord / _PatchMatchesControlFields) は変更なしで通る構成
+  - src/types/api/userStats/UserListSchema.ts: UserListItemSchema の badges を z.array(CommentBadgeSchema).default([]) に、title: z.string().default('') を追加
+  - src/generator/stores/UserStats/UserStatsControlSync.ts: DEFAULT_FIELDS / toFields に title を追加（title ?? ''）
+  - server/core/utils/userList.ts: buildUserList の両マッピングに title: control?.title ?? '' を追加（badges はそのまま control?.badges ?? []）
+  - server/core/handlers/userStatsHandler.ts: コード変更なし。update-user-stats の set は既存のスプレッドで title / badges も置き換えられ、UserStatsControlSchema として userStats.json に保存される
+  - テスト: UserStatsControlSync.test.ts（badges を { url, label } に追随し、title/badges の合成・差分反映・isFull 置き換えのテストを追加）、userList.test.ts（title/badges の合流テストを追加）
+  - Mock (src/common/MockUser/) は変更なし。ダミーに badges/title を作っておらず、schema の default (badges: [] / title: '') で parse が通る
+- 判断した点:
+  - 称号のフィールド名は title（方針メモの候補。既存の命名規則・周辺フィールドと矛盾しない一意な名前）
+  - バッジ型の置き場所は src/types/core（BaseSchema など共有の素スキーマを置く慣例の場所）。CommentBadgeSchema を移動して二重定義を避けた（依頼書の実装内容 1 で明示された選択肢）
+  - 未設定の既定値は tags / team などの慣例に合わせ、title は空文字 default('')、badges は default([])
+  - 差分同期の isSame について: 分割 1 で isSame による上書き防止は廃止されており（読み取り時合成）、apply が操作結果を丸ごと差し替えるため、badges / title も差分（rev 越え分）がそのまま反映される。比較処理の追加は不要と判断した
+- 残っている作業:
+  - なし（コードは完了）。テスト・ビルドの実行は下記ブロック要因により未実施
+- ブロック要因:
+  - この環境からは vitest / typecheck / build を実行できない（GitHub API 経由のみの作業のため）。受け入れ条件の「コンパイル／型チェックで確認できる」「既存テストが通り」は未検証。マージ前に npm run の typecheck / test / build の実行を推奨
+
