@@ -42,6 +42,8 @@
         @addMock="addMockUsersAndRefresh"
       />
 
+      <UserStatsResetControls @reset="resetUserStats" />
+
       <!-- ユーザーリスト -->
       <p v-if="status === 'loading'" class="py-8 text-center opacity-60">{{ usersMessages.table.loading }}</p>
       <p v-else-if="users.length === 0" class="py-8 text-center opacity-60">{{ usersMessages.table.noUsers }}</p>
@@ -80,6 +82,7 @@
   import TeamNameDialog from './components/TeamNameDialog.vue'
   import UserBadgeTitleDialog from './components/UserBadgeTitleDialog.vue'
   import UserAddRemove from './components/UserAddRemove.vue'
+  import UserStatsResetControls from './components/UserStatsResetControls.vue'
   import UserTable from './components/UserTable.vue'
   import UsersToolbar from './components/UsersToolbar.vue'
   import UsersToolbox from './components/UsersToolbox.vue'
@@ -97,6 +100,7 @@
     setTeam,
     setPinned,
     setUserBadgeTitle,
+    resetUserStats,
     addManualUser,
     removeManualUser,
     resetCommentUsers,
