@@ -6,7 +6,6 @@
         :records="records"
         :selectedNumber="selectedNumber"
         @select="emit('select', $event)"
-        @remove="emit('remove', $event)"
       />
     </aside>
 
@@ -86,7 +85,6 @@
 
   const emit = defineEmits<{
     select: [number: number]
-    remove: [number: number]
   }>()
 
   const teamTotals = computed(() => {
