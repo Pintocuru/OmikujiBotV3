@@ -116,3 +116,28 @@ successfully downloaded text file (SHA: c47f2686e2f3028e4a3e0c0ba1bb318f24c5ca2c
   - なし（分割6と連続して確認する場合は `user-stats-reset-scope` を参照）
 - ブロック要因:
   - GitHub API 経由の作業のため、ローカルの tsc / vitest / build は未実行
+
+## user-stats-reset-scope（作業ブランチ: user-stats-reset-scope）
+
+- 状態: 完了（実装・テスト追加・ブランチへの反映済み。テスト／型チェック／ビルドは未実行）
+- 開始日: 2026-12-04
+- ベース: user-stats-engine-grant（分割5の変更を含む。マージ順は5→6）
+- 実施した内容:
+  - reset-user-stats に scope を追加し、score / management / awards / all を指定可能にした
+  - 部分リセットでは対象ユーザーのフィールドだけを削除し、各ユーザーの rev / updatedAt を更新。baseRevision は維持し、load-user-stats の通常差分として generator に届くようにした
+  - all は従来どおり users を空にし、baseRevision を進めて isFull を要求する
+  - UsersConsole に得点・管理項目・称号／バッジの3区分を追加。称号／バッジは確認ダイアログを2段階にした
+  - resetUserStatsControl の単体テストと、部分リセットを isFull=false の差分として取り込む UserStatsControlSync テストを追加
+  - 分割5の addBadges 重複排除ヘルパーとテストもこのブランチに含め、分割5・6を連続して統合確認できる状態にした
+- 判断した点:
+  - リセットAPIは既存 reset-user-stats を維持し、必須 scope パラメータを追加
+  - Cの3区分: score／management（team・order・pinned・tags）／awards（title・badges）
+  - team / order / pinned / tags は「軽い側」の管理項目としてまとめ、称号・バッジより簡単な確認にした
+  - awards は保存済み操作結果の全ユーザーが対象であることを明示し、2段階確認を必須化
+  - 全件リセットは API の scope=all で維持。UI では3区分の操作を組み合わせれば同等の状態にできる
+- 残っている作業:
+  - ローカルで tsc / vitest / build を実行する
+  - UsersConsole 実機で確認ダイアログと3区分の操作を確認する
+  - 分割5を先に main へマージした後、このブランチを main へマージする
+- ブロック要因:
+  - GitHub API 経由の作業のため、ローカルの npm scripts は実行できない
