@@ -15,6 +15,9 @@ import { buildUserList } from '@server/core/utils/userList'
 import { isSafeRecordKey, parseSince } from '@server/core/utils/validation'
 import { mergeUserStatsBadges } from '@server/core/utils/mergeUserStatsBadges'
 import { resetUserStatsControl } from '@server/core/utils/resetUserStatsControl'
+import * as scoreRecordService from '@server/core/services/scoreRecordService'
+import { getTeamSettings } from '@server/core/services/teamSettingsService'
+import { daisyUIColor, type DaisyUIColorType } from '@/types/core'
 import {
   AddManualUserRequestSchema,
   RemoveManualUserRequestSchema,
@@ -23,6 +26,7 @@ import {
   UserStatsControlType,
   UserStatsUpdateRequestSchema,
   UserStatsResetRequestSchema,
+  SaveScoreRecordRequestSchema,
 } from '@/types/api'
 
 const LOCK_KEY = 'user-stats'
@@ -164,6 +168,63 @@ export async function resetUserStats(body: unknown): Promise<ApiResult> {
       await commit({ revision, baseRevision: state.baseRevision, users })
       console.info(`🧹 Reset user stats scope: ${parsed.data.scope}`)
       return ok({ revision, scope: parsed.data.scope, updated: users.size })
+    })
+  )
+}
+
+/**
+ * 現在の名簿・操作結果・チーム名を固定記録として保存し、得点だけをリセットする。
+ * UserStats の lock 内で実行し、記録のスナップショットとリセットの間に別操作が割り込まないようにする。
+ */
+export async function saveScoreRecord(body: unknown): Promise<ApiResult> {
+  const parsed = parseWith(SaveScoreRecordRequestSchema, body)
+  if (!parsed.ok) return badRequest(parsed.error)
+
+  return withLock(LOCK_KEY, () =>
+    guard('Save score record', 'Failed to save score record', async () => {
+      const state = await getState()
+      const users = buildUserList(getCommentUsers(), state.users, getStreamActivity())
+      const settings = await getTeamSettings()
+      const teamOrder: readonly DaisyUIColorType[] = [
+        'error', 'info', 'warning', 'success', 'primary', 'secondary', 'accent', 'neutral',
+      ]
+      const teamNames = Object.fromEntries(
+        daisyUIColor.map((team) => [team, settings.teamNames[team] ?? `チーム${teamOrder.indexOf(team) + 1}`])
+      ) as Record<DaisyUIColorType, string>
+
+      const saved = await scoreRecordService.appendScoreRecord({
+        recordedAt: new Date().toISOString(),
+        title: parsed.data.title,
+        description: parsed.data.description,
+        users: users.map((user) => ({
+          userId: user.userId,
+          userName: user.userName,
+          profileImage: user.profileImage,
+          score: user.score,
+          team: user.team,
+        })),
+        teamNames,
+      })
+
+      try {
+        const revision = state.revision + 1
+        const now = Date.now()
+        const resetUsers = new Map<string, UserStatsControlType>()
+        for (const [userId, control] of state.users) {
+          resetUsers.set(userId, resetUserStatsControl(control, 'score', revision, now))
+        }
+        await commit({ revision, baseRevision: state.baseRevision, users: resetUsers })
+      } catch (error) {
+        try {
+          await scoreRecordService.rollbackScoreRecords(saved.previous)
+        } catch (rollbackError) {
+          console.error('Failed to roll back score record after UserStats reset failure:', rollbackError)
+        }
+        throw error
+      }
+
+      console.info(`📚 Saved score record #${saved.record.number} and reset scores`)
+      return ok({ record: saved.record, reset: true })
     })
   )
 }
