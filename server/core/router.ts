@@ -9,6 +9,7 @@ import * as userStatsHandler from './handlers/userStatsHandler'
 import * as padHandler from './handlers/padHandler'
 import * as gameConfigHandler from './handlers/gameConfigHandler'
 import * as aiHandler from './handlers/aiHandler'
+import * as teamSettingsHandler from './handlers/teamSettingsHandler'
 import { API_ACTION } from '@server/api/actions'
 import { API_VERSION, APP_VERSION } from '@/version'
 import { HTTP } from './constants'
@@ -118,6 +119,9 @@ async function handleGetRequest(
     case API_ACTION.loadAiSettings.action:
       return aiHandler.loadAiSettings()
 
+    case API_ACTION.loadTeamSettings.action:
+      return teamSettingsHandler.loadTeamSettings()
+
     default:
       if (extendedApiRoutes.GET.has(action)) {
         return extendedApiRoutes.GET.get(action)!(params, {}, ctx)
@@ -197,6 +201,9 @@ async function handlePostRequest(
 
     case API_ACTION.askAi.action:
       return aiHandler.askAi(body)
+
+    case API_ACTION.saveTeamSettings.action:
+      return teamSettingsHandler.saveTeamSettings(body)
 
     default:
       if (extendedApiRoutes.POST.has(action)) {

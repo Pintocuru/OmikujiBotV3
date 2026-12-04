@@ -25,6 +25,7 @@ export const API_ACTION = {
   loadPadStatus: { method: 'GET', action: 'load-pad-status' },
   loadGameConfig: { method: 'GET', action: 'load-game-config' },
   loadAiSettings: { method: 'GET', action: 'load-ai-settings' },
+  loadTeamSettings: { method: 'GET', action: 'load-team-settings' },
 
   // POST
   move: { method: 'POST', action: 'move' },
@@ -47,6 +48,7 @@ export const API_ACTION = {
   saveGameConfig: { method: 'POST', action: 'save-game-config' },
   saveAiSettings: { method: 'POST', action: 'save-ai-settings' },
   askAi: { method: 'POST', action: 'ask-ai' },
+  saveTeamSettings: { method: 'POST', action: 'save-team-settings' },
 } as const
 
 /**
