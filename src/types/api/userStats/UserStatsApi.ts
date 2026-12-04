@@ -40,15 +40,17 @@ export type _PatchMatchesControlFields = Assert<
  * 1ユーザーぶんの更新
  * - set: 指定したフィールドを上書き (tags / badges は配列ごと置き換え)
  * - addScore: score に加算 (複数の操作元から同時に加点しても、取りこぼさない)
- * 両方ある場合は set → addScore の順に適用する
+ * - addBadges: badges に追加 (url + label の和集合)
+ * 指定された操作は set → addScore → addBadges の順に適用する
  */
 export const UserStatsUpdateSchema = z
   .object({
     userId: z.string().min(1),
     set: UserStatsPatchSchema.optional(),
     addScore: z.number().finite().optional(),
+    addBadges: z.array(CommentBadgeSchema).optional(),
   })
-  .refine((u) => u.set !== undefined || u.addScore !== undefined, 'set か addScore のどちらかが必要です')
+  .refine((u) => u.set !== undefined || u.addScore !== undefined || u.addBadges !== undefined, 'set / addScore / addBadges のいずれかが必要です')
 export type UserStatsUpdateType = z.infer<typeof UserStatsUpdateSchema>
 
 /**
