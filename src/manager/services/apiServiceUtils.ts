@@ -118,6 +118,7 @@ const ERROR_MESSAGES: Record<ApiActionName, string> = {
   'ask-ai': 'AIへの問い合わせに失敗しました',
   'load-team-settings': 'チーム設定の読み込みに失敗しました',
   'save-team-settings': 'チーム設定の保存に失敗しました',
+  'save-score-record': '得点・チームの記録に失敗しました',
 }
 
 /**
