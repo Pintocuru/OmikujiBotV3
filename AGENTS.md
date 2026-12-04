@@ -2,7 +2,7 @@
 
 ## user-stats-layer-separation（作業ブランチ: user-stats-layer-separation）
 
-- 状態: 作業中 → コード変更・プッシュ済み（マージは依頼者が確認して行う。受け入れ条件の残項目は下記参照）
+- 状態: 完了（コード変更・プッシュ済み。マージは依頼者が確認して行う。テスト・ビルドは未実行のため、マージ前に実行を推奨）
 - 開始日: 2026-12-04
 - 実施した内容:
   - src/types/api/userStats/UserStatsRecordSchema.ts: UserStatsRecordSchema を部品スキーマの合成で再構成（UserStatsIdentitySchema＝ユーザー識別／UserStatsCommentStatsSchema＝コメント由来の統計／UserStatsControlFieldsSchema＝操作結果）。コメント由来の小さいレコードとして UserStatsEntrySchema（type UserStatsEntry）を追加。実行時の形はフラットのまま
@@ -19,6 +19,6 @@
   - generator 側の合成は UserStatsControlSync に getRecord/getAll を追加する形（読み取り専用の薄い層は作らない）。既存の generator の読み取りは profileImage と getUniqueCount のみで、操作結果を読むのはテストだけのため、変更範囲が最小になる
   - Manager の update は削除指定外のため残し、型だけ縮小（操作結果の反映用途は ControlSync へ移設済み）
 - 残っている作業:
-  - なし（コードは完了）。ただし下記のブロック要因により、テスト・ビルドはこの作業では実行できていない
+  - なし（コードは完了）。テスト・ビルドの実行は下記ブロック要因により未実施
 - ブロック要因:
   - この環境からは vitest / typecheck / build を実行できない（GitHub API 経由のみの作業のため）。受け入れ条件の「既存テストが通り」は未検証。マージ前にテストの実行を推奨
