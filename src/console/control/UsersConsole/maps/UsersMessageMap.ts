@@ -28,6 +28,9 @@ export const usersMessages = {
   teamBars: {
     title: 'チーム合計',
     total: (score: string, members: number) => `${score}点 / ${members}人`,
+    deltaLabel: '加算点',
+    deltaHint: '(マイナスで減算)',
+    apply: '適用',
   },
   teamNameDialog: {
     title: 'チーム名を編集',

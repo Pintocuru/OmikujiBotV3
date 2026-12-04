@@ -1,7 +1,7 @@
 // src/console/control/UsersConsole/scripts/usersConsole.ts
 // LiveConsole のユーザー操作画面で使う、並び替え・絞り込み・集計 (純粋関数)
 import { TeamCountType, TeamFilter, TeamTotal, UserSortKey } from '@/console/types'
-import { UserListItemType } from '@/types/api'
+import { UserListItemType, UserStatsUpdateType } from '@/types/api'
 import { DaisyUIColorType } from '@/types/core'
 
 const byName = (a: UserListItemType, b: UserListItemType) => a.userName.localeCompare(b.userName, 'ja')
@@ -75,6 +75,19 @@ export function buildTeamTotals(users: UserListItemType[], teams?: readonly Dais
     map.set(user.team, total)
   }
   return [...map.values()].sort((a, b) => b.totalScore - a.totalScore || a.team.localeCompare(b.team))
+}
+
+/**
+ * 指定チームの全メンバーに対する得点加算更新を作る (マイナス値は減算)。
+ * 対象は呼び出し時点のユーザー一覧に含まれる所属メンバー。
+ */
+export function buildTeamScoreUpdates(
+  users: UserListItemType[],
+  team: DaisyUIColorType,
+  delta: number
+): UserStatsUpdateType[] {
+  if (!Number.isFinite(delta) || delta === 0) return []
+  return users.filter((user) => user.team === team).map((user) => ({ userId: user.userId, addScore: delta }))
 }
 
 /**
