@@ -10,7 +10,8 @@
     </aside>
 
     <section class="flex min-w-0 flex-col gap-3">
-      <p v-if="records.length === 0" class="py-8 text-center opacity-60">まだ得点・チームの記録がありません</p>
+      <p v-if="status === 'loading'" class="py-8 text-center opacity-60">読み込み中...</p>
+      <p v-else-if="records.length === 0" class="py-8 text-center opacity-60">まだ得点・チームの記録がありません</p>
       <p v-else-if="!selectedRecord" class="py-8 text-center opacity-60">
         左の一覧から記録を選択してください
       </p>
@@ -72,12 +73,14 @@
 <script setup lang="ts">
   import { computed } from 'vue'
   import type { ScoreRecordType } from '@/types/api'
+  import type { ConsoleStatus } from '@/console/types'
   import { daisyUIColor } from '@/types/core/DaisyUiTheme'
   import { formatDateTime, formatNumber } from '@/console/common/scripts/formatters'
   import UserIcon from '@/console/common/components/UserIcon.vue'
   import ScoreRecordList from './ScoreRecordList.vue'
 
   const props = defineProps<{
+    status: ConsoleStatus
     records: ScoreRecordType[]
     selectedNumber: number | null
     selectedRecord: ScoreRecordType | null
