@@ -25,6 +25,7 @@ export const API_ACTION = {
   loadPadStatus: { method: 'GET', action: 'load-pad-status' },
   loadGameConfig: { method: 'GET', action: 'load-game-config' },
   loadAiSettings: { method: 'GET', action: 'load-ai-settings' },
+  loadTeamSettings: { method: 'GET', action: 'load-team-settings' },
 
   // POST
   move: { method: 'POST', action: 'move' },
@@ -47,6 +48,7 @@ export const API_ACTION = {
   saveGameConfig: { method: 'POST', action: 'save-game-config' },
   saveAiSettings: { method: 'POST', action: 'save-ai-settings' },
   askAi: { method: 'POST', action: 'ask-ai' },
+  saveTeamSettings: { method: 'POST', action: 'save-team-settings' },
 } as const
 
 /**
@@ -56,12 +58,9 @@ export const API_ACTION = {
 export type ExtensionActionName = string & Record<never, never>
 
 type ApiActionEntry = (typeof API_ACTION)[keyof typeof API_ACTION]
-
 /** 全アクション名 ('health' | 'list' | ...) */
 export type ApiActionName = ApiActionEntry['action']
-
 /** GET で呼ぶアクション名 */
 export type GetActionName = Extract<ApiActionEntry, { method: 'GET' }>['action']
-
 /** POST で呼ぶアクション名 */
 export type PostActionName = Extract<ApiActionEntry, { method: 'POST' }>['action']
