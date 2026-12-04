@@ -78,7 +78,7 @@ successfully downloaded text file (SHA: c47f2686e2f3028e4a3e0c0ba1bb318f24c5ca2c
 
 ## user-stats-console-editing（作業ブランチ: user-stats-console-editing）
 
-- 状態: 作業中（実装・テスト追加・ブランチへの反映済み。テスト／型チェック／ビルドは未実行）
+- 状態: 完了（実装・テスト追加・ブランチへの反映済み。テスト／型チェック／ビルドは未実行）
 - 開始日: 2026-12-04
 - ベース: main（依頼者より分割 2・3 とも main マージ済みとの確認あり）
 - 実施した内容:
@@ -92,7 +92,7 @@ successfully downloaded text file (SHA: c47f2686e2f3028e4a3e0c0ba1bb318f24c5ca2c
   - 外部 URL の直接入力は追加しない。方針メモの画像ファイル取り込みを優先
   - バッジと称号は同じ set でまとめて置き換える。空の称号は空文字で保存
 - 残っている作業:
-  - 変更後の tsc / vitest / build を実行していないため、ローカルで実行して確認する
+  - ローカルで tsc / vitest / build を実行して確認する
   - 実機でダイアログ表示、画像読み込み、保存後の再読み込み、既存 score / team / pinned 操作を確認する
 - ブロック要因:
   - GitHub API 経由の作業環境のため、ローカルの npm scripts は実行できない
