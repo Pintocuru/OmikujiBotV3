@@ -39,6 +39,17 @@
                 {{ user.userName.slice(0, 1) }}
               </span>
               <span class="truncate">{{ user.userName }}</span>
+              <span
+                v-for="badge in user.platformBadges"
+                :key="badge.url + badge.label"
+                class="inline-flex shrink-0"
+                :title="badge.label"
+              >
+                <img :src="badge.url" alt="" class="h-4 w-4 object-contain" />
+              </span>
+              <span v-if="platformAccessLabel(user.platformAccessLevel)" class="badge badge-outline badge-xs shrink-0">
+                {{ platformAccessLabel(user.platformAccessLevel) }}
+              </span>
               <span v-if="user.isManual" class="badge badge-outline badge-sm">{{ usersMessages.table.manual }}</span>
               <template v-else>
                 <span class="text-xs opacity-50">
@@ -117,6 +128,7 @@
 <script setup lang="ts">
   import type { UserListItemType } from '@/types/api'
   import type { DaisyUIColorType } from '@/types/core'
+  import type { UserAccessLevelType } from '@/types/OmikenComment'
   import { dialog } from '@/common/Dialog/dialogState'
   import { formatNumber } from '@/console/common/scripts/formatters'
   import { usersMessages } from '../maps/UsersMessageMap'
@@ -136,6 +148,19 @@
     setPinned: [userId: string, pinned: boolean]
     remove: [userId: string]
   }>()
+
+  const platformAccessLabel = (level: UserAccessLevelType): string | null => {
+    switch (level) {
+      case 'owner':
+        return usersMessages.table.owner
+      case 'moderator':
+        return usersMessages.table.moderator
+      case 'member':
+        return usersMessages.table.member
+      default:
+        return null
+    }
+  }
 
   // 使っていないチームに割り当て済みのユーザーは、そのチームのボタンも出す (割り当てが見えなくならないように)
   const teamsOf = (user: UserListItemType): readonly DaisyUIColorType[] =>
