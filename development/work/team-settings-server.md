@@ -1,6 +1,6 @@
 # チーム設定のサーバー移行（得点・チームの記録 分割 1/4）
 
-状態: 実装中 / 2026-12-04
+状態: 実装済み（型チェック・動作確認待ち） / 2026-12-04
 対象: OmikujiBotV3 本体
 全体方針: `development/work/score-records-overview.md`
 作業ブランチ: `team-settings-server`
