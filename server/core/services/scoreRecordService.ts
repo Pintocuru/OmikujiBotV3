@@ -33,7 +33,7 @@ export async function appendScoreRecord(
   return withLock(LOCK_KEY, async () => {
     const previous = await readStore()
     const record = ScoreRecordSchema.parse({ ...input, number: previous.nextNumber })
-    const next: Store = {
+    const next: ScoreRecordStoreType = {
       nextNumber: previous.nextNumber + 1,
       records: [...previous.records, record],
     }
