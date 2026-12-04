@@ -19,12 +19,17 @@ vi.mock('@server/core/services/fileSystemService', () => ({
   },
 }))
 
-const { getTeamSettings, saveTeamSettings } = await import('./teamSettingsService')
+let getTeamSettings: typeof import('./teamSettingsService').getTeamSettings
+let saveTeamSettings: typeof import('./teamSettingsService').saveTeamSettings
 
 describe('teamSettingsService', () => {
-  beforeEach(() => {
+  beforeEach(async () => {
     stored = null
     exists = false
+    vi.resetModules()
+    const service = await import('./teamSettingsService')
+    getTeamSettings = service.getTeamSettings
+    saveTeamSettings = service.saveTeamSettings
   })
 
   it('未保存なら既定値を返す', async () => {
@@ -39,5 +44,17 @@ describe('teamSettingsService', () => {
     expect(loaded).toEqual(settings)
     loaded.teamNames.success = '変更'
     await expect(getTeamSettings()).resolves.toEqual(settings)
+  })
+
+  it('既存ファイルの設定を読み込む', async () => {
+    stored = { teamCount: 5, teamNames: { warning: '黄チーム' } }
+    exists = true
+    await expect(getTeamSettings()).resolves.toEqual(stored)
+  })
+
+  it('壊れた設定ファイルは読み込みエラーにする', async () => {
+    stored = { teamCount: 1, teamNames: {} }
+    exists = true
+    await expect(getTeamSettings()).rejects.toThrow()
   })
 })
