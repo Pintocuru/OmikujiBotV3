@@ -1,0 +1,51 @@
+// server/core/services/scoreRecordService.ts
+// 配信単位に紐づかない、得点・チームの記録帳。
+// nextNumber は記録削除後も減らさず、通し番号の再利用を防ぐ。
+import { z } from 'zod'
+import * as fileSystem from '@server/core/services/fileSystemService'
+import { FILE_NAME } from '@server/core/constants'
+import { withLock } from '@server/core/utils/mutex'
+import { ScoreRecordSchema, type ScoreRecordType } from '@/types/api'
+
+const LOCK_KEY = 'score-records'
+const StoreSchema = z.object({
+  nextNumber: z.number().int().positive(),
+  records: z.array(ScoreRecordSchema),
+})
+type Store = z.infer<typeof StoreSchema>
+
+const emptyStore = (): Store => ({ nextNumber: 1, records: [] })
+
+async function readStore(): Promise<Store> {
+  try {
+    return StoreSchema.parse(await fileSystem.loadFile('data', FILE_NAME.scoreRecords))
+  } catch (error: any) {
+    if (error?.code === 'ENOENT') return emptyStore()
+    // 記録帳が壊れている場合、空で上書きして過去の記録を失わないよう停止する。
+    throw error
+  }
+}
+
+/** 記録を追加。保存前の状態を返し、後続の UserStats 保存に失敗した場合に戻せるようにする。 */
+export async function appendScoreRecord(
+  input: Omit<ScoreRecordType, 'number'>
+): Promise<{ record: ScoreRecordType; previous: Store }> {
+  return withLock(LOCK_KEY, async () => {
+    const previous = await readStore()
+    const record = ScoreRecordSchema.parse({ ...input, number: previous.nextNumber })
+    const next: Store = {
+      nextNumber: previous.nextNumber + 1,
+      records: [...previous.records, record],
+    }
+    await fileSystem.saveFile('data', FILE_NAME.scoreRecords, JSON.stringify(next))
+    return { record, previous }
+  })
+}
+
+/** 記録保存後に UserStats の保存が失敗した場合のロールバック */
+export async function rollbackScoreRecords(previous: unknown): Promise<void> {
+  const validated = StoreSchema.parse(previous)
+  await withLock(LOCK_KEY, () =>
+    fileSystem.saveFile('data', FILE_NAME.scoreRecords, JSON.stringify(validated))
+  )
+}
