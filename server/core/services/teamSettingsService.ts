@@ -8,18 +8,23 @@ import { TeamSettingsSchema, type TeamSettingsType } from '@/types/api'
 const DEFAULT_SETTINGS: TeamSettingsType = { teamCount: 8, teamNames: {} }
 let cache: TeamSettingsType | null = null
 
+const cloneSettings = (settings: TeamSettingsType): TeamSettingsType => ({
+  teamCount: settings.teamCount,
+  teamNames: { ...settings.teamNames },
+})
+
 /** チーム設定を取得。ファイル未作成なら既定値を返す */
 export async function getTeamSettings(): Promise<TeamSettingsType> {
-  if (cache) return cache
+  if (cache) return cloneSettings(cache)
   return withLock('team-settings', async () => {
-    if (cache) return cache
+    if (cache) return cloneSettings(cache)
     try {
       cache = TeamSettingsSchema.parse(await fileSystem.loadFile('data', FILE_NAME.teamSettings))
     } catch (error: any) {
       if (error?.code === 'ENOENT') cache = DEFAULT_SETTINGS
       else throw error
     }
-    return cache
+    return cloneSettings(cache)
   })
 }
 
