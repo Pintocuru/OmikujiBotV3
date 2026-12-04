@@ -73,8 +73,7 @@
   import type { TeamFilter, UserSortKey } from '@/console/types'
   import StatusNotice from '@/console/common/components/StatusNotice.vue'
   import { useMockUsers } from './composables/useMockUsers'
-  import { useTeamCount } from './composables/useTeamCount'
-  import { useTeamNames } from './composables/useTeamNames'
+  import { useTeamSettings } from './composables/useTeamSettings'
   import { useUsersConsole } from './composables/useUsersConsole'
   import { usersMessages } from './maps/UsersMessageMap'
   import { buildTeamTotals, filterUsers, sortUsers } from './scripts/usersConsole'
@@ -117,7 +116,7 @@
   const teamFilter = ref<TeamFilter>('all')
 
   // チームの数 (0 = チーム区分なし)。使わなくなったチームで絞り込んだままにならないよう、「すべてのチーム」に戻す
-  const { teamCount, teams } = useTeamCount()
+  const { teamCount, teams, teamLabel, saveTeamNames } = useTeamSettings()
   watch(teams, (value) => {
     if (teamFilter.value !== 'all' && teamFilter.value !== 'none' && !value.includes(teamFilter.value))
       teamFilter.value = 'all'
@@ -125,7 +124,6 @@
   })
 
   // チーム名 (チーム色の名前は出さず、「チーム1」や、付けた名前を表示する)
-  const { teamLabel, saveTeamNames } = useTeamNames()
   const teamNameDialog = ref<InstanceType<typeof TeamNameDialog>>()
   const userBadgeTitleDialog = ref<InstanceType<typeof UserBadgeTitleDialog>>()
   const editingUser = ref<UserListItemType | null>(null)
