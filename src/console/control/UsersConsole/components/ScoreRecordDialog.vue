@@ -4,6 +4,7 @@
     <div class="modal-box max-w-lg">
       <h3 class="text-lg font-bold">{{ usersMessages.scoreRecord.title }}</h3>
       <p class="py-2 text-sm opacity-70">{{ usersMessages.scoreRecord.description }}</p>
+      <div v-if="error" class="alert alert-error my-2 py-2 text-sm">{{ error }}</div>
 
       <label class="form-control w-full gap-1">
         <span class="label-text">{{ usersMessages.scoreRecord.titleLabel }}</span>
@@ -47,7 +48,7 @@
   import { ref } from 'vue'
   import { usersMessages } from '../maps/UsersMessageMap'
 
-  const props = defineProps<{ saving: boolean }>()
+  const props = defineProps<{ saving: boolean; error: string }>()
   const emit = defineEmits<{ save: [input: { title: string; description: string }] }>()
 
   const dialogRef = ref<HTMLDialogElement>()
