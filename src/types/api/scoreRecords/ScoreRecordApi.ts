@@ -36,3 +36,14 @@ export const SaveScoreRecordResponseSchema = z.object({
   reset: z.literal(true),
 })
 export type SaveScoreRecordResponseType = z.infer<typeof SaveScoreRecordResponseSchema>
+
+/** 記録一覧のレスポンス */
+export const ScoreRecordListResponseSchema = z.array(ScoreRecordSchema)
+export type ScoreRecordListResponseType = z.infer<typeof ScoreRecordListResponseSchema>
+
+/** 記録削除リクエスト */
+export const DeleteScoreRecordRequestSchema = z.object({ number: z.number().int().positive() })
+export type DeleteScoreRecordRequestType = z.infer<typeof DeleteScoreRecordRequestSchema>
+
+export const DeleteScoreRecordResponseSchema = z.object({ deleted: z.literal(true) })
+export type DeleteScoreRecordResponseType = z.infer<typeof DeleteScoreRecordResponseSchema>
