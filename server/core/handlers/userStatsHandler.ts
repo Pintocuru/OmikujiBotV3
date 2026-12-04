@@ -144,7 +144,7 @@ export async function resetUserStats(body: unknown): Promise<ApiResult> {
   if (!parsed.ok) return badRequest(parsed.error)
 
   return withLock(LOCK_KEY, () =>
-    guard('Reset user stats', 'Failed to reset user stats', async () => {
+    guard<unknown>('Reset user stats', 'Failed to reset user stats', async () => {
       const state = await getState()
       const revision = state.revision + 1
 
