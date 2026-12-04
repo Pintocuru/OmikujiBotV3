@@ -31,7 +31,6 @@ export interface RankingRow {
 // ?
 export interface TeamTotal {
   team: DaisyUIColorType
-  memberScore: number // メンバーの得点の合計
   totalScore: number // メンバーの得点の合計
   memberCount: number
 }
