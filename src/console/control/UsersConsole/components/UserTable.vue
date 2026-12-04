@@ -168,6 +168,7 @@
     setTeam: [userId: string, team: DaisyUIColorType | null]
     setPinned: [userId: string, pinned: boolean]
     remove: [userId: string]
+    edit: [userId: string]
   }>()
 
   const platformAccessLabel = (level: UserAccessLevelType): string | null => {
