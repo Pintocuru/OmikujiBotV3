@@ -22,7 +22,7 @@ const record = (userId: string, tc: number): UserStatsRecord =>
 
 describe('buildUserList', () => {
   it('活動マップの値 (この枠でのコメント数・ギフト金額) を、各ユーザーに合流させる。tc は commentCount のまま', () => {
-    const activity = new Map([['u1', { tc: 1234, no: 5, giftPrice: 5000 }]])
+    const activity = new Map([['u1', { userName: '', profileImage: '', tc: 1234, no: 5, giftPrice: 5000 }]])
     const [item] = buildUserList([record('u1', 1234)], new Map(), activity)
     expect(item).toMatchObject({ userId: 'u1', commentCount: 1234, streamCommentCount: 5, giftPrice: 5000 })
   })
@@ -45,7 +45,7 @@ describe('buildUserList', () => {
     const controls = new Map<string, UserStatsControlType>([
       ['manual:1', { rev: 1, updatedAt: 1, isManual: true, userName: '手動さん' }],
     ])
-    const activity = new Map([['manual:1', { tc: 9, no: 9, giftPrice: 900 }]])
+    const activity = new Map([['manual:1', { userName: '', profileImage: '', tc: 9, no: 9, giftPrice: 900 }]])
     const [item] = buildUserList([], controls, activity)
     expect(item).toMatchObject({ isManual: true, streamCommentCount: 0, giftPrice: 0 })
   })

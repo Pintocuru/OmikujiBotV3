@@ -2,7 +2,7 @@
 // 配信 (枠) ごとの、ユーザーのコメント数とギフト金額。プラグイン (わんコメ) が受け取ったコメントと meta から作る。
 // コメント由来の名簿 (userListService の UserStatsManager) とは別に持つ。名簿のリセット (clear) の影響は受けない。
 //
-// - 活動マップ: userId → { tc, no, giftPrice }。更新はコメントの記録 (recordComment) だけ。外部から値を書き換える経路は作らない
+// - 活動マップ: userId → { userName, profileImage, tc, no, giftPrice }。更新はコメントの記録 (recordComment) だけ。外部から値を書き換える経路は作らない
 // - 枠の判定: サービスごとの isLive / startTime を見て、全サービス合算で1枠とする (ルールは processMeta)
 // - 保存: 枠ごとに1ファイル (data/stream-activity/<streamId>.json)。配信中は間引いて保存し、枠の切り替えと配信終了では確定保存する
 import { z } from 'zod'
@@ -14,13 +14,17 @@ import { withLock } from '@server/core/utils/mutex'
 import { createStreamId } from '@server/core/utils/streamId'
 import { isSafeRecordKey } from '@server/core/utils/validation'
 
-const LOCK_KEY = 'stream-activity'
+/** 保存・削除をまとめて直列にする lock の key (閲覧 API の削除も、保存と割り込み合わないよう同じ key を使う) */
+export const STREAM_ACTIVITY_LOCK_KEY = 'stream-activity'
+const LOCK_KEY = STREAM_ACTIVITY_LOCK_KEY
 
 /** 配信中の保存の間隔 (ms)。コメントのたびには書かず、この間隔で間引く */
 export const STREAM_ACTIVITY_SAVE_INTERVAL_MS = 3000
 
 /** 1ユーザーの、この枠での活動 */
 export interface StreamActivity {
+  userName: string // コメントの最新の名前 (閲覧画面で表示する)
+  profileImage: string // コメントの最新のアイコン (http(s) の URL のみ。なければ空)
   tc: number // コメントの meta の最新値 (個人コメント総数)
   no: number // コメントの meta の最新値 (この枠での個人コメント数)
   giftPrice: number // この枠でのギフト金額の累計
@@ -42,6 +46,10 @@ export interface StreamActivityFile {
   users: StreamActivityMap
 }
 
+/** 開発用の活動値の入力 (名前・アイコンは省略できる) */
+export type SeedActivity = { userId: string } & Pick<StreamActivity, 'tc' | 'no' | 'giftPrice'> &
+  Partial<Pick<StreamActivity, 'userName' | 'profileImage'>>
+
 /** 保存先。テストでは差し替える */
 export interface StreamActivityStore {
   /** 直近に保存された枠を読む。無ければ null */
@@ -59,11 +67,23 @@ interface ServiceState {
   startTime: number | null
 }
 
-/** コメント1件を活動マップに反映する。tc / no は meta の最新値で上書き、giftPrice は加算 (null は 0) */
+/**
+ * 保存するアイコンは http(s) の URL のみ (GameLog の userMap と同じ)
+ * base64 (コメントテスター) はファイルが膨らむので保存しない
+ */
+export const toStorableProfileImage = (value: string | undefined): string =>
+  value && /^https?:\/\//i.test(value) ? value : ''
+
+/**
+ * コメント1件を活動マップに反映する。tc / no は meta の最新値で上書き、giftPrice は加算 (null は 0)
+ * 名前は最新の値。アイコンは最新の http(s) の URL (保存できない値のときは、直前のものを残す)
+ */
 function applyComment(map: StreamActivityMap, omiken: OmikenCommentType): void {
   if (!isSafeRecordKey(omiken.userId)) return
   const previous = map.get(omiken.userId)
   map.set(omiken.userId, {
+    userName: omiken.userName,
+    profileImage: toStorableProfileImage(omiken.profileImage) || (previous?.profileImage ?? ''),
     tc: omiken.meta.tc,
     no: omiken.meta.no,
     giftPrice: (previous?.giftPrice ?? 0) + (omiken.giftPrice ?? 0),
@@ -73,7 +93,14 @@ function applyComment(map: StreamActivityMap, omiken: OmikenCommentType): void {
 /** 保留していた更新 (pending) を、枠の活動マップに合流させる。規則は applyComment と同じ (tc / no は新しい値、giftPrice は加算) */
 function mergeInto(base: StreamActivityMap, pending: StreamActivityMap): void {
   for (const [userId, update] of pending) {
-    base.set(userId, { tc: update.tc, no: update.no, giftPrice: (base.get(userId)?.giftPrice ?? 0) + update.giftPrice })
+    const previous = base.get(userId)
+    base.set(userId, {
+      userName: update.userName,
+      profileImage: update.profileImage || (previous?.profileImage ?? ''),
+      tc: update.tc,
+      no: update.no,
+      giftPrice: (previous?.giftPrice ?? 0) + update.giftPrice,
+    })
   }
 }
 
@@ -106,6 +133,11 @@ export class StreamActivityTracker {
     this.markDirty()
   }
 
+  /** 現在の枠の ID (枠がまだ決まっていなければ null)。閲覧 API が、進行中の枠を削除させないために使う */
+  getCurrentStreamId(): string | null {
+    return this.frame?.id ?? null
+  }
+
   /** 現在の活動マップ (最初の meta が届くまでは、保留中の更新) */
   getActivity(): ReadonlyMap<string, StreamActivity> {
     return this.phase === 'awaiting' ? this.pending : this.frame!.users
@@ -132,10 +164,18 @@ export class StreamActivityTracker {
   }
 
   /** 開発用のダミーユーザーの活動値を、そのまま入れる (開発サーバー専用。コメントの経路ではないので、加算ではなく置き換え。保存はしない) */
-  seedActivity(users: Iterable<{ userId: string } & StreamActivity>): void {
+  seedActivity(users: Iterable<SeedActivity>): void {
     const target = this.phase === 'awaiting' ? this.pending : this.frame!.users
-    for (const { userId, tc, no, giftPrice } of users) {
-      if (isSafeRecordKey(userId)) target.set(userId, { tc, no, giftPrice })
+    for (const { userId, userName, profileImage, tc, no, giftPrice } of users) {
+      if (isSafeRecordKey(userId)) {
+        target.set(userId, {
+          userName: userName ?? '',
+          profileImage: toStorableProfileImage(profileImage),
+          tc,
+          no,
+          giftPrice,
+        })
+      }
     }
   }
 
@@ -283,12 +323,22 @@ export class StreamActivityTracker {
 // ---------------------------------------------------------------------------
 
 /** 保存ファイル (server/data/stream-activity/<streamId>.json) の形。ファイル名が枠 ID */
-const StreamActivityFileSchema = z.object({
+// userName / profileImage は後から足した項目。無い過去のファイルも読めるよう、任意 (既定は空) にしている
+export const StreamActivityFileSchema = z.object({
   streamId: StreamIdSchema,
-  users: z.record(z.string(), z.object({ tc: z.number(), no: z.number(), giftPrice: z.number() })),
+  users: z.record(
+    z.string(),
+    z.object({
+      userName: z.string().default(''),
+      profileImage: z.string().default(''),
+      tc: z.number(),
+      no: z.number(),
+      giftPrice: z.number(),
+    })
+  ),
 })
 
-const toFileName = (streamId: string) => `${streamId}.json`
+export const toFileName = (streamId: string) => `${streamId}.json`
 
 /** 読めないファイルは、次の保存で上書きされて消えないよう、別名に退避する (退避先は枠 ID として読まれない名前) */
 async function backupUnreadableFile(streamId: string, cause: unknown): Promise<void> {
@@ -356,8 +406,10 @@ export const getStreamActivity = (): ReadonlyMap<string, StreamActivity> => trac
 export const startSingleStreamActivity = (): void => tracker.startSingleFrame()
 
 /** 開発サーバー: ダミーユーザーの活動値を入れる */
-export const seedStreamActivity = (users: Iterable<{ userId: string } & StreamActivity>): void =>
-  tracker.seedActivity(users)
+export const seedStreamActivity = (users: Iterable<SeedActivity>): void => tracker.seedActivity(users)
+
+/** 現在の枠の ID (閲覧 API の削除で、進行中の枠を守るために使う。枠がまだ決まっていなければ null) */
+export const getCurrentStreamActivityId = (): string | null => tracker.getCurrentStreamId()
 
 /**
  * プラグインの subscribe('meta', ...) の引数を、枠管理の入力に変換する (引数の解釈はここだけ)
