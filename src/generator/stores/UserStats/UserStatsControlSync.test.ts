@@ -115,6 +115,33 @@ describe('UserStatsControlSync', () => {
     expect(sync.getRecord('manual:1')).toBeNull()
   })
 
+  it('部分リセットは isFull=false の差分として各ユーザーへ反映される', () => {
+    const manager = new UserStatsManager()
+    const sync = new UserStatsControlSync(manager)
+    manager.recordComment(comment('a'))
+    manager.recordComment(comment('b'))
+
+    sync.apply({
+      revision: 1,
+      isFull: true,
+      users: {
+        a: control({ score: 12, team: 'success', order: 2, pinned: true, tags: ['x'], title: '覇者', badges: [{ url: 'badge', label: '優勝' }] }),
+        b: control({ score: 5, title: '常連' }),
+      },
+    })
+    sync.apply({
+      revision: 2,
+      isFull: false,
+      users: {
+        a: control({ rev: 2, updatedAt: 2, team: 'success', order: 2, pinned: true, tags: ['x'], title: '覇者', badges: [{ url: 'badge', label: '優勝' }] }),
+        b: control({ rev: 2, updatedAt: 2, score: 5, title: '常連' }),
+      },
+    })
+
+    expect(sync.getRecord('a')).toMatchObject({ score: 0, team: 'success', order: 2, pinned: true, tags: ['x'], title: '覇者' })
+    expect(sync.getRecord('b')).toMatchObject({ score: 5, team: null, title: '常連' })
+  })
+
   it('isFull の取り込みで操作結果が差し替わり、含まれないユーザーは既定値に戻る', () => {
     const manager = new UserStatsManager()
     const sync = new UserStatsControlSync(manager)
