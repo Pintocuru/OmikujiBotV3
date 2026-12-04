@@ -1,5 +1,5 @@
 // src/console/control/UsersConsole/composables/useTeamSettings.ts
-import { computed, ref, watch } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 import { daisyUIColor, type DaisyUIColorType } from '@/types/core'
 import type { TeamCountType } from '@/console/types'
 import { usersMessages } from '../maps/UsersMessageMap'
@@ -11,12 +11,13 @@ type TeamNames = Partial<Record<DaisyUIColorType, string>>
 const DEFAULT_TEAM_COUNT: TeamCountType = 8
 const MAX_LENGTH = usersMessages.teamNameDialog.maxLength
 
-// UsersConsole は画面内で一度だけ共有状態を使う。
+// UsersConsole 内で共有するサーバー設定。
 const teamCount = ref<TeamCountType>(DEFAULT_TEAM_COUNT)
 const names = ref<TeamNames>({})
 let initialized = false
 let initialization: Promise<void> | null = null
-let saveQueue = Promise.resolve()
+let loadingFromServer = false
+let saveQueue: Promise<void> = Promise.resolve()
 
 const teamLabel = (team: DaisyUIColorType): string => names.value[team] ?? defaultTeamName(team)
 
@@ -26,16 +27,19 @@ function currentSettings(): TeamSettingsType {
 
 function persist(): Promise<void> {
   const snapshot = currentSettings()
-  saveQueue = saveQueue.then(() => teamSettingsApi.saveTeamSettings(snapshot))
+  saveQueue = saveQueue.catch(() => undefined).then(() => teamSettingsApi.saveTeamSettings(snapshot))
   return saveQueue
 }
 
 async function initialize(): Promise<void> {
   if (initialized) return
   if (!initialization) {
-    initialization = teamSettingsApi.loadTeamSettings().then((settings) => {
+    initialization = teamSettingsApi.loadTeamSettings().then(async (settings) => {
+      loadingFromServer = true
       teamCount.value = settings.teamCount
       names.value = settings.teamNames
+      await nextTick()
+      loadingFromServer = false
       initialized = true
     }).catch((error) => {
       console.error('Failed to load team settings:', error)
@@ -49,9 +53,9 @@ async function initialize(): Promise<void> {
 export function useTeamSettings() {
   const teams = computed(() => pickTeams(teamCount.value))
 
-  // 初期ロード完了後の変更だけを保存する。
   watch(teamCount, () => {
-    if (initialized) void persist().catch((error) => console.error('Failed to save team settings:', error))
+    if (initialized && !loadingFromServer)
+      void persist().catch((error) => console.error('Failed to save team settings:', error))
   })
 
   const saveTeamNames = async (next: Partial<Record<DaisyUIColorType, string>>) => {
@@ -71,6 +75,5 @@ export function useTeamSettings() {
   }
 
   void initialize()
-
   return { teamCount, teams, teamLabel, saveTeamNames }
 }
