@@ -19,8 +19,8 @@
               <span>{{ displayName(user) }}</span>
             </div>
           </td>
-          <!-- UsersConsole と同じ「1234コメ(+5)」: 総数 (+この配信での増分。0 ならかっこなし) -->
-          <td class="text-right font-mono">{{ usersMessages.table.commentCount(user.tc, user.no) }}</td>
+          <!-- 列見出しで意味が分かるため、値には単位や絵文字を付けない -->
+          <td class="text-right font-mono">{{ formatCommentCount(user.tc, user.no) }}</td>
           <td class="text-right font-mono">{{ formatNumber(user.giftPrice) }}</td>
         </tr>
       </tbody>
@@ -32,9 +32,11 @@
   import type { StreamActivityUserType } from '@/types/api'
   import { formatNumber } from '@/console/common/scripts/formatters'
   import UserIcon from '@/console/common/components/UserIcon.vue'
-  // コメント数の表示文言は UsersConsole と同じもの (UsersConsole 側は変更せず、そのまま使う)
-  import { usersMessages } from '@/console/control/UsersConsole/maps/UsersMessageMap'
   import { displayName } from '../scripts/summarizeActivity'
 
   defineProps<{ users: StreamActivityUserType[] }>()
+
+  // 総コメント数 (+この配信での増分)。増分が 0 の場合は括弧を省略する
+  const formatCommentCount = (total: number, stream: number): string =>
+    `${formatNumber(total)}${stream > 0 ? `(+${formatNumber(stream)})` : ''}`
 </script>
