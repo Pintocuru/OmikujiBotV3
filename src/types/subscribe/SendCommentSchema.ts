@@ -2,6 +2,7 @@
 // わんコメにpostする際の型定義
 import { z } from 'zod'
 import { idSchema } from '@/types/core/BaseSchema'
+import { CommentBadgeSchema } from '@/types/core/CommentBadge'
 
 /**
  * Service スキーマ
@@ -18,12 +19,6 @@ const ServicePickSchema = z.object({
  * @onecomme.com/onesdk/types/BaseResponse
  * @onecomme.com/onesdk/types/Comment
  */
-
-// CommentBadgeSchema
-export const CommentBadgeSchema = z.object({
-  url: z.string(),
-  label: z.string(),
-})
 
 export const CommentPickSchema = z.object({
   id: idSchema,
