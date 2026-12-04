@@ -14,6 +14,9 @@ import {
   UserStatsUpdateResponseType,
   UserStatsUpdateType,
   UserStatsResetScopeType,
+  SaveScoreRecordRequestType,
+  SaveScoreRecordResponseSchema,
+  SaveScoreRecordResponseType,
 } from '@/types/api'
 import { BaseApiClient } from './baseApiClient'
 
@@ -107,6 +110,13 @@ class UserStatsApiService extends BaseApiClient {
     })
     this.validateResponse(response, '称号・バッジの付与に失敗しました')
     return UserStatsUpdateResponseSchema.parse(response.data)
+  }
+
+  /** 記録を保存し、成功した場合に得点だけをリセットする */
+  async saveScoreRecord(input: SaveScoreRecordRequestType): Promise<SaveScoreRecordResponseType> {
+    const response = await this.post(API_ACTION.saveScoreRecord.action, input)
+    this.validateResponse(response, '得点・チームの記録に失敗しました')
+    return SaveScoreRecordResponseSchema.parse(response.data)
   }
 
   /**
