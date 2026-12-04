@@ -15,7 +15,7 @@ vi.mock('@server/core/services/fileSystemService', () => ({
   loadFile: async (_root: string | null, name: string) => {
     if (name !== 'userStats.json' || state.userStats === null)
       throw Object.assign(new Error('not found'), { code: 'ENOENT' })
-    return structuredClone(state.userStats)
+    return JSON.parse(JSON.stringify(state.userStats))
   },
   saveFile: async (_root: string | null, name: string, content: string) => {
     if (name === 'userStats.json') {
@@ -71,7 +71,7 @@ describe('userStatsHandler.saveScoreRecord', () => {
 
   beforeEach(async () => {
     vi.resetModules()
-    state.userStats = structuredClone(initialStats)
+    state.userStats = JSON.parse(JSON.stringify(initialStats))
     state.savedUserStats = null
     state.failRecord = false
     state.failUserStatsSave = false
