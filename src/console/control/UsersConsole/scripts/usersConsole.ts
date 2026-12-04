@@ -12,13 +12,13 @@ const byName = (a: UserListItemType, b: UserListItemType) => a.userName.localeCo
 /**
  * 並び替え (元の配列は変えない)
  * - ピン留めしたユーザーは、どの並びでも先頭 (ピン留めの中は、選んだ並び順)
- * - recent: 最後のコメントが新しい順。コメントしていないユーザー (手動追加) は最後
+ * - team: チーム色順。チームなしは最後
  */
 export function sortUsers(users: UserListItemType[], key: UserSortKey): UserListItemType[] {
   const compare = (a: UserListItemType, b: UserListItemType): number => {
     switch (key) {
-      case 'recent':
-        return b.lastCommentAt - a.lastCommentAt || byName(a, b)
+      case 'team':
+        return (a.team === null ? 999 : TEAM_COLOR_ORDER.indexOf(a.team)) - (b.team === null ? 999 : TEAM_COLOR_ORDER.indexOf(b.team)) || byName(a, b)
       case 'score':
         return b.score - a.score || byName(a, b)
       case 'name':
@@ -53,18 +53,16 @@ export function pickTeams(count: TeamCountType): DaisyUIColorType[] {
 
 /**
  * チームごとの合計得点 (使うチームすべて。固定の色順)
- * 合計 = メンバーの得点の合計 + チーム自体の得点。メンバーがいないチームも、チーム得点を付けられるよう含める
- * 使っていないチームに割り当て済みのユーザーは、合計に含めない
+ * 合計 = 所属メンバーの得点の合計
  */
 export function buildTeamTotals(
   users: UserListItemType[],
   teams: readonly DaisyUIColorType[],
-  teamScores: TeamScoresType = {}
+  _teamScores: TeamScoresType = {}
 ): TeamTotal[] {
   const map = new Map<DaisyUIColorType, TeamTotal>()
   for (const team of teams) {
-    const teamScore = teamScores[team] ?? 0
-    map.set(team, { team, memberScore: 0, teamScore, totalScore: teamScore, memberCount: 0 })
+    map.set(team, { team, memberScore: 0, teamScore: 0, totalScore: 0, memberCount: 0 })
   }
   for (const user of users) {
     const total = user.team === null ? undefined : map.get(user.team)
