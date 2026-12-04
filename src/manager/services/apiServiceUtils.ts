@@ -116,6 +116,8 @@ const ERROR_MESSAGES: Record<ApiActionName, string> = {
   'load-ai-settings': 'AI設定の読み込みに失敗しました',
   'save-ai-settings': 'AI設定の保存に失敗しました',
   'ask-ai': 'AIへの問い合わせに失敗しました',
+  'load-team-settings': 'チーム設定の読み込みに失敗しました',
+  'save-team-settings': 'チーム設定の保存に失敗しました',
 }
 
 /**
