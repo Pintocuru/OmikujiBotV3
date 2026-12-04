@@ -130,13 +130,6 @@
     editingUser.value = users.value.find((user) => user.userId === userId) ?? null
     void nextTick(() => userBadgeTitleDialog.value?.open())
   }
-  const userBadgeTitleDialog = ref<InstanceType<typeof UserBadgeTitleDialog>>()
-  const editingUser = ref<UserListItemType | null>(null)
-
-  const openUserEditor = (userId: string) => {
-    editingUser.value = users.value.find((user) => user.userId === userId) ?? null
-    void nextTick(() => userBadgeTitleDialog.value?.open())
-  }
 
   // ピン留めしたユーザーは、どの並びでも先頭 (sortUsers)
   const visibleUsers = computed(() =>
