@@ -4,11 +4,11 @@
   <div class="stats stats-vertical sm:stats-horizontal bg-base-200 w-full shadow-sm">
     <div class="stat py-2">
       <div class="stat-title">参加ユーザー</div>
-      <div class="stat-value text-2xl">{{ formatNumber(totals.userCount) }}<span class="text-sm"> 人</span></div>
+      <div class="stat-value text-2xl">{{ formatNumber(totals.userCount) }}</div>
     </div>
     <div class="stat py-2">
       <div class="stat-title">合計コメント数</div>
-      <div class="stat-value text-2xl">{{ formatNumber(totals.totalComments) }}<span class="text-sm"> コメ</span></div>
+      <div class="stat-value text-2xl">{{ formatNumber(totals.totalComments) }}</div>
     </div>
     <div class="stat py-2">
       <div class="stat-title">合計ギフト金額</div>
