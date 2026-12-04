@@ -34,10 +34,13 @@
           <!-- ユーザー -->
           <td>
             <div class="flex items-center gap-2">
+              <!-- ユーザーアイコン -->
               <img v-if="user.profileImage" :src="user.profileImage" alt="" class="h-6 w-6 rounded-full object-cover" />
               <span v-else class="flex h-6 w-6 items-center justify-center rounded-full bg-base-300 text-xs">
                 {{ user.userName.slice(0, 1) }}
               </span>
+
+              <!-- 名前 -->
               <span class="truncate">{{ user.userName }}</span>
               <span
                 v-for="badge in user.platformBadges"
@@ -47,6 +50,17 @@
               >
                 <img :src="badge.url" alt="" class="h-4 w-4 object-contain" />
               </span>
+
+              <!-- 二つ名 -->
+              <span
+                v-if="user.title"
+                class="badge badge-primary badge-outline badge-xs max-w-32 shrink-0 truncate"
+                :title="user.title"
+              >
+                {{ user.title }}
+              </span>
+
+              <!-- バッジ -->
               <span
                 v-for="badge in user.badges"
                 :key="'app:' + badge.url + badge.label"
@@ -55,13 +69,17 @@
               >
                 <img :src="badge.url" alt="" class="h-4 w-4 object-contain" />
               </span>
-              <span
-                v-if="user.title"
-                class="badge badge-primary badge-outline badge-xs max-w-32 shrink-0 truncate"
-                :title="user.title"
+
+              <!-- 編集ボタン -->
+              <button
+                class="btn btn-ghost btn-xs btn-square"
+                :aria-label="usersMessages.table.edit"
+                :title="usersMessages.table.edit"
+                @click="emit('edit', user.userId)"
               >
-                {{ user.title }}
-              </span>
+                <Pencil class="h-3 w-3" />
+              </button>
+
               <span v-if="platformAccessLabel(user.platformAccessLevel)" class="badge badge-outline badge-xs shrink-0">
                 {{ platformAccessLabel(user.platformAccessLevel) }}
               </span>
@@ -117,14 +135,6 @@
           <!-- 削除 (手動ユーザーのみ) -->
           <td>
             <div class="flex items-center gap-1">
-              <button
-                class="btn btn-ghost btn-xs btn-square"
-                :aria-label="usersMessages.table.edit"
-                :title="usersMessages.table.edit"
-                @click="emit('edit', user.userId)"
-              >
-                <Pencil class="h-3 w-3" />
-              </button>
               <div v-if="user.isManual" class="tooltip tooltip-top" :data-tip="usersMessages.table.remove">
                 <button
                   class="btn btn-ghost btn-xs btn-square"
