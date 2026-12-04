@@ -1,12 +1,16 @@
 // src/common/UserStats/UserStatsManager.ts
-import { UserStatsRecord } from '@/types/api'
+// コメント由来の名簿 (UserStatsEntry) を管理するクラス。
+// 操作結果 (score / team / order / pinned / tags / badges) は持たない。保存されるのは
+// UserStatsControlSchema (サーバー) で、Manager のレコードは保存形式でも合成ビュー (UserStatsRecord) でもない。
+// 操作結果との合成は、generator 側では UserStatsControlSync、サーバー側では buildUserList が担う。
+import { UserStatsEntry } from '@/types/api'
 import { OmikenCommentType } from '@/types/OmikenComment'
 
-type StatsEventListener = (record: UserStatsRecord) => void
+type StatsEventListener = (record: UserStatsEntry) => void
 
 /**
- * 配信全体のユーザー統計を管理するクラス
- * コメント受信のたびに更新され、lastVisit・liveComments を保持する
+ * 配信全体のユーザー名簿を管理するクラス
+ * コメント受信のたびに更新され、コメント由来の値 (tc / no / isSyoken / giftPrice / lastVisit) を保持する
  */
 export class UserStatsManager {
   private readonly listeners = new Set<StatsEventListener>()
@@ -16,17 +20,17 @@ export class UserStatsManager {
    *   画面から変更を追跡したい generator は、shallowReactive(new Map()) を渡す。
    *   記録は更新のたびに新しいオブジェクトで差し替えるので、shallow で足りる。
    */
-  constructor(private readonly stats: Map<string, UserStatsRecord> = new Map()) {}
+  constructor(private readonly stats: Map<string, UserStatsEntry> = new Map()) {}
 
   // コメントを受け取った時に呼び出す
-  recordComment(omiken: OmikenCommentType): UserStatsRecord {
+  recordComment(omiken: OmikenCommentType): UserStatsEntry {
     const { userId, userName, profileImage, timestamp } = omiken
     const { tc, no } = omiken.meta
     const giftPrice = omiken.giftPrice ?? 0
 
     const existing = this.stats.get(userId)
 
-    const record: UserStatsRecord = existing
+    const record: UserStatsEntry = existing
       ? {
           ...existing,
           tc,
@@ -45,10 +49,6 @@ export class UserStatsManager {
           tc,
           no,
           isSyoken: tc === 1,
-          team: null,
-          score: 0,
-          tags: [],
-          badges: [],
           giftPrice,
           lastVisit: timestamp,
         }
@@ -60,29 +60,17 @@ export class UserStatsManager {
   }
 
   // 記録をそのまま登録する (開発用のダミーユーザーなど。通常はコメントから recordComment で作る)
-  upsert(record: UserStatsRecord): void {
+  upsert(record: UserStatsEntry): void {
     this.stats.set(record.userId, record)
   }
 
-  // stats からランダムに 1 人を選出 (全員が同じ確率。全員をコピーして並べ替えることはしない)
-  drawWinner(): { commenter: number; winner: UserStatsRecord | null } {
-    const commenter = this.stats.size
-    if (commenter === 0) return { commenter, winner: null }
-
-    let index = Math.floor(Math.random() * commenter)
-    for (const record of this.stats.values()) {
-      if (index-- === 0) return { commenter, winner: record }
-    }
-    return { commenter, winner: null }
-  }
-
-  // 指定ユーザーの統計を取得
-  get(userId: string): UserStatsRecord | null {
+  // 指定ユーザーの名簿を取得
+  get(userId: string): UserStatsEntry | null {
     return this.stats.get(userId) ?? null
   }
 
-  // 全ユーザーの統計一覧を取得
-  getAll(): UserStatsRecord[] {
+  // 全ユーザーの名簿を取得
+  getAll(): UserStatsEntry[] {
     return Array.from(this.stats.values())
   }
 
@@ -91,17 +79,8 @@ export class UserStatsManager {
     return this.stats.size
   }
 
-  // 最新コメントユーザーを取得
-  getLatest(): UserStatsRecord | null {
-    let latest: UserStatsRecord | null = null
-    for (const record of this.stats.values()) {
-      if (!latest || record.lastVisit > latest.lastVisit) latest = record
-    }
-    return latest
-  }
-
-  // ユーザー統計を部分更新（score・team・tagsなど）
-  update(userId: string, patch: Partial<UserStatsRecord>): UserStatsRecord | null {
+  // 名簿の部分更新 (コメント由来の値の修正用。操作結果の反映には使わない)
+  update(userId: string, patch: Partial<UserStatsEntry>): UserStatsEntry | null {
     const existing = this.stats.get(userId)
     if (!existing) return null
     const updated = { ...existing, ...patch }
@@ -126,7 +105,7 @@ export class UserStatsManager {
     return () => this.listeners.delete(listener)
   }
 
-  private notifyListeners(record: UserStatsRecord): void {
+  private notifyListeners(record: UserStatsEntry): void {
     // 1 つの購読者の失敗で、他の購読者への通知と、コメントの記録を止めない
     this.listeners.forEach((l) => {
       try {

@@ -1,9 +1,9 @@
 // server/core/utils/userList.test.ts
 import { describe, expect, it } from 'vitest'
-import type { UserStatsControlType, UserStatsRecord } from '@/types/api'
+import type { UserStatsControlType, UserStatsEntry } from '@/types/api'
 import { buildUserList } from './userList'
 
-const record = (userId: string, tc: number): UserStatsRecord =>
+const record = (userId: string, tc: number): UserStatsEntry =>
   ({
     userId,
     userName: userId,
@@ -12,13 +12,9 @@ const record = (userId: string, tc: number): UserStatsRecord =>
     tc,
     no: 0,
     isSyoken: false,
-    team: null,
-    score: 0,
-    tags: [],
-    badges: [],
     giftPrice: 0,
     lastVisit: 1,
-  }) as UserStatsRecord
+  }) as UserStatsEntry
 
 describe('buildUserList', () => {
   it('活動マップの値 (この枠でのコメント数・ギフト金額) を、各ユーザーに合流させる。tc は commentCount のまま', () => {

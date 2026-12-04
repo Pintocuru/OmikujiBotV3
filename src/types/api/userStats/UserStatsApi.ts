@@ -1,7 +1,11 @@
 // src/types/api/userStats/UserStatsApi.ts
+// UserStats の操作結果まわりの API 型。
+// - UserStatsPatchSchema: 外部 (ブラウザ) から変更できるフィールド
+// - UserStatsControlSchema: サーバーが永続化する操作結果 (server/data/userStats.json)
+// - load-user-stats / update-user-stats のリクエスト・レスポンス
 import { daisyUIColor } from '@/types/core'
 import { z } from 'zod'
-import { UserStatsRecord, UserStatsRecordSchema } from './UserStatsRecordSchema'
+import { UserStatsControlFieldsSchema, UserStatsControlFieldsType, UserStatsRecord, UserStatsRecordSchema } from './UserStatsRecordSchema'
 
 /**
  * 外部 (ブラウザ) から変更できるフィールド
@@ -21,6 +25,14 @@ export type UserStatsPatch = z.infer<typeof UserStatsPatchSchema>
 // UserStatsRecord の対応フィールドと型がずれたら、ここでコンパイルエラーになる
 type Assert<T extends true> = T
 export type _PatchMatchesRecord = Assert<UserStatsPatch extends Partial<UserStatsRecord> ? true : false>
+// 操作結果の部品スキーマ (UserStatsControlFields) と Patch の対応も、ここで検査する
+export type _PatchMatchesControlFields = Assert<
+  UserStatsPatch extends Partial<UserStatsControlFieldsType>
+    ? Partial<UserStatsControlFieldsType> extends UserStatsPatch
+      ? true
+      : false
+    : false
+>
 
 /**
  * 1ユーザーぶんの更新
@@ -52,7 +64,7 @@ export const UserStatsUpdateResponseSchema = z.object({
 export type UserStatsUpdateResponseType = z.infer<typeof UserStatsUpdateResponseSchema>
 
 /**
- * サーバが保持する、ユーザーごとの操作結果
+ * サーバが保持する、ユーザーごとの操作結果 (永続化される。合成ビューの UserStatsRecord とは違い保存形式)
  * rev: 最後に変更されたときのリビジョン (差分取得に使う)
  */
 export const UserStatsControlSchema = UserStatsPatchSchema.extend({
@@ -82,6 +94,7 @@ export type UserStatsLoadResponseType = z.infer<typeof UserStatsLoadResponseSche
 /**
  * seed-mock-users (開発サーバー専用): リクエスト / レスポンス
  * コメント由来のユーザーとして、ダミーのユーザーを追加する (開発サーバーにはわんコメがなく、コメントが来ないため)
+ * リクエストは合成ビュー (UserStatsRecord) の形を受け取る。サーバー側でコメント由来の値だけを名簿に載せる
  */
 export const SeedMockUsersRequestSchema = z.object({
   users: z.array(UserStatsRecordSchema).min(1).max(300),

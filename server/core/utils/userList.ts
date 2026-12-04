@@ -1,6 +1,6 @@
 // server/core/utils/userList.ts
 // ユーザーリスト (load-users) を作る純粋関数
-import type { UserListItemType, UserStatsControlType, UserStatsRecord } from '@/types/api'
+import type { UserListItemType, UserStatsControlType, UserStatsEntry } from '@/types/api'
 import type { StreamActivity } from '@server/core/services/streamActivityService'
 
 /**
@@ -11,7 +11,7 @@ import type { StreamActivity } from '@server/core/services/streamActivityService
  * - 枠ごとの活動 (この枠でのコメント数・ギフト金額) は、活動マップから合わせる。マップにないユーザー (手動ユーザーなど) は 0
  */
 export function buildUserList(
-  commentUsers: UserStatsRecord[],
+  commentUsers: UserStatsEntry[],
   controls: ReadonlyMap<string, UserStatsControlType>,
   activity: ReadonlyMap<string, StreamActivity>
 ): UserListItemType[] {
