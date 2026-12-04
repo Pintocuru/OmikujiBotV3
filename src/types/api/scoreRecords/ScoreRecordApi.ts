@@ -1,8 +1,13 @@
 // src/types/api/scoreRecords/ScoreRecordApi.ts
 import { z } from 'zod'
 import { daisyUIColor } from '@/types/core/DaisyUiTheme'
+import { TeamScoresSchema } from '../userStats/UserStatsApi'
 
-/** 記録時点で固定するユーザー情報 */
+/** 記録のタイトル・概要の最大文字数 (画面の入力欄と API の検証で共有する) */
+export const SCORE_RECORD_TITLE_MAX = 100
+export const SCORE_RECORD_DESCRIPTION_MAX = 1000
+
+/** 記録時点で固定するユーザー情報 (チームに所属している、または得点があるユーザーだけを記録する) */
 export const ScoreRecordUserSchema = z.object({
   userId: z.string().min(1),
   userName: z.string(),
@@ -22,13 +27,14 @@ export const ScoreRecordSchema = z.object({
   title: z.string(),
   description: z.string(),
   users: z.array(ScoreRecordUserSchema),
+  teamScores: TeamScoresSchema.default({}), // 記録時点のチーム自体の得点 (0 のチームは含まない)。古い記録は空
   teamNames: ScoreRecordTeamNamesSchema,
 })
 export type ScoreRecordType = z.infer<typeof ScoreRecordSchema>
 
 export const SaveScoreRecordRequestSchema = z.object({
-  title: z.string().trim().max(100).default(''),
-  description: z.string().trim().max(1000).default(''),
+  title: z.string().trim().max(SCORE_RECORD_TITLE_MAX).default(''),
+  description: z.string().trim().max(SCORE_RECORD_DESCRIPTION_MAX).default(''),
 })
 export type SaveScoreRecordRequestType = z.infer<typeof SaveScoreRecordRequestSchema>
 
@@ -41,3 +47,20 @@ export type SaveScoreRecordResponseType = z.infer<typeof SaveScoreRecordResponse
 /** 記録一覧のレスポンス */
 export const ScoreRecordListResponseSchema = z.array(ScoreRecordSchema)
 export type ScoreRecordListResponseType = z.infer<typeof ScoreRecordListResponseSchema>
+
+/** update-score-record: 記録のタイトル・概要を直す (得点やユーザーは変えない)。指定しなかった項目はそのまま */
+export const UpdateScoreRecordRequestSchema = z
+  .object({
+    number: z.number().int().positive(),
+    title: z.string().trim().max(SCORE_RECORD_TITLE_MAX).optional(),
+    description: z.string().trim().max(SCORE_RECORD_DESCRIPTION_MAX).optional(),
+  })
+  .refine((r) => r.title !== undefined || r.description !== undefined, 'title / description のいずれかが必要です')
+export type UpdateScoreRecordRequestType = z.infer<typeof UpdateScoreRecordRequestSchema>
+
+export const UpdateScoreRecordResponseSchema = z.object({ record: ScoreRecordSchema })
+export type UpdateScoreRecordResponseType = z.infer<typeof UpdateScoreRecordResponseSchema>
+
+/** delete-score-record: 通し番号は再利用しない (次の記録の番号は減らない) */
+export const DeleteScoreRecordRequestSchema = z.object({ number: z.number().int().positive() })
+export type DeleteScoreRecordRequestType = z.infer<typeof DeleteScoreRecordRequestSchema>

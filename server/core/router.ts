@@ -202,6 +202,15 @@ async function handlePostRequest(
     case API_ACTION.saveScoreRecord.action:
       return userStatsHandler.saveScoreRecord(body)
 
+    case API_ACTION.updateScoreRecord.action:
+      return scoreRecordHandler.update(body)
+
+    case API_ACTION.deleteScoreRecord.action:
+      return scoreRecordHandler.remove(body)
+
+    case API_ACTION.updateTeamScores.action:
+      return userStatsHandler.updateTeamScores(body)
+
     default:
       if (extendedApiRoutes.POST.has(action)) {
         return extendedApiRoutes.POST.get(action)!(params, body, ctx)

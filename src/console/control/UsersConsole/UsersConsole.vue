@@ -1,6 +1,6 @@
 <!-- src/console/control/UsersConsole/UsersConsole.vue -->
 <!-- ユーザーの得点・チーム・ピン留めを操作する画面 (OBS の表示に反映される) -->
-<!-- 画面の部品: UsersToolbar / StatusNotice / UsersToolbox / UserAddRemove / UserTable。ここは組み立てと状態の受け渡しだけ -->
+<!-- 画面の部品: UsersToolbar / StatusNotice / TeamBars / UsersToolbox / UsersActions / UserTable。ここは組み立てと状態の受け渡しだけ -->
 <template>
   <div class="flex flex-col">
     <!-- ツールバー -->
@@ -18,9 +18,6 @@
         <span class="break-all">{{ usersMessages.errors.mock(mockError) }}</span>
       </div>
 
-      <!-- チームごとの得点 -->
-      <TeamBars v-if="teams.length > 0" :totals="teamTotals" :teamLabel="teamLabel" @addScore="addTeamScore" />
-
       <!-- ツールボックス -->
       <UsersToolbox
         v-if="teamSettingsReady"
@@ -28,6 +25,7 @@
         v-model:sortKey="sortKey"
         v-model:teamFilter="teamFilter"
         v-model:teamCount="teamCount"
+        v-model:scoreStep="scoreStep"
         :teams="teams"
         :teamLabel="teamLabel"
         :visibleCount="visibleUsers.length"
@@ -35,15 +33,24 @@
         @editTeamNames="teamNameDialog?.open()"
       />
 
-      <!-- ユーザー追加・消去 -->
-      <UserAddRemove
-        :addingMock="addingMock"
-        @add="addManualUser"
-        @reset="resetCommentUsers"
-        @addMock="addMockUsersAndRefresh"
+      <!-- チームごとの得点 -->
+      <TeamBars
+        v-if="teams.length > 0"
+        :totals="teamTotals"
+        :teamLabel="teamLabel"
+        @addTeamScore="addTeamScore"
+        @addMemberScore="addTeamMemberScore"
       />
 
-      <UserStatsResetControls @reset="resetUserStats" @record="scoreRecordDialog?.open()" />
+      <!-- 操作バー (ユーザー追加・記録してリセット・その他の操作) -->
+      <UsersActions
+        :addingMock="addingMock"
+        @add="addManualUser"
+        @reset="resetUserStats"
+        @resetUsers="resetCommentUsers"
+        @record="openScoreRecordDialog"
+        @addMock="addMockUsersAndRefresh"
+      />
 
       <!-- ユーザーリスト -->
       <p v-if="status === 'loading'" class="py-8 text-center opacity-60">{{ usersMessages.table.loading }}</p>
@@ -53,6 +60,7 @@
         :users="visibleUsers"
         :teams="teams"
         :teamLabel="teamLabel"
+        :step="scoreStep"
         @addScore="addScore"
         @setScore="setScore"
         @setTeam="setTeam"
@@ -64,7 +72,7 @@
 
     <!-- チーム名の編集ダイアログ -->
     <TeamNameDialog ref="teamNameDialog" :teams="teams" :teamLabel="teamLabel" @save="saveTeamNames" />
-    <UserBadgeTitleDialog ref="userBadgeTitleDialog" :user="editingUser" @save="setUserBadgeTitle" />
+    <UserBadgeTitleDialog ref="userBadgeTitleDialog" :user="editingUser" @save="updateUserAwards" />
     <ScoreRecordDialog ref="scoreRecordDialog" :saving="savingRecord" :error="actionError" @save="handleSaveRecord" />
   </div>
 </template>
@@ -76,6 +84,7 @@
   import StatusNotice from '@/console/common/components/StatusNotice.vue'
   import { useMockUsers } from './composables/useMockUsers'
   import { useTeamSettings } from './composables/useTeamSettings'
+  import { loadRecordTitleSuggestion } from './composables/useRecordTitleSuggestion'
   import { useUsersConsole } from './composables/useUsersConsole'
   import { usersMessages } from './maps/UsersMessageMap'
   import { buildTeamTotals, filterUsers, sortUsers } from './scripts/usersConsole'
@@ -83,14 +92,14 @@
   import TeamNameDialog from './components/TeamNameDialog.vue'
   import UserBadgeTitleDialog from './components/UserBadgeTitleDialog.vue'
   import ScoreRecordDialog from './components/ScoreRecordDialog.vue'
-  import UserAddRemove from './components/UserAddRemove.vue'
-  import UserStatsResetControls from './components/UserStatsResetControls.vue'
+  import UsersActions from './components/UsersActions.vue'
   import UserTable from './components/UserTable.vue'
   import UsersToolbar from './components/UsersToolbar.vue'
   import UsersToolbox from './components/UsersToolbox.vue'
 
   const {
     users,
+    teamScores,
     status,
     errorMessage,
     actionError,
@@ -99,10 +108,11 @@
     refresh,
     addScore,
     addTeamScore,
+    addTeamMemberScore,
     setScore,
     setTeam,
     setPinned,
-    setUserBadgeTitle,
+    updateUserAwards,
     resetUserStats,
     saveScoreRecord,
     addManualUser,
@@ -119,6 +129,7 @@
   const query = ref('')
   const sortKey = ref<UserSortKey>('recent')
   const teamFilter = ref<TeamFilter>('all')
+  const scoreStep = ref<number>(1) // 各ユーザーの −/+ ボタンで加減する点
 
   // チームの数 (0 = チーム区分なし)。使わなくなったチームで絞り込んだままにならないよう、「すべてのチーム」に戻す
   const { teamCount, teams, teamLabel, saveTeamNames, ready: teamSettingsReady } = useTeamSettings()
@@ -133,6 +144,11 @@
   const userBadgeTitleDialog = ref<InstanceType<typeof UserBadgeTitleDialog>>()
   const scoreRecordDialog = ref<InstanceType<typeof ScoreRecordDialog>>()
   const savingRecord = ref(false)
+
+  // 前回のタイトルの番号を +1 した値を入れて開く (取得に失敗しても、空のタイトルで開く)
+  const openScoreRecordDialog = async () => {
+    scoreRecordDialog.value?.open(await loadRecordTitleSuggestion())
+  }
 
   const handleSaveRecord = async (input: { title: string; description: string }) => {
     savingRecord.value = true
@@ -153,5 +169,5 @@
   const visibleUsers = computed(() =>
     sortUsers(filterUsers(users.value, { query: query.value, team: teamFilter.value }), sortKey.value)
   )
-  const teamTotals = computed(() => buildTeamTotals(users.value, teams.value))
+  const teamTotals = computed(() => buildTeamTotals(users.value, teams.value, teamScores.value))
 </script>

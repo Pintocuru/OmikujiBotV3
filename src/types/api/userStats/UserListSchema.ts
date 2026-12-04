@@ -5,6 +5,7 @@ import { daisyUIColor } from '@/types/core'
 import { CommentBadgeSchema } from '@/types/core/CommentBadge'
 import { UserAccessLevelSchema } from '@/types/OmikenComment'
 import { z } from 'zod'
+import { TeamScoresSchema } from './UserStatsApi'
 
 /**
  * ユーザーリストの1件
@@ -39,6 +40,7 @@ export type UserListItemType = z.infer<typeof UserListItemSchema>
 export const UserListResponseSchema = z.object({
   revision: z.number(), // 操作結果のリビジョン
   users: z.array(UserListItemSchema),
+  teamScores: TeamScoresSchema.default({}), // チーム自体の得点
 })
 
 export type UserListResponseType = z.infer<typeof UserListResponseSchema>

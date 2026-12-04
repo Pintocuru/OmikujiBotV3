@@ -1,22 +1,13 @@
 // src/console/control/UsersConsole/scripts/usersConsole.ts
 // LiveConsole のユーザー操作画面で使う、並び替え・絞り込み・集計 (純粋関数)
 import { TeamCountType, TeamFilter, TeamTotal, UserSortKey } from '@/console/types'
-import { UserListItemType, UserStatsUpdateType } from '@/types/api'
+import { TEAM_COLOR_ORDER, TeamScoresType, UserListItemType, UserStatsUpdateType } from '@/types/api'
 import { DaisyUIColorType } from '@/types/core'
 
-const byName = (a: UserListItemType, b: UserListItemType) => a.userName.localeCompare(b.userName, 'ja')
+/** 各ユーザーの得点ボタン (−/+) で、1回に加減できる点の選択肢 */
+export const SCORE_STEPS = [1, 5, 10, 50, 100] as const
 
-// チーム割り当て用の順序
-const teamColorOrder: readonly DaisyUIColorType[] = [
-  'error',
-  'info',
-  'warning',
-  'success',
-  'primary',
-  'secondary',
-  'accent',
-  'neutral',
-]
+const byName = (a: UserListItemType, b: UserListItemType) => a.userName.localeCompare(b.userName, 'ja')
 
 /**
  * 並び替え (元の配列は変えない)
@@ -57,24 +48,34 @@ export function filterUsers(
  */
 
 export function pickTeams(count: TeamCountType): DaisyUIColorType[] {
-  return teamColorOrder.slice(0, count)
+  return TEAM_COLOR_ORDER.slice(0, count)
 }
 
 /**
- * チームごとの合計得点 (メンバーがいるチームだけ。合計が高い順)
- * teams を渡すと、そのチームだけを数える (使っていないチームに割り当て済みのユーザーは、合計に含めない)
+ * チームごとの合計得点 (使うチームすべて。合計が高い順)
+ * 合計 = メンバーの得点の合計 + チーム自体の得点。メンバーがいないチームも、チーム得点を付けられるよう含める
+ * 使っていないチームに割り当て済みのユーザーは、合計に含めない
  */
-export function buildTeamTotals(users: UserListItemType[], teams?: readonly DaisyUIColorType[]): TeamTotal[] {
+export function buildTeamTotals(
+  users: UserListItemType[],
+  teams: readonly DaisyUIColorType[],
+  teamScores: TeamScoresType = {}
+): TeamTotal[] {
   const map = new Map<DaisyUIColorType, TeamTotal>()
+  for (const team of teams) {
+    const teamScore = teamScores[team] ?? 0
+    map.set(team, { team, memberScore: 0, teamScore, totalScore: teamScore, memberCount: 0 })
+  }
   for (const user of users) {
-    if (user.team === null) continue
-    if (teams && !teams.includes(user.team)) continue
-    const total = map.get(user.team) ?? { team: user.team, totalScore: 0, memberCount: 0 }
+    const total = user.team === null ? undefined : map.get(user.team)
+    if (!total) continue
+    total.memberScore += user.score
     total.totalScore += user.score
     total.memberCount += 1
-    map.set(user.team, total)
   }
-  return [...map.values()].sort((a, b) => b.totalScore - a.totalScore || a.team.localeCompare(b.team))
+  return [...map.values()].sort(
+    (a, b) => b.totalScore - a.totalScore || TEAM_COLOR_ORDER.indexOf(a.team) - TEAM_COLOR_ORDER.indexOf(b.team)
+  )
 }
 
 /**
@@ -111,11 +112,4 @@ export const TEAM_STYLE: Record<DaisyUIColorType, { solid: string }> = {
   success: { solid: 'bg-success text-success-content' },
   warning: { solid: 'bg-warning text-warning-content' },
   error: { solid: 'bg-error text-error-content' },
-}
-
-/**
- * チームの初期の名前 (「チーム1」〜「チーム8」)。チーム色の並び順で決まるので、チームの数を変えても名前は変わらない
- */
-export function defaultTeamName(team: DaisyUIColorType): string {
-  return `チーム${teamColorOrder.indexOf(team) + 1}`
 }

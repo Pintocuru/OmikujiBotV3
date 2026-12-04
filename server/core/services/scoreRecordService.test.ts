@@ -13,13 +13,15 @@ vi.mock('@server/core/services/fileSystemService', () => ({
   },
 }))
 
-const { appendScoreRecord, rollbackScoreRecords, listScoreRecords } = await import('./scoreRecordService')
+const { appendScoreRecord, rollbackScoreRecords, listScoreRecords, updateScoreRecord, deleteScoreRecord } =
+  await import('./scoreRecordService')
 
 const input = {
   recordedAt: '2026-12-04T10:00:00.000Z',
   title: 'テスト記録',
   description: '概要',
   users: [{ userId: 'u1', userName: 'ユーザー', profileImage: '', score: 12, team: 'primary' as const }],
+  teamScores: {},
   teamNames: {
     primary: '赤組',
     secondary: 'チーム2',
@@ -73,5 +75,32 @@ describe('scoreRecordService', () => {
     state.files.set('score-records.json', { invalid: true })
     await expect(appendScoreRecord(input)).rejects.toThrow()
     expect(state.files.get('score-records.json')).toEqual({ invalid: true })
+  })
+
+  it('タイトル・概要だけを直し、指定しなかった項目と得点は変えない', async () => {
+    await appendScoreRecord(input)
+
+    const updated = await updateScoreRecord(1, { title: '直したタイトル' })
+    expect(updated).toMatchObject({ number: 1, title: '直したタイトル', description: '概要', users: input.users })
+    expect((await listScoreRecords())[0].title).toBe('直したタイトル')
+
+    expect(await updateScoreRecord(1, { description: '' })).toMatchObject({ title: '直したタイトル', description: '' })
+    expect(await updateScoreRecord(99, { title: 'なし' })).toBeNull()
+  })
+
+  it('記録を削除しても nextNumber は減らさず、存在しない番号は false を返す', async () => {
+    await appendScoreRecord(input)
+    await appendScoreRecord(input)
+
+    expect(await deleteScoreRecord(2)).toBe(true)
+    expect(await deleteScoreRecord(2)).toBe(false)
+    expect((await listScoreRecords()).map((record) => record.number)).toEqual([1])
+    expect((await appendScoreRecord(input)).record.number).toBe(3)
+  })
+
+  it('チーム得点のない古い記録も読み込める', async () => {
+    const { teamScores: _teamScores, ...legacy } = { ...input, number: 1 }
+    state.files.set('score-records.json', { nextNumber: 2, records: [legacy] })
+    expect((await listScoreRecords())[0].teamScores).toEqual({})
   })
 })

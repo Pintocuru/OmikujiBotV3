@@ -55,7 +55,11 @@
               >
                 <img :src="badge.url" alt="" class="h-4 w-4 object-contain" />
               </span>
-              <span v-if="user.title" class="badge badge-primary badge-outline badge-xs shrink-0" :title="user.title">
+              <span
+                v-if="user.title"
+                class="badge badge-primary badge-outline badge-xs max-w-32 shrink-0 truncate"
+                :title="user.title"
+              >
                 {{ user.title }}
               </span>
               <span v-if="platformAccessLabel(user.platformAccessLevel)" class="badge badge-outline badge-xs shrink-0">
@@ -75,46 +79,38 @@
 
           <!-- チーム (チーム区分なしのときは列ごと隠す) -->
           <td v-if="teams.length > 0">
-            <div class="flex items-center gap-1">
-              <button
-                v-for="team in teamsOf(user)"
-                :key="team"
-                class="h-5 w-5 rounded-full border-2"
-                :class="[
-                  TEAM_STYLE[team].solid,
-                  user.team === team ? 'border-base-content' : 'border-transparent opacity-60',
-                ]"
-                :title="teamLabel(team)"
-                @click="emit('setTeam', user.userId, user.team === team ? null : team)"
+            <div class="flex items-center gap-2">
+              <span
+                class="h-4 w-4 shrink-0 rounded-full border"
+                :class="
+                  user.team
+                    ? [TEAM_STYLE[user.team].solid, 'border-transparent']
+                    : 'border-dashed border-base-content/40'
+                "
               />
+              <select
+                class="select select-xs w-28"
+                :value="user.team ?? ''"
+                :aria-label="usersMessages.table.teamSelect"
+                @change="onTeam(user, $event)"
+              >
+                <option value="">{{ usersMessages.table.teamNone }}</option>
+                <option v-for="team in teamsOf(user)" :key="team" :value="team">{{ teamLabel(team) }}</option>
+              </select>
             </div>
           </td>
 
           <!-- 得点 -->
           <td>
             <div class="flex items-center justify-end gap-1">
-              <button
-                v-for="delta in [-10, -1]"
-                :key="delta"
-                class="btn btn-xs btn-neutral"
-                @click="emit('addScore', user.userId, delta)"
-              >
-                {{ delta }}
-              </button>
+              <button class="btn btn-xs btn-neutral" @click="emit('addScore', user.userId, -step)">−{{ step }}</button>
               <input
                 type="number"
                 class="input input-xs input-bordered w-20 text-right font-mono"
                 :value="user.score"
                 @change="onScore(user, $event)"
               />
-              <button
-                v-for="delta in [1, 10]"
-                :key="delta"
-                class="btn btn-xs btn-primary"
-                @click="emit('addScore', user.userId, delta)"
-              >
-                +{{ delta }}
-              </button>
+              <button class="btn btn-xs btn-primary" @click="emit('addScore', user.userId, step)">+{{ step }}</button>
             </div>
           </td>
 
@@ -160,6 +156,8 @@
     users: UserListItemType[]
     teams: readonly DaisyUIColorType[]
     teamLabel: (team: DaisyUIColorType) => string
+    /** 得点ボタン (−/+) で加減する点 */
+    step: number
   }>()
 
   const emit = defineEmits<{
@@ -187,6 +185,11 @@
   // 使っていないチームに割り当て済みのユーザーは、そのチームのボタンも出す (割り当てが見えなくならないように)
   const teamsOf = (user: UserListItemType): readonly DaisyUIColorType[] =>
     user.team !== null && !props.teams.includes(user.team) ? [...props.teams, user.team] : props.teams
+
+  const onTeam = (user: UserListItemType, event: Event) => {
+    const value = (event.target as HTMLSelectElement).value
+    emit('setTeam', user.userId, value === '' ? null : (value as DaisyUIColorType))
+  }
 
   const numberOf = (event: Event): number | null => {
     const value = (event.target as HTMLInputElement).value

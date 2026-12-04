@@ -13,9 +13,8 @@ export type UserSortKey = 'recent' | 'score' | 'name'
 // ?
 export type TeamFilter = 'all' | 'none' | DaisyUIColorType
 
-// チームの数。0 は「チーム区分なし」(チームの表示を OFF にする)。1チームは区分にならないので、2〜8
-export const teamCounts = [0, 2, 3, 4, 5, 6, 7, 8] as const
-export type TeamCountType = (typeof teamCounts)[number]
+// チームの数 (0 = チーム区分なし)。定義は API の型 (src/types/api/teamSettings)
+export { teamCounts, type TeamCountType } from '@/types/api'
 
 // ?
 export interface RankingRow {
@@ -32,6 +31,8 @@ export interface RankingRow {
 // ?
 export interface TeamTotal {
   team: DaisyUIColorType
-  totalScore: number
+  memberScore: number // メンバーの得点の合計
+  teamScore: number // チーム自体の得点 (ユーザーに依らない)
+  totalScore: number // memberScore + teamScore
   memberCount: number
 }

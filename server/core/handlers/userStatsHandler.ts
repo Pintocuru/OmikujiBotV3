@@ -13,15 +13,18 @@ import { getCommentUsers, resetCommentUsers, seedCommentUsers } from '@server/co
 import { getStreamActivity } from '@server/core/services/streamActivityService'
 import { buildUserList } from '@server/core/utils/userList'
 import { isSafeRecordKey, parseSince } from '@server/core/utils/validation'
-import { mergeUserStatsBadges } from '@server/core/utils/mergeUserStatsBadges'
+import { mergeUserStatsBadges, removeUserStatsBadges } from '@server/core/utils/mergeUserStatsBadges'
 import { resetUserStatsControl } from '@server/core/utils/resetUserStatsControl'
 import * as scoreRecordService from '@server/core/services/scoreRecordService'
 import { getTeamSettings } from '@server/core/services/teamSettingsService'
-import { daisyUIColor, type DaisyUIColorType } from '@/types/core'
+import { buildRecordTeamNames, buildRecordTeamScores, buildRecordUsers } from '@server/core/utils/scoreRecordSnapshot'
 import {
   AddManualUserRequestSchema,
   RemoveManualUserRequestSchema,
   SeedMockUsersRequestSchema,
+  TeamScoresSchema,
+  TeamScoresType,
+  TeamScoresUpdateRequestSchema,
   UserStatsControlSchema,
   UserStatsControlType,
   UserStatsUpdateRequestSchema,
@@ -35,17 +38,20 @@ const LOCK_KEY = 'user-stats'
  * 保存ファイル (server/data/userStats.json) の形
  * - revision: 変更のたびに +1 される通し番号
  * - baseRevision: 最後にリセットされたときの revision。これより古い since は差分で渡せない
+ * - teamScores: チーム自体の得点 (ユーザーに依らない)。古いファイルにはないので、なければ空
  */
 const UserStatsFileSchema = z.object({
   revision: z.number(),
   baseRevision: z.number(),
   users: z.record(z.string(), UserStatsControlSchema),
+  teamScores: TeamScoresSchema.default({}),
 })
 
 interface StoreState {
   revision: number
   baseRevision: number
   users: Map<string, UserStatsControlType> // userId をキーに使うので、プロトタイプの影響を受けない Map で持つ
+  teamScores: TeamScoresType
 }
 
 let cache: StoreState | null = null
@@ -55,10 +61,15 @@ async function getState(): Promise<StoreState> {
 
   try {
     const file = UserStatsFileSchema.parse(await loadFile('data', FILE_NAME.userStats))
-    cache = { revision: file.revision, baseRevision: file.baseRevision, users: new Map(Object.entries(file.users)) }
+    cache = {
+      revision: file.revision,
+      baseRevision: file.baseRevision,
+      users: new Map(Object.entries(file.users)),
+      teamScores: file.teamScores,
+    }
   } catch (error: any) {
     if (error?.code !== 'ENOENT') await backupUnreadableFile(error)
-    cache = { revision: 0, baseRevision: 0, users: new Map() }
+    cache = { revision: 0, baseRevision: 0, users: new Map(), teamScores: {} }
   }
   return cache
 }
@@ -81,7 +92,12 @@ async function backupUnreadableFile(cause: unknown): Promise<void> {
  * 保存に成功したら cache を差し替える (保存に失敗したときに、メモリだけ進まないようにする)
  */
 async function commit(next: StoreState): Promise<void> {
-  const file = { revision: next.revision, baseRevision: next.baseRevision, users: Object.fromEntries(next.users) }
+  const file = {
+    revision: next.revision,
+    baseRevision: next.baseRevision,
+    users: Object.fromEntries(next.users),
+    teamScores: next.teamScores,
+  }
   await saveFile('data', FILE_NAME.userStats, JSON.stringify(file))
   cache = next
 }
@@ -121,20 +137,47 @@ export async function updateUserStats(body: unknown): Promise<ApiResult> {
       const now = Date.now()
       const users = new Map(state.users)
 
-      for (const { userId, set, addScore, addBadges } of parsed.data.updates) {
+      for (const { userId, set, addScore, removeBadges, addBadges } of parsed.data.updates) {
         const previous = users.get(userId)
         const next: UserStatsControlType = { ...previous, ...set, rev: revision, updatedAt: now }
         if (addScore !== undefined) next.score = (next.score ?? 0) + addScore
-        if (addBadges?.length) {
-          next.badges = mergeUserStatsBadges(next.badges ?? [], addBadges)
-        }
+        if (removeBadges?.length) next.badges = removeUserStatsBadges(next.badges ?? [], removeBadges)
+        if (addBadges?.length) next.badges = mergeUserStatsBadges(next.badges ?? [], addBadges)
         // Infinity は JSON で null になり、次回から読めなくなるため、保存前に弾く
         if (next.score !== undefined && !Number.isFinite(next.score)) return badRequest('score is out of range')
         users.set(userId, next)
       }
 
-      await commit({ revision, baseRevision: state.baseRevision, users })
+      await commit({ ...state, revision, users })
       return ok({ revision, updated: parsed.data.updates.length })
+    })
+  )
+}
+
+/**
+ * チーム自体の得点を更新 (1リクエスト = 1リビジョン)。ユーザーの得点とは別に持つ
+ * 0 になったチームは持たない。得点が増えすぎて保存できなくなる値は弾く
+ */
+export async function updateTeamScores(body: unknown): Promise<ApiResult> {
+  const parsed = parseWith(TeamScoresUpdateRequestSchema, body)
+  if (!parsed.ok) return badRequest(parsed.error)
+
+  return withLock(LOCK_KEY, () =>
+    guard<unknown>('Update team scores', 'Failed to update team scores', async () => {
+      const state = await getState()
+      const revision = state.revision + 1
+      const teamScores: TeamScoresType = { ...state.teamScores }
+
+      for (const { team, set, addScore } of parsed.data.updates) {
+        let score = set ?? teamScores[team] ?? 0
+        if (addScore !== undefined) score += addScore
+        if (!Number.isFinite(score)) return badRequest('score is out of range')
+        if (score === 0) delete teamScores[team]
+        else teamScores[team] = score
+      }
+
+      await commit({ ...state, revision, teamScores })
+      return ok({ revision, teamScores })
     })
   )
 }
@@ -153,7 +196,7 @@ export async function resetUserStats(body: unknown): Promise<ApiResult> {
       const revision = state.revision + 1
 
       if (parsed.data.scope === 'all') {
-        await commit({ revision, baseRevision: revision, users: new Map() })
+        await commit({ revision, baseRevision: revision, users: new Map(), teamScores: {} })
         console.info('🧹 Reset all user stats')
         return ok({ revision, scope: parsed.data.scope, updated: state.users.size })
       }
@@ -165,7 +208,9 @@ export async function resetUserStats(body: unknown): Promise<ApiResult> {
       }
 
       // 部分リセットでは baseRevision を進めない。各ユーザーの rev を進めることで通常の差分として全対象を配信する。
-      await commit({ revision, baseRevision: state.baseRevision, users })
+      // 得点のリセットでは、チーム自体の得点も 0 に戻す
+      const teamScores = parsed.data.scope === 'score' ? {} : state.teamScores
+      await commit({ ...state, revision, users, teamScores })
       console.info(`🧹 Reset user stats scope: ${parsed.data.scope}`)
       return ok({ revision, scope: parsed.data.scope, updated: users.size })
     })
@@ -173,7 +218,7 @@ export async function resetUserStats(body: unknown): Promise<ApiResult> {
 }
 
 /**
- * 現在の名簿・操作結果・チーム名を固定記録として保存し、得点だけをリセットする。
+ * 現在の得点・チーム (チームに所属している、または得点があるユーザー・チーム自体の得点・チーム名) を固定記録として保存し、得点だけをリセットする。
  * UserStats の lock 内で実行し、記録のスナップショットとリセットの間に別操作が割り込まないようにする。
  */
 export async function saveScoreRecord(body: unknown): Promise<ApiResult> {
@@ -183,34 +228,16 @@ export async function saveScoreRecord(body: unknown): Promise<ApiResult> {
   return withLock(LOCK_KEY, () =>
     guard('Save score record', 'Failed to save score record', async () => {
       const state = await getState()
-      const users = buildUserList(getCommentUsers(), state.users, getStreamActivity())
+      const list = buildUserList(getCommentUsers(), state.users, getStreamActivity())
       const settings = await getTeamSettings()
-      const teamOrder: readonly DaisyUIColorType[] = [
-        'error',
-        'info',
-        'warning',
-        'success',
-        'primary',
-        'secondary',
-        'accent',
-        'neutral',
-      ]
-      const teamNames = Object.fromEntries(
-        daisyUIColor.map((team) => [team, settings.teamNames[team] ?? `チーム${teamOrder.indexOf(team) + 1}`])
-      ) as Record<DaisyUIColorType, string>
 
       const saved = await scoreRecordService.appendScoreRecord({
         recordedAt: new Date().toISOString(),
         title: parsed.data.title,
         description: parsed.data.description,
-        users: users.map((user) => ({
-          userId: user.userId,
-          userName: user.userName,
-          profileImage: user.profileImage,
-          score: user.score,
-          team: user.team,
-        })),
-        teamNames,
+        users: buildRecordUsers(list, state.users),
+        teamScores: buildRecordTeamScores(state.teamScores),
+        teamNames: buildRecordTeamNames(settings.teamNames),
       })
 
       try {
@@ -220,7 +247,7 @@ export async function saveScoreRecord(body: unknown): Promise<ApiResult> {
         for (const [userId, control] of state.users) {
           resetUsers.set(userId, resetUserStatsControl(control, 'score', revision, now))
         }
-        await commit({ revision, baseRevision: state.baseRevision, users: resetUsers })
+        await commit({ ...state, revision, users: resetUsers, teamScores: {} })
       } catch (error) {
         try {
           await scoreRecordService.rollbackScoreRecords(saved.previous)
@@ -244,7 +271,11 @@ export async function loadUsers(): Promise<ApiResult> {
   return withLock(LOCK_KEY, () =>
     guard('Load users', 'Failed to load users', async () => {
       const state = await getState()
-      return ok({ revision: state.revision, users: buildUserList(getCommentUsers(), state.users, getStreamActivity()) })
+      return ok({
+        revision: state.revision,
+        users: buildUserList(getCommentUsers(), state.users, getStreamActivity()),
+        teamScores: state.teamScores,
+      })
     })
   )
 }
@@ -265,7 +296,7 @@ export async function addManualUser(body: unknown): Promise<ApiResult> {
       const users = new Map(state.users)
       users.set(userId, { rev: revision, updatedAt: Date.now(), isManual: true, userName: parsed.data.userName })
 
-      await commit({ revision, baseRevision: state.baseRevision, users })
+      await commit({ ...state, revision, users })
       return ok({ userId, revision })
     })
   )
@@ -289,7 +320,7 @@ export async function removeManualUser(body: unknown): Promise<ApiResult> {
       const users = new Map(state.users)
       users.set(parsed.data.userId, { ...previous, isRemoved: true, rev: revision, updatedAt: Date.now() })
 
-      await commit({ revision, baseRevision: state.baseRevision, users })
+      await commit({ ...state, revision, users })
       return ok({ revision })
     })
   })

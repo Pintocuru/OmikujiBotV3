@@ -13,6 +13,8 @@ export function useScoreRecords() {
   const selectedNumber = ref<number | null>(null)
   const status = ref<ConsoleStatus>('loading')
   const errorMessage = ref('')
+  const actionError = ref('') // 修正・削除の失敗 (画面は残したまま、メッセージだけ出す)
+  const saving = ref(false)
   const lastLoadedAt = ref(0)
   const autoRefresh = ref(true)
 
@@ -52,6 +54,40 @@ export function useScoreRecords() {
     selectedNumber.value = number
   }
 
+  const messageOf = (error: unknown) => (error instanceof Error ? error.message : String(error))
+
+  /** 記録のタイトル・概要を直す。成功したら true (得点やユーザーは変わらない) */
+  const updateRecord = async (input: { number: number; title: string; description: string }): Promise<boolean> => {
+    saving.value = true
+    actionError.value = ''
+    try {
+      const updated = await scoreRecordApi.update(input)
+      records.value = records.value.map((record) => (record.number === updated.number ? updated : record))
+      return true
+    } catch (error) {
+      actionError.value = messageOf(error)
+      return false
+    } finally {
+      saving.value = false
+    }
+  }
+
+  /** 記録を削除する。通し番号は再利用されない */
+  const deleteRecord = async (number: number): Promise<boolean> => {
+    actionError.value = ''
+    try {
+      await scoreRecordApi.remove(number)
+      records.value = records.value.filter((record) => record.number !== number)
+      if (selectedNumber.value === number) selectedNumber.value = records.value[0]?.number ?? null
+      return true
+    } catch (error) {
+      actionError.value = messageOf(error)
+      return false
+    } finally {
+      await refresh()
+    }
+  }
+
   const stopTimer = () => {
     if (timer) clearInterval(timer)
     timer = undefined
@@ -78,9 +114,13 @@ export function useScoreRecords() {
     selectedRecord,
     status,
     errorMessage,
+    actionError,
+    saving,
     lastLoadedAt,
     autoRefresh,
     refresh,
     selectRecord,
+    updateRecord,
+    deleteRecord,
   }
 }

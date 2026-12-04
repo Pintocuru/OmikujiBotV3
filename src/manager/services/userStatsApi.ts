@@ -14,6 +14,9 @@ import {
   UserStatsUpdateResponseType,
   UserStatsUpdateType,
   UserStatsResetScopeType,
+  TeamScoreUpdateType,
+  TeamScoresUpdateResponseSchema,
+  TeamScoresUpdateResponseType,
   SaveScoreRecordRequestType,
   SaveScoreRecordResponseSchema,
   SaveScoreRecordResponseType,
@@ -92,6 +95,16 @@ class UserStatsApiService extends BaseApiClient {
     this.validateResponse(response, 'ユーザー統計の更新に失敗しました')
 
     return UserStatsUpdateResponseSchema.parse(response.data)
+  }
+
+  /**
+   * チーム自体の得点 (ユーザーに依らない) を更新する (LiveConsole の手動操作専用)
+   */
+  async updateTeamScores(updates: TeamScoreUpdateType[]): Promise<TeamScoresUpdateResponseType> {
+    const response = await this.post(API_ACTION.updateTeamScores.action, { updates })
+    this.validateResponse(response, 'チームの得点の更新に失敗しました')
+
+    return TeamScoresUpdateResponseSchema.parse(response.data)
   }
 
   /**
