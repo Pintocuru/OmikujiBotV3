@@ -98,6 +98,13 @@ export function useUsersConsole() {
       () => sendUpdates([{ userId, set: { pinned } }])
     )
 
+  /** アプリ付与バッジと称号を、編集後の値で置き換える */
+  const setUserBadgeTitle = (userId: string, values: Pick<UserListItemType, 'badges' | 'title'>) =>
+    mutate(
+      () => patchUser(userId, { badges: values.badges, title: values.title }),
+      () => sendUpdates([{ userId, set: { badges: values.badges, title: values.title } }])
+    )
+
   const addManualUser = (userName: string) =>
     mutate(
       () => undefined, // 追加したユーザーの userId はサーバーが決めるので、画面は取り直して反映する
@@ -137,6 +144,7 @@ export function useUsersConsole() {
     setScore,
     setTeam,
     setPinned,
+    setUserBadgeTitle,
     addManualUser,
     removeManualUser,
     resetCommentUsers,
