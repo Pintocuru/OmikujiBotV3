@@ -19,7 +19,12 @@
       </div>
 
       <!-- チームごとの得点 -->
-      <TeamBars v-if="teams.length > 0" :totals="teamTotals" :teamLabel="teamLabel" />
+      <TeamBars
+        v-if="teams.length > 0"
+        :totals="teamTotals"
+        :teamLabel="teamLabel"
+        @addScore="addTeamScore"
+      />
 
       <!-- ツールボックス -->
       <UsersToolbox
@@ -96,6 +101,7 @@
     autoRefresh,
     refresh,
     addScore,
+    addTeamScore,
     setScore,
     setTeam,
     setPinned,
