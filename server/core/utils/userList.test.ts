@@ -1,4 +1,4 @@
-successfully downloaded text file (SHA: a53b84d11fd597aece201b293327ab5925f6875e)// server/core/utils/userList.test.ts
+// server/core/utils/userList.test.ts
 import { describe, expect, it } from 'vitest'
 import type { UserStatsControlType, UserStatsEntry } from '@/types/api'
 import { buildUserList } from './userList'
