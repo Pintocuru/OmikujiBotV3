@@ -61,7 +61,8 @@ const initialStats = {
   revision: 4,
   baseRevision: 0,
   users: {
-    u1: { rev: 4, updatedAt: 1, score: 45, team: 'primary', pinned: true, tags: ['常連'] },
+    u1: { rev: 4, updatedAt: 1, score: 45, team: 'primary', pinned: true, order: 2, tags: ['常連'], title: '常連さん', badges: [] },
+    'manual:1': { rev: 4, updatedAt: 1, isManual: true, userName: '手動さん', team: null },
   },
 }
 
@@ -85,13 +86,16 @@ describe('userStatsHandler.saveScoreRecord', () => {
     const result = await saveScoreRecord({ title: '第1回', description: '概要' })
 
     expect(result.code).toBe(HTTP.OK)
-    expect(result.data.record.users).toEqual([{
-      userId: 'u1', userName: 'たろう', profileImage: 'https://example.com/user.png',
-      score: 45, team: 'primary',
-    }])
+    expect(result.data.record.users).toEqual([
+      {
+        userId: 'u1', userName: 'たろう', profileImage: 'https://example.com/user.png',
+        score: 45, team: 'primary',
+      },
+      { userId: 'manual:1', userName: '手動さん', profileImage: '', score: 0, team: null },
+    ])
     expect(result.data.record.teamNames.primary).toBe('紅組')
     expect(state.savedUserStats.users.u1).toMatchObject({
-      team: 'primary', pinned: true, tags: ['常連'], rev: 5,
+      team: 'primary', pinned: true, order: 2, tags: ['常連'], title: '常連さん', badges: [], rev: 5,
     })
     expect(state.savedUserStats.users.u1).not.toHaveProperty('score')
   })
