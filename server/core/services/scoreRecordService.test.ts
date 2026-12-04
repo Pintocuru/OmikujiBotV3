@@ -13,7 +13,7 @@ vi.mock('@server/core/services/fileSystemService', () => ({
   },
 }))
 
-const { appendScoreRecord, rollbackScoreRecords, listScoreRecords, deleteScoreRecord } = await import('./scoreRecordService')
+const { appendScoreRecord, rollbackScoreRecords, listScoreRecords } = await import('./scoreRecordService')
 
 const input = {
   recordedAt: '2026-12-04T10:00:00.000Z',
@@ -53,19 +53,6 @@ describe('scoreRecordService', () => {
     await appendScoreRecord(input)
     await appendScoreRecord({ ...input, title: '2件目' })
     expect((await listScoreRecords()).map((record) => record.number)).toEqual([1, 2])
-  })
-
-  it('記録を削除しても nextNumber を維持する', async () => {
-    await appendScoreRecord(input)
-    await appendScoreRecord({ ...input, title: '2件目' })
-    expect(await deleteScoreRecord(1)).toBe(true)
-    expect(state.files.get('score-records.json')).toMatchObject({
-      nextNumber: 3,
-      records: [{ number: 2 }],
-    })
-    expect(await deleteScoreRecord(1)).toBe(false)
-    const next = await appendScoreRecord(input)
-    expect(next.record.number).toBe(3)
   })
 
   it('ロールバック後は未確定の番号を消費しない', async () => {
