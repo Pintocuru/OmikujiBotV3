@@ -27,7 +27,7 @@
             :key="index"
             class="flex items-center gap-2 rounded-box bg-base-200 p-2"
           >
-            <img :src="badge.url" alt="" class="h-8 w-8 object-contain" />
+            <img :src="badge.url" alt="" class="h-6 w-6 object-contain" />
             <span class="max-w-32 truncate text-sm" :title="badge.label">{{ badge.label }}</span>
             <button
               class="btn btn-ghost btn-xs btn-square text-error"
@@ -53,7 +53,7 @@
           </label>
           <p v-if="imageError" class="text-xs text-error">{{ imageError }}</p>
           <div class="flex items-center gap-2">
-            <img v-if="pendingImage" :src="pendingImage" alt="" class="h-10 w-10 object-contain" />
+            <img v-if="pendingImage" :src="pendingImage" alt="" class="h-6 w-6 object-contain" />
             <input
               v-model="badgeLabel"
               type="text"
