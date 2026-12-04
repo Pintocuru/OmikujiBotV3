@@ -49,3 +49,24 @@ successfully downloaded text file (SHA: c47f2686e2f3028e4a3e0c0ba1bb318f24c5ca2c
 - ブロック要因:
   - この環境からは vitest / typecheck / build を実行できない（GitHub API 経由のみの作業のため）。受け入れ条件の「コンパイル／型チェックで確認できる」「既存テストが通り」は未検証。マージ前に npm run の typecheck / test / build の実行を推奨
 
+
+## user-stats-platform-badges（作業ブランチ: user-stats-platform-badges）
+
+- 状態: 作業中
+- 開始日: 2026-12-04
+- ベース: main（分割 1・2 の変更が反映済み）
+- 実施予定:
+  - OneSDK の CommentData.badges（BaseBadge[]: url / label / optional type）を確認し、コメント変換で { url, label }[] を取り込む
+  - UserStatsEntry に platformBadges / platformAccessLevel を追加し、Manager でコメントごとに最新値へ更新
+  - UserListItemSchema / buildUserList にプラットフォーム由来情報を別フィールドで追加（手動ユーザーは空・basic）
+  - UsersConsole のユーザー行にバッジアイコンと accessLevel を表示
+  - 変換・Manager・buildUserList のテストを追加
+- 判断:
+  - API フィールド名は `platformBadges` と `platformAccessLevel`。アプリ付与 `badges` と区別する
+  - OneSDK のバッジは公式型 `BaseBadge { url: string; label: string; type?: string }`。アプリ内の共通バッジ型に合わせて url / label のみ保持する
+  - バッジ表示は全件（横幅を占有しないようアイコンサイズを小さくし、label を title に設定）
+  - accessLevel は既存の `UserAccessLevelSchema` の値を保持する
+- 検証:
+  - 依頼者より tsc / vitest 実行済み、vitest は無視可能なエラー 1 件のみとの申告あり。今回の作業後に同じ環境での再実行は未実施
+- 残っている作業:
+  - 実装・テスト追加・差分確認・プッシュ
