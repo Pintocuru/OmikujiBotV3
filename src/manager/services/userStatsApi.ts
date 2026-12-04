@@ -18,12 +18,9 @@ import { BaseApiClient } from './baseApiClient'
 
 /**
  * ブラウザから OBS の表示を変更するための、ユーザー統計の操作 API
- * - 操作する側 (LiveConsole の手動操作だけ): updateUserStats / resetUserStats
- * - 反映する側 (Generator): loadUserStats を、前回の revision 付きでポーリングする
- *
- * ⚠ 書き込み (updateUserStats / resetUserStats) は、UI・ゲーム・Generator から呼ばない。
- *   得点は手動専用で、addScore には二重加算を防ぐ仕組みがない。結果を残すときは game-log に書く
- *   (docs/conventions/obs-server-access.md)
+ * - 手動操作: updateUserStats / resetUserStats
+ * - Generator: loadUserStats の差分取得と grantUserAwards による称号・バッジ付与
+ * - score の addScore と Patch の置換操作は LiveConsole 専用。Generator は grantUserAwards のみ使用する
  */
 class UserStatsApiService extends BaseApiClient {
   /**
@@ -90,6 +87,24 @@ class UserStatsApiService extends BaseApiClient {
     const response = await this.post(API_ACTION.updateUserStats.action, { updates })
     this.validateResponse(response, 'ユーザー統計の更新に失敗しました')
 
+    return UserStatsUpdateResponseSchema.parse(response.data)
+  }
+
+  /**
+   * Generator のエンジン／スクリプトから称号・バッジを付与する。
+   * score や badges の置換は受け付けず、バッジはサーバー側で和集合にする。
+   */
+  async grantUserAwards(
+    updates: Array<{ userId: string; title?: string; badges?: Array<{ url: string; label: string }> }>
+  ): Promise<UserStatsUpdateResponseType> {
+    const response = await this.post(API_ACTION.updateUserStats.action, {
+      updates: updates.map(({ userId, title, badges }) => ({
+        userId,
+        ...(title !== undefined ? { set: { title } } : {}),
+        ...(badges?.length ? { addBadges: badges } : {}),
+      })),
+    })
+    this.validateResponse(response, '称号・バッジの付与に失敗しました')
     return UserStatsUpdateResponseSchema.parse(response.data)
   }
 
