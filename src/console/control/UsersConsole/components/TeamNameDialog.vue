@@ -52,10 +52,9 @@
   import { onEnter } from '@/console/common/scripts/imeEnter'
   import { pickTeams, TEAM_STYLE } from '../scripts/usersConsole'
 
-  const props = defineProps<{ teams: readonly DaisyUIColorType[]; teamLabel: (team: DaisyUIColorType) => string; teamCount: TeamCountType }>()
+  const props = defineProps<{ teamLabel: (team: DaisyUIColorType) => string; teamCount: TeamCountType }>()
   const draftTeamCount = ref<TeamCountType>(props.teamCount)
   const dialogTeams = computed(() => pickTeams(draftTeamCount.value))
-  const teamCount = defineModel<TeamCountType>('teamCount', { required: true })
   const emit = defineEmits<{ save: [settings: { teamCount: TeamCountType; names: Partial<Record<DaisyUIColorType, string>> }] }>()
 
   const dialogRef = ref<HTMLDialogElement>()
