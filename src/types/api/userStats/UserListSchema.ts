@@ -3,12 +3,14 @@
 // サーバーが、コメント由来のユーザーと、手動で追加したユーザーに、操作結果 (score / team など) を合わせて返す。
 import { daisyUIColor } from '@/types/core'
 import { CommentBadgeSchema } from '@/types/core/CommentBadge'
+import { UserAccessLevelSchema } from '@/types/OmikenComment'
 import { z } from 'zod'
 
 /**
  * ユーザーリストの1件
  * - isManual: 手動で追加したユーザー (コメントしていない人。userId は 'manual:' で始まる)
  * - score / team / order / pinned / tags / title / badges は、操作結果 (update-user-stats) の値
+ * - platformBadges / platformAccessLevel は、コメントから観測したわんコメ由来の情報
  */
 export const UserListItemSchema = z.object({
   userId: z.string(),
@@ -26,6 +28,8 @@ export const UserListItemSchema = z.object({
   tags: z.array(z.string()).default([]),
   title: z.string().default(''), // 称号 (二つ名)。未設定は空文字
   badges: z.array(CommentBadgeSchema).default([]), // アプリ付与バッジ ({ url, label })
+  platformBadges: z.array(CommentBadgeSchema).default([]), // わんコメ由来バッジ（観測値）
+  platformAccessLevel: UserAccessLevelSchema, // わんコメ由来のアクセスレベル（観測値）
 })
 export type UserListItemType = z.infer<typeof UserListItemSchema>
 
@@ -36,6 +40,7 @@ export const UserListResponseSchema = z.object({
   revision: z.number(), // 操作結果のリビジョン
   users: z.array(UserListItemSchema),
 })
+
 export type UserListResponseType = z.infer<typeof UserListResponseSchema>
 
 /**
@@ -44,12 +49,14 @@ export type UserListResponseType = z.infer<typeof UserListResponseSchema>
 export const AddManualUserRequestSchema = z.object({
   userName: z.string().trim().min(1).max(50),
 })
+
 export type AddManualUserRequestType = z.infer<typeof AddManualUserRequestSchema>
 
 export const AddManualUserResponseSchema = z.object({
   userId: z.string(),
   revision: z.number(),
 })
+
 export type AddManualUserResponseType = z.infer<typeof AddManualUserResponseSchema>
 
 /**
@@ -58,4 +65,5 @@ export type AddManualUserResponseType = z.infer<typeof AddManualUserResponseSche
 export const RemoveManualUserRequestSchema = z.object({
   userId: z.string().min(1),
 })
+
 export type RemoveManualUserRequestType = z.infer<typeof RemoveManualUserRequestSchema>
