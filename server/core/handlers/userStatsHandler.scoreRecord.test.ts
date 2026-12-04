@@ -5,6 +5,8 @@ import { HTTP } from '@server/core/constants'
 const state = vi.hoisted(() => ({
   userStats: null as any,
   failRecord: false,
+  failUserStatsSave: false,
+  rollbackCount: 0,
   savedUserStats: null as any,
   saveUserStats: vi.fn(),
 }))
@@ -17,6 +19,7 @@ vi.mock('@server/core/services/fileSystemService', () => ({
   },
   saveFile: async (_root: string | null, name: string, content: string) => {
     if (name === 'userStats.json') {
+      if (state.failUserStatsSave) throw new Error('user stats storage failed')
       state.saveUserStats()
       state.savedUserStats = JSON.parse(content)
       state.userStats = state.savedUserStats
@@ -51,7 +54,7 @@ vi.mock('@server/core/services/scoreRecordService', () => ({
       previous: { nextNumber: 1, records: [] },
     }
   },
-  rollbackScoreRecords: vi.fn(),
+  rollbackScoreRecords: async () => { state.rollbackCount += 1 },
 }))
 
 const initialStats = {
@@ -70,6 +73,8 @@ describe('userStatsHandler.saveScoreRecord', () => {
     state.userStats = structuredClone(initialStats)
     state.savedUserStats = null
     state.failRecord = false
+    state.failUserStatsSave = false
+    state.rollbackCount = 0
     state.saveUserStats.mockClear()
     ;({ saveScoreRecord } = await import('./userStatsHandler'))
     vi.spyOn(console, 'info').mockImplementation(() => undefined)
@@ -98,6 +103,16 @@ describe('userStatsHandler.saveScoreRecord', () => {
 
     expect(result.code).toBe(HTTP.INTERNAL_ERROR)
     expect(state.saveUserStats).not.toHaveBeenCalled()
+    expect(state.userStats).toEqual(initialStats)
+  })
+
+  it('UserStats の保存に失敗した場合は記録をロールバックする', async () => {
+    state.failUserStatsSave = true
+
+    const result = await saveScoreRecord({ title: '第1回', description: '' })
+
+    expect(result.code).toBe(HTTP.INTERNAL_ERROR)
+    expect(state.rollbackCount).toBe(1)
     expect(state.userStats).toEqual(initialStats)
   })
 })
