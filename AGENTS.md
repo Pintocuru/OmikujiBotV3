@@ -52,21 +52,26 @@ successfully downloaded text file (SHA: c47f2686e2f3028e4a3e0c0ba1bb318f24c5ca2c
 
 ## user-stats-platform-badges（作業ブランチ: user-stats-platform-badges）
 
-- 状態: 作業中
+- 状態: 完了（コード変更・テスト追加・プッシュ済み。マージは依頼者が行う）
 - 開始日: 2026-12-04
 - ベース: main（分割 1・2 の変更が反映済み）
-- 実施予定:
-  - OneSDK の CommentData.badges（BaseBadge[]: url / label / optional type）を確認し、コメント変換で { url, label }[] を取り込む
-  - UserStatsEntry に platformBadges / platformAccessLevel を追加し、Manager でコメントごとに最新値へ更新
-  - UserListItemSchema / buildUserList にプラットフォーム由来情報を別フィールドで追加（手動ユーザーは空・basic）
-  - UsersConsole のユーザー行にバッジアイコンと accessLevel を表示
-  - 変換・Manager・buildUserList のテストを追加
+- 実施した内容:
+  - src/types/OmikenComment/index.ts: OmikenCommentSchema に platformBadges を追加（{ url, label }[]）
+  - src/sdk/subscribe/OmikenComment/platformFields.ts: OneSDK の badges（BaseBadge[]）を任意フィールドとして追加
+  - src/sdk/subscribe/OmikenComment/OmikenCommentProcessor.ts: コメントの badges を url / label に絞って取り込み。未提供時は空配列。既存の accessLevel 判定・テスター分岐は維持
+  - src/types/api/userStats/UserStatsRecordSchema.ts: UserStatsEntry のコメント由来情報に platformBadges / platformAccessLevel を追加。ControlFields は変更なし
+  - src/common/UserStats/UserStatsManager.ts: recordComment のたびに platformBadges / platformAccessLevel を最新コメントで上書き
+  - src/types/api/userStats/UserListSchema.ts / server/core/utils/userList.ts: UserListItem に platformBadges / platformAccessLevel を追加し、コメントユーザーから合成。手動ユーザーは [] / basic
+  - src/console/control/UsersConsole/components/UserTable.vue / maps/UsersMessageMap.ts: バッジアイコン（全件）と配信者・モデレーター・メンバー表示を追加。一般・匿名・手動ユーザーの既存表示は維持
+  - テスト: OmikenCommentProcessor.test.ts / UserStatsManager.test.ts を新規追加、userList.test.ts を更新
+  - StreamActivity / userStats.json / ControlFields（アプリ付与 badges）には変更なし
 - 判断:
-  - API フィールド名は `platformBadges` と `platformAccessLevel`。アプリ付与 `badges` と区別する
-  - OneSDK のバッジは公式型 `BaseBadge { url: string; label: string; type?: string }`。アプリ内の共通バッジ型に合わせて url / label のみ保持する
-  - バッジ表示は全件（横幅を占有しないようアイコンサイズを小さくし、label を title に設定）
-  - accessLevel は既存の `UserAccessLevelSchema` の値を保持する
+  - API フィールド名は platformBadges と platformAccessLevel。アプリ付与 badges と区別する
+  - OneSDK の公式型は BaseBadge { url: string; label: string; type?: string }。type は保持せず、共通 CommentBadgeSchema と同じ url / label のみを使用
+  - バッジ表示は全件。アイコンサイズを小さくし、title 属性に label を設定
+  - accessLevel は既存の UserAccessLevelSchema を利用
 - 検証:
-  - 依頼者より tsc / vitest 実行済み、vitest は無視可能なエラー 1 件のみとの申告あり。今回の作業後に同じ環境での再実行は未実施
+  - 依頼者から着手前に tsc / vitest のチェック済み（vitest は無視可能なエラー 1 件）との申告あり
+  - 今回の GitHub API 経由の作業環境では、変更後の tsc / vitest は実行していない
 - 残っている作業:
-  - 実装・テスト追加・差分確認・プッシュ
+  - なし
