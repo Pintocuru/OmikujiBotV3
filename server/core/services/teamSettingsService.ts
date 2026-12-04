@@ -21,7 +21,8 @@ export async function getTeamSettings(): Promise<TeamSettingsType> {
 
 /** チーム設定を全件保存 */
 export async function saveTeamSettings(settings: TeamSettingsType): Promise<void> {
+  const validated = TeamSettingsSchema.parse(settings)
   return withLock('team-settings', async () => {
-    await fileSystem.saveFile('data', FILE_NAME.teamSettings, JSON.stringify(settings))
+    await fileSystem.saveFile('data', FILE_NAME.teamSettings, JSON.stringify(validated))
   })
 }
