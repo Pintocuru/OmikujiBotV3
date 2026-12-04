@@ -55,16 +55,6 @@ export function useScoreRecords() {
     selectedNumber.value = number
   }
 
-  const removeRecord = async (number: number) => {
-    actionError.value = ''
-    try {
-      await scoreRecordApi.remove(number)
-      if (selectedNumber.value === number) selectedNumber.value = null
-      await refresh()
-    } catch (error) {
-      actionError.value = error instanceof Error ? error.message : String(error)
-    }
-  }
 
   const stopTimer = () => {
     if (timer) clearInterval(timer)
@@ -97,6 +87,5 @@ export function useScoreRecords() {
     autoRefresh,
     refresh,
     selectRecord,
-    removeRecord,
   }
 }
