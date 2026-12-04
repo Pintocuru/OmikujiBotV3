@@ -43,7 +43,7 @@ export const usersMessages = {
     apply: '適用',
   },
   teamNameDialog: {
-    title: 'チーム名を編集',
+    title: 'チーム設定',
     description: '空欄にすると、初期の名前に戻ります。',
     placeholder: '初期の名前',
     maxLength: 20,
