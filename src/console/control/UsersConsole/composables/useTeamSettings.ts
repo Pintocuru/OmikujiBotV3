@@ -13,6 +13,7 @@ const MAX_LENGTH = usersMessages.teamNameDialog.maxLength
 
 // UsersConsole 内で共有するサーバー設定。
 const teamCount = ref<TeamCountType>(DEFAULT_TEAM_COUNT)
+const ready = ref(false)
 const names = ref<TeamNames>({})
 let initialized = false
 let initialization: Promise<void> | null = null
@@ -41,9 +42,11 @@ async function initialize(): Promise<void> {
       await nextTick()
       loadingFromServer = false
       initialized = true
+      ready.value = true
     }).catch((error) => {
       console.error('Failed to load team settings:', error)
       initialized = true
+      ready.value = true
     })
   }
   await initialization
@@ -75,5 +78,5 @@ export function useTeamSettings() {
   }
 
   void initialize()
-  return { teamCount, teams, teamLabel, saveTeamNames }
+  return { teamCount, teams, teamLabel, saveTeamNames, ready }
 }
