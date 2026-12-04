@@ -4,7 +4,7 @@ import { userStatsApi } from '@/manager/services/userStatsApi'
 import { ConnectionError } from '@/manager/services/baseApiClient'
 import type { UserListItemType, UserStatsResetScopeType, UserStatsUpdateType } from '@/types/api'
 import type { DaisyUIColorType } from '@/types/core'
-import { chunkUpdates } from '../scripts/usersConsole'
+import { buildTeamScoreUpdates, chunkUpdates } from '../scripts/usersConsole'
 import { ConsoleStatus } from '@/console/types'
 
 const REFRESH_INTERVAL_MS = 3000
@@ -78,6 +78,22 @@ export function useUsersConsole() {
       () => patchUser(userId, { score: (find(userId)?.score ?? 0) + delta }),
       () => sendUpdates([{ userId, addScore: delta }])
     )
+
+  /** 指定チームの現在の所属メンバー全員に得点を加算 (マイナスで減算) */
+  const addTeamScore = (team: DaisyUIColorType, delta: number) => {
+    const updates = buildTeamScoreUpdates(users.value, team, delta)
+    if (updates.length === 0) return
+
+    const targetIds = new Set(updates.map(({ userId }) => userId))
+    return mutate(
+      () => {
+        users.value = users.value.map((user) =>
+          targetIds.has(user.userId) ? { ...user, score: user.score + delta } : user
+        )
+      },
+      () => sendUpdates(updates)
+    )
+  }
 
   const setScore = (userId: string, score: number) =>
     mutate(
@@ -164,6 +180,7 @@ export function useUsersConsole() {
     autoRefresh,
     refresh,
     addScore,
+    addTeamScore,
     setScore,
     setTeam,
     setPinned,
