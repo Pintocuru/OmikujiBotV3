@@ -57,12 +57,11 @@ export function buildTeamTotals(
 ): TeamTotal[] {
   const map = new Map<DaisyUIColorType, TeamTotal>()
   for (const team of teams) {
-    map.set(team, { team, memberScore: 0, totalScore: 0, memberCount: 0 })
+    map.set(team, { team, totalScore: 0, memberCount: 0 })
   }
   for (const user of users) {
     const total = user.team === null ? undefined : map.get(user.team)
     if (!total) continue
-    total.memberScore += user.score
     total.totalScore += user.score
     total.memberCount += 1
   }
