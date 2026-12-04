@@ -58,9 +58,12 @@ export const API_ACTION = {
 export type ExtensionActionName = string & Record<never, never>
 
 type ApiActionEntry = (typeof API_ACTION)[keyof typeof API_ACTION]
+
 /** 全アクション名 ('health' | 'list' | ...) */
 export type ApiActionName = ApiActionEntry['action']
+
 /** GET で呼ぶアクション名 */
 export type GetActionName = Extract<ApiActionEntry, { method: 'GET' }>['action']
+
 /** POST で呼ぶアクション名 */
 export type PostActionName = Extract<ApiActionEntry, { method: 'POST' }>['action']
