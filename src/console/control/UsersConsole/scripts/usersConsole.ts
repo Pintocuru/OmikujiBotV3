@@ -1,7 +1,7 @@
 // src/console/control/UsersConsole/scripts/usersConsole.ts
 // LiveConsole のユーザー操作画面で使う、並び替え・絞り込み・集計 (純粋関数)
-import { TeamCountType, TeamFilter, TeamTotal, UserSortKey } from '@/console/types'
-import { TEAM_COLOR_ORDER, UserListItemType } from '@/types/api'
+import { TeamCountType, TeamFilter, TeamTotal, UserSortKey, UserSortDirection } from '@/console/types'
+import { TEAM_COLOR_ORDER, TeamScoresType, UserListItemType } from '@/types/api'
 import { DaisyUIColorType } from '@/types/core'
 
 const byName = (a: UserListItemType, b: UserListItemType) => a.userName.localeCompare(b.userName, 'ja')
@@ -9,25 +9,29 @@ const byName = (a: UserListItemType, b: UserListItemType) => a.userName.localeCo
 /**
  * 並び替え (元の配列は変えない)
  * - ピン留めしたユーザーは、どの並びでも先頭 (ピン留めの中は、選んだ並び順)
- * - team: チーム色順。チームなしは最後
+ * - チームなしは、昇順・降順どちらでも最後
  */
-export function sortUsers(users: UserListItemType[], key: UserSortKey): UserListItemType[] {
+export function sortUsers(
+  users: UserListItemType[],
+  key: UserSortKey,
+  direction: UserSortDirection = key === 'score' ? 'desc' : 'asc'
+): UserListItemType[] {
+  const factor = direction === 'asc' ? 1 : -1
   const compare = (a: UserListItemType, b: UserListItemType): number => {
     switch (key) {
       case 'team':
-        return (a.team === null ? 999 : TEAM_COLOR_ORDER.indexOf(a.team)) - (b.team === null ? 999 : TEAM_COLOR_ORDER.indexOf(b.team)) || byName(a, b)
+        if (a.team === null || b.team === null) return a.team === b.team ? byName(a, b) : a.team === null ? 1 : -1
+        return (TEAM_COLOR_ORDER.indexOf(a.team) - TEAM_COLOR_ORDER.indexOf(b.team)) * factor || byName(a, b)
       case 'score':
-        return b.score - a.score || byName(a, b)
+        return (a.score - b.score) * factor || byName(a, b)
       case 'name':
-        return byName(a, b)
+        return byName(a, b) * factor
     }
   }
   return [...users].sort((a, b) => Number(b.pinned) - Number(a.pinned) || compare(a, b))
 }
 
-/**
- * 名前 (または userId) の部分一致と、チームで絞り込む
- */
+/** 名前 (または userId) の部分一致と、チームで絞り込む */
 export function filterUsers(
   users: UserListItemType[],
   options: { query: string; team: TeamFilter }
@@ -39,47 +43,43 @@ export function filterUsers(
   })
 }
 
-/**
- * 使うチーム (チーム色の先頭から count 色)。0 (チーム区分なし) のときは空
- */
-
+/** 使うチーム (チーム色の先頭から count 色)。0 (チーム区分なし) のときは空 */
 export function pickTeams(count: TeamCountType): DaisyUIColorType[] {
   return TEAM_COLOR_ORDER.slice(0, count)
 }
 
 /**
- * チームごとの合計得点 (使うチームすべて。固定の色順)
- * 合計 = 所属メンバーの得点の合計
+ * チームごとの合計得点
+ * 合計 = メンバーの得点の合計 + チーム自体の得点
  */
 export function buildTeamTotals(
   users: UserListItemType[],
-  teams: readonly DaisyUIColorType[]
+  teams: readonly DaisyUIColorType[],
+  teamScores: TeamScoresType = {}
 ): TeamTotal[] {
   const map = new Map<DaisyUIColorType, TeamTotal>()
   for (const team of teams) {
-    map.set(team, { team, totalScore: 0, memberCount: 0 })
+    const teamScore = teamScores[team] ?? 0
+    map.set(team, { team, memberScore: 0, teamScore, totalScore: teamScore, memberCount: 0 })
   }
   for (const user of users) {
     const total = user.team === null ? undefined : map.get(user.team)
     if (!total) continue
+    total.memberScore += user.score
     total.totalScore += user.score
     total.memberCount += 1
   }
   return [...map.values()].sort((a, b) => TEAM_COLOR_ORDER.indexOf(a.team) - TEAM_COLOR_ORDER.indexOf(b.team))
 }
 
-/**
- * update-user-stats は 1回で最大200ユーザー。それを超える分を分ける
- */
+/** update-user-stats は 1回で最大200ユーザー。それを超える分を分ける */
 export function chunkUpdates<T>(updates: T[], size = 200): T[][] {
   const chunks: T[][] = []
   for (let i = 0; i < updates.length; i += size) chunks.push(updates.slice(i, i + size))
   return chunks
 }
 
-/**
- * チーム色の見た目。Tailwind がクラス名を見つけられるよう、文字列のまま書いておく
- */
+/** チーム色の見た目。Tailwind がクラス名を見つけられるよう、文字列のまま書いておく */
 export const TEAM_STYLE: Record<DaisyUIColorType, { solid: string }> = {
   primary: { solid: 'bg-primary text-primary-content' },
   secondary: { solid: 'bg-secondary text-secondary-content' },
