@@ -80,7 +80,7 @@ export const usersMessages = {
     giftPrice: (formattedPrice: string) => `🎁 ${formattedPrice}`,
     pinOn: 'ピン留めする (常に先頭に表示)',
     pinOff: 'ピン留めを外す',
-    remove: 'このユーザーを削除',
+    edit: 'バッジ・称号を編集',\n    remove: 'このユーザーを削除',
   },
   confirm: {
     resetTitle: 'ユーザーを空にしますか?',
