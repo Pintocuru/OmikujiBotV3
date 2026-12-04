@@ -99,7 +99,6 @@ const ERROR_MESSAGES: Record<ApiActionName, string> = {
   'append-game-logs': 'ゲームログの追記に失敗しました',
   'delete-game-state': 'ゲームステートの削除に失敗しました',
   'list-score-records': '得点・チームの記録一覧の取得に失敗しました',
-  'delete-score-record': '得点・チームの記録の削除に失敗しました',
   'load-user-stats': 'ユーザー統計の取得に失敗しました',
   'update-user-stats': 'ユーザー統計の更新に失敗しました',
   'reset-user-stats': 'ユーザー統計のリセットに失敗しました',
