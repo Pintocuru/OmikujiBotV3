@@ -11,10 +11,8 @@
         @click="emit('select', stream.streamId)"
       >
         <span class="flex flex-col items-start">
-          <span class="font-medium">{{ formatStreamId(stream.streamId) }}</span>
-          <span class="text-xs opacity-60">
-            {{ stream.userCount }}人 / 更新 {{ formatDateTime(stream.updatedAt) }}
-          </span>
+          <span class="font-medium">{{ formatStreamId(stream.streamId) || '不明な配信' }}</span>
+          <span class="text-xs opacity-60"> 👤 {{ stream.userCount }} 🕒 {{ formatDateTime(stream.updatedAt) }} </span>
         </span>
         <div class="tooltip tooltip-top" data-tip="この配信の記録を削除">
           <button
