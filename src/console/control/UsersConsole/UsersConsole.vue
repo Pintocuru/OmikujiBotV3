@@ -70,7 +70,7 @@
     <!-- チーム名の編集ダイアログ -->
     <TeamNameDialog ref="teamNameDialog" :teams="teams" :teamLabel="teamLabel" @save="saveTeamNames" />
     <UserBadgeTitleDialog ref="userBadgeTitleDialog" :user="editingUser" @save="setUserBadgeTitle" />
-    <ScoreRecordDialog ref="scoreRecordDialog" :saving="savingRecord" @save="handleSaveRecord" />
+    <ScoreRecordDialog ref="scoreRecordDialog" :saving="savingRecord" :error="actionError" @save="handleSaveRecord" />
   </div>
 </template>
 
