@@ -36,7 +36,6 @@ export const API_ACTION = {
   appendGameLog: { method: 'POST', action: 'append-game-log' },
   appendGameLogs: { method: 'POST', action: 'append-game-logs' },
   deleteGameState: { method: 'POST', action: 'delete-game-state' },
-  deleteScoreRecord: { method: 'POST', action: 'delete-score-record' },
   updateUserStats: { method: 'POST', action: 'update-user-stats' },
   resetUserStats: { method: 'POST', action: 'reset-user-stats' },
   addManualUser: { method: 'POST', action: 'add-manual-user' },
