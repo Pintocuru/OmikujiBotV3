@@ -56,6 +56,9 @@ export const usersMessages = {
     team: 'チーム',
     score: '得点',
     manual: '手動',
+    owner: '配信者',
+    moderator: 'モデレーター',
+    member: 'メンバー',
     // ユーザー名の横に表示するため、コメント数は絵文字で示し単位を省略する
     commentCount: (total: number, stream: number) => `💬${total}${stream > 0 ? `(+${stream})` : ''}`,
     // この配信でのギフト金額 (桁区切りに整形したものを受け取る)
