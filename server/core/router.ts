@@ -170,7 +170,7 @@ async function handlePostRequest(
       return userStatsHandler.updateUserStats(body)
 
     case API_ACTION.resetUserStats.action:
-      return userStatsHandler.resetUserStats()
+      return userStatsHandler.resetUserStats(body)
 
     case API_ACTION.addManualUser.action:
       return userStatsHandler.addManualUser(body)
