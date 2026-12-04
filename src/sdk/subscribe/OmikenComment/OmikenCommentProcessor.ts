@@ -83,6 +83,7 @@ function buildCommentPayload(comment: Comment): OmikenCommentInput {
     timestamp: Date.parse(data.timestamp),
     profileImage: data.profileImage,
     accessLevel: isExternal ? determineTestAccessLevel(fields) : determineAccessLevel(fields),
+    platformBadges: (fields.badges ?? []).map(({ url, label }) => ({ url, label })),
     ...getGiftInfo(fields),
     // YouTube のステッカー等が含む img タグは、文字列として表示されないよう除去する
     comment: data.comment.replace(/<img\b[^>]*\/?>/gi, ''),
