@@ -11,12 +11,12 @@ const LOCK_KEY = 'score-records'
 const StoreSchema = z.object({
   nextNumber: z.number().int().positive(),
   records: z.array(ScoreRecordSchema),
-})
-type Store = z.infer<typeof StoreSchema>
+}).refine(({ nextNumber, records }) => nextNumber > records.reduce((max, record) => Math.max(max, record.number), 0))
+export type ScoreRecordStoreType = z.infer<typeof StoreSchema>
 
-const emptyStore = (): Store => ({ nextNumber: 1, records: [] })
+const emptyStore = (): ScoreRecordStoreType => ({ nextNumber: 1, records: [] })
 
-async function readStore(): Promise<Store> {
+async function readStore(): Promise<ScoreRecordStoreType> {
   try {
     return StoreSchema.parse(await fileSystem.loadFile('data', FILE_NAME.scoreRecords))
   } catch (error: any) {
@@ -29,7 +29,7 @@ async function readStore(): Promise<Store> {
 /** 記録を追加。保存前の状態を返し、後続の UserStats 保存に失敗した場合に戻せるようにする。 */
 export async function appendScoreRecord(
   input: Omit<ScoreRecordType, 'number'>
-): Promise<{ record: ScoreRecordType; previous: Store }> {
+): Promise<{ record: ScoreRecordType; previous: ScoreRecordStoreType }> {
   return withLock(LOCK_KEY, async () => {
     const previous = await readStore()
     const record = ScoreRecordSchema.parse({ ...input, number: previous.nextNumber })
