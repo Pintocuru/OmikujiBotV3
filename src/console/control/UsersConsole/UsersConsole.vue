@@ -23,14 +23,12 @@
         v-if="teamSettingsReady"
         v-model:query="query"
         v-model:sortKey="sortKey"
-        v-model:teamFilter="teamFilter"
         v-model:teamCount="teamCount"
         v-model:scoreStep="scoreStep"
         :teams="teams"
         :teamLabel="teamLabel"
         :visibleCount="visibleUsers.length"
         :totalCount="users.length"
-        @editTeamNames="teamNameDialog?.open()"
       />
 
       <!-- チームごとの得点 -->
@@ -38,6 +36,9 @@
         v-if="teams.length > 0"
         :totals="teamTotals"
         :teamLabel="teamLabel"
+        :teamFilter="teamFilter"
+        :step="scoreStep"
+        @filterTeam="teamFilter = $event"
         @addTeamScore="addTeamScore"
         @addMemberScore="addTeamMemberScore"
       />
@@ -71,7 +72,7 @@
     </main>
 
     <!-- チーム名の編集ダイアログ -->
-    <TeamNameDialog ref="teamNameDialog" :teams="teams" :teamLabel="teamLabel" @save="saveTeamNames" />
+    <TeamNameDialog ref="teamNameDialog" v-model:teamCount="teamCount" :teams="teams" :teamLabel="teamLabel" @save="saveTeamNames" />
     <UserBadgeTitleDialog ref="userBadgeTitleDialog" :user="editingUser" @save="updateUserAwards" />
     <ScoreRecordDialog ref="scoreRecordDialog" :saving="savingRecord" :error="actionError" @save="handleSaveRecord" />
   </div>
