@@ -9,6 +9,7 @@ export type RankingSortOrder = 'high' | 'low' | 'new'
 
 // ?
 export type UserSortKey = 'name' | 'team' | 'score'
+export type UserSortDirection = 'asc' | 'desc'
 
 // ?
 export type TeamFilter = 'all' | DaisyUIColorType
@@ -22,15 +23,17 @@ export interface RankingRow {
   logId: string
   userId: string
   userName: string
-  profileImage?: string // アイコンの URL (保存されていなければなし)
+  profileImage?: string
   score: number
-  label: string // 表示用の得点 (保存されていなければ score を文字にしたもの)
+  label: string
   createdAt: number
 }
 
 // ?
 export interface TeamTotal {
   team: DaisyUIColorType
-  totalScore: number // メンバーの得点の合計
+  memberScore: number
+  teamScore: number
+  totalScore: number
   memberCount: number
 }
