@@ -2,7 +2,7 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { userStatsApi } from '@/manager/services/userStatsApi'
 import { ConnectionError } from '@/manager/services/baseApiClient'
-import type { UserListItemType, UserStatsResetScopeType, UserStatsUpdateType } from '@/types/api'
+import type { TeamScoresType, UserListItemType, UserStatsResetScopeType, UserStatsUpdateType } from '@/types/api'
 import type { DaisyUIColorType } from '@/types/core'
 import { applyBadgeDiff, type BadgeDiff } from '../scripts/badgeDiff'
 import { chunkUpdates } from '../scripts/usersConsole'
@@ -17,6 +17,7 @@ const REFRESH_INTERVAL_MS = 3000
  */
 export function useUsersConsole() {
   const users = ref<UserListItemType[]>([])
+  const teamScores = ref<TeamScoresType>({})
   const status = ref<ConsoleStatus>('loading')
   const errorMessage = ref('') // 読み込みの失敗
   const actionError = ref('') // 操作の失敗 (画面は残したまま、メッセージだけ出す)
@@ -34,6 +35,7 @@ export function useUsersConsole() {
       const response = await userStatsApi.loadUsers()
       if (pending > 0) return // 取得中に操作が始まっていたら、古い内容で上書きしない
       users.value = response.users
+      teamScores.value = response.teamScores
       status.value = 'online'
       errorMessage.value = ''
       lastLoadedAt.value = Date.now()
@@ -79,6 +81,15 @@ export function useUsersConsole() {
       () => patchUser(userId, { score: (find(userId)?.score ?? 0) + delta }),
       () => sendUpdates([{ userId, addScore: delta }])
     )
+
+  /** チーム自体の得点を加算 (マイナスで減算)。メンバーの得点とは別に保持する */
+  const addTeamScore = (team: DaisyUIColorType, delta: number) => {
+    if (!Number.isFinite(delta) || delta === 0) return
+    return mutate(
+      () => (teamScores.value = { ...teamScores.value, [team]: (teamScores.value[team] ?? 0) + delta }),
+      () => userStatsApi.updateTeamScores([{ team, addScore: delta }])
+    )
+  }
 
   const setScore = (userId: string, score: number) =>
     mutate(
@@ -142,6 +153,7 @@ export function useUsersConsole() {
   const resetUserStats = (scope: UserStatsResetScopeType) =>
     mutate(
       () => {
+        if (scope === 'score' || scope === 'all') teamScores.value = {}
         users.value = users.value.map((user) => {
           const next = { ...user }
           if (scope === 'score' || scope === 'all') next.score = 0
@@ -195,6 +207,7 @@ export function useUsersConsole() {
 
   return {
     users,
+    teamScores,
     status,
     errorMessage,
     actionError,
@@ -202,6 +215,7 @@ export function useUsersConsole() {
     autoRefresh,
     refresh,
     addScore,
+    addTeamScore,
     setScore,
     setTeam,
     setPinned,
