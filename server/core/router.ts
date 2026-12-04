@@ -205,6 +205,9 @@ async function handlePostRequest(
     case API_ACTION.saveTeamSettings.action:
       return teamSettingsHandler.saveTeamSettings(body)
 
+    case API_ACTION.saveScoreRecord.action:
+      return userStatsHandler.saveScoreRecord(body)
+
     default:
       if (extendedApiRoutes.POST.has(action)) {
         return extendedApiRoutes.POST.get(action)!(params, body, ctx)
