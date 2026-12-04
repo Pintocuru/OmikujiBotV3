@@ -1,10 +1,12 @@
 // server/core/services/userListService.ts
 // コメント由来のユーザーリスト。プラグイン (わんコメ) が受け取ったコメントから作る。
 // generator と同じ UserStatsManager を、サーバー側にも1つ持つ (generator がなくても LiveConsole が使えるようにするため)。
+// Manager が持つのはコメント由来の名簿 (UserStatsEntry) だけ。操作結果との合成は buildUserList が行う。
 import { UserStatsManager } from '@/common/UserStats/UserStatsManager'
 import type { OmikenCommentType } from '@/types/OmikenComment'
 import { POST_SETTINGS } from '@/sdk/PostSettings'
-import type { UserStatsRecord } from '@/types/api'
+import { UserStatsEntrySchema } from '@/types/api'
+import type { UserStatsEntry, UserStatsRecord } from '@/types/api'
 import { recordStreamActivity, seedStreamActivity } from '@server/core/services/streamActivityService'
 
 const manager = new UserStatsManager()
@@ -17,7 +19,7 @@ export function recordUserComment(omiken: OmikenCommentType): void {
 }
 
 /** コメント由来のユーザーを全件取得 */
-export function getCommentUsers(): UserStatsRecord[] {
+export function getCommentUsers(): UserStatsEntry[] {
   return manager.getAll()
 }
 
@@ -32,6 +34,7 @@ export function resetCommentUsers(): void {
 
 /** 開発用のダミーユーザーを登録する (わんコメがない Express の開発サーバー用) */
 export function seedCommentUsers(users: UserStatsRecord[]): void {
-  for (const user of users) manager.upsert({ ...user, score: 0 }) // score は操作結果が正なので、ダミーの値は使わない
+  // 名簿にはコメント由来の値だけを載せる (score などの操作結果は buildUserList が操作結果から合わせる。ダミーの値は使わない)
+  for (const user of users) manager.upsert(UserStatsEntrySchema.parse(user))
   seedStreamActivity(users) // 枠ごとのコメント数・ギフト金額も、ダミーの値で表示確認できるようにする
 }

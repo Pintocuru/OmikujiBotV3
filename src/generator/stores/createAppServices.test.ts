@@ -67,22 +67,40 @@ describe.each([
     expect(stats()).toEqual({ liveComments: 0, totalComments: 0, syoken: 0, totalPrice: 0 })
   })
 
-  it('userStats: コメント・更新・削除・リセット', () => {
+  it('userStats: コメント・更新・削除・リセット (名簿はコメント由来の値だけ)', () => {
     const count = readers((s) => s.userStats.getUniqueCount())
-    const list = readers((s) => s.userStats.getAll().map((u) => `${u.userId}:${u.score}`))
+    const list = readers((s) => s.userStats.getAll().map((u) => [u.userId, u.tc].join(':')))
 
     writer.userStats.recordComment(comment('a', 1, 1))
     writer.userStats.recordComment(comment('b', 1, 2))
     expect(count()).toBe(2)
+    expect(list()).toEqual(['a:1', 'b:1'])
 
-    writer.userStats.update('a', { score: 5 })
-    expect(list()).toEqual(['a:5', 'b:0'])
+    writer.userStats.update('a', { tc: 5 })
+    expect(list()).toEqual(['a:5', 'b:1'])
 
     writer.userStats.remove('b')
     expect(count()).toBe(1)
 
     writer.userStats.reset()
     expect(count()).toBe(0)
+  })
+
+  it('userStatsSync: 操作結果との合成 (名簿には操作結果を持たない)', () => {
+    writer.userStats.recordComment(comment('a', 1, 1))
+
+    writer.userStatsSync.apply({
+      revision: 1,
+      isFull: true,
+      users: { a: { rev: 1, updatedAt: 1, score: 5, team: 'success' } },
+    })
+    const composed = readers((s) => s.userStatsSync.getRecord('a'))
+    expect(composed()).toMatchObject({ userId: 'a', tc: 1, score: 5, team: 'success', tags: [], badges: [] })
+    // 名簿 (Manager) のレコードには、操作結果のフィールドがない
+    expect(writer.userStats.get('a')).not.toHaveProperty('score')
+
+    writer.userStatsSync.apply({ revision: 2, isFull: true, users: {} })
+    expect(readers((s) => s.userStatsSync.getRecord('a'))()).toMatchObject({ score: 0, team: null })
   })
 
   it('reactionStats: 記録とリセット', () => {
