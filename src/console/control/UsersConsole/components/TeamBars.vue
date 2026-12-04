@@ -6,7 +6,7 @@
         <Pencil class="h-3.5 w-3.5" />
       </button>
     </div>
-    <p v-if="totals.length === 0" class="py-2 text-sm opacity-60">{{ usersMessages.toolbox.teamNone }}</p>
+    <p v-if="totals.length === 0" class="py-2 text-sm opacity-60">{{ usersMessages.table.teamNone }}</p>
     <ul v-else class="flex flex-col gap-2">
       <li v-for="total in totals" :key="total.team" class="flex items-center gap-2 text-sm">
         <button type="button" class="w-24 shrink-0 truncate text-left font-semibold hover:underline" :class="{ 'text-primary': teamFilter === total.team }" :aria-pressed="teamFilter === total.team" :title="teamLabel(total.team)" @click="emit('filterTeam', teamFilter === total.team ? 'all' : total.team)">{{ teamLabel(total.team) }}</button>
