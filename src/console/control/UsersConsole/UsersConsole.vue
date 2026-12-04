@@ -87,7 +87,6 @@
 
   const {
     users,
-    teamScores,
     status,
     errorMessage,
     actionError,
@@ -117,9 +116,9 @@
   const teamFilter = ref<TeamFilter>('all')
 
   // チームの数 (0 = チーム区分なし)。使わなくなったチームで絞り込んだままにならないよう、「すべてのチーム」に戻す
-  const { teamCount, teams, teamLabel, saveTeamNames, ready: teamSettingsReady } = useTeamSettings()
+  const { teamCount, teams, teamLabel, saveTeamNames } = useTeamSettings()
   watch(teams, (value) => {
-    if (teamFilter.value !== 'all' && teamFilter.value !== 'none' && !value.includes(teamFilter.value))
+    if (teamFilter.value !== 'all' && !value.includes(teamFilter.value))
       teamFilter.value = 'all'
     if (value.length === 0) teamFilter.value = 'all'
   })
