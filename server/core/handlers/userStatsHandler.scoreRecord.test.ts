@@ -1,0 +1,103 @@
+// server/core/handlers/userStatsHandler.scoreRecord.test.ts
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { HTTP } from '@server/core/constants'
+
+const state = vi.hoisted(() => ({
+  userStats: null as any,
+  failRecord: false,
+  savedUserStats: null as any,
+  saveUserStats: vi.fn(),
+}))
+
+vi.mock('@server/core/services/fileSystemService', () => ({
+  loadFile: async (_root: string | null, name: string) => {
+    if (name !== 'userStats.json' || state.userStats === null)
+      throw Object.assign(new Error('not found'), { code: 'ENOENT' })
+    return structuredClone(state.userStats)
+  },
+  saveFile: async (_root: string | null, name: string, content: string) => {
+    if (name === 'userStats.json') {
+      state.saveUserStats()
+      state.savedUserStats = JSON.parse(content)
+      state.userStats = state.savedUserStats
+    }
+  },
+  moveFile: async () => undefined,
+}))
+
+vi.mock('@server/core/services/userListService', () => ({
+  getCommentUsers: () => [{
+    userId: 'u1', userName: 'たろう', profileImage: 'https://example.com/user.png',
+    timestamp: 1, tc: 10, no: 0, isSyoken: false, giftPrice: 0, lastVisit: 1,
+    platformBadges: [], platformAccessLevel: 'basic',
+  }],
+  resetCommentUsers: () => undefined,
+  seedCommentUsers: () => undefined,
+}))
+
+vi.mock('@server/core/services/streamActivityService', () => ({
+  getStreamActivity: () => new Map(),
+}))
+
+vi.mock('@server/core/services/teamSettingsService', () => ({
+  getTeamSettings: async () => ({ teamCount: 2, teamNames: { primary: '紅組' } }),
+}))
+
+vi.mock('@server/core/services/scoreRecordService', () => ({
+  appendScoreRecord: async (input: any) => {
+    if (state.failRecord) throw new Error('record storage failed')
+    return {
+      record: { ...input, number: 1 },
+      previous: { nextNumber: 1, records: [] },
+    }
+  },
+  rollbackScoreRecords: vi.fn(),
+}))
+
+const initialStats = {
+  revision: 4,
+  baseRevision: 0,
+  users: {
+    u1: { rev: 4, updatedAt: 1, score: 45, team: 'primary', pinned: true, tags: ['常連'] },
+  },
+}
+
+describe('userStatsHandler.saveScoreRecord', () => {
+  let saveScoreRecord: (body: unknown) => Promise<any>
+
+  beforeEach(async () => {
+    vi.resetModules()
+    state.userStats = structuredClone(initialStats)
+    state.savedUserStats = null
+    state.failRecord = false
+    state.saveUserStats.mockClear()
+    ;({ saveScoreRecord } = await import('./userStatsHandler'))
+    vi.spyOn(console, 'info').mockImplementation(() => undefined)
+    vi.spyOn(console, 'error').mockImplementation(() => undefined)
+  })
+
+  it('記録に得点・チーム名を固定し、得点だけをリセットする', async () => {
+    const result = await saveScoreRecord({ title: '第1回', description: '概要' })
+
+    expect(result.code).toBe(HTTP.OK)
+    expect(result.data.record.users).toEqual([{
+      userId: 'u1', userName: 'たろう', profileImage: 'https://example.com/user.png',
+      score: 45, team: 'primary',
+    }])
+    expect(result.data.record.teamNames.primary).toBe('紅組')
+    expect(state.savedUserStats.users.u1).toMatchObject({
+      team: 'primary', pinned: true, tags: ['常連'], rev: 5,
+    })
+    expect(state.savedUserStats.users.u1).not.toHaveProperty('score')
+  })
+
+  it('記録保存に失敗した場合は UserStats を保存・リセットしない', async () => {
+    state.failRecord = true
+
+    const result = await saveScoreRecord({ title: '', description: '' })
+
+    expect(result.code).toBe(HTTP.INTERNAL_ERROR)
+    expect(state.saveUserStats).not.toHaveBeenCalled()
+    expect(state.userStats).toEqual(initialStats)
+  })
+})
