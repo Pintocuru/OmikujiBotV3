@@ -35,12 +35,9 @@ describe('teamSettingsService', () => {
     const settings: TeamSettingsType = { teamCount: 3, teamNames: { success: '緑チーム' } }
     await saveTeamSettings(settings)
     expect(stored).toEqual(settings)
+    const loaded = await getTeamSettings()
+    expect(loaded).toEqual(settings)
+    loaded.teamNames.success = '変更'
     await expect(getTeamSettings()).resolves.toEqual(settings)
-  })
-
-  it('取得した設定を変更しても、キャッシュの内容は変わらない', async () => {
-    const settings = await getTeamSettings()
-    settings.teamNames.success = '変更'
-    await expect(getTeamSettings()).resolves.toEqual({ teamCount: 8, teamNames: {} })
   })
 })
