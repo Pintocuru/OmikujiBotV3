@@ -38,7 +38,7 @@ describe('streamActivityFileStore', () => {
   it('枠ごとに1ファイルで、GameLog (data/streams) とは別の場所に保存する', async () => {
     await streamActivityFileStore.save({
       streamId: '20261203-1200',
-      users: new Map([['u1', { tc: 5, no: 1, giftPrice: 100 }]]),
+      users: new Map([['u1', { userName: '', profileImage: '', tc: 5, no: 1, giftPrice: 100 }]]),
     })
     expect([...files.keys()]).toEqual(['20261203-1200.json'])
     expect(calls.dirs.has(DIR_NAME.streamActivity)).toBe(true)
@@ -46,9 +46,34 @@ describe('streamActivityFileStore', () => {
   })
 
   it('保存したものを読み戻せる', async () => {
-    const users = new Map([['u1', { tc: 5, no: 1, giftPrice: 100 }]])
+    const users = new Map([['u1', { userName: '', profileImage: '', tc: 5, no: 1, giftPrice: 100 }]])
     await streamActivityFileStore.save({ streamId: '20261203-1200', users })
     expect(await streamActivityFileStore.loadLatest()).toEqual({ streamId: '20261203-1200', users })
+  })
+
+  it('名前とアイコンも保存して、読み戻せる', async () => {
+    const users = new Map([
+      ['u1', { userName: 'たろう', profileImage: 'https://example.com/a.png', tc: 5, no: 1, giftPrice: 100 }],
+    ])
+    await streamActivityFileStore.save({ streamId: '20261203-1200', users })
+    const saved = JSON.parse(files.get('20261203-1200.json')!)
+    expect(saved.users.u1).toEqual({
+      userName: 'たろう',
+      profileImage: 'https://example.com/a.png',
+      tc: 5,
+      no: 1,
+      giftPrice: 100,
+    })
+    expect(await streamActivityFileStore.loadLatest()).toEqual({ streamId: '20261203-1200', users })
+  })
+
+  it('名前・アイコンを保存する前の過去のファイルも読める (どちらも空になる)', async () => {
+    files.set(
+      '20261203-1200.json',
+      JSON.stringify({ streamId: '20261203-1200', users: { old: { tc: 7, no: 2, giftPrice: 300 } } })
+    )
+    const loaded = await streamActivityFileStore.loadLatest()
+    expect(loaded?.users.get('old')).toEqual({ userName: '', profileImage: '', tc: 7, no: 2, giftPrice: 300 })
   })
 
   it('直近 (枠 ID が最後) の枠を返す。枠 ID として読めないファイルは無視する', async () => {

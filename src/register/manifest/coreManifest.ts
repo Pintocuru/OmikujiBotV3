@@ -10,6 +10,7 @@ import { commentBotGame } from '@/games/scripts/tool/CommentBot/definition'
 import { eventPadsView } from '@/console/control/EventPads/definition'
 import { usersConsoleView } from '@/console/control/UsersConsole/definition'
 import { gameLogView } from '@/console/log/GameLog/definition'
+import { streamActivityView } from '@/console/log/StreamActivity/definition'
 
 /** 本体のレイアウトとゲームスクリプト(エディター定義は uiEditorAttachments から導出される) */
 export const coreManifest = defineManifest({
@@ -23,4 +24,4 @@ export const coreManifest = defineManifest({
 })
 
 /** 本体のコンソール画面。タブの並び順は、この配列の並び順 */
-export const coreConsoleViews = [eventPadsView, usersConsoleView, gameLogView]
+export const coreConsoleViews = [eventPadsView, usersConsoleView, gameLogView, streamActivityView]

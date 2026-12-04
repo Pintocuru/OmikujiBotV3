@@ -60,7 +60,7 @@ describe('StreamActivityTracker', () => {
       tracker.recordComment(comment('u1', 10, 1, 300))
       tracker.recordComment(comment('u1', 11, 2, null))
       tracker.recordComment(comment('u1', 12, 3, 200))
-      expect(activityOf(tracker, 'u1')).toEqual({ tc: 12, no: 3, giftPrice: 500 })
+      expect(activityOf(tracker, 'u1')).toMatchObject({ tc: 12, no: 3, giftPrice: 500 })
     })
 
     it('__proto__ の userId は記録しない', async () => {
@@ -75,21 +75,21 @@ describe('StreamActivityTracker', () => {
       await tracker.handleMeta({ serviceId: 'a', isLive: true, startTime: T1 })
       tracker.recordComment(comment('u1', 5, 1, 100))
       await tracker.handleMeta({ serviceId: 'a', isLive: false })
-      expect(store.files.get(ID1)?.get('u1')).toEqual({ tc: 5, no: 1, giftPrice: 100 })
-      expect(activityOf(tracker, 'u1')).toEqual({ tc: 5, no: 1, giftPrice: 100 }) // 次の開始までは保持する
+      expect(store.files.get(ID1)?.get('u1')).toMatchObject({ tc: 5, no: 1, giftPrice: 100 })
+      expect(activityOf(tracker, 'u1')).toMatchObject({ tc: 5, no: 1, giftPrice: 100 }) // 次の開始までは保持する
 
       await tracker.handleMeta({ serviceId: 'a', isLive: true, startTime: T2 })
       expect(tracker.getActivity().size).toBe(0)
       tracker.recordComment(comment('u1', 6, 1, 50))
-      expect(activityOf(tracker, 'u1')).toEqual({ tc: 6, no: 1, giftPrice: 50 })
-      expect(store.files.get(ID1)?.get('u1')).toEqual({ tc: 5, no: 1, giftPrice: 100 }) // 前枠は変わらない
+      expect(activityOf(tracker, 'u1')).toMatchObject({ tc: 6, no: 1, giftPrice: 50 })
+      expect(store.files.get(ID1)?.get('u1')).toMatchObject({ tc: 5, no: 1, giftPrice: 100 }) // 前枠は変わらない
     })
 
     it('最初の観測は遷移とみなさない (枠を閉じる保存も、前の値の破棄もしない)', async () => {
       tracker.recordComment(comment('u1', 3, 1, 10))
       await tracker.handleMeta({ serviceId: 'a', isLive: true, startTime: T1 })
       expect(store.saved).toEqual([])
-      expect(activityOf(tracker, 'u1')).toEqual({ tc: 3, no: 1, giftPrice: 10 })
+      expect(activityOf(tracker, 'u1')).toMatchObject({ tc: 3, no: 1, giftPrice: 10 })
     })
 
     it('同じ (serviceId, startTime) の再送では、二重にローテーションしない', async () => {
@@ -97,7 +97,7 @@ describe('StreamActivityTracker', () => {
       tracker.recordComment(comment('u1', 5, 1, 100))
       await tracker.handleMeta({ serviceId: 'a', isLive: true, startTime: T1 })
       await tracker.handleMeta({ serviceId: 'a', isLive: true }) // startTime なしの再送も同じ
-      expect(activityOf(tracker, 'u1')).toEqual({ tc: 5, no: 1, giftPrice: 100 })
+      expect(activityOf(tracker, 'u1')).toMatchObject({ tc: 5, no: 1, giftPrice: 100 })
       expect(store.saved).toEqual([])
     })
 
@@ -105,7 +105,7 @@ describe('StreamActivityTracker', () => {
       await tracker.handleMeta({ serviceId: 'a', isLive: true, startTime: T1 })
       tracker.recordComment(comment('u1', 5, 1, 100))
       await tracker.handleMeta({ serviceId: 'a', isLive: true, startTime: T2 })
-      expect(store.files.get(ID1)?.get('u1')).toEqual({ tc: 5, no: 1, giftPrice: 100 })
+      expect(store.files.get(ID1)?.get('u1')).toMatchObject({ tc: 5, no: 1, giftPrice: 100 })
       expect(tracker.getActivity().size).toBe(0)
     })
 
@@ -114,16 +114,16 @@ describe('StreamActivityTracker', () => {
       tracker.recordComment(comment('u1', 5, 1, 100))
       await tracker.handleMeta({ serviceId: 'a', isLive: false })
       await tracker.handleMeta({ serviceId: 'a', isLive: true, startTime: T1 })
-      expect(activityOf(tracker, 'u1')).toEqual({ tc: 5, no: 1, giftPrice: 100 })
+      expect(activityOf(tracker, 'u1')).toMatchObject({ tc: 5, no: 1, giftPrice: 100 })
       tracker.recordComment(comment('u1', 6, 2, 20))
-      expect(activityOf(tracker, 'u1')).toEqual({ tc: 6, no: 2, giftPrice: 120 })
+      expect(activityOf(tracker, 'u1')).toMatchObject({ tc: 6, no: 2, giftPrice: 120 })
     })
 
     it('一部の項目だけの meta でも、配信状態を失わない', async () => {
       await tracker.handleMeta({ serviceId: 'a', isLive: true, startTime: T1 })
       tracker.recordComment(comment('u1', 5, 1, 100))
       await tracker.handleMeta({ serviceId: 'a' }) // 視聴者数だけ届いたようなケース
-      expect(activityOf(tracker, 'u1')).toEqual({ tc: 5, no: 1, giftPrice: 100 })
+      expect(activityOf(tracker, 'u1')).toMatchObject({ tc: 5, no: 1, giftPrice: 100 })
       expect(store.saved).toEqual([])
     })
   })
@@ -135,7 +135,7 @@ describe('StreamActivityTracker', () => {
 
       await tracker.handleMeta({ serviceId: 'b', isLive: false }) // 最初の観測 (非 live)
       await tracker.handleMeta({ serviceId: 'b', isLive: true, startTime: T2 }) // false→true: 他に live がいるので合流
-      expect(activityOf(tracker, 'u1')).toEqual({ tc: 5, no: 1, giftPrice: 100 })
+      expect(activityOf(tracker, 'u1')).toMatchObject({ tc: 5, no: 1, giftPrice: 100 })
       tracker.recordComment(comment('u2', 1, 1, 30))
       expect(store.saved).toEqual([])
 
@@ -152,7 +152,7 @@ describe('StreamActivityTracker', () => {
       await tracker.handleMeta({ serviceId: 'a', isLive: true, startTime: T1 })
       tracker.recordComment(comment('u1', 5, 1, 100))
       await tracker.handleMeta({ serviceId: 'b', isLive: true, startTime: T2 }) // 別サービスの最初の観測 (他に live あり)
-      expect(activityOf(tracker, 'u1')).toEqual({ tc: 5, no: 1, giftPrice: 100 })
+      expect(activityOf(tracker, 'u1')).toMatchObject({ tc: 5, no: 1, giftPrice: 100 })
     })
   })
 
@@ -161,14 +161,14 @@ describe('StreamActivityTracker', () => {
       await tracker.handleMeta({ serviceId: 'a', isLive: true, startTime: T1 })
       tracker.recordComment(comment('u1', 5, 1, 100))
       await tracker.flush()
-      expect(store.files.get(ID1)?.get('u1')).toEqual({ tc: 5, no: 1, giftPrice: 100 })
+      expect(store.files.get(ID1)?.get('u1')).toMatchObject({ tc: 5, no: 1, giftPrice: 100 })
 
       // 再起動 (新しいインスタンス) → 同じ配信の meta
       const restarted = new StreamActivityTracker(store, 3000)
       await restarted.handleMeta({ serviceId: 'a', isLive: true, startTime: T1 })
-      expect(activityOf(restarted, 'u1')).toEqual({ tc: 5, no: 1, giftPrice: 100 })
+      expect(activityOf(restarted, 'u1')).toMatchObject({ tc: 5, no: 1, giftPrice: 100 })
       restarted.recordComment(comment('u1', 6, 2, 50))
-      expect(activityOf(restarted, 'u1')).toEqual({ tc: 6, no: 2, giftPrice: 150 })
+      expect(activityOf(restarted, 'u1')).toMatchObject({ tc: 6, no: 2, giftPrice: 150 })
     })
 
     it('配信中の保存は間引かれ、決めた間隔のあとに書かれる', async () => {
@@ -181,7 +181,7 @@ describe('StreamActivityTracker', () => {
       await vi.advanceTimersByTimeAsync(3000)
       await tracker.flush()
       expect(store.saved).toEqual([ID1]) // 2件の更新で、保存は1回
-      expect(store.files.get(ID1)?.get('u1')).toEqual({ tc: 2, no: 2, giftPrice: 20 })
+      expect(store.files.get(ID1)?.get('u1')).toMatchObject({ tc: 2, no: 2, giftPrice: 20 })
     })
 
     it('保存に失敗しても処理は止まらず、次の保存でやり直す', async () => {
@@ -192,24 +192,25 @@ describe('StreamActivityTracker', () => {
       await tracker.flush()
       expect(store.files.size).toBe(0)
       await tracker.flush()
-      expect(store.files.get(ID1)?.get('u1')).toEqual({ tc: 1, no: 1, giftPrice: 10 })
+      expect(store.files.get(ID1)?.get('u1')).toMatchObject({ tc: 1, no: 1, giftPrice: 10 })
       save.mockRestore()
       error.mockRestore()
     })
   })
 
   describe('起動直後 (最初の meta の前) のコメント', () => {
-    const saved = (): Map<string, StreamActivity> => new Map([['u1', { tc: 5, no: 1, giftPrice: 100 }]])
+    const saved = (): Map<string, StreamActivity> =>
+      new Map([['u1', { userName: '', profileImage: '', tc: 5, no: 1, giftPrice: 100 }]])
 
     it('最初の観測が live で、枠 ID が一致: 保存済みの枠を復元し、pending を合流させる', async () => {
       store.files.set(ID1, saved())
       tracker.recordComment(comment('u1', 6, 2, 50))
       tracker.recordComment(comment('u2', 1, 1, 0))
-      expect(activityOf(tracker, 'u1')).toEqual({ tc: 6, no: 2, giftPrice: 50 }) // meta の前も、更新は積まれる
+      expect(activityOf(tracker, 'u1')).toMatchObject({ tc: 6, no: 2, giftPrice: 50 }) // meta の前も、更新は積まれる
 
       await tracker.handleMeta({ serviceId: 'a', isLive: true, startTime: T1 })
-      expect(activityOf(tracker, 'u1')).toEqual({ tc: 6, no: 2, giftPrice: 150 }) // tc / no は新しい値、giftPrice は加算
-      expect(activityOf(tracker, 'u2')).toEqual({ tc: 1, no: 1, giftPrice: 0 })
+      expect(activityOf(tracker, 'u1')).toMatchObject({ tc: 6, no: 2, giftPrice: 150 }) // tc / no は新しい値、giftPrice は加算
+      expect(activityOf(tracker, 'u2')).toMatchObject({ tc: 1, no: 1, giftPrice: 0 })
     })
 
     it('最初の観測が live で、枠 ID が不一致: 新枠として pending だけが初期内容になる', async () => {
@@ -217,19 +218,19 @@ describe('StreamActivityTracker', () => {
       tracker.recordComment(comment('u1', 6, 2, 50))
 
       await tracker.handleMeta({ serviceId: 'a', isLive: true, startTime: T2 })
-      expect(activityOf(tracker, 'u1')).toEqual({ tc: 6, no: 2, giftPrice: 50 }) // 前の枠の 100 は混ざらない
+      expect(activityOf(tracker, 'u1')).toMatchObject({ tc: 6, no: 2, giftPrice: 50 }) // 前の枠の 100 は混ざらない
       await tracker.flush()
-      expect(store.files.get(ID2)?.get('u1')).toEqual({ tc: 6, no: 2, giftPrice: 50 })
+      expect(store.files.get(ID2)?.get('u1')).toMatchObject({ tc: 6, no: 2, giftPrice: 50 })
       expect(store.files.get(ID1)).toEqual(saved()) // 前の枠は変わらない
     })
 
     it('最初の観測が非 live: 直近に保存された枠を復元し、pending を合流させる', async () => {
       store.files.set(ID1, saved())
-      store.files.set(ID3, new Map([['u9', { tc: 9, no: 9, giftPrice: 900 }]])) // 直近はこちら
+      store.files.set(ID3, new Map([['u9', { userName: '', profileImage: '', tc: 9, no: 9, giftPrice: 900 }]])) // 直近はこちら
       tracker.recordComment(comment('u9', 10, 10, 100))
 
       await tracker.handleMeta({ serviceId: 'a', isLive: false })
-      expect(activityOf(tracker, 'u9')).toEqual({ tc: 10, no: 10, giftPrice: 1000 })
+      expect(activityOf(tracker, 'u9')).toMatchObject({ tc: 10, no: 10, giftPrice: 1000 })
       expect(activityOf(tracker, 'u1')).toBeUndefined()
     })
 
@@ -241,7 +242,7 @@ describe('StreamActivityTracker', () => {
         return load()
       })
       await tracker.handleMeta({ serviceId: 'a', isLive: true, startTime: T1 })
-      expect(activityOf(tracker, 'u1')).toEqual({ tc: 7, no: 3, giftPrice: 125 })
+      expect(activityOf(tracker, 'u1')).toMatchObject({ tc: 7, no: 3, giftPrice: 125 })
     })
   })
 
@@ -249,15 +250,87 @@ describe('StreamActivityTracker', () => {
     it('単一枠にすぐ確定し、meta 前のコメントも枠に入る', () => {
       tracker.recordComment(comment('u1', 1, 1, 10))
       tracker.startSingleFrame()
-      expect(activityOf(tracker, 'u1')).toEqual({ tc: 1, no: 1, giftPrice: 10 })
+      expect(activityOf(tracker, 'u1')).toMatchObject({ tc: 1, no: 1, giftPrice: 10 })
       tracker.recordComment(comment('u1', 2, 2, 5))
-      expect(activityOf(tracker, 'u1')).toEqual({ tc: 2, no: 2, giftPrice: 15 })
+      expect(activityOf(tracker, 'u1')).toMatchObject({ tc: 2, no: 2, giftPrice: 15 })
+    })
+
+    it('名前は最新の値、アイコンは最新の http(s) の URL を保持する', async () => {
+      await tracker.handleMeta({ serviceId: 'a', isLive: true, startTime: T1 })
+      const withProfile = (userName: string, profileImage: string, tc: number) => ({
+        ...comment('u1', tc, 1),
+        userName,
+        profileImage,
+      })
+      tracker.recordComment(withProfile('たろう', 'https://example.com/a.png', 1))
+      expect(activityOf(tracker, 'u1')).toMatchObject({ userName: 'たろう', profileImage: 'https://example.com/a.png' })
+
+      tracker.recordComment(withProfile('たろう改', 'http://example.com/b.png', 2))
+      expect(activityOf(tracker, 'u1')).toMatchObject({
+        userName: 'たろう改',
+        profileImage: 'http://example.com/b.png',
+      })
+
+      // http(s) 以外 (base64 など) と空は保存せず、直前のアイコンを残す
+      tracker.recordComment(withProfile('たろう改', 'data:image/png;base64,AAAA', 3))
+      expect(activityOf(tracker, 'u1')?.profileImage).toBe('http://example.com/b.png')
+      tracker.recordComment(withProfile('たろう改', '', 4))
+      expect(activityOf(tracker, 'u1')?.profileImage).toBe('http://example.com/b.png')
+    })
+
+    it('http(s) 以外のアイコンしかなければ、空のまま (保存しない)', async () => {
+      await tracker.handleMeta({ serviceId: 'a', isLive: true, startTime: T1 })
+      tracker.recordComment({ ...comment('u1', 1, 1), profileImage: 'data:image/png;base64,AAAA' })
+      expect(activityOf(tracker, 'u1')?.profileImage).toBe('')
+    })
+
+    it('最初の meta の前に届いたコメントの名前・アイコンも、枠に合流する', async () => {
+      tracker.recordComment({ ...comment('u1', 1, 1), userName: 'まえ', profileImage: 'https://example.com/a.png' })
+      tracker.recordComment({ ...comment('u1', 2, 2), userName: 'あと', profileImage: '' })
+      await tracker.handleMeta({ serviceId: 'a', isLive: true, startTime: T1 })
+      expect(activityOf(tracker, 'u1')).toMatchObject({
+        userName: 'あと',
+        profileImage: 'https://example.com/a.png',
+        tc: 2,
+        no: 2,
+      })
+    })
+
+    it('保存するときも、名前・アイコンが入る', async () => {
+      await tracker.handleMeta({ serviceId: 'a', isLive: true, startTime: T1 })
+      tracker.recordComment({ ...comment('u1', 1, 1), userName: 'たろう', profileImage: 'https://example.com/a.png' })
+      await tracker.flush()
+      expect(store.files.get(ID1)?.get('u1')).toEqual({
+        userName: 'たろう',
+        profileImage: 'https://example.com/a.png',
+        tc: 1,
+        no: 1,
+        giftPrice: 0,
+      })
+    })
+
+    it('ダミーユーザーには名前・アイコンも入れられる (http(s) 以外のアイコンは入れない)', () => {
+      tracker.startSingleFrame()
+      tracker.seedActivity([
+        { userId: 'm1', userName: 'ダミー', profileImage: 'https://example.com/m.png', tc: 1, no: 1, giftPrice: 0 },
+        { userId: 'm2', userName: 'ダミー2', profileImage: 'data:image/png;base64,AAAA', tc: 1, no: 1, giftPrice: 0 },
+        { userId: 'm3', tc: 1, no: 1, giftPrice: 0 },
+      ])
+      expect(activityOf(tracker, 'm1')).toMatchObject({ userName: 'ダミー', profileImage: 'https://example.com/m.png' })
+      expect(activityOf(tracker, 'm2')).toMatchObject({ userName: 'ダミー2', profileImage: '' })
+      expect(activityOf(tracker, 'm3')).toMatchObject({ userName: '', profileImage: '' })
+    })
+
+    it('現在の枠の ID を返す (枠が決まる前は null)', async () => {
+      expect(tracker.getCurrentStreamId()).toBeNull()
+      await tracker.handleMeta({ serviceId: 'a', isLive: true, startTime: T1 })
+      expect(tracker.getCurrentStreamId()).toBe(ID1)
     })
 
     it('ダミーユーザーの活動値を入れられる (保存はしない)', async () => {
       tracker.startSingleFrame()
       tracker.seedActivity([{ userId: 'm1', tc: 100, no: 4, giftPrice: 5000 }])
-      expect(activityOf(tracker, 'm1')).toEqual({ tc: 100, no: 4, giftPrice: 5000 })
+      expect(activityOf(tracker, 'm1')).toMatchObject({ tc: 100, no: 4, giftPrice: 5000 })
       await tracker.flush()
       expect(store.saved).toEqual([])
     })
