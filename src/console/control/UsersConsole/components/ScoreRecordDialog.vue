@@ -60,9 +60,7 @@
     description.value = ''
     dialogRef.value?.showModal()
   }
-  const close = () => {
-    if (!props.saving) dialogRef.value?.close()
-  }
+  const close = () => dialogRef.value?.close()
   const save = () => emit('save', { title: title.value.trim(), description: description.value.trim() })
 
   defineExpose({ open, close })
