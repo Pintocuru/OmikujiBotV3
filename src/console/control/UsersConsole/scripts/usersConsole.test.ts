@@ -10,29 +10,29 @@ describe('chunkUpdates', () => {
   it('200件を超える更新を200件ずつに分割する', () => {
     const updates = Array.from({ length: 450 }, (_, index) => index)
     const chunks = chunkUpdates(updates)
-
     expect(chunks.map((chunk) => chunk.length)).toEqual([200, 200, 50])
     expect(chunks.flat()).toEqual(updates)
   })
 })
 
 describe('buildTeamTotals', () => {
-  it('合計を所属メンバーの得点で色順に集計する', () => {
+  it('メンバー得点とチーム自体の得点を合算する', () => {
     const users = [user('a', 'error', 5), user('b', 'error', 3), user('c', 'info', 10), user('d', null, 99)]
-    const totals = buildTeamTotals(users, pickTeams(3))
-
+    const totals = buildTeamTotals(users, pickTeams(3), { error: 4, info: -2 })
     expect(totals.map((t) => [t.team, t.totalScore])).toEqual([
-      ['error', 8],
-      ['info', 10],
+      ['error', 12],
+      ['info', 8],
       ['warning', 0],
     ])
-    expect(totals[1]).toMatchObject({ totalScore: 10, memberCount: 1 })
+    expect(totals[0]).toMatchObject({ memberScore: 8, teamScore: 4, totalScore: 12, memberCount: 2 })
+    expect(totals[1]).toMatchObject({ memberScore: 10, teamScore: -2, totalScore: 8, memberCount: 1 })
   })
 
-  it('メンバーがいないチームも、使うチームなら含める', () => {
-    const totals = buildTeamTotals([], pickTeams(2))
+  it('メンバーがいないチームも、チーム得点を含めて集計する', () => {
+    const totals = buildTeamTotals([], pickTeams(2), { error: 7 })
     expect(totals.map((t) => t.team)).toEqual(['error', 'info'])
-    expect(totals.every((t) => t.totalScore === 0 && t.memberCount === 0)).toBe(true)
+    expect(totals[0]).toMatchObject({ totalScore: 7, teamScore: 7, memberCount: 0 })
+    expect(totals[1]).toMatchObject({ totalScore: 0, teamScore: 0, memberCount: 0 })
   })
 
   it('使っていないチームのメンバーは合計に含めない', () => {
@@ -43,14 +43,13 @@ describe('buildTeamTotals', () => {
 
   it('チーム数 1 でも、先頭のチームだけを使う', () => {
     expect(pickTeams(1)).toEqual(['error'])
-    expect(buildTeamTotals([user('a', 'error', 2)], pickTeams(1))[0]).toMatchObject({ team: 'error', memberCount: 1 })
+    expect(buildTeamTotals([user('a', 'error', 2)], pickTeams(1))[0]).toMatchObject({ memberCount: 1 })
   })
 })
 
 describe('sortUsers', () => {
   const namedUser = (userId: string, userName: string, team: UserListItemType['team'], score: number, pinned = false) =>
     ({ userId, userName, team, score, pinned }) as UserListItemType
-
   const users = [
     namedUser('c', 'Charlie', 'info', 3),
     namedUser('b', 'Bravo', null, 9),
@@ -58,15 +57,18 @@ describe('sortUsers', () => {
     namedUser('p', 'Pinned', 'info', 1, true),
   ]
 
-  it('名前順に並べ、ピン留めユーザーは先頭に固定する', () => {
-    expect(sortUsers(users, 'name').map((user) => user.userId)).toEqual(['p', 'a', 'b', 'c'])
+  it('名前順を昇順・降順に切り替え、ピン留めは先頭に固定する', () => {
+    expect(sortUsers(users, 'name', 'asc').map((user) => user.userId)).toEqual(['p', 'a', 'b', 'c'])
+    expect(sortUsers(users, 'name', 'desc').map((user) => user.userId)).toEqual(['p', 'c', 'b', 'a'])
   })
 
-  it('チーム色順に並べ、チームなしは最後にする', () => {
-    expect(sortUsers(users, 'team').map((user) => user.userId)).toEqual(['p', 'a', 'c', 'b'])
+  it('チーム順を昇順・降順に切り替え、チームなしは常に最後にする', () => {
+    expect(sortUsers(users, 'team', 'asc').map((user) => user.userId)).toEqual(['p', 'a', 'c', 'b'])
+    expect(sortUsers(users, 'team', 'desc').map((user) => user.userId)).toEqual(['p', 'c', 'a', 'b'])
   })
 
-  it('得点の高い順に並べ、ピン留めユーザーは先頭に固定する', () => {
-    expect(sortUsers(users, 'score').map((user) => user.userId)).toEqual(['p', 'b', 'a', 'c'])
+  it('得点順を昇順・降順に切り替え、ピン留めは先頭に固定する', () => {
+    expect(sortUsers(users, 'score', 'desc').map((user) => user.userId)).toEqual(['p', 'b', 'a', 'c'])
+    expect(sortUsers(users, 'score', 'asc').map((user) => user.userId)).toEqual(['p', 'c', 'a', 'b'])
   })
 })
