@@ -96,3 +96,21 @@ successfully downloaded text file (SHA: c47f2686e2f3028e4a3e0c0ba1bb318f24c5ca2c
   - 実機でダイアログ表示、画像読み込み、保存後の再読み込み、既存 score / team / pinned 操作を確認する
 - ブロック要因:
   - GitHub API 経由の作業環境のため、ローカルの npm scripts は実行できない
+
+## user-stats-engine-grant（作業ブランチ: user-stats-engine-grant）
+
+- 状態: 作業中（実装途中。プッシュ済み）
+- 開始日: 2026-12-04
+- ベース: main（分割2・3・4の反映済み）
+- 実施した内容:
+  - UserStatsUpdateSchema に addBadges を追加。addScore / set と併用でき、バッジ追加は url + label の和集合で重複排除するサーバー処理を追加
+  - userStatsApi.grantUserAwards を追加。称号 set とバッジ add のみを受け付ける専用クライアント口を用意
+  - obs-server-access.md に Generator からの称号・バッジ付与の例外条件を追記
+- 判断した点:
+  - API は既存 update-user-stats に addBadges 操作を追加。既存 set（Console のバッジ配列置換）と add（Generator の和集合）を分離
+  - `ui-no-user-stats-api` は Generator からの import を既に許可し、`src/ui` / `src/games` / `src/engine` / `src/layout` を禁止しているため、ルール自体は変更せず、Generator の専用呼び出し口に限定する
+- 残っている作業:
+  - Generator の薄い呼び出し口と関連テストを追加
+  - 分割6と合わせてサーバー側の変更を統合確認
+- ブロック要因:
+  - GitHub API 経由の作業のため、ローカルの tsc / vitest / build は未実行
