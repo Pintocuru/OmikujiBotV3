@@ -48,7 +48,7 @@
                 class="inline-flex shrink-0"
                 :title="badge.label"
               >
-                <img :src="badge.url" alt="" class="h-4 w-4 object-contain" />
+                <img :src="badge.url" alt="" class="h-6 w-6 object-contain" />
               </span>
 
               <!-- 二つ名 -->
@@ -97,24 +97,27 @@
 
           <!-- チーム (チーム区分なしのときは列ごと隠す) -->
           <td v-if="teams.length > 0">
-            <div class="flex items-center gap-2">
-              <span
-                class="h-4 w-4 shrink-0 rounded-full border"
-                :class="
-                  user.team
-                    ? [TEAM_STYLE[user.team].solid, 'border-transparent']
-                    : 'border-dashed border-base-content/40'
-                "
+            <div class="flex items-center gap-1.5" role="group" :aria-label="usersMessages.table.teamSelect">
+              <button
+                type="button"
+                class="h-6 w-6 shrink-0 rounded-full border border-dashed border-base-content/40"
+                :class="{ 'ring-2 ring-primary ring-offset-1': user.team === null }"
+                :aria-label="usersMessages.table.teamNone"
+                :aria-pressed="user.team === null"
+                :title="usersMessages.table.teamNone"
+                @click="emit('setTeam', user.userId, null)"
               />
-              <select
-                class="select select-xs w-28"
-                :value="user.team ?? ''"
-                :aria-label="usersMessages.table.teamSelect"
-                @change="onTeam(user, $event)"
-              >
-                <option value="">{{ usersMessages.table.teamNone }}</option>
-                <option v-for="team in teamsOf(user)" :key="team" :value="team">{{ teamLabel(team) }}</option>
-              </select>
+              <button
+                v-for="team in teamsOf(user)"
+                :key="team"
+                type="button"
+                class="h-6 w-6 shrink-0 rounded-full border border-transparent"
+                :class="[TEAM_STYLE[team].solid, { 'ring-2 ring-primary ring-offset-1': user.team === team }]"
+                :aria-label="teamLabel(team)"
+                :aria-pressed="user.team === team"
+                :title="teamLabel(team)"
+                @click="emit('setTeam', user.userId, team)"
+              />
             </div>
           </td>
 
@@ -195,11 +198,6 @@
   // 使っていないチームに割り当て済みのユーザーは、そのチームのボタンも出す (割り当てが見えなくならないように)
   const teamsOf = (user: UserListItemType): readonly DaisyUIColorType[] =>
     user.team !== null && !props.teams.includes(user.team) ? [...props.teams, user.team] : props.teams
-
-  const onTeam = (user: UserListItemType, event: Event) => {
-    const value = (event.target as HTMLSelectElement).value
-    emit('setTeam', user.userId, value === '' ? null : (value as DaisyUIColorType))
-  }
 
   const numberOf = (event: Event): number | null => {
     const value = (event.target as HTMLInputElement).value
