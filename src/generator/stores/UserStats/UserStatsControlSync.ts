@@ -1,5 +1,5 @@
 // src/generator/stores/UserStats/UserStatsControlSync.ts
-// サーバーの操作結果 (LiveConsole で操作した score / team / order / pinned / tags / badges) を受け取り、
+// サーバーの操作結果 (LiveConsole で操作した score / team / order / pinned / tags / title / badges) を受け取り、
 // コメント由来の名簿 (UserStatsManager) との合成ビュー (UserStatsRecord) を提供する。
 //
 // - 操作結果はサーバーが正。Manager のレコードには操作結果を持たせないため、合成は読み取り時 (getRecord / getAll) に行う
@@ -23,6 +23,7 @@ const DEFAULT_FIELDS: UserStatsControlFieldsType = {
   order: undefined,
   pinned: undefined,
   tags: [],
+  title: '',
   badges: [],
 }
 
@@ -34,6 +35,7 @@ const toFields = (control: UserStatsControlType | undefined): UserStatsControlFi
         order: control.order || undefined, // 0 は席順なし
         pinned: control.pinned || undefined,
         tags: control.tags ?? [],
+        title: control.title ?? '',
         badges: control.badges ?? [],
       }
     : DEFAULT_FIELDS
