@@ -25,6 +25,9 @@ export const usersMessages = {
   teamBars: {
     title: 'チーム合計',
     total: (score: string, members: number) => `${score}`,
+    teamScore: (score: string) => `チーム自体: ${score}`,
+    teamScoreControls: 'チーム自体の得点を調整',
+    adjustTeamScore: (delta: number) => `チーム自体の得点を${delta > 0 ? '+' : ''}${delta}する`,
   },
   teamNameDialog: {
     title: 'チーム設定',
