@@ -29,7 +29,6 @@ export function useEventPads() {
   const layout = ref<PadLayoutType>(loadLayout())
   const status = ref<ConsoleStatus>('online')
   const errorMessage = ref('')
-  const lastPressed = ref<{ padId: PadIdType; firedAt: number } | null>(null)
   const flashingPadId = ref<PadIdType | null>(null)
 
   const gridSize = computed(() => padGridSize[layout.value])
@@ -51,7 +50,7 @@ export function useEventPads() {
     flashTimer = setTimeout(() => (flashingPadId.value = null), FLASH_MS)
 
     try {
-      lastPressed.value = await padApi.trigger(padId)
+      await padApi.trigger(padId)
       status.value = 'online'
       errorMessage.value = ''
     } catch (error) {
@@ -69,5 +68,5 @@ export function useEventPads() {
     if (flashTimer) clearTimeout(flashTimer)
   })
 
-  return { layout, gridSize, pads, status, errorMessage, lastPressed, flashingPadId, press }
+  return { layout, gridSize, pads, status, errorMessage, flashingPadId, press }
 }
