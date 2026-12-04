@@ -6,7 +6,12 @@
 import { daisyUIColor } from '@/types/core'
 import { CommentBadgeSchema } from '@/types/core/CommentBadge'
 import { z } from 'zod'
-import { UserStatsControlFieldsSchema, UserStatsControlFieldsType, UserStatsRecord, UserStatsRecordSchema } from './UserStatsRecordSchema'
+import {
+  UserStatsControlFieldsSchema,
+  UserStatsControlFieldsType,
+  UserStatsRecord,
+  UserStatsRecordSchema,
+} from './UserStatsRecordSchema'
 
 /**
  * 外部 (ブラウザ) から変更できるフィールド
@@ -50,7 +55,10 @@ export const UserStatsUpdateSchema = z
     addScore: z.number().finite().optional(),
     addBadges: z.array(CommentBadgeSchema).optional(),
   })
-  .refine((u) => u.set !== undefined || u.addScore !== undefined || u.addBadges !== undefined, 'set / addScore / addBadges のいずれかが必要です')
+  .refine(
+    (u) => u.set !== undefined || u.addScore !== undefined || u.addBadges !== undefined,
+    'set / addScore / addBadges のいずれかが必要です'
+  )
 export type UserStatsUpdateType = z.infer<typeof UserStatsUpdateSchema>
 
 /**

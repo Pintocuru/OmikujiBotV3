@@ -21,7 +21,14 @@ describe('resetUserStatsControl', () => {
   it('score だけを初期化し、管理項目と称号・バッジを保持する', () => {
     const result = resetUserStatsControl(control, 'score', 2, 20)
     expect(result).not.toHaveProperty('score')
-    expect(result).toMatchObject({ team: 'success', order: 3, pinned: true, tags: ['常連'], title: '覇者', badges: control.badges })
+    expect(result).toMatchObject({
+      team: 'success',
+      order: 3,
+      pinned: true,
+      tags: ['常連'],
+      title: '覇者',
+      badges: control.badges,
+    })
     expect(result).toMatchObject({ rev: 2, updatedAt: 20 })
   })
 

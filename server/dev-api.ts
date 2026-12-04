@@ -133,7 +133,9 @@ function logMiddleware(req: Request, res: Response, next: NextFunction): void {
     // HTTPエラーは集約せず、発生ごとに確認できるようにする。
     if (status >= 400 || (apiCode !== undefined && apiCode >= 400)) {
       const apiCodeLabel = apiCode === undefined ? '' : ` · API code ${apiCode}`
-      console.error(`❌ [DEV API] ${req.method} ${req.path} · action=${action} · HTTP ${status}${apiCodeLabel} · ${duration}ms`)
+      console.error(
+        `❌ [DEV API] ${req.method} ${req.path} · action=${action} · HTTP ${status}${apiCodeLabel} · ${duration}ms`
+      )
       return
     }
 

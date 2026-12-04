@@ -1,3 +1,4 @@
+// src/types/core/index.ts
 
 export * from './AppStatus'
 export * from './BaseSchema'

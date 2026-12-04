@@ -61,7 +61,8 @@ export const usersMessages = {
     awardsFirstText: '保存済みの操作結果から、全ユーザーの称号とアプリ付与バッジを削除します。次の確認に進みますか?',
     nextButton: '次へ',
     awardsFinalTitle: '最終確認: 称号・バッジの削除',
-    awardsFinalText: '対象: 保存済み操作結果の全ユーザー。称号とアプリ付与バッジを削除します。この操作は元に戻せません。',
+    awardsFinalText:
+      '対象: 保存済み操作結果の全ユーザー。称号とアプリ付与バッジを削除します。この操作は元に戻せません。',
     deleteButton: '削除する',
   },
   editor: {

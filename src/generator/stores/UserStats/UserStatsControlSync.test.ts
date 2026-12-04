@@ -1,3 +1,4 @@
+// src/generator/stores/UserStats/UserStatsControlSync.test.ts
 // 合成ビュー (UserStatsRecord) が、コメント由来の名簿 (UserStatsManager) と操作結果 (load-user-stats) から
 // 作られることの確認。Manager のレコードには操作結果のフィールドがないことも検査する。
 import { describe, expect, it } from 'vitest'
@@ -48,7 +49,15 @@ describe('UserStatsControlSync', () => {
     const sync = new UserStatsControlSync(manager)
     manager.recordComment(comment('b'))
 
-    expect(sync.getRecord('b')).toMatchObject({ userId: 'b', tc: 1, score: 0, team: null, tags: [], title: '', badges: [] })
+    expect(sync.getRecord('b')).toMatchObject({
+      userId: 'b',
+      tc: 1,
+      score: 0,
+      team: null,
+      tags: [],
+      title: '',
+      badges: [],
+    })
   })
 
   it('名簿 (Manager) のレコードには、操作結果のフィールドがない', () => {
@@ -80,7 +89,11 @@ describe('UserStatsControlSync', () => {
     manager.recordComment(comment('a'))
     manager.recordComment(comment('b'))
 
-    sync.apply({ revision: 1, isFull: true, users: { a: control({ rev: 1, updatedAt: 1, badges: [{ url: 'u1', label: 'l1' }] }) } })
+    sync.apply({
+      revision: 1,
+      isFull: true,
+      users: { a: control({ rev: 1, updatedAt: 1, badges: [{ url: 'u1', label: 'l1' }] }) },
+    })
     sync.apply({
       revision: 2,
       isFull: false,
@@ -125,7 +138,15 @@ describe('UserStatsControlSync', () => {
       revision: 1,
       isFull: true,
       users: {
-        a: control({ score: 12, team: 'success', order: 2, pinned: true, tags: ['x'], title: '覇者', badges: [{ url: 'badge', label: '優勝' }] }),
+        a: control({
+          score: 12,
+          team: 'success',
+          order: 2,
+          pinned: true,
+          tags: ['x'],
+          title: '覇者',
+          badges: [{ url: 'badge', label: '優勝' }],
+        }),
         b: control({ score: 5, title: '常連' }),
       },
     })
@@ -133,12 +154,28 @@ describe('UserStatsControlSync', () => {
       revision: 2,
       isFull: false,
       users: {
-        a: control({ rev: 2, updatedAt: 2, team: 'success', order: 2, pinned: true, tags: ['x'], title: '覇者', badges: [{ url: 'badge', label: '優勝' }] }),
+        a: control({
+          rev: 2,
+          updatedAt: 2,
+          team: 'success',
+          order: 2,
+          pinned: true,
+          tags: ['x'],
+          title: '覇者',
+          badges: [{ url: 'badge', label: '優勝' }],
+        }),
         b: control({ rev: 2, updatedAt: 2, score: 5, title: '常連' }),
       },
     })
 
-    expect(sync.getRecord('a')).toMatchObject({ score: 0, team: 'success', order: 2, pinned: true, tags: ['x'], title: '覇者' })
+    expect(sync.getRecord('a')).toMatchObject({
+      score: 0,
+      team: 'success',
+      order: 2,
+      pinned: true,
+      tags: ['x'],
+      title: '覇者',
+    })
     expect(sync.getRecord('b')).toMatchObject({ score: 5, team: null, title: '常連' })
   })
 
@@ -146,7 +183,11 @@ describe('UserStatsControlSync', () => {
     const manager = new UserStatsManager()
     const sync = new UserStatsControlSync(manager)
     manager.recordComment(comment('a'))
-    sync.apply({ revision: 1, isFull: true, users: { a: control({ score: 7, title: '覇者', badges: [{ url: 'u', label: 'l' }] }) } })
+    sync.apply({
+      revision: 1,
+      isFull: true,
+      users: { a: control({ score: 7, title: '覇者', badges: [{ url: 'u', label: 'l' }] }) },
+    })
     expect(sync.getRecord('a')).toMatchObject({ score: 7, title: '覇者' })
 
     sync.apply({ revision: 2, isFull: true, users: {} })

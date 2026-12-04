@@ -8,7 +8,11 @@
       <section class="mt-4">
         <h4 class="mb-2 text-sm font-semibold">{{ usersMessages.editor.badges }}</h4>
         <ul v-if="draftBadges.length > 0" class="mb-3 flex flex-wrap gap-3">
-          <li v-for="(badge, index) in draftBadges" :key="index" class="flex items-center gap-2 rounded-box bg-base-200 p-2">
+          <li
+            v-for="(badge, index) in draftBadges"
+            :key="index"
+            class="flex items-center gap-2 rounded-box bg-base-200 p-2"
+          >
             <img :src="badge.url" alt="" class="h-8 w-8 object-contain" />
             <span class="max-w-32 truncate text-sm" :title="badge.label">{{ badge.label }}</span>
             <button
@@ -143,9 +147,10 @@
     if (!file) return
     const validationError = validateBadgeImageFile(file)
     if (validationError) {
-      imageError.value = validationError === 'unsupported-type'
-        ? usersMessages.editor.imageTypeError
-        : usersMessages.editor.imageSizeError
+      imageError.value =
+        validationError === 'unsupported-type'
+          ? usersMessages.editor.imageTypeError
+          : usersMessages.editor.imageSizeError
       target.value = ''
       return
     }
