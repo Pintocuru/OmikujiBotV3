@@ -11,7 +11,7 @@ export type RankingSortOrder = 'high' | 'low' | 'new'
 export type UserSortKey = 'name' | 'team' | 'score'
 
 // ?
-export type TeamFilter = 'all' | 'none' | DaisyUIColorType
+export type TeamFilter = 'all' | DaisyUIColorType
 
 // チームの数 (0 = チーム区分なし)。定義は API の型 (src/types/api/teamSettings)
 export { teamCounts, type TeamCountType } from '@/types/api'
