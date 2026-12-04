@@ -6,8 +6,7 @@ import { z } from 'zod'
 /**
  * 全体の訪問情報
  */
-export const UserStatsRecordSchema = z.object({
-  ...UserNameSchema.shape,
+export const UserStatsRecordSchema = UserNameSchema.extend({
   tc: z.number().default(0), // コメント数(総合)
   no: z.number().default(0), // コメント数(配信内)
   isSyoken: z.boolean().default(false), // その配信で初見かどうか
