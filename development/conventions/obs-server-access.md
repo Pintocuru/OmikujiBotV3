@@ -14,6 +14,15 @@ OBS のブラウザソースで動く部分（Generator、`src/ui/`、`src/games
 - 理由: `addScore` には二重加算を防ぐ仕組みがない。OBS のリロードや再送で二重に加算されうる。サーバーがない環境では、加算が黙って失敗する。
 - 確認: 依存関係チェック（`ui-no-user-stats-api`）が、`src/ui` / `src/games` / `src/engine` / `src/layout` から `userStatsApi` を import するとエラーにする。Generator は、読み取り（`loadUserStats`）のために import してよい。そのため Generator が書き込みを呼ぶことは、自動では検出できない。レビューで確認する。
 
+## 例外: Generator からの称号・バッジ付与
+
+- Generator のエンジン／スクリプト層は `userStatsApi.grantUserAwards` に限り、称号の set とアプリ付与バッジの add を行ってよい。
+- 数値の累計の正はサーバーが持つ。Generator は累計値を保持・送信せず、付与の意図だけを送る。
+- 称号は set、バッジはサーバー側の url + label による和集合で処理し、OBS リロード等の再送を冪等にする。
+- score の addScore、team / order / pinned / tags の変更、badges 配列の置換は引き続き LiveConsole 専用。Generator から `updateUserStats` を直接呼ばない。
+- サーバーがない場合は付与を失敗として扱い、Generator の表示・処理を止めない。呼び出し口で例外を捕捉する。
+- 依存関係チェックは `src/ui` / `src/games` / `src/engine` / `src/layout` からの userStatsApi import を引き続き禁止する。Generator 内の呼び出し口だけを許可し、レビューで `grantUserAwards` 以外を使っていないことを確認する。
+
 ## 原則: OBS 側が書くのは、記録（game-log）
 
 - ゲームの結果を残したいときは、ゲームログ（`append-game-log` / `append-game-logs`）に書く。`log.id` で二重を防げるので、再送しても安全。
