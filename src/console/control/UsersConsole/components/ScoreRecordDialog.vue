@@ -48,7 +48,7 @@
   import { ref } from 'vue'
   import { usersMessages } from '../maps/UsersMessageMap'
 
-  const props = defineProps<{ saving: boolean; error: string }>()
+  defineProps<{ saving: boolean; error: string }>()
   const emit = defineEmits<{ save: [input: { title: string; description: string }] }>()
 
   const dialogRef = ref<HTMLDialogElement>()
