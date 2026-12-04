@@ -48,7 +48,7 @@
         @addMock="addMockUsersAndRefresh"
       />
 
-      <UserStatsResetControls @reset="resetUserStats" />
+      <UserStatsResetControls @reset="resetUserStats" @record="scoreRecordDialog?.open()" />
 
       <!-- ユーザーリスト -->
       <p v-if="status === 'loading'" class="py-8 text-center opacity-60">{{ usersMessages.table.loading }}</p>
@@ -70,6 +70,7 @@
     <!-- チーム名の編集ダイアログ -->
     <TeamNameDialog ref="teamNameDialog" :teams="teams" :teamLabel="teamLabel" @save="saveTeamNames" />
     <UserBadgeTitleDialog ref="userBadgeTitleDialog" :user="editingUser" @save="setUserBadgeTitle" />
+    <ScoreRecordDialog ref="scoreRecordDialog" :saving="savingRecord" @save="handleSaveRecord" />
   </div>
 </template>
 
@@ -86,6 +87,7 @@
   import TeamBars from './components/TeamBars.vue'
   import TeamNameDialog from './components/TeamNameDialog.vue'
   import UserBadgeTitleDialog from './components/UserBadgeTitleDialog.vue'
+  import ScoreRecordDialog from './components/ScoreRecordDialog.vue'
   import UserAddRemove from './components/UserAddRemove.vue'
   import UserStatsResetControls from './components/UserStatsResetControls.vue'
   import UserTable from './components/UserTable.vue'
@@ -107,6 +109,7 @@
     setPinned,
     setUserBadgeTitle,
     resetUserStats,
+    saveScoreRecord,
     addManualUser,
     removeManualUser,
     resetCommentUsers,
@@ -133,6 +136,17 @@
   // チーム名 (チーム色の名前は出さず、「チーム1」や、付けた名前を表示する)
   const teamNameDialog = ref<InstanceType<typeof TeamNameDialog>>()
   const userBadgeTitleDialog = ref<InstanceType<typeof UserBadgeTitleDialog>>()
+  const scoreRecordDialog = ref<InstanceType<typeof ScoreRecordDialog>>()
+  const savingRecord = ref(false)
+
+  const handleSaveRecord = async (input: { title: string; description: string }) => {
+    savingRecord.value = true
+    try {
+      if (await saveScoreRecord(input.title, input.description)) scoreRecordDialog.value?.close()
+    } finally {
+      savingRecord.value = false
+    }
+  }
   const editingUser = ref<UserListItemType | null>(null)
 
   const openUserEditor = (userId: string) => {
