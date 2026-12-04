@@ -186,6 +186,7 @@ export function useUsersConsole() {
     setPinned,
     setUserBadgeTitle,
     resetUserStats,
+    saveScoreRecord,
     addManualUser,
     removeManualUser,
     resetCommentUsers,
