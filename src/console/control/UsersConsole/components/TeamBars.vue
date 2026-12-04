@@ -8,12 +8,18 @@
     </div>
     <p v-if="totals.length === 0" class="py-2 text-sm opacity-60">{{ usersMessages.table.teamNone }}</p>
     <ul v-else class="flex flex-col gap-2">
-      <li v-for="total in totals" :key="total.team" class="flex items-center gap-2 text-sm">
+      <li v-for="total in totals" :key="total.team" class="flex flex-wrap items-center gap-2 text-sm">
         <button type="button" class="w-24 shrink-0 truncate text-left font-semibold hover:underline" :class="{ 'text-primary': teamFilter === total.team }" :aria-pressed="teamFilter === total.team" :title="teamLabel(total.team)" @click="emit('filterTeam', teamFilter === total.team ? 'all' : total.team)">{{ teamLabel(total.team) }}</button>
         <div class="h-5 min-w-12 grow rounded bg-base-300" :title="usersMessages.teamBars.total(formatNumber(total.totalScore), total.memberCount)">
           <div class="h-5 rounded px-2 text-right text-xs leading-5" :class="TEAM_STYLE[total.team].solid" :style="{ width: barWidth(total.totalScore) }" />
         </div>
-        <span class="w-24 shrink-0 text-right font-mono text-xs">{{ usersMessages.teamBars.total(formatNumber(total.totalScore), total.memberCount) }}</span>
+        <div class="flex w-32 shrink-0 flex-col items-end leading-tight">
+          <span class="font-mono text-xs">{{ usersMessages.teamBars.total(formatNumber(total.totalScore), total.memberCount) }}</span>
+          <span class="text-xs opacity-60">{{ usersMessages.teamBars.teamScore(formatNumber(total.teamScore)) }}</span>
+        </div>
+        <div class="flex shrink-0 items-center gap-1" :aria-label="usersMessages.teamBars.teamScoreControls">
+          <button v-for="delta in deltas" :key="delta" type="button" class="btn btn-xs" :class="delta > 0 ? 'btn-primary' : 'btn-neutral'" :aria-label="usersMessages.teamBars.adjustTeamScore(delta)" :title="usersMessages.teamBars.adjustTeamScore(delta)" @click="emit('addTeamScore', total.team, delta)">{{ delta > 0 ? '+' : '' }}{{ delta }}</button>
+        </div>
       </li>
     </ul>
   </section>
@@ -27,7 +33,12 @@
   import { usersMessages } from '../maps/UsersMessageMap'
   import { TEAM_STYLE } from '../scripts/usersConsole'
   const props = defineProps<{ totals: TeamTotal[]; teamLabel: (team: DaisyUIColorType) => string; teamFilter: TeamFilter }>()
-  const emit = defineEmits<{ filterTeam: [team: TeamFilter]; editTeamSettings: [] }>()
+  const emit = defineEmits<{
+    filterTeam: [team: TeamFilter]
+    editTeamSettings: []
+    addTeamScore: [team: DaisyUIColorType, delta: number]
+  }>()
+  const deltas = [-10, -1, 1, 10] as const
   const maxScore = computed(() => Math.max(...props.totals.map((total) => Math.max(total.totalScore, 0)), 1))
   const barWidth = (score: number) => `${Math.max((Math.max(score, 0) / maxScore.value) * 100, 2)}%`
 </script>
