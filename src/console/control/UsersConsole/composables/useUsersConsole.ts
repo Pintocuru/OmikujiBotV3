@@ -2,7 +2,7 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { userStatsApi } from '@/manager/services/userStatsApi'
 import { ConnectionError } from '@/manager/services/baseApiClient'
-import type { UserListItemType, UserStatsUpdateType } from '@/types/api'
+import type { UserListItemType, UserStatsResetScopeType, UserStatsUpdateType } from '@/types/api'
 import type { DaisyUIColorType } from '@/types/core'
 import { chunkUpdates } from '../scripts/usersConsole'
 import { ConsoleStatus } from '@/console/types'
@@ -117,6 +117,29 @@ export function useUsersConsole() {
       () => userStatsApi.removeManualUser(userId)
     )
 
+  /** 操作結果を指定範囲でリセットする */
+  const resetUserStats = (scope: UserStatsResetScopeType) =>
+    mutate(
+      () => {
+        users.value = users.value.map((user) => {
+          const next = { ...user }
+          if (scope === 'score' || scope === 'all') next.score = 0
+          if (scope === 'management' || scope === 'all') {
+            next.team = null
+            next.order = null
+            next.pinned = false
+            next.tags = []
+          }
+          if (scope === 'awards' || scope === 'all') {
+            next.title = ''
+            next.badges = []
+          }
+          return next
+        })
+      },
+      () => userStatsApi.resetUserStats(scope)
+    )
+
   /** コメント由来のユーザーを空にする (手動の操作結果と手動ユーザーは残る) */
   const resetCommentUsers = () =>
     mutate(
@@ -145,6 +168,7 @@ export function useUsersConsole() {
     setTeam,
     setPinned,
     setUserBadgeTitle,
+    resetUserStats,
     addManualUser,
     removeManualUser,
     resetCommentUsers,
