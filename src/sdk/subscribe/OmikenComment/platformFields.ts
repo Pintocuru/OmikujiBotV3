@@ -21,6 +21,7 @@ export type PlatformFields = {
   unit?: string // YouTube では非推奨。通貨記号
   currency?: string // YouTube の通貨コード(JPY / USD ...)
   giftType?: string | number // YouTube は文字列(jewel など)。TikTok / BiliBili は数値
+  badges?: { url: string; label: string; type?: string }[]
 }
 
 export function platformFields(data: object): PlatformFields {
