@@ -26,7 +26,9 @@ const comment = (badges?: { url: string; label: string; type?: string }[], acces
 
 describe('processOmikenComment platform badges', () => {
   it('imports OneSDK badges as url/label pairs and retains access level', () => {
-    const result = processOmikenComment(comment([{ url: 'https://example.com/member.png', label: 'メンバー', type: 'member' }]))
+    const result = processOmikenComment(
+      comment([{ url: 'https://example.com/member.png', label: 'メンバー', type: 'member' }])
+    )
     expect(result).toMatchObject({
       platformBadges: [{ url: 'https://example.com/member.png', label: 'メンバー' }],
       accessLevel: 'member',
