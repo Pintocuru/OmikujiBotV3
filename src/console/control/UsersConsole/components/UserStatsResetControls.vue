@@ -2,6 +2,9 @@
 <template>
   <div class="flex flex-wrap items-center gap-2 rounded-box bg-base-200 p-3">
     <span class="text-sm font-bold">{{ usersMessages.resetScopes.title }}</span>
+    <button class="btn btn-sm btn-primary" @click="emit('record')">
+      {{ usersMessages.scoreRecord.button }}
+    </button>
     <button class="btn btn-sm btn-outline" @click="confirmReset('score')">
       {{ usersMessages.resetScopes.score }}
     </button>
@@ -19,7 +22,7 @@
   import type { UserStatsResetScopeType } from '@/types/api'
   import { usersMessages } from '../maps/UsersMessageMap'
 
-  const emit = defineEmits<{ reset: [scope: UserStatsResetScopeType] }>()
+  const emit = defineEmits<{ reset: [scope: UserStatsResetScopeType]; record: [] }>()
 
   const confirmReset = async (scope: 'score' | 'management') => {
     const confirmed = await dialog.confirm({
