@@ -78,15 +78,12 @@
   import type { UserListItemType } from '@/types/api'
   import { X } from '@lucide/vue'
   import { usersMessages } from '../maps/UsersMessageMap'
+  import { MAX_BADGE_IMAGE_EDGE, validateBadgeImageFile } from '../scripts/badgeImage'
 
   const props = defineProps<{ user: UserListItemType | null }>()
   const emit = defineEmits<{
     save: [userId: string, values: { badges: UserListItemType['badges']; title: string }]
   }>()
-
-  const MAX_SOURCE_IMAGE_BYTES = 2 * 1024 * 1024
-  const MAX_IMAGE_EDGE = 128
-  const ACCEPTED_IMAGE_TYPES = ['image/png', 'image/jpeg', 'image/webp'] as const
 
   const dialogRef = ref<HTMLDialogElement>()
   const fileInput = ref<HTMLInputElement>()
@@ -121,7 +118,7 @@
         const image = new Image()
         image.onerror = () => reject(new Error(usersMessages.editor.imageReadError))
         image.onload = () => {
-          const scale = Math.min(1, MAX_IMAGE_EDGE / Math.max(image.width, image.height))
+          const scale = Math.min(1, MAX_BADGE_IMAGE_EDGE / Math.max(image.width, image.height))
           const canvas = document.createElement('canvas')
           canvas.width = Math.max(1, Math.round(image.width * scale))
           canvas.height = Math.max(1, Math.round(image.height * scale))
@@ -144,13 +141,11 @@
     pendingImage.value = ''
     imageError.value = ''
     if (!file) return
-    if (!(ACCEPTED_IMAGE_TYPES as readonly string[]).includes(file.type)) {
-      imageError.value = usersMessages.editor.imageTypeError
-      target.value = ''
-      return
-    }
-    if (file.size > MAX_SOURCE_IMAGE_BYTES) {
-      imageError.value = usersMessages.editor.imageSizeError
+    const validationError = validateBadgeImageFile(file)
+    if (validationError) {
+      imageError.value = validationError === 'unsupported-type'
+        ? usersMessages.editor.imageTypeError
+        : usersMessages.editor.imageSizeError
       target.value = ''
       return
     }
