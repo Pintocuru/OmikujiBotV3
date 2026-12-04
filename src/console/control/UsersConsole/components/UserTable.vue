@@ -54,7 +54,7 @@
   import { formatNumber } from '@/console/common/scripts/formatters'
   import { usersMessages } from '../maps/UsersMessageMap'
   import { TEAM_STYLE } from '../scripts/usersConsole'
-  import { ArrowDown, ArrowUp, Pencil, X } from '@lucide/vue'
+  import { ArrowDown, ArrowUp, ArrowUpDown, Pencil, X } from '@lucide/vue'
   const props = defineProps<{ users: UserListItemType[]; teams: readonly DaisyUIColorType[]; teamLabel: (team: DaisyUIColorType) => string; sortKey: UserSortKey; sortDirection: UserSortDirection; totalCount: number }>()
   const query = defineModel<string>('query', { required: true })
   const emit = defineEmits<{
