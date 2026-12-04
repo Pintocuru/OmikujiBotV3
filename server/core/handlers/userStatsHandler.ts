@@ -114,10 +114,15 @@ export async function updateUserStats(body: unknown): Promise<ApiResult> {
       const now = Date.now()
       const users = new Map(state.users)
 
-      for (const { userId, set, addScore } of parsed.data.updates) {
+      for (const { userId, set, addScore, addBadges } of parsed.data.updates) {
         const previous = users.get(userId)
         const next: UserStatsControlType = { ...previous, ...set, rev: revision, updatedAt: now }
         if (addScore !== undefined) next.score = (next.score ?? 0) + addScore
+        if (addBadges?.length) {
+          const badges = new Map((next.badges ?? []).map((badge) => [JSON.stringify([badge.url, badge.label]), badge]))
+          for (const badge of addBadges) badges.set(JSON.stringify([badge.url, badge.label]), badge)
+          next.badges = [...badges.values()]
+        }
         // Infinity は JSON で null になり、次回から読めなくなるため、保存前に弾く
         if (next.score !== undefined && !Number.isFinite(next.score)) return badRequest('score is out of range')
         users.set(userId, next)
