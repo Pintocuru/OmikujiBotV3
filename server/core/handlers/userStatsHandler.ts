@@ -14,6 +14,7 @@ import { getStreamActivity } from '@server/core/services/streamActivityService'
 import { buildUserList } from '@server/core/utils/userList'
 import { isSafeRecordKey, parseSince } from '@server/core/utils/validation'
 import { mergeUserStatsBadges } from '@server/core/utils/mergeUserStatsBadges'
+import { resetUserStatsControl } from '@server/core/utils/resetUserStatsControl'
 import {
   AddManualUserRequestSchema,
   RemoveManualUserRequestSchema,
@@ -21,6 +22,7 @@ import {
   UserStatsControlSchema,
   UserStatsControlType,
   UserStatsUpdateRequestSchema,
+  UserStatsResetRequestSchema,
 } from '@/types/api'
 
 const LOCK_KEY = 'user-stats'
@@ -137,15 +139,31 @@ export async function updateUserStats(body: unknown): Promise<ApiResult> {
  * 操作結果を全件リセット
  * 以後、古い since を持つ受け取り側には、必ず全件 (isFull) が返る
  */
-export async function resetUserStats(): Promise<ApiResult> {
+export async function resetUserStats(body: unknown): Promise<ApiResult> {
+  const parsed = parseWith(UserStatsResetRequestSchema, body)
+  if (!parsed.ok) return badRequest(parsed.error)
+
   return withLock(LOCK_KEY, () =>
     guard('Reset user stats', 'Failed to reset user stats', async () => {
       const state = await getState()
       const revision = state.revision + 1
 
-      await commit({ revision, baseRevision: revision, users: new Map() })
-      console.info('🧹 Reset user stats')
-      return ok({ revision })
+      if (parsed.data.scope === 'all') {
+        await commit({ revision, baseRevision: revision, users: new Map() })
+        console.info('🧹 Reset all user stats')
+        return ok({ revision, scope: parsed.data.scope, updated: state.users.size })
+      }
+
+      const now = Date.now()
+      const users = new Map(state.users)
+      for (const [userId, control] of users) {
+        users.set(userId, resetUserStatsControl(control, parsed.data.scope, revision, now))
+      }
+
+      // 部分リセットでは baseRevision を進めない。各ユーザーの rev を進めることで通常の差分として全対象を配信する。
+      await commit({ revision, baseRevision: state.baseRevision, users })
+      console.info(`🧹 Reset user stats scope: ${parsed.data.scope}`)
+      return ok({ revision, scope: parsed.data.scope, updated: users.size })
     })
   )
 }
