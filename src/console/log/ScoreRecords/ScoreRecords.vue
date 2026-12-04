@@ -17,7 +17,6 @@
       :selectedNumber="selectedNumber"
       :selectedRecord="selectedRecord"
       @select="selectRecord"
-      @remove="removeRecord"
     />
   </div>
 </template>
@@ -39,6 +38,5 @@
     autoRefresh,
     refresh,
     selectRecord,
-    removeRecord,
   } = useScoreRecords()
 </script>
