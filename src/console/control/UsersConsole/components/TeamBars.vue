@@ -1,8 +1,9 @@
 <!-- src/console/control/UsersConsole/components/TeamBars.vue -->
 <template>
-  <section v-if="totals.length !== 0" class="rounded-box bg-base-200 p-3">
+  <section class="rounded-box bg-base-200 p-3">
     <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
       <h2 class="text-sm font-bold">{{ usersMessages.teamBars.title }}</h2>
+      <button type="button" class="btn btn-ghost btn-xs" @click="emit('editTeamSettings')">{{ usersMessages.toolbox.teamSettings }}</button>
       <div class="flex flex-wrap items-center gap-1">
         <button
           type="button"
@@ -19,7 +20,8 @@
       </div>
     </div>
 
-    <ul class="flex flex-col gap-2">
+    <p v-if="totals.length === 0" class="py-2 text-sm opacity-60">{{ usersMessages.toolbox.teamNone }}</p>
+    <ul v-else class="flex flex-col gap-2">
       <li v-for="total in totals" :key="total.team" class="flex flex-wrap items-center gap-2 text-sm">
         <button
           type="button"
@@ -72,6 +74,7 @@
   }>()
   const emit = defineEmits<{
     filterTeam: [team: TeamFilter]
+    editTeamSettings: []
     addTeamScore: [team: DaisyUIColorType, delta: number]
     addMemberScore: [team: DaisyUIColorType, delta: number]
   }>()
