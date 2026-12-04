@@ -4,6 +4,7 @@
 // - UserStatsControlSchema: サーバーが永続化する操作結果 (server/data/userStats.json)
 // - load-user-stats / update-user-stats のリクエスト・レスポンス
 import { daisyUIColor } from '@/types/core'
+import { CommentBadgeSchema } from '@/types/core/CommentBadge'
 import { z } from 'zod'
 import { UserStatsControlFieldsSchema, UserStatsControlFieldsType, UserStatsRecord, UserStatsRecordSchema } from './UserStatsRecordSchema'
 
@@ -18,7 +19,8 @@ export const UserStatsPatchSchema = z.object({
   team: z.enum(daisyUIColor).nullable().optional(),
   score: z.number().optional(),
   tags: z.array(z.string()).optional(),
-  badges: z.array(z.string()).optional(),
+  title: z.string().optional(), // 称号 (二つ名)。set で置き換える。未設定は空文字
+  badges: z.array(CommentBadgeSchema).optional(), // アプリ付与バッジ。配列ごと置き換え (set)
 })
 export type UserStatsPatch = z.infer<typeof UserStatsPatchSchema>
 

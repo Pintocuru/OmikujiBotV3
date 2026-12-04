@@ -2,12 +2,13 @@
 // LiveConsole が使うユーザーリスト (load-users) の型
 // サーバーが、コメント由来のユーザーと、手動で追加したユーザーに、操作結果 (score / team など) を合わせて返す。
 import { daisyUIColor } from '@/types/core'
+import { CommentBadgeSchema } from '@/types/core/CommentBadge'
 import { z } from 'zod'
 
 /**
  * ユーザーリストの1件
  * - isManual: 手動で追加したユーザー (コメントしていない人。userId は 'manual:' で始まる)
- * - score / team / order / pinned / tags / badges は、操作結果 (update-user-stats) の値
+ * - score / team / order / pinned / tags / title / badges は、操作結果 (update-user-stats) の値
  */
 export const UserListItemSchema = z.object({
   userId: z.string(),
@@ -23,7 +24,8 @@ export const UserListItemSchema = z.object({
   order: z.number().nullable().default(null),
   pinned: z.boolean().default(false), // ピン留め (LiveConsole のユーザーリストで、常に先頭に表示する)
   tags: z.array(z.string()).default([]),
-  badges: z.array(z.string()).default([]),
+  title: z.string().default(''), // 称号 (二つ名)。未設定は空文字
+  badges: z.array(CommentBadgeSchema).default([]), // アプリ付与バッジ ({ url, label })
 })
 export type UserListItemType = z.infer<typeof UserListItemSchema>
 
