@@ -1,30 +1,26 @@
 // server/core/handlers/teamSettingsHandler.test.ts
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { HTTP, FILE_NAME } from '@server/core/constants'
+import { HTTP } from '@server/core/constants'
 
-let stored: unknown = null
-let exists = false
+const state = { settings: null as unknown, failLoad: false }
+const service = {
+  getTeamSettings: async () => {
+    if (state.failLoad) throw new Error('read failed')
+    return state.settings ?? { teamCount: 8, teamNames: {} }
+  },
+  saveTeamSettings: async (settings: unknown) => {
+    state.settings = settings
+  },
+}
 
-vi.mock('@server/core/services/fileSystemService', () => ({
-  loadFile: async (_root: string | null, fileName: string) => {
-    expect(fileName).toBe(FILE_NAME.teamSettings)
-    if (!exists) throw Object.assign(new Error('not found'), { code: 'ENOENT' })
-    return stored
-  },
-  saveFile: async (_root: string | null, fileName: string, content: string) => {
-    expect(fileName).toBe(FILE_NAME.teamSettings)
-    stored = JSON.parse(content)
-    exists = true
-  },
-  moveFile: async () => undefined,
-}))
+vi.mock('@server/core/services/teamSettingsService', () => service)
 
 const { loadTeamSettings, saveTeamSettings } = await import('./teamSettingsHandler')
 
 describe('teamSettingsHandler', () => {
   beforeEach(() => {
-    stored = null
-    exists = false
+    state.settings = null
+    state.failLoad = false
     vi.spyOn(console, 'error').mockImplementation(() => undefined)
     vi.spyOn(console, 'info').mockImplementation(() => undefined)
   })
@@ -39,7 +35,7 @@ describe('teamSettingsHandler', () => {
     const settings = { teamCount: 4, teamNames: { error: '赤組', info: '青組' } }
     const saved = await saveTeamSettings(settings)
     expect(saved.code).toBe(HTTP.OK)
-    expect(stored).toEqual(settings)
+    expect(state.settings).toEqual(settings)
 
     const loaded = await loadTeamSettings()
     expect(loaded.code).toBe(HTTP.OK)
@@ -49,6 +45,11 @@ describe('teamSettingsHandler', () => {
   it('不正なチーム数やチーム色を拒否する', async () => {
     expect((await saveTeamSettings({ teamCount: 1, teamNames: {} })).code).toBe(HTTP.BAD_REQUEST)
     expect((await saveTeamSettings({ teamCount: 4, teamNames: { red: '赤組' } })).code).toBe(HTTP.BAD_REQUEST)
-    expect(exists).toBe(false)
+    expect(state.settings).toBeNull()
+  })
+
+  it('読み込みエラーは 500 として返す', async () => {
+    state.failLoad = true
+    expect((await loadTeamSettings()).code).toBe(HTTP.INTERNAL_ERROR)
   })
 })
