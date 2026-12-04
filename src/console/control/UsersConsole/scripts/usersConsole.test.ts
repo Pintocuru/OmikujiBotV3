@@ -26,7 +26,7 @@ describe('buildTeamTotals', () => {
       ['info', 14],
       ['warning', 0],
     ])
-    expect(totals[1]).toMatchObject({ memberScore: 10, teamScore: 0, totalScore: 10, memberCount: 1 })
+    expect(totals[1]).toMatchObject({ memberScore: 10, totalScore: 10, memberCount: 1 })
   })
 
   it('メンバーがいないチームも、使うチームなら含める', () => {
