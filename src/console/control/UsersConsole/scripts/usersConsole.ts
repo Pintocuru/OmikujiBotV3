@@ -4,7 +4,6 @@ import { TeamCountType, TeamFilter, TeamTotal, UserSortKey } from '@/console/typ
 import { TEAM_COLOR_ORDER, UserListItemType } from '@/types/api'
 import { DaisyUIColorType } from '@/types/core'
 
-/** 各ユーザーの得点ボタン (−/+) で、1回に加減できる点の選択肢 */
 const byName = (a: UserListItemType, b: UserListItemType) => a.userName.localeCompare(b.userName, 'ja')
 
 /**
@@ -54,8 +53,8 @@ export function pickTeams(count: TeamCountType): DaisyUIColorType[] {
  */
 export function buildTeamTotals(
   users: UserListItemType[],
-  teams: readonly DaisyUIColorType[],
-  ): TeamTotal[] {
+  teams: readonly DaisyUIColorType[]
+): TeamTotal[] {
   const map = new Map<DaisyUIColorType, TeamTotal>()
   for (const team of teams) {
     map.set(team, { team, memberScore: 0, teamScore: 0, totalScore: 0, memberCount: 0 })
