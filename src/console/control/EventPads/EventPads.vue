@@ -1,23 +1,39 @@
 <!-- src/console/control/EventPads/EventPads.vue -->
-<!-- ポン出しのボタンを押す画面 (押すと、OBS のジェネレーターで「ポン出しイベント」が発火する) -->
 <template>
   <div class="flex flex-col">
-    <!-- ツールバー -->
-    <div class="flex flex-wrap items-center justify-end gap-3 px-4 pt-3">
-      <label class="label gap-2 text-sm">
-        ボタン構成
-        <select v-model.number="layout" class="select select-sm select-bordered">
-          <option v-for="n in padLayouts" :key="n" :value="n">
-            {{ n }}個 ({{ padGridSize[n] }}×{{ padGridSize[n] }})
-          </option>
-        </select>
-      </label>
+    <div class="flex items-center justify-end gap-3 px-4 pt-3">
+      <div class="flex items-center gap-2" role="group" :aria-label="t('console.eventPads.layout')">
+        <LayoutGrid class="h-4 w-4" aria-hidden="true" />
+        <button
+          v-for="n in padLayouts"
+          :key="n"
+          type="button"
+          class="btn btn-sm"
+          :class="layout === n ? 'btn-primary' : 'btn-outline'"
+          :aria-label="t('console.eventPads.layoutOption', { count: n, size: padGridSize[n] })"
+          :aria-pressed="layout === n"
+          @click="layout = n"
+        >
+          {{ padGridSize[n] }}×{{ padGridSize[n] }}
+        </button>
+      </div>
+
+      <div class="tooltip tooltip-bottom" :data-tip="t('console.eventPads.help')">
+        <button
+          type="button"
+          class="btn btn-ghost btn-circle btn-sm"
+          :aria-label="t('console.eventPads.help')"
+          :title="t('console.eventPads.help')"
+          disabled
+        >
+          <CircleHelp class="h-4 w-4" aria-hidden="true" />
+        </button>
+      </div>
     </div>
 
     <StatusNotice :status="status" :errorMessage="errorMessage" />
 
     <main class="mx-auto flex w-full max-w-xl flex-col gap-3 p-4">
-      <!-- ボタン (CSS Grid。pad-1 から左上→右→下へ) -->
       <div class="grid gap-3" :style="{ gridTemplateColumns: `repeat(${gridSize}, minmax(0, 1fr))` }">
         <button
           v-for="padId in pads"
@@ -31,19 +47,17 @@
           {{ padId.replace('pad-', '') }}
         </button>
       </div>
-
-      <p class="text-center text-sm opacity-60">
-        <template v-if="lastPressed">最後に押したボタン: {{ lastPressed.padId.replace('pad-', '') }}</template>
-        <template v-else>ボタンを押すと、ジェネレーターの「ポン出しイベント」が発火します</template>
-      </p>
     </main>
   </div>
 </template>
 
 <script setup lang="ts">
+  import { useI18n } from 'vue-i18n'
+  import { CircleHelp, LayoutGrid } from '@lucide/vue'
   import { padGridSize, padLayouts } from '@/types/OmikujiData'
   import { useEventPads } from './composables/useEventPads'
   import StatusNotice from '@/console/common/components/StatusNotice.vue'
 
-  const { layout, gridSize, pads, status, errorMessage, lastPressed, flashingPadId, press } = useEventPads()
+  const { t } = useI18n()
+  const { layout, gridSize, pads, status, errorMessage, flashingPadId, press } = useEventPads()
 </script>
