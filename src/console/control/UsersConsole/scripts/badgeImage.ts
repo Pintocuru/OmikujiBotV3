@@ -1,7 +1,7 @@
 // src/console/control/UsersConsole/scripts/badgeImage.ts
-/** 元画像の受け入れ上限。縮小後は 128px 以内の PNG data URL として保存する。 */
+/** 元画像の受け入れ上限。縮小後は 24px 以内の PNG data URL として保存する。 */
 export const MAX_BADGE_IMAGE_BYTES = 2 * 1024 * 1024
-export const MAX_BADGE_IMAGE_EDGE = 128
+export const MAX_BADGE_IMAGE_EDGE = 24
 
 const ACCEPTED_IMAGE_TYPES = new Set(['image/png', 'image/jpeg', 'image/webp'])
 
