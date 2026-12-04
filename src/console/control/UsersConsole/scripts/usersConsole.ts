@@ -52,7 +52,7 @@ export function pickTeams(count: TeamCountType): DaisyUIColorType[] {
 }
 
 /**
- * チームごとの合計得点 (使うチームすべて。合計が高い順)
+ * チームごとの合計得点 (使うチームすべて。固定の色順)
  * 合計 = メンバーの得点の合計 + チーム自体の得点。メンバーがいないチームも、チーム得点を付けられるよう含める
  * 使っていないチームに割り当て済みのユーザーは、合計に含めない
  */
@@ -73,9 +73,7 @@ export function buildTeamTotals(
     total.totalScore += user.score
     total.memberCount += 1
   }
-  return [...map.values()].sort(
-    (a, b) => b.totalScore - a.totalScore || TEAM_COLOR_ORDER.indexOf(a.team) - TEAM_COLOR_ORDER.indexOf(b.team)
-  )
+  return [...map.values()].sort((a, b) => TEAM_COLOR_ORDER.indexOf(a.team) - TEAM_COLOR_ORDER.indexOf(b.team))
 }
 
 /**
