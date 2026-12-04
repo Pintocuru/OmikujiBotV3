@@ -2,22 +2,18 @@
 <template>
   <main class="mx-auto grid w-full max-w-6xl gap-4 p-4 md:grid-cols-[18rem_minmax(0,1fr)]">
     <aside>
-      <ScoreRecordList
-        :records="records"
-        :selectedNumber="selectedNumber"
-        @select="emit('select', $event)"
-      />
+      <ScoreRecordList :records="records" :selectedNumber="selectedNumber" @select="emit('select', $event)" />
     </aside>
 
     <section class="flex min-w-0 flex-col gap-3">
       <p v-if="status === 'loading'" class="py-8 text-center opacity-60">読み込み中...</p>
       <p v-else-if="records.length === 0" class="py-8 text-center opacity-60">まだ得点・チームの記録がありません</p>
-      <p v-else-if="!selectedRecord" class="py-8 text-center opacity-60">
-        左の一覧から記録を選択してください
-      </p>
+      <p v-else-if="!selectedRecord" class="py-8 text-center opacity-60">左の一覧から記録を選択してください</p>
       <template v-else>
         <header class="flex flex-col gap-1">
-          <h2 class="text-lg font-bold">第{{ selectedRecord.number }}回：{{ selectedRecord.title || '（タイトルなし）' }}</h2>
+          <h2 class="text-lg font-bold">
+            第{{ selectedRecord.number }}回：{{ selectedRecord.title || '（タイトルなし）' }}
+          </h2>
           <p class="text-xs opacity-60">{{ formatDateTime(Date.parse(selectedRecord.recordedAt)) }}</p>
           <p v-if="selectedRecord.description" class="whitespace-pre-wrap text-sm">{{ selectedRecord.description }}</p>
         </header>

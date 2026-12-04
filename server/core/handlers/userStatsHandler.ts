@@ -186,7 +186,14 @@ export async function saveScoreRecord(body: unknown): Promise<ApiResult> {
       const users = buildUserList(getCommentUsers(), state.users, getStreamActivity())
       const settings = await getTeamSettings()
       const teamOrder: readonly DaisyUIColorType[] = [
-        'error', 'info', 'warning', 'success', 'primary', 'secondary', 'accent', 'neutral',
+        'error',
+        'info',
+        'warning',
+        'success',
+        'primary',
+        'secondary',
+        'accent',
+        'neutral',
       ]
       const teamNames = Object.fromEntries(
         daisyUIColor.map((team) => [team, settings.teamNames[team] ?? `チーム${teamOrder.indexOf(team) + 1}`])

@@ -30,5 +30,4 @@
   const emit = defineEmits<{
     select: [number: number]
   }>()
-
 </script>

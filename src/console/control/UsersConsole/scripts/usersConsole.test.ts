@@ -4,7 +4,7 @@ import type { UserListItemType } from '@/types/api'
 import { buildTeamScoreUpdates, chunkUpdates } from './usersConsole'
 
 const user = (userId: string, team: UserListItemType['team']): UserListItemType =>
-  ({ userId, team } as UserListItemType)
+  ({ userId, team }) as UserListItemType
 
 describe('buildTeamScoreUpdates', () => {
   it('指定チームのメンバーだけに加算更新を作る', () => {
@@ -17,9 +17,7 @@ describe('buildTeamScoreUpdates', () => {
   })
 
   it('負数を減算として扱う', () => {
-    expect(buildTeamScoreUpdates([user('a', 'success')], 'success', -3)).toEqual([
-      { userId: 'a', addScore: -3 },
-    ])
+    expect(buildTeamScoreUpdates([user('a', 'success')], 'success', -3)).toEqual([{ userId: 'a', addScore: -3 }])
   })
 
   it('メンバーがいないチームや0・不正値では更新を作らない', () => {

@@ -35,19 +35,22 @@ function persist(): Promise<void> {
 async function initialize(): Promise<void> {
   if (initialized) return
   if (!initialization) {
-    initialization = teamSettingsApi.loadTeamSettings().then(async (settings) => {
-      loadingFromServer = true
-      teamCount.value = settings.teamCount
-      names.value = settings.teamNames
-      await nextTick()
-      loadingFromServer = false
-      initialized = true
-      ready.value = true
-    }).catch((error) => {
-      console.error('Failed to load team settings:', error)
-      initialized = true
-      ready.value = true
-    })
+    initialization = teamSettingsApi
+      .loadTeamSettings()
+      .then(async (settings) => {
+        loadingFromServer = true
+        teamCount.value = settings.teamCount
+        names.value = settings.teamNames
+        await nextTick()
+        loadingFromServer = false
+        initialized = true
+        ready.value = true
+      })
+      .catch((error) => {
+        console.error('Failed to load team settings:', error)
+        initialized = true
+        ready.value = true
+      })
   }
   await initialization
 }

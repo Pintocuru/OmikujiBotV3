@@ -8,10 +8,12 @@ import { withLock } from '@server/core/utils/mutex'
 import { ScoreRecordSchema, type ScoreRecordType } from '@/types/api'
 
 const LOCK_KEY = 'score-records'
-const StoreSchema = z.object({
-  nextNumber: z.number().int().positive(),
-  records: z.array(ScoreRecordSchema),
-}).refine(({ nextNumber, records }) => nextNumber > records.reduce((max, record) => Math.max(max, record.number), 0))
+const StoreSchema = z
+  .object({
+    nextNumber: z.number().int().positive(),
+    records: z.array(ScoreRecordSchema),
+  })
+  .refine(({ nextNumber, records }) => nextNumber > records.reduce((max, record) => Math.max(max, record.number), 0))
 export type ScoreRecordStoreType = z.infer<typeof StoreSchema>
 
 const emptyStore = (): ScoreRecordStoreType => ({ nextNumber: 1, records: [] })
@@ -49,7 +51,5 @@ export async function listScoreRecords(): Promise<ScoreRecordType[]> {
 /** 記録保存後に UserStats の保存が失敗した場合のロールバック */
 export async function rollbackScoreRecords(previous: unknown): Promise<void> {
   const validated = StoreSchema.parse(previous)
-  await withLock(LOCK_KEY, () =>
-    fileSystem.saveFile('data', FILE_NAME.scoreRecords, JSON.stringify(validated))
-  )
+  await withLock(LOCK_KEY, () => fileSystem.saveFile('data', FILE_NAME.scoreRecords, JSON.stringify(validated)))
 }
