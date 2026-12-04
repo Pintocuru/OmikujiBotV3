@@ -48,7 +48,7 @@
                 class="inline-flex shrink-0"
                 :title="badge.label"
               >
-                <img :src="badge.url" alt="" class="h-6 w-6 object-contain" />
+                <img :src="badge.url" alt="" class="h-4 w-4 object-contain" />
               </span>
 
               <!-- 二つ名 -->
