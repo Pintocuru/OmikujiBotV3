@@ -8,7 +8,7 @@ export type ConsoleStatus = 'loading' | 'online' | 'offline' | 'error'
 export type RankingSortOrder = 'high' | 'low' | 'new'
 
 // ?
-export type UserSortKey = 'recent' | 'score' | 'name'
+export type UserSortKey = 'name' | 'team' | 'score'
 
 // ?
 export type TeamFilter = 'all' | 'none' | DaisyUIColorType
