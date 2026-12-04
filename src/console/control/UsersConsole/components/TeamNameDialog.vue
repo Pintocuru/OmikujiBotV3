@@ -18,8 +18,8 @@
         </div>
       </section>
 
-      <ul v-if="teams.length > 0" class="flex flex-col gap-2">
-        <li v-for="team in teams" :key="team" class="flex items-center gap-2">
+      <ul v-if="dialogTeams.length > 0" class="flex flex-col gap-2">
+        <li v-for="team in dialogTeams" :key="team" class="flex items-center gap-2">
           <span class="h-5 w-5 shrink-0 rounded-full" :class="TEAM_STYLE[team].solid" />
           <input
             v-model="draft[team]"
@@ -44,16 +44,17 @@
 </template>
 
 <script setup lang="ts">
-  import { ref } from 'vue'
+  import { computed, ref } from 'vue'
   import type { TeamCountType } from '@/console/types'
   import type { DaisyUIColorType } from '@/types/core'
   import { usersMessages } from '../maps/UsersMessageMap'
   import { defaultTeamName } from '@/types/api'
   import { onEnter } from '@/console/common/scripts/imeEnter'
-  import { TEAM_STYLE } from '../scripts/usersConsole'
+  import { pickTeams, TEAM_STYLE } from '../scripts/usersConsole'
 
   const props = defineProps<{ teams: readonly DaisyUIColorType[]; teamLabel: (team: DaisyUIColorType) => string; teamCount: TeamCountType }>()
   const draftTeamCount = ref<TeamCountType>(props.teamCount)
+  const dialogTeams = computed(() => pickTeams(draftTeamCount.value))
   const teamCount = defineModel<TeamCountType>('teamCount', { required: true })
   const emit = defineEmits<{ save: [settings: { teamCount: TeamCountType; names: Partial<Record<DaisyUIColorType, string>> }] }>()
 
@@ -61,10 +62,10 @@
   const draft = ref<Partial<Record<DaisyUIColorType, string>>>({})
 
   const loadDraft = () => {
-    draft.value = Object.fromEntries(props.teams.map((team) => [team, props.teamLabel(team)]))
+    draft.value = Object.fromEntries(dialogTeams.value.map((team) => [team, props.teamLabel(team)]))
   }
   const resetDraft = () => {
-    draft.value = Object.fromEntries(props.teams.map((team) => [team, '']))
+    draft.value = Object.fromEntries(dialogTeams.value.map((team) => [team, '']))
   }
   const open = () => {
     draftTeamCount.value = props.teamCount
@@ -74,7 +75,7 @@
   const close = () => dialogRef.value?.close()
   const save = () => {
     const names: Partial<Record<DaisyUIColorType, string>> = {}
-    for (const team of props.teams) {
+    for (const team of dialogTeams.value) {
       const value = (draft.value[team] ?? '').trim()
       names[team] = value === defaultTeamName(team) ? '' : value
     }
