@@ -5,6 +5,7 @@ import { ConnectionError } from '@/manager/services/baseApiClient'
 import type { TeamScoresType, UserListItemType, UserStatsResetScopeType, UserStatsUpdateType } from '@/types/api'
 import type { DaisyUIColorType } from '@/types/core'
 import { applyBadgeDiff, type BadgeDiff } from '../scripts/badgeDiff'
+import { applyUserStatsReset } from '../scripts/userReset'
 import { chunkUpdates } from '../scripts/usersConsole'
 import { ConsoleStatus } from '@/console/types'
 
@@ -164,22 +165,9 @@ export function useUsersConsole() {
   const resetUserStats = (scope: UserStatsResetScopeType) =>
     mutate(
       () => {
-        if (scope === 'score' || scope === 'all') teamScores.value = {}
-        users.value = users.value.map((user) => {
-          const next = { ...user }
-          if (scope === 'score' || scope === 'all') next.score = 0
-          if (scope === 'management' || scope === 'all') {
-            next.team = null
-            next.order = null
-            next.pinned = false
-            next.tags = []
-          }
-          if (scope === 'awards' || scope === 'all') {
-            next.title = ''
-            next.badges = []
-          }
-          return next
-        })
+        const next = applyUserStatsReset({ users: users.value, teamScores: teamScores.value }, scope)
+        users.value = next.users
+        teamScores.value = next.teamScores
       },
       () => userStatsApi.resetUserStats(scope)
     )
