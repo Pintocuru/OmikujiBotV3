@@ -1,59 +1,67 @@
 # ユーザー汎用タグ（user-tags-overview）
 
-UsersConsole で管理するユーザー情報の汎用 `tags` を、実際に使える機能にするための総覧。
-方針は本書、作業は分割メモ（後述）ごとに進める。
+UsersConsole で管理するユーザー情報の汎用 `tags` を、コメントから自動登録して利用できるようにするための総覧。詳細な作業は分割メモに従う。
 
 ## 目的
 
-tags の目的は「視聴者の属性表示」。
+tags は視聴者の属性を保持し、UI 側で表示・集計するための情報。
 
-- 配信企画で視聴者の属性を集める（誕生日、都道府県、持ち物、役割・所属・状態など）。
-- 登録はコメントをきっかけに自動で行う。手動登録だけでは、おみくじBOT のメリット（コメントで完結する手軽さ）が生きない。
-- 集めた情報は UI 側が使う。例：都道府県企画では、その配信の名簿にいる人について tags からキーを引き、値ごとに集計して表示する。
+- 誕生日、都道府県、持ち物、役割・所属・状態などを扱う。
+- 登録の主経路はコメントをきっかけにした gameScript による自動登録。UsersConsole は確認・訂正に使う。
+- 集計は、その配信の名簿にいるユーザーを対象に、各ユーザーの tags から UI 側で導出する。
 
-## 前提（調査で確認済み）
+## データ仕様（確定）
 
-- 既存の `tags` は `UserStatsControlFieldsSchema` の `string[]` として、スキーマ・永続化（`server/core/handlers/userStatsHandler.ts`、`data/userStats.json`）・差分同期（`UserStatsControlSync`）・`load-users` の `UserListItem` まで全層に配線済みだが、設定する UI・表示する UI・読む消費者がどこにもなく休眠状態。
-- 永続化は配信をまたいで残る（枠の概念はない）。コメント由来の名簿は配信ごとに作られるため、合成ビュー（`UserStatsControlSync.getAll()`）に出るのは「その配信でコメントした人＋手動ユーザー」だけ。
-- リセット範囲は現行どおり `management`（team / order / pinned と同枠）。score リセットでは消えない。
-- gameScript の `run(queryString, characterKey, omiken?)` はコメント本体を受け取る。tool スクリプトの CommentBot は `run()` 内で直接 HTTP 投稿し、空の ScriptResult を返す前例がある。
-- gameScript の入力欄は `meta.inputs` の宣言からエディターが自動生成する（GameScriptParamFields）。
+- 型は `tags: Record<string, string>`。
+- key は利用者が自由に決める分類名、value はその分類に対応する文字列1つ。
+- 1つの key に複数値を持たせない。配列や複数値の集合は扱わない。
+- 登録は key 単位の置換のみ。指定した key の value を新しい文字列で上書きする。
+- value に空文字 `''` を指定した場合は、その key の値を空文字にする。key 自体は残す。
+- key 自体の削除は UsersConsole でのみ行う。自動登録用のサーバー操作から key を削除できるようにはしない。
+- UsersConsole の手動編集は、tags 全体を set する既存の更新方式を使える。
+- 旧形式との互換性・移行処理は不要。リリース前のため、旧形式のデータがあれば破棄してよい。ファイル全体や他フィールドを守るための旧形式救済処理も追加しない。
 
-## 決まったこと
+## 前提
 
-- データ構造は案C：`tags: Record<string,string> `。分類（key）を利用者側で自由に決め、同じ key に複数の値を持てる。現行の `string[]`（案A）から移行する。消費者がいない今が移行コスト最小。
-- 集計対象は「その配信に来ている人の中での内訳」。都道府県企画は配信枠で区切るもので、コメントさせること自体が目的のため、過去に登録した全員の累計は作らない。読み取り面は既存の `getAll()` で足り、新しい読み取り API は作らない。
-- 前回登録した人は、その配信で都道府県を言い直さなくても、通常コメントだけで集計に入る。それが tags の目的そのもの。タグに「いつの配信で登録したか」は持たせない。
-- 集計はイベントで +1 を積むのではなく、UI 側が名簿全員ぶんの tags から毎回導出（computed）する。値の変更・削除・リロードで破綻しないため。
-- 登録の実行は gameScript で完結させる。やることは API を叩くことであり、エンジン（OmikujiResultProcessor や ScenarioStep の新 kind）で処理する話ではない。ScenarioStepType に新 kind は追加しない。
-- 規約（development/conventions/obs-server-access.md）は変更する。`updateUserStats` は Generator／スクリプトからも呼んでよい。`addScore` の二重加算は起こりうるが許容する（冪等化は条件にしない）。`resetUserStats` は LiveConsole 専用のまま（Generator からはできない）。
-- 新しいエンドポイントは作らない。増やすのは既存 `update-user-stats` の操作語彙だけ。
-- tags は信頼性の高いプロフィールとして扱わない。リセット・削除が容易で、消失してもエンジンの動作に影響しないこと。重要な設定やゲーム進行状態の保存先にしない。誤登録しても UsersConsole で訂正できる前提で自動登録を許容する。
+- tags は配信をまたいで永続化される。コメント由来の名簿は配信ごとに作られるため、既存の合成ビュー `UserStatsControlSync.getAll()` で、その配信に来ているユーザーの tags を参照できる。
+- 前回登録したユーザーは、その配信で同じ属性を言い直さなくても、通常コメントで名簿に載れば以前の tags を使って集計できる。
+- tags に登録日時や配信単位の履歴は持たせない。
+- 集計値をイベントごとに加算保存せず、UI 側が名簿全員分の tags から毎回導出する。
+- gameScript の `run(queryString, characterKey, omiken?)` はコメント本文を受け取る。入力欄は `meta.inputs` からエディターが生成する。
+- tags は信頼性の高いプロフィールではない。誤登録・消失・リセットを許容し、重要な設定やゲーム進行状態の保存先にしない。UsersConsole で訂正できるようにする。
 - 誕生日・都道府県など個人情報に関わる情報は、本人の任意登録を前提とする。
+
+## サーバーアクセス方針
+
+- 新しいエンドポイントは作らない。既存の `update-user-stats` を使う。
+- 最新の `development/conventions/obs-server-access.md` に従い、Generator のエンジン／スクリプト層から `updateUserStats` を呼んでよい。
+- `resetUserStats` は LiveConsole の手動操作専用。Generator／gameScript から呼ばない。
+- サーバーがない場合や通信に失敗した場合も、gameScript の表示・処理を止めない。
 
 ## 分割と依存関係
 
-1. `user-tags-structure.md` — 案C への移行（型・永続化・同期・load-users）
-2. `user-tags-server-ops.md` — サーバー側の操作語彙（key 置換／追加／削除）。1 の後
-3. `user-tags-convention.md` — 規約の改訂と依存チェックの見直し。2 と並行可、4 の前提
-4. `user-tags-register-script.md` — 汎用タグ登録 gameScript。2・3 の後
-5. `user-tags-console.md` — UsersConsole の表示・手動編集（訂正用）。1 の後なら着手可
+1. `user-tags-structure.md` — 型・永続化・同期・load-users を `Record<string,string>` に統一
+2. `user-tags-server-ops.md` — 既存 `update-user-stats` に key 単位の置換操作を追加
+3. `user-tags-convention.md` — 現行規約との整合確認と依存チェックの見直し
+4. `user-tags-register-script.md` — 汎用タグ登録 gameScript
+5. `user-tags-console.md` — UsersConsole の表示・手動編集
 
 ## 全分割共通の進め方
 
 - 作業ブランチは一式で1本（`user-tags`）とし、分割ごとに順番に積んでプッシュする。PR は作らない。マージはユーザーが行う。
-- 既存の設計・登録方式・命名規則に合わせる。依頼外の既存ファイル・共通定義は変更しない（必要なら理由と対象を説明して確認する）。
+- 既存の設計・登録方式・命名規則に合わせる。依頼外の既存ファイル・共通定義は変更しない。必要な場合は理由と対象を説明して確認する。
 - 既存方式に沿ったテストを追加する。未実行のテスト・ビルドを実行済みと報告しない。
-- 経過は AGENTS.md に記録する（他エージェントへの引き継ぎ用）。
+- 経過は AGENTS.md に記録する。
 
 ## 対象外
 
-- 集計 UI 本体（都道府県別カウントの表示など）。UI 側（Product 等）が `getAll()` から導出して作るもので、本体側の作業に含めない。
-- タグの過去配信ぶんの閲覧・履歴。tags は現時点の属性メモであり、記録（得点・チームの記録や GameLog）とは混ぜない。
-- エンジン（ScenarioStep）への新 kind 追加。
+- 都道府県別人数などの集計 UI 本体。UI 側（Product 等）が既存の読み取りデータから導出する。
+- 過去配信ぶんの閲覧・履歴。
+- ScenarioStep への新 kind 追加、エンジン側でのコメント解析処理。
+- 1つの key に複数値を持たせる機能。
 
 ## 残っていること
 
-- key / value の長さ、ユーザーあたりの件数などの上限値（検証の具体値）。
-- 汎用タグ登録スクリプトのパラメータ詳細（正規表現パターンの書き方、固定値との切り替え方法）。
-- 依存チェック（ui-no-user-stats-api）の新しい形の具体案（分割3・4で決める）。
+- key / value の長さなど、入力検証の具体的な上限値。
+- 汎用タグ登録スクリプトの入力仕様（正規表現の書き方、固定値との切り替え）。
+- 依存チェック（`ui-no-user-stats-api`）で、書き込みを許可する入口をどう限定するか。
