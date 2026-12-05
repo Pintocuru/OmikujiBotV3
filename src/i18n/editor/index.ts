@@ -1,28 +1,24 @@
 // src/i18n/editor/index.ts
-import * as apps from './apps'
-import * as assets from './assets'
-import * as category from './category'
-import * as content from './content'
-import * as events from './events'
-import * as helpers from './helpers'
-import * as preview from './preview'
-import * as shell from './shell'
-import * as maps from './OmikujiDataMaps'
+import * as maps from './ja/OmikujiDataMaps'
+import * as apps from './ja/apps'
+import * as assets from './ja/assets'
+import * as category from './ja/category'
+import * as content from './ja/content'
+import * as events from './ja/events'
+import * as helpers from './ja/helpers'
+import * as preview from './ja/preview'
+import * as shell from './ja/shell'
 
 // 各インポート
-import * as manager from '../manager'
-import * as ui from '../ui'
+import { managerMessages } from '../manager'
+import { uiMessages } from '../ui'
+import { mergeMessageModules, mergeMessages, type LocaleMessages } from '../mergeLocaleMessages'
 
-export const messageModules: Record<string, Record<string, unknown>> = {
-  maps,
-  apps,
-  assets,
-  category,
-  content,
-  events,
-  helpers,
-  preview,
-  shell,
-  ui,
-  manager,
+// editor・manager・ui を 1 つの言語別辞書にまとめる(言語を足すときは、ja と並べて各ルートに言語フォルダを追加する)
+export const editorMessages: LocaleMessages = {
+  ja: mergeMessages(
+    mergeMessageModules([maps, apps, assets, category, content, events, helpers, preview, shell]),
+    uiMessages.ja,
+    managerMessages.ja
+  ),
 }

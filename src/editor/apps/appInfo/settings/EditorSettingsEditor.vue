@@ -46,8 +46,8 @@
       @change="(e) => update('editor', { locale: (e.target as HTMLSelectElement).value as LocaleType })"
       class="select select-bordered w-full max-w-xs"
     >
-      <option v-for="locale in locales" :key="locale" :value="locale">
-        {{ localeLabels[locale] }}
+      <option v-for="locale in locales" :key="locale.value" :value="locale.value">
+        {{ locale.label }}
       </option>
     </select>
   </SettingItem>
@@ -57,7 +57,7 @@
   import { computed } from 'vue'
   import { storeToRefs } from 'pinia'
   import { useI18n } from 'vue-i18n'
-  import { localeLabels, locales, type LocaleType } from '@/types/OmikujiData'
+  import { locales, type LocaleType } from '@/types/OmikujiData'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
   import SettingItem from '@/editor/parts/SettingItem.vue'
   import SubSectionHeader from '@/editor/parts/SubSectionHeader.vue'

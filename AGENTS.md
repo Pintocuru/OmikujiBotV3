@@ -18,3 +18,26 @@
 - 残っていること:
   - `npm run tsc` と `npm run test` は未実行。依頼者側で実行する。
 - 詰まっている点: なし
+
+## 本体 editor i18n の日本語のみ化と言語別フォルダ移行（分割2） — editor-i18n-language-split
+
+- 状態: 完了（patch 提出。GitHub への push は権限の都合で未実施）
+- 開始日: 2026-12-06
+- やったこと:
+  - 変換前の日本語メッセージ（editor・manager・ui）をキー順正規化 JSON として保存した（一時ファイル、コミットしない）。
+  - TypeScript AST による変換スクリプト（一時、コミットしない）で、文言ファイル47件を `ja/` へ移した。`en` は出力していない。
+  - 手書きで整えたもの: `ja/OmikujiDataMaps.ts`、`ja/category/NavigationSidebarMessagesMap.ts`（`.ja` 参照を外した）、`manager/ja.ts`。
+  - 共有のマージ処理 `src/i18n/mergeLocaleMessages.ts`（`mergeMessages` / `mergeMessageModules` / `LocaleMessages`）を追加し、`editorI18n.ts`（`addMessages` は `LocaleMessages[]` 受け取り）と各ルート index を新形式へ変更した。
+  - `SettingsSchema.ts` の `locales` を `[{ value: 'ja', label: '日本語' }]` にし、`localeLabels` を削除。`EditorSettingsEditor.vue` を追随した。
+  - テストを追随（`validateAgainstBuild.test.ts`、`ScenarioMapMessages.test.ts` を `ja/maps/` へ移動）し、`src/i18n/editorMessages.test.ts` と `SettingsSchema.test.ts` を追加した。
+- 決めたこと:
+  - 変換スクリプトはコミットしない。
+  - `ja/` の index は `export *` だけにし、ルート index が `{ ja: {...} }` へ束ねる。
+- 検証結果:
+  - 変換前後の日本語メッセージの正規化 JSON はバイト一致（日本語キー・文言の変更なし）。
+  - 英語だけに存在した末端キーは22件（例: `categorySections.colorSettings.label`、`commentVoice`、`commonStyle`、`commentBubble`、`appSettings`）。日本語側へは移していない。
+  - `vitest run` は 54 ファイル・460 テスト成功。`vue-tsc` は Product サブモジュール未取得による3件（`@product/register/registerPrivate` ほか）のみ。
+  - `npm run test:product` は Product 未取得のため未実行。
+- 残っていること:
+  - 依頼者側での patch 適用、`npm run tsc` / `npm run test:product` の実行。
+- 詰まっている点: GitHub ツール経由の push（403 の見込み）。

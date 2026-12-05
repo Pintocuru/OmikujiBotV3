@@ -1,6 +1,7 @@
 // src/i18n/ui/index.ts
-export * from './EditorUiMessages'
-export * from './UiComponentMessages'
-export * from './UiSettingsCoreMessages'
-export * from './UiSettingsDisplayMessages'
-export * from './UiSettingsComponentsMessages'
+import * as ja from './ja'
+import { mergeMessageModules, type LocaleMessages } from '../mergeLocaleMessages'
+
+export const uiMessages: LocaleMessages = {
+  ja: mergeMessageModules([ja]),
+}
