@@ -30,7 +30,7 @@ export function buildUserList(
       team: control?.team ?? null,
       order: control?.order || null, // 0 は席順なし
       pinned: control?.pinned ?? false,
-      tags: control?.tags ?? [],
+      tags: control?.tags ?? {},
       title: control?.title ?? '',
       badges: control?.badges ?? [],
       platformBadges: user.platformBadges,
@@ -56,7 +56,7 @@ export function buildUserList(
       team: control.team ?? null,
       order: control.order || null, // 0 は席順なし
       pinned: control.pinned ?? false,
-      tags: control.tags ?? [],
+      tags: control.tags ?? {},
       title: control.title ?? '',
       badges: control.badges ?? [],
       platformBadges: [],

@@ -78,4 +78,26 @@ describe('userStatsHandler: ユーザー情報の更新経路 (addScore / set / 
     expect(result.code).toBe(HTTP.OK)
     expect(result.data.users.u1).toMatchObject({ score: 7, badges: [badge], title: '覇者' })
   })
+
+  it('tags は Record のまま保存・load-user-stats・load-users を往復し、空も {} で扱う', async () => {
+    const added = await handler.addManualUser({ userName: 'タグユーザー' })
+    expect(added.code).toBe(HTTP.OK)
+    const { userId } = added.data
+    const tags = { role: '参加者', note: '' }
+
+    const updated = await handler.updateUserStats({ updates: [{ userId, set: { tags } }] })
+    expect(updated.code).toBe(HTTP.OK)
+
+    const loadedStats = await handler.loadUserStats()
+    expect(loadedStats.code).toBe(HTTP.OK)
+    expect(loadedStats.data.users[userId].tags).toEqual(tags)
+
+    const loadedUsers = await handler.loadUsers()
+    expect(loadedUsers.code).toBe(HTTP.OK)
+    expect(loadedUsers.data.users.find((user: { userId: string }) => user.userId === userId).tags).toEqual(tags)
+
+    await handler.updateUserStats({ updates: [{ userId, set: { tags: {} } }] })
+    const loadedEmptyUsers = await handler.loadUsers()
+    expect(loadedEmptyUsers.data.users.find((user: { userId: string }) => user.userId === userId).tags).toEqual({})
+  })
 })

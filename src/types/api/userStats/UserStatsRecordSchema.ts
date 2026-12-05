@@ -34,7 +34,7 @@ export const UserStatsControlFieldsSchema = z.object({
   pinned: z.boolean().optional(), // ピン留め (LiveConsole で操作。ユーザーリストの先頭に固定する)
   team: z.enum(daisyUIColor).nullable().default(null),
   score: z.number().default(0),
-  tags: z.array(z.string()).default([]), // タグ
+  tags: z.record(z.string(), z.string()).default({}), // タグ
   title: z.string().default(''), // 称号 (二つ名)。1ユーザーに1つ。未設定は空文字
   badges: z.array(CommentBadgeSchema).default([]), // アプリ付与バッジ ({ url, label }。url には data URL も入る)
 })

@@ -22,7 +22,7 @@ const DEFAULT_FIELDS: UserStatsControlFieldsType = {
   team: null,
   order: undefined,
   pinned: undefined,
-  tags: [],
+  tags: {},
   title: '',
   badges: [],
 }
@@ -34,7 +34,7 @@ const toFields = (control: UserStatsControlType | undefined): UserStatsControlFi
         team: control.team ?? null,
         order: control.order || undefined, // 0 は席順なし
         pinned: control.pinned || undefined,
-        tags: control.tags ?? [],
+        tags: control.tags ?? {},
         title: control.title ?? '',
         badges: control.badges ?? [],
       }

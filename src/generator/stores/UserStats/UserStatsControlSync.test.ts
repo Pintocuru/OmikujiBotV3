@@ -29,7 +29,7 @@ describe('UserStatsControlSync', () => {
     const sync = new UserStatsControlSync(manager)
     manager.recordComment(comment('a'))
 
-    sync.apply({ revision: 1, isFull: true, users: { a: control({ score: 7, team: 'success', tags: ['x'] }) } })
+    sync.apply({ revision: 1, isFull: true, users: { a: control({ score: 7, team: 'success', tags: { role: 'x' } }) } })
 
     expect(sync.getRecord('a')).toMatchObject({
       userId: 'a',
@@ -37,7 +37,7 @@ describe('UserStatsControlSync', () => {
       giftPrice: 0,
       score: 7,
       team: 'success',
-      tags: ['x'],
+      tags: { role: 'x' },
       title: '',
       badges: [],
     })
@@ -54,7 +54,7 @@ describe('UserStatsControlSync', () => {
       tc: 1,
       score: 0,
       team: null,
-      tags: [],
+      tags: {},
       title: '',
       badges: [],
     })
@@ -143,7 +143,7 @@ describe('UserStatsControlSync', () => {
           team: 'success',
           order: 2,
           pinned: true,
-          tags: ['x'],
+          tags: { role: 'x' },
           title: '覇者',
           badges: [{ url: 'badge', label: '優勝' }],
         }),
@@ -160,7 +160,7 @@ describe('UserStatsControlSync', () => {
           team: 'success',
           order: 2,
           pinned: true,
-          tags: ['x'],
+          tags: { role: 'x' },
           title: '覇者',
           badges: [{ url: 'badge', label: '優勝' }],
         }),
@@ -173,7 +173,7 @@ describe('UserStatsControlSync', () => {
       team: 'success',
       order: 2,
       pinned: true,
-      tags: ['x'],
+      tags: { role: 'x' },
       title: '覇者',
     })
     expect(sync.getRecord('b')).toMatchObject({ score: 5, team: null, title: '常連' })

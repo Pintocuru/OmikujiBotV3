@@ -95,7 +95,7 @@ describe.each([
       users: { a: { rev: 1, updatedAt: 1, score: 5, team: 'success' } },
     })
     const composed = readers((s) => s.userStatsSync.getRecord('a'))
-    expect(composed()).toMatchObject({ userId: 'a', tc: 1, score: 5, team: 'success', tags: [], badges: [] })
+    expect(composed()).toMatchObject({ userId: 'a', tc: 1, score: 5, team: 'success', tags: {}, badges: [] })
     // 名簿 (Manager) のレコードには、操作結果のフィールドがない
     expect(writer.userStats.get('a')).not.toHaveProperty('score')
 

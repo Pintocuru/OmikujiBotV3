@@ -16,7 +16,7 @@ const createUser = (overrides: Partial<UserListItemType> = {}): UserListItemType
   team: 'primary',
   order: 2,
   pinned: true,
-  tags: ['参加者'],
+  tags: { role: '参加者' },
   title: '称号',
   badges: [{ url: 'badge.png', label: 'バッジ' }],
   platformBadges: [{ url: 'platform.png', label: 'プラットフォーム' }],
@@ -40,7 +40,7 @@ describe('applyUserStatsReset', () => {
       team: 'primary',
       order: 2,
       pinned: true,
-      tags: ['参加者'],
+      tags: { role: '参加者' },
       title: '称号',
       badges: [{ url: 'badge.png', label: 'バッジ' }],
     })
@@ -57,7 +57,7 @@ describe('applyUserStatsReset', () => {
       team: null,
       order: null,
       pinned: false,
-      tags: [],
+      tags: {},
       title: '称号',
       badges: [{ url: 'badge.png', label: 'バッジ' }],
     })
@@ -74,7 +74,7 @@ describe('applyUserStatsReset', () => {
       team: 'primary',
       order: 2,
       pinned: true,
-      tags: ['参加者'],
+      tags: { role: '参加者' },
       title: '',
       badges: [],
     })
@@ -90,7 +90,7 @@ describe('applyUserStatsReset', () => {
       team: null,
       order: null,
       pinned: false,
-      tags: [],
+      tags: {},
       title: '',
       badges: [],
     })

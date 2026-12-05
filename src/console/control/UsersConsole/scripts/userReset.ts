@@ -18,7 +18,7 @@ export function applyUserStatsReset(state: UserResetState, scope: UserStatsReset
       ...user,
       ...(scope === 'score' || scope === 'all' ? { score: 0 } : {}),
       ...(scope === 'management' || scope === 'all'
-        ? { team: null, order: null, pinned: false, tags: [] }
+        ? { team: null, order: null, pinned: false, tags: {} }
         : {}),
       ...(scope === 'awards' || scope === 'all' ? { title: '', badges: [] } : {}),
     }))
