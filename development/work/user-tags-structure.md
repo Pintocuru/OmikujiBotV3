@@ -1,6 +1,6 @@
 # ユーザー汎用タグ：データ構造の変更（user-tags-structure）
 
-総覧：`user-tags-overview.md`。本分割では tags の型を `Record<string,string>` に統一する。
+総覧：`user-tags-overview.md`。前提：前段（API 整理）の後。本分割では tags の型を `Record<string,string>` に統一する。
 
 ## 目的
 
@@ -28,7 +28,7 @@
 - `tags` は `Record<string,string>`。key 単位の置き換え。
 - `badges` は既存の付与・削除操作を維持する。
 
-この分割で変更する型は tags であり、他項目の型・意味は変更しない。
+この分割で変更する型は tags であり、他項目の型・意味は変更しない。`set.score` / `set.badges` / `grantUserAwards` の整理は前段で済ませる。
 
 ## 旧データの扱い
 

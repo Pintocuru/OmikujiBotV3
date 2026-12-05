@@ -14,9 +14,9 @@ gameScript がユーザーの現在の tags 全体を読み取らなくても、
 
 - `title`：既存の `set.title` で置き換える。
 - `team`：既存の `set.team` で置き換える。`null` はチーム解除。
-- `score`：`addScore` に符号付き数値を渡して加算する。負数は減算として扱う。直接設定用の `set.score` や別の減算操作は設けない。`0` は変化なし。
+- `score`：`addScore` に符号付き数値を渡して加算する。負数は減算として扱う。直接設定用の `set.score`（前段の API 整理で削除）や別の減算操作は設けない。`0` は変化なし。
 - `tags`：この分割で key 単位の置き換え操作を追加する。
-- `badges`：既存の `addBadges` / `removeBadges` を同じ API 内で維持する。
+- `badges`：`addBadges` / `removeBadges` だけを同じ API 内で維持し、配列ごとの置換（`set.badges`、前段の API 整理で削除）は設けない。
 
 項目ごとの操作の違いは API 内の更新内容で表現し、呼び出し口を分散させない。
 
