@@ -80,10 +80,10 @@ async function handleGetRequest(
     case API_ACTION.health.action:
       return ok({ status: 'OK', message: 'API is running', apiVersion: API_VERSION, appVersion: APP_VERSION })
 
-    case API_ACTION.list.action:
+    case API_ACTION.listPresetFiles.action:
       return configHandler.listFiles(params.scope, ctx)
 
-    case API_ACTION.load.action:
+    case API_ACTION.loadPresetFile.action:
       return configHandler.loadConfig(params.fileName, params.scope, ctx)
 
     case API_ACTION.loadGenerator.action:
@@ -137,13 +137,13 @@ async function handlePostRequest(
   ctx: RequestContext
 ): Promise<ApiResult> {
   switch (action) {
-    case API_ACTION.move.action:
+    case API_ACTION.movePresetFile.action:
       return configHandler.moveConfig(body.fromName, body.toName, body.scope, ctx)
 
-    case API_ACTION.save.action:
+    case API_ACTION.savePresetFile.action:
       return configHandler.saveConfig(body.fileName, body.data, body.scope, ctx)
 
-    case API_ACTION.delete.action:
+    case API_ACTION.deletePresetFile.action:
       return configHandler.deleteConfig(params.fileName || body.fileName, params.scope || body.scope, ctx)
 
     case API_ACTION.saveGenerator.action:

@@ -46,7 +46,7 @@ function isLocalUrl(value: string): boolean {
 /**
  * 他のサイトからの呼び出しを断る
  * - Origin: 他のサイトのページから fetch されると、ブラウザが付ける。
- *   CORS は「結果を読ませない」だけで、リクエスト自体は届く。?action=delete&fileName=... のようにクエリだけで動く POST は
+ *   CORS は「結果を読ませない」だけで、リクエスト自体は届く。?action=delete-preset-file&fileName=... のようにクエリだけで動く POST は
  *   プリフライトなしで届くため、cors() だけでは防げない。
  * - Host: DNS リバインディング対策
  */
