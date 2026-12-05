@@ -26,7 +26,7 @@
 
 ## ユーザー汎用タグ 分割1: データ構造の変更（ブランチ: user-tags）
 
-- 状態: 進行中
+- 状態: 完了
 - 開始日: 2026-12-05
 - 方針メモ: development/work/user-tags-structure.md（受け入れ条件の正）
 
@@ -40,14 +40,14 @@
 - Product のユーザーボードプレビューも Record 型に追随させた。
 - 更新→load-user-stats / load-users の往復と空 tags を含む関連テストを更新・追加した。
 - `npm run tsc` 成功。関連 Vitest 7 ファイル、53 テスト成功。
+- Product submodule を `e3d071e` でコミット・push し、本体を `09204afe` でコミット・push した。
 
 ### 決めたこと
 - 方針メモに従い、tags を `Record<string,string>` に統一する。旧形式の変換・救済は追加しない。
 - management リセットで tags が消える現行の範囲を維持し、空値は `{}` とする。
 
 ### 残っていること
-- Product submodule と本体の変更をコミット・プッシュする。
-- プッシュ後のブランチ・作業ツリーを確認する。
+- なし
 
 ### 詰まっている点
-- なし（Product submodule の変更も含める了承済み）。
+- なし
