@@ -10,7 +10,7 @@
         class="toggle toggle-sm toggle-primary"
         @change="emit('update:autoRefresh', ($event.target as HTMLInputElement).checked)"
       />
-      自動更新
+      {{ t('common.toolbar.autoRefresh') }}
     </label>
     <button class="btn btn-sm btn-neutral" @click="emit('refresh')">{{ t('common.toolbar.refresh') }}</button>
   </div>

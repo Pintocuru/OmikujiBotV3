@@ -6,7 +6,7 @@ export const scoreRecords = {
     loading: 'Loading...', noRecords: 'No score or team records yet',
     selectRecord: 'Select a record from the list', teamTotals: 'Team totals',
     points: '{score} pts', breakdown: 'Members {member} + team {team}',
-    unassigned: 'No team: {score} pts', usersTitle: 'Users ({count} user) | Users ({count} users)',
+    unassigned: 'No team: {score} pts', usersTitle: '1 user | {count} users',
     columnUser: 'User', columnTeam: 'Team', columnScore: 'Score', noTeam: 'No team',
     noUsers: 'No users were included in this record',
     usersNote: 'Only users assigned to a team or with a score are included',
