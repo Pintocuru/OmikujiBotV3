@@ -74,7 +74,6 @@
 
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
-  const { t } = useI18n()
   import { ref } from 'vue'
   import { Ellipsis, Plus, UserPlus } from '@lucide/vue'
   import { dialog } from '@/common/Dialog/dialogState'
@@ -83,6 +82,8 @@
   import { MANUAL_USER_NAME_MAX, type UserStatsResetTargetType } from '@/types/api'
   import { usersDevMessages } from '../maps/UsersDevMessageMap'
   import UsersResetDialog from './UsersResetDialog.vue'
+
+  const { t } = useI18n()
 
   defineProps<{ addingMock: boolean }>()
   const emit = defineEmits<{

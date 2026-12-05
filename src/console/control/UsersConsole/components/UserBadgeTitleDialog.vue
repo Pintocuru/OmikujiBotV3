@@ -120,7 +120,6 @@
 
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
-  const { t } = useI18n()
   import { ref } from 'vue'
   import { USER_TAG_KEY_MAX_LENGTH, USER_TAG_VALUE_MAX_LENGTH, type UserListItemType } from '@/types/api'
   import { Plus, X } from '@lucide/vue'
@@ -136,6 +135,8 @@
     validateBadgeImageFile,
   } from '../scripts/badgeImage'
   import { USER_TITLE_MAX_LENGTH } from '../scripts/usersConsoleConstants'
+
+  const { t } = useI18n()
 
   const props = defineProps<{ user: UserListItemType | null }>()
   // 変更した分だけを渡す (title / tags は変えたときだけ、バッジは追加・削除の差分)

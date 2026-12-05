@@ -28,11 +28,12 @@
 
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
-  const { t } = useI18n()
   import { nextTick, ref } from 'vue'
   import ScoreRecordFields from '@/console/common/components/ScoreRecordFields.vue'
   import ModalDialog from '@/console/common/components/ModalDialog.vue'
   import type { RecordTitleSuggestion } from '../composables/useRecordTitleSuggestion'
+
+  const { t } = useI18n()
 
   const props = defineProps<{ saving: boolean; error: string }>()
   const emit = defineEmits<{ save: [input: { title: string; description: string }] }>()

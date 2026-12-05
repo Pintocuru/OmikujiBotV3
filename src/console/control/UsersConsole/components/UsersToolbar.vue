@@ -25,10 +25,11 @@
 
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
-  const { t } = useI18n()
   import { RefreshCw, Timer } from '@lucide/vue'
   import type { ConsoleStatus } from '@/console/types'
   import ConnectionBadge from './ConnectionBadge.vue'
+
+  const { t } = useI18n()
 
   defineProps<{ status: ConsoleStatus; lastLoadedAt: number }>()
   const autoRefresh = defineModel<boolean>('autoRefresh', { required: true })

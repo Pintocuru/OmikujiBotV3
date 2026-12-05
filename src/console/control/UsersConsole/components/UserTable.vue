@@ -49,13 +49,14 @@
 
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
-  const { t } = useI18n()
   import type { UserListItemType } from '@/types/api'
   import type { DaisyUIColorType } from '@/types/core'
   import type { UserSortDirection, UserSortKey } from '@/console/types'
   import UserRow from './UserRow.vue'
   import UserSearchBar from './UserSearchBar.vue'
   import { ArrowDown, ArrowUp, ArrowUpDown } from '@lucide/vue'
+
+  const { t } = useI18n()
 
   const props = defineProps<{
     users: UserListItemType[]
