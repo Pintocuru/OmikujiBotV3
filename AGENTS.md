@@ -79,3 +79,25 @@
 
 ### 詰まっている点
 - GitHub 連携ツールの書き込みが 403 で、プッシュできない。
+
+## ユーザー汎用タグ 分割3: 規約・依存チェックの確認（ブランチ: user-tags）
+
+- 状態: 完了
+- 開始日: 2026-12-05
+- 方針メモ: development/work/user-tags-convention.md（受け入れ条件の正）
+
+### やったこと
+- `user-tags` ブランチが最新（`origin/user-tags` と一致）であることを確認した。
+- 必読資料（`user-tags-overview.md`、`user-tags-convention.md`、`obs-server-access.md`）を確認した。
+- `tools/depcruise/dependency-cruiser.config.ts` の `ui-no-user-stats-api` ルールを更新し、表示専任モジュール（`src/ui` / `src/layout`）および `src/engine` / `src/games` の非入口からの import 禁止を維持しつつ、gameScript の実行入口（`src/games/scripts/.+/execute.ts`）からの import のみを許可した。
+- `tools/depcruise/dependency-cruiser.config.test.ts` を追加し、許可・禁止境界の単体テスト（3件）を作成した。
+- `npx vitest run tools/depcruise/dependency-cruiser.config.test.ts`（3件成功）、`npm run tsc`（成功）を確認した。
+
+### 決めたこと
+- gameScript の配置構造（`src/games/scripts/<category>/<name>/execute.ts`）に合わせ、`from.pathNot` に `^src/games/scripts/.+/execute\\.ts$` を指定して書き込み入口を限定する。
+
+### 残っていること
+- `depcruise` 完了確認後のコミット・プッシュ。
+
+### 詰まっている点
+- なし
