@@ -15,7 +15,7 @@
       @change="setValue(input.key, ($event.target as HTMLSelectElement).value)"
     >
       <option v-for="option in optionsOf(input)" :key="option" :value="option">
-        {{ option === '' ? t('scenarioStep.gameScript.optionNone') : option }}
+        {{ optionLabel(input, option) }}
       </option>
     </select>
     <input
@@ -77,7 +77,7 @@
   import type { GameInputField, GameOutputVariable, GameScriptMeta } from '@/games/types'
   import { buildQueryString, parseQueryFields } from '@/games/shared/queryFields'
 
-  const { t } = useI18n()
+  const { t, te } = useI18n()
 
   const props = defineProps<{
     gameKey: GameScriptKey
@@ -104,6 +104,13 @@
   const optionsOf = (input: Extract<GameInputField, { type: 'enum' }>): string[] => {
     const current = parsed.value.values[input.key]
     return current && !input.options.includes(current) ? [...input.options, current] : [...input.options]
+  }
+
+  // 選択肢ラベルの文言があればそれを使い、なければ生の値を表示する
+  const optionLabel = (input: Extract<GameInputField, { type: 'enum' }>, option: string): string => {
+    if (option === '') return t('scenarioStep.gameScript.optionNone')
+    const key = `mapText.gameParams.${props.gameKey}.${input.key}.options.${option}`
+    return te(key) ? t(key) : option
   }
 
   const placeholderOf = (output: GameOutputVariable): string =>
