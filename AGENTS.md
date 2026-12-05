@@ -117,6 +117,7 @@
 - HTTP 不可・omiken 不在・userId 不在時は終了し、API 通信失敗も捕捉して空の ScriptResult を返すようにした。
 - `coreManifest` にスクリプトを登録し、登録一覧テストを更新した。
 - `execute.test.ts` に固定値・正規表現・不一致・不正パターン・HTTP 不可・ユーザー情報不在・通信失敗・sampleRun のテストを追加した。
+- 追記（2026-12-05）: i18n 文言が未登録でエディターにキーが表示されていたため、`ScenarioMapMessages` に ja/en の gameMeta / gameParams を追加し、mode 選択肢（fixed / regex）のラベルも表示できるようにした。
 
 ### 決めたこと
 - スクリプトキーは `UserTagRegister`、入力 mode は `fixed` / `regex`。

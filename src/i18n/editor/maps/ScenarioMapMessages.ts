@@ -11,6 +11,10 @@ export const scenarioMapMessages = {
           label: 'コメントBOT',
           description: 'BOTとしてわんコメにコメントを自動投稿する拡張スクリプト',
         },
+        UserTagRegister: {
+          label: 'ユーザータグ登録',
+          description: 'コメントをきっかけに、ユーザーのタグ（属性）を自動登録する拡張スクリプト',
+        },
       },
       // ゲームの入力欄・出力変数の説明 (宣言は src/games/scripts/**/meta.ts)
       gameParams: {
@@ -23,6 +27,19 @@ export const scenarioMapMessages = {
           name: { label: '投稿者名', description: '空欄ならランダム' },
           comments: { label: 'コメント', description: 'カンマ区切りで指定。空欄ならテーマから選びます' },
           users: { label: '人数', description: '投稿者の人数 (範囲外は自動で丸めます)' },
+        },
+        UserTagRegister: {
+          key: { label: 'タグのキー', description: '登録先の分類名 (例: 都道府県、誕生日)' },
+          mode: {
+            label: '値の決め方',
+            description: '固定値を登録するか、コメントから正規表現で抽出するか',
+            options: { fixed: '固定値', regex: '正規表現で抽出' },
+          },
+          value: { label: '固定値', description: '値の決め方が「固定値」のときに登録する値' },
+          pattern: {
+            label: '正規表現',
+            description: 'コメントから値を抽出する正規表現。キャプチャグループ1が登録値になります',
+          },
         },
       },
       gameOutputs: {
@@ -109,6 +126,10 @@ export const scenarioMapMessages = {
           label: 'Comment Bot',
           description: 'Extension script that automatically posts comments to OneComme as the BOT',
         },
+        UserTagRegister: {
+          label: 'User Tag Registration',
+          description: 'Extension script that automatically registers a user tag (attribute) from a comment',
+        },
       },
       // Descriptions for game inputs and output variables (declared in src/games/scripts/**/meta.ts)
       gameParams: {
@@ -121,6 +142,19 @@ export const scenarioMapMessages = {
           name: { label: 'Poster name', description: 'Empty means random' },
           comments: { label: 'Comments', description: 'Comma-separated. Empty picks from the theme' },
           users: { label: 'Users', description: 'Number of posters (out-of-range values are clamped)' },
+        },
+        UserTagRegister: {
+          key: { label: 'Tag key', description: 'Category to register under (e.g. prefecture, birthday)' },
+          mode: {
+            label: 'How to determine the value',
+            description: 'Register a fixed value, or extract it from the comment with a regular expression',
+            options: { fixed: 'Fixed value', regex: 'Extract with regex' },
+          },
+          value: { label: 'Fixed value', description: 'Value to register when using a fixed value' },
+          pattern: {
+            label: 'Regular expression',
+            description: 'Regex to extract the value from the comment. Capture group 1 is registered',
+          },
         },
       },
       gameOutputs: {
