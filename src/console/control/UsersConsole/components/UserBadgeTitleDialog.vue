@@ -43,7 +43,7 @@
           <input
             ref="fileInput"
             type="file"
-            accept="image/png,image/jpeg,image/webp"
+            :accept="BADGE_IMAGE_ACCEPT"
             class="file-input file-input-bordered file-input-sm w-full"
             @change="onImageSelected"
           />
@@ -82,7 +82,7 @@
   import { dialogMessages } from '@/console/common/maps/DialogMessageMap'
   import ModalDialog from '@/console/common/components/ModalDialog.vue'
   import { diffBadges, type BadgeDiff } from '../scripts/badgeDiff'
-  import { MAX_BADGE_IMAGE_EDGE, validateBadgeImageFile } from '../scripts/badgeImage'
+  import { BADGE_IMAGE_ACCEPT, resizeBadgeImage, validateBadgeImageFile } from '../scripts/badgeImage'
 
   const props = defineProps<{ user: UserListItemType | null }>()
   // 変更した分だけを渡す (title は変えたときだけ、バッジは追加・削除の差分)
@@ -111,35 +111,6 @@
 
   const close = () => modalDialogRef.value?.close()
 
-  const readBadgeImage = (file: File): Promise<string> =>
-    new Promise((resolve, reject) => {
-      const reader = new FileReader()
-      reader.onerror = () => reject(new Error(usersMessages.editor.imageReadError))
-      reader.onload = () => {
-        if (typeof reader.result !== 'string') {
-          reject(new Error(usersMessages.editor.imageReadError))
-          return
-        }
-        const image = new Image()
-        image.onerror = () => reject(new Error(usersMessages.editor.imageReadError))
-        image.onload = () => {
-          const scale = Math.min(1, MAX_BADGE_IMAGE_EDGE / Math.max(image.width, image.height))
-          const canvas = document.createElement('canvas')
-          canvas.width = Math.max(1, Math.round(image.width * scale))
-          canvas.height = Math.max(1, Math.round(image.height * scale))
-          const context = canvas.getContext('2d')
-          if (!context) {
-            reject(new Error(usersMessages.editor.imageReadError))
-            return
-          }
-          context.drawImage(image, 0, 0, canvas.width, canvas.height)
-          resolve(canvas.toDataURL('image/png'))
-        }
-        image.src = reader.result
-      }
-      reader.readAsDataURL(file)
-    })
-
   const onImageSelected = async (event: Event) => {
     const target = event.target as HTMLInputElement
     const file = target.files?.[0]
@@ -156,7 +127,7 @@
       return
     }
     try {
-      pendingImage.value = await readBadgeImage(file)
+      pendingImage.value = await resizeBadgeImage(file)
     } catch {
       imageError.value = usersMessages.editor.imageReadError
       target.value = ''
