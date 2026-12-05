@@ -58,17 +58,24 @@
 
 ## GameLog と残りのシェル文言の i18n 移行（分割4）／ブランチ: console-i18n
 
-- 状態: 着手
+- 状態: 完了（実装・ブランチ反映済み。ローカル検証は依頼者側）
 - 開始日: 2026-12-06
 - やったこと:
-  - 分割3までを含む `console-i18n` の現行コードを確認
-  - GameLog の画面・各コンポーネント、シェル関連 composable、既存 ja/en 辞書を確認
+  - 分割3までを含む `console-i18n` の現行コードと GameLog / シェル関連コードを確認
+  - 日英 `gameLog.ts` を拡張し、GameLog の表示文言を辞書へ移行
+  - GameLog の画面名は既存の `gameLog.label` を使用。ツールバーのエラー・更新時刻・自動更新・更新は `common.toolbar.*` を再利用
+  - GameLog の開発専用モック記録追加ボタン・エラー表示は日本語のまま維持
+  - `shell.*` にウィンドウ起動失敗通知、サーバー種別、サーバー切替失敗通知を追加
+  - `useConsoleNavigation` のページタイトルを locale に追随させ、別ウィンドウでは画面の `labelKey`、通常時は `shell.title` を使用
+  - ConsoleHeader の現在言語名も `shell.header.currentLanguage` へ移行
+  - `useConsoleTheme` の未使用 `themeTitle`（日本語直書き）を削除。ヘッダーは既存の `shell.header.themeToLight/themeToDark` を使用
+  - Console の Vue ファイルと composables を確認し、表示文言の日本語直書きは GameLog の開発専用モック UI のみであることを確認。コメント内の日本語は対象外
+  - Console 内の MessageMap は開発専用の `UsersDevMessageMap` のみ残存。通常画面用 MessageMap は分割2・3で削除済み
 - 決めたこと:
-  - GameLog の文言は既存の `gameLog.*` 名前空間へ集約し、ツールバーは `common.toolbar.*` を再利用
-  - シェル周辺の通知・サーバー種別表示は既存の `shell.*` に追加
-  - 開発専用のモック記録追加 UI とエラー表示は日本語のまま維持
+  - GameLog の通常表示文言は `gameLog.*`、共有ツールバー文言は `common.toolbar.*` に集約
+  - シェルの通知・サーバー表示名は既存の `shell.*` に集約
+  - 言語切替ボタンは現在の言語名（日本語 / English）を表示するため、`shell.header.currentLanguage` を使用
+  - 開発専用文言・API エラー文・数値／日時の整形方式は変更しない
 - 残っていること:
-  - GameLog とシェルの i18n 実装、console 全体の日本語直書き／MessageMap 検索
-  - 日英キー一致テスト、関連テスト、型チェックの実行可否確認
-  - 実装を `console-i18n` へプッシュ
-- 詰まっている点: なし
+  - `npm test` / `npm run tsc` の実行結果確認（依頼者側）
+- 詰まっている点: GitHub 連携上ではローカルのテスト・型チェックを実行できないため未実行
