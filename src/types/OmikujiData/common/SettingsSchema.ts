@@ -7,15 +7,10 @@ import { normalizedObject } from '@/types/core/ParsedDefault'
 export const commentModeTypes = ['OneComme'] as const
 export type CommentModeType = (typeof commentModeTypes)[number]
 
-// 言語設定(現在は日本語/英語) // 'zh-TW', 'zh-CN', 'th', 'ko'
-export const locales = ['ja', 'en'] as const
-export type LocaleType = (typeof locales)[number]
-
-// 言語の表示名(各言語の自称で表記)
-export const localeLabels: Record<LocaleType, string> = {
-  ja: '日本語',
-  en: 'English',
-}
+// 言語設定(現在は日本語のみ) // 追加予定: 'zh-TW', 'zh-CN', 'th', 'ko'
+// value は保存される値、label は各言語の自称で表記した表示名(i18n 文言には入れない)
+export const locales = [{ value: 'ja', label: '日本語' }] as const
+export type LocaleType = (typeof locales)[number]['value']
 
 /**
  * セクション別スキーマ
@@ -28,7 +23,7 @@ const GeneratorSettingsSchema = z.object({
 })
 
 const EditorSettingsSchema = z.object({
-  locale: z.enum(locales).default('ja').catch('ja'), // 言語設定
+  locale: z.enum(locales.map((l) => l.value) as [LocaleType, ...LocaleType[]]).default('ja').catch('ja'), // 言語設定
 })
 
 const DeveloperSettingsSchema = z.object({

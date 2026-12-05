@@ -1,0 +1,37 @@
+// src/i18n/editor/ja/maps/UiMapMessages.ts
+export const uiMapMessages = {
+  mapText: {
+    uiLayout: {
+      commentBubble: {
+        label: 'フキダシ',
+        description: 'シンプルなフキダシでおみくじ結果を表示',
+      },
+      gameRanking: {
+        label: 'ゲームランキング',
+        description: 'ゲーム結果をランキング形式で表示',
+      },
+      kujibikiPanel: {
+        label: 'くじ引きパネル',
+        description: 'おみくじ・占いの結果をパネル形式で表示',
+      },
+    },
+    uiKind: {
+      characterStage: {
+        label: '画像演出',
+        description: '画像を指定位置・秒数で表示する演出',
+      },
+      commentBubble: {
+        label: 'コメントパネル',
+        description: 'BOTの発言をパネル形式で表示',
+      },
+      gameRanking: {
+        label: 'ゲームランキング',
+        description: 'スイカゲームなどの結果をランキング形式で表示',
+      },
+      kujibikiPanel: {
+        label: 'くじ引きパネル',
+        description: 'おみくじ・占いの結果をパネル形式で表示します。',
+      },
+    },
+  },
+} as const

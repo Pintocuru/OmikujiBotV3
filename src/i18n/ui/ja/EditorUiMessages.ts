@@ -1,0 +1,52 @@
+// src/i18n/ui/ja/EditorUiMessages.ts
+export const editorUiMessages = {
+  common: { none: '（なし）' },
+  editorUi: {
+    dialog: { close: '閉じる' },
+    help: { open: 'ヘルプを表示' },
+    editDialog: { cancel: 'キャンセル', saveClose: '保存して閉じる' },
+    menu: { duplicate: '複製', delete: '削除' },
+    characterPicker: { noImage: '画像なし' },
+    externalLink: { open: 'サイトを開く' },
+    colorPicker: {
+      preset: 'プリセット {number}',
+      tabs: {
+        ai: '生成AI',
+        my: 'マイカラー',
+        cute: 'キュート',
+        cool: 'クール',
+        cyber: 'サイバー',
+        retro: 'レトロ',
+        dark: 'ダーク',
+        cozy: 'ほのぼの',
+      },
+      my: {
+        favorites: 'お気に入り',
+        recent: '最近使った色',
+        addCurrent: '今の色を登録',
+        removeCurrent: '今の色を解除',
+        addFavorite: 'お気に入りに追加',
+        removeFavorite: 'お気に入りから外す',
+        emptyFavorites: '☆を押してお気に入りに追加',
+        emptyRecent: '選択した色の履歴を表示',
+      },
+      ai: {
+        description: '生成AIに配色を考えてもらい、その回答(JSON)を貼って4色に適用できます。',
+        step1: '1. 依頼文をコピーして、生成AIに送る',
+        copyPrompt: '依頼文をコピー',
+        copied: '依頼文をコピーしました',
+        copyFailed: 'コピーに失敗しました。上の欄を選択してコピーしてください',
+        themeHint: '末尾の「Theme:」の後ろに、好きな雰囲気(例: 秋の夕暮れ、サイバー風)を書き足してください。',
+        step2: '2. 生成AIの回答を貼る',
+        apply: '適用',
+        invalid: '色を読み取れませんでした。4色(name / text / background / accent)の JSON を貼ってください。',
+      },
+      fields: {
+        name: '名前の色',
+        text: 'テキストの色',
+        background: '背景色',
+        accent: 'アクセント',
+      },
+    },
+  },
+} as const

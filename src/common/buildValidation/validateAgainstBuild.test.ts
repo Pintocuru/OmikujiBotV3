@@ -13,7 +13,6 @@ afterEach(() => {
 describe('formatBuildMismatchMessage', () => {
   it.each([
     ['ja', 'このデータは、このビルドで未対応の機能(UI: missingUi)を含んでいます。対応するビルドで開いてください'],
-    ['en', 'This data uses features unsupported by this build (UI: missingUi). Open it with a compatible build.'],
   ])('formats the %s locale', (locale, expected) => {
     i18n.global.locale.value = locale
 

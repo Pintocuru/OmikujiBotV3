@@ -1,0 +1,18 @@
+// src/i18n/editor/ja/maps/EngineMapMessages.ts
+export const engineMapMessages = {
+  mapText: {
+    defaultPlaceholder: {
+      viewer: { label: '現在の枠の視聴ユーザー数', short: '【同時接続数】' },
+      upVote: { label: '現在の枠の高評価数', short: '【高評価数】' },
+      follower: { label: 'チャンネルの登録者数', short: '【登録数】' },
+      lc: { label: '配信枠のコメント数', short: '【配信コメント数】' },
+      tc: { label: '個人コメント数(総数)', short: '【個人総コメント数】' },
+      commenter: { label: 'コメントをしたユーザー数', short: '【コメント数】' },
+      syoken: { label: '初見さんの数', short: '【初見数】' },
+      user: { label: 'コメントしたユーザー', short: '【ユーザー名】' },
+      userId: { label: 'コメントしたユーザーID', short: '【ユーザーID】' },
+      price: { label: 'ギフト金額', short: '【ギフト金額】' },
+      giftCount: { label: 'ギフトの個数', short: '【メンバーギフト数】' },
+    },
+  },
+} as const
