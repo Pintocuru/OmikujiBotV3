@@ -6,12 +6,7 @@
 import { daisyUIColor } from '@/types/core'
 import { CommentBadgeSchema } from '@/types/core/CommentBadge'
 import { z } from 'zod'
-import {
-  UserStatsControlFieldsSchema,
-  UserStatsControlFieldsType,
-  UserStatsRecord,
-  UserStatsRecordSchema,
-} from './UserStatsRecordSchema'
+import { UserStatsControlFieldsType, UserStatsRecord, UserStatsRecordSchema } from './UserStatsRecordSchema'
 
 /**
  * 外部 (ブラウザ) から変更できるフィールド
