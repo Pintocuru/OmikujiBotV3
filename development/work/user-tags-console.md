@@ -11,11 +11,11 @@ UsersConsole で tags を確認・訂正できるようにする。自動登録�
 UsersConsole からの `title`・`team`・`score`・`tags`・`badges` の更新も、既存の `updateUserStats`／`update-user-stats` に集約する。項目ごとの専用 API は追加しない。
 
 - `title` と `team` は `set` で置き換える。
-- `score` は符号付き数値の加算で扱う（負数は減算）。
+- `score` は符号付き数値の加算で扱う（負数は減算）。得点の直接入力は前段の API 整理で、現在値との差分を加算として送る形に置き換える。
 - `tags` の手動編集は、key の追加・削除を含む編集後の `Record<string,string>` 全体を `set` する。
-- `badges` は既存の付与・削除操作を使う。
+- `badges` は付与・削除操作（`addBadges` / `removeBadges`）だけを使い、配列ごとの置換は使わない。
 
-この追記は更新経路の方針を示すものであり、今回のConsole改修対象を tags 以外へ広げるものではない。
+この分割の Console 改修対象は tags の表示・手動編集であり、得点直接入力の置き換えは前段の API 整理で行う。
 
 ## やること
 

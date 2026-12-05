@@ -18,8 +18,8 @@
 `title`・`team`・`score`・`tags`・`badges` の更新は、すべて既存の `update-user-stats` を入口とする。項目ごとの専用 API を増やさない。
 
 - `title` と `team` は `set`、`score` は符号付き `addScore`、`tags` は key 単位の置き換え、`badges` は既存の付与・削除操作を使う。
-- `score` の負数は減算として扱う。直接設定や別の減算 API は追加しない。
-- `grantUserAwards()` は称号・バッジ専用 API の入口として新たな依存先にしない。共通 API を直接利用する方向で整理し、ラッパーの存廃は実装時に既存利用箇所を確認する。
+- `score` の負数は減算として扱う。直接設定（`set.score` は前段の API 整理で削除）や別の減算 API は追加しない。
+- `grantUserAwards()` は前段の API 整理で削除する。称号・バッジの自動付与も共通 API（`set.title` / `addBadges`）を直接利用し、専用入口を新たな依存先にしない。
 
 依存チェックでは、これらの更新を行う許可入口を明示し、表示専任モジュールからの直接アクセス禁止は維持する。
 

@@ -1,6 +1,6 @@
 # ユーザー汎用タグ（user-tags-overview）
 
-UsersConsole で管理するユーザー情報の汎用 `tags` を、コメントから自動登録して利用できるようにするための総覧。詳細な作業は分割メモに従う。
+UsersConsole で管理するユーザー情報の汎用 `tags` を、コメントから自動登録して利用できるようにするための総覧。あわせて、ユーザー情報更新 API の整理も今回の一式に含める。詳細な作業は分割メモに従う。
 
 ## 目的
 
@@ -44,16 +44,17 @@ tags は視聴者の属性を保持し、UI 側で表示・集計するための
 
 - `title`：`set` で置き換える（二つ名）。
 - `team`：`set` で置き換える。`null` で所属を解除する。
-- `score`：`addScore` に数値を渡して加算する。負数は減算として扱い、直接設定・別の減算操作は設けない。`0` は変化なし。
+- `score`：`addScore` に数値を渡して加算する。負数は減算として扱い、直接設定（既存の `set.score` は前段の API 整理で削除）・別の減算操作は設けない。`0` は変化なし。
 - `tags`：今回定めた key 単位の置き換え操作を使う。型は `Record<string,string>` のまま。
-- `badges`：既存の付与・削除操作を同じ `update-user-stats` の中で使う。バッジ専用の更新 API は増やさない。
+- `badges`：付与・削除操作（`addBadges` / `removeBadges`）だけを同じ `update-user-stats` の中で使う。配列ごとの置換（`set.badges`）は設けず、バッジ専用の更新 API も増やさない。
 
 Generator／gameScript／Console のいずれも、この共通 API を利用する。呼び出し可能な層や例外時の扱いは `development/conventions/obs-server-access.md` に従う。`resetUserStats` は引き続き Generator／gameScript から利用しない。
 
-既存の `grantUserAwards()` は称号・バッジ専用の更新経路として増殖させない。共通 API を直接利用できる構成に整理し、薄いラッパーを残す必要性は実装時に確認する。
+既存の `grantUserAwards()` は称号・バッジ専用の更新経路として残さない。前段の API 整理で、呼び出し箇所がないことを本体・Product 両方で確認したうえで削除し、称号・バッジの自動付与も共通 API を直接利用する。
 
 ## 分割と依存関係
 
+0. `user-tags-api-cleanup.md` — 前段の API 整理（`set.score` / `set.badges` / `grantUserAwards` の削除）
 1. `user-tags-structure.md` — 型・永続化・同期・load-users を `Record<string,string>` に統一
 2. `user-tags-server-ops.md` — 既存 `update-user-stats` に key 単位の置換操作を追加
 3. `user-tags-convention.md` — 現行規約との整合確認と依存チェックの見直し
