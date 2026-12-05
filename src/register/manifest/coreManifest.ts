@@ -7,6 +7,7 @@ import { gameRankingLayout } from '@/layout/gameRanking.layout'
 import { kujibikiPanelLayout } from '@/layout/kujibikiPanel.layout'
 import { gouseiSuikaGame } from '@/games/scripts/game/GouseiSuika/definition'
 import { commentBotGame } from '@/games/scripts/tool/CommentBot/definition'
+import { userTagRegisterGame } from '@/games/scripts/tool/UserTagRegister/definition'
 import { eventPadsView } from '@/console/control/EventPads/definition'
 import { usersConsoleView } from '@/console/control/UsersConsole/definition'
 import { gameLogView } from '@/console/log/GameLog/definition'
@@ -15,7 +16,7 @@ import { scoreRecordsView } from '@/console/log/ScoreRecords/definition'
 /** 本体のレイアウトとゲームスクリプト(エディター定義は uiEditorAttachments から導出される) */
 export const coreManifest = defineManifest({
   layouts: [commentBubbleLayout, gameRankingLayout, kujibikiPanelLayout],
-  games: [gouseiSuikaGame, commentBotGame],
+  games: [gouseiSuikaGame, commentBotGame, userTagRegisterGame],
   componentSets: {
     commentBubble: ['bubble', 'messageBoard'],
     gameRanking: ['standard'],
