@@ -10,7 +10,7 @@ const control: UserStatsControlType = {
   team: 'success',
   order: 3,
   pinned: true,
-  tags: ['常連'],
+  tags: { role: '常連' },
   title: '覇者',
   badges: [{ url: 'https://example.com/badge.png', label: '優勝' }],
   isManual: true,
@@ -25,7 +25,7 @@ describe('resetUserStatsControl', () => {
       team: 'success',
       order: 3,
       pinned: true,
-      tags: ['常連'],
+      tags: { role: '常連' },
       title: '覇者',
       badges: control.badges,
     })
@@ -45,6 +45,6 @@ describe('resetUserStatsControl', () => {
     const result = resetUserStatsControl(control, 'awards', 2, 20)
     expect(result).not.toHaveProperty('title')
     expect(result).not.toHaveProperty('badges')
-    expect(result).toMatchObject({ score: 25, team: 'success', order: 3, pinned: true, tags: ['常連'] })
+    expect(result).toMatchObject({ score: 25, team: 'success', order: 3, pinned: true, tags: { role: '常連' } })
   })
 })

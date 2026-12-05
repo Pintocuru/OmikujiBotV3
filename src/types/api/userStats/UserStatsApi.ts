@@ -19,7 +19,7 @@ export const UserStatsPatchSchema = z.object({
   order: z.number().optional(), // 席順。0 は席順なし (設定を外すときに送る)
   pinned: z.boolean().optional(), // ピン留め。false で外す
   team: z.enum(daisyUIColor).nullable().optional(),
-  tags: z.array(z.string()).optional(),
+  tags: z.record(z.string(), z.string()).optional(),
   title: z.string().optional(), // 称号 (二つ名)。set で置き換える。未設定は空文字
 })
 export type UserStatsPatch = z.infer<typeof UserStatsPatchSchema>
@@ -35,7 +35,7 @@ export type _PatchMatchesControlFields = Assert<
 
 /**
  * 1ユーザーぶんの更新
- * - set: 指定したフィールドを上書き (tags は配列ごと置き換え。score / badges は含まれない)
+ * - set: 指定したフィールドを上書き (tags は Record ごと置き換え。score / badges は含まれない)
  * - addScore: score に加算 (複数の操作元から同時に加点しても、取りこぼさない)
  * - removeBadges: badges から削除 (url + label が一致するもの)
  * - addBadges: badges に追加 (url + label の和集合)

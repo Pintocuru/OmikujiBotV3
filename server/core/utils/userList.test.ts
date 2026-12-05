@@ -19,6 +19,16 @@ const record = (userId: string, tc: number): UserStatsEntry =>
   }) as UserStatsEntry
 
 describe('buildUserList', () => {
+  it('tags を Record の形で操作結果から合わせ、未設定は空オブジェクトにする', () => {
+    const controls = new Map<string, UserStatsControlType>([
+      ['u1', { rev: 1, updatedAt: 1, tags: { role: '参加者', note: '' } }],
+    ])
+    const list = buildUserList([record('u1', 1), record('u2', 1)], controls, new Map())
+
+    expect(list.find((user) => user.userId === 'u1')?.tags).toEqual({ role: '参加者', note: '' })
+    expect(list.find((user) => user.userId === 'u2')?.tags).toEqual({})
+  })
+
   it('称号 (title) とアプリ付与バッジ ({ url, label }[]) を操作結果から合わせる', () => {
     const badges = [{ url: 'https://example.com/badge.png', label: '優勝' }]
     const controls = new Map<string, UserStatsControlType>([

@@ -26,7 +26,7 @@ export const UserListItemSchema = z.object({
   team: z.enum(daisyUIColor).nullable().default(null),
   order: z.number().nullable().default(null),
   pinned: z.boolean().default(false), // ピン留め (LiveConsole のユーザーリストで、常に先頭に表示する)
-  tags: z.array(z.string()).default([]),
+  tags: z.record(z.string(), z.string()).default({}),
   title: z.string().default(''), // 称号 (二つ名)。未設定は空文字
   badges: z.array(CommentBadgeSchema).default([]), // アプリ付与バッジ ({ url, label })
   platformBadges: z.array(CommentBadgeSchema).default([]), // わんコメ由来バッジ（観測値）
