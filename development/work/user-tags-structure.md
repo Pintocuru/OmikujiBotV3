@@ -19,6 +19,17 @@
   - Mock 生成（`MockGenerators.ts`）など、tags を組み立てる箇所
 - リセット範囲は変更しない（management リセットで tags が消える現行の扱いを維持）。
 
+## UserStats の更新項目との関係
+
+`title`・`team`・`score`・`tags`・`badges` は、いずれも既存の `update-user-stats` で更新する。データ構造や操作方法は項目ごとに異なるが、項目別の専用 API は作らない。
+
+- `title` と `team` は `set` による置き換え。
+- `score` は符号付き数値の加算（負数は減算）。
+- `tags` は `Record<string,string>`。key 単位の置き換え。
+- `badges` は既存の付与・削除操作を維持する。
+
+この分割で変更する型は tags であり、他項目の型・意味は変更しない。
+
 ## 旧データの扱い
 
 - リリース前の変更なので、旧形式 `string[]` との互換性・変換・マイグレーションは実装しない。
