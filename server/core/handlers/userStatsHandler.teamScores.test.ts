@@ -50,15 +50,26 @@ describe('userStatsHandler: チーム得点とバッジの差分', () => {
     expect(state.userStats.teamScores).toEqual({ primary: 3 })
   })
 
-  it('チーム得点は load-users で返り、得点のリセットで 0 に戻る', async () => {
+  it('チーム得点は load-users で返り、teamScore を選んだときだけ 0 に戻る', async () => {
     await handler.updateTeamScores({ updates: [{ team: 'accent', addScore: 4 }] })
     expect((await handler.loadUsers()).data.teamScores).toEqual({ accent: 4 })
 
-    await handler.resetUserStats({ scope: 'management' })
+    await handler.resetUserStats({ targets: ['team'] })
     expect((await handler.loadUsers()).data.teamScores).toEqual({ accent: 4 })
 
-    await handler.resetUserStats({ scope: 'score' })
+    await handler.resetUserStats({ targets: ['score'] })
+    expect((await handler.loadUsers()).data.teamScores).toEqual({ accent: 4 })
+
+    await handler.resetUserStats({ targets: ['teamScore'] })
     expect((await handler.loadUsers()).data.teamScores).toEqual({})
+  })
+
+  it('不正なリセット対象を拒否する', async () => {
+    expect((await handler.resetUserStats({ targets: [] })).code).toBe(HTTP.BAD_REQUEST)
+    expect((await handler.resetUserStats({ targets: ['team', 'team'] })).code).toBe(HTTP.BAD_REQUEST)
+    expect((await handler.resetUserStats({ targets: ['order'] })).code).toBe(HTTP.BAD_REQUEST)
+    expect((await handler.resetUserStats({ scope: 'score' })).code).toBe(HTTP.BAD_REQUEST)
+    expect(state.userStats).toBeNull()
   })
 
   it('不正なチーム得点の更新を拒否する', async () => {

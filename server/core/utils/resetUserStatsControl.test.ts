@@ -18,8 +18,8 @@ const control: UserStatsControlType = {
 }
 
 describe('resetUserStatsControl', () => {
-  it('score だけを初期化し、管理項目と称号・バッジを保持する', () => {
-    const result = resetUserStatsControl(control, 'score', 2, 20)
+  it('score だけを初期化し、他の項目を保持する', () => {
+    const result = resetUserStatsControl(control, ['score'], 2, 20)
     expect(result).not.toHaveProperty('score')
     expect(result).toMatchObject({
       team: 'success',
@@ -32,19 +32,29 @@ describe('resetUserStatsControl', () => {
     expect(result).toMatchObject({ rev: 2, updatedAt: 20 })
   })
 
-  it('管理項目だけを初期化し、score と称号・バッジを保持する', () => {
-    const result = resetUserStatsControl(control, 'management', 2, 20)
+  it('team だけを初期化し、並び順・ピン・タグを保持する', () => {
+    const result = resetUserStatsControl(control, ['team'], 2, 20)
     expect(result).not.toHaveProperty('team')
-    expect(result).not.toHaveProperty('order')
-    expect(result).not.toHaveProperty('pinned')
-    expect(result).not.toHaveProperty('tags')
-    expect(result).toMatchObject({ score: 25, title: '覇者', badges: control.badges })
+    expect(result).toMatchObject({
+      score: 25,
+      order: 3,
+      pinned: true,
+      tags: { role: '常連' },
+      title: '覇者',
+      badges: control.badges,
+    })
   })
 
-  it('称号・バッジだけを初期化し、score と管理項目を保持する', () => {
-    const result = resetUserStatsControl(control, 'awards', 2, 20)
+  it('複数項目をまとめて初期化できる', () => {
+    const result = resetUserStatsControl(control, ['tags', 'title', 'badges'], 2, 20)
+    expect(result).not.toHaveProperty('tags')
     expect(result).not.toHaveProperty('title')
     expect(result).not.toHaveProperty('badges')
-    expect(result).toMatchObject({ score: 25, team: 'success', order: 3, pinned: true, tags: { role: '常連' } })
+    expect(result).toMatchObject({ score: 25, team: 'success', order: 3, pinned: true })
+  })
+
+  it('teamScore はユーザーごとの項目を変更しない', () => {
+    const result = resetUserStatsControl(control, ['teamScore'], 2, 20)
+    expect(result).toEqual({ ...control, rev: 2, updatedAt: 20 })
   })
 })

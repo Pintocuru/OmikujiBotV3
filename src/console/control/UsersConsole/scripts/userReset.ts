@@ -1,5 +1,5 @@
 // src/console/control/UsersConsole/scripts/userReset.ts
-import type { TeamScoresType, UserListItemType, UserStatsResetScopeType } from '@/types/api'
+import type { TeamScoresType, UserListItemType, UserStatsResetTargetType } from '@/types/api'
 
 export interface UserResetState {
   users: UserListItemType[]
@@ -8,23 +8,25 @@ export interface UserResetState {
 
 /**
  * リセットの結果を、画面の表示用に先に反映する
- * サーバー側 (server/core/utils/resetUserStatsControl.ts と userStatsHandler.ts の resetUserStats) と同じ範囲を初期化する。
- * サーバーの範囲を変えたら、ここも変える。入力は書き換えず、新しい配列・オブジェクトを返す
+ * サーバー側 (server/core/utils/resetUserStatsControl.ts と userStatsHandler.ts の resetUserStats) と同じ項目を初期化する。
+ * サーバーの対象を変えたら、ここも変える。入力は書き換えず、新しい配列・オブジェクトを返す
  */
-export function applyUserStatsReset(state: UserResetState, scope: UserStatsResetScopeType): UserResetState {
-  const users = state.users
-    .filter((user) => scope !== 'all' || !user.isManual)
-    .map((user) => ({
-      ...user,
-      ...(scope === 'score' || scope === 'all' ? { score: 0 } : {}),
-      ...(scope === 'management' || scope === 'all'
-        ? { team: null, order: null, pinned: false, tags: {} }
-        : {}),
-      ...(scope === 'awards' || scope === 'all' ? { title: '', badges: [] } : {}),
-    }))
+export function applyUserStatsReset(
+  state: UserResetState,
+  targets: readonly UserStatsResetTargetType[]
+): UserResetState {
+  const targetSet = new Set(targets)
+  const users = state.users.map((user) => ({
+    ...user,
+    ...(targetSet.has('score') ? { score: 0 } : {}),
+    ...(targetSet.has('team') ? { team: null } : {}),
+    ...(targetSet.has('tags') ? { tags: {} } : {}),
+    ...(targetSet.has('title') ? { title: '' } : {}),
+    ...(targetSet.has('badges') ? { badges: [] } : {}),
+  }))
 
   return {
     users,
-    teamScores: scope === 'score' || scope === 'all' ? {} : state.teamScores,
+    teamScores: targetSet.has('teamScore') ? {} : state.teamScores,
   }
 }

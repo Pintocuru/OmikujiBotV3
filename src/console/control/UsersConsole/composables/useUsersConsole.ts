@@ -2,7 +2,7 @@
 import { onBeforeUnmount, onMounted, ref, type Ref } from 'vue'
 import { userStatsApi } from '@/manager/services/userStatsApi'
 import { ConnectionError } from '@/manager/services/baseApiClient'
-import type { TeamScoresType, UserListItemType, UserStatsResetScopeType, UserStatsUpdateType } from '@/types/api'
+import type { TeamScoresType, UserListItemType, UserStatsResetTargetType, UserStatsUpdateType } from '@/types/api'
 import type { DaisyUIColorType } from '@/types/core'
 import { applyBadgeDiff, type BadgeDiff } from '../scripts/badgeDiff'
 import { applyUserStatsReset } from '../scripts/userReset'
@@ -170,15 +170,15 @@ export function useUsersConsole() {
       () => userStatsApi.removeManualUser(userId)
     )
 
-  /** 操作結果を指定範囲でリセットする (得点のリセットでは、チーム自体の得点も 0 に戻る) */
-  const resetUserStats = (scope: UserStatsResetScopeType) =>
+  /** 操作結果の指定項目をリセットする */
+  const resetUserStats = (targets: UserStatsResetTargetType[]) =>
     mutate(
       () => {
-        const next = applyUserStatsReset({ users: users.value, teamScores: teamScores.value }, scope)
+        const next = applyUserStatsReset({ users: users.value, teamScores: teamScores.value }, targets)
         users.value = next.users
         teamScores.value = next.teamScores
       },
-      () => userStatsApi.resetUserStats(scope)
+      () => userStatsApi.resetUserStats(targets)
     )
 
   /** 記録保存と得点リセットはサーバー側の1アクションで実行する (失敗は recordError に出る。成功したら true) */
