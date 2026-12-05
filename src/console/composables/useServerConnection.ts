@@ -1,5 +1,6 @@
 // src/console/composables/useServerConnection.ts
 import { computed, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { isDev } from '@/common/AppEnv'
 import { notify } from '@/common/Notice/notify'
 import { isExpressMode } from '@/manager/services/baseApiClient'
@@ -10,7 +11,6 @@ const HEALTH_INTERVAL_MS = 5000
 
 export type ServerConnectionState = 'checking' | 'online' | 'offline'
 
-// 状態は Console 内(Header・別ウィンドウ含む)で共有する
 const state = ref<ServerConnectionState>('checking')
 const switching = ref(false)
 let started = false
@@ -42,7 +42,7 @@ const applyStoredMode = () => {
 const check = async () => {
   if (switching.value) return
   const ok = await userStatsApi.getHealth()
-  if (switching.value) return // 確認中に切り替えが始まっていたら、古い結果で上書きしない
+  if (switching.value) return
   state.value = ok ? 'online' : 'offline'
 }
 
@@ -60,7 +60,6 @@ const start = () => {
     if (!document.hidden) void check()
   })
 
-  // 別ウィンドウで切り替えたら、こちらも合わせる
   window.addEventListener('storage', (event) => {
     if (event.key !== MODE_STORAGE_KEY) return
     applyStoredMode()
@@ -70,12 +69,12 @@ const start = () => {
 
 /** Console のサーバー接続状態の確認と、サーバー(Express / プラグイン)の切り替え */
 export const useServerConnection = () => {
+  const { t } = useI18n()
   start()
 
-  const modeName = computed(() => (isExpressMode.value ? 'Express' : 'プラグイン'))
-  const nextModeName = computed(() => (isExpressMode.value ? 'プラグイン' : 'Express'))
+  const modeName = computed(() => t(isExpressMode.value ? 'shell.server.mode.express' : 'shell.server.mode.plugin'))
+  const nextModeName = computed(() => t(isExpressMode.value ? 'shell.server.mode.plugin' : 'shell.server.mode.express'))
 
-  /** 切り替え先に繋がらなければ、元のサーバーに戻す */
   const toggleMode = async () => {
     if (!isDev || switching.value) return
     const target = nextModeName.value
@@ -88,8 +87,8 @@ export const useServerConnection = () => {
         return
       }
       userStatsApi.toggleApiMode()
-      notify.error('サーバーを切り替えられませんでした', {
-        text: `${target}に接続できません。サーバーが起動していることを確認してください`,
+      notify.error(t('shell.server.switchFailed.title'), {
+        text: t('shell.server.switchFailed.body', { mode: target }),
       })
     } finally {
       switching.value = false
