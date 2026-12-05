@@ -1,5 +1,5 @@
 // src/console/control/UsersConsole/composables/useTeamSettings.ts
-import { computed, nextTick, ref, watch } from 'vue'
+import { computed, readonly, ref } from 'vue'
 import { daisyUIColor, type DaisyUIColorType } from '@/types/core'
 import type { TeamCountType } from '@/console/types'
 import { usersMessages } from '../maps/UsersMessageMap'
@@ -14,12 +14,14 @@ const MAX_LENGTH = usersMessages.teamNameDialog.maxLength
 
 // UsersConsole 内で共有するサーバー設定。
 const teamCount = ref<TeamCountType>(DEFAULT_TEAM_COUNT)
-const ready = ref(false)
 const names = ref<TeamNames>({})
-let initialized = false
-let initialization: Promise<void> | null = null
-let loadingFromServer = false
+/** 読み込みが終わった (成功・失敗どちらでも)。それまでは既定値なので、チームは表示しない */
+const ready = ref(false)
+let loaded = false
+let loading: Promise<string | null> | null = null
 let saveQueue: Promise<void> = Promise.resolve()
+
+const messageOf = (error: unknown) => (error instanceof Error ? error.message : String(error))
 
 const teamLabel = (team: DaisyUIColorType): string => names.value[team] ?? defaultTeamName(team)
 
@@ -33,54 +35,73 @@ function persist(): Promise<void> {
   return saveQueue
 }
 
-async function initialize(): Promise<void> {
-  if (initialized) return
-  if (!initialization) {
-    initialization = teamSettingsApi
+/**
+ * サーバーの設定を読み込む (読み込み済みなら何もしない)。失敗したらメッセージを返し、次に呼ばれたときにもう一度読む
+ * 失敗しても ready にして、既定値で画面を出す (保存するときは、読み込み直してから保存する)
+ */
+function load(): Promise<string | null> {
+  if (loaded) return Promise.resolve(null)
+  if (!loading) {
+    loading = teamSettingsApi
       .loadTeamSettings()
-      .then(async (settings) => {
-        loadingFromServer = true
-        teamCount.value = settings.teamCount
-        names.value = settings.teamNames
-        await nextTick()
-        loadingFromServer = false
-        initialized = true
-        ready.value = true
-      })
-      .catch((error) => {
-        console.error('Failed to load team settings:', error)
-        initialized = true
+      .then(
+        (settings) => {
+          teamCount.value = settings.teamCount
+          names.value = settings.teamNames
+          loaded = true
+          return null
+        },
+        (error: unknown) => {
+          console.error('Failed to load team settings:', error)
+          return messageOf(error)
+        }
+      )
+      .finally(() => {
+        loading = null
         ready.value = true
       })
   }
-  await initialization
+  return loading
+}
+
+/** 保存する名前を整える (空欄は初期の名前。next に無いチームは、いまの名前のまま) */
+function cleanNames(next: TeamNames): TeamNames {
+  const cleaned: TeamNames = {}
+  for (const team of daisyUIColor) {
+    const value = (team in next ? (next[team] ?? '') : (names.value[team] ?? '')).trim().slice(0, MAX_LENGTH)
+    if (value !== '') cleaned[team] = value
+  }
+  return cleaned
 }
 
 /** サーバー保存されたチーム数・チーム名を共有する */
 export function useTeamSettings() {
-  const teams = computed(() => pickTeams(teamCount.value))
+  // 読み込みが終わるまでは、チームを出さない (既定の 8 チームが一瞬見えるのを防ぐ)
+  const teams = computed(() => (ready.value ? pickTeams(teamCount.value) : []))
 
-  watch(teamCount, () => {
-    if (initialized && !loadingFromServer)
-      void persist().catch((error) => console.error('Failed to save team settings:', error))
-  })
+  /**
+   * チーム数とチーム名をまとめて保存する (保存は1回)
+   * 失敗したら元の設定に戻して、メッセージを返す。成功したら null
+   */
+  const saveSettings = async (next: { teamCount: TeamCountType; names: TeamNames }): Promise<string | null> => {
+    // 読み込めていない既定値で、サーバーの設定を上書きしない
+    const loadError = await load()
+    if (loadError) return loadError
 
-  const saveTeamNames = async (next: Partial<Record<DaisyUIColorType, string>>) => {
-    const cleaned: TeamNames = {}
-    for (const team of daisyUIColor) {
-      const value = (team in next ? (next[team] ?? '') : (names.value[team] ?? '')).trim().slice(0, MAX_LENGTH)
-      if (value !== '') cleaned[team] = value
-    }
-    names.value = cleaned
-    if (initialized) {
-      try {
-        await persist()
-      } catch (error) {
-        console.error('Failed to save team settings:', error)
-      }
+    const previous = { teamCount: teamCount.value, names: names.value }
+    teamCount.value = next.teamCount
+    names.value = cleanNames(next.names)
+    try {
+      await persist()
+      return null
+    } catch (error) {
+      console.error('Failed to save team settings:', error)
+      teamCount.value = previous.teamCount
+      names.value = previous.names
+      return messageOf(error)
     }
   }
 
-  void initialize()
-  return { teamCount, teams, teamLabel, saveTeamNames, ready }
+  void load()
+  return { teamCount: readonly(teamCount), teams, teamLabel, ready: readonly(ready), saveSettings }
 }

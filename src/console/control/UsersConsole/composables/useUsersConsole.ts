@@ -1,5 +1,5 @@
 // src/console/control/UsersConsole/composables/useUsersConsole.ts
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref, type Ref } from 'vue'
 import { userStatsApi } from '@/manager/services/userStatsApi'
 import { ConnectionError } from '@/manager/services/baseApiClient'
 import type { TeamScoresType, UserListItemType, UserStatsResetScopeType, UserStatsUpdateType } from '@/types/api'
@@ -21,6 +21,7 @@ export function useUsersConsole() {
   const status = ref<ConsoleStatus>('loading')
   const errorMessage = ref('') // 読み込みの失敗
   const actionError = ref('') // 操作の失敗 (画面は残したまま、メッセージだけ出す)
+  const recordError = ref('') // 「記録してリセット」の失敗 (ダイアログの中に出す。画面上部の actionError とは分ける)
   const lastLoadedAt = ref(0)
   const autoRefresh = ref(true)
 
@@ -49,19 +50,29 @@ export function useUsersConsole() {
     }
   }
 
-  /** 画面を先に変えて、サーバーに送る。失敗したら、サーバーの内容に戻す */
-  const mutate = async (applyLocally: () => void, request: () => Promise<unknown>) => {
+  /**
+   * 画面を先に変えて、サーバーに送る。終わったらサーバーの内容に取り直す (失敗したときも、サーバーの内容に戻る)
+   * 失敗のメッセージは errorTarget に入れる (既定は画面上部の actionError)。成功したら true
+   */
+  const mutate = async (
+    applyLocally: () => void,
+    request: () => Promise<unknown>,
+    errorTarget: Ref<string> = actionError
+  ): Promise<boolean> => {
     pending += 1
-    actionError.value = ''
+    errorTarget.value = ''
     applyLocally()
+    let succeeded = false
     try {
       await request()
+      succeeded = true
     } catch (error) {
-      actionError.value = messageOf(error)
+      errorTarget.value = messageOf(error)
     } finally {
       pending -= 1
     }
     await refresh()
+    return succeeded
   }
 
   const patchUser = (userId: string, patch: Partial<UserListItemType>) => {
@@ -173,22 +184,13 @@ export function useUsersConsole() {
       () => userStatsApi.resetUserStats(scope)
     )
 
-  /** 記録保存と得点リセットはサーバー側の1アクションで実行する */
-  const saveScoreRecord = async (title: string, description: string): Promise<boolean> => {
-    pending += 1
-    actionError.value = ''
-    let succeeded = false
-    try {
-      await userStatsApi.saveScoreRecord({ title, description })
-      succeeded = true
-    } catch (error) {
-      actionError.value = messageOf(error)
-    } finally {
-      pending -= 1
-    }
-    await refresh()
-    return succeeded
-  }
+  /** 記録保存と得点リセットはサーバー側の1アクションで実行する (失敗は recordError に出る。成功したら true) */
+  const saveScoreRecord = (title: string, description: string): Promise<boolean> =>
+    mutate(
+      () => undefined, // 得点のリセットはサーバー側で行うので、画面は取り直して反映する
+      () => userStatsApi.saveScoreRecord({ title, description }),
+      recordError
+    )
 
   /** コメント由来のユーザーを空にする (手動の操作結果と手動ユーザーは残る) */
   const resetCommentUsers = () =>
@@ -211,6 +213,7 @@ export function useUsersConsole() {
     status,
     errorMessage,
     actionError,
+    recordError,
     lastLoadedAt,
     autoRefresh,
     refresh,
