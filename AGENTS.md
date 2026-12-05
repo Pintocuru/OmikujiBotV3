@@ -41,3 +41,22 @@
 - 残っていること:
   - 依頼者側での patch 適用、`npm run tsc` / `npm run test:product` の実行。
 - 詰まっている点: GitHub ツール経由の push（403 の見込み）。
+
+## 本体 editor i18n 未使用キー候補の調査（分割3） — editor-i18n-language-split
+
+- 状態: 完了（ローカル `main` 上で報告ファイルと `AGENTS.md` を更新。ブランチ作成・push は権限の都合で未実施）
+- 開始日: 2026-12-06
+- やったこと:
+  - `src/i18n/editor/ja/**`, `src/i18n/manager/ja.ts`, `src/i18n/ui/ja/**` から日本語末端キー計 1,541 件を抽出し、本体 `src/` 配下（テストコード含む）で静的参照・動的参照（テンプレートリテラル、`i18n-prefix` 等）を調査した。
+  - 調査結果を [editor-i18n-unused-keys.md](file:///c:/_root/_nodejs/OmikujiBotV3/development/work/editor-i18n-unused-keys.md) に出力した。
+    - 未使用の可能性が高い: 110 件
+    - 動的参照の可能性あり: 498 件
+    - 判断保留: 0 件
+  - コード変更およびキー削除は行っていない。
+- 決めたこと:
+  - 動的参照プレフィックス（テンプレートリテラル、`i18n-prefix` 等）に一致するキーは「動的参照の可能性あり」として分離し、一致しない 110 件を「未使用の可能性が高い」として報告した。
+- 残っていること:
+  - Product リポジトリがローカルに未取得のため、Product 側からの参照有無の確認。
+  - `editor-i18n-language-split` ブランチへのコミット・プッシュ（依頼者側で実施）。
+- 詰まっている点:
+  - サンドボックス環境では `.git/refs/heads/` への書き込み権限がなく、`git checkout -b editor-i18n-language-split` が失敗した。
