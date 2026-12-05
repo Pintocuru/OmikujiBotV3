@@ -6,6 +6,17 @@
 
 UsersConsole で tags を確認・訂正できるようにする。自動登録が主経路であり、Console は誤登録の修正や不要な key の整理に使う。
 
+## 他のユーザー情報との更新経路
+
+UsersConsole からの `title`・`team`・`score`・`tags`・`badges` の更新も、既存の `updateUserStats`／`update-user-stats` に集約する。項目ごとの専用 API は追加しない。
+
+- `title` と `team` は `set` で置き換える。
+- `score` は符号付き数値の加算で扱う（負数は減算）。
+- `tags` の手動編集は、key の追加・削除を含む編集後の `Record<string,string>` 全体を `set` する。
+- `badges` は既存の付与・削除操作を使う。
+
+この追記は更新経路の方針を示すものであり、今回のConsole改修対象を tags 以外へ広げるものではない。
+
 ## やること
 
 - ユーザー一覧／詳細に、そのユーザーの tags を key/value の組として表示する。
