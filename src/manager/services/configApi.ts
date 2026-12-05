@@ -26,7 +26,7 @@ class ConfigApiService extends BaseApiClient {
   async getFileList(scope: PresetScope = 'data'): Promise<FileItem[]> {
     const response = await this.get<
       { name: string; modified: string; meta?: MetaDataType; requirements?: PresetRequirements }[]
-    >(API_ACTION.list.action, scopeParams(scope))
+    >(API_ACTION.listPresetFiles.action, scopeParams(scope))
     this.validateResponse(response, 'ファイル一覧の取得に失敗しました')
 
     return response.data.map(toFileItem)
@@ -38,7 +38,10 @@ class ConfigApiService extends BaseApiClient {
   async loadConfig(fileName: string, scope: PresetScope = 'data'): Promise<any> {
     const finalFileName = ensureJsonExtension(fileName)
 
-    const response = await this.get(API_ACTION.load.action, { fileName: finalFileName, ...scopeParams(scope) })
+    const response = await this.get(API_ACTION.loadPresetFile.action, {
+      fileName: finalFileName,
+      ...scopeParams(scope),
+    })
     if (response.code === 404) {
       throw new Error('設定ファイルが見つかりませんでした (404)')
     }
@@ -51,7 +54,7 @@ class ConfigApiService extends BaseApiClient {
    * ファイル移動
    */
   async moveConfig(fromName: string, toName: string, scope: PresetScope = 'data'): Promise<void> {
-    const response = await this.post(API_ACTION.move.action, { fromName, toName, ...scopeParams(scope) })
+    const response = await this.post(API_ACTION.movePresetFile.action, { fromName, toName, ...scopeParams(scope) })
     this.validateResponse(response, '設定ファイルの移動に失敗しました')
   }
 
@@ -61,7 +64,7 @@ class ConfigApiService extends BaseApiClient {
   async saveConfig(fileName: string, configData: string, scope: PresetScope = 'data'): Promise<string> {
     const finalFileName = ensureJsonExtension(fileName)
 
-    const response = await this.post(API_ACTION.save.action, {
+    const response = await this.post(API_ACTION.savePresetFile.action, {
       fileName: finalFileName,
       data: configData,
       ...scopeParams(scope),
@@ -76,7 +79,7 @@ class ConfigApiService extends BaseApiClient {
    * 設定ファイルを削除
    */
   async deleteConfig(fileName: string, scope: PresetScope = 'data'): Promise<void> {
-    const response = await this.post(API_ACTION.delete.action, {
+    const response = await this.post(API_ACTION.deletePresetFile.action, {
       fileName: ensureJsonExtension(fileName),
       ...scopeParams(scope),
     })
