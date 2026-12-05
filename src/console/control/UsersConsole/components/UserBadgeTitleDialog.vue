@@ -61,8 +61,8 @@
           <button
             class="btn btn-primary btn-sm btn-square"
             :disabled="!pendingImage || !badgeLabel.trim()"
-            :aria-label="usersMessages.common.add"
-            :title="usersMessages.common.add"
+            :aria-label="t('usersConsole.common.add')"
+            :title="t('usersConsole.common.add')"
             @click="addBadge"
           >
             <Plus class="h-4 w-4" />
@@ -112,8 +112,8 @@
     </section>
 
     <template #actions>
-      <button class="btn btn-ghost btn-sm" @click="close">{{ dialogMessages.cancel }}</button>
-      <button class="btn btn-primary btn-sm" @click="save">{{ dialogMessages.save }}</button>
+      <button class="btn btn-ghost btn-sm" @click="close">{{ t('common.dialog.cancel') }}</button>
+      <button class="btn btn-primary btn-sm" @click="save">{{ t('common.dialog.save') }}</button>
     </template>
   </ModalDialog>
 </template>
