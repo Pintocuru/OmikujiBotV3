@@ -26,9 +26,9 @@
 
   const { t } = useI18n()
   const { state, canSwitch, switching, modeName, nextModeName, toggleMode } = useServerConnection()
-  const statusLabel = computed(() => t(`console.server.${state.value}`))
+  const statusLabel = computed(() => t(`shell.server.${state.value}`))
   const dotClass = computed(
     () => ({ online: 'bg-success', offline: 'bg-error', checking: 'bg-warning animate-pulse' })[state.value]
   )
-  const switchTitle = computed(() => t('console.server.switchTo', { mode: nextModeName.value }))
+  const switchTitle = computed(() => t('shell.server.switchTo', { mode: nextModeName.value }))
 </script>

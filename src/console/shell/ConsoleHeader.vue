@@ -3,11 +3,11 @@
   <header class="flex items-center justify-between p-2 bg-primary text-primary-content shadow-md z-40">
     <div class="flex items-center gap-4 min-w-0">
       <!-- コンソールタイトル -->
-      <h1 class="font-extrabold text-lg whitespace-nowrap">{{ t('console.title') }}</h1>
+      <h1 class="font-extrabold text-lg whitespace-nowrap">{{ t('shell.title') }}</h1>
       <!-- ナビゲーションメニュー -->
       <nav
         :role="isDev && showProductPresets ? undefined : 'tablist'"
-        :aria-label="t('console.header.navLabel')"
+        :aria-label="t('shell.header.navLabel')"
         class="flex items-center gap-1 min-w-0"
       >
         <template v-for="group in groups" :key="group.category ?? 'all'">
@@ -75,12 +75,12 @@
       <ServerStatus v-if="isDev" />
 
       <!-- Language -->
-      <label class="tooltip tooltip-left" :data-tip="t('console.header.language')">
-        <span class="sr-only">{{ t('console.header.language') }}</span>
+      <label class="tooltip tooltip-left" :data-tip="t('shell.header.language')">
+        <span class="sr-only">{{ t('shell.header.language') }}</span>
         <button
           type="button"
           class="btn btn-xs bg-primary text-primary-content border-primary-content/60 gap-1"
-          :aria-label="t('console.header.language')"
+          :aria-label="t('shell.header.language')"
           @click="onLocaleChange(locale === 'ja' ? 'en' : 'ja')"
         >
           <Languages class="size-3.5" />
@@ -115,7 +115,7 @@
   const { t } = useI18n()
   const { locale, setLocale } = useConsoleLocale()
   const { isDark, toggleTheme } = useConsoleTheme()
-  const themeTitle = computed(() => t(isDark.value ? 'console.header.themeToLight' : 'console.header.themeToDark'))
+  const themeTitle = computed(() => t(isDark.value ? 'shell.header.themeToLight' : 'shell.header.themeToDark'))
   const { connected } = useServerConnection()
   const visibleKeys = computed(() =>
     props.keys.filter((key) => getConsoleViewMeta(key).launch !== 'window' || connected.value)

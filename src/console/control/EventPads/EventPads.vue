@@ -2,7 +2,7 @@
 <template>
   <div class="flex flex-col">
     <div class="flex items-center justify-end gap-3 px-4 pt-3">
-      <div class="flex items-center gap-2" role="group" :aria-label="t('console.eventPads.layout')">
+      <div class="flex items-center gap-2" role="group" :aria-label="t('eventPads.layout')">
         <LayoutGrid class="h-4 w-4" aria-hidden="true" />
         <button
           v-for="n in padLayouts"
@@ -10,7 +10,7 @@
           type="button"
           class="btn btn-sm"
           :class="layout === n ? 'btn-primary' : 'btn-outline'"
-          :aria-label="t('console.eventPads.layoutOption', { count: n, size: padGridSize[n] })"
+          :aria-label="t('eventPads.layoutOption', { count: n, size: padGridSize[n] })"
           :aria-pressed="layout === n"
           @click="layout = n"
         >
@@ -18,12 +18,12 @@
         </button>
       </div>
 
-      <div class="tooltip tooltip-bottom" :data-tip="t('console.eventPads.help')">
+      <div class="tooltip tooltip-bottom" :data-tip="t('eventPads.help')">
         <button
           type="button"
           class="btn btn-ghost btn-circle btn-sm"
-          :aria-label="t('console.eventPads.help')"
-          :title="t('console.eventPads.help')"
+          :aria-label="t('eventPads.help')"
+          :title="t('eventPads.help')"
           disabled
         >
           <CircleHelp class="h-4 w-4" aria-hidden="true" />

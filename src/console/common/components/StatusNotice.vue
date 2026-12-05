@@ -3,13 +3,13 @@
 <template>
   <main v-if="status === 'offline'" class="mx-auto max-w-xl p-8">
     <div class="alert alert-warning flex-col items-start gap-2">
-      <p class="font-bold">{{ t('console.status.offlineTitle') }}</p>
-      <p class="text-sm">{{ t('console.status.offlineBody') }}</p>
+      <p class="font-bold">{{ t('shell.status.offlineTitle') }}</p>
+      <p class="text-sm">{{ t('shell.status.offlineBody') }}</p>
     </div>
   </main>
   <main v-else-if="status === 'error'" class="mx-auto max-w-xl p-8">
     <div class="alert alert-error flex-col items-start gap-2">
-      <p class="font-bold">{{ t('console.status.errorTitle') }}</p>
+      <p class="font-bold">{{ t('shell.status.errorTitle') }}</p>
       <p class="text-sm break-all">{{ errorMessage }}</p>
     </div>
   </main>
