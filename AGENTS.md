@@ -105,20 +105,27 @@
 
 ## ユーザー汎用タグ 分割4: 汎用タグ登録 gameScript（ブランチ: user-tags）
 
-- 状態: 着手
+- 状態: 完了（GitHub 連携ツール経由で user-tags に反映済み）
 - 開始日: 2026-12-05
 - 方針メモ: development/work/user-tags-register-script.md（受け入れ条件の正）
 
 ### やったこと
-- `user-tags` ブランチを確認し、分割2（サーバー側 setTag 操作）と分割3（gameScript execute.ts から userStatsApi を許可する依存チェック）が先行コミットとして含まれることを確認した。
+- `user-tags` ブランチに分割2（サーバー側 setTag 操作）と分割3（gameScript execute.ts から userStatsApi を許可する依存チェック）が含まれることを確認した。
 - 総覧・本分割の方針メモ、CommentBot、GameScript の meta / params / execute 構造、userStatsApi、HTTP 利用不可処理を確認した。
+- tool スクリプト `UserTagRegister` を追加し、key・値の決め方・固定値・正規表現の入力を `meta.inputs` に定義した。
+- Zod スキーマで入力を検証し、正規表現のキャプチャグループ1を `setTag` で登録する実装を追加した。抽出不一致・空抽出・不正な正規表現は登録しない。
+- HTTP 不可・omiken 不在・userId 不在時は終了し、API 通信失敗も捕捉して空の ScriptResult を返すようにした。
+- `coreManifest` にスクリプトを登録し、登録一覧テストを更新した。
+- `execute.test.ts` に固定値・正規表現・不一致・不正パターン・HTTP 不可・ユーザー情報不在・通信失敗・sampleRun のテストを追加した。
 
 ### 決めたこと
-- なし（実装調査中）
+- スクリプトキーは `UserTagRegister`、入力 mode は `fixed` / `regex`。
+- 固定値では空文字もそのまま登録できる。正規表現抽出では空文字を登録しない。
+- key / value の検証上限は、サーバー側 `UserTagSetSchema` と合わせて key 50 文字・value 200 文字。pattern は 500 文字まで。
+- 変更は `setTag` のみとし、他の UserStats 項目や key 削除には触れない。
 
 ### 残っていること
-- 汎用タグ登録スクリプト、登録定義、テストの追加。
-- AGENTS.md の完了記録とブランチへのプッシュ。
+- 依頼者による tsc・テスト・ビルドの実行（未実行）。
 
 ### 詰まっている点
 - なし
