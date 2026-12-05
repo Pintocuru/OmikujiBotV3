@@ -9,16 +9,16 @@
       v-model="newUserName"
       type="text"
       :maxlength="MANUAL_USER_NAME_MAX"
-      :placeholder="usersMessages.actions.placeholder"
-      :aria-label="usersMessages.actions.placeholder"
+      :placeholder="t('usersConsole.actions.placeholder')"
+      :aria-label="t('usersConsole.actions.placeholder')"
       class="input input-sm input-bordered w-56"
       @keydown.enter="onEnter($event, addUser)"
     />
     <button
       class="btn btn-sm btn-neutral btn-square"
       :disabled="newUserName.trim() === ''"
-      :aria-label="usersMessages.common.add"
-      :title="usersMessages.common.add"
+      :aria-label="t('usersConsole.common.add')"
+      :title="t('usersConsole.common.add')"
       @click="addUser"
     >
       <Plus class="h-4 w-4" />
@@ -26,7 +26,7 @@
 
     <div class="ml-auto flex items-center gap-2">
       <button class="btn btn-sm btn-primary" @click="emit('record')">
-        {{ usersMessages.scoreRecord.button }}
+        {{ t('usersConsole.scoreRecord.button') }}
       </button>
 
       <!-- その他の操作 -->
@@ -35,22 +35,22 @@
           type="button"
           tabindex="0"
           class="btn btn-sm btn-ghost btn-square"
-          :aria-label="usersMessages.actions.menu"
-          :title="usersMessages.actions.menu"
+          :aria-label="t('usersConsole.actions.menu')"
+          :title="t('usersConsole.actions.menu')"
         >
           <Ellipsis class="h-4 w-4" />
         </button>
         <ul tabindex="0" class="menu dropdown-content z-20 w-72 rounded-box bg-base-100 p-2 shadow-lg">
-          <li class="menu-title">{{ usersMessages.reset.title }}</li>
+          <li class="menu-title">{{ t('usersConsole.reset.title') }}</li>
           <li>
             <button type="button" @click="run(() => usersResetDialog?.open())">
-              {{ usersMessages.reset.menu }}
+              {{ t('usersConsole.reset.menu') }}
             </button>
           </li>
-          <li class="menu-title mt-1">{{ usersMessages.actions.listTitle }}</li>
+          <li class="menu-title mt-1">{{ t('usersConsole.actions.listTitle') }}</li>
           <li>
             <button type="button" class="text-warning" @click="run(confirmResetUsers)">
-              {{ usersMessages.actions.reset }}
+              {{ t('usersConsole.actions.reset') }}
             </button>
           </li>
           <!-- 開発サーバー専用: 開発サーバーにはコメントが来ないので、空にしたあとはここからユーザーを増やす -->
@@ -73,13 +73,14 @@
 </template>
 
 <script setup lang="ts">
+  import { useI18n } from 'vue-i18n'
+  const { t } = useI18n()
   import { ref } from 'vue'
   import { Ellipsis, Plus, UserPlus } from '@lucide/vue'
   import { dialog } from '@/common/Dialog/dialogState'
   import { isDev } from '@/common/AppEnv'
   import { onEnter } from '@/console/common/scripts/imeEnter'
   import { MANUAL_USER_NAME_MAX, type UserStatsResetTargetType } from '@/types/api'
-  import { usersMessages } from '../maps/UsersMessageMap'
   import { usersDevMessages } from '../maps/UsersDevMessageMap'
   import UsersResetDialog from './UsersResetDialog.vue'
 
@@ -111,9 +112,9 @@
   const confirmResetUsers = async () => {
     const confirmed = await dialog.confirm({
       tone: 'warning',
-      title: usersMessages.confirm.resetTitle,
-      text: usersMessages.confirm.resetText,
-      confirmLabel: usersMessages.confirm.resetButton,
+      title: t('usersConsole.confirm.resetTitle'),
+      text: t('usersConsole.confirm.resetText'),
+      confirmLabel: t('usersConsole.confirm.resetButton'),
     })
     if (confirmed) emit('resetUsers')
   }

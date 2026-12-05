@@ -3,19 +3,19 @@
 <template>
   <div class="flex flex-wrap items-center justify-end gap-3 px-4 pt-3">
     <ConnectionBadge :status="status" :lastLoadedAt="lastLoadedAt" />
-    <label class="label cursor-pointer gap-2 text-sm" :title="usersMessages.toolbar.autoRefresh">
+    <label class="label cursor-pointer gap-2 text-sm" :title="t('common.toolbar.autoRefresh')">
       <Timer class="h-4 w-4" aria-hidden="true" />
       <input
         v-model="autoRefresh"
         type="checkbox"
         class="toggle toggle-sm toggle-primary"
-        :aria-label="usersMessages.toolbar.autoRefresh"
+        :aria-label="t('common.toolbar.autoRefresh')"
       />
     </label>
     <button
       class="btn btn-sm btn-neutral btn-square"
-      :aria-label="usersMessages.toolbar.refresh"
-      :title="usersMessages.toolbar.refresh"
+      :aria-label="t('common.toolbar.refresh')"
+      :title="t('common.toolbar.refresh')"
       @click="emit('refresh')"
     >
       <RefreshCw class="h-4 w-4" />
@@ -24,9 +24,10 @@
 </template>
 
 <script setup lang="ts">
+  import { useI18n } from 'vue-i18n'
+  const { t } = useI18n()
   import { RefreshCw, Timer } from '@lucide/vue'
   import type { ConsoleStatus } from '@/console/types'
-  import { usersMessages } from '../maps/UsersMessageMap'
   import ConnectionBadge from './ConnectionBadge.vue'
 
   defineProps<{ status: ConsoleStatus; lastLoadedAt: number }>()

@@ -10,14 +10,15 @@
       </div>
     </div>
     <form method="dialog" class="modal-backdrop">
-      <button :disabled="busy" :aria-label="dialogMessages.close" />
+      <button :disabled="busy" :aria-label="t('common.dialog.close')" />
     </form>
   </dialog>
 </template>
 
 <script setup lang="ts">
+  import { useI18n } from 'vue-i18n'
+  const { t } = useI18n()
   import { ref } from 'vue'
-  import { dialogMessages } from '../maps/DialogMessageMap'
 
   withDefaults(defineProps<{ title: string; size?: 'sm' | 'lg'; busy?: boolean }>(), {
     size: 'lg',

@@ -1,8 +1,8 @@
 <!-- src/console/control/UsersConsole/components/TeamNameDialog.vue -->
 <!-- チーム数とチーム名をまとめて編集するダイアログ -->
 <template>
-  <ModalDialog ref="modalDialogRef" :title="usersMessages.teamNameDialog.title" size="sm">
-    <p class="py-2 text-xs opacity-60">{{ usersMessages.teamNameDialog.description }}</p>
+  <ModalDialog ref="modalDialogRef" :title="t('usersConsole.teamNameDialog.title')" size="sm">
+    <p class="py-2 text-xs opacity-60">{{ t('usersConsole.teamNameDialog.description') }}</p>
 
     <section class="mb-4">
       <label class="mb-2 flex items-center justify-between text-sm font-semibold">
@@ -16,7 +16,7 @@
         max="8"
         step="1"
         v-model.number="draftTeamCount"
-        :aria-label="usersMessages.teamNameDialog.title"
+        :aria-label="t('usersConsole.teamNameDialog.title')"
       />
       <div class="mt-1 flex justify-between px-1 text-xs opacity-60">
         <span>{{ NO_TEAM_MARK }}</span>
@@ -41,21 +41,21 @@
 
     <template #actions>
       <button class="btn btn-ghost btn-sm mr-auto" @click="resetDraft">
-        {{ usersMessages.teamNameDialog.reset }}
+        {{ t('usersConsole.teamNameDialog.reset') }}
       </button>
-      <button class="btn btn-ghost btn-sm" @click="close">{{ dialogMessages.cancel }}</button>
-      <button class="btn btn-primary btn-sm" @click="save">{{ dialogMessages.save }}</button>
+      <button class="btn btn-ghost btn-sm" @click="close">{{ t('common.dialog.cancel') }}</button>
+      <button class="btn btn-primary btn-sm" @click="save">{{ t('common.dialog.save') }}</button>
     </template>
   </ModalDialog>
 </template>
 
 <script setup lang="ts">
+  import { useI18n } from 'vue-i18n'
+  const { t } = useI18n()
   import { computed, ref } from 'vue'
   import { Flag } from '@lucide/vue'
   import type { TeamCountType } from '@/console/types'
   import type { DaisyUIColorType } from '@/types/core'
-  import { usersMessages } from '../maps/UsersMessageMap'
-  import { dialogMessages } from '@/console/common/maps/DialogMessageMap'
   import ModalDialog from '@/console/common/components/ModalDialog.vue'
   import { defaultTeamName, TEAM_NAME_MAX } from '@/types/api'
   import { onEnter } from '@/console/common/scripts/imeEnter'
