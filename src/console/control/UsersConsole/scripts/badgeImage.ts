@@ -1,6 +1,7 @@
 // src/console/control/UsersConsole/scripts/badgeImage.ts
 /** 元画像の受け入れ上限。縮小後は 24px 以内の PNG data URL として保存する。 */
-export const MAX_BADGE_IMAGE_BYTES = 2 * 1024 * 1024
+export const MAX_BADGE_IMAGE_MB = 2
+export const MAX_BADGE_IMAGE_BYTES = MAX_BADGE_IMAGE_MB * 1024 * 1024
 export const MAX_BADGE_IMAGE_EDGE = 24
 
 const ACCEPTED_IMAGE_TYPES = new Set(['image/png', 'image/jpeg', 'image/webp'])
@@ -21,7 +22,7 @@ export function validateBadgeImageFile(file: Pick<File, 'type' | 'size'>): Badge
 export function fitImageSize(
   width: number,
   height: number,
-  maxEdge = MAX_BADGE_IMAGE_EDGE,
+  maxEdge = MAX_BADGE_IMAGE_EDGE
 ): { width: number; height: number } {
   const scale = Math.min(1, maxEdge / Math.max(width, height))
   return { width: Math.max(1, Math.round(width * scale)), height: Math.max(1, Math.round(height * scale)) }

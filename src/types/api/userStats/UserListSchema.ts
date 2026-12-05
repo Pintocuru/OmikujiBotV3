@@ -48,8 +48,11 @@ export type UserListResponseType = z.infer<typeof UserListResponseSchema>
 /**
  * add-manual-user: リクエスト / レスポンス
  */
+/** 手動で追加するユーザーの名前の最大文字数 (画面の入力欄と API の検証で共有する) */
+export const MANUAL_USER_NAME_MAX = 50
+
 export const AddManualUserRequestSchema = z.object({
-  userName: z.string().trim().min(1).max(50),
+  userName: z.string().trim().min(1).max(MANUAL_USER_NAME_MAX),
 })
 
 export type AddManualUserRequestType = z.infer<typeof AddManualUserRequestSchema>

@@ -4,17 +4,24 @@
 <template>
   <div class="flex flex-wrap items-center gap-2 rounded-box bg-base-200 p-3">
     <!-- 手動でユーザーを追加 (コメントしない ROM 勢など) -->
-    <span class="label label-text text-sm">{{ usersMessages.actions.manualAdd }}</span>
+    <UserPlus class="h-4 w-4 shrink-0 opacity-60" aria-hidden="true" />
     <input
       v-model="newUserName"
       type="text"
-      maxlength="50"
+      :maxlength="MANUAL_USER_NAME_MAX"
       :placeholder="usersMessages.actions.placeholder"
+      :aria-label="usersMessages.actions.placeholder"
       class="input input-sm input-bordered w-56"
       @keydown.enter="onEnter($event, addUser)"
     />
-    <button class="btn btn-sm btn-neutral" :disabled="newUserName.trim() === ''" @click="addUser">
-      {{ usersMessages.actions.add }}
+    <button
+      class="btn btn-sm btn-neutral btn-square"
+      :disabled="newUserName.trim() === ''"
+      :aria-label="usersMessages.common.add"
+      :title="usersMessages.common.add"
+      @click="addUser"
+    >
+      <Plus class="h-4 w-4" />
     </button>
 
     <div class="ml-auto flex items-center gap-2">
@@ -61,10 +68,10 @@
             <button
               type="button"
               :disabled="addingMock"
-              :title="usersMessages.actions.mockTitle"
+              :title="usersDevMessages.mockTitle"
               @click="run(() => emit('addMock'))"
             >
-              {{ usersMessages.actions.mock }}
+              {{ usersDevMessages.mock }}
             </button>
           </li>
         </ul>
@@ -75,12 +82,13 @@
 
 <script setup lang="ts">
   import { ref } from 'vue'
-  import { Ellipsis } from '@lucide/vue'
+  import { Ellipsis, Plus, UserPlus } from '@lucide/vue'
   import { dialog } from '@/common/Dialog/dialogState'
   import { isDev } from '@/common/AppEnv'
   import { onEnter } from '@/console/common/scripts/imeEnter'
-  import type { UserStatsResetScopeType } from '@/types/api'
+  import { MANUAL_USER_NAME_MAX, type UserStatsResetScopeType } from '@/types/api'
   import { usersMessages } from '../maps/UsersMessageMap'
+  import { usersDevMessages } from '../maps/UsersDevMessageMap'
 
   defineProps<{ addingMock: boolean }>()
   const emit = defineEmits<{
