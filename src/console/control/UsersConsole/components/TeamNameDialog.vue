@@ -1,48 +1,44 @@
 <!-- src/console/control/UsersConsole/components/TeamNameDialog.vue -->
 <!-- チーム数とチーム名をまとめて編集するダイアログ -->
 <template>
-  <dialog ref="dialogRef" class="modal">
-    <div class="modal-box max-w-sm">
-      <h3 class="text-lg font-bold">{{ usersMessages.teamNameDialog.title }}</h3>
-      <p class="py-2 text-xs opacity-60">{{ usersMessages.teamNameDialog.description }}</p>
+  <ModalDialog ref="modalDialogRef" :title="usersMessages.teamNameDialog.title" size="sm">
+    <p class="py-2 text-xs opacity-60">{{ usersMessages.teamNameDialog.description }}</p>
 
-      <section class="mb-4">
-        <label class="mb-2 flex items-center justify-between text-sm font-semibold">
-          <span>{{ usersMessages.toolbox.team }}</span>
-          <span>{{ draftTeamCount === 0 ? usersMessages.toolbox.teamNone : draftTeamCount }}</span>
-        </label>
-        <input type="range" class="range range-sm" min="0" max="8" step="1" v-model.number="draftTeamCount" />
-        <div class="mt-1 flex justify-between px-1 text-xs opacity-60">
-          <span>{{ usersMessages.toolbox.teamNone }}</span>
-          <span v-for="n in 8" :key="n">{{ n }}</span>
-        </div>
-      </section>
-
-      <ul v-if="dialogTeams.length > 0" class="flex flex-col gap-2">
-        <li v-for="team in dialogTeams" :key="team" class="flex items-center gap-2">
-          <span class="h-5 w-5 shrink-0 rounded-full" :class="TEAM_STYLE[team].solid" />
-          <input
-            v-model="draft[team]"
-            type="text"
-            class="input input-sm input-bordered grow"
-            :maxlength="usersMessages.teamNameDialog.maxLength"
-            :placeholder="defaultTeamName(team)"
-            @keydown.enter="onEnter($event, save)"
-          />
-        </li>
-      </ul>
-      <p v-else class="py-2 text-sm opacity-60">{{ usersMessages.toolbox.teamNone }}</p>
-
-      <div class="modal-action">
-        <button class="btn btn-ghost btn-sm mr-auto" @click="resetDraft">
-          {{ usersMessages.teamNameDialog.reset }}
-        </button>
-        <button class="btn btn-ghost btn-sm" @click="close">{{ usersMessages.teamNameDialog.cancel }}</button>
-        <button class="btn btn-primary btn-sm" @click="save">{{ usersMessages.teamNameDialog.save }}</button>
+    <section class="mb-4">
+      <label class="mb-2 flex items-center justify-between text-sm font-semibold">
+        <span>{{ usersMessages.toolbox.team }}</span>
+        <span>{{ draftTeamCount === 0 ? usersMessages.toolbox.noTeamMark : draftTeamCount }}</span>
+      </label>
+      <input type="range" class="range range-sm" min="0" max="8" step="1" v-model.number="draftTeamCount" />
+      <div class="mt-1 flex justify-between px-1 text-xs opacity-60">
+        <span>{{ usersMessages.toolbox.noTeamMark }}</span>
+        <span v-for="n in 8" :key="n">{{ n }}</span>
       </div>
-    </div>
-    <form method="dialog" class="modal-backdrop"><button>close</button></form>
-  </dialog>
+    </section>
+
+    <ul v-if="dialogTeams.length > 0" class="flex flex-col gap-2">
+      <li v-for="team in dialogTeams" :key="team" class="flex items-center gap-2">
+        <span class="h-5 w-5 shrink-0 rounded-full" :class="TEAM_STYLE[team].solid" />
+        <input
+          v-model="draft[team]"
+          type="text"
+          class="input input-sm input-bordered grow"
+          :maxlength="usersMessages.teamNameDialog.maxLength"
+          :placeholder="defaultTeamName(team)"
+          @keydown.enter="onEnter($event, save)"
+        />
+      </li>
+    </ul>
+    <p v-else class="py-2 text-sm opacity-60">{{ usersMessages.toolbox.noTeamMark }}</p>
+
+    <template #actions>
+      <button class="btn btn-ghost btn-sm mr-auto" @click="resetDraft">
+        {{ usersMessages.teamNameDialog.reset }}
+      </button>
+      <button class="btn btn-ghost btn-sm" @click="close">{{ dialogMessages.cancel }}</button>
+      <button class="btn btn-primary btn-sm" @click="save">{{ dialogMessages.save }}</button>
+    </template>
+  </ModalDialog>
 </template>
 
 <script setup lang="ts">
@@ -50,6 +46,8 @@
   import type { TeamCountType } from '@/console/types'
   import type { DaisyUIColorType } from '@/types/core'
   import { usersMessages } from '../maps/UsersMessageMap'
+  import { dialogMessages } from '@/console/common/maps/DialogMessageMap'
+  import ModalDialog from '@/console/common/components/ModalDialog.vue'
   import { defaultTeamName } from '@/types/api'
   import { onEnter } from '@/console/common/scripts/imeEnter'
   import { pickTeams, TEAM_STYLE } from '../scripts/usersConsole'
@@ -61,7 +59,7 @@
     save: [settings: { teamCount: TeamCountType; names: Partial<Record<DaisyUIColorType, string>> }]
   }>()
 
-  const dialogRef = ref<HTMLDialogElement>()
+  const modalDialogRef = ref<InstanceType<typeof ModalDialog>>()
   const draft = ref<Partial<Record<DaisyUIColorType, string>>>({})
 
   const loadDraft = () => {
@@ -73,9 +71,9 @@
   const open = () => {
     draftTeamCount.value = props.teamCount
     loadDraft()
-    dialogRef.value?.showModal()
+    modalDialogRef.value?.open()
   }
-  const close = () => dialogRef.value?.close()
+  const close = () => modalDialogRef.value?.close()
   const save = () => {
     const names: Partial<Record<DaisyUIColorType, string>> = {}
     for (const team of dialogTeams.value) {
