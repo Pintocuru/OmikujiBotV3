@@ -2,13 +2,13 @@
 <template>
   <SettingItem
     icon="Image"
-    :label="t('jsonMerge.icons.title')"
-    :description="t('jsonMerge.icons.description')"
+    :label="'アイコンキーの置き換え'"
+    :description="'元のキャラクターには関係なく、全キャラクターのアイコンキーに上から順に適用します'"
     layout="vertical"
   >
     <div class="space-y-2">
       <div v-if="iconRemaps.length === 0" class="text-sm text-base-content/60">
-        {{ t('jsonMerge.icons.empty') }}
+        {{ '置き換えなし' }}
       </div>
 
       <div v-for="(remap, index) in iconRemaps" :key="index" class="space-y-1">
@@ -18,7 +18,7 @@
             :value="remap.fromKey"
             @change="setKey(index, 'fromKey', ($event.target as HTMLSelectElement).value)"
           >
-            <option value="">{{ t('jsonMerge.icons.chooseIcon') }}</option>
+            <option value="">{{ 'アイコンキーを選択…' }}</option>
             <option v-for="key in characterEmotions" :key="key" :value="key">
               {{ t(`mapText.characterEmotion.${key}.label`) }}
             </option>
@@ -29,16 +29,16 @@
             :value="remap.toKey"
             @change="setKey(index, 'toKey', ($event.target as HTMLSelectElement).value)"
           >
-            <option value="">{{ t('jsonMerge.icons.chooseIcon') }}</option>
+            <option value="">{{ 'アイコンキーを選択…' }}</option>
             <option v-for="key in characterEmotions" :key="key" :value="key">
               {{ t(`mapText.characterEmotion.${key}.label`) }}
             </option>
           </select>
-          <span class="tooltip tooltip-top" :data-tip="t('jsonMerge.icons.remove')">
+          <span class="tooltip tooltip-top" :data-tip="'この置き換えを削除'">
             <button
               type="button"
               class="btn btn-sm btn-error btn-square"
-              :aria-label="t('jsonMerge.icons.remove')"
+              :aria-label="'この置き換えを削除'"
               @click="removeRemap(index)"
             >
               <X class="w-4 h-4" />
@@ -47,13 +47,13 @@
         </div>
         <!-- ビルドは「元」「新」が両方あるものだけ適用する -->
         <p v-if="!remap.fromKey || !remap.toKey" class="text-xs text-warning">
-          {{ t('jsonMerge.icons.incomplete') }}
+          {{ '元と新の両方を選ぶと有効になります' }}
         </p>
       </div>
 
       <button type="button" class="btn btn-sm btn-secondary gap-2" @click="addRemap">
         <Plus class="w-4 h-4" />
-        {{ t('jsonMerge.icons.add') }}
+        {{ '置き換えを追加' }}
       </button>
     </div>
   </SettingItem>
