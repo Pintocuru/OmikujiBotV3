@@ -6,6 +6,10 @@
 
 コメントをきっかけに tags を自動登録する汎用 gameScript を1本用意する。企画ごとのスクリプトを増やさず、このスクリプトの設定で誕生日・都道府県・持ち物などの属性を登録する。
 
+## 更新 API の共通ルール
+
+登録処理は既存の `update-user-stats` を利用する。`tags` 専用のエンドポイントや、称号・チーム・スコア等の項目別 API は作らない。`title`／`team` は `set`、`score` は符号付き `addScore`、`badges` は既存操作を同じ API 内で扱う。今回の登録スクリプトが変更するのは設定された tags の key/value のみとし、他の UserStats 項目には触れない。
+
 ## 形
 
 - 分類は tool スクリプト（CommentBot と同じ位置づけ）。`run()` 内で処理を完結させ、戻り値は空の ScriptResult を基本とする。
