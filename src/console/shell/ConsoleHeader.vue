@@ -84,7 +84,7 @@
           @click="onLocaleChange(locale === 'ja' ? 'en' : 'ja')"
         >
           <Languages class="size-3.5" />
-          {{ locale === 'ja' ? '日本語' : 'English' }}
+          {{ t('shell.header.currentLanguage') }}
         </button>
       </label>
       <div class="tooltip tooltip-left" :data-tip="themeTitle">
