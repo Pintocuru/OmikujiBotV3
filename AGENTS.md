@@ -15,11 +15,11 @@
   - 上記に伴い `src/console/log/GameLog/definition.ts` の `labelKey` を `gameLog.label` に変更（依頼書の更新対象外だが、旧キー互換を残さず表示を保つため）
   - 後続分割は `usersConsole.ts` / `scoreRecords.ts` を ja/en 両方に追加し `index.ts` に登録（テストは変更不要）
 - 残っていること: ユーザーによる `npm run tsc` / `npm test` の確認、`console-i18n` ブランチ作成とプッシュ
-- 詰まっている点: なし
+- 詰まっている点: ローカルのテスト・型チェックは未実行（依頼者側で実施）
 
 ## UsersConsole i18n 移行（分割2）／ブランチ: console-i18n
 
-- 状態: 進行中（辞書・呼び出し側の移行を実装済み。確認とプッシュ待ち）
+- 状態: 完了（実装・ブランチ反映済み。ローカル検証は依頼者側）
 - 開始日: 2026-12-05
 - やったこと:
   - 最新の main（8f66435095e62d63a6f326ed884d8d161433dc6e）を起点に console-i18n を作り直した。旧ブランチの実装は参照・継承しない
@@ -27,7 +27,10 @@
   - 日英 `usersConsole.ts` を追加し、`index.ts` に登録。`common.dialog.save/cancel/close` と `common.toolbar.autoRefresh/refresh` を追加
   - UsersConsole 本体・components と `ModalDialog.vue` の表示文言を `useI18n()` に移行
   - `UsersMessageMap.ts` を削除し、画面定義に `labelKey` を追加
+  - `ModalDialog.vue` の閉じるラベルも `common.dialog.close` に移行。保存・キャンセルも `common.dialog.*` に統一
+  - 旧 `usersMessages` / `dialogMessages` の参照が対象ファイルに残っていないことを確認
+  - 日英辞書の構造と名前付きプレースホルダが一致することを確認（既存の `index.test.ts` が対象辞書を含む `messages` を検査）
 - 決めたこと:
   - 依頼書の構造と対象範囲を優先し、分割3/4の対象には触れない
-- 残っていること: 参照・置換漏れの確認、日英キー一致確認、テスト実行可否の確認、最終コミット・プッシュ
+- 残っていること: `npm test` / `npm run tsc` の実行（GitHub連携上では実行できないため、依頼者側で確認）
 - 詰まっている点: なし
