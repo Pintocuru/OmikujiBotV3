@@ -4,6 +4,11 @@ import { TeamCountType, TeamFilter, TeamTotal, UserSortKey, UserSortDirection } 
 import { TEAM_COLOR_ORDER, TeamScoresType, UserListItemType } from '@/types/api'
 import { DaisyUIColorType } from '@/types/core'
 
+/** 得点の入力欄の文字を、得点にする。数にできない (空欄・文字・無限大) ときは null */
+export function parseScoreInput(value: string): number | null {
+  return value.trim() !== '' && Number.isFinite(Number(value)) ? Number(value) : null
+}
+
 const byName = (a: UserListItemType, b: UserListItemType) => a.userName.localeCompare(b.userName, 'ja')
 
 /**
