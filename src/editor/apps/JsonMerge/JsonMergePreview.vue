@@ -34,7 +34,7 @@
           </div>
           <p v-if="item.error" class="text-error text-xs mt-1 wrap-break-word">{{ item.error }}</p>
           <p v-else class="text-xs text-base-content/70 mt-1">
-            {{ `${item.eventCount} 件 / ${item.assetCount} 件` }}
+            {{ `events ${item.eventCount} 件 / assets ${item.assetCount} 件` }}
             <template v-if="hasRemaps(items[item.index])">
               /
               {{
@@ -50,7 +50,7 @@
           </div>
           <p class="text-xs text-base-content/70 mt-1">
             {{
-              `${state.preview.value.report.main.eventCount} 件 / ${state.preview.value.report.main.assetCount} 件`
+              `events ${state.preview.value.report.main.eventCount} 件 / assets ${state.preview.value.report.main.assetCount} 件`
             }}
           </p>
         </li>
