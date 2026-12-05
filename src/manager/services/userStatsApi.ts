@@ -25,9 +25,9 @@ import { BaseApiClient } from './baseApiClient'
 
 /**
  * ブラウザから OBS の表示を変更するための、ユーザー統計の操作 API
- * - 手動操作: updateUserStats / resetUserStats
- * - Generator: loadUserStats の差分取得と grantUserAwards による称号・バッジ付与
- * - score の addScore と Patch の置換操作は LiveConsole 専用。Generator は grantUserAwards のみ使用する
+ * - LiveConsole の手動操作: updateUserStats / resetUserStats など
+ * - Generator: loadUserStats の差分取得と、エンジン／スクリプト層からの updateUserStats (称号は set.title、バッジは addBadges)
+ * - resetUserStats は LiveConsole の手動操作専用 (development/conventions/obs-server-access.md)
  */
 class UserStatsApiService extends BaseApiClient {
   /**
@@ -88,7 +88,8 @@ class UserStatsApiService extends BaseApiClient {
 
   /**
    * ユーザー統計を更新 (1回で最大200ユーザー)
-   * LiveConsole の手動操作だけから呼ぶ (UI・ゲーム・Generator からは呼ばない)
+   * LiveConsole の手動操作と、Generator のエンジン／スクリプト層から呼ぶ (UI・表示専任の層からは呼ばない)。
+   * Generator から呼ぶ場合は、サーバー不在・通信失敗の例外を呼び出し側で捕捉し、表示・処理を止めない
    */
   async updateUserStats(updates: UserStatsUpdateType[]): Promise<UserStatsUpdateResponseType> {
     const response = await this.post(API_ACTION.updateUserStats.action, { updates })
@@ -105,24 +106,6 @@ class UserStatsApiService extends BaseApiClient {
     this.validateResponse(response, 'チームの得点の更新に失敗しました')
 
     return TeamScoresUpdateResponseSchema.parse(response.data)
-  }
-
-  /**
-   * Generator のエンジン／スクリプトから称号・バッジを付与する。
-   * score や badges の置換は受け付けず、バッジはサーバー側で和集合にする。
-   */
-  async grantUserAwards(
-    updates: Array<{ userId: string; title?: string; badges?: Array<{ url: string; label: string }> }>
-  ): Promise<UserStatsUpdateResponseType> {
-    const response = await this.post(API_ACTION.updateUserStats.action, {
-      updates: updates.map(({ userId, title, badges }) => ({
-        userId,
-        ...(title !== undefined ? { set: { title } } : {}),
-        ...(badges?.length ? { addBadges: badges } : {}),
-      })),
-    })
-    this.validateResponse(response, '称号・バッジの付与に失敗しました')
-    return UserStatsUpdateResponseSchema.parse(response.data)
   }
 
   /** 記録を保存し、成功した場合に得点だけをリセットする */

@@ -9,41 +9,39 @@ import { z } from 'zod'
 import { UserStatsControlFieldsType, UserStatsRecord, UserStatsRecordSchema } from './UserStatsRecordSchema'
 
 /**
- * 外部 (ブラウザ) から変更できるフィールド
+ * 更新用 (set) で置き換えられるフィールド
  * Generator 独自のフィールドのみ。コメント由来の値 (tc / no / giftPrice など) は含めない。
+ * score と badges は置換できない (score は addScore、badges は addBadges / removeBadges で更新する)。
+ * 保存形式には残る (UserStatsControlSchema)。
  * ※ zod 4 は .pick().partial() だと default が効いて未指定が上書きされるため、明示的に定義している。
  */
 export const UserStatsPatchSchema = z.object({
   order: z.number().optional(), // 席順。0 は席順なし (設定を外すときに送る)
   pinned: z.boolean().optional(), // ピン留め。false で外す
   team: z.enum(daisyUIColor).nullable().optional(),
-  score: z.number().optional(),
   tags: z.array(z.string()).optional(),
   title: z.string().optional(), // 称号 (二つ名)。set で置き換える。未設定は空文字
-  badges: z.array(CommentBadgeSchema).optional(), // アプリ付与バッジ。配列ごと置き換え (set)
 })
 export type UserStatsPatch = z.infer<typeof UserStatsPatchSchema>
 
 // UserStatsRecord の対応フィールドと型がずれたら、ここでコンパイルエラーになる
 type Assert<T extends true> = T
 export type _PatchMatchesRecord = Assert<UserStatsPatch extends Partial<UserStatsRecord> ? true : false>
-// 操作結果の部品スキーマ (UserStatsControlFields) と Patch の対応も、ここで検査する
+// 操作結果の部品スキーマ (UserStatsControlFields) のうち、置換できるもの (score / badges 以外) と Patch が一致することを検査する
+type PatchFields = Omit<UserStatsControlFieldsType, 'score' | 'badges'>
 export type _PatchMatchesControlFields = Assert<
-  UserStatsPatch extends Partial<UserStatsControlFieldsType>
-    ? Partial<UserStatsControlFieldsType> extends UserStatsPatch
-      ? true
-      : false
-    : false
+  UserStatsPatch extends Partial<PatchFields> ? (Partial<PatchFields> extends UserStatsPatch ? true : false) : false
 >
 
 /**
  * 1ユーザーぶんの更新
- * - set: 指定したフィールドを上書き (tags / badges は配列ごと置き換え)
+ * - set: 指定したフィールドを上書き (tags は配列ごと置き換え。score / badges は含まれない)
  * - addScore: score に加算 (複数の操作元から同時に加点しても、取りこぼさない)
  * - removeBadges: badges から削除 (url + label が一致するもの)
  * - addBadges: badges に追加 (url + label の和集合)
  * 指定された操作は set → addScore → removeBadges → addBadges の順に適用する
- * (画面でバッジを編集するときは、置き換え (set) ではなく追加・削除の差分を送る。Generator が同時に付与したバッジを消さないため)
+ * (バッジは配列ごとの置き換えができない。追加・削除の差分だけを送るので、同時に付与されたバッジを消さない)
+ * (set に score / badges を入れても無視される。スキーマが取り除くので、置換としては適用されない)
  */
 export const UserStatsUpdateSchema = z
   .object({
@@ -112,9 +110,13 @@ export const UserStatsResetRequestSchema = z.object({ scope: UserStatsResetScope
 
 /**
  * サーバが保持する、ユーザーごとの操作結果 (永続化される。合成ビューの UserStatsRecord とは違い保存形式)
+ * 更新用の Patch に、score / badges と管理用の値を足した形
  * rev: 最後に変更されたときのリビジョン (差分取得に使う)
  */
 export const UserStatsControlSchema = UserStatsPatchSchema.extend({
+  // score / badges は更新用 (Patch) には含めないが、保存形式には持つ
+  score: z.number().optional(),
+  badges: z.array(CommentBadgeSchema).optional(), // アプリ付与バッジ
   rev: z.number(),
   updatedAt: z.number(),
   // 手動で追加したユーザー (コメントしない ROM 勢など)。コメント由来の記録がないため、名前もここで持つ

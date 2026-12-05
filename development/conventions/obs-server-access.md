@@ -16,7 +16,8 @@ OBS のブラウザソースで動く部分（Generator、`src/ui/`、`src/games
 
 ## ユーザー情報の書き込み（update-user-stats）
 
-- ユーザーの操作結果（得点・チーム・ピン留め・tags・称号・バッジなど）を変える `updateUserStats` は、LiveConsole の手動操作に加えて、Generator のエンジン／スクリプト層からも呼んでよい。用途の例: 称号の自動付与（`grantUserAwards`）、tags の自動登録。
+- ユーザーの操作結果（得点・チーム・ピン留め・tags・称号・バッジなど）を変える `updateUserStats` は、LiveConsole の手動操作に加えて、Generator のエンジン／スクリプト層からも呼んでよい。用途の例: 称号の自動付与（`set.title`）、バッジの自動付与（`addBadges`）、tags の自動登録。
+- 更新の入口は `update-user-stats` に一本化し、専用の付与 API は設けない。得点は符号付き `addScore` のみ、バッジは `addBadges` / `removeBadges` のみで、`set` で score / badges を置き換えることはできない。
 - 操作は冪等なものを基本とする。称号・tags は set（上書き）、バッジはサーバー側の url + label による和集合（add）で処理し、OBS リロード等の再送でも結果が変わらないようにする。数値の累計の正はサーバーが持つ。Generator は累計値を保持・送信せず、付与の意図だけを送る。
 - `addScore` だけは性質が違う: 二重加算を防ぐ仕組みがないため、OBS のリロードや再送で二重に加算されうる。このリスクは承知のうえで許容する（現時点で、Generator から得点を自動加算する使い方はない）。
 - サーバーがない場合は書き込みは失敗する。呼び出し口で例外を捕捉し、Generator の表示・処理を止めない。

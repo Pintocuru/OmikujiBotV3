@@ -1,7 +1,7 @@
 // src/console/control/UsersConsole/scripts/usersConsole.test.ts
 import { describe, expect, it } from 'vitest'
 import type { UserListItemType } from '@/types/api'
-import { buildTeamTotals, chunkUpdates, parseScoreInput, pickTeams, sortUsers } from './usersConsole'
+import { buildTeamTotals, chunkUpdates, parseScoreInput, pickTeams, scoreDelta, sortUsers } from './usersConsole'
 
 const user = (userId: string, team: UserListItemType['team'], score = 0): UserListItemType =>
   ({ userId, team, score }) as UserListItemType
@@ -19,6 +19,23 @@ describe('parseScoreInput', () => {
     ['Infinity', null],
   ])('入力 %j を %j に変換する', (value, expected) => {
     expect(parseScoreInput(value)).toBe(expected)
+  })
+})
+
+describe('scoreDelta', () => {
+  it.each([
+    [5, 12, 7],
+    [12, 5, -7],
+    [0, -3, -3],
+    [4, 4, 0],
+    [0.5, 1.5, 1],
+  ])('現在値 %j を目標値 %j にする差分は %j', (current, target, expected) => {
+    expect(scoreDelta(current, target)).toBe(expected)
+  })
+
+  it('有限でない差分は 0 (送らない)', () => {
+    expect(scoreDelta(0, Infinity)).toBe(0)
+    expect(scoreDelta(0, NaN)).toBe(0)
   })
 })
 
