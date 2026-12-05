@@ -13,7 +13,7 @@ import {
   UserStatsUpdateResponseSchema,
   UserStatsUpdateResponseType,
   UserStatsUpdateType,
-  UserStatsResetScopeType,
+  UserStatsResetTargetType,
   TeamScoreUpdateType,
   TeamScoresUpdateResponseSchema,
   TeamScoresUpdateResponseType,
@@ -116,10 +116,10 @@ class UserStatsApiService extends BaseApiClient {
   }
 
   /**
-   * 操作結果を指定範囲でリセットする (LiveConsole の手動操作専用)
+   * 操作結果の指定項目をリセットする (LiveConsole の手動操作専用)
    */
-  async resetUserStats(scope: UserStatsResetScopeType): Promise<void> {
-    const response = await this.post(API_ACTION.resetUserStats.action, { scope })
+  async resetUserStats(targets: UserStatsResetTargetType[]): Promise<void> {
+    const response = await this.post(API_ACTION.resetUserStats.action, { targets })
     this.validateResponse(response, 'ユーザー統計のリセットに失敗しました')
   }
 }

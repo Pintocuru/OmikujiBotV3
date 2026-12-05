@@ -1,6 +1,6 @@
 // src/console/control/UsersConsole/scripts/userReset.test.ts
 import { describe, expect, it } from 'vitest'
-import type { TeamScoresType, UserListItemType, UserStatsResetScopeType } from '@/types/api'
+import type { UserListItemType, UserStatsResetTargetType } from '@/types/api'
 import { applyUserStatsReset, type UserResetState } from './userReset'
 
 const createUser = (overrides: Partial<UserListItemType> = {}): UserListItemType => ({
@@ -29,11 +29,18 @@ const createState = (): UserResetState => ({
   teamScores: { error: 4 },
 })
 
-const scopes: UserStatsResetScopeType[] = ['score', 'management', 'awards', 'all']
+const targetSets: UserStatsResetTargetType[][] = [
+  ['score'],
+  ['teamScore'],
+  ['team'],
+  ['tags', 'title', 'badges'],
+  ['score', 'teamScore', 'team', 'tags', 'title', 'badges'],
+]
 
 describe('applyUserStatsReset', () => {
-  it('score: 全員の得点とチーム得点をリセットする', () => {
-    const result = applyUserStatsReset(createState(), 'score')
+  it('score: ユーザーの得点だけをリセットし、チーム自体の得点は残す', () => {
+    const state = createState()
+    const result = applyUserStatsReset(state, ['score'])
 
     expect(result.users.map(({ score }) => score)).toEqual([0, 0])
     expect(result.users[0]).toMatchObject({
@@ -44,52 +51,56 @@ describe('applyUserStatsReset', () => {
       title: '称号',
       badges: [{ url: 'badge.png', label: 'バッジ' }],
     })
+    expect(result.teamScores).toBe(state.teamScores)
+  })
+
+  it('teamScore: チーム自体の得点だけをリセットする', () => {
+    const result = applyUserStatsReset(createState(), ['teamScore'])
+
+    expect(result.users[0]).toMatchObject({ score: 42, team: 'primary' })
     expect(result.teamScores).toEqual({})
   })
 
-  it('management: 管理項目だけをリセットし、チーム得点は同じ参照を返す', () => {
+  it('team: チーム所属だけをリセットし、並び順・ピン・タグは残す', () => {
     const state = createState()
-    const result = applyUserStatsReset(state, 'management')
+    const result = applyUserStatsReset(state, ['team'])
 
     expect(result.users).toHaveLength(2)
     expect(result.users[0]).toMatchObject({
       score: 42,
       team: null,
-      order: null,
-      pinned: false,
-      tags: {},
+      order: 2,
+      pinned: true,
+      tags: { role: '参加者' },
       title: '称号',
       badges: [{ url: 'badge.png', label: 'バッジ' }],
     })
     expect(result.teamScores).toBe(state.teamScores)
   })
 
-  it('awards: 二つ名とバッジだけをリセットし、チーム得点は同じ参照を返す', () => {
-    const state = createState()
-    const result = applyUserStatsReset(state, 'awards')
+  it('複数項目をまとめてリセットできる', () => {
+    const result = applyUserStatsReset(createState(), ['tags', 'title', 'badges'])
 
-    expect(result.users).toHaveLength(2)
     expect(result.users[0]).toMatchObject({
       score: 42,
       team: 'primary',
       order: 2,
       pinned: true,
-      tags: { role: '参加者' },
+      tags: {},
       title: '',
       badges: [],
     })
-    expect(result.teamScores).toBe(state.teamScores)
   })
 
-  it('all: 手動ユーザーを除き、残ったユーザーの操作項目とチーム得点をリセットする', () => {
-    const result = applyUserStatsReset(createState(), 'all')
+  it('全項目を選んでも手動ユーザー・並び順・ピンは残る', () => {
+    const result = applyUserStatsReset(createState(), ['score', 'teamScore', 'team', 'tags', 'title', 'badges'])
 
-    expect(result.users).toHaveLength(1)
+    expect(result.users).toHaveLength(2)
     expect(result.users[0]).toMatchObject({
       score: 0,
       team: null,
-      order: null,
-      pinned: false,
+      order: 2,
+      pinned: true,
       tags: {},
       title: '',
       badges: [],
@@ -97,29 +108,34 @@ describe('applyUserStatsReset', () => {
     expect(result.teamScores).toEqual({})
   })
 
-  it.each(scopes)('%s: 表示情報とプラットフォーム由来情報は変更しない', (scope) => {
-    const state = createState()
-    const result = applyUserStatsReset(state, scope)
-    const user = result.users.find(({ userId }) => userId === 'user-1')
+  it.each(targetSets.map((targets) => ({ targets })))(
+    '$targets: 表示情報とプラットフォーム由来情報は変更しない',
+    ({ targets }) => {
+      const result = applyUserStatsReset(createState(), targets)
+      const user = result.users.find(({ userId }) => userId === 'user-1')
 
-    expect(user).toMatchObject({
-      userName: 'ユーザー',
-      profileImage: 'profile.png',
-      commentCount: 12,
-      streamCommentCount: 3,
-      giftPrice: 500,
-      lastCommentAt: 123456,
-      platformBadges: [{ url: 'platform.png', label: 'プラットフォーム' }],
-      platformAccessLevel: 'basic',
-    })
-  })
+      expect(user).toMatchObject({
+        userName: 'ユーザー',
+        profileImage: 'profile.png',
+        commentCount: 12,
+        streamCommentCount: 3,
+        giftPrice: 500,
+        lastCommentAt: 123456,
+        platformBadges: [{ url: 'platform.png', label: 'プラットフォーム' }],
+        platformAccessLevel: 'basic',
+      })
+    }
+  )
 
-  it.each(scopes)('%s: 入力のユーザー・配列・チーム得点を書き換えない', (scope) => {
-    const state = createState()
-    const before = structuredClone(state)
+  it.each(targetSets.map((targets) => ({ targets })))(
+    '$targets: 入力のユーザー・配列・チーム得点を書き換えない',
+    ({ targets }) => {
+      const state = createState()
+      const before = structuredClone(state)
 
-    applyUserStatsReset(state, scope)
+      applyUserStatsReset(state, targets)
 
-    expect(state).toEqual(before)
-  })
+      expect(state).toEqual(before)
+    }
+  )
 })

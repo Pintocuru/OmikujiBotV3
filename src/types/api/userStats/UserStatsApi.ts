@@ -131,11 +131,22 @@ export const TeamScoresUpdateResponseSchema = z.object({
 })
 export type TeamScoresUpdateResponseType = z.infer<typeof TeamScoresUpdateResponseSchema>
 
-/** 操作結果のリセット範囲 (score / all はチーム得点も 0 に戻す) */
-export const UserStatsResetScopeSchema = z.enum(['score', 'management', 'awards', 'all'])
-export type UserStatsResetScopeType = z.infer<typeof UserStatsResetScopeSchema>
+/**
+ * 操作結果のリセット対象
+ * - score: ユーザーの得点 / teamScore: チーム自体の得点 / team: チーム所属
+ * - tags: タグ / title: 二つ名 / badges: アプリ付与バッジ
+ * 並び順 (order) とピン留め (pinned) はリセット対象に含めない
+ */
+export const UserStatsResetTargetSchema = z.enum(['score', 'teamScore', 'team', 'tags', 'title', 'badges'])
+export type UserStatsResetTargetType = z.infer<typeof UserStatsResetTargetSchema>
 
-export const UserStatsResetRequestSchema = z.object({ scope: UserStatsResetScopeSchema })
+export const UserStatsResetRequestSchema = z.object({
+  targets: z
+    .array(UserStatsResetTargetSchema)
+    .min(1)
+    .max(UserStatsResetTargetSchema.options.length)
+    .refine((targets) => new Set(targets).size === targets.length, 'targets に同じ項目を複数指定できません'),
+})
 
 /**
  * サーバが保持する、ユーザーごとの操作結果 (永続化される。合成ビューの UserStatsRecord とは違い保存形式)

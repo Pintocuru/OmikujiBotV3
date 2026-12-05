@@ -189,8 +189,8 @@ export async function updateTeamScores(body: unknown): Promise<ApiResult> {
 }
 
 /**
- * 操作結果を全件リセット
- * 以後、古い since を持つ受け取り側には、必ず全件 (isFull) が返る
+ * 操作結果の指定項目を全ユーザー分リセット
+ * baseRevision は進めない。各ユーザーの rev を進めることで通常の差分として全対象を配信する
  */
 export async function resetUserStats(body: unknown): Promise<ApiResult> {
   const parsed = parseWith(UserStatsResetRequestSchema, body)
@@ -200,25 +200,22 @@ export async function resetUserStats(body: unknown): Promise<ApiResult> {
     guard<unknown>('Reset user stats', 'Failed to reset user stats', async () => {
       const state = await getState()
       const revision = state.revision + 1
+      const { targets } = parsed.data
+      const hasUserTargets = targets.some((target) => target !== 'teamScore')
 
-      if (parsed.data.scope === 'all') {
-        await commit({ revision, baseRevision: revision, users: new Map(), teamScores: {} })
-        console.info('🧹 Reset all user stats')
-        return ok({ revision, scope: parsed.data.scope, updated: state.users.size })
+      // チーム自体の得点だけなら、ユーザーごとの操作結果には触れない
+      const users = hasUserTargets ? new Map(state.users) : state.users
+      if (hasUserTargets) {
+        const now = Date.now()
+        for (const [userId, control] of users) {
+          users.set(userId, resetUserStatsControl(control, targets, revision, now))
+        }
       }
 
-      const now = Date.now()
-      const users = new Map(state.users)
-      for (const [userId, control] of users) {
-        users.set(userId, resetUserStatsControl(control, parsed.data.scope, revision, now))
-      }
-
-      // 部分リセットでは baseRevision を進めない。各ユーザーの rev を進めることで通常の差分として全対象を配信する。
-      // 得点のリセットでは、チーム自体の得点も 0 に戻す
-      const teamScores = parsed.data.scope === 'score' ? {} : state.teamScores
+      const teamScores = targets.includes('teamScore') ? {} : state.teamScores
       await commit({ ...state, revision, users, teamScores })
-      console.info(`🧹 Reset user stats scope: ${parsed.data.scope}`)
-      return ok({ revision, scope: parsed.data.scope, updated: users.size })
+      console.info(`🧹 Reset user stats targets: ${targets.join(', ')}`)
+      return ok({ revision, targets, updated: hasUserTargets ? users.size : 0 })
     })
   )
 }
@@ -251,7 +248,7 @@ export async function saveScoreRecord(body: unknown): Promise<ApiResult> {
         const now = Date.now()
         const resetUsers = new Map<string, UserStatsControlType>()
         for (const [userId, control] of state.users) {
-          resetUsers.set(userId, resetUserStatsControl(control, 'score', revision, now))
+          resetUsers.set(userId, resetUserStatsControl(control, ['score'], revision, now))
         }
         await commit({ ...state, revision, users: resetUsers, teamScores: {} })
       } catch (error) {
