@@ -8,7 +8,7 @@
 
 ## やること
 
-- `UserStatsControlFieldsSchema` の tags を `{ key: string, value: string }[]` に変更する。key は利用者側が自由に決める文字列。同じ key に複数の値を持てる。同じ key + value の重複は持たない（検証・正規化は分割2のサーバー側操作と合わせて担保する。本分割では型と素通しの配線まで）。
+- `UserStatsControlFieldsSchema` の tags を `Record<string,string>` に変更する。key は利用者側が自由に決める文字列。同じ key に複数の値を持てる。同じ key + value の重複は持たない（検証・正規化は分割2のサーバー側操作と合わせて担保する。本分割では型と素通しの配線まで）。
 - 影響範囲の型をすべて追随させる：
   - `UserStatsPatchSchema`（set の tags）
   - `UserStatsControlSchema`／永続化（`data/userStats.json` の読み込み。既存ファイルに `string[]` 形式が残っている場合は、読めない要素として落とすか空として扱い、ファイル全体を壊さない）
