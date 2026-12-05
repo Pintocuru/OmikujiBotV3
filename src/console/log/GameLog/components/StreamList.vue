@@ -37,7 +37,7 @@
   import { X } from '@lucide/vue'
 
   const { t } = useI18n()
-  const props = defineProps<{
+  defineProps<{
     streams: GameStateListItemType[]
     selectedStreamId: string | null
   }>()
