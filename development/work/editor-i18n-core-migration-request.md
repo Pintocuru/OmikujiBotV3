@@ -29,7 +29,7 @@
 
 ## 対象外
 
-- console の i18n。`src/i18n/console/`、`src/i18n/consoleI18n.ts` は読むだけとし、変更しない。共有化のために console 側を書き換えない。
+- console の i18n。`src/i18n/console/`、`src/i18n/consoleI18n.ts` は読むだけとし、変更しない。共有化のために console 側を書き換えない
 - Product の変更。
 - 韓国語・中文・タイ語の翻訳追加、新しい対応ロケールの追加。
 - 日本語キーの改名、名前空間の整理、日本語文言の修正。
