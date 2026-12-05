@@ -135,7 +135,6 @@
 
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
-  const { t } = useI18n()
   import type { UserListItemType } from '@/types/api'
   import type { DaisyUIColorType } from '@/types/core'
   import type { UserAccessLevelType } from '@/types/OmikenComment'
@@ -144,6 +143,8 @@
   import { parseScoreInput, TEAM_STYLE } from '../scripts/usersConsole'
   import { userTagEntries } from '../scripts/userTags'
   import { Hand, Pencil, X } from '@lucide/vue'
+
+  const { t } = useI18n()
 
   const props = defineProps<{
     user: UserListItemType

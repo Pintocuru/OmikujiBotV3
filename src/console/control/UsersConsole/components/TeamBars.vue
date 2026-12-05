@@ -63,13 +63,14 @@
 </template>
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
-  const { t } = useI18n()
   import { computed } from 'vue'
   import { Flag, Pencil } from '@lucide/vue'
   import { formatNumber } from '@/console/common/scripts/formatters'
   import type { TeamFilter, TeamTotal } from '@/console/types'
   import type { DaisyUIColorType } from '@/types/core'
   import { TEAM_STYLE } from '../scripts/usersConsole'
+  const { t } = useI18n()
+
   const props = defineProps<{
     totals: TeamTotal[]
     teamLabel: (team: DaisyUIColorType) => string

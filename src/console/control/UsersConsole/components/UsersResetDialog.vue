@@ -32,11 +32,12 @@
 
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
-  const { t } = useI18n()
   import { ref } from 'vue'
   import { dialog } from '@/common/Dialog/dialogState'
   import ModalDialog from '@/console/common/components/ModalDialog.vue'
   import { UserStatsResetTargetSchema, type UserStatsResetTargetType } from '@/types/api'
+
+  const { t } = useI18n()
 
   const emit = defineEmits<{ reset: [targets: UserStatsResetTargetType[]] }>()
 

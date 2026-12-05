@@ -72,7 +72,6 @@
 
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
-  const { t } = useI18n()
   import { computed, nextTick, ref, watch } from 'vue'
   import type { UserListItemType } from '@/types/api'
   import type { TeamFilter, UserSortDirection, UserSortKey } from '@/console/types'
@@ -90,6 +89,8 @@
   import UsersActions from './components/UsersActions.vue'
   import UserTable from './components/UserTable.vue'
   import UsersToolbar from './components/UsersToolbar.vue'
+
+  const { t } = useI18n()
 
   const {
     users,

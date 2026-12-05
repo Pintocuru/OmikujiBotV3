@@ -17,13 +17,14 @@
 
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
-  const { t } = useI18n()
   import { ref } from 'vue'
 
   withDefaults(defineProps<{ title: string; size?: 'sm' | 'lg'; busy?: boolean }>(), {
     size: 'lg',
     busy: false,
   })
+
+  const { t } = useI18n()
 
   const emit = defineEmits<{ close: [] }>()
   const sizeClass = {

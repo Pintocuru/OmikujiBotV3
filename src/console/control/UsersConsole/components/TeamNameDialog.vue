@@ -51,7 +51,6 @@
 
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
-  const { t } = useI18n()
   import { computed, ref } from 'vue'
   import { Flag } from '@lucide/vue'
   import type { TeamCountType } from '@/console/types'
@@ -61,6 +60,8 @@
   import { onEnter } from '@/console/common/scripts/imeEnter'
   import { pickTeams, TEAM_STYLE } from '../scripts/usersConsole'
   import { NO_TEAM_MARK } from '../scripts/usersConsoleConstants'
+
+  const { t } = useI18n()
 
   const props = defineProps<{ teamLabel: (team: DaisyUIColorType) => string; teamCount: TeamCountType }>()
   const draftTeamCount = ref<TeamCountType>(props.teamCount)
