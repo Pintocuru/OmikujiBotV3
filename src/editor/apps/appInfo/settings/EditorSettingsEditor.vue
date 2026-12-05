@@ -57,7 +57,7 @@
   import { computed } from 'vue'
   import { storeToRefs } from 'pinia'
   import { useI18n } from 'vue-i18n'
-  import { locales, type LocaleType } from '@/types/OmikujiData'
+  import { localeLabels, locales, type LocaleType } from '@/types/OmikujiData'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
   import SettingItem from '@/editor/parts/SettingItem.vue'
   import SubSectionHeader from '@/editor/parts/SubSectionHeader.vue'
@@ -70,12 +70,6 @@
   const { updateSettingsSection: update, resetSettingsField: reset } = omikujiStore
 
   const settings = computed(() => data.value.settings)
-
-  // 言語の表示名(各言語の自称で表記)
-  const localeLabels: Record<LocaleType, string> = {
-    ja: '日本語',
-    en: 'English',
-  }
 
   const setRandomTheme = () => {
     if (!themes.length) return
