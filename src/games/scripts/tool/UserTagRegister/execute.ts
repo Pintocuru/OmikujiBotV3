@@ -30,9 +30,7 @@ export class ExecuteScript implements ScriptClass {
     }
 
     try {
-      await userStatsApi.updateUserStats([
-        { userId: omiken.userId, setTag: { key, value: tagValue } },
-      ])
+      await userStatsApi.updateUserStats([{ userId: omiken.userId, setTag: { key, value: tagValue } }])
     } catch {
       // サーバー不在・通信失敗で Generator の処理を止めない
     }

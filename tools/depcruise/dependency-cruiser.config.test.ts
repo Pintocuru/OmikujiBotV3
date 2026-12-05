@@ -1,3 +1,4 @@
+// tools/depcruise/dependency-cruiser.config.test.ts
 import { describe, expect, it } from 'vitest'
 import config from './dependency-cruiser.config'
 

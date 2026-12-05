@@ -107,7 +107,9 @@ describe('userStatsHandler: ユーザー情報の更新経路 (addScore / set / 
 
     it('同じ key に異なる value を続けて送ると、後の value に置き換わる', async () => {
       await handler.updateUserStats({ updates: [{ userId: 'u1', setTag: { key: 'pref', value: '東京' } }] })
-      const result = await handler.updateUserStats({ updates: [{ userId: 'u1', setTag: { key: 'pref', value: '大阪' } }] })
+      const result = await handler.updateUserStats({
+        updates: [{ userId: 'u1', setTag: { key: 'pref', value: '大阪' } }],
+      })
 
       expect(result.code).toBe(HTTP.OK)
       expect(tagsOf('u1')).toEqual({ pref: '大阪' })
@@ -140,7 +142,9 @@ describe('userStatsHandler: ユーザー情報の更新経路 (addScore / set / 
     })
 
     it('tags が未設定のユーザーにも、setTag だけで登録できる', async () => {
-      const result = await handler.updateUserStats({ updates: [{ userId: 'new', setTag: { key: 'pref', value: '東京' } }] })
+      const result = await handler.updateUserStats({
+        updates: [{ userId: 'new', setTag: { key: 'pref', value: '東京' } }],
+      })
 
       expect(result.code).toBe(HTTP.OK)
       expect(tagsOf('new')).toEqual({ pref: '東京' })

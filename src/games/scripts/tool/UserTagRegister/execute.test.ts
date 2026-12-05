@@ -16,8 +16,7 @@ vi.mock('@/sdk/http/httpAvailability', () => ({
 import { ExecuteScript } from './execute'
 import type { OmikenCommentType } from '@/types/OmikenComment'
 
-const comment = (text: string): OmikenCommentType =>
-  ({ userId: 'user-1', comment: text }) as OmikenCommentType
+const comment = (text: string): OmikenCommentType => ({ userId: 'user-1', comment: text }) as OmikenCommentType
 
 describe('UserTagRegister', () => {
   const script = new ExecuteScript()
