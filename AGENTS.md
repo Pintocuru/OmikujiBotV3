@@ -101,3 +101,24 @@
 
 ### 詰まっている点
 - なし
+
+
+## ユーザー汎用タグ 分割4: 汎用タグ登録 gameScript（ブランチ: user-tags）
+
+- 状態: 着手
+- 開始日: 2026-12-05
+- 方針メモ: development/work/user-tags-register-script.md（受け入れ条件の正）
+
+### やったこと
+- `user-tags` ブランチを確認し、分割2（サーバー側 setTag 操作）と分割3（gameScript execute.ts から userStatsApi を許可する依存チェック）が先行コミットとして含まれることを確認した。
+- 総覧・本分割の方針メモ、CommentBot、GameScript の meta / params / execute 構造、userStatsApi、HTTP 利用不可処理を確認した。
+
+### 決めたこと
+- なし（実装調査中）
+
+### 残っていること
+- 汎用タグ登録スクリプト、登録定義、テストの追加。
+- AGENTS.md の完了記録とブランチへのプッシュ。
+
+### 詰まっている点
+- なし
