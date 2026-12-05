@@ -6,6 +6,7 @@ export const scoreRecordsView = defineConsoleView({
   loader: () => import('./ScoreRecords.vue'),
   meta: {
     label: '得点・チームの記録',
+    labelKey: 'scoreRecords.label',
     icon: 'Trophy',
     category: 'log',
     launch: 'embedded',

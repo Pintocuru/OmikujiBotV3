@@ -10,5 +10,6 @@ export const common = {
     deleteTitle: 'Delete this?',
     deleteText: 'This action cannot be undone.',
   },
-  toolbar: { autoRefresh: 'Auto-refresh', refresh: 'Refresh' },
+  toolbar: { autoRefresh: 'Auto-refresh', refresh: 'Refresh', error: 'Error', updatedAt: 'Updated {time}' },
+  scoreRecordFields: { titleLabel: 'Title', titlePlaceholder: 'You can save without a title', descriptionLabel: 'Description', descriptionPlaceholder: 'Optional notes about this record', recentTitles: 'Recent titles' },
 }

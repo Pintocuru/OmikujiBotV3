@@ -3,8 +3,8 @@
 <template>
   <dialog ref="dialogRef" class="modal" @close="emit('closed')">
     <div class="modal-box max-w-lg">
-      <h3 class="text-lg font-bold">{{ scoreRecordsMessages.editDialog.title(record?.number ?? 0) }}</h3>
-      <p class="py-2 text-sm opacity-70">{{ scoreRecordsMessages.editDialog.description }}</p>
+      <h3 class="text-lg font-bold">{{ t('scoreRecords.editDialog.title', { number: record?.number ?? 0 }) }}</h3>
+      <p class="py-2 text-sm opacity-70">{{ t('scoreRecords.editDialog.description') }}</p>
       <div v-if="error" class="alert alert-error my-2 py-2 text-sm">{{ error }}</div>
 
       <ScoreRecordFields
@@ -17,23 +17,25 @@
 
       <div class="modal-action">
         <button class="btn btn-ghost btn-sm" :disabled="saving" @click="close">
-          {{ scoreRecordsMessages.editDialog.cancel }}
+          {{ t('common.dialog.cancel') }}
         </button>
         <button class="btn btn-primary btn-sm" :disabled="saving" @click="save">
           <span v-if="saving" class="loading loading-spinner loading-xs" />
-          {{ scoreRecordsMessages.editDialog.save }}
+          {{ t('common.dialog.save') }}
         </button>
       </div>
     </div>
-    <form method="dialog" class="modal-backdrop"><button :disabled="saving">close</button></form>
+    <form method="dialog" class="modal-backdrop"><button :disabled="saving">{{ t('common.dialog.close') }}</button></form>
   </dialog>
 </template>
 
 <script setup lang="ts">
+  import { useI18n } from 'vue-i18n'
   import { nextTick, ref } from 'vue'
   import ScoreRecordFields from '@/console/common/components/ScoreRecordFields.vue'
   import type { ScoreRecordType } from '@/types/api'
-  import { scoreRecordsMessages } from '../maps/ScoreRecordsMessageMap'
+
+  const { t } = useI18n()
 
   defineProps<{ saving: boolean; error: string }>()
   const emit = defineEmits<{

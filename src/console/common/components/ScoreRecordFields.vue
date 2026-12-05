@@ -3,14 +3,14 @@
 <template>
   <div class="flex flex-col gap-3">
     <label class="form-control w-full gap-1">
-      <span class="label-text">{{ scoreRecordFieldsMessages.titleLabel }}</span>
+      <span class="label-text">{{ t('common.scoreRecordFields.titleLabel') }}</span>
       <input
         ref="titleInput"
         v-model="title"
         type="text"
         class="input input-bordered input-sm w-full"
         :maxlength="SCORE_RECORD_TITLE_MAX"
-        :placeholder="scoreRecordFieldsMessages.titlePlaceholder"
+        :placeholder="t('common.scoreRecordFields.titlePlaceholder')"
         :list="suggestions.length > 0 ? listId : undefined"
         :disabled="disabled"
         @keydown.enter="onEnter($event, () => emit('submit'))"
@@ -22,13 +22,13 @@
     </label>
 
     <label class="form-control w-full gap-1">
-      <span class="label-text">{{ scoreRecordFieldsMessages.descriptionLabel }}</span>
+      <span class="label-text">{{ t('common.scoreRecordFields.descriptionLabel') }}</span>
       <textarea
         v-model="description"
         class="textarea textarea-bordered w-full"
         rows="4"
         :maxlength="SCORE_RECORD_DESCRIPTION_MAX"
-        :placeholder="scoreRecordFieldsMessages.descriptionPlaceholder"
+        :placeholder="t('common.scoreRecordFields.descriptionPlaceholder')"
         :disabled="disabled"
       />
     </label>
@@ -36,10 +36,12 @@
 </template>
 
 <script setup lang="ts">
+  import { useI18n } from 'vue-i18n'
   import { ref, useId } from 'vue'
   import { SCORE_RECORD_DESCRIPTION_MAX, SCORE_RECORD_TITLE_MAX } from '@/types/api'
-  import { scoreRecordFieldsMessages } from '../maps/ScoreRecordFieldsMessageMap'
   import { onEnter } from '../scripts/imeEnter'
+
+  const { t } = useI18n()
 
   withDefaults(defineProps<{ disabled?: boolean; suggestions?: readonly string[] }>(), {
     disabled: false,

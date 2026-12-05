@@ -6,32 +6,32 @@
     </aside>
 
     <section class="flex min-w-0 flex-col gap-3">
-      <p v-if="status === 'loading'" class="py-8 text-center opacity-60">{{ scoreRecordsMessages.body.loading }}</p>
+      <p v-if="status === 'loading'" class="py-8 text-center opacity-60">{{ t('scoreRecords.body.loading') }}</p>
       <p v-else-if="records.length === 0" class="py-8 text-center opacity-60">
-        {{ scoreRecordsMessages.body.noRecords }}
+        {{ t('scoreRecords.body.noRecords') }}
       </p>
       <p v-else-if="!selectedRecord" class="py-8 text-center opacity-60">
-        {{ scoreRecordsMessages.body.selectRecord }}
+        {{ t('scoreRecords.body.selectRecord') }}
       </p>
       <template v-else>
         <header class="flex flex-col gap-1">
           <div class="flex items-start justify-between gap-2">
             <h2 class="text-lg font-bold">
-              {{ scoreRecordsMessages.record.heading(selectedRecord.number, selectedRecord.title) }}
+              {{ t('scoreRecords.record.heading', { number: selectedRecord.number, title: selectedRecord.title || t('scoreRecords.record.untitled') }) }}
             </h2>
             <!-- 記録の修正 (タイトル・概要) / 削除 -->
             <div class="flex shrink-0 gap-1">
               <button
                 class="btn btn-ghost btn-xs gap-1"
-                :title="scoreRecordsMessages.record.editTitle"
+                :title="t('scoreRecords.record.editTitle')"
                 @click="emit('edit', selectedRecord)"
               >
                 <Pencil class="h-3 w-3" />
-                {{ scoreRecordsMessages.record.edit }}
+                {{ t('scoreRecords.record.edit') }}
               </button>
               <button class="btn btn-ghost btn-xs gap-1 text-error" @click="emit('remove', selectedRecord)">
                 <Trash2 class="h-3 w-3" />
-                {{ scoreRecordsMessages.record.remove }}
+                {{ t('scoreRecords.record.remove') }}
               </button>
             </div>
           </div>
@@ -40,7 +40,7 @@
         </header>
 
         <section class="flex flex-col gap-2">
-          <h3 class="font-semibold">{{ scoreRecordsMessages.body.teamTotals }}</h3>
+          <h3 class="font-semibold">{{ t('scoreRecords.body.teamTotals') }}</h3>
           <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
             <div
               v-for="team in teamTotals"
@@ -49,33 +49,33 @@
             >
               <span class="min-w-0 truncate">{{ team.name }}</span>
               <span class="flex shrink-0 flex-col items-end leading-tight">
-                <strong class="font-mono">{{ scoreRecordsMessages.body.points(formatNumber(team.score)) }}</strong>
+                <strong class="font-mono">{{ t('scoreRecords.body.points', { score: formatNumber(team.score) }) }}</strong>
                 <span v-if="team.teamScore !== 0" class="text-xs opacity-60">
                   {{
-                    scoreRecordsMessages.body.breakdown(formatNumber(team.memberScore), formatNumber(team.teamScore))
+                    t('scoreRecords.body.breakdown', { member: formatNumber(team.memberScore), team: formatNumber(team.teamScore) })
                   }}
                 </span>
               </span>
             </div>
           </div>
           <p v-if="unassignedScore !== null" class="text-sm opacity-70">
-            {{ scoreRecordsMessages.body.unassigned(formatNumber(unassignedScore)) }}
+            {{ t('scoreRecords.body.unassigned', { score: formatNumber(unassignedScore) }) }}
           </p>
         </section>
 
         <section class="flex flex-col gap-2">
-          <h3 class="font-semibold">{{ scoreRecordsMessages.body.usersTitle(selectedRecord.users.length) }}</h3>
-          <p class="text-xs opacity-60">{{ scoreRecordsMessages.body.usersNote }}</p>
+          <h3 class="font-semibold">{{ t('scoreRecords.body.usersTitle', selectedRecord.users.length, { count: selectedRecord.users.length }) }}</h3>
+          <p class="text-xs opacity-60">{{ t('scoreRecords.body.usersNote') }}</p>
           <p v-if="selectedRecord.users.length === 0" class="py-2 text-sm opacity-60">
-            {{ scoreRecordsMessages.body.noUsers }}
+            {{ t('scoreRecords.body.noUsers') }}
           </p>
           <div v-else class="overflow-x-auto">
             <table class="table table-zebra table-sm">
               <thead>
                 <tr>
-                  <th>{{ scoreRecordsMessages.body.columnUser }}</th>
-                  <th>{{ scoreRecordsMessages.body.columnTeam }}</th>
-                  <th class="text-right">{{ scoreRecordsMessages.body.columnScore }}</th>
+                  <th>{{ t('scoreRecords.body.columnUser') }}</th>
+                  <th>{{ t('scoreRecords.body.columnTeam') }}</th>
+                  <th class="text-right">{{ t('scoreRecords.body.columnScore') }}</th>
                 </tr>
               </thead>
               <tbody>
@@ -86,7 +86,7 @@
                       <span>{{ user.userName || user.userId }}</span>
                     </div>
                   </td>
-                  <td>{{ user.team ? selectedRecord.teamNames[user.team] : scoreRecordsMessages.body.noTeam }}</td>
+                  <td>{{ user.team ? selectedRecord.teamNames[user.team] : t('scoreRecords.body.noTeam') }}</td>
                   <td class="text-right font-mono">{{ formatNumber(user.score) }}</td>
                 </tr>
               </tbody>
@@ -99,6 +99,7 @@
 </template>
 
 <script setup lang="ts">
+  import { useI18n } from 'vue-i18n'
   import { computed } from 'vue'
   import type { ScoreRecordType } from '@/types/api'
   import type { ConsoleStatus } from '@/console/types'
@@ -106,8 +107,9 @@
   import { formatDateTime, formatNumber } from '@/console/common/scripts/formatters'
   import UserIcon from '@/console/common/components/UserIcon.vue'
   import { Pencil, Trash2 } from '@lucide/vue'
-  import { scoreRecordsMessages } from '../maps/ScoreRecordsMessageMap'
   import ScoreRecordList from './ScoreRecordList.vue'
+
+  const { t } = useI18n()
 
   const props = defineProps<{
     status: ConsoleStatus
