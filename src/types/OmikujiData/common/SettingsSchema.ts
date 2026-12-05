@@ -11,6 +11,12 @@ export type CommentModeType = (typeof commentModeTypes)[number]
 export const locales = ['ja', 'en'] as const
 export type LocaleType = (typeof locales)[number]
 
+// 言語の表示名(各言語の自称で表記)
+export const localeLabels: Record<LocaleType, string> = {
+  ja: '日本語',
+  en: 'English',
+}
+
 /**
  * セクション別スキーマ
  */
