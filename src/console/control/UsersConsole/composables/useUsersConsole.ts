@@ -6,7 +6,7 @@ import type { TeamScoresType, UserListItemType, UserStatsResetScopeType, UserSta
 import type { DaisyUIColorType } from '@/types/core'
 import { applyBadgeDiff, type BadgeDiff } from '../scripts/badgeDiff'
 import { applyUserStatsReset } from '../scripts/userReset'
-import { chunkUpdates } from '../scripts/usersConsole'
+import { chunkUpdates, scoreDelta } from '../scripts/usersConsole'
 import { ConsoleStatus } from '@/console/types'
 
 const REFRESH_INTERVAL_MS = 3000
@@ -103,11 +103,12 @@ export function useUsersConsole() {
     )
   }
 
-  const setScore = (userId: string, score: number) =>
-    mutate(
-      () => patchUser(userId, { score }),
-      () => sendUpdates([{ userId, set: { score } }])
-    )
+  /** 得点を入力値にする。現在値との差分を addScore で送る (差分 0 は送らない)。同時に加点されていると、入力値ちょうどにはならない */
+  const setScore = (userId: string, target: number) => {
+    const delta = scoreDelta(find(userId)?.score ?? 0, target)
+    if (delta === 0) return
+    return addScore(userId, delta)
+  }
 
   const setTeam = (userId: string, team: DaisyUIColorType | null) =>
     mutate(

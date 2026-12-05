@@ -9,6 +9,12 @@ export function parseScoreInput(value: string): number | null {
   return value.trim() !== '' && Number.isFinite(Number(value)) ? Number(value) : null
 }
 
+/** 得点の入力値 (目標値) と現在値の差分。addScore で送る値 (0 のときは送らない)。有限でないときは 0 */
+export function scoreDelta(current: number, target: number): number {
+  const delta = target - current
+  return Number.isFinite(delta) ? delta : 0
+}
+
 const byName = (a: UserListItemType, b: UserListItemType) => a.userName.localeCompare(b.userName, 'ja')
 
 /**

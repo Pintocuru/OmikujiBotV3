@@ -25,7 +25,7 @@
 - [ui-component-registry.md](./ui-component-registry.md): UI 内コンポーネント登録の設計
 - [root-readme.md](./root-readme.md): README・構成ドキュメント
 - [readme-template-rules.md](./readme-template-rules.md): Obsidian の README テンプレート・部品の編集ルール
-- [obs-server-access.md](./obs-server-access.md): OBS 側（UI・ゲーム）のサーバーアクセス。ユーザーの得点は LiveConsole の手動操作だけ
+- [obs-server-access.md](./obs-server-access.md): OBS 側（UI・ゲーム）のサーバーアクセス。ユーザー情報の書き込みは LiveConsole の手動操作と Generator のエンジン／スクリプト層から、リセットは LiveConsole の手動操作だけ
 
 ## src/ への配置
 
