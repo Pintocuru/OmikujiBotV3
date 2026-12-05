@@ -43,7 +43,7 @@ describe('coreManifest(本体の全部入り)', () => {
   })
 
   it('ゲームスクリプトとコンソール画面が登録されている', () => {
-    expect(getRegisteredGameScriptKeys().sort()).toEqual(['CommentBot', 'GouseiSuika'])
+    expect(getRegisteredGameScriptKeys().sort()).toEqual(['CommentBot', 'GouseiSuika', 'UserTagRegister'])
     expect(getConsoleViewKeys()).toEqual(['eventPads', 'usersConsole', 'gameLog', 'scoreRecords'])
   })
 
