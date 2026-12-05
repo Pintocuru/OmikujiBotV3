@@ -1,3 +1,4 @@
+// src/console/control/UsersConsole/scripts/userTags.test.ts
 import { describe, expect, it } from 'vitest'
 import { USER_TAG_KEY_MAX_LENGTH, USER_TAG_VALUE_MAX_LENGTH } from '@/types/api'
 import { buildUserTags, sameUserTags, userTagEntries } from './userTags'
