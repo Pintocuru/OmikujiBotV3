@@ -45,7 +45,7 @@ tags は視聴者の属性を保持し、UI 側で表示・集計するための
 - `title`：`set` で置き換える（二つ名）。
 - `team`：`set` で置き換える。`null` で所属を解除する。
 - `score`：`addScore` に数値を渡して加算する。負数は減算として扱い、直接設定（既存の `set.score` は前段の API 整理で削除）・別の減算操作は設けない。`0` は変化なし。
-- `tags`：今回定めた key 単位の置き換え操作を使う。型は `Record<string,string>` のまま。
+- `tags`：key 単位の置き換え操作 `setTag: { key, value }` を使う。型は `Record<string,string>` のまま。key は 1〜50 文字、value は 0〜200 文字。
 - `badges`：付与・削除操作（`addBadges` / `removeBadges`）だけを同じ `update-user-stats` の中で使う。配列ごとの置換（`set.badges`）は設けず、バッジ専用の更新 API も増やさない。
 
 Generator／gameScript／Console のいずれも、この共通 API を利用する。呼び出し可能な層や例外時の扱いは `development/conventions/obs-server-access.md` に従う。`resetUserStats` は引き続き Generator／gameScript から利用しない。
@@ -77,6 +77,5 @@ Generator／gameScript／Console のいずれも、この共通 API を利用す
 
 ## 残っていること
 
-- key / value の長さなど、入力検証の具体的な上限値。
 - 汎用タグ登録スクリプトの入力仕様（正規表現の書き方、固定値との切り替え）。
 - 依存チェック（`ui-no-user-stats-api`）で、書き込みを許可する入口をどう限定するか。

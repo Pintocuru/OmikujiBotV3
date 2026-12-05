@@ -129,6 +129,8 @@ export async function updateUserStats(body: unknown): Promise<ApiResult> {
   const parsed = parseWith(UserStatsUpdateRequestSchema, body)
   if (!parsed.ok) return badRequest(parsed.error)
   if (parsed.data.updates.some(({ userId }) => !isSafeRecordKey(userId))) return badRequest('Invalid userId')
+  if (parsed.data.updates.some(({ setTag }) => setTag !== undefined && !isSafeRecordKey(setTag.key)))
+    return badRequest('Invalid tag key')
 
   return withLock(LOCK_KEY, () =>
     guard<unknown>('Update user stats', 'Failed to update user stats', async () => {
@@ -137,9 +139,13 @@ export async function updateUserStats(body: unknown): Promise<ApiResult> {
       const now = Date.now()
       const users = new Map(state.users)
 
-      for (const { userId, set, addScore, removeBadges, addBadges } of parsed.data.updates) {
+      // 適用順序: set → setTag → addScore → removeBadges → addBadges (同じ userId の更新は配列の順)
+      // setTag は set の後に適用するので、set.tags と同じ更新に入っていても、置き換え後の tags にその key だけを上書きする
+      for (const { userId, set, setTag, addScore, removeBadges, addBadges } of parsed.data.updates) {
         const previous = users.get(userId)
         const next: UserStatsControlType = { ...previous, ...set, rev: revision, updatedAt: now }
+        // tags は新しいオブジェクトを作って、指定した key だけを置き換える (previous の tags を書き換えない)
+        if (setTag) next.tags = { ...next.tags, [setTag.key]: setTag.value }
         if (addScore !== undefined) next.score = (next.score ?? 0) + addScore
         if (removeBadges?.length) next.badges = removeUserStatsBadges(next.badges ?? [], removeBadges)
         if (addBadges?.length) next.badges = mergeUserStatsBadges(next.badges ?? [], addBadges)

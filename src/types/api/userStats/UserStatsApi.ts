@@ -34,26 +34,55 @@ export type _PatchMatchesControlFields = Assert<
 >
 
 /**
+ * tags の key 単位の置換 (setTag)
+ * - 指定した key の value だけを置き換える。他の key は変更しない (現在の tags を読まなくても安全に登録できる)
+ * - value は文字列1つ。空文字 '' は「key を残して値を空にする」。key 自体を削除する操作はない (削除は UsersConsole の set.tags で行う)
+ * - 入力検証の上限: key は 1〜USER_TAG_KEY_MAX_LENGTH 文字 (空白だけは不可)、value は 0〜USER_TAG_VALUE_MAX_LENGTH 文字
+ *   ('__proto__' の key はサーバー側で弾く)
+ */
+export const USER_TAG_KEY_MAX_LENGTH = 50
+export const USER_TAG_VALUE_MAX_LENGTH = 200
+
+export const UserTagSetSchema = z.object({
+  key: z
+    .string()
+    .min(1)
+    .max(USER_TAG_KEY_MAX_LENGTH)
+    .refine((key) => key.trim() !== '', 'key は空白だけにできません'),
+  value: z.string().max(USER_TAG_VALUE_MAX_LENGTH),
+})
+export type UserTagSetType = z.infer<typeof UserTagSetSchema>
+
+/**
  * 1ユーザーぶんの更新
  * - set: 指定したフィールドを上書き (tags は Record ごと置き換え。score / badges は含まれない)
+ * - setTag: tags の指定した key の value だけを置き換える (他の key は変更しない)
  * - addScore: score に加算 (複数の操作元から同時に加点しても、取りこぼさない)
  * - removeBadges: badges から削除 (url + label が一致するもの)
  * - addBadges: badges に追加 (url + label の和集合)
- * 指定された操作は set → addScore → removeBadges → addBadges の順に適用する
+ * 指定された操作は set → setTag → addScore → removeBadges → addBadges の順に適用する
+ * (setTag は set の後なので、同じ更新に set.tags があっても、置き換え後の tags にこの key を上書きする)
  * (バッジは配列ごとの置き換えができない。追加・削除の差分だけを送るので、同時に付与されたバッジを消さない)
  * (set に score / badges を入れても無視される。スキーマが取り除くので、置換としては適用されない)
+ * 同じ userId の更新が1リクエストに複数あるときは、配列の順に適用する
  */
 export const UserStatsUpdateSchema = z
   .object({
     userId: z.string().min(1),
     set: UserStatsPatchSchema.optional(),
+    setTag: UserTagSetSchema.optional(),
     addScore: z.number().finite().optional(),
     removeBadges: z.array(CommentBadgeSchema).optional(),
     addBadges: z.array(CommentBadgeSchema).optional(),
   })
   .refine(
-    (u) => u.set !== undefined || u.addScore !== undefined || u.removeBadges !== undefined || u.addBadges !== undefined,
-    'set / addScore / removeBadges / addBadges のいずれかが必要です'
+    (u) =>
+      u.set !== undefined ||
+      u.setTag !== undefined ||
+      u.addScore !== undefined ||
+      u.removeBadges !== undefined ||
+      u.addBadges !== undefined,
+    'set / setTag / addScore / removeBadges / addBadges のいずれかが必要です'
   )
 export type UserStatsUpdateType = z.infer<typeof UserStatsUpdateSchema>
 
