@@ -17,7 +17,12 @@
         <header class="flex flex-col gap-1">
           <div class="flex items-start justify-between gap-2">
             <h2 class="text-lg font-bold">
-              {{ t('scoreRecords.record.heading', { number: selectedRecord.number, title: selectedRecord.title || t('scoreRecords.record.untitled') }) }}
+              {{
+                t('scoreRecords.record.heading', {
+                  number: selectedRecord.number,
+                  title: selectedRecord.title || t('scoreRecords.record.untitled'),
+                })
+              }}
             </h2>
             <!-- 記録の修正 (タイトル・概要) / 削除 -->
             <div class="flex shrink-0 gap-1">
@@ -49,10 +54,15 @@
             >
               <span class="min-w-0 truncate">{{ team.name }}</span>
               <span class="flex shrink-0 flex-col items-end leading-tight">
-                <strong class="font-mono">{{ t('scoreRecords.body.points', { score: formatNumber(team.score) }) }}</strong>
+                <strong class="font-mono">{{
+                  t('scoreRecords.body.points', { score: formatNumber(team.score) })
+                }}</strong>
                 <span v-if="team.teamScore !== 0" class="text-xs opacity-60">
                   {{
-                    t('scoreRecords.body.breakdown', { member: formatNumber(team.memberScore), team: formatNumber(team.teamScore) })
+                    t('scoreRecords.body.breakdown', {
+                      member: formatNumber(team.memberScore),
+                      team: formatNumber(team.teamScore),
+                    })
                   }}
                 </span>
               </span>
@@ -64,7 +74,13 @@
         </section>
 
         <section class="flex flex-col gap-2">
-          <h3 class="font-semibold">{{ t('scoreRecords.body.usersTitle', selectedRecord.users.length, { count: selectedRecord.users.length }) }}</h3>
+          <h3 class="font-semibold">
+            {{
+              t('scoreRecords.body.usersTitle', {
+                count: selectedRecord.users.length,
+              })
+            }}
+          </h3>
           <p class="text-xs opacity-60">{{ t('scoreRecords.body.usersNote') }}</p>
           <p v-if="selectedRecord.users.length === 0" class="py-2 text-sm opacity-60">
             {{ t('scoreRecords.body.noUsers') }}
