@@ -35,7 +35,7 @@ describe('fitImageSize', () => {
     [10, 10, 24, { width: 10, height: 10 }],
     [24, 24, 24, { width: 24, height: 24 }],
     [1000, 1, 24, { width: 24, height: 1 }],
-  ])('fits %i × %i within %i px', (width, height, maxEdge, expected) => {
+  ] as const)('fits %i × %i within %i px', (width, height, maxEdge, expected) => {
     expect(fitImageSize(width, height, maxEdge)).toEqual(expected)
   })
 
