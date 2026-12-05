@@ -4,25 +4,25 @@
     <!-- マージされる範囲 -->
     <div class="alert alert-info alert-soft text-xs">
       <Info class="w-4 h-4 shrink-0" />
-      <span>{{ t('jsonMerge.note') }}</span>
+      <span>{{ 'マージされるのはデータ(events / assets)だけです。画像・音声は、build.ts の extraFiles で別途コピー指定してください。' }}</span>
     </div>
 
     <!-- マージ順 -->
     <div class="flex items-end justify-between gap-2">
       <div class="min-w-0">
-        <h3 class="font-bold text-sm">{{ t('jsonMerge.order.title') }}</h3>
-        <p class="text-xs text-base-content/60">{{ t('jsonMerge.order.description') }}</p>
+        <h3 class="font-bold text-sm">{{ 'マージ順' }}</h3>
+        <p class="text-xs text-base-content/60">{{ '上から順に取り込み、最後に本体を重ねます。同じキーは後のものが優先されます。' }}</p>
       </div>
       <button type="button" class="btn btn-sm btn-secondary gap-2 shrink-0" @click="addItem">
         <Plus class="w-4 h-4" />
-        {{ t('jsonMerge.add') }}
+        {{ 'マージ元を追加' }}
       </button>
     </div>
 
     <NoParamsCard
       v-if="items.length === 0"
-      :message="t('jsonMerge.empty.title')"
-      :sub="t('jsonMerge.empty.description')"
+      :message="'マージ元なし'"
+      :sub="'「マージ元を追加」から追加'"
     />
 
     <div class="space-y-1">
@@ -35,24 +35,24 @@
           :class="selectedId === item.id ? 'ring-2 ring-primary' : 'hover:shadow-md'"
           @click="selectedId = item.id"
         >
-          <span class="drag-handle cursor-move shrink-0" :title="t('jsonMerge.order.dragHandle')">
+          <span class="drag-handle cursor-move shrink-0" :title="'ドラッグして並べ替え'">
             <GripVertical class="w-4 h-4 text-base-content/60 hover:text-base-content" />
           </span>
           <span class="badge badge-sm badge-neutral shrink-0">{{ index + 1 }}</span>
 
           <div class="flex-1 min-w-0">
-            <div class="truncate font-medium">{{ item.name || t('jsonMerge.settings.unnamed') }}</div>
+            <div class="truncate font-medium">{{ item.name || 'マージ元' }}</div>
             <div class="truncate text-xs text-base-content/60">
-              {{ item.sourceFile || t('jsonMerge.settings.unsetSource') }}
+              {{ item.sourceFile || '(ファイル未設定)' }}
             </div>
           </div>
 
           <!-- ビルドで解決できないとき、一覧の時点で分かるようにする -->
-          <span v-if="isProblem(item.sourceFile)" :title="t('jsonMerge.order.sourceProblem')" class="shrink-0">
+          <span v-if="isProblem(item.sourceFile)" :title="'マージ元を解決できません(ビルドで失敗します)'" class="shrink-0">
             <AlertTriangle class="w-4 h-4 text-error" />
           </span>
           <span v-else-if="productScopeOf(item.sourceFile)" class="badge badge-sm badge-outline shrink-0">
-            {{ t('jsonMerge.source.scopeProduct') }}
+            {{ 'Product' }}
           </span>
 
           <div class="shrink-0" @click.stop>
@@ -65,8 +65,8 @@
       <div class="flex items-center gap-2 text-sm bg-base-200 p-2 rounded border border-dashed border-base-content/30">
         <Flag class="w-4 h-4 shrink-0 text-base-content/60" />
         <div class="min-w-0">
-          <div class="font-medium">{{ t('jsonMerge.order.main') }}</div>
-          <div class="text-xs text-base-content/60">{{ t('jsonMerge.order.mainDescription') }}</div>
+          <div class="font-medium">{{ 'この設定ファイル(本体)' }}</div>
+          <div class="text-xs text-base-content/60">{{ '最後にマージ。characters・ui・settings は本体のものが使われます' }}</div>
         </div>
       </div>
     </div>
@@ -75,14 +75,12 @@
     <template v-if="selectedItem">
       <div class="px-4 py-2 font-bold text-sm bg-base-300 rounded-t">
         {{
-          t('jsonMerge.settings.editTitle', {
-            name: selectedItem.name || t('jsonMerge.settings.fallbackName', { index: selectedIndex + 1 }),
-          })
+          `マージ元の設定: ${selectedItem.name || `マージ元${selectedIndex + 1}`}`
         }}
       </div>
 
       <div class="space-y-4">
-        <SettingItem icon="Pencil" :label="t('jsonMerge.name.label')" :description="t('jsonMerge.name.description')">
+        <SettingItem icon="Pencil" :label="'マージ名'" :description="'識別しやすい名前'">
           <input
             type="text"
             :value="selectedItem.name"
@@ -118,7 +116,6 @@
 
 <script setup lang="ts">
   import { computed } from 'vue'
-  import { useI18n } from 'vue-i18n'
   import { storeToRefs } from 'pinia'
   import { VueDraggable } from 'vue-draggable-plus'
   import { AlertTriangle, Flag, GripVertical, Info, Plus } from '@lucide/vue'
@@ -134,7 +131,6 @@
   import { useJsonMergeSources } from './useJsonMergeSources'
   import { useJsonMergePreview } from './useJsonMergePreview'
 
-  const { t } = useI18n()
   const { data } = storeToRefs(useOmikujiStore())
 
   const { items, selectedId, selectedItem, updateItem, addItem, duplicateItem, removeItem } = useJsonMergeItems()
