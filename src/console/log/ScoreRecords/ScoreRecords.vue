@@ -11,7 +11,7 @@
     <StatusNotice :status="status" :errorMessage="errorMessage" />
     <div v-if="actionError && !editDialogOpen" class="mx-auto w-full max-w-6xl px-4 pt-4">
       <div class="alert alert-error py-2 text-sm">
-        <span class="break-all">{{ scoreRecordsMessages.errors.action(actionError) }}</span>
+        <span class="break-all">{{ t('scoreRecords.errors.action', { message: actionError }) }}</span>
       </div>
     </div>
     <ScoreRecordsBody
@@ -27,7 +27,7 @@
     <ScoreRecordEditDialog
       ref="editDialog"
       :saving="saving"
-      :error="actionError ? scoreRecordsMessages.errors.action(actionError) : ''"
+      :error="actionError ? t('scoreRecords.errors.action', { message: actionError }) : ''"
       @save="handleSave"
       @closed="editDialogOpen = false"
     />
@@ -35,6 +35,7 @@
 </template>
 
 <script setup lang="ts">
+  import { useI18n } from 'vue-i18n'
   import { ref } from 'vue'
   import { dialog } from '@/common/Dialog/dialogState'
   import StatusNotice from '@/console/common/components/StatusNotice.vue'
@@ -43,7 +44,8 @@
   import ScoreRecordsToolbar from './components/ScoreRecordsToolbar.vue'
   import ScoreRecordsBody from './components/ScoreRecordsBody.vue'
   import { useScoreRecords } from './composables/useScoreRecords'
-  import { scoreRecordsMessages } from './maps/ScoreRecordsMessageMap'
+
+  const { t } = useI18n()
 
   const {
     records,
@@ -76,8 +78,8 @@
 
   const confirmRemove = async (record: ScoreRecordType) => {
     const confirmed = await dialog.confirmDelete({
-      title: scoreRecordsMessages.record.removeTitle(record.number),
-      text: scoreRecordsMessages.record.removeText,
+      title: t('scoreRecords.record.removeTitle', { number: record.number }),
+      text: t('scoreRecords.record.removeText'),
     })
     if (confirmed) await deleteRecord(record.number)
   }
