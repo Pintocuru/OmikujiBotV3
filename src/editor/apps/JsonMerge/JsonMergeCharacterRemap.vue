@@ -2,8 +2,8 @@
 <template>
   <SettingItem
     icon="Users"
-    :label="t('jsonMerge.characters.title')"
-    :description="t('jsonMerge.characters.description')"
+    :label="'キャラクターキーの置き換え'"
+    :description="'マージ元のキャラクターを、このファイルのキャラクターに置き換えます'"
     layout="vertical"
   >
     <div class="space-y-2">
@@ -15,7 +15,7 @@
           :value="characterMap[sourceKey] ?? ''"
           @change="setTarget(sourceKey, ($event.target as HTMLSelectElement).value)"
         >
-          <option value="">{{ t('jsonMerge.characters.keep') }}</option>
+          <option value="">{{ '置き換えなし' }}</option>
           <option v-for="(character, key) in characters" :key="key" :value="key">
             {{ character.displayName || key }}
           </option>
@@ -26,7 +26,6 @@
 </template>
 
 <script setup lang="ts">
-  import { useI18n } from 'vue-i18n'
   import { ArrowRight } from '@lucide/vue'
   import SettingItem from '@/editor/parts/SettingItem.vue'
   import { jsonMergeSourceCharacterKeys } from '@/maps/OmikujiData'
@@ -41,7 +40,6 @@
     update: [characterMap: JsonMergeItemType['characterMap']]
   }>()
 
-  const { t } = useI18n()
 
   // 空(置き換えなし)にしたら、キーごと外す
   const setTarget = (sourceKey: string, targetKey: string) => {
