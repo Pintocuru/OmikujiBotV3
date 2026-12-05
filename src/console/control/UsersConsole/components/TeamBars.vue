@@ -1,24 +1,60 @@
+<!-- src/console/control/UsersConsole/components/TeamBars.vue -->
 <template>
   <section class="rounded-box bg-base-200 p-3">
     <div class="mb-2 flex items-center gap-2">
       <h2 class="text-sm font-bold">{{ usersMessages.teamBars.title }}</h2>
-      <button type="button" class="btn btn-ghost btn-xs btn-square" :aria-label="usersMessages.toolbox.teamSettings" :title="usersMessages.toolbox.teamSettings" @click="emit('editTeamSettings')">
+      <button
+        type="button"
+        class="btn btn-ghost btn-xs btn-square"
+        :aria-label="usersMessages.toolbox.teamSettings"
+        :title="usersMessages.toolbox.teamSettings"
+        @click="emit('editTeamSettings')"
+      >
         <Pencil class="h-3.5 w-3.5" />
       </button>
     </div>
     <p v-if="totals.length === 0" class="py-2 text-sm opacity-60">{{ usersMessages.table.teamNone }}</p>
     <ul v-else class="flex flex-col gap-2">
       <li v-for="total in totals" :key="total.team" class="flex flex-wrap items-center gap-2 text-sm">
-        <button type="button" class="w-24 shrink-0 truncate text-left font-semibold hover:underline" :class="{ 'text-primary': teamFilter === total.team }" :aria-pressed="teamFilter === total.team" :title="teamLabel(total.team)" @click="emit('filterTeam', teamFilter === total.team ? 'all' : total.team)">{{ teamLabel(total.team) }}</button>
-        <div class="h-5 min-w-12 grow rounded bg-base-300" :title="usersMessages.teamBars.total(formatNumber(total.totalScore), total.memberCount)">
-          <div class="h-5 rounded px-2 text-right text-xs leading-5" :class="TEAM_STYLE[total.team].solid" :style="{ width: barWidth(total.totalScore) }" />
+        <button
+          type="button"
+          class="w-24 shrink-0 truncate text-left font-semibold hover:underline"
+          :class="{ 'text-primary': teamFilter === total.team }"
+          :aria-pressed="teamFilter === total.team"
+          :title="teamLabel(total.team)"
+          @click="emit('filterTeam', teamFilter === total.team ? 'all' : total.team)"
+        >
+          {{ teamLabel(total.team) }}
+        </button>
+        <div
+          class="h-5 min-w-12 grow rounded bg-base-300"
+          :title="usersMessages.teamBars.total(formatNumber(total.totalScore), total.memberCount)"
+        >
+          <div
+            class="h-5 rounded px-2 text-right text-xs leading-5"
+            :class="TEAM_STYLE[total.team].solid"
+            :style="{ width: barWidth(total.totalScore) }"
+          />
         </div>
         <div class="flex w-32 shrink-0 flex-col items-end leading-tight">
-          <span class="font-mono text-xs">{{ usersMessages.teamBars.total(formatNumber(total.totalScore), total.memberCount) }}</span>
+          <span class="font-mono text-xs">{{
+            usersMessages.teamBars.total(formatNumber(total.totalScore), total.memberCount)
+          }}</span>
           <span class="text-xs opacity-60">{{ usersMessages.teamBars.teamScore(formatNumber(total.teamScore)) }}</span>
         </div>
         <div class="flex shrink-0 items-center gap-1" :aria-label="usersMessages.teamBars.teamScoreControls">
-          <button v-for="delta in deltas" :key="delta" type="button" class="btn btn-xs" :class="delta > 0 ? 'btn-primary' : 'btn-neutral'" :aria-label="usersMessages.teamBars.adjustTeamScore(delta)" :title="usersMessages.teamBars.adjustTeamScore(delta)" @click="emit('addTeamScore', total.team, delta)">{{ delta > 0 ? '+' : '' }}{{ delta }}</button>
+          <button
+            v-for="delta in deltas"
+            :key="delta"
+            type="button"
+            class="btn btn-xs"
+            :class="delta > 0 ? 'btn-primary' : 'btn-neutral'"
+            :aria-label="usersMessages.teamBars.adjustTeamScore(delta)"
+            :title="usersMessages.teamBars.adjustTeamScore(delta)"
+            @click="emit('addTeamScore', total.team, delta)"
+          >
+            {{ delta > 0 ? '+' : '' }}{{ delta }}
+          </button>
         </div>
       </li>
     </ul>
@@ -32,7 +68,11 @@
   import type { DaisyUIColorType } from '@/types/core'
   import { usersMessages } from '../maps/UsersMessageMap'
   import { TEAM_STYLE } from '../scripts/usersConsole'
-  const props = defineProps<{ totals: TeamTotal[]; teamLabel: (team: DaisyUIColorType) => string; teamFilter: TeamFilter }>()
+  const props = defineProps<{
+    totals: TeamTotal[]
+    teamLabel: (team: DaisyUIColorType) => string
+    teamFilter: TeamFilter
+  }>()
   const emit = defineEmits<{
     filterTeam: [team: TeamFilter]
     editTeamSettings: []

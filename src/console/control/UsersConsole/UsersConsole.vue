@@ -130,12 +130,14 @@
   // チームの数 (0 = チーム区分なし)。使わなくなったチームで絞り込んだままにならないよう、「すべてのチーム」に戻す
   const { teamCount, teams, teamLabel, saveTeamNames } = useTeamSettings()
   watch(teams, (value) => {
-    if (teamFilter.value !== 'all' && !value.includes(teamFilter.value))
-      teamFilter.value = 'all'
+    if (teamFilter.value !== 'all' && !value.includes(teamFilter.value)) teamFilter.value = 'all'
     if (value.length === 0) teamFilter.value = 'all'
   })
 
-  const saveTeamSettings = async (settings: { teamCount: typeof teamCount.value; names: Partial<Record<DaisyUIColorType, string>> }) => {
+  const saveTeamSettings = async (settings: {
+    teamCount: typeof teamCount.value
+    names: Partial<Record<DaisyUIColorType, string>>
+  }) => {
     teamCount.value = settings.teamCount
     await saveTeamNames(settings.names)
   }
@@ -168,7 +170,11 @@
 
   // ピン留めしたユーザーは、どの並びでも先頭 (sortUsers)
   const visibleUsers = computed(() =>
-    sortUsers(filterUsers(users.value, { query: query.value, team: teamFilter.value }), sortKey.value, sortDirection.value)
+    sortUsers(
+      filterUsers(users.value, { query: query.value, team: teamFilter.value }),
+      sortKey.value,
+      sortDirection.value
+    )
   )
   const teamTotals = computed(() => buildTeamTotals(users.value, teams.value, teamScores.value))
 </script>

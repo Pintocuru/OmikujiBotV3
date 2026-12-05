@@ -1,3 +1,4 @@
+<!-- src/console/control/UsersConsole/components/UserTable.vue -->
 <template>
   <div class="flex flex-wrap items-center justify-between gap-2">
     <input
