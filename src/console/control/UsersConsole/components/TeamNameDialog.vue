@@ -34,7 +34,9 @@
       <p v-else class="py-2 text-sm opacity-60">{{ usersMessages.toolbox.teamNone }}</p>
 
       <div class="modal-action">
-        <button class="btn btn-ghost btn-sm mr-auto" @click="resetDraft">{{ usersMessages.teamNameDialog.reset }}</button>
+        <button class="btn btn-ghost btn-sm mr-auto" @click="resetDraft">
+          {{ usersMessages.teamNameDialog.reset }}
+        </button>
         <button class="btn btn-ghost btn-sm" @click="close">{{ usersMessages.teamNameDialog.cancel }}</button>
         <button class="btn btn-primary btn-sm" @click="save">{{ usersMessages.teamNameDialog.save }}</button>
       </div>
@@ -55,7 +57,9 @@
   const props = defineProps<{ teamLabel: (team: DaisyUIColorType) => string; teamCount: TeamCountType }>()
   const draftTeamCount = ref<TeamCountType>(props.teamCount)
   const dialogTeams = computed(() => pickTeams(draftTeamCount.value))
-  const emit = defineEmits<{ save: [settings: { teamCount: TeamCountType; names: Partial<Record<DaisyUIColorType, string>> }] }>()
+  const emit = defineEmits<{
+    save: [settings: { teamCount: TeamCountType; names: Partial<Record<DaisyUIColorType, string>> }]
+  }>()
 
   const dialogRef = ref<HTMLDialogElement>()
   const draft = ref<Partial<Record<DaisyUIColorType, string>>>({})
