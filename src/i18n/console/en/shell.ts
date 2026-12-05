@@ -7,6 +7,7 @@ export const shell = {
   header: {
     navLabel: 'Console views',
     language: 'Display language',
+    currentLanguage: 'English',
     themeToLight: 'Switch to light theme',
     themeToDark: 'Switch to dark theme',
   },
