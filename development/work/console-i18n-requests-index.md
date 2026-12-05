@@ -2,7 +2,7 @@
 
 2026-12-05 作成。対象は本体 `Pintocuru/OmikujiBotV3` の console と、Product `Pintocuru/OmikujiBotV3-Product` の OshikuraChain のみ。
 
-目的は、console の文言を一般的な vue-i18n の形に統一すること。言語別に辞書を持ち、機能ごとに名前空間を分け、コンポーネントは `useI18n()` の `t()` で意味ベースのキーを引く。画面ローカルの MessageMap、Proxy による言語切り替え、日本語直書きは対象範囲からなくす。
+目的は、console の文言を `src/i18n/editor` と同じ形に統一すること。分野ごとのフォルダに文言ファイルを置き、各ファイルが `{ ja: {...}, en: {...} }` の形で日英を持ち、分野の `index.ts` が再エクスポートし、ルートの `index.ts` が `messageModules` にまとめる。コンポーネントは `useI18n()` の `t()` で意味ベースのキーを引く。画面ローカルの MessageMap、Proxy による言語切り替え、日本語直書きは対象範囲からなくす。言語別フォルダ（`ja/`、`en/`）は作らない。
 
 | 順 | 依頼書 | 対象 | 依存 |
 |---|---|---|---|

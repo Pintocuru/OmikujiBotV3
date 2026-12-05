@@ -2,7 +2,7 @@
 
 ## 依頼の概要
 
-GameLog の直書き日本語文言と、シェル周辺に残っている直書き文言を、分割1で作った言語別辞書へ移す。日本語文言は既存のものを移し、英語文言を新規に付ける。全5分割の4番目で、本体の最後。
+GameLog の直書き日本語文言と、シェル周辺に残っている直書き文言を、分割1で作った editor と同じ形の文言ファイルへ移す。日本語文言は既存のものを移し、英語文言を新規に付ける。全5分割の4番目で、本体の最後。
 
 ## 対象と進め方
 
@@ -16,19 +16,19 @@ GameLog の直書き日本語文言と、シェル周辺に残っている直書
 
 - 現行コード: `src/console/log/GameLog/`（画面、components、composables、definition）
 - 現行コード: `src/console/composables/useConsoleNavigation.ts`、`src/console/composables/useServerConnection.ts`、`src/console/composables/useConsoleTheme.ts`
-- 分割1〜3の成果: `src/i18n/console/ja/`、`src/i18n/console/en/`、`src/i18n/console/index.ts`、`AGENTS.md` の分割1の記録（GameLog の画面名を仮置きした場所）
+- 分割1〜3の成果: `src/i18n/console/shell/`、`src/i18n/console/common/`、`src/i18n/console/control/`、`src/i18n/console/log/`、`src/i18n/console/index.ts`（見本は `src/i18n/editor`）
 
 ## 決まっている形
 
-- 文言ファイルは `src/i18n/console/ja/gameLog.ts` と `src/i18n/console/en/gameLog.ts`。`src/i18n/console/index.ts` へ登録する。
-- キーは `gameLog.*`。画面名は `gameLog.label`。分割1で仮置きした GameLog の画面名は、ここへ移して仮置きを消す。
+- 文言ファイルは分割1で画面名だけ置いた `src/i18n/console/log/GameLogMessages.ts` の1ファイルで、editor と同じく中で `{ ja: { gameLog: {...} }, en: { gameLog: {...} } }` の形にする。言語別フォルダは作らない。
+- キーは `gameLog.*`。画面名は `gameLog.label`（分割1で同じファイルに置き済み）。
 - ツールバーの文言（エラー、更新時刻、自動更新、更新）は分割3で追加した `common.toolbar.*` を使う。重複して作らない。
 - シェル周辺の残り文言は `shell.*` に置く。対象は、別ウィンドウを開けなかったときの通知、サーバー切替に失敗したときの通知、サーバーの種類の表示名（プラグイン）など。
 - 開発専用文言は対象外。GameLog の開発用テスト記録追加のボタンとそのエラー表示は日本語のままでよい。
 
 ## やること
 
-- ja/en の `gameLog.ts` を作り、GameLog の直書き日本語文言を移して英語文言を付ける。日本語文言の意味は変えない。
+- `GameLogMessages.ts` へ GameLog の直書き日本語文言を移して英語文言を付ける。日本語文言の意味は変えない。
 - `src/console/log/GameLog/` 配下の直書き文言をすべて `useI18n()` の `t()` へ置き換える。表示切り替えや並び順の選択肢ラベル、削除確認の文言も含む。
 - `src/console/log/GameLog/definition.ts` の `labelKey` を `gameLog.label` にする。既存の `label` は未翻訳時の表示名として残す。
 - シェル周辺の直書き文言を `shell.*` へ移す。
@@ -55,7 +55,7 @@ GameLog の直書き日本語文言と、シェル周辺に残っている直書
 
 ## 受け入れ条件
 
-- GameLog の表示文言がすべて辞書経由になり、日英切り替えで切り替わる（開発専用文言を除く）。
+- GameLog の表示文言がすべて文言ファイル経由になり、日英切り替えで切り替わる（開発専用文言を除く）。
 - シェル周辺の通知とページタイトルが言語切り替えに追随する。
 - 本体 console に、表示文言の日本語直書きと MessageMap 参照が残っていない（コメント、開発専用文言、未翻訳時の `label` を除く）。
 - 日英キー一致テスト、型チェック、関連テストの実行結果が報告されている（未実行なら未実行と明記）。

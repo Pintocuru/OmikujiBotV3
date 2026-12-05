@@ -2,7 +2,7 @@
 
 ## 依頼の概要
 
-UsersConsole の日本語 MessageMap を廃止し、分割1で作った言語別辞書へ移す。日本語文言は既存のものを移し、英語文言を新規に付ける。全5分割の2番目で、本体の中では最大の分割。
+UsersConsole の日本語 MessageMap を廃止し、分割1で作った editor と同じ形の文言ファイルへ移す。日本語文言は既存のものを移し、英語文言を新規に付ける。全5分割の2番目で、本体の中では最大の分割。
 
 ## 対象と進め方
 
@@ -17,23 +17,24 @@ UsersConsole の日本語 MessageMap を廃止し、分割1で作った言語別
 - 現行コード: `src/console/control/UsersConsole/`（画面、components、composables）
 - 現行コード: `src/console/control/UsersConsole/maps/UsersMessageMap.ts`（移行元の日本語文言）
 - 現行コード: `src/console/common/maps/DialogMessageMap.ts`（共通ダイアログ文言。分割3で廃止予定だが、この分割で使う分は先に移してよい）
-- 分割1の成果: `src/i18n/console/ja/`、`src/i18n/console/en/`、`src/i18n/console/index.ts`
+- 分割1の成果: `src/i18n/console/shell/`、`src/i18n/console/control/`、`src/i18n/console/index.ts`（見本は `src/i18n/editor`）
 
 ## 決まっている形
 
-- 文言ファイルは `src/i18n/console/ja/usersConsole.ts` と `src/i18n/console/en/usersConsole.ts`。`src/i18n/console/index.ts` へ登録する。
+- 文言ファイルは `src/i18n/console/control/UsersConsoleMessages.ts` の1ファイルで、editor と同じく中で `{ ja: { usersConsole: {...} }, en: { usersConsole: {...} } }` の形にする。`src/i18n/console/control/index.ts` から再エクスポートする。言語別フォルダは作らない。
+- 共通ツールバーの文言は `src/i18n/console/common/CommonMessages.ts` の1ファイルに同じ形で置き、`common/index.ts` から再エクスポートして、ルートの `index.ts` の `messageModules` へ `common` を追加する。
 - キーは `usersConsole.*`。既存 MessageMap の構造（`toolbar`、`errors`、`toolbox`、`teamBars`、`teamNameDialog`、`actions`、`scoreRecord`、`reset`、`editor`、`table`、`confirm`）は原則そのまま下に置く。画面名は `usersConsole.label`。
-- 次の文言は共通部品として `common.*` に置く。
-  - 保存、キャンセル、閉じる → `common.dialog.save`、`common.dialog.cancel`、`common.dialog.close`
+- 次の文言は共通部品として置く。
+  - 保存、キャンセル、閉じる → `dialog.save`、`dialog.cancel`、`dialog.close`（`shell/DialogMessages.ts` に追加する）
   - 自動更新、更新 → `common.toolbar.autoRefresh`、`common.toolbar.refresh`
 - 関数だった文言は、名前付きプレースホルダの文字列にする。条件分岐や符号の付け方は呼び出し側に残す。例: チーム得点の調整文言は、符号付きの値を呼び出し側で作って渡す。
 - 開発専用文言 `src/console/control/UsersConsole/maps/UsersDevMessageMap.ts` は対象外。日本語のまま残す。
 
 ## やること
 
-- ja/en の `usersConsole.ts` を作り、既存の日本語文言を移して英語文言を付ける。日本語文言の意味は変えない。
+- `UsersConsoleMessages.ts` と `common/CommonMessages.ts`（自動更新、更新）を作り、既存の日本語文言を移して英語文言を付ける。日本語文言の意味は変えない。
 - `src/console/control/UsersConsole/` 配下の `usersMessages` 参照をすべて `useI18n()` の `t()` へ置き換える。対象は画面本体と components 一式。
-- 共通ダイアログ文言を使う箇所（保存、キャンセル、閉じる）は `common.dialog.*` へ置き換える。`ModalDialog.vue` の閉じるボタンも含む。
+- 共通ダイアログ文言を使う箇所（保存、キャンセル、閉じる）は `dialog.*` へ置き換える。`ModalDialog.vue` の閉じるボタンも含む。
 - `src/console/control/UsersConsole/definition.ts` に `labelKey: 'usersConsole.label'` を付ける。既存の `label` は未翻訳時の表示名として残す。
 - `src/console/control/UsersConsole/maps/UsersMessageMap.ts` を削除する。参照が残っていないことを検索で確認する。
 - 分割1の日英キー一致テストが新しいファイルにも効いていることを確認する。
@@ -55,7 +56,7 @@ UsersConsole の日本語 MessageMap を廃止し、分割1で作った言語別
 
 ## 受け入れ条件
 
-- UsersConsole の表示文言がすべて辞書経由になり、日英切り替えで画面全体が切り替わる（開発専用文言と、記録入力欄の文言を除く）。
+- UsersConsole の表示文言がすべて文言ファイル経由になり、日英切り替えで画面全体が切り替わる（開発専用文言と、記録入力欄の文言を除く）。
 - タブの画面名が英語表示でも切り替わる。
 - `UsersMessageMap.ts` が削除され、`usersMessages` の参照が残っていない。
 - 日英キー一致テスト、型チェック、関連テストの実行結果が報告されている（未実行なら未実行と明記）。
