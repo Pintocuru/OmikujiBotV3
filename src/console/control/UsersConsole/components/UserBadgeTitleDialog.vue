@@ -1,81 +1,76 @@
 <!-- src/console/control/UsersConsole/components/UserBadgeTitleDialog.vue -->
 <!-- ユーザーごとの二つ名 (title)・アプリ付与バッジを編集する。変更した分だけを差分で保存する -->
 <template>
-  <dialog ref="dialogRef" class="modal">
-    <div class="modal-box max-w-lg">
-      <h3 class="text-lg font-bold">{{ usersMessages.editor.title(user?.userName ?? '') }}</h3>
+  <ModalDialog ref="modalDialogRef" :title="usersMessages.editor.title(user?.userName ?? '')">
+    <section class="mt-4">
+      <label class="form-control">
+        <span class="label-text mb-1 text-sm font-semibold">{{ usersMessages.editor.titleLabel }}</span>
+        <input
+          v-model="draftTitle"
+          type="text"
+          class="input input-bordered input-sm w-full"
+          :maxlength="usersMessages.editor.titleMaxLength"
+          :placeholder="usersMessages.editor.titlePlaceholder"
+          @keydown.enter="onEnter($event, save)"
+        />
+      </label>
+    </section>
 
-      <section class="mt-4">
-        <label class="form-control">
-          <span class="label-text mb-1 text-sm font-semibold">{{ usersMessages.editor.titleLabel }}</span>
+    <section class="mt-5">
+      <h4 class="mb-2 text-sm font-semibold">{{ usersMessages.editor.badges }}</h4>
+      <ul v-if="draftBadges.length > 0" class="mb-3 flex flex-wrap gap-3">
+        <li
+          v-for="(badge, index) in draftBadges"
+          :key="index"
+          class="flex items-center gap-2 rounded-box bg-base-200 p-2"
+        >
+          <img :src="badge.url" alt="" class="h-6 w-6 object-contain" />
+          <span class="max-w-32 truncate text-sm" :title="badge.label">{{ badge.label }}</span>
+          <button
+            class="btn btn-ghost btn-xs btn-square text-error"
+            :aria-label="usersMessages.editor.removeBadge(badge.label)"
+            @click="removeBadge(index)"
+          >
+            <X class="h-4 w-4" />
+          </button>
+        </li>
+      </ul>
+      <p v-else class="mb-3 text-xs opacity-60">{{ usersMessages.editor.noBadges }}</p>
+
+      <div class="flex flex-col gap-2 rounded-box border border-base-300 p-3">
+        <label class="form-control w-full">
+          <span class="label-text mb-1 text-xs">{{ usersMessages.editor.image }}</span>
           <input
-            v-model="draftTitle"
-            type="text"
-            class="input input-bordered input-sm w-full"
-            :maxlength="usersMessages.editor.titleMaxLength"
-            :placeholder="usersMessages.editor.titlePlaceholder"
-            @keydown.enter="onEnter($event, save)"
+            ref="fileInput"
+            type="file"
+            accept="image/png,image/jpeg,image/webp"
+            class="file-input file-input-bordered file-input-sm w-full"
+            @change="onImageSelected"
           />
         </label>
-      </section>
-
-      <section class="mt-5">
-        <h4 class="mb-2 text-sm font-semibold">{{ usersMessages.editor.badges }}</h4>
-        <ul v-if="draftBadges.length > 0" class="mb-3 flex flex-wrap gap-3">
-          <li
-            v-for="(badge, index) in draftBadges"
-            :key="index"
-            class="flex items-center gap-2 rounded-box bg-base-200 p-2"
-          >
-            <img :src="badge.url" alt="" class="h-6 w-6 object-contain" />
-            <span class="max-w-32 truncate text-sm" :title="badge.label">{{ badge.label }}</span>
-            <button
-              class="btn btn-ghost btn-xs btn-square text-error"
-              :aria-label="usersMessages.editor.removeBadge(badge.label)"
-              @click="removeBadge(index)"
-            >
-              <X class="h-4 w-4" />
-            </button>
-          </li>
-        </ul>
-        <p v-else class="mb-3 text-xs opacity-60">{{ usersMessages.editor.noBadges }}</p>
-
-        <div class="flex flex-col gap-2 rounded-box border border-base-300 p-3">
-          <label class="form-control w-full">
-            <span class="label-text mb-1 text-xs">{{ usersMessages.editor.image }}</span>
-            <input
-              ref="fileInput"
-              type="file"
-              accept="image/png,image/jpeg,image/webp"
-              class="file-input file-input-bordered file-input-sm w-full"
-              @change="onImageSelected"
-            />
-          </label>
-          <p v-if="imageError" class="text-xs text-error">{{ imageError }}</p>
-          <div class="flex items-center gap-2">
-            <img v-if="pendingImage" :src="pendingImage" alt="" class="h-6 w-6 object-contain" />
-            <input
-              v-model="badgeLabel"
-              type="text"
-              class="input input-bordered input-sm min-w-0 grow"
-              :placeholder="usersMessages.editor.badgeLabel"
-              @keydown.enter="onEnter($event, addBadge)"
-            />
-            <button class="btn btn-primary btn-sm" :disabled="!pendingImage || !badgeLabel.trim()" @click="addBadge">
-              {{ usersMessages.editor.addBadge }}
-            </button>
-          </div>
-          <p class="text-xs opacity-60">{{ usersMessages.editor.imageHint }}</p>
+        <p v-if="imageError" class="text-xs text-error">{{ imageError }}</p>
+        <div class="flex items-center gap-2">
+          <img v-if="pendingImage" :src="pendingImage" alt="" class="h-6 w-6 object-contain" />
+          <input
+            v-model="badgeLabel"
+            type="text"
+            class="input input-bordered input-sm min-w-0 grow"
+            :placeholder="usersMessages.editor.badgeLabel"
+            @keydown.enter="onEnter($event, addBadge)"
+          />
+          <button class="btn btn-primary btn-sm" :disabled="!pendingImage || !badgeLabel.trim()" @click="addBadge">
+            {{ usersMessages.editor.addBadge }}
+          </button>
         </div>
-      </section>
-
-      <div class="modal-action">
-        <button class="btn btn-ghost btn-sm" @click="close">{{ usersMessages.teamNameDialog.cancel }}</button>
-        <button class="btn btn-primary btn-sm" @click="save">{{ usersMessages.teamNameDialog.save }}</button>
+        <p class="text-xs opacity-60">{{ usersMessages.editor.imageHint }}</p>
       </div>
-    </div>
-    <form method="dialog" class="modal-backdrop"><button>close</button></form>
-  </dialog>
+    </section>
+
+    <template #actions>
+      <button class="btn btn-ghost btn-sm" @click="close">{{ dialogMessages.cancel }}</button>
+      <button class="btn btn-primary btn-sm" @click="save">{{ dialogMessages.save }}</button>
+    </template>
+  </ModalDialog>
 </template>
 
 <script setup lang="ts">
@@ -84,6 +79,8 @@
   import { X } from '@lucide/vue'
   import { onEnter } from '@/console/common/scripts/imeEnter'
   import { usersMessages } from '../maps/UsersMessageMap'
+  import { dialogMessages } from '@/console/common/maps/DialogMessageMap'
+  import ModalDialog from '@/console/common/components/ModalDialog.vue'
   import { diffBadges, type BadgeDiff } from '../scripts/badgeDiff'
   import { MAX_BADGE_IMAGE_EDGE, validateBadgeImageFile } from '../scripts/badgeImage'
 
@@ -93,7 +90,7 @@
     save: [userId: string, changes: { title?: string; badges: BadgeDiff }]
   }>()
 
-  const dialogRef = ref<HTMLDialogElement>()
+  const modalDialogRef = ref<InstanceType<typeof ModalDialog>>()
   const fileInput = ref<HTMLInputElement>()
   const draftBadges = ref<UserListItemType['badges']>([])
   const draftTitle = ref('')
@@ -109,10 +106,10 @@
     pendingImage.value = ''
     imageError.value = ''
     if (fileInput.value) fileInput.value.value = ''
-    dialogRef.value?.showModal()
+    modalDialogRef.value?.open()
   }
 
-  const close = () => dialogRef.value?.close()
+  const close = () => modalDialogRef.value?.close()
 
   const readBadgeImage = (file: File): Promise<string> =>
     new Promise((resolve, reject) => {
