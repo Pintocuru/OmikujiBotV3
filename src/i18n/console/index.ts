@@ -4,12 +4,14 @@ import { common as jaCommon } from './ja/common'
 import { shell as jaShell } from './ja/shell'
 import { eventPads as jaEventPads } from './ja/eventPads'
 import { gameLog as jaGameLog } from './ja/gameLog'
+import { usersConsole as jaUsersConsole } from './ja/usersConsole'
 import { common as enCommon } from './en/common'
 import { shell as enShell } from './en/shell'
 import { eventPads as enEventPads } from './en/eventPads'
 import { gameLog as enGameLog } from './en/gameLog'
+import { usersConsole as enUsersConsole } from './en/usersConsole'
 
 export const messages = {
-  ja: { common: jaCommon, shell: jaShell, eventPads: jaEventPads, gameLog: jaGameLog },
-  en: { common: enCommon, shell: enShell, eventPads: enEventPads, gameLog: enGameLog },
+  ja: { common: jaCommon, shell: jaShell, eventPads: jaEventPads, gameLog: jaGameLog, usersConsole: jaUsersConsole },
+  en: { common: enCommon, shell: enShell, eventPads: enEventPads, gameLog: enGameLog, usersConsole: enUsersConsole },
 }
