@@ -84,14 +84,14 @@
 
     <!-- チームカラー -->
     <td v-if="teams.length > 0">
-      <div class="flex items-center gap-0.5" role="group" :aria-label="t('usersConsole.table.team')Select">
+      <div class="flex items-center gap-0.5" role="group" :aria-label="t('usersConsole.table.teamSelect')">
         <button
           type="button"
           class="h-5 w-5 shrink-0 rounded-full border border-dashed border-base-content/40"
           :class="{ 'ring-1 ': user.team === null }"
-          :aria-label="t('usersConsole.table.team')None"
+          :aria-label="t('usersConsole.table.teamNone')"
           :aria-pressed="user.team === null"
-          :title="t('usersConsole.table.team')None"
+          :title="t('usersConsole.table.teamNone')"
           @click="emit('setTeam', user.userId, null)"
         />
         <button
