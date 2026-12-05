@@ -2,12 +2,12 @@
 <template>
   <div class="space-y-3">
     <div class="flex items-center justify-between gap-2">
-      <h3 class="font-bold text-sm">{{ t('jsonMerge.preview.title') }}</h3>
-      <span class="tooltip tooltip-left" :data-tip="t('jsonMerge.preview.reload')">
+      <h3 class="font-bold text-sm">{{ 'マージ結果の確認' }}</h3>
+      <span class="tooltip tooltip-left" :data-tip="'マージ元を読み直して再計算'">
         <button
           type="button"
           class="btn btn-sm btn-square"
-          :aria-label="t('jsonMerge.preview.reload')"
+          :aria-label="'マージ元を読み直して再計算'"
           :disabled="state.isRunning.value"
           @click="state.reload()"
         >
@@ -16,11 +16,11 @@
       </span>
     </div>
 
-    <p v-if="sources.hasError.value" class="text-sm text-warning">{{ t('jsonMerge.preview.listFailed') }}</p>
+    <p v-if="sources.hasError.value" class="text-sm text-warning">{{ 'ファイル一覧を取得できないため、確認できません' }}</p>
     <p v-else-if="state.failure.value" class="text-sm text-error wrap-break-word">{{ state.failure.value }}</p>
     <p v-else-if="!state.preview.value" class="text-sm text-base-content/60">
       {{
-        state.isRunning.value || !sources.isLoaded.value ? t('jsonMerge.preview.running') : t('jsonMerge.preview.none')
+        state.isRunning.value || !sources.isLoaded.value ? '確認中…' : 'マージ元がありません'
       }}
     </p>
 
@@ -30,15 +30,15 @@
         <li v-for="item in state.preview.value.report.items" :key="item.index" class="bg-base-200 rounded p-2">
           <div class="flex items-center gap-2">
             <span class="badge badge-sm badge-neutral">{{ item.index + 1 }}</span>
-            <span class="truncate font-medium">{{ item.sourceFile || t('jsonMerge.settings.unsetSource') }}</span>
+            <span class="truncate font-medium">{{ item.sourceFile || '(ファイル未設定)' }}</span>
           </div>
           <p v-if="item.error" class="text-error text-xs mt-1 wrap-break-word">{{ item.error }}</p>
           <p v-else class="text-xs text-base-content/70 mt-1">
-            {{ t('jsonMerge.preview.counts', { events: item.eventCount, assets: item.assetCount }) }}
+            {{ `${item.eventCount} 件 / ${item.assetCount} 件` }}
             <template v-if="hasRemaps(items[item.index])">
               /
               {{
-                t('jsonMerge.preview.remapHits', { characters: item.remapHits.characters, icons: item.remapHits.icons })
+                `置き換え: キャラ ${item.remapHits.characters} 件 / アイコン ${item.remapHits.icons} 件`
               }}
             </template>
           </p>
@@ -46,14 +46,11 @@
         <li class="bg-base-200 rounded p-2 border border-dashed border-base-content/30">
           <div class="flex items-center gap-2">
             <Flag class="w-4 h-4 shrink-0" />
-            <span class="font-medium">{{ t('jsonMerge.order.main') }}</span>
+            <span class="font-medium">{{ 'この設定ファイル(本体)' }}</span>
           </div>
           <p class="text-xs text-base-content/70 mt-1">
             {{
-              t('jsonMerge.preview.counts', {
-                events: state.preview.value.report.main.eventCount,
-                assets: state.preview.value.report.main.assetCount,
-              })
+              `${state.preview.value.report.main.eventCount} 件 / ${state.preview.value.report.main.assetCount} 件`
             }}
           </p>
         </li>
@@ -61,26 +58,23 @@
 
       <p class="text-sm font-bold">
         {{
-          t('jsonMerge.preview.total', {
-            events: state.preview.value.total.eventCount,
-            assets: state.preview.value.total.assetCount,
-          })
+          `マージ後: events ${state.preview.value.total.eventCount} 件 / assets ${state.preview.value.total.assetCount} 件`
         }}
       </p>
 
       <!-- events のキー重複 (連結されるので、そのまま残る) -->
       <div v-if="diagnosis.duplicateEventKeys.length > 0" class="alert alert-warning alert-soft text-xs block">
         <p class="font-bold">
-          {{ t('jsonMerge.preview.duplicateEvents', { count: diagnosis.duplicateEventKeys.length }) }}
+          {{ `events のキーが重複しています(${diagnosis.duplicateEventKeys.length})` }}
         </p>
-        <p>{{ t('jsonMerge.preview.duplicateEventsHint') }}</p>
+        <p>{{ 'events はキーを統合せず並べるため、同じキーがそのまま残ります。キー接尾辞で避けられます' }}</p>
         <p class="mt-1 wrap-break-word">{{ shortList(diagnosis.duplicateEventKeys) }}</p>
       </div>
 
       <!-- assets の上書き (仕様どおり。情報として出す) -->
       <div v-if="diagnosis.overwrittenAssets.length > 0" class="alert alert-info alert-soft text-xs block">
-        <p class="font-bold">{{ t('jsonMerge.preview.overwritten', { count: diagnosis.overwrittenAssets.length }) }}</p>
-        <p>{{ t('jsonMerge.preview.overwrittenHint') }}</p>
+        <p class="font-bold">{{ `上書きされる assets のキー(${diagnosis.overwrittenAssets.length})` }}</p>
+        <p>{{ '後のデータのものが使われます(仕様どおり)' }}</p>
         <p class="mt-1 wrap-break-word">{{ shortList(diagnosis.overwrittenAssets) }}</p>
       </div>
     </template>
@@ -89,7 +83,6 @@
 
 <script setup lang="ts">
   import { computed } from 'vue'
-  import { useI18n } from 'vue-i18n'
   import { Flag, RefreshCw } from '@lucide/vue'
   import type { JsonMergeItemType } from '@/types/OmikujiData'
   import type { JsonMergeSources } from './useJsonMergeSources'
@@ -101,7 +94,6 @@
     items: JsonMergeItemType[]
   }>()
 
-  const { t } = useI18n()
 
   const LIST_LIMIT = 20
 
@@ -116,7 +108,7 @@
   const shortList = (keys: string[]): string => {
     const shown = keys.slice(0, LIST_LIMIT).join(', ')
     return keys.length > LIST_LIMIT
-      ? `${shown} ${t('jsonMerge.preview.more', { count: keys.length - LIST_LIMIT })}`
+      ? `${shown} …ほか ${keys.length - LIST_LIMIT} 件`
       : shown
   }
 </script>
