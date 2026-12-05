@@ -34,3 +34,17 @@
   - 依頼書の構造と対象範囲を優先し、分割3/4の対象には触れない
 - 残っていること: `npm test` / `npm run tsc` の実行（GitHub連携上では実行できないため、依頼者側で確認）
 - 詰まっている点: なし
+
+## ScoreRecords と共通部品の i18n 移行（分割3）／ブランチ: console-i18n
+
+- 状態: 着手
+- 開始日: 2026-12-06
+- やったこと:
+  - 分割2を含む `console-i18n` ブランチの現行コードと、ScoreRecords / 共通入力欄の MessageMap を確認
+  - 対象ディレクトリと既存辞書・日英キー一致テストを確認
+- 決めたこと:
+  - 分割2の変更を維持して同じブランチへ積む
+  - 記録入力欄は UsersConsole と ScoreRecords の両方で使う `common.scoreRecordFields.*` に移す
+  - 自動更新・更新は既存の `common.toolbar.*` を再利用し、エラー・更新時刻のみ追加
+- 残っていること: 辞書追加、ScoreRecords / 共通部品の移行、3つの MessageMap 削除、参照確認、ブランチ更新
+- 詰まっている点: なし
