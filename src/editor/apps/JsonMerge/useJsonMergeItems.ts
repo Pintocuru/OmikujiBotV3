@@ -1,7 +1,6 @@
 // src/editor/apps/JsonMerge/useJsonMergeItems.ts
 import { computed, ref, watch } from 'vue'
 import { storeToRefs } from 'pinia'
-import { useI18n } from 'vue-i18n'
 import { JsonMergeItemSchema, type JsonMergeItemType } from '@/types/OmikujiData'
 import { generateId } from '@/types/core'
 import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
@@ -14,7 +13,6 @@ import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
 export function useJsonMergeItems() {
   const store = useOmikujiStore()
   const { data } = storeToRefs(store)
-  const { t } = useI18n()
 
   // v-model (ドラッグでの並べ替え) 用
   const items = computed<JsonMergeItemType[]>({
@@ -54,7 +52,7 @@ export function useJsonMergeItems() {
       ...JSON.parse(JSON.stringify(source)),
       id: newId,
       key: newId,
-      name: `${source.name}${t('jsonMerge.settings.copySuffix')}`,
+      name: `${source.name}(コピー)`,
     }
     const next = [...items.value]
     next.splice(index + 1, 0, duplicated)
