@@ -1,10 +1,26 @@
 // src/console/control/UsersConsole/scripts/usersConsole.test.ts
 import { describe, expect, it } from 'vitest'
 import type { UserListItemType } from '@/types/api'
-import { buildTeamTotals, chunkUpdates, pickTeams, sortUsers } from './usersConsole'
+import { buildTeamTotals, chunkUpdates, parseScoreInput, pickTeams, sortUsers } from './usersConsole'
 
 const user = (userId: string, team: UserListItemType['team'], score = 0): UserListItemType =>
   ({ userId, team, score }) as UserListItemType
+
+describe('parseScoreInput', () => {
+  it.each([
+    ['12', 12],
+    ['-3', -3],
+    ['1.5', 1.5],
+    [' 7 ', 7],
+    ['1e3', 1000],
+    ['', null],
+    ['   ', null],
+    ['abc', null],
+    ['Infinity', null],
+  ])('入力 %j を %j に変換する', (value, expected) => {
+    expect(parseScoreInput(value)).toBe(expected)
+  })
+})
 
 describe('chunkUpdates', () => {
   it('200件を超える更新を200件ずつに分割する', () => {
