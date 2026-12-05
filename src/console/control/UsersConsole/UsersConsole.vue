@@ -11,7 +11,7 @@
 
     <main v-if="status === 'loading' || status === 'online'" class="mx-auto flex w-full max-w-6xl flex-col gap-3 p-4">
       <div v-if="actionError" class="alert alert-error py-2 text-sm">
-        <span class="break-all">{{ usersMessages.errors.action(actionError) }}</span>
+        <span class="break-all">{{ t('usersConsole.errors.action', { message: actionError }) }}</span>
       </div>
 
       <div v-if="mockError" class="alert alert-error py-2 text-sm">
@@ -43,7 +43,7 @@
       <p v-if="status === 'loading'" class="py-8 text-center">
         <span class="loading loading-spinner loading-md opacity-60" />
       </p>
-      <p v-else-if="users.length === 0" class="py-8 text-center opacity-60">{{ usersMessages.table.noUsers }}</p>
+      <p v-else-if="users.length === 0" class="py-8 text-center opacity-60">{{ t('usersConsole.table.noUsers') }}</p>
       <UserTable
         v-else
         :users="visibleUsers"
@@ -71,6 +71,8 @@
 </template>
 
 <script setup lang="ts">
+  import { useI18n } from 'vue-i18n'
+  const { t } = useI18n()
   import { computed, nextTick, ref, watch } from 'vue'
   import type { UserListItemType } from '@/types/api'
   import type { TeamFilter, UserSortDirection, UserSortKey } from '@/console/types'
@@ -79,7 +81,6 @@
   import { useTeamSettings } from './composables/useTeamSettings'
   import { loadRecordTitleSuggestion } from './composables/useRecordTitleSuggestion'
   import { useUsersConsole } from './composables/useUsersConsole'
-  import { usersMessages } from './maps/UsersMessageMap'
   import { usersDevMessages } from './maps/UsersDevMessageMap'
   import { buildTeamTotals, filterUsers, sortUsers } from './scripts/usersConsole'
   import TeamBars from './components/TeamBars.vue'

@@ -4,12 +4,12 @@
     <td>
       <div
         class="tooltip tooltip-right"
-        :data-tip="user.pinned ? usersMessages.table.pinOff : usersMessages.table.pinOn"
+        :data-tip="user.pinned ? t('usersConsole.table.pinOff') : t('usersConsole.table.pinOn')"
       >
         <button
           class="btn btn-ghost btn-xs btn-square"
           :class="user.pinned ? 'text-primary' : 'opacity-30'"
-          :aria-label="user.pinned ? usersMessages.table.pinOff : usersMessages.table.pinOn"
+          :aria-label="user.pinned ? t('usersConsole.table.pinOff') : t('usersConsole.table.pinOn')"
           @click="emit('setPinned', user.userId, !user.pinned)"
         >
           📌
@@ -61,8 +61,8 @@
         <!-- 二つ名・バッジ・タグ編集 -->
         <button
           class="btn btn-ghost btn-xs btn-square"
-          :aria-label="usersMessages.table.edit"
-          :title="usersMessages.table.edit"
+          :aria-label="t('usersConsole.table.edit')"
+          :title="t('usersConsole.table.edit')"
           @click="emit('edit', user.userId)"
         >
           <Pencil class="h-3 w-3" />
@@ -72,7 +72,7 @@
         <span v-if="platformAccessLabel(user.platformAccessLevel)" class="badge badge-outline badge-xs shrink-0">
           {{ platformAccessLabel(user.platformAccessLevel) }}
         </span>
-        <span v-if="user.isManual" class="badge badge-outline badge-sm" :title="usersMessages.table.manual">
+        <span v-if="user.isManual" class="badge badge-outline badge-sm" :title="t('usersConsole.table.manual')">
           <Hand class="h-3 w-3" />
         </span>
         <template v-else>
@@ -84,14 +84,14 @@
 
     <!-- チームカラー -->
     <td v-if="teams.length > 0">
-      <div class="flex items-center gap-0.5" role="group" :aria-label="usersMessages.table.teamSelect">
+      <div class="flex items-center gap-0.5" role="group" :aria-label="t('usersConsole.table.team')Select">
         <button
           type="button"
           class="h-5 w-5 shrink-0 rounded-full border border-dashed border-base-content/40"
           :class="{ 'ring-1 ': user.team === null }"
-          :aria-label="usersMessages.table.teamNone"
+          :aria-label="t('usersConsole.table.team')None"
           :aria-pressed="user.team === null"
-          :title="usersMessages.table.teamNone"
+          :title="t('usersConsole.table.team')None"
           @click="emit('setTeam', user.userId, null)"
         />
         <button
@@ -124,8 +124,8 @@
       </div>
     </td>
     <td>
-      <div v-if="user.isManual" class="tooltip tooltip-top" :data-tip="usersMessages.table.remove">
-        <button class="btn btn-ghost btn-xs btn-square" :aria-label="usersMessages.table.remove" @click="confirmRemove">
+      <div v-if="user.isManual" class="tooltip tooltip-top" :data-tip="t('usersConsole.table.remove')">
+        <button class="btn btn-ghost btn-xs btn-square" :aria-label="t('usersConsole.table.remove')" @click="confirmRemove">
           <X class="w-3 h-3" />
         </button>
       </div>
@@ -134,12 +134,13 @@
 </template>
 
 <script setup lang="ts">
+  import { useI18n } from 'vue-i18n'
+  const { t } = useI18n()
   import type { UserListItemType } from '@/types/api'
   import type { DaisyUIColorType } from '@/types/core'
   import type { UserAccessLevelType } from '@/types/OmikenComment'
   import { dialog } from '@/common/Dialog/dialogState'
   import { formatNumber } from '@/console/common/scripts/formatters'
-  import { usersMessages } from '../maps/UsersMessageMap'
   import { parseScoreInput, TEAM_STYLE } from '../scripts/usersConsole'
   import { userTagEntries } from '../scripts/userTags'
   import { Hand, Pencil, X } from '@lucide/vue'
@@ -166,11 +167,11 @@
   const platformAccessLabel = (level: UserAccessLevelType): string | null => {
     switch (level) {
       case 'owner':
-        return usersMessages.table.owner
+        return t('usersConsole.table.owner')
       case 'moderator':
-        return usersMessages.table.moderator
+        return t('usersConsole.table.moderator')
       case 'member':
-        return usersMessages.table.member
+        return t('usersConsole.table.member')
       default:
         return null
     }
@@ -188,8 +189,8 @@
 
   const confirmRemove = async () => {
     const confirmed = await dialog.confirmDelete({
-      title: usersMessages.confirm.removeTitle(props.user.userName),
-      text: usersMessages.confirm.removeText,
+      title: t('usersConsole.confirm.removeTitle', { userName: props.user.userName }),
+      text: t('usersConsole.confirm.removeText'),
     })
     if (confirmed) emit('remove', props.user.userId)
   }

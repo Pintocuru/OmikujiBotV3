@@ -3,7 +3,7 @@
   <div class="flex flex-wrap items-center justify-between gap-2">
     <label class="input input-sm input-bordered flex w-48 items-center gap-2">
       <Search class="h-4 w-4 shrink-0 opacity-60" aria-hidden="true" />
-      <input v-model="query" type="search" class="grow" :aria-label="usersMessages.toolbox.searchLabel" />
+      <input v-model="query" type="search" class="grow" :aria-label="t('usersConsole.toolbox.searchLabel')" />
     </label>
     <span class="inline-flex items-center gap-1 text-xs opacity-60">
       <Users class="h-3.5 w-3.5" aria-hidden="true" />
@@ -13,8 +13,9 @@
 </template>
 
 <script setup lang="ts">
+  import { useI18n } from 'vue-i18n'
+  const { t } = useI18n()
   import { Search, Users } from '@lucide/vue'
-  import { usersMessages } from '../maps/UsersMessageMap'
 
   defineProps<{
     shown: number

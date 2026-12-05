@@ -1,23 +1,23 @@
 <!-- src/console/control/UsersConsole/components/UserBadgeTitleDialog.vue -->
 <!-- ユーザーごとの二つ名 (title)・アプリ付与バッジ・汎用タグを編集する。バッジは差分、タグは全体を保存する -->
 <template>
-  <ModalDialog ref="modalDialogRef" :title="usersMessages.editor.title(user?.userName ?? '')">
+  <ModalDialog ref="modalDialogRef" :title="t('usersConsole.editor.title', { userName: user?.userName ?? '' })">
     <section class="mt-4">
       <label class="form-control">
-        <span class="label-text mb-1 text-sm font-semibold">{{ usersMessages.editor.titleLabel }}</span>
+        <span class="label-text mb-1 text-sm font-semibold">{{ t('usersConsole.editor.titleLabel') }}</span>
         <input
           v-model="draftTitle"
           type="text"
           class="input input-bordered input-sm w-full"
           :maxlength="USER_TITLE_MAX_LENGTH"
-          :placeholder="usersMessages.editor.titlePlaceholder"
+          :placeholder="t('usersConsole.editor.titlePlaceholder')"
           @keydown.enter="onEnter($event, save)"
         />
       </label>
     </section>
 
     <section class="mt-5">
-      <h4 class="mb-2 text-sm font-semibold">{{ usersMessages.editor.badges }}</h4>
+      <h4 class="mb-2 text-sm font-semibold">{{ t('usersConsole.editor.badges') }}</h4>
       <ul v-if="draftBadges.length > 0" class="mb-3 flex flex-wrap gap-3">
         <li
           v-for="(badge, index) in draftBadges"
@@ -28,18 +28,18 @@
           <span class="max-w-32 truncate text-sm" :title="badge.label">{{ badge.label }}</span>
           <button
             class="btn btn-ghost btn-xs btn-square text-error"
-            :aria-label="usersMessages.editor.removeBadge(badge.label)"
+            :aria-label="t('usersConsole.editor.removeBadge', { label: badge.label })"
             @click="removeBadge(index)"
           >
             <X class="h-4 w-4" />
           </button>
         </li>
       </ul>
-      <p v-else class="mb-3 text-xs opacity-60">{{ usersMessages.editor.noBadges }}</p>
+      <p v-else class="mb-3 text-xs opacity-60">{{ t('usersConsole.editor.noBadges') }}</p>
 
       <div class="flex flex-col gap-2 rounded-box border border-base-300 p-3">
         <label class="form-control w-full">
-          <span class="label-text mb-1 text-xs">{{ usersMessages.editor.image }}</span>
+          <span class="label-text mb-1 text-xs">{{ t('usersConsole.editor.image') }}</span>
           <input
             ref="fileInput"
             type="file"
@@ -55,7 +55,7 @@
             v-model="badgeLabel"
             type="text"
             class="input input-bordered input-sm min-w-0 grow"
-            :placeholder="usersMessages.editor.badgeLabel"
+            :placeholder="t('usersConsole.editor.badgeLabel')"
             @keydown.enter="onEnter($event, addBadge)"
           />
           <button
@@ -68,12 +68,12 @@
             <Plus class="h-4 w-4" />
           </button>
         </div>
-        <p class="text-xs opacity-60">{{ usersMessages.editor.imageHint(MAX_BADGE_IMAGE_MB, MAX_BADGE_IMAGE_EDGE) }}</p>
+        <p class="text-xs opacity-60">{{ t('usersConsole.editor.imageHint', { maxMb: MAX_BADGE_IMAGE_MB, edge: MAX_BADGE_IMAGE_EDGE }) }}</p>
       </div>
     </section>
 
     <section class="mt-5">
-      <h4 class="mb-2 text-sm font-semibold">{{ usersMessages.editor.tags }}</h4>
+      <h4 class="mb-2 text-sm font-semibold">{{ t('usersConsole.editor.tags') }}</h4>
       <ul v-if="draftTags.length > 0" class="mb-3 flex flex-col gap-2">
         <li v-for="(tag, index) in draftTags" :key="index" class="flex items-center gap-2">
           <input
@@ -81,34 +81,34 @@
             type="text"
             class="input input-bordered input-sm min-w-0 grow"
             :maxlength="USER_TAG_KEY_MAX_LENGTH"
-            :placeholder="usersMessages.editor.tagKey"
-            :aria-label="usersMessages.editor.tagKey"
+            :placeholder="t('usersConsole.editor.tagKey')"
+            :aria-label="t('usersConsole.editor.tagKey')"
           />
           <input
             v-model="tag.value"
             type="text"
             class="input input-bordered input-sm min-w-0 grow"
             :maxlength="USER_TAG_VALUE_MAX_LENGTH"
-            :placeholder="usersMessages.editor.tagValue"
-            :aria-label="usersMessages.editor.tagValue"
+            :placeholder="t('usersConsole.editor.tagValue')"
+            :aria-label="t('usersConsole.editor.tagValue')"
           />
           <button
             class="btn btn-ghost btn-xs btn-square text-error"
-            :aria-label="usersMessages.editor.removeTag(tag.key)"
-            :title="usersMessages.editor.removeTag(tag.key)"
+            :aria-label="t('usersConsole.editor.removeTag', { key: tag.key })"
+            :title="t('usersConsole.editor.removeTag', { key: tag.key })"
             @click="removeTag(index)"
           >
             <X class="h-4 w-4" />
           </button>
         </li>
       </ul>
-      <p v-else class="mb-3 text-xs opacity-60">{{ usersMessages.editor.noTags }}</p>
+      <p v-else class="mb-3 text-xs opacity-60">{{ t('usersConsole.editor.noTags') }}</p>
       <button class="btn btn-outline btn-sm" @click="addTag">
         <Plus class="h-4 w-4" />
-        {{ usersMessages.editor.addTag }}
+        {{ t('usersConsole.editor.addTag') }}
       </button>
       <p v-if="tagError" class="mt-2 text-xs text-error">{{ tagError }}</p>
-      <p class="mt-2 text-xs opacity-60">{{ usersMessages.editor.tagsResetHint }}</p>
+      <p class="mt-2 text-xs opacity-60">{{ t('usersConsole.editor.tagsResetHint') }}</p>
     </section>
 
     <template #actions>
@@ -119,12 +119,12 @@
 </template>
 
 <script setup lang="ts">
+  import { useI18n } from 'vue-i18n'
+  const { t } = useI18n()
   import { ref } from 'vue'
   import { USER_TAG_KEY_MAX_LENGTH, USER_TAG_VALUE_MAX_LENGTH, type UserListItemType } from '@/types/api'
   import { Plus, X } from '@lucide/vue'
   import { onEnter } from '@/console/common/scripts/imeEnter'
-  import { usersMessages } from '../maps/UsersMessageMap'
-  import { dialogMessages } from '@/console/common/maps/DialogMessageMap'
   import ModalDialog from '@/console/common/components/ModalDialog.vue'
   import { diffBadges, type BadgeDiff } from '../scripts/badgeDiff'
   import { buildUserTags, sameUserTags, userTagDrafts, type UserTagDraft } from '../scripts/userTags'
@@ -178,15 +178,15 @@
     if (validationError) {
       imageError.value =
         validationError === 'unsupported-type'
-          ? usersMessages.editor.imageTypeError
-          : usersMessages.editor.imageSizeError(MAX_BADGE_IMAGE_MB)
+          ? t('usersConsole.editor.imageTypeError')
+          : t('usersConsole.editor.imageSizeError', { maxMb: MAX_BADGE_IMAGE_MB })
       target.value = ''
       return
     }
     try {
       pendingImage.value = await resizeBadgeImage(file)
     } catch {
-      imageError.value = usersMessages.editor.imageReadError
+      imageError.value = t('usersConsole.editor.imageReadError')
       target.value = ''
     }
   }
@@ -221,14 +221,14 @@
     if (builtTags.error) {
       tagError.value =
         builtTags.error === 'empty-key'
-          ? usersMessages.editor.tagEmptyKeyError
+          ? t('usersConsole.editor.tagEmptyKeyError')
           : builtTags.error === 'key-too-long'
-            ? usersMessages.editor.tagKeyTooLongError(USER_TAG_KEY_MAX_LENGTH)
+            ? t('usersConsole.editor.tagKeyTooLongError', { max: USER_TAG_KEY_MAX_LENGTH })
             : builtTags.error === 'unsafe-key'
-              ? usersMessages.editor.tagUnsafeKeyError
+              ? t('usersConsole.editor.tagUnsafeKeyError')
               : builtTags.error === 'value-too-long'
-                ? usersMessages.editor.tagValueTooLongError(USER_TAG_VALUE_MAX_LENGTH)
-                : usersMessages.editor.tagDuplicateKeyError
+                ? t('usersConsole.editor.tagValueTooLongError', { max: USER_TAG_VALUE_MAX_LENGTH })
+                : t('usersConsole.editor.tagDuplicateKeyError')
       return
     }
     const title = draftTitle.value.trim()

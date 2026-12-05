@@ -1,7 +1,7 @@
 <!-- src/console/control/UsersConsole/components/UserTable.vue -->
 <template>
   <UserSearchBar v-model:query="query" :shown="users.length" :total="totalCount" />
-  <p v-if="users.length === 0" class="py-8 text-center opacity-60">{{ usersMessages.table.noMatch }}</p>
+  <p v-if="users.length === 0" class="py-8 text-center opacity-60">{{ t('usersConsole.table.noMatch') }}</p>
   <div v-else class="overflow-x-auto">
     <table class="table table-sm">
       <thead>
@@ -9,19 +9,19 @@
           <th class="w-10" />
           <th>
             <button type="button" class="inline-flex items-center gap-1" @click="emit('sort', 'name')">
-              {{ usersMessages.table.user }}
+              {{ t('usersConsole.table.user') }}
               <component :is="sortIcon('name')" class="h-3.5 w-3.5" :class="{ 'text-primary': sortKey === 'name' }" />
             </button>
           </th>
           <th v-if="teams.length > 0">
             <button type="button" class="inline-flex items-center gap-1" @click="emit('sort', 'team')">
-              {{ usersMessages.table.team }}
+              {{ t('usersConsole.table.team') }}
               <component :is="sortIcon('team')" class="h-3.5 w-3.5" :class="{ 'text-primary': sortKey === 'team' }" />
             </button>
           </th>
           <th class="text-right">
             <button type="button" class="inline-flex items-center gap-1" @click="emit('sort', 'score')">
-              {{ usersMessages.table.score }}
+              {{ t('usersConsole.table.score') }}
               <component :is="sortIcon('score')" class="h-3.5 w-3.5" :class="{ 'text-primary': sortKey === 'score' }" />
             </button>
           </th>
@@ -48,10 +48,11 @@
 </template>
 
 <script setup lang="ts">
+  import { useI18n } from 'vue-i18n'
+  const { t } = useI18n()
   import type { UserListItemType } from '@/types/api'
   import type { DaisyUIColorType } from '@/types/core'
   import type { UserSortDirection, UserSortKey } from '@/console/types'
-  import { usersMessages } from '../maps/UsersMessageMap'
   import UserRow from './UserRow.vue'
   import UserSearchBar from './UserSearchBar.vue'
   import { ArrowDown, ArrowUp, ArrowUpDown } from '@lucide/vue'

@@ -1,8 +1,8 @@
 <!-- src/console/control/UsersConsole/components/UsersResetDialog.vue -->
 <!-- 消去する項目をチェックボックスで選び、選択項目を列挙して確認してからリセットする -->
 <template>
-  <ModalDialog ref="modalDialogRef" :title="usersMessages.reset.title" size="sm" :busy="confirming">
-    <p class="py-2 text-sm opacity-70">{{ usersMessages.reset.description }}</p>
+  <ModalDialog ref="modalDialogRef" :title="t('usersConsole.reset.title')" size="sm" :busy="confirming">
+    <p class="py-2 text-sm opacity-70">{{ t('usersConsole.reset.description') }}</p>
 
     <fieldset class="space-y-1 py-2">
       <label
@@ -11,32 +11,32 @@
         class="label cursor-pointer justify-start gap-3 rounded-box px-2 py-1.5 text-sm hover:bg-base-200"
       >
         <input v-model="selectedTargets" type="checkbox" :value="target" class="checkbox checkbox-sm" />
-        <span>{{ usersMessages.reset.targets[target] }}</span>
+        <span>{{ t(`usersConsole.reset.targets.${target}`) }}</span>
       </label>
     </fieldset>
 
     <template #actions>
       <button class="btn btn-ghost btn-sm" :disabled="confirming" @click="close">
-        {{ dialogMessages.cancel }}
+        {{ t('common.dialog.cancel') }}
       </button>
       <button
         class="btn btn-warning btn-sm"
         :disabled="selectedTargets.length === 0 || confirming"
         @click="confirmReset"
       >
-        {{ usersMessages.reset.nextButton }}
+        {{ t('usersConsole.reset.nextButton') }}
       </button>
     </template>
   </ModalDialog>
 </template>
 
 <script setup lang="ts">
+  import { useI18n } from 'vue-i18n'
+  const { t } = useI18n()
   import { ref } from 'vue'
   import { dialog } from '@/common/Dialog/dialogState'
   import ModalDialog from '@/console/common/components/ModalDialog.vue'
-  import { dialogMessages } from '@/console/common/maps/DialogMessageMap'
   import { UserStatsResetTargetSchema, type UserStatsResetTargetType } from '@/types/api'
-  import { usersMessages } from '../maps/UsersMessageMap'
 
   const emit = defineEmits<{ reset: [targets: UserStatsResetTargetType[]] }>()
 
@@ -60,11 +60,11 @@
     try {
       const confirmed = await dialog.confirm({
         tone: 'warning',
-        title: usersMessages.reset.confirmTitle,
-        text: usersMessages.reset.confirmText,
-        items: targets.map((target) => usersMessages.reset.targets[target]),
-        note: usersMessages.reset.confirmNote,
-        confirmLabel: usersMessages.reset.confirmButton,
+        title: t('usersConsole.reset.confirmTitle'),
+        text: t('usersConsole.reset.confirmText'),
+        items: targets.map((target) => t(`usersConsole.reset.targets.${target}`)),
+        note: t('usersConsole.reset.confirmNote'),
+        confirmLabel: t('usersConsole.reset.confirmButton'),
       })
       if (!confirmed) return
 
