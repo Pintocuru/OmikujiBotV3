@@ -38,6 +38,20 @@ tags は視聴者の属性を保持し、UI 側で表示・集計するための
 - `resetUserStats` は LiveConsole の手動操作専用。Generator／gameScript から呼ばない。
 - サーバーがない場合や通信に失敗した場合も、gameScript の表示・処理を止めない。
 
+## ユーザー情報更新 API の共通方針
+
+ユーザー情報の変更入口は、既存の `update-user-stats` に集約する。`title` だけの専用付与 API など、項目ごとの別 API は増やさない。項目ごとに操作方法は異なってよいが、更新経路は共通にする。
+
+- `title`：`set` で置き換える（二つ名）。
+- `team`：`set` で置き換える。`null` で所属を解除する。
+- `score`：`addScore` に数値を渡して加算する。負数は減算として扱い、直接設定・別の減算操作は設けない。`0` は変化なし。
+- `tags`：今回定めた key 単位の置き換え操作を使う。型は `Record<string,string>` のまま。
+- `badges`：既存の付与・削除操作を同じ `update-user-stats` の中で使う。バッジ専用の更新 API は増やさない。
+
+Generator／gameScript／Console のいずれも、この共通 API を利用する。呼び出し可能な層や例外時の扱いは `development/conventions/obs-server-access.md` に従う。`resetUserStats` は引き続き Generator／gameScript から利用しない。
+
+既存の `grantUserAwards()` は称号・バッジ専用の更新経路として増殖させない。共通 API を直接利用できる構成に整理し、薄いラッパーを残す必要性は実装時に確認する。
+
 ## 分割と依存関係
 
 1. `user-tags-structure.md` — 型・永続化・同期・load-users を `Record<string,string>` に統一
