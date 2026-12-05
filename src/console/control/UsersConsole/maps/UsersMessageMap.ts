@@ -18,7 +18,7 @@ export const usersMessages = {
   toolbox: {
     searchPlaceholder: '名前で検索',
     team: 'チーム',
-    teamNone: '-',
+    noTeamMark: '-',
     teamSettings: 'チーム設定',
     userCount: (visible: number, total: number) => `${visible} / ${total}人`,
   },
@@ -34,11 +34,10 @@ export const usersMessages = {
     description: '空欄にすると、初期の名前に戻ります。',
     placeholder: '初期の名前',
     maxLength: 20,
-    save: '保存',
-    cancel: 'キャンセル',
     reset: '初期の名前に戻す',
   },
   actions: {
+    manualAdd: '手動追加',
     placeholder: 'ユーザーを追加(コメントしない人など)',
     add: '追加',
     menu: 'その他の操作',
@@ -53,7 +52,6 @@ export const usersMessages = {
     description:
       'チームに所属している、または得点があるユーザーを保存します。保存に成功すると、ユーザーの得点だけを 0 に戻します。',
     save: '記録してリセット',
-    cancel: 'キャンセル',
   },
   resetScopes: {
     title: '操作結果のリセット',
