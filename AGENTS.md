@@ -51,3 +51,31 @@
 
 ### 詰まっている点
 - なし
+
+## ユーザー汎用タグ 分割2: サーバー側の操作（ブランチ: user-tags）
+
+- 状態: 完了（patch 提出。プッシュは GitHub 連携ツールが 403 のためできず、依頼者が適用する）
+- 開始日: 2026-12-05
+- 方針メモ: development/work/user-tags-server-ops.md（受け入れ条件の正）
+
+### やったこと
+- 分割1が `user-tags` にプッシュ済みであることを AGENTS.md で確認した。
+- 総覧・本分割の方針メモと、`UserStatsApi.ts`・`userStatsHandler.ts`・`userStatsApi.ts`・既存テストを読んだ。
+- `UserStatsUpdateSchema` に `setTag: { key, value }`（`UserTagSetSchema`）を追加し、`userStatsHandler.updateUserStats` に適用処理を追加した。
+- `userStatsHandler.updateUser.test.ts` に `setTag` のテストを追加した（置換・他 key 不変・空文字・不正入力・適用順序・複数更新の順序）。
+- 方針メモと総覧に、決めた操作名・適用順序・上限値を反映した。
+- `userStatsHandler.updateUser.test.ts` を実行し、28 テスト成功（こちらで実行済み）。tsc・全体テスト・lint は未実行。
+
+### 決めたこと
+- 操作名とリクエスト形状は既存 API の命名規則に合わせ、`setTag: { key, value }`（1更新につき1組）とした。複数 key は同じ userId の更新を配列に並べる。
+- 適用順序は `set` → `setTag` → `addScore` → `removeBadges` → `addBadges`。同じ userId の更新が複数あるときは配列の順。
+- 上限値は key 1〜50 文字（空白だけ不可、`__proto__` 不可）、value 0〜200 文字。tags の key 数の上限は設けない。
+- `__proto__` の拒否は、userId と同様にハンドラーで `isSafeRecordKey` を使う（型定義側にサーバーのユーティリティを持ち込まない）。
+- クライアントの `userStatsApi.updateUserStats` は `UserStatsUpdateType` をそのまま受けるため変更しない。
+
+### 残っていること
+- 依頼者による tsc・全体テスト・lint の実行（未実行）。
+- patch の適用とプッシュ（依頼者）。
+
+### 詰まっている点
+- GitHub 連携ツールの書き込みが 403 で、プッシュできない。
