@@ -15,23 +15,23 @@
       </div>
       <label class="label cursor-pointer gap-2 text-sm">
         <input v-model="unique" type="checkbox" class="toggle toggle-sm toggle-primary" />
-        ユーザーごとに1件
+        {{ t('gameLog.ranking.unique') }}
       </label>
       <label class="label gap-2 text-sm">
-        表示件数
+        {{ t('gameLog.ranking.limit') }}
         <input v-model.number="limit" type="number" min="1" max="200" class="input input-sm input-bordered w-20" />
       </label>
     </div>
 
-    <p v-if="rows.length === 0" class="py-8 text-center opacity-60">まだ記録がありません</p>
+    <p v-if="rows.length === 0" class="py-8 text-center opacity-60">{{ t('gameLog.ranking.empty') }}</p>
     <div v-else class="overflow-x-auto">
       <table class="table table-zebra table-sm">
         <thead>
           <tr>
-            <th class="w-16">順位</th>
-            <th>ユーザー</th>
-            <th class="text-right">スコア</th>
-            <th class="text-right">記録時刻</th>
+            <th class="w-16">{{ t('gameLog.ranking.columns.rank') }}</th>
+            <th>{{ t('gameLog.ranking.columns.user') }}</th>
+            <th class="text-right">{{ t('gameLog.ranking.columns.score') }}</th>
+            <th class="text-right">{{ t('gameLog.ranking.columns.createdAt') }}</th>
           </tr>
         </thead>
         <tbody>
@@ -59,15 +59,21 @@
 
 <script setup lang="ts">
   import { computed, ref } from 'vue'
-  import { GameStateType } from '@/types/api'
+  import { useI18n } from 'vue-i18n'
+  import type { GameStateType } from '@/types/api'
   import { formatDateTime, formatNumber } from '@/console/common/scripts/formatters'
   import { buildRanking } from '../scripts/summarizeState'
-  import { RankingSortOrder } from '@/console/types'
+  import type { RankingSortOrder } from '@/console/types'
   import UserIcon from '@/console/common/components/UserIcon.vue'
 
+  const { t } = useI18n()
   const props = defineProps<{ state: GameStateType }>()
 
-  const sortOrders: Record<RankingSortOrder, string> = { high: '高い順', low: '低い順', new: '新しい順' }
+  const sortOrders = computed<Record<RankingSortOrder, string>>(() => ({
+    high: t('gameLog.ranking.sort.high'),
+    low: t('gameLog.ranking.sort.low'),
+    new: t('gameLog.ranking.sort.new'),
+  }))
   const sortOrder = ref<RankingSortOrder>('high')
   const unique = ref(true)
   const limit = ref(20)

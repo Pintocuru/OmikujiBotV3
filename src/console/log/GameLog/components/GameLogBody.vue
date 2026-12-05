@@ -12,18 +12,17 @@
     </aside>
 
     <section class="flex min-w-0 flex-col gap-3">
-      <p v-if="status === 'loading'" class="py-8 text-center opacity-60">読み込み中...</p>
+      <p v-if="status === 'loading'" class="py-8 text-center opacity-60">{{ t('gameLog.body.loading') }}</p>
       <p v-else-if="!selectedStreamId" class="py-8 text-center opacity-60">
-        配信を選ぶと、ゲームの記録を表示します。GameRanking が動くと、ここに記録が増えていきます。
+        {{ t('gameLog.body.selectStream') }}
       </p>
       <p v-else-if="eventKeys.length === 0" class="py-8 text-center opacity-60">
-        この配信には、まだゲームの記録がありません
+        {{ t('gameLog.body.noRecordsForStream') }}
       </p>
 
       <template v-else>
-        <!-- eventKey (ゲームごと) -->
         <div class="flex flex-wrap items-center gap-2">
-          <span class="text-sm opacity-60">イベント</span>
+          <span class="text-sm opacity-60">{{ t('gameLog.body.event') }}</span>
           <button
             v-for="key in eventKeys"
             :key="key"
@@ -36,7 +35,6 @@
           </button>
         </div>
 
-        <!-- 表示の切り替え -->
         <div role="tablist" class="tabs tabs-bordered">
           <button
             v-for="(name, key) in views"
@@ -61,13 +59,16 @@
 </template>
 
 <script setup lang="ts">
-  import { ref } from 'vue'
+  import { computed, ref } from 'vue'
+  import { useI18n } from 'vue-i18n'
   import type { GameStateListItemType, GameStateType, StreamGameFileType } from '@/types/api'
   import type { ConsoleStatus } from '@/console/types'
   import StreamList from './StreamList.vue'
   import RankingTable from './RankingTable.vue'
   import UserStatsTable from './UserStatsTable.vue'
   import LogList from './LogList.vue'
+
+  const { t } = useI18n()
 
   defineProps<{
     status: ConsoleStatus
@@ -85,6 +86,10 @@
     selectEventKey: [eventKey: string]
   }>()
 
-  const views = { ranking: 'ランキング', users: 'ユーザー別', logs: 'ログ' } as const
-  const view = ref<keyof typeof views>('ranking')
+  const views = computed(() => ({
+    ranking: t('gameLog.body.views.ranking'),
+    users: t('gameLog.body.views.users'),
+    logs: t('gameLog.body.views.logs'),
+  }))
+  const view = ref<keyof typeof views.value>('ranking')
 </script>

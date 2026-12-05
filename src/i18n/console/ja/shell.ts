@@ -15,6 +15,15 @@ export const shell = {
     offline: '未接続',
     checking: '確認中',
     switchTo: '{mode}に切り替え',
+    mode: { express: 'Express', plugin: 'プラグイン' },
+    switchFailed: {
+      title: 'サーバーを切り替えられませんでした',
+      body: '{mode}に接続できません。サーバーが起動していることを確認してください',
+    },
+  },
+  windowOpenFailed: {
+    title: 'ウィンドウを開けませんでした',
+    body: 'ブラウザのポップアップのブロックを解除してください',
   },
   status: {
     offlineTitle: 'サーバーに接続できません',

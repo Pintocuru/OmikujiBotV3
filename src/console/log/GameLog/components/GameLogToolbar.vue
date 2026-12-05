@@ -2,8 +2,10 @@
 <!-- ゲームの記録画面の上部: 更新状況・自動更新・更新ボタン・開発用のテスト記録追加 -->
 <template>
   <div class="flex flex-wrap items-center justify-end gap-3 px-4 pt-3">
-    <span v-if="status === 'error'" class="badge badge-error">エラー</span>
-    <span v-if="lastLoadedAt" class="hidden text-xs opacity-60 sm:inline">更新 {{ formatTime(lastLoadedAt) }}</span>
+    <span v-if="status === 'error'" class="badge badge-error">{{ t('common.toolbar.error') }}</span>
+    <span v-if="lastLoadedAt" class="hidden text-xs opacity-60 sm:inline">
+      {{ t('common.toolbar.updatedAt', { time: formatTime(lastLoadedAt) }) }}
+    </span>
     <label class="label cursor-pointer gap-2 text-sm">
       <input
         :checked="autoRefresh"
@@ -11,9 +13,9 @@
         class="toggle toggle-sm toggle-primary"
         @change="emit('update:autoRefresh', ($event.target as HTMLInputElement).checked)"
       />
-      自動更新
+      {{ t('common.toolbar.autoRefresh') }}
     </label>
-    <button class="btn btn-sm btn-neutral" @click="emit('refresh')">更新</button>
+    <button class="btn btn-sm btn-neutral" @click="emit('refresh')">{{ t('common.toolbar.refresh') }}</button>
     <!-- 開発サーバー専用: 本番では GameRanking が記録を追記するが、開発サーバーには追記する側がいない -->
     <button
       v-if="isDev"
@@ -32,9 +34,12 @@
 </template>
 
 <script setup lang="ts">
+  import { useI18n } from 'vue-i18n'
   import { isDev } from '@/common/AppEnv'
   import { formatTime } from '@/console/common/scripts/formatters'
   import type { ConsoleStatus } from '@/console/types'
+
+  const { t } = useI18n()
 
   defineProps<{
     status: ConsoleStatus

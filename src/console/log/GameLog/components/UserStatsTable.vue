@@ -1,15 +1,15 @@
 <!-- src/console/log/GameLog/components/UserStatsTable.vue -->
 <template>
-  <p v-if="rows.length === 0" class="py-8 text-center opacity-60">まだ記録がありません</p>
+  <p v-if="rows.length === 0" class="py-8 text-center opacity-60">{{ t('gameLog.users.empty') }}</p>
   <div v-else class="overflow-x-auto">
     <table class="table table-zebra table-sm">
       <thead>
         <tr>
-          <th>ユーザー</th>
-          <th class="text-right">回数</th>
-          <th class="text-right">累計ポイント</th>
-          <th class="text-right">自己ベスト</th>
-          <th class="text-right">最後に遊んだ時刻</th>
+          <th>{{ t('gameLog.users.columns.user') }}</th>
+          <th class="text-right">{{ t('gameLog.users.columns.draws') }}</th>
+          <th class="text-right">{{ t('gameLog.users.columns.totalPoints') }}</th>
+          <th class="text-right">{{ t('gameLog.users.columns.bestScore') }}</th>
+          <th class="text-right">{{ t('gameLog.users.columns.lastPlayedAt') }}</th>
         </tr>
       </thead>
       <tbody>
@@ -32,11 +32,13 @@
 
 <script setup lang="ts">
   import { computed } from 'vue'
+  import { useI18n } from 'vue-i18n'
   import type { GameStateType } from '@/types/api'
   import { formatDateTime, formatNumber } from '@/console/common/scripts/formatters'
   import { buildUserRows } from '../scripts/summarizeState'
   import UserIcon from '@/console/common/components/UserIcon.vue'
 
+  const { t } = useI18n()
   const props = defineProps<{ state: GameStateType }>()
   const rows = computed(() => buildUserRows(props.state))
 </script>

@@ -15,6 +15,15 @@ export const shell = {
     offline: 'Disconnected',
     checking: 'Checking',
     switchTo: 'Switch to {mode}',
+    mode: { express: 'Express', plugin: 'Plugin' },
+    switchFailed: {
+      title: 'Could not switch servers',
+      body: 'Could not connect to {mode}. Make sure the server is running.',
+    },
+  },
+  windowOpenFailed: {
+    title: 'Could not open the window',
+    body: 'Allow pop-ups in your browser and try again.',
   },
   status: {
     offlineTitle: 'Cannot connect to the server',
