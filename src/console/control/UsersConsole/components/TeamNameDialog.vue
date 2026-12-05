@@ -6,12 +6,20 @@
 
     <section class="mb-4">
       <label class="mb-2 flex items-center justify-between text-sm font-semibold">
-        <span>{{ usersMessages.toolbox.team }}</span>
-        <span>{{ draftTeamCount === 0 ? usersMessages.toolbox.noTeamMark : draftTeamCount }}</span>
+        <Flag class="h-4 w-4" aria-hidden="true" />
+        <span>{{ draftTeamCount === 0 ? NO_TEAM_MARK : draftTeamCount }}</span>
       </label>
-      <input type="range" class="range range-sm" min="0" max="8" step="1" v-model.number="draftTeamCount" />
+      <input
+        type="range"
+        class="range range-sm"
+        min="0"
+        max="8"
+        step="1"
+        v-model.number="draftTeamCount"
+        :aria-label="usersMessages.teamNameDialog.title"
+      />
       <div class="mt-1 flex justify-between px-1 text-xs opacity-60">
-        <span>{{ usersMessages.toolbox.noTeamMark }}</span>
+        <span>{{ NO_TEAM_MARK }}</span>
         <span v-for="n in 8" :key="n">{{ n }}</span>
       </div>
     </section>
@@ -23,13 +31,13 @@
           v-model="draft[team]"
           type="text"
           class="input input-sm input-bordered grow"
-          :maxlength="usersMessages.teamNameDialog.maxLength"
+          :maxlength="TEAM_NAME_MAX"
           :placeholder="defaultTeamName(team)"
           @keydown.enter="onEnter($event, save)"
         />
       </li>
     </ul>
-    <p v-else class="py-2 text-sm opacity-60">{{ usersMessages.toolbox.noTeamMark }}</p>
+    <p v-else class="py-2 text-sm opacity-60">{{ NO_TEAM_MARK }}</p>
 
     <template #actions>
       <button class="btn btn-ghost btn-sm mr-auto" @click="resetDraft">
@@ -43,14 +51,16 @@
 
 <script setup lang="ts">
   import { computed, ref } from 'vue'
+  import { Flag } from '@lucide/vue'
   import type { TeamCountType } from '@/console/types'
   import type { DaisyUIColorType } from '@/types/core'
   import { usersMessages } from '../maps/UsersMessageMap'
   import { dialogMessages } from '@/console/common/maps/DialogMessageMap'
   import ModalDialog from '@/console/common/components/ModalDialog.vue'
-  import { defaultTeamName } from '@/types/api'
+  import { defaultTeamName, TEAM_NAME_MAX } from '@/types/api'
   import { onEnter } from '@/console/common/scripts/imeEnter'
   import { pickTeams, TEAM_STYLE } from '../scripts/usersConsole'
+  import { NO_TEAM_MARK } from '../scripts/usersConsoleConstants'
 
   const props = defineProps<{ teamLabel: (team: DaisyUIColorType) => string; teamCount: TeamCountType }>()
   const draftTeamCount = ref<TeamCountType>(props.teamCount)

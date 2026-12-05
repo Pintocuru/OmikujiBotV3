@@ -2,6 +2,9 @@
 import { z } from 'zod'
 import { daisyUIColor, type DaisyUIColorType } from '@/types/core/DaisyUiTheme'
 
+/** チーム名の最大文字数 (画面の入力欄と API の検証で共有する) */
+export const TEAM_NAME_MAX = 20
+
 /** チームの数。0 は「チーム区分なし」。1 以上は、チーム色の先頭から (TEAM_COLOR_ORDER) その数だけ使う */
 export const teamCounts = [0, 1, 2, 3, 4, 5, 6, 7, 8] as const
 export type TeamCountType = (typeof teamCounts)[number]
@@ -35,7 +38,7 @@ export const TeamSettingsSchema = z.object({
     z.literal(7),
     z.literal(8),
   ]),
-  teamNames: z.partialRecord(z.enum(daisyUIColor), z.string().trim().min(1).max(20)).default({}),
+  teamNames: z.partialRecord(z.enum(daisyUIColor), z.string().trim().min(1).max(TEAM_NAME_MAX)).default({}),
 })
 export type TeamSettingsType = z.infer<typeof TeamSettingsSchema>
 

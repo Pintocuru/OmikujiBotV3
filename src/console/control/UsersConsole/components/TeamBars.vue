@@ -26,10 +26,7 @@
         >
           {{ teamLabel(total.team) }}
         </button>
-        <div
-          class="h-5 min-w-12 grow rounded bg-base-300"
-          :title="usersMessages.teamBars.total(formatNumber(total.totalScore), total.memberCount)"
-        >
+        <div class="h-5 min-w-12 grow rounded bg-base-300">
           <div
             class="h-5 rounded px-2 text-right text-xs leading-5"
             :class="TEAM_STYLE[total.team].solid"
@@ -37,10 +34,14 @@
           />
         </div>
         <div class="flex w-32 shrink-0 flex-col items-end leading-tight">
-          <span class="font-mono text-xs">{{
-            usersMessages.teamBars.total(formatNumber(total.totalScore), total.memberCount)
-          }}</span>
-          <span class="text-xs opacity-60">{{ usersMessages.teamBars.teamScore(formatNumber(total.teamScore)) }}</span>
+          <span class="font-mono text-xs">{{ formatNumber(total.totalScore) }}</span>
+          <span
+            class="inline-flex items-center gap-1 text-xs opacity-60"
+            :title="usersMessages.teamBars.teamScoreLabel"
+          >
+            <Flag class="h-3 w-3" aria-hidden="true" />
+            {{ formatNumber(total.teamScore) }}
+          </span>
         </div>
         <div class="flex shrink-0 items-center gap-1" :aria-label="usersMessages.teamBars.teamScoreControls">
           <button
@@ -62,7 +63,7 @@
 </template>
 <script setup lang="ts">
   import { computed } from 'vue'
-  import { Pencil } from '@lucide/vue'
+  import { Flag, Pencil } from '@lucide/vue'
   import { formatNumber } from '@/console/common/scripts/formatters'
   import type { TeamFilter, TeamTotal } from '@/console/types'
   import type { DaisyUIColorType } from '@/types/core'

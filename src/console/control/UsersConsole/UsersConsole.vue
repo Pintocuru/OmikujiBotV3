@@ -15,7 +15,7 @@
       </div>
 
       <div v-if="mockError" class="alert alert-error py-2 text-sm">
-        <span class="break-all">{{ usersMessages.errors.mock(mockError) }}</span>
+        <span class="break-all">{{ usersDevMessages.mockError(mockError) }}</span>
       </div>
 
       <!-- チームごとの得点 (チーム設定を読み込むまでは出さない) -->
@@ -40,7 +40,9 @@
       />
 
       <!-- ユーザーリスト -->
-      <p v-if="status === 'loading'" class="py-8 text-center opacity-60">{{ usersMessages.table.loading }}</p>
+      <p v-if="status === 'loading'" class="py-8 text-center">
+        <span class="loading loading-spinner loading-md opacity-60" />
+      </p>
       <p v-else-if="users.length === 0" class="py-8 text-center opacity-60">{{ usersMessages.table.noUsers }}</p>
       <UserTable
         v-else
@@ -78,6 +80,7 @@
   import { loadRecordTitleSuggestion } from './composables/useRecordTitleSuggestion'
   import { useUsersConsole } from './composables/useUsersConsole'
   import { usersMessages } from './maps/UsersMessageMap'
+  import { usersDevMessages } from './maps/UsersDevMessageMap'
   import { buildTeamTotals, filterUsers, sortUsers } from './scripts/usersConsole'
   import TeamBars from './components/TeamBars.vue'
   import TeamNameDialog from './components/TeamNameDialog.vue'

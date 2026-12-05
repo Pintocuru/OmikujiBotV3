@@ -2,15 +2,13 @@
 import { computed, readonly, ref } from 'vue'
 import { daisyUIColor, type DaisyUIColorType } from '@/types/core'
 import type { TeamCountType } from '@/console/types'
-import { usersMessages } from '../maps/UsersMessageMap'
-import { defaultTeamName } from '@/types/api'
+import { defaultTeamName, TEAM_NAME_MAX } from '@/types/api'
 import { pickTeams } from '../scripts/usersConsole'
 import { teamSettingsApi } from '@/manager/services/teamSettingsApi'
 import type { TeamSettingsType } from '@/types/api'
 
 type TeamNames = Partial<Record<DaisyUIColorType, string>>
 const DEFAULT_TEAM_COUNT: TeamCountType = 8
-const MAX_LENGTH = usersMessages.teamNameDialog.maxLength
 
 // UsersConsole 内で共有するサーバー設定。
 const teamCount = ref<TeamCountType>(DEFAULT_TEAM_COUNT)
@@ -68,7 +66,7 @@ function load(): Promise<string | null> {
 function cleanNames(next: TeamNames): TeamNames {
   const cleaned: TeamNames = {}
   for (const team of daisyUIColor) {
-    const value = (team in next ? (next[team] ?? '') : (names.value[team] ?? '')).trim().slice(0, MAX_LENGTH)
+    const value = (team in next ? (next[team] ?? '') : (names.value[team] ?? '')).trim().slice(0, TEAM_NAME_MAX)
     if (value !== '') cleaned[team] = value
   }
   return cleaned

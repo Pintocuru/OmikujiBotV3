@@ -24,11 +24,7 @@
         </span>
 
         <!-- 二つ名 -->
-        <span
-          v-if="user.title"
-          class="badge badge-primary badge-xs max-w-32 shrink-0 truncate"
-          :title="user.title"
-        >
+        <span v-if="user.title" class="badge badge-primary badge-xs max-w-32 shrink-0 truncate" :title="user.title">
           {{ user.title }}
         </span>
 
@@ -66,15 +62,13 @@
         <span v-if="platformAccessLabel(user.platformAccessLevel)" class="badge badge-outline badge-xs shrink-0">
           {{ platformAccessLabel(user.platformAccessLevel) }}
         </span>
-        <span v-if="user.isManual" class="badge badge-outline badge-sm">{{ usersMessages.table.manual }}</span>
-        <template v-else
-          ><span class="text-xs opacity-50">{{
-            usersMessages.table.commentCount(user.commentCount, user.streamCommentCount)
-          }}</span
-          ><span v-if="user.giftPrice > 0" class="text-xs opacity-50">{{
-            usersMessages.table.giftPrice(formatNumber(user.giftPrice))
-          }}</span></template
-        >
+        <span v-if="user.isManual" class="badge badge-outline badge-sm" :title="usersMessages.table.manual">
+          <Hand class="h-3 w-3" />
+        </span>
+        <template v-else>
+          <span class="text-xs opacity-50">{{ commentLabel(user) }}</span>
+          <span v-if="user.giftPrice > 0" class="text-xs opacity-50">{{ giftLabel(user) }}</span>
+        </template>
       </div>
     </td>
 
@@ -121,11 +115,7 @@
     </td>
     <td>
       <div v-if="user.isManual" class="tooltip tooltip-top" :data-tip="usersMessages.table.remove">
-        <button
-          class="btn btn-ghost btn-xs btn-square"
-          :aria-label="usersMessages.table.remove"
-          @click="confirmRemove"
-        >
+        <button class="btn btn-ghost btn-xs btn-square" :aria-label="usersMessages.table.remove" @click="confirmRemove">
           <X class="w-3 h-3" />
         </button>
       </div>
@@ -141,7 +131,7 @@
   import { formatNumber } from '@/console/common/scripts/formatters'
   import { usersMessages } from '../maps/UsersMessageMap'
   import { parseScoreInput, TEAM_STYLE } from '../scripts/usersConsole'
-  import { Pencil, X } from '@lucide/vue'
+  import { Hand, Pencil, X } from '@lucide/vue'
 
   const props = defineProps<{
     user: UserListItemType
@@ -158,6 +148,10 @@
     edit: [userId: string]
   }>()
 
+  // ユーザー名の横に出すので、コメント数 (総数と、この配信での増え分) とギフト金額は、絵文字で示して単位を付けない
+  const commentLabel = (user: UserListItemType): string =>
+    `💬${user.commentCount}${user.streamCommentCount > 0 ? `(+${user.streamCommentCount})` : ''}`
+  const giftLabel = (user: UserListItemType): string => `🎁 ${formatNumber(user.giftPrice)}`
   const platformAccessLabel = (level: UserAccessLevelType): string | null => {
     switch (level) {
       case 'owner':

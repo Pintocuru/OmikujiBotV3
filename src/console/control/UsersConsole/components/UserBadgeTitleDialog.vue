@@ -9,7 +9,7 @@
           v-model="draftTitle"
           type="text"
           class="input input-bordered input-sm w-full"
-          :maxlength="usersMessages.editor.titleMaxLength"
+          :maxlength="USER_TITLE_MAX_LENGTH"
           :placeholder="usersMessages.editor.titlePlaceholder"
           @keydown.enter="onEnter($event, save)"
         />
@@ -58,11 +58,17 @@
             :placeholder="usersMessages.editor.badgeLabel"
             @keydown.enter="onEnter($event, addBadge)"
           />
-          <button class="btn btn-primary btn-sm" :disabled="!pendingImage || !badgeLabel.trim()" @click="addBadge">
-            {{ usersMessages.editor.addBadge }}
+          <button
+            class="btn btn-primary btn-sm btn-square"
+            :disabled="!pendingImage || !badgeLabel.trim()"
+            :aria-label="usersMessages.common.add"
+            :title="usersMessages.common.add"
+            @click="addBadge"
+          >
+            <Plus class="h-4 w-4" />
           </button>
         </div>
-        <p class="text-xs opacity-60">{{ usersMessages.editor.imageHint }}</p>
+        <p class="text-xs opacity-60">{{ usersMessages.editor.imageHint(MAX_BADGE_IMAGE_MB, MAX_BADGE_IMAGE_EDGE) }}</p>
       </div>
     </section>
 
@@ -76,13 +82,20 @@
 <script setup lang="ts">
   import { ref } from 'vue'
   import type { UserListItemType } from '@/types/api'
-  import { X } from '@lucide/vue'
+  import { Plus, X } from '@lucide/vue'
   import { onEnter } from '@/console/common/scripts/imeEnter'
   import { usersMessages } from '../maps/UsersMessageMap'
   import { dialogMessages } from '@/console/common/maps/DialogMessageMap'
   import ModalDialog from '@/console/common/components/ModalDialog.vue'
   import { diffBadges, type BadgeDiff } from '../scripts/badgeDiff'
-  import { BADGE_IMAGE_ACCEPT, resizeBadgeImage, validateBadgeImageFile } from '../scripts/badgeImage'
+  import {
+    BADGE_IMAGE_ACCEPT,
+    MAX_BADGE_IMAGE_EDGE,
+    MAX_BADGE_IMAGE_MB,
+    resizeBadgeImage,
+    validateBadgeImageFile,
+  } from '../scripts/badgeImage'
+  import { USER_TITLE_MAX_LENGTH } from '../scripts/usersConsoleConstants'
 
   const props = defineProps<{ user: UserListItemType | null }>()
   // 変更した分だけを渡す (title は変えたときだけ、バッジは追加・削除の差分)
@@ -122,7 +135,7 @@
       imageError.value =
         validationError === 'unsupported-type'
           ? usersMessages.editor.imageTypeError
-          : usersMessages.editor.imageSizeError
+          : usersMessages.editor.imageSizeError(MAX_BADGE_IMAGE_MB)
       target.value = ''
       return
     }
