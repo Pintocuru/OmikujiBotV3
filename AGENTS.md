@@ -39,6 +39,7 @@
 
 - 状態: 進行中
 - 開始日: 2026-12-06
+- 追加確認: `scoreRecordsMessages` / `scoreRecordFieldsMessages` / `dialogMessages` および3つの MessageMap 名のコード検索は、console-i18n ブランチで全て0件
 - やったこと:
   - 分割2を含む `console-i18n` ブランチの現行コードと、ScoreRecords / 共通入力欄の MessageMap を確認
   - 対象ディレクトリと既存辞書・日英キー一致テストを確認
@@ -50,5 +51,6 @@
   - 分割2の変更を維持して同じブランチへ積む
   - 記録入力欄は UsersConsole と ScoreRecords の両方で使う `common.scoreRecordFields.*` に移す
   - 自動更新・更新は既存の `common.toolbar.*` を再利用し、エラー・更新時刻のみ追加
-- 残っていること: 3つの MessageMap 削除、参照確認、日英キー確認、差分レビュー、ブランチ更新
+- 残っていること: 日英キー一致テスト・差分の最終確認、ブランチ更新
+- 詰まっている点: ローカルのテスト・型チェックは GitHub 連携上で実行できないため未実行（依頼者側で実施）
 - 詰まっている点: なし
