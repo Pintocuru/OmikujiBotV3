@@ -1,6 +1,6 @@
 // src/i18n/consoleI18n.ts
 import { createI18n } from 'vue-i18n'
-import { messageModules } from '@/i18n/console'
+import { messages } from '@/i18n/console'
 
 const LOCALES = ['ja', 'en'] as const
 type Messages = Record<string, any>
@@ -38,7 +38,8 @@ const i18n = createI18n<false>({
   locale: 'ja',
   fallbackLocale: 'ja',
   legacy: false,
-  messages: buildMessages(messageModules),
+  // addConsoleMessages のマージで元の辞書が書き換わらないよう複製して渡す
+  messages: structuredClone(messages),
 })
 
 /** Product などから Console 専用メッセージを追加する */

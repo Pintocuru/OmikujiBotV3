@@ -10,9 +10,9 @@ export const registerConsoleViewMetadata = (metadata: Record<string, ConsoleView
 
 /** カテゴリの表示名に対応する翻訳キー。並び順はこのマップの順 */
 export const consoleCategoryMap = {
-  control: 'console.categories.control',
-  log: 'console.categories.log',
-  game: 'console.categories.game',
+  control: 'shell.categories.control',
+  log: 'shell.categories.log',
+  game: 'shell.categories.game',
 } as const satisfies Record<ConsoleViewCategory, string>
 
 export const getConsoleViewMeta = (key: ConsoleViewKey): ConsoleViewMeta => consoleViewMap[key]

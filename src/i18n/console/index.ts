@@ -1,4 +1,15 @@
 // src/i18n/console/index.ts
-import * as shell from './ConsoleMessages'
+// 言語別辞書 × 機能別名前空間。ファイルを足したらここへ登録する(ja / en の両方)
+import { common as jaCommon } from './ja/common'
+import { shell as jaShell } from './ja/shell'
+import { eventPads as jaEventPads } from './ja/eventPads'
+import { gameLog as jaGameLog } from './ja/gameLog'
+import { common as enCommon } from './en/common'
+import { shell as enShell } from './en/shell'
+import { eventPads as enEventPads } from './en/eventPads'
+import { gameLog as enGameLog } from './en/gameLog'
 
-export const messageModules: Record<string, Record<string, unknown>> = { shell }
+export const messages = {
+  ja: { common: jaCommon, shell: jaShell, eventPads: jaEventPads, gameLog: jaGameLog },
+  en: { common: enCommon, shell: enShell, eventPads: enEventPads, gameLog: enGameLog },
+}

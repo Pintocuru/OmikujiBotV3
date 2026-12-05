@@ -3,7 +3,7 @@
   <div class="min-h-screen bg-base-100 text-base-content">
     <ConsoleHeader v-if="!windowKey" :keys="keys" :current="current" @select="select" />
     <component :is="currentComponent" v-if="currentComponent" :key="current" />
-    <p v-else class="p-6 text-sm opacity-70">{{ t('console.empty') }}</p>
+    <p v-else class="p-6 text-sm opacity-70">{{ t('shell.empty') }}</p>
     <ToastHost />
     <DialogHost />
   </div>
@@ -29,17 +29,17 @@
 
   const { t } = useI18n()
   configureDialogLabels(() => ({
-    ok: t('console.dialog.ok'),
-    cancel: t('console.dialog.cancel'),
-    confirm: t('console.dialog.confirm'),
-    delete: t('console.dialog.delete'),
-    deleteTitle: t('console.dialog.deleteTitle'),
-    deleteText: t('console.dialog.deleteText'),
+    ok: t('common.dialog.ok'),
+    cancel: t('common.dialog.cancel'),
+    confirm: t('common.dialog.confirm'),
+    delete: t('common.dialog.delete'),
+    deleteTitle: t('common.dialog.deleteTitle'),
+    deleteText: t('common.dialog.deleteText'),
   }))
 
   const { keys, windowKey, current, select } = useConsoleNavigation()
   const loadFailed: Component = {
-    render: () => h('p', { class: 'p-6 text-sm text-error' }, t('console.loadFailed')),
+    render: () => h('p', { class: 'p-6 text-sm text-error' }, t('shell.loadFailed')),
   }
   const components = new Map<ConsoleViewKey, Component>()
   const toComponent = (key: ConsoleViewKey): Component | undefined => {

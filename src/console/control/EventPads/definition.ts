@@ -6,7 +6,7 @@ export const eventPadsView = defineConsoleView({
   loader: () => import('./EventPads.vue'),
   meta: {
     label: 'ポン出し',
-    labelKey: 'console.views.eventPads.label',
+    labelKey: 'eventPads.label',
     icon: 'Zap',
     category: 'control',
     launch: 'embedded',
