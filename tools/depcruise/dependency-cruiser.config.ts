@@ -34,8 +34,12 @@ const config: IConfiguration = {
       name: 'ui-no-user-stats-api',
       severity: 'error',
       comment:
-        'ユーザーの得点は LiveConsole の手動操作だけ。OBS 側 (UI・ゲーム・エンジン・レイアウト) から userStatsApi を使わない (docs/conventions/obs-server-access.md)',
-      from: { path: '^src/(ui|games|engine|layout)/' },
+        '表示専任モジュール (ui / layout) や engine・games の非入口から userStatsApi を使わない。書き込みの入口となる gameScript (execute.ts) のみ許可する (development/conventions/obs-server-access.md)',
+      from: {
+        path: '^src/(ui|games|engine|layout)/',
+        // gameScript の実行入口 (execute.ts) のみ updateUserStats 等の書き込み入口として許可する
+        pathNot: '^src/games/scripts/.+/execute\\.ts$',
+      },
       to: { path: '^src/manager/services/userStatsApi\\.ts$' },
     },
   ],
