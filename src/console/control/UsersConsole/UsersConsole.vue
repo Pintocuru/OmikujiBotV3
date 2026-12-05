@@ -18,8 +18,9 @@
         <span class="break-all">{{ usersMessages.errors.mock(mockError) }}</span>
       </div>
 
-      <!-- チームごとの得点 -->
+      <!-- チームごとの得点 (チーム設定を読み込むまでは出さない) -->
       <TeamBars
+        v-if="teamsReady"
         :totals="teamTotals"
         :teamLabel="teamLabel"
         :teamFilter="teamFilter"
@@ -63,7 +64,7 @@
     <!-- チーム名の編集ダイアログ -->
     <TeamNameDialog ref="teamNameDialog" :teamCount="teamCount" :teamLabel="teamLabel" @save="saveTeamSettings" />
     <UserBadgeTitleDialog ref="userBadgeTitleDialog" :user="editingUser" @save="updateUserAwards" />
-    <ScoreRecordDialog ref="scoreRecordDialog" :saving="savingRecord" :error="actionError" @save="handleSaveRecord" />
+    <ScoreRecordDialog ref="scoreRecordDialog" :saving="savingRecord" :error="recordError" @save="handleSaveRecord" />
   </div>
 </template>
 
@@ -71,7 +72,6 @@
   import { computed, nextTick, ref, watch } from 'vue'
   import type { UserListItemType } from '@/types/api'
   import type { TeamFilter, UserSortDirection, UserSortKey } from '@/console/types'
-  import type { DaisyUIColorType } from '@/types/core'
   import StatusNotice from '@/console/common/components/StatusNotice.vue'
   import { useMockUsers } from './composables/useMockUsers'
   import { useTeamSettings } from './composables/useTeamSettings'
@@ -93,6 +93,7 @@
     status,
     errorMessage,
     actionError,
+    recordError,
     lastLoadedAt,
     autoRefresh,
     refresh,
@@ -128,18 +129,15 @@
   const teamFilter = ref<TeamFilter>('all')
 
   // チームの数 (0 = チーム区分なし)。使わなくなったチームで絞り込んだままにならないよう、「すべてのチーム」に戻す
-  const { teamCount, teams, teamLabel, saveTeamNames } = useTeamSettings()
+  const { teamCount, teams, teamLabel, ready: teamsReady, saveSettings } = useTeamSettings()
   watch(teams, (value) => {
     if (teamFilter.value !== 'all' && !value.includes(teamFilter.value)) teamFilter.value = 'all'
-    if (value.length === 0) teamFilter.value = 'all'
   })
 
-  const saveTeamSettings = async (settings: {
-    teamCount: typeof teamCount.value
-    names: Partial<Record<DaisyUIColorType, string>>
-  }) => {
-    teamCount.value = settings.teamCount
-    await saveTeamNames(settings.names)
+  // 保存はチーム数とチーム名を1回で送る。失敗したら、画面上部に出す
+  const saveTeamSettings = async (settings: Parameters<typeof saveSettings>[0]) => {
+    const error = await saveSettings(settings)
+    if (error) actionError.value = error
   }
 
   // チーム名 (チーム色の名前は出さず、「チーム1」や、付けた名前を表示する)
@@ -149,7 +147,9 @@
   const savingRecord = ref(false)
 
   // 前回のタイトルの番号を +1 した値を入れて開く (取得に失敗しても、空のタイトルで開く)
+  // 前回の失敗が残ったまま開かないよう、エラーは開くときに消す
   const openScoreRecordDialog = async () => {
+    recordError.value = ''
     scoreRecordDialog.value?.open(await loadRecordTitleSuggestion())
   }
 
