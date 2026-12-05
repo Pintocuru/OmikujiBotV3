@@ -48,7 +48,17 @@
           <img :src="badge.url" alt="" class="h-6 w-6 object-contain" />
         </span>
 
-        <!-- 二つ名編集 -->
+        <!-- 汎用タグ (空のときは何も出さない) -->
+        <span
+          v-for="tag in userTagEntries(user.tags)"
+          :key="tag.key"
+          class="badge badge-outline badge-xs max-w-40 shrink-0 truncate"
+          :title="`${tag.key}: ${tag.value}`"
+        >
+          {{ tag.key }}: {{ tag.value }}
+        </span>
+
+        <!-- 二つ名・バッジ・タグ編集 -->
         <button
           class="btn btn-ghost btn-xs btn-square"
           :aria-label="usersMessages.table.edit"
@@ -131,6 +141,7 @@
   import { formatNumber } from '@/console/common/scripts/formatters'
   import { usersMessages } from '../maps/UsersMessageMap'
   import { parseScoreInput, TEAM_STYLE } from '../scripts/usersConsole'
+  import { userTagEntries } from '../scripts/userTags'
   import { Hand, Pencil, X } from '@lucide/vue'
 
   const props = defineProps<{

@@ -124,14 +124,21 @@ export function useUsersConsole() {
     )
 
   /**
-   * 二つ名 (title) とアプリ付与バッジを変更する。バッジは置き換えず、追加・削除の差分だけを送る
-   * (編集中に Generator が付与したバッジを消さないため。title は変えたときだけ送る)
+   * 二つ名 (title)・アプリ付与バッジ・汎用タグを変更する。バッジは置き換えず、追加・削除の差分だけを送る
+   * (編集中に Generator が付与したバッジを消さないため。title / tags は変えたときだけ送る)
    */
-  const updateUserAwards = (userId: string, changes: { title?: string; badges: BadgeDiff }) => {
-    const { title, badges } = changes
+  const updateUserAwards = (
+    userId: string,
+    changes: { title?: string; badges: BadgeDiff; tags?: Record<string, string> }
+  ) => {
+    const { title, badges, tags } = changes
+    const set = {
+      ...(title !== undefined ? { title } : {}),
+      ...(tags !== undefined ? { tags } : {}),
+    }
     const update: UserStatsUpdateType = {
       userId,
-      ...(title !== undefined ? { set: { title } } : {}),
+      ...(Object.keys(set).length ? { set } : {}),
       ...(badges.removed.length ? { removeBadges: badges.removed } : {}),
       ...(badges.added.length ? { addBadges: badges.added } : {}),
     }
@@ -143,6 +150,7 @@ export function useUsersConsole() {
         if (!user) return
         patchUser(userId, {
           ...(title !== undefined ? { title } : {}),
+          ...(tags !== undefined ? { tags } : {}),
           badges: applyBadgeDiff(user.badges, badges),
         })
       },

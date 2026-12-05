@@ -1,5 +1,5 @@
 <!-- src/console/control/UsersConsole/components/UserBadgeTitleDialog.vue -->
-<!-- ユーザーごとの二つ名 (title)・アプリ付与バッジを編集する。変更した分だけを差分で保存する -->
+<!-- ユーザーごとの二つ名 (title)・アプリ付与バッジ・汎用タグを編集する。バッジは差分、タグは全体を保存する -->
 <template>
   <ModalDialog ref="modalDialogRef" :title="usersMessages.editor.title(user?.userName ?? '')">
     <section class="mt-4">
@@ -72,6 +72,45 @@
       </div>
     </section>
 
+    <section class="mt-5">
+      <h4 class="mb-2 text-sm font-semibold">{{ usersMessages.editor.tags }}</h4>
+      <ul v-if="draftTags.length > 0" class="mb-3 flex flex-col gap-2">
+        <li v-for="(tag, index) in draftTags" :key="index" class="flex items-center gap-2">
+          <input
+            v-model="tag.key"
+            type="text"
+            class="input input-bordered input-sm min-w-0 grow"
+            :maxlength="USER_TAG_KEY_MAX_LENGTH"
+            :placeholder="usersMessages.editor.tagKey"
+            :aria-label="usersMessages.editor.tagKey"
+          />
+          <input
+            v-model="tag.value"
+            type="text"
+            class="input input-bordered input-sm min-w-0 grow"
+            :maxlength="USER_TAG_VALUE_MAX_LENGTH"
+            :placeholder="usersMessages.editor.tagValue"
+            :aria-label="usersMessages.editor.tagValue"
+          />
+          <button
+            class="btn btn-ghost btn-xs btn-square text-error"
+            :aria-label="usersMessages.editor.removeTag(tag.key)"
+            :title="usersMessages.editor.removeTag(tag.key)"
+            @click="removeTag(index)"
+          >
+            <X class="h-4 w-4" />
+          </button>
+        </li>
+      </ul>
+      <p v-else class="mb-3 text-xs opacity-60">{{ usersMessages.editor.noTags }}</p>
+      <button class="btn btn-outline btn-sm" @click="addTag">
+        <Plus class="h-4 w-4" />
+        {{ usersMessages.editor.addTag }}
+      </button>
+      <p v-if="tagError" class="mt-2 text-xs text-error">{{ tagError }}</p>
+      <p class="mt-2 text-xs opacity-60">{{ usersMessages.editor.tagsResetHint }}</p>
+    </section>
+
     <template #actions>
       <button class="btn btn-ghost btn-sm" @click="close">{{ dialogMessages.cancel }}</button>
       <button class="btn btn-primary btn-sm" @click="save">{{ dialogMessages.save }}</button>
@@ -81,13 +120,14 @@
 
 <script setup lang="ts">
   import { ref } from 'vue'
-  import type { UserListItemType } from '@/types/api'
+  import { USER_TAG_KEY_MAX_LENGTH, USER_TAG_VALUE_MAX_LENGTH, type UserListItemType } from '@/types/api'
   import { Plus, X } from '@lucide/vue'
   import { onEnter } from '@/console/common/scripts/imeEnter'
   import { usersMessages } from '../maps/UsersMessageMap'
   import { dialogMessages } from '@/console/common/maps/DialogMessageMap'
   import ModalDialog from '@/console/common/components/ModalDialog.vue'
   import { diffBadges, type BadgeDiff } from '../scripts/badgeDiff'
+  import { buildUserTags, sameUserTags, userTagDrafts, type UserTagDraft } from '../scripts/userTags'
   import {
     BADGE_IMAGE_ACCEPT,
     MAX_BADGE_IMAGE_EDGE,
@@ -98,9 +138,9 @@
   import { USER_TITLE_MAX_LENGTH } from '../scripts/usersConsoleConstants'
 
   const props = defineProps<{ user: UserListItemType | null }>()
-  // 変更した分だけを渡す (title は変えたときだけ、バッジは追加・削除の差分)
+  // 変更した分だけを渡す (title / tags は変えたときだけ、バッジは追加・削除の差分)
   const emit = defineEmits<{
-    save: [userId: string, changes: { title?: string; badges: BadgeDiff }]
+    save: [userId: string, changes: { title?: string; badges: BadgeDiff; tags?: Record<string, string> }]
   }>()
 
   const modalDialogRef = ref<InstanceType<typeof ModalDialog>>()
@@ -110,6 +150,8 @@
   const badgeLabel = ref('')
   const pendingImage = ref('')
   const imageError = ref('')
+  const draftTags = ref<UserTagDraft[]>([])
+  const tagError = ref('')
 
   const open = () => {
     if (!props.user) return
@@ -118,6 +160,8 @@
     badgeLabel.value = ''
     pendingImage.value = ''
     imageError.value = ''
+    draftTags.value = userTagDrafts(props.user.tags)
+    tagError.value = ''
     if (fileInput.value) fileInput.value.value = ''
     modalDialogRef.value?.open()
   }
@@ -161,12 +205,37 @@
     draftBadges.value = draftBadges.value.filter((_, i) => i !== index)
   }
 
+  const addTag = () => {
+    draftTags.value = [...draftTags.value, { key: '', value: '' }]
+    tagError.value = ''
+  }
+
+  const removeTag = (index: number) => {
+    draftTags.value = draftTags.value.filter((_, i) => i !== index)
+    tagError.value = ''
+  }
+
   const save = () => {
     if (!props.user) return
+    const builtTags = buildUserTags(draftTags.value)
+    if (builtTags.error) {
+      tagError.value =
+        builtTags.error === 'empty-key'
+          ? usersMessages.editor.tagEmptyKeyError
+          : builtTags.error === 'key-too-long'
+            ? usersMessages.editor.tagKeyTooLongError(USER_TAG_KEY_MAX_LENGTH)
+            : builtTags.error === 'unsafe-key'
+              ? usersMessages.editor.tagUnsafeKeyError
+              : builtTags.error === 'value-too-long'
+                ? usersMessages.editor.tagValueTooLongError(USER_TAG_VALUE_MAX_LENGTH)
+                : usersMessages.editor.tagDuplicateKeyError
+      return
+    }
     const title = draftTitle.value.trim()
     emit('save', props.user.userId, {
       ...(title !== props.user.title ? { title } : {}),
       badges: diffBadges(props.user.badges, draftBadges.value),
+      ...(sameUserTags(props.user.tags, builtTags.tags) ? {} : { tags: builtTags.tags }),
     })
     close()
   }
