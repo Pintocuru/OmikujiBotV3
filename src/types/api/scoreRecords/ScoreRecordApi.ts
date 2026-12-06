@@ -54,6 +54,10 @@ export const UpdateScoreRecordRequestSchema = z
     number: z.number().int().positive(),
     title: z.string().trim().max(SCORE_RECORD_TITLE_MAX).optional(),
     description: z.string().trim().max(SCORE_RECORD_DESCRIPTION_MAX).optional(),
+    /**
+     * '(params?: string | { abort?: boolean | undefined; precision?: number | null | undefined; offset?: boolean | undefined; local?: boolean | undefined; error?: string | $ZodErrorMap<$ZodIssueInvalidStringFormat> | undefined; message?: string | undefined; } | undefined): ZodString' は非推奨です。ts(6385)
+schemas.d.cts(163, 9): この宣言はここで非推奨とマークされました。
+     */
     recordedAt: z.string().datetime().optional(),
     users: z.array(ScoreRecordUserSchema).optional(),
     teamScores: TeamScoresSchema.optional(),

@@ -1,6 +1,6 @@
 // src/i18n/console/ja/scoreRecords.ts
 export const scoreRecords = {
-  label: '得点・チームの記録',
+  label: 'チームログ',
   list: { title: '記録一覧 ({count})', empty: '保存された記録はありません' },
   body: {
     loading: '読み込み中...',
@@ -30,7 +30,8 @@ export const scoreRecords = {
   },
   editDialog: {
     title: '第{number}回の記録を修正',
-    description: 'タイトル・概要と、記録日時、ユーザーごとの得点・チーム、チームの得点を直せます。通し番号は変わりません。',
+    description:
+      'タイトル・概要と、記録日時、ユーザーごとの得点・チーム、チームの得点を直せます。通し番号は変わりません。',
     recordedAtLabel: '記録日時',
     usersTitle: 'ユーザーごとの得点',
     teamScoresTitle: 'チームの得点',

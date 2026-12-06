@@ -5,7 +5,7 @@ export const gameLogView = defineConsoleView({
   key: 'gameLog',
   loader: () => import('./GameLog.vue'),
   meta: {
-    label: 'ゲームの記録',
+    label: 'ゲームログ',
     labelKey: 'gameLog.label',
     icon: 'FileText',
     category: 'log',

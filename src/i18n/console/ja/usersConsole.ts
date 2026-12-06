@@ -1,6 +1,6 @@
 // src/i18n/console/ja/usersConsole.ts
 export const usersConsole = {
-  label: 'ユーザー操作',
+  label: 'チーム操作',
   common: { add: '追加' },
   errors: { action: '操作に失敗しました: {message}' },
   toolbox: { searchLabel: '名前で検索', teamSettings: 'チーム設定' },
