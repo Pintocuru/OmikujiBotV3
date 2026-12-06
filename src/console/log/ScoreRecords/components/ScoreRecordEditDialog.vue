@@ -25,7 +25,9 @@
         </button>
       </div>
     </div>
-    <form method="dialog" class="modal-backdrop"><button :disabled="saving">{{ t('common.dialog.close') }}</button></form>
+    <form method="dialog" class="modal-backdrop">
+      <button :disabled="saving">{{ t('common.dialog.close') }}</button>
+    </form>
   </dialog>
 </template>
 

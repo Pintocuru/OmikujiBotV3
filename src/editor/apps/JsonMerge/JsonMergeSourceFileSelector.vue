@@ -38,7 +38,9 @@
       <p v-else-if="status.kind === 'missing'" class="text-error text-sm mt-2">
         {{ `「${sourceFile}」が見つかりません(ビルドで失敗します)` }}
       </p>
-      <p v-else-if="status.kind === 'self'" class="text-error text-sm mt-2">{{ '開いているファイル自身は取り込めません(ビルドで再帰し続けます)' }}</p>
+      <p v-else-if="status.kind === 'self'" class="text-error text-sm mt-2">
+        {{ '開いているファイル自身は取り込めません(ビルドで再帰し続けます)' }}
+      </p>
       <p v-else-if="status.kind === 'ok' && sources.searchScopes.value.length > 1" class="text-xs mt-2">
         {{ `${scopeLabel(status.scope)} のファイルを使います` }}
       </p>
@@ -78,7 +80,6 @@
   const emit = defineEmits<{
     update: [patch: Partial<JsonMergeItemType>]
   }>()
-
 
   const status = computed(() => props.sources.statusOf(props.sourceFile))
   const isListed = computed(() => props.sources.candidates.value.some((c) => c.name === props.sourceFile))

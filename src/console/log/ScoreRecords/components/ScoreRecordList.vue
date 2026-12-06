@@ -11,7 +11,12 @@
         @click="emit('select', record.number)"
       >
         <span class="flex min-w-0 flex-col items-start">
-          <span class="font-medium">{{ t('scoreRecords.record.heading', { number: record.number, title: record.title || t('scoreRecords.record.untitled') }) }}</span>
+          <span class="font-medium">{{
+            t('scoreRecords.record.heading', {
+              number: record.number,
+              title: record.title || t('scoreRecords.record.untitled'),
+            })
+          }}</span>
           <span class="text-xs opacity-60">{{ formatDateTime(Date.parse(record.recordedAt)) }}</span>
         </span>
       </button>

@@ -2,7 +2,9 @@
 <template>
   <div class="flex flex-wrap items-center justify-end gap-3 px-4 pt-3">
     <span v-if="status === 'error'" class="badge badge-error">{{ t('common.toolbar.error') }}</span>
-    <span v-if="lastLoadedAt" class="hidden text-xs opacity-60 sm:inline">{{ t('common.toolbar.updatedAt', { time: formatTime(lastLoadedAt) }) }}</span>
+    <span v-if="lastLoadedAt" class="hidden text-xs opacity-60 sm:inline">{{
+      t('common.toolbar.updatedAt', { time: formatTime(lastLoadedAt) })
+    }}</span>
     <label class="label cursor-pointer gap-2 text-sm">
       <input
         :checked="autoRefresh"

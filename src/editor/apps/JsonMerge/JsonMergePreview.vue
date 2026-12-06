@@ -16,12 +16,12 @@
       </span>
     </div>
 
-    <p v-if="sources.hasError.value" class="text-sm text-warning">{{ 'ファイル一覧を取得できないため、確認できません' }}</p>
+    <p v-if="sources.hasError.value" class="text-sm text-warning">
+      {{ 'ファイル一覧を取得できないため、確認できません' }}
+    </p>
     <p v-else-if="state.failure.value" class="text-sm text-error wrap-break-word">{{ state.failure.value }}</p>
     <p v-else-if="!state.preview.value" class="text-sm text-base-content/60">
-      {{
-        state.isRunning.value || !sources.isLoaded.value ? '確認中…' : 'マージ元がありません'
-      }}
+      {{ state.isRunning.value || !sources.isLoaded.value ? '確認中…' : 'マージ元がありません' }}
     </p>
 
     <template v-else>
@@ -37,9 +37,7 @@
             {{ `events ${item.eventCount} 件 / assets ${item.assetCount} 件` }}
             <template v-if="hasRemaps(items[item.index])">
               /
-              {{
-                `置き換え: キャラ ${item.remapHits.characters} 件 / アイコン ${item.remapHits.icons} 件`
-              }}
+              {{ `置き換え: キャラ ${item.remapHits.characters} 件 / アイコン ${item.remapHits.icons} 件` }}
             </template>
           </p>
         </li>
@@ -94,7 +92,6 @@
     items: JsonMergeItemType[]
   }>()
 
-
   const LIST_LIMIT = 20
 
   const diagnosis = computed(
@@ -107,8 +104,6 @@
 
   const shortList = (keys: string[]): string => {
     const shown = keys.slice(0, LIST_LIMIT).join(', ')
-    return keys.length > LIST_LIMIT
-      ? `${shown} …ほか ${keys.length - LIST_LIMIT} 件`
-      : shown
+    return keys.length > LIST_LIMIT ? `${shown} …ほか ${keys.length - LIST_LIMIT} 件` : shown
   }
 </script>

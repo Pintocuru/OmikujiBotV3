@@ -14,6 +14,20 @@ import { usersConsole as enUsersConsole } from './en/usersConsole'
 import { scoreRecords as enScoreRecords } from './en/scoreRecords'
 
 export const messages = {
-  ja: { common: jaCommon, shell: jaShell, eventPads: jaEventPads, gameLog: jaGameLog, usersConsole: jaUsersConsole, scoreRecords: jaScoreRecords },
-  en: { common: enCommon, shell: enShell, eventPads: enEventPads, gameLog: enGameLog, usersConsole: enUsersConsole, scoreRecords: enScoreRecords },
+  ja: {
+    common: jaCommon,
+    shell: jaShell,
+    eventPads: jaEventPads,
+    gameLog: jaGameLog,
+    usersConsole: jaUsersConsole,
+    scoreRecords: jaScoreRecords,
+  },
+  en: {
+    common: enCommon,
+    shell: enShell,
+    eventPads: enEventPads,
+    gameLog: enGameLog,
+    usersConsole: enUsersConsole,
+    scoreRecords: enScoreRecords,
+  },
 }

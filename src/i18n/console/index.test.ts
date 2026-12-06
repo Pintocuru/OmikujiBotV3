@@ -32,7 +32,10 @@ describe('console 辞書', () => {
   it('補間は名前付きで、ja と en で同じ名前を使う(位置指定 {0} は不可)', () => {
     for (const [key, value] of Object.entries(ja)) {
       const jaNames = placeholders(value as string)
-      expect(jaNames.some((name) => /^\d+$/.test(name)), key).toBe(false)
+      expect(
+        jaNames.some((name) => /^\d+$/.test(name)),
+        key
+      ).toBe(false)
       expect(placeholders(en[key] as string), key).toEqual(jaNames)
     }
   })

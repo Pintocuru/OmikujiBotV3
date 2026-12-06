@@ -15,7 +15,13 @@
       >
         <path d="M15.75 19.5 8.25 12l7.5-7.5" />
       </svg>
-      <svg slot="next" class="size-4 fill-current" viewBox="0 0 24 24" role="img" :aria-label="t('common.calendar.next')">
+      <svg
+        slot="next"
+        class="size-4 fill-current"
+        viewBox="0 0 24 24"
+        role="img"
+        :aria-label="t('common.calendar.next')"
+      >
         <path d="m8.25 4.5 7.5 7.5-7.5 7.5" />
       </svg>
       <!-- eslint-enable vue/no-deprecated-slot-attribute -->
