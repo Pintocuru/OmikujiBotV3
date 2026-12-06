@@ -12,7 +12,7 @@ import {
   EDITOR_FILES_TO_COPY,
   GENERATOR_FILES_TO_COPY,
 } from '../projectFactory/defaults'
-import { findJsonPath } from '../projectFactory/findJsonPath'
+import { findJsonPath, findJsonPathInRoots } from '../projectFactory/findJsonPath'
 
 const sanitizeName = (str: string) => str.replace(/[<>:"/\\|?*]/g, '_')
 
@@ -93,16 +93,27 @@ function resolveEntry(dir: string, fileName: string): string {
   return entry
 }
 
-function resolveJson(jsonFileName: string, packageDir: string) {
-  const productsRoot = path.resolve(PROJECT_ROOT, 'products')
+export function resolveJson(jsonFileName: string, packageDir: string, projectRoot: string = PROJECT_ROOT) {
+  const productsRoot = path.resolve(projectRoot, 'products')
   const relativeToProducts = path.relative(productsRoot, packageDir)
   const isProductPackage =
     relativeToProducts !== '' && !relativeToProducts.startsWith('..') && !path.isAbsolute(relativeToProducts)
-  const publicPresetRoot = path.resolve(PROJECT_ROOT, 'server/presets/')
-  const productPresetRoot = path.resolve(PROJECT_ROOT, 'products/server/presets/')
-  const hasProductPreset = isProductPackage && fs.existsSync(path.resolve(productPresetRoot, jsonFileName))
-  const jsonPathRoot = hasProductPreset ? productPresetRoot : publicPresetRoot
+  const publicPresetRoot = path.resolve(projectRoot, 'server/presets/')
+  const productPresetRoot = path.resolve(projectRoot, 'products/server/presets/')
+
+  if (!isProductPackage) {
+    return {
+      jsonPathRoot: publicPresetRoot,
+      jsonSearchRoots: [publicPresetRoot],
+      jsonPath: findJsonPath(publicPresetRoot, jsonFileName),
+    }
+  }
+
+  const { root: jsonPathRoot, relativePath: jsonPath } = findJsonPathInRoots(
+    [productPresetRoot, publicPresetRoot],
+    jsonFileName
+  )
   // マージ元は、メインが Product にあれば Product → 本家 の順に探す (本家のプリセットを取り込む商品があるため)
-  const jsonSearchRoots = hasProductPreset ? [productPresetRoot, publicPresetRoot] : [publicPresetRoot]
-  return { jsonPathRoot, jsonSearchRoots, jsonPath: findJsonPath(jsonPathRoot, jsonFileName) }
+  const jsonSearchRoots = jsonPathRoot === productPresetRoot ? [productPresetRoot, publicPresetRoot] : [publicPresetRoot]
+  return { jsonPathRoot, jsonSearchRoots, jsonPath }
 }
