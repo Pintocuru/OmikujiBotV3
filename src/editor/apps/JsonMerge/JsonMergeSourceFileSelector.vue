@@ -2,10 +2,10 @@
 <template>
   <div class="space-y-3">
     <!-- マージ元ファイル -->
-    <SettingItem icon="FileText" :label="'マージ元ファイル'">
+    <SettingItem icon="FileText" label="マージ元ファイル">
       <div class="flex items-center gap-2">
         <select :value="sourceFile" class="select select-bordered w-full" @change="onSourceChange">
-          <option disabled value="">{{ 'ファイルを選択' }}</option>
+          <option disabled value="">ファイルを選択</option>
           <!-- 一覧にない名前が保存されているとき、空白に見えないよう残す -->
           <option v-if="sourceFile && !isListed" :value="sourceFile">{{ sourceFile }}</option>
           <template v-if="sources.searchScopes.value.length > 1">
@@ -21,11 +21,11 @@
             </option>
           </template>
         </select>
-        <span class="tooltip tooltip-top" :data-tip="'ファイル一覧を読み直す'">
+        <span class="tooltip tooltip-top" data-tip="ファイル一覧を読み直す">
           <button
             type="button"
             class="btn btn-sm btn-square"
-            :aria-label="'ファイル一覧を読み直す'"
+            aria-label="ファイル一覧を読み直す"
             @click="sources.refresh()"
           >
             <RefreshCw class="w-4 h-4" />
@@ -34,12 +34,12 @@
       </div>
 
       <!-- ビルドでの扱い -->
-      <p v-if="status.kind === 'unset'" class="text-error text-sm mt-2">{{ 'ファイルを選択してください' }}</p>
+      <p v-if="status.kind === 'unset'" class="text-error text-sm mt-2">ファイルを選択してください</p>
       <p v-else-if="status.kind === 'missing'" class="text-error text-sm mt-2">
         {{ `「${sourceFile}」が見つかりません(ビルドで失敗します)` }}
       </p>
       <p v-else-if="status.kind === 'self'" class="text-error text-sm mt-2">
-        {{ '開いているファイル自身は取り込めません(ビルドで再帰し続けます)' }}
+        開いているファイル自身は取り込めません(ビルドで再帰し続けます)
       </p>
       <p v-else-if="status.kind === 'ok' && sources.searchScopes.value.length > 1" class="text-xs mt-2">
         {{ `${scopeLabel(status.scope)} のファイルを使います` }}
@@ -49,14 +49,14 @@
     <!-- キー接尾辞 -->
     <SettingItem
       icon="Tag"
-      :label="'キー接尾辞'"
-      :description="'このファイルの events と mikuji のキーの末尾に付けます(先頭は自動で大文字)。同じキーを持つファイルを複数マージするときの衝突回避用です。scenarios などには付かず、同じキーは後のものが優先されます'"
+      label="キー接尾辞"
+      description="このファイルの events と mikuji のキーの末尾に付けます(先頭は自動で大文字)。同じキーを持つファイルを複数マージするときの衝突回避用です。scenarios などには付かず、同じキーは後のものが優先されます"
     >
       <input
         type="text"
         :value="keySuffix"
         class="input input-bordered w-full"
-        :placeholder="'例: Janken'"
+        placeholder="例: Janken"
         @input="emit('update', { keySuffix: ($event.target as HTMLInputElement).value })"
       />
     </SettingItem>
