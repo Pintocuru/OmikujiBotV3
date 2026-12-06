@@ -2,8 +2,8 @@
 <template>
   <SettingItem
     icon="Users"
-    :label="'キャラクターキーの置き換え'"
-    :description="'マージ元のキャラクターを、このファイルのキャラクターに置き換えます'"
+    label="キャラクターキーの置き換え"
+    description="マージ元のキャラクターを、このファイルのキャラクターに置き換えます"
     layout="vertical"
   >
     <div class="space-y-2">
@@ -15,7 +15,7 @@
           :value="characterMap[sourceKey] ?? ''"
           @change="setTarget(sourceKey, ($event.target as HTMLSelectElement).value)"
         >
-          <option value="">{{ '置き換えなし' }}</option>
+          <option value="">置き換えなし</option>
           <option v-for="(character, key) in characters" :key="key" :value="key">
             {{ character.displayName || key }}
           </option>
