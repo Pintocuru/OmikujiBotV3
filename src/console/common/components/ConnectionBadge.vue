@@ -1,4 +1,4 @@
-<!-- src/console/control/UsersConsole/components/ConnectionBadge.vue -->
+<!-- src/console/common/components/ConnectionBadge.vue -->
 <!-- 読み込みの状態 (読み込み中 / エラー) と、最後に読み込んだ時刻。サーバーへの接続状態は、ヘッダーの ServerStatus が表示する -->
 <!-- エラーの内容は、StatusNotice が表示する -->
 <template>

@@ -32,5 +32,5 @@ export const gameLog = {
       lastPlayedAt: '最後に遊んだ時刻',
     },
   },
-  logs: { empty: 'まだ記録がありません' },
+  logs: { empty: 'まだ記録がありません', more: 'さらに表示 (残り {count} 件)' },
 }

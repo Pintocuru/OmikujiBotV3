@@ -3,18 +3,10 @@ import { Ref, watch } from 'vue'
 import { BotMessageRankingType } from '@/types/generator'
 import { gameStateApi } from '@/manager/services/gameStateApi'
 import { ConnectionError } from '@/manager/services/baseApiClient'
+import { createStreamId } from '@/common/StreamId'
 import { toGameLog } from './toGameLog'
 
-/**
- * 配信ID (ファイル名になる): 起動した日時 例 '20261020-2130'
- * OBS のリロードで別の配信ID(=別ファイル)になるが、頻繁には起こらないため許容している。
- */
-export const createStreamId = (now: Date = new Date()): string => {
-  const pad = (n: number) => String(n).padStart(2, '0')
-  const date = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}`
-  return `${date}-${pad(now.getHours())}${pad(now.getMinutes())}`
-}
-
+// 配信ID (ファイル名になる) は起動した日時。OBS のリロードで別の配信ID(=別ファイル)になるが、頻繁には起こらないため許容している。
 /**
  * ランキングに関係するメッセージを受け取るたびに、API でログを1件追記する。
  * - 1配信 = 1ファイル (streamId は起動時に決める)

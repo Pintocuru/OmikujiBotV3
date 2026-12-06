@@ -1,13 +1,12 @@
 // src/console/control/UsersConsole/composables/useUsersConsole.ts
-import { onBeforeUnmount, onMounted, ref, type Ref } from 'vue'
+import { ref, type Ref } from 'vue'
 import { userStatsApi } from '@/manager/services/userStatsApi'
-import { ConnectionError } from '@/manager/services/baseApiClient'
 import type { TeamScoresType, UserListItemType, UserStatsResetTargetType, UserStatsUpdateType } from '@/types/api'
 import type { DaisyUIColorType } from '@/types/core'
 import { applyBadgeDiff, type BadgeDiff } from '../scripts/badgeDiff'
 import { applyUserStatsReset } from '../scripts/userReset'
 import { chunkUpdates, scoreDelta } from '../scripts/usersConsole'
-import { ConsoleStatus } from '@/console/types'
+import { errorMessageOf, useConsoleRefresh } from '@/console/common/composables/useConsoleRefresh'
 
 const REFRESH_INTERVAL_MS = 3000
 
@@ -19,37 +18,23 @@ const REFRESH_INTERVAL_MS = 3000
 export function useUsersConsole() {
   const users = ref<UserListItemType[]>([])
   const teamScores = ref<TeamScoresType>({})
-  const status = ref<ConsoleStatus>('loading')
-  const errorMessage = ref('') // 読み込みの失敗
   const actionError = ref('') // 操作の失敗 (画面は残したまま、メッセージだけ出す)
   const recordError = ref('') // 「記録してリセット」の失敗 (ダイアログの中に出す。画面上部の actionError とは分ける)
-  const lastLoadedAt = ref(0)
-  const autoRefresh = ref(true)
 
   let pending = 0
-  let timer: ReturnType<typeof setInterval> | undefined
 
-  const messageOf = (error: unknown) => (error instanceof Error ? error.message : String(error))
-
-  const refresh = async () => {
-    if (pending > 0) return
-    try {
+  // 読み込みの失敗は errorMessage (画面上部の StatusNotice)。重なった読み込みは、最後のものだけが反映される
+  const { status, errorMessage, lastLoadedAt, autoRefresh, refresh } = useConsoleRefresh({
+    intervalMs: REFRESH_INTERVAL_MS,
+    load: async (isStale) => {
+      if (pending > 0) return false
       const response = await userStatsApi.loadUsers()
-      if (pending > 0) return // 取得中に操作が始まっていたら、古い内容で上書きしない
+      // 取得中に操作が始まっていたり、新しい取得が始まっていたら、古い内容で上書きしない
+      if (pending > 0 || isStale()) return false
       users.value = response.users
       teamScores.value = response.teamScores
-      status.value = 'online'
-      errorMessage.value = ''
-      lastLoadedAt.value = Date.now()
-    } catch (error) {
-      if (error instanceof ConnectionError) {
-        status.value = 'offline'
-      } else {
-        status.value = 'error'
-        errorMessage.value = messageOf(error)
-      }
-    }
-  }
+    },
+  })
 
   /**
    * 画面を先に変えて、サーバーに送る。終わったらサーバーの内容に取り直す (失敗したときも、サーバーの内容に戻る)
@@ -68,7 +53,7 @@ export function useUsersConsole() {
       await request()
       succeeded = true
     } catch (error) {
-      errorTarget.value = messageOf(error)
+      errorTarget.value = errorMessageOf(error)
     } finally {
       pending -= 1
     }
@@ -95,8 +80,8 @@ export function useUsersConsole() {
     )
 
   /** チーム自体の得点を加算 (マイナスで減算)。メンバーの得点とは別に保持する */
-  const addTeamScore = (team: DaisyUIColorType, delta: number) => {
-    if (!Number.isFinite(delta) || delta === 0) return
+  const addTeamScore = async (team: DaisyUIColorType, delta: number): Promise<boolean> => {
+    if (!Number.isFinite(delta) || delta === 0) return false
     return mutate(
       () => (teamScores.value = { ...teamScores.value, [team]: (teamScores.value[team] ?? 0) + delta }),
       () => userStatsApi.updateTeamScores([{ team, addScore: delta }])
@@ -104,9 +89,9 @@ export function useUsersConsole() {
   }
 
   /** 得点を入力値にする。現在値との差分を addScore で送る (差分 0 は送らない)。同時に加点されていると、入力値ちょうどにはならない */
-  const setScore = (userId: string, target: number) => {
+  const setScore = async (userId: string, target: number): Promise<boolean> => {
     const delta = scoreDelta(find(userId)?.score ?? 0, target)
-    if (delta === 0) return
+    if (delta === 0) return false
     return addScore(userId, delta)
   }
 
@@ -195,14 +180,6 @@ export function useUsersConsole() {
       () => (users.value = users.value.filter((u) => u.isManual)),
       () => userStatsApi.resetUsers()
     )
-
-  onMounted(() => {
-    void refresh()
-    timer = setInterval(() => {
-      if (autoRefresh.value && !document.hidden) void refresh()
-    }, REFRESH_INTERVAL_MS)
-  })
-  onBeforeUnmount(() => timer && clearInterval(timer))
 
   return {
     users,

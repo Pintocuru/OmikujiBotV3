@@ -7,22 +7,14 @@
       <thead>
         <tr>
           <th class="w-10" />
-          <th>
-            <button type="button" class="inline-flex items-center gap-1" @click="emit('sort', 'name')">
-              {{ t('usersConsole.table.user') }}
-              <component :is="sortIcon('name')" class="h-3.5 w-3.5" :class="{ 'text-primary': sortKey === 'name' }" />
-            </button>
-          </th>
-          <th v-if="teams.length > 0">
-            <button type="button" class="inline-flex items-center gap-1" @click="emit('sort', 'team')">
-              {{ t('usersConsole.table.team') }}
-              <component :is="sortIcon('team')" class="h-3.5 w-3.5" :class="{ 'text-primary': sortKey === 'team' }" />
-            </button>
-          </th>
-          <th class="text-right">
-            <button type="button" class="inline-flex items-center gap-1" @click="emit('sort', 'score')">
-              {{ t('usersConsole.table.score') }}
-              <component :is="sortIcon('score')" class="h-3.5 w-3.5" :class="{ 'text-primary': sortKey === 'score' }" />
+          <th v-for="column in columns" :key="column.key" :class="column.class">
+            <button type="button" class="inline-flex items-center gap-1" @click="emit('sort', column.key)">
+              {{ column.label }}
+              <component
+                :is="sortIcon(column.key)"
+                class="h-3.5 w-3.5"
+                :class="{ 'text-primary': sortKey === column.key }"
+              />
             </button>
           </th>
           <th class="w-10" />
@@ -48,6 +40,7 @@
 </template>
 
 <script setup lang="ts">
+  import { computed } from 'vue'
   import { useI18n } from 'vue-i18n'
   import type { UserListItemType } from '@/types/api'
   import type { DaisyUIColorType } from '@/types/core'
@@ -78,6 +71,13 @@
     remove: [userId: string]
     edit: [userId: string]
   }>()
+
+  // チーム区分がないときは、チームの列を出さない
+  const columns = computed<{ key: UserSortKey; label: string; class?: string }[]>(() => [
+    { key: 'name', label: t('usersConsole.table.user') },
+    ...(props.teams.length > 0 ? [{ key: 'team' as const, label: t('usersConsole.table.team') }] : []),
+    { key: 'score', label: t('usersConsole.table.score'), class: 'text-right' },
+  ])
 
   const sortIcon = (key: UserSortKey) =>
     props.sortKey !== key ? ArrowUpDown : props.sortDirection === 'asc' ? ArrowUp : ArrowDown

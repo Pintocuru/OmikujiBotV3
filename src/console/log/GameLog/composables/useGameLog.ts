@@ -1,10 +1,9 @@
 // src/console/log/GameLog/composables/useGameLog.ts
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, ref } from 'vue'
 import { gameStateApi } from '@/manager/services/gameStateApi'
-import { ConnectionError } from '@/manager/services/baseApiClient'
 import type { GameStateListItemType, GameStateType, StreamGameFileType } from '@/types/api'
-import { ConsoleStatus } from '@/console/types'
 import { dateKeyFromStreamId } from '@/console/common/scripts/recordDate'
+import { useConsoleRefresh } from '@/console/common/composables/useConsoleRefresh'
 
 const REFRESH_INTERVAL_MS = 5000
 
@@ -19,13 +18,7 @@ export function useGameLog() {
   const file = ref<StreamGameFileType | null>(null)
   const selectedEventKey = ref<string | null>(null)
 
-  const status = ref<ConsoleStatus>('loading')
-  const errorMessage = ref('')
-  const lastLoadedAt = ref(0)
-  const autoRefresh = ref(true)
-
-  let timer: ReturnType<typeof setInterval> | undefined
-  let requestId = 0 // 古いレスポンスで画面を上書きしないため
+  let fileRequestId = 0 // 配信の切り替えが重なったとき、古いレスポンスで画面を上書きしないため
 
   // 配信の日付は streamId の日付部分 (深夜をまたいでも開始日)。日付形式でなければ updatedAt のローカル日付
   const dateOf = (stream: GameStateListItemType) => dateKeyFromStreamId(stream.streamId, stream.updatedAt)
@@ -47,16 +40,6 @@ export function useGameLog() {
     return key && file.value ? (file.value.states[key] ?? null) : null
   })
 
-  const handleError = (error: unknown) => {
-    if (error instanceof ConnectionError) {
-      status.value = 'offline'
-      errorMessage.value = ''
-    } else {
-      status.value = 'error'
-      errorMessage.value = error instanceof Error ? error.message : String(error)
-    }
-  }
-
   /** 選択中の eventKey が消えていたら、先頭に合わせる */
   const syncEventKey = () => {
     const keys = eventKeys.value
@@ -65,17 +48,20 @@ export function useGameLog() {
   }
 
   const loadFile = async (streamId: string) => {
-    const id = ++requestId
+    const id = ++fileRequestId
     const loaded = await gameStateApi.loadGameState(streamId)
-    if (id !== requestId) return
+    if (id !== fileRequestId) return
     file.value = loaded
     syncEventKey()
   }
 
-  /** 一覧と、選択中の配信を読み込む */
-  const refresh = async () => {
-    try {
-      streams.value = await gameStateApi.listGameStates()
+  /** 一覧と、選択中の配信を読み込む (自動更新と同じ。重なったときは新しい方だけが反映される) */
+  const { status, errorMessage, lastLoadedAt, autoRefresh, refresh, handleError, markOnline } = useConsoleRefresh({
+    intervalMs: REFRESH_INTERVAL_MS,
+    load: async (isStale) => {
+      const list = await gameStateApi.listGameStates()
+      if (isStale()) return false
+      streams.value = list
       if (selectedStreamId.value && !streams.value.some((s) => s.streamId === selectedStreamId.value)) {
         selectedStreamId.value = null
         file.value = null
@@ -85,18 +71,17 @@ export function useGameLog() {
         selectedDate.value = streamDates.value[0] ?? null
       }
       if (!selectedStreamId.value) selectedStreamId.value = visibleStreams.value[0]?.streamId ?? null
-      if (selectedStreamId.value) await loadFile(selectedStreamId.value)
-      else {
+      if (selectedStreamId.value) {
+        // 一覧の更新日時が、読み込み済みのファイルと同じなら、読み直さない (自動更新のたびに全体を読むのを避ける)
+        const listed = list.find((s) => s.streamId === selectedStreamId.value)
+        const unchanged = file.value?.streamId === selectedStreamId.value && file.value.updatedAt === listed?.updatedAt
+        if (!unchanged) await loadFile(selectedStreamId.value)
+      } else {
         file.value = null
         syncEventKey()
       }
-      status.value = 'online'
-      errorMessage.value = ''
-      lastLoadedAt.value = Date.now()
-    } catch (error) {
-      handleError(error)
-    }
-  }
+    },
+  })
 
   const selectStream = async (streamId: string) => {
     // 選択中の日付を、その配信の日付に合わせる (一覧にまだなければ、配信ID から求める)
@@ -108,8 +93,7 @@ export function useGameLog() {
     file.value = null
     try {
       await loadFile(streamId)
-      status.value = 'online'
-      lastLoadedAt.value = Date.now()
+      markOnline()
     } catch (error) {
       handleError(error)
     }
@@ -135,23 +119,6 @@ export function useGameLog() {
       handleError(error)
     }
   }
-
-  const stopTimer = () => {
-    if (timer) clearInterval(timer)
-    timer = undefined
-  }
-  const startTimer = () => {
-    stopTimer()
-    timer = setInterval(() => {
-      if (autoRefresh.value && !document.hidden) void refresh()
-    }, REFRESH_INTERVAL_MS)
-  }
-
-  onMounted(() => {
-    void refresh()
-    startTimer()
-  })
-  onBeforeUnmount(stopTimer)
 
   return {
     streams,

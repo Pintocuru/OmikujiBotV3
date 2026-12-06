@@ -32,5 +32,5 @@ export const gameLog = {
       lastPlayedAt: 'Last played',
     },
   },
-  logs: { empty: 'No records yet.' },
+  logs: { empty: 'No records yet.', more: 'Show more ({count} left)' },
 }

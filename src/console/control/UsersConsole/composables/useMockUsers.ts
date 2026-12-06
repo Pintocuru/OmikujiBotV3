@@ -3,7 +3,7 @@
 // 本番 (わんコメのプラグイン) ではコメントでユーザーが増えるが、開発サーバーにはコメントが来ないため、ここで代わりに追加する
 import { ref } from 'vue'
 import { userStatsApi } from '@/manager/services/userStatsApi'
-import { buildMockUsers, MOCK_USER_COUNT } from '../scripts/mockUsers'
+import { errorMessageOf } from '@/console/common/composables/useConsoleRefresh'
 
 export function useMockUsers() {
   const adding = ref(false)
@@ -15,10 +15,12 @@ export function useMockUsers() {
     adding.value = true
     mockError.value = ''
     try {
+      // テストデータの作成は開発サーバーでしか使わないので、本番のビルドに含めないよう、使うときに読み込む
+      const { buildMockUsers, MOCK_USER_COUNT } = await import('../scripts/mockUsers')
       await userStatsApi.seedMockUsers(buildMockUsers(MOCK_USER_COUNT))
       return true
     } catch (error) {
-      mockError.value = error instanceof Error ? error.message : String(error)
+      mockError.value = errorMessageOf(error)
       return false
     } finally {
       adding.value = false

@@ -15,10 +15,7 @@
       <tbody>
         <tr v-for="row in rows" :key="row.userId">
           <td>
-            <div class="flex items-center gap-2">
-              <UserIcon :src="row.profileImage" :userName="row.userName" />
-              <span>{{ row.userName }}</span>
-            </div>
+            <UserCell :src="row.profileImage" :name="row.userName" />
           </td>
           <td class="text-right font-mono">{{ formatNumber(row.totalDraws) }}</td>
           <td class="text-right font-mono">{{ formatNumber(row.totalPoints) }}</td>
@@ -36,7 +33,7 @@
   import type { GameStateType } from '@/types/api'
   import { formatDateTime, formatNumber } from '@/console/common/scripts/formatters'
   import { buildUserRows } from '../scripts/summarizeState'
-  import UserIcon from '@/console/common/components/UserIcon.vue'
+  import UserCell from '@/console/common/components/UserCell.vue'
 
   const { t } = useI18n()
   const props = defineProps<{ state: GameStateType }>()

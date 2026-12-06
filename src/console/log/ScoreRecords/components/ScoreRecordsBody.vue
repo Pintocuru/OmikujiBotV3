@@ -87,10 +87,7 @@
               <tbody>
                 <tr v-for="user in sortedUsers" :key="user.userId">
                   <td>
-                    <div class="flex items-center gap-2">
-                      <UserIcon :src="user.profileImage" :userName="user.userName" />
-                      <span>{{ user.userName || user.userId }}</span>
-                    </div>
+                    <UserCell :src="user.profileImage" :name="user.userName || user.userId" />
                   </td>
                   <td>{{ user.team ? selectedRecord.teamNames[user.team] : t('scoreRecords.body.noTeam') }}</td>
                   <td class="text-right font-mono">{{ formatNumber(user.score) }}</td>
@@ -111,7 +108,7 @@
   import type { ConsoleStatus } from '@/console/types'
   import { daisyUIColor } from '@/types/core/DaisyUiTheme'
   import { formatDateTime, formatNumber } from '@/console/common/scripts/formatters'
-  import UserIcon from '@/console/common/components/UserIcon.vue'
+  import UserCell from '@/console/common/components/UserCell.vue'
   import RecordCalendar from '@/console/common/components/RecordCalendar.vue'
   import ScoreRecordList from './ScoreRecordList.vue'
 

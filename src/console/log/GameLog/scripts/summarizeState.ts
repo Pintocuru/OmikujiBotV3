@@ -1,10 +1,11 @@
 // src/console/log/GameLog/scripts/summarizeState.ts
 // 1つの eventKey の GameState から、LiveConsole で表示する形を作る (純粋関数)
-import { RankingSortOrder, RankingRow } from '@/console/types'
-import { GameLogType, GameStateType } from '@/types/api'
+import { parseStreamId } from '@/common/StreamId'
+import type { RankingSortOrder, RankingRow } from '@/console/types'
+import type { GameLogType, GameStateType } from '@/types/api'
 
-// ?
-interface UserRow {
+/** ユーザー別の統計の1行 */
+export interface UserStatsRow {
   userId: string
   userName: string
   profileImage?: string
@@ -65,6 +66,7 @@ export function buildRanking(
     profileImage: iconOf(state, log.userId),
     score: log.score,
     label: log.item || String(log.score),
+    showScore: Boolean(log.item) && log.item !== String(log.score),
     createdAt: log.createdAt,
   }))
 }
@@ -72,7 +74,7 @@ export function buildRanking(
 /**
  * ユーザー別の統計 (累計ポイントの多い順)
  */
-export function buildUserRows(state: GameStateType): UserRow[] {
+export function buildUserRows(state: GameStateType): UserStatsRow[] {
   const names = resolveUserNames(state.logs)
   const lastPlayed = new Map<string, number>()
   for (const log of state.logs) lastPlayed.set(log.userId, Math.max(lastPlayed.get(log.userId) ?? 0, log.createdAt))
@@ -101,6 +103,6 @@ export function buildLogRows(state: GameStateType): RankingRow[] {
  * 配信ID ('20261020-2130') を読みやすくする。形式が違えば、そのまま返す
  */
 export function formatStreamId(streamId: string): string {
-  const m = /^(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})$/.exec(streamId)
-  return m ? `${m[1]}/${m[2]}/${m[3]} ${m[4]}:${m[5]}` : streamId
+  const p = parseStreamId(streamId)
+  return p ? `${p.year}/${p.month}/${p.day} ${p.hour}:${p.minute}` : streamId
 }
