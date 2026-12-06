@@ -31,7 +31,8 @@ export const scoreRecords = {
   editDialog: {
     title: 'Edit record #{number}',
     description:
-      'You can edit the title, description, each user’s score and team, and the team scores. The record number and date do not change.',
+      'You can edit the title, description, recorded date, each user’s score and team, and the team scores. The record number does not change.',
+    recordedAtLabel: 'Recorded at',
     usersTitle: 'Scores by user',
     teamScoresTitle: 'Team scores',
   },

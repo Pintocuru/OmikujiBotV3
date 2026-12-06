@@ -1,5 +1,5 @@
 <!-- src/console/log/ScoreRecords/components/ScoreRecordEditDialog.vue -->
-<!-- 保存済みの記録の、タイトル・概要とユーザーごとの得点・チーム、チームの得点を直す。適用するまで保存されない -->
+<!-- 保存済みの記録の、タイトル・概要・記録日時とユーザーごとの得点・チーム、チームの得点を直す。適用するまで保存されない -->
 <template>
   <dialog ref="dialogRef" class="modal" @close="emit('closed')">
     <div class="modal-box max-w-2xl">
@@ -14,6 +14,19 @@
         :disabled="saving"
         @submit="save"
       />
+
+      <div class="mt-4 flex flex-col gap-1">
+        <label class="text-sm font-semibold" for="recorded-at">{{
+          t('scoreRecords.editDialog.recordedAtLabel')
+        }}</label>
+        <input
+          id="recorded-at"
+          v-model="recordedAtLocal"
+          type="datetime-local"
+          class="input input-bordered input-sm w-fit"
+          :disabled="saving"
+        />
+      </div>
 
       <section v-if="draftUsers.length > 0" class="mt-4 flex flex-col gap-2">
         <h4 class="font-semibold">{{ t('scoreRecords.editDialog.usersTitle') }}</h4>
@@ -110,9 +123,20 @@
   const record = ref<ScoreRecordType | null>(null)
   const title = ref('')
   const description = ref('')
+  // datetime-local 用のローカル日時 (recordDate.ts と同じくローカルで判定する)
+  const recordedAtLocal = ref('')
   // 下書き (適用するまで元の記録は変わらない)
   const draftUsers = ref<ScoreRecordType['users']>([])
   const draftTeamScores = ref<ScoreRecordType['teamScores']>({})
+
+  const pad = (n: number) => String(n).padStart(2, '0')
+
+  /** ISO 日時 → datetime-local 用のローカル日時。読めなければ空文字 */
+  const toLocalInput = (iso: string) => {
+    const date = new Date(iso)
+    if (Number.isNaN(date.getTime())) return ''
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`
+  }
 
   // チーム得点を直せるのは、メンバーがいるかチーム得点があるチームだけ (詳細と同じ絞り込み)
   const editableTeams = computed(() => {
@@ -127,6 +151,7 @@
     record.value = target
     title.value = target.title
     description.value = target.description
+    recordedAtLocal.value = toLocalInput(target.recordedAt)
     draftUsers.value = target.users.map((user) => ({ ...user }))
     draftTeamScores.value = { ...target.teamScores }
     dialogRef.value?.showModal()
@@ -145,10 +170,13 @@
       const value = draftTeamScores.value[color]
       teamScores[color] = Number.isFinite(value) ? value : (record.value.teamScores[color] ?? 0)
     }
+    const parsedDate = new Date(recordedAtLocal.value)
+    const recordedAt = !Number.isNaN(parsedDate.getTime()) ? parsedDate.toISOString() : record.value.recordedAt
     emit('save', {
       number: record.value.number,
       title: title.value.trim(),
       description: description.value.trim(),
+      recordedAt,
       users,
       teamScores,
     })

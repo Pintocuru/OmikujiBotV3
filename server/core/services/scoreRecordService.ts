@@ -54,10 +54,10 @@ export async function rollbackScoreRecords(previous: unknown): Promise<void> {
   await withLock(LOCK_KEY, () => fileSystem.saveFile('data', FILE_NAME.scoreRecords, JSON.stringify(validated)))
 }
 
-/** 記録のタイトル・概要・得点を直す。指定しなかった項目はそのまま。その番号の記録がなければ null */
+/** 記録のタイトル・概要・日時・得点を直す。指定しなかった項目はそのまま。その番号の記録がなければ null */
 export async function updateScoreRecord(
   number: number,
-  patch: Partial<Pick<ScoreRecordType, 'title' | 'description' | 'users' | 'teamScores'>>
+  patch: Partial<Pick<ScoreRecordType, 'title' | 'description' | 'recordedAt' | 'users' | 'teamScores'>>
 ): Promise<ScoreRecordType | null> {
   return withLock(LOCK_KEY, async () => {
     const store = await readStore()
@@ -67,6 +67,7 @@ export async function updateScoreRecord(
       ...store.records[index],
       ...(patch.title !== undefined ? { title: patch.title } : {}),
       ...(patch.description !== undefined ? { description: patch.description } : {}),
+      ...(patch.recordedAt !== undefined ? { recordedAt: patch.recordedAt } : {}),
       ...(patch.users !== undefined ? { users: patch.users } : {}),
       ...(patch.teamScores !== undefined ? { teamScores: patch.teamScores } : {}),
     })

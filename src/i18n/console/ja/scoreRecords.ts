@@ -30,7 +30,8 @@ export const scoreRecords = {
   },
   editDialog: {
     title: '第{number}回の記録を修正',
-    description: 'タイトル・概要と、ユーザーごとの得点・チーム、チームの得点を直せます。通し番号や記録日時は変わりません。',
+    description: 'タイトル・概要と、記録日時、ユーザーごとの得点・チーム、チームの得点を直せます。通し番号は変わりません。',
+    recordedAtLabel: '記録日時',
     usersTitle: 'ユーザーごとの得点',
     teamScoresTitle: 'チームの得点',
   },
