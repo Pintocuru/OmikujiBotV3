@@ -110,6 +110,14 @@ describe('scoreRecordService', () => {
     expect((await listScoreRecords())[0].users).toHaveLength(2)
   })
 
+  it('記録日時を直す', async () => {
+    await appendScoreRecord(input)
+
+    const updated = await updateScoreRecord(1, { recordedAt: '2026-11-30T09:00:00.000Z' })
+    expect(updated).toMatchObject({ number: 1, recordedAt: '2026-11-30T09:00:00.000Z', title: 'テスト記録' })
+    expect((await listScoreRecords())[0].recordedAt).toBe('2026-11-30T09:00:00.000Z')
+  })
+
   it('記録を削除しても nextNumber は減らさず、存在しない番号は false を返す', async () => {
     await appendScoreRecord(input)
     await appendScoreRecord(input)
