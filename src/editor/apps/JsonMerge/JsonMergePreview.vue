@@ -2,12 +2,12 @@
 <template>
   <div class="space-y-3">
     <div class="flex items-center justify-between gap-2">
-      <h3 class="font-bold text-sm">{{ 'マージ結果の確認' }}</h3>
-      <span class="tooltip tooltip-left" :data-tip="'マージ元を読み直して再計算'">
+      <h3 class="font-bold text-sm">マージ結果の確認</h3>
+      <span class="tooltip tooltip-left" data-tip="マージ元を読み直して再計算">
         <button
           type="button"
           class="btn btn-sm btn-square"
-          :aria-label="'マージ元を読み直して再計算'"
+          aria-label="マージ元を読み直して再計算"
           :disabled="state.isRunning.value"
           @click="state.reload()"
         >
@@ -17,7 +17,7 @@
     </div>
 
     <p v-if="sources.hasError.value" class="text-sm text-warning">
-      {{ 'ファイル一覧を取得できないため、確認できません' }}
+      ファイル一覧を取得できないため、確認できません
     </p>
     <p v-else-if="state.failure.value" class="text-sm text-error wrap-break-word">{{ state.failure.value }}</p>
     <p v-else-if="!state.preview.value" class="text-sm text-base-content/60">
@@ -44,7 +44,7 @@
         <li class="bg-base-200 rounded p-2 border border-dashed border-base-content/30">
           <div class="flex items-center gap-2">
             <Flag class="w-4 h-4 shrink-0" />
-            <span class="font-medium">{{ 'この設定ファイル(本体)' }}</span>
+            <span class="font-medium">この設定ファイル(本体)</span>
           </div>
           <p class="text-xs text-base-content/70 mt-1">
             {{
@@ -65,14 +65,14 @@
         <p class="font-bold">
           {{ `events のキーが重複しています(${diagnosis.duplicateEventKeys.length})` }}
         </p>
-        <p>{{ 'events はキーを統合せず並べるため、同じキーがそのまま残ります。キー接尾辞で避けられます' }}</p>
+        <p>events はキーを統合せず並べるため、同じキーがそのまま残ります。キー接尾辞で避けられます</p>
         <p class="mt-1 wrap-break-word">{{ shortList(diagnosis.duplicateEventKeys) }}</p>
       </div>
 
       <!-- assets の上書き (仕様どおり。情報として出す) -->
       <div v-if="diagnosis.overwrittenAssets.length > 0" class="alert alert-info alert-soft text-xs block">
         <p class="font-bold">{{ `上書きされる assets のキー(${diagnosis.overwrittenAssets.length})` }}</p>
-        <p>{{ '後のデータのものが使われます(仕様どおり)' }}</p>
+        <p>後のデータのものが使われます(仕様どおり)</p>
         <p class="mt-1 wrap-break-word">{{ shortList(diagnosis.overwrittenAssets) }}</p>
       </div>
     </template>
