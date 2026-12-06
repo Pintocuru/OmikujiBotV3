@@ -1,5 +1,4 @@
 // packages/UserScore/console.ts
-
 import LiveConsole from '@/console/App.vue'
 import { startConsole } from '@/register/start/startConsole'
 import { usersConsoleView } from '@/console/control/UsersConsole/definition'

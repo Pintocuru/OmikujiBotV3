@@ -1,14 +1,12 @@
 // packages/UserScore/build.ts
-
 import { definePackage } from '@tools/viteBuild'
-
 import { PackageProject, PackageVariant } from '@tools/types'
 
 const PROJECT: PackageProject = {
   title: 'ユーザー全員名簿行き',
-  description: 'コメントしたユーザーを自動で名簿に登録し、得点・チームを管理して記録に残す、LiveConsole向けユーザー管理セット',
+  description: 'コメントで自動で名簿に登録され、得点・チームを管理する、ユーザー管理セット',
   tags: ['ユーザー全員名簿行き', 'UserScore', 'ユーザー管理', '得点', 'チーム'],
-  boothId: '',
+  boothId: '9259437',
   licenseLabel: '利用規約に従う',
 }
 
