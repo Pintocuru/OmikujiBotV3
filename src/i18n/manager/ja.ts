@@ -33,7 +33,6 @@ export const managerJaMessages = {
       legacy: '未更新',
       unsupported: '未対応の新Ver',
       buildUnsupported: 'このビルド未対応',
-      version2: 'Ver2',
       partialLoad: '部分読み込み',
       rename: '名前変更',
       newName: '新しいファイル名',

@@ -5,7 +5,6 @@
 export const baseSettingsMessages = {
   baseSettings: {
     key: {
-      label: 'キー名',
       edit: 'キー名を変更',
       description: 'プレースホルダー名やフォルダ名として使います',
     },
@@ -27,7 +26,6 @@ export const baseSettingsMessages = {
       description: 'データに関連するタグ',
       placeholder: 'タグを追加',
       add: '追加',
-      suggestions: '候補（クリックで追加）',
     },
   },
 } as const

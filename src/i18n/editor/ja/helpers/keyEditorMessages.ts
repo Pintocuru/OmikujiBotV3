@@ -3,7 +3,6 @@
 export const keyEditorMessages = {
   keyEditor: {
     buttonLabel: 'Keyを編集',
-    buttonTip: 'Keyを変更。参照先の設定にも影響する可能性があります。',
     title: '{category}のKeyを編集',
     currentKey: '現在のKey',
     newKey: '新しいKey',

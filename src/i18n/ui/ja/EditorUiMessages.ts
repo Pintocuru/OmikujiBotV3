@@ -9,7 +9,6 @@ export const editorUiMessages = {
     characterPicker: { noImage: '画像なし' },
     externalLink: { open: 'サイトを開く' },
     colorPicker: {
-      preset: 'プリセット {number}',
       tabs: {
         ai: '生成AI',
         my: 'マイカラー',

@@ -81,10 +81,6 @@ export const uiSettingsComponents = {
         label: 'レイアウト',
         description: 'ジェネレーターで使用するレイアウトを切り替え',
       },
-      unused: {
-        label: '未使用UIの整理',
-        description: 'リリース前に不要な UI 設定を削除',
-      },
       common: {
         label: 'フォント設定',
         description: '表示フォントを設定',

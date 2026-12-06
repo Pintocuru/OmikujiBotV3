@@ -1,7 +1,6 @@
 // src/i18n/editor/ja/category/NavigationSidebarNavigationMessages.ts
 export const navigationSidebarNavigationMessages = {
   navigation: {
-    presetManager: 'プリセット管理',
     saveFileTip: 'ファイルを保存',
     saveFile: '{name} の保存',
     hasChanged: '変更あり',

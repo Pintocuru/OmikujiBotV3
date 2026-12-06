@@ -16,7 +16,6 @@ export const uiSettingsCore = {
         description: '表示形式を選択',
       },
       unregistered: '未登録: {id}',
-      unregisteredDescription: 'このバージョンには含まれていません',
       resetToDefault: '既定に戻す',
       defaultOption: '(既定: {value})',
       defaultOnly: '(既定)',

@@ -10,10 +10,6 @@ export const scenarioStepMessages = {
       unselected: '未選択',
       character: 'キャラクター',
     },
-    iconSelector: {
-      tip: 'アイコンの一覧を表示します',
-      title: '{name} - アイコン選択',
-    },
     inlinePh: {
       title: '簡易プレースホルダー',
       descPre: '',
@@ -24,14 +20,11 @@ export const scenarioStepMessages = {
     },
     preview: {
       title: 'プレビュー',
-      hint: 'テキスト入力でプレビューを表示',
-      expansion: '展開例',
       hasError: '⚠️ 評価できない式があります',
       unresolvedMore: 'ほか {n} 件',
       collapse: '折りたたむ',
       showAll: 'すべて表示',
       clickRefresh: 'クリックで更新',
-      empty: '(未記入)',
     },
     messageDialog: {
       inlinePlaceholder: 'メッセージ...（例: {ph}さん、こんにちは！）',
@@ -61,7 +54,6 @@ export const scenarioStepMessages = {
       addValue: '値を追加',
     },
     messageSettings: {
-      icon: 'アイコン',
       message: 'メッセージ',
       slots: '表示内容の項目',
       noPost: 'このUIには投稿を表示するメッセージはありません',
@@ -99,7 +91,6 @@ export const scenarioStepMessages = {
     },
     gameScript: {
       gameLabel: 'スクリプト',
-      gameDesc: '実行するスクリプト',
       paramLabel: 'パラメータ',
       paramDesc: 'ゲームに渡す文字列',
       paramPlaceholder: 'パラメータを入力',
@@ -111,7 +102,6 @@ export const scenarioStepMessages = {
     },
     stepItem: {
       typeLabel: 'ステップタイプ',
-      typeDesc: '種類',
       delayLabel: '遅延秒数',
       delayDesc: '指定秒数後に下のステップを実行',
     },
