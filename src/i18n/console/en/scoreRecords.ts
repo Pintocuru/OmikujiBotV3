@@ -30,7 +30,10 @@ export const scoreRecords = {
   },
   editDialog: {
     title: 'Edit record #{number}',
-    description: 'You can only edit the title and description. Scores and users cannot be changed.',
+    description:
+      'You can edit the title, description, each user’s score and team, and the team scores. The record number and date do not change.',
+    usersTitle: 'Scores by user',
+    teamScoresTitle: 'Team scores',
   },
   errors: { action: 'Action failed: {message}' },
 } as const

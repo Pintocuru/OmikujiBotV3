@@ -3,6 +3,7 @@ export const common = {
   dialog: {
     ok: 'OK',
     save: 'Save',
+    apply: 'Apply',
     close: 'Close',
     cancel: 'Cancel',
     confirm: 'Confirm',

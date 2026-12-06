@@ -3,6 +3,7 @@ export const common = {
   dialog: {
     ok: 'OK',
     save: '保存',
+    apply: '適用',
     close: '閉じる',
     cancel: 'キャンセル',
     confirm: '実行する',

@@ -2,7 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { scoreRecordApi } from '@/manager/services/scoreRecordApi'
 import { ConnectionError } from '@/manager/services/baseApiClient'
-import type { ScoreRecordType } from '@/types/api'
+import type { ScoreRecordType, UpdateScoreRecordRequestType } from '@/types/api'
 import type { ConsoleStatus } from '@/console/types'
 import { dateKeyFromRecordedAt } from '@/console/common/scripts/recordDate'
 
@@ -90,8 +90,8 @@ export function useScoreRecords() {
 
   const messageOf = (error: unknown) => (error instanceof Error ? error.message : String(error))
 
-  /** 記録のタイトル・概要を直す。成功したら true (得点やユーザーは変わらない) */
-  const updateRecord = async (input: { number: number; title: string; description: string }): Promise<boolean> => {
+  /** 記録のタイトル・概要・得点を直す。成功したら true (通し番号や記録日時は変わらない) */
+  const updateRecord = async (input: UpdateScoreRecordRequestType): Promise<boolean> => {
     saving.value = true
     actionError.value = ''
     try {

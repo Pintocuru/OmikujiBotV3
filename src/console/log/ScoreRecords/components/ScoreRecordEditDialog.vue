@@ -1,8 +1,8 @@
 <!-- src/console/log/ScoreRecords/components/ScoreRecordEditDialog.vue -->
-<!-- 保存済みの記録の、タイトル・概要を直す (得点やユーザーは変えない) -->
+<!-- 保存済みの記録の、タイトル・概要とユーザーごとの得点・チーム、チームの得点を直す。適用するまで保存されない -->
 <template>
   <dialog ref="dialogRef" class="modal" @close="emit('closed')">
-    <div class="modal-box max-w-lg">
+    <div class="modal-box max-w-2xl">
       <h3 class="text-lg font-bold">{{ t('scoreRecords.editDialog.title', { number: record?.number ?? 0 }) }}</h3>
       <p class="py-2 text-sm opacity-70">{{ t('scoreRecords.editDialog.description') }}</p>
       <div v-if="error" class="alert alert-error my-2 py-2 text-sm">{{ error }}</div>
@@ -15,13 +15,71 @@
         @submit="save"
       />
 
+      <section v-if="draftUsers.length > 0" class="mt-4 flex flex-col gap-2">
+        <h4 class="font-semibold">{{ t('scoreRecords.editDialog.usersTitle') }}</h4>
+        <div class="overflow-x-auto">
+          <table class="table table-sm">
+            <thead>
+              <tr>
+                <th>{{ t('scoreRecords.body.columnUser') }}</th>
+                <th>{{ t('scoreRecords.body.columnTeam') }}</th>
+                <th class="text-right">{{ t('scoreRecords.body.columnScore') }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="user in draftUsers" :key="user.userId">
+                <td>
+                  <div class="flex items-center gap-2">
+                    <UserIcon :src="user.profileImage" :userName="user.userName" />
+                    <span>{{ user.userName || user.userId }}</span>
+                  </div>
+                </td>
+                <td>
+                  <select v-model="user.team" class="select select-bordered select-sm" :disabled="saving">
+                    <option :value="null">{{ t('scoreRecords.body.noTeam') }}</option>
+                    <option v-for="color in daisyUIColor" :key="color" :value="color">
+                      {{ record?.teamNames[color] ?? color }}
+                    </option>
+                  </select>
+                </td>
+                <td class="text-right">
+                  <input
+                    v-model.number="user.score"
+                    type="number"
+                    class="input input-bordered input-sm w-24 text-right"
+                    :disabled="saving"
+                    :aria-label="user.userName || user.userId"
+                  />
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section v-if="editableTeams.length > 0" class="mt-4 flex flex-col gap-2">
+        <h4 class="font-semibold">{{ t('scoreRecords.editDialog.teamScoresTitle') }}</h4>
+        <div class="flex flex-col gap-2">
+          <div v-for="color in editableTeams" :key="color" class="flex items-center justify-between gap-3">
+            <span class="min-w-0 truncate">{{ record?.teamNames[color] ?? color }}</span>
+            <input
+              v-model.number="draftTeamScores[color]"
+              type="number"
+              class="input input-bordered input-sm w-24 text-right"
+              :disabled="saving"
+              :aria-label="record?.teamNames[color] ?? color"
+            />
+          </div>
+        </div>
+      </section>
+
       <div class="modal-action">
         <button class="btn btn-ghost btn-sm" :disabled="saving" @click="close">
           {{ t('common.dialog.cancel') }}
         </button>
         <button class="btn btn-primary btn-sm" :disabled="saving" @click="save">
           <span v-if="saving" class="loading loading-spinner loading-xs" />
-          {{ t('common.dialog.save') }}
+          {{ t('common.dialog.apply') }}
         </button>
       </div>
     </div>
@@ -33,15 +91,17 @@
 
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
-  import { nextTick, ref } from 'vue'
+  import { computed, nextTick, ref } from 'vue'
   import ScoreRecordFields from '@/console/common/components/ScoreRecordFields.vue'
-  import type { ScoreRecordType } from '@/types/api'
+  import UserIcon from '@/console/common/components/UserIcon.vue'
+  import { daisyUIColor } from '@/types/core/DaisyUiTheme'
+  import type { ScoreRecordType, UpdateScoreRecordRequestType } from '@/types/api'
 
   const { t } = useI18n()
 
   defineProps<{ saving: boolean; error: string }>()
   const emit = defineEmits<{
-    save: [input: { number: number; title: string; description: string }]
+    save: [input: UpdateScoreRecordRequestType]
     closed: []
   }>()
 
@@ -50,18 +110,48 @@
   const record = ref<ScoreRecordType | null>(null)
   const title = ref('')
   const description = ref('')
+  // 下書き (適用するまで元の記録は変わらない)
+  const draftUsers = ref<ScoreRecordType['users']>([])
+  const draftTeamScores = ref<ScoreRecordType['teamScores']>({})
+
+  // チーム得点を直せるのは、メンバーがいるかチーム得点があるチームだけ (詳細と同じ絞り込み)
+  const editableTeams = computed(() => {
+    const target = record.value
+    if (!target) return []
+    return daisyUIColor.filter(
+      (color) => target.users.some((user) => user.team === color) || (target.teamScores[color] ?? 0) !== 0
+    )
+  })
 
   const open = (target: ScoreRecordType) => {
     record.value = target
     title.value = target.title
     description.value = target.description
+    draftUsers.value = target.users.map((user) => ({ ...user }))
+    draftTeamScores.value = { ...target.teamScores }
     dialogRef.value?.showModal()
     void nextTick(() => fieldsRef.value?.focusTitle())
   }
   const close = () => dialogRef.value?.close()
   const save = () => {
     if (!record.value) return
-    emit('save', { number: record.value.number, title: title.value.trim(), description: description.value.trim() })
+    const original = new Map(record.value.users.map((user) => [user.userId, user]))
+    const users = draftUsers.value.map((user) => ({
+      ...user,
+      score: Number.isFinite(user.score) ? user.score : (original.get(user.userId)?.score ?? 0),
+    }))
+    const teamScores: ScoreRecordType['teamScores'] = {}
+    for (const color of editableTeams.value) {
+      const value = draftTeamScores.value[color]
+      teamScores[color] = Number.isFinite(value) ? value : (record.value.teamScores[color] ?? 0)
+    }
+    emit('save', {
+      number: record.value.number,
+      title: title.value.trim(),
+      description: description.value.trim(),
+      users,
+      teamScores,
+    })
   }
 
   defineExpose({ open, close })
