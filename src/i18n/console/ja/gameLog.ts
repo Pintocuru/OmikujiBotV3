@@ -1,6 +1,6 @@
 // src/i18n/console/ja/gameLog.ts
 export const gameLog = {
-  label: 'ゲームの記録',
+  label: 'ゲームログ',
   body: {
     loading: '読み込み中...',
     selectStream: '配信を選ぶと、ゲームの記録を表示します。GameRanking が動くと、ここに記録が増えていきます。',
