@@ -17,12 +17,15 @@
     <GameLogBody
       v-if="status === 'loading' || status === 'online'"
       :status="status"
-      :streams="streams"
+      :streams="visibleStreams"
+      :streamDates="streamDates"
+      :selectedDate="selectedDate"
       :selectedStreamId="selectedStreamId"
       :file="file"
       :eventKeys="eventKeys"
       :selectedEventKey="selectedEventKey"
       :currentState="currentState"
+      @selectDate="selectDate"
       @selectStream="selectStream"
       @removeStream="removeStream"
       @selectEventKey="selectEventKey"
@@ -38,7 +41,9 @@
   import { useMockGameLogs } from './composables/useMockGameLogs'
 
   const {
-    streams,
+    visibleStreams,
+    streamDates,
+    selectedDate,
     selectedStreamId,
     file,
     eventKeys,
@@ -50,6 +55,7 @@
     autoRefresh,
     refresh,
     selectStream,
+    selectDate,
     selectEventKey,
     removeStream,
   } = useGameLog()
