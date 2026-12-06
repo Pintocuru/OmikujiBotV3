@@ -45,10 +45,6 @@ export const navigationSidebarCategoriesMessages = {
       label: 'アイテム',
       description: 'ジェネレーターに表示するアイテムを設定',
     },
-    dataPacks: {
-      label: 'データパック',
-      description: '配布データパックを読み込む',
-    },
     orphans: {
       label: '使われていないアイテム',
       description: 'イベントから辿れないアイテムを検索・削除',

@@ -23,7 +23,6 @@ export const navigationSidebarPresetsMessages = {
       upVotePeak: { label: '高評価 過去最大', description: '高評価数が過去最高を更新するたびに通知' },
       viewerEvery10: { label: '同時接続 10ごと', description: '同時接続数が10の倍数を超えるたびに祝福' },
       followerUp: { label: 'フォロー感謝', description: 'フォロワーが増えたらお礼を伝える' },
-      elapsed60: { label: '配信1時間', description: '配信開始から60分後に通知' },
     },
     reactions: {
       maxLevel: { label: '最大レベル達成', description: '最大レベル達成時に「盛り上がってる～」と表示' },

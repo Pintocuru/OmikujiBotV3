@@ -119,43 +119,21 @@ export const uiSettingsCore = {
       characterStage: {
         seconds: {
           title: '表示秒数',
-          description: '0 は無期限。空なら既定値',
-        },
-        xMin: {
-          title: '位置X 最小',
-          description: '0〜100(%)。最小と最大が同じなら固定、違えば範囲内でランダム',
-        },
-        xMax: {
-          title: '位置X 最大',
-          description: '0〜100(%)',
-        },
-        yMin: {
-          title: '位置Y 最小',
-          description: '0〜100(%)。画面上端が 0',
-        },
-        yMax: {
-          title: '位置Y 最大',
-          description: '0〜100(%)',
         },
         scale: {
           title: 'サイズ倍率',
-          description: '1 が標準。空なら 1',
         },
         motion: {
           title: '登場・退場モーション',
-          description: 'モーションのキー(例: fade, slideUp)。空なら既定値',
         },
         clearPrevious: {
           title: '前の表示を消す',
-          description: 'true なら、これまでの表示を消してから表示する',
         },
         motionDuration: {
           title: 'アニメーション速度',
-          description: '登場・退場のモーションの秒数。0.4〜5(小さいほど速い)。空なら 1',
         },
         anchor: {
           title: '基準点',
-          description: '位置X・Yが、キャラ画像のどの点か(例: bottomRight)。空なら既定値',
         },
       },
     },

@@ -33,21 +33,9 @@ export const commentTriggerMessages = {
         label: 'チャット数',
         description: '配信枠・ユーザーごとのコメント数で判定',
       },
-      service: {
-        label: '配信プラットフォーム',
-        description: '配信サイトで判定',
-      },
-      userId: {
-        label: 'ユーザーID',
-        description: '指定したユーザーIDで判定',
-      },
       username: {
         label: 'ユーザー名',
         description: '指定したユーザー名で判定',
-      },
-      timeRange: {
-        label: '時間帯',
-        description: '指定した時間帯で判定',
       },
       expression: {
         label: '判定式',
