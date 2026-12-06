@@ -18,10 +18,7 @@
     </td>
     <td>
       <div class="flex items-center gap-2">
-        <img v-if="user.profileImage" :src="user.profileImage" alt="" class="h-6 w-6 rounded-full object-cover" />
-        <span v-else class="flex h-6 w-6 items-center justify-center rounded-full bg-base-300 text-xs">
-          {{ user.userName.slice(0, 1) }}
-        </span>
+        <UserIcon :src="user.profileImage" :userName="user.userName" />
 
         <!-- 二つ名 -->
         <span v-if="user.title" class="badge badge-primary badge-xs max-w-32 shrink-0 truncate" :title="user.title">
@@ -88,7 +85,7 @@
         <button
           type="button"
           class="h-5 w-5 shrink-0 rounded-full border border-dashed border-base-content/40"
-          :class="{ 'ring-1 ': user.team === null }"
+          :class="{ 'ring-1': user.team === null }"
           :aria-label="t('usersConsole.table.teamNone')"
           :aria-pressed="user.team === null"
           :title="t('usersConsole.table.teamNone')"
@@ -144,6 +141,7 @@
   import type { UserAccessLevelType } from '@/types/OmikenComment'
   import { dialog } from '@/common/Dialog/dialogState'
   import { formatNumber } from '@/console/common/scripts/formatters'
+  import UserIcon from '@/console/common/components/UserIcon.vue'
   import { parseScoreInput, TEAM_STYLE } from '../scripts/usersConsole'
   import { userTagEntries } from '../scripts/userTags'
   import { Hand, Pencil, X } from '@lucide/vue'

@@ -3,7 +3,7 @@
 <template>
   <ModalDialog ref="modalDialogRef" :title="t('usersConsole.scoreRecord.title')" :busy="saving">
     <p class="py-2 text-sm opacity-70">{{ t('usersConsole.scoreRecord.description') }}</p>
-    <div v-if="error" class="alert alert-error my-2 py-2 text-sm">{{ error }}</div>
+    <ErrorAlert v-if="error" class="my-2">{{ error }}</ErrorAlert>
 
     <ScoreRecordFields
       ref="fieldsRef"
@@ -31,6 +31,7 @@
   import { nextTick, ref } from 'vue'
   import ScoreRecordFields from '@/console/common/components/ScoreRecordFields.vue'
   import ModalDialog from '@/console/common/components/ModalDialog.vue'
+  import ErrorAlert from '@/console/common/components/ErrorAlert.vue'
   import type { RecordTitleSuggestion } from '../composables/useRecordTitleSuggestion'
 
   const { t } = useI18n()

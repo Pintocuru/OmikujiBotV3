@@ -19,7 +19,7 @@
       </label>
       <label class="label gap-2 text-sm">
         {{ t('gameLog.ranking.limit') }}
-        <input v-model.number="limit" type="number" min="1" max="200" class="input input-sm input-bordered w-20" />
+        <input v-model.number.lazy="limit" type="number" min="1" max="200" class="input input-sm input-bordered w-20" />
       </label>
     </div>
 
@@ -36,18 +36,13 @@
         </thead>
         <tbody>
           <tr v-for="row in rows" :key="row.logId">
-            <td class="font-mono">{{ medal(row.rank) }}</td>
+            <td class="font-mono">{{ rankLabel(row.rank) }}</td>
             <td>
-              <div class="flex items-center gap-2">
-                <UserIcon :src="row.profileImage" :userName="row.userName" />
-                <span>{{ row.userName }}</span>
-              </div>
+              <UserCell :src="row.profileImage" :name="row.userName" />
             </td>
             <td class="text-right font-mono">
               {{ row.label }}
-              <span v-if="row.label !== String(row.score)" class="ml-1 text-xs opacity-50"
-                >({{ formatNumber(row.score) }})</span
-              >
+              <span v-if="row.showScore" class="ml-1 text-xs opacity-50">({{ formatNumber(row.score) }})</span>
             </td>
             <td class="text-right text-xs opacity-70">{{ formatDateTime(row.createdAt) }}</td>
           </tr>
@@ -64,7 +59,7 @@
   import { formatDateTime, formatNumber } from '@/console/common/scripts/formatters'
   import { buildRanking } from '../scripts/summarizeState'
   import type { RankingSortOrder } from '@/console/types'
-  import UserIcon from '@/console/common/components/UserIcon.vue'
+  import UserCell from '@/console/common/components/UserCell.vue'
 
   const { t } = useI18n()
   const props = defineProps<{ state: GameStateType }>()
@@ -86,5 +81,7 @@
     })
   )
 
-  const medal = (rank: number) => (rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : String(rank))
+  // 「新しい順」は順位ではないので、メダルは付けない
+  const MEDALS = ['🥇', '🥈', '🥉']
+  const rankLabel = (rank: number) => (sortOrder.value !== 'new' && MEDALS[rank - 1]) || String(rank)
 </script>

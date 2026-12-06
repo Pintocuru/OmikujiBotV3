@@ -11,7 +11,7 @@ import { StreamIdSchema } from '@/types/api'
 import { DIR_NAME } from '@server/core/constants'
 import * as fileSystem from '@server/core/services/fileSystemService'
 import { withLock } from '@server/core/utils/mutex'
-import { createStreamId } from '@server/core/utils/streamId'
+import { createStreamId } from '@/common/StreamId'
 import { isSafeRecordKey } from '@server/core/utils/validation'
 
 /** 保存・削除をまとめて直列にする lock の key (閲覧 API の削除も、保存と割り込み合わないよう同じ key を使う) */

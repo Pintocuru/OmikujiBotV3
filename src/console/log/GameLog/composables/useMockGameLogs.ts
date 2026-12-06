@@ -3,7 +3,8 @@
 // 本番 (わんコメのプラグイン) では GameRanking が append-game-log を呼ぶが、開発サーバーには呼び手がいないため、ここで代わりに呼ぶ
 import { ref } from 'vue'
 import { gameStateApi } from '@/manager/services/gameStateApi'
-import { buildMockGameLogs, buildMockStreamId, MOCK_EVENT_KEY, MOCK_GAME_LOG_COUNT } from '../scripts/mockGameLog'
+import { createStreamId } from '@/common/StreamId'
+import { errorMessageOf } from '@/console/common/composables/useConsoleRefresh'
 
 export function useMockGameLogs() {
   const adding = ref(false)
@@ -19,15 +20,17 @@ export function useMockGameLogs() {
     adding.value = true
     mockError.value = ''
 
-    const targetStreamId = streamId ?? buildMockStreamId()
-    const targetEventKey = eventKey ?? MOCK_EVENT_KEY
+    const targetStreamId = streamId ?? createStreamId()
     try {
+      // テストデータの作成は開発サーバーでしか使わないので、本番のビルドに含めないよう、使うときに読み込む
+      const { buildMockGameLogs, MOCK_EVENT_KEY, MOCK_GAME_LOG_COUNT } = await import('../scripts/mockGameLog')
+      const targetEventKey = eventKey ?? MOCK_EVENT_KEY
       for (const log of buildMockGameLogs(MOCK_GAME_LOG_COUNT)) {
         await gameStateApi.appendGameLog(targetStreamId, targetEventKey, log)
       }
       return { streamId: targetStreamId, eventKey: targetEventKey }
     } catch (error) {
-      mockError.value = error instanceof Error ? error.message : String(error)
+      mockError.value = errorMessageOf(error)
       return null
     } finally {
       adding.value = false

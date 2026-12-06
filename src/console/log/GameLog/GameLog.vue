@@ -2,15 +2,19 @@
 <!-- ゲームの記録 (配信ごとのランキング・ユーザー別・ログ) を見る画面 -->
 <template>
   <div class="flex flex-col">
-    <GameLogToolbar
-      v-model:autoRefresh="autoRefresh"
-      :status="status"
-      :lastLoadedAt="lastLoadedAt"
-      :adding="adding"
-      :mockError="mockError"
-      @refresh="refresh"
-      @addMock="addMockLogs"
-    />
+    <ConsoleToolbar v-model:autoRefresh="autoRefresh" :status="status" :lastLoadedAt="lastLoadedAt" @refresh="refresh">
+      <!-- 開発サーバー専用: 本番では GameRanking が記録を追記するが、開発サーバーには追記する側がいない -->
+      <button
+        v-if="isDev"
+        class="btn btn-sm btn-outline btn-accent"
+        :disabled="adding"
+        :title="gameLogDevMessages.mockTitle"
+        @click="addMockLogs"
+      >
+        {{ gameLogDevMessages.mock }}
+      </button>
+    </ConsoleToolbar>
+    <ErrorAlert v-if="mockError" class="mx-4 mt-3">{{ gameLogDevMessages.mockError(mockError) }}</ErrorAlert>
 
     <StatusNotice :status="status" :errorMessage="errorMessage" />
 
@@ -35,13 +39,16 @@
 
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
+  import { isDev } from '@/common/AppEnv'
   import { dialog } from '@/common/Dialog/dialogState'
+  import ConsoleToolbar from '@/console/common/components/ConsoleToolbar.vue'
+  import ErrorAlert from '@/console/common/components/ErrorAlert.vue'
   import StatusNotice from '@/console/common/components/StatusNotice.vue'
-  import GameLogToolbar from './components/GameLogToolbar.vue'
   import GameLogBody from './components/GameLogBody.vue'
   import { formatStreamId } from './scripts/summarizeState'
   import { useGameLog } from './composables/useGameLog'
   import { useMockGameLogs } from './composables/useMockGameLogs'
+  import { gameLogDevMessages } from './maps/GameLogDevMessageMap'
 
   const { t } = useI18n()
 

@@ -11,7 +11,7 @@ export const common = {
     deleteTitle: '削除しますか？',
     deleteText: 'この操作は取り消せません',
   },
-  toolbar: { autoRefresh: '自動更新', refresh: '更新', error: 'エラー', updatedAt: '更新 {time}' },
+  toolbar: { autoRefresh: '自動更新', refresh: '更新', updatedAt: '更新 {time}' },
   calendar: { previous: '前の月', next: '次の月' },
   scoreRecordFields: {
     titleLabel: 'タイトル',

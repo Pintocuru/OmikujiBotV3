@@ -2,7 +2,7 @@
 <!-- 保存済みの得点・チームの記録帳。タイトル・概要・得点の修正と、記録の削除ができる -->
 <template>
   <div class="flex flex-col">
-    <ScoreRecordsToolbar
+    <ConsoleToolbar
       v-model:autoRefresh="autoRefresh"
       :status="status"
       :lastLoadedAt="lastLoadedAt"
@@ -10,9 +10,7 @@
     />
     <StatusNotice :status="status" :errorMessage="errorMessage" />
     <div v-if="actionError && !editDialogOpen" class="mx-auto w-full max-w-6xl px-4 pt-4">
-      <div class="alert alert-error py-2 text-sm">
-        <span class="break-all">{{ t('scoreRecords.errors.action', { message: actionError }) }}</span>
-      </div>
+      <ErrorAlert>{{ t('scoreRecords.errors.action', { message: actionError }) }}</ErrorAlert>
     </div>
     <ScoreRecordsBody
       v-if="status === 'loading' || status === 'online'"
@@ -41,10 +39,11 @@
   import { useI18n } from 'vue-i18n'
   import { ref } from 'vue'
   import { dialog } from '@/common/Dialog/dialogState'
+  import ConsoleToolbar from '@/console/common/components/ConsoleToolbar.vue'
+  import ErrorAlert from '@/console/common/components/ErrorAlert.vue'
   import StatusNotice from '@/console/common/components/StatusNotice.vue'
   import type { ScoreRecordType, UpdateScoreRecordRequestType } from '@/types/api'
   import ScoreRecordEditDialog from './components/ScoreRecordEditDialog.vue'
-  import ScoreRecordsToolbar from './components/ScoreRecordsToolbar.vue'
   import ScoreRecordsBody from './components/ScoreRecordsBody.vue'
   import { useScoreRecords } from './composables/useScoreRecords'
 

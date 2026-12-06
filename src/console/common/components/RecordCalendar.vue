@@ -61,8 +61,8 @@
   const recordSet = computed(() => new Set(props.recordDates))
 
   // 記録がない日は選べなくし、記録がある日には part 'has-record' を付ける (ドットは下の CSS で描く)
-  // cally は関数の参照が変わると描き直すため、日付の一覧が変わるたびに新しい関数を渡す
-  const applyToElement = () => {
+  // cally は関数の参照が変わると描き直すため、日付の一覧が変わったときだけ新しい関数を渡す
+  const applyDates = () => {
     const el = calendarEl.value
     if (!el) return
     const dates = recordSet.value
@@ -74,13 +74,25 @@
       const key = toDateKey(date)
       return key && dates.has(key) ? 'has-record' : ''
     }
-    const selected = props.selectedDate ?? ''
-    if (el.value !== selected) el.value = selected
-    if (selected) el.focusedDate = selected // 選択中の日付の月を表示する
   }
 
-  onMounted(applyToElement)
-  watch(() => [props.recordDates, props.selectedDate], applyToElement)
+  // 選択中の日付を反映する。月の表示は、選択が変わったときだけ動かす
+  // (自動更新のたびに動かすと、前の月を見ようとしても選択中の月へ戻されてしまう)
+  const applySelected = () => {
+    const el = calendarEl.value
+    if (!el) return
+    const selected = props.selectedDate ?? ''
+    if (el.value !== selected) el.value = selected
+    if (selected) el.focusedDate = selected
+  }
+
+  onMounted(() => {
+    applyDates()
+    applySelected()
+  })
+  // 配列は自動更新のたびに作り直されるので、中身が同じなら何もしない
+  watch(() => props.recordDates.join(','), applyDates)
+  watch(() => props.selectedDate, applySelected)
 
   // cally の change は bubbles しないので、<calendar-date> に直接付ける
   const onChange = (event: Event) => {

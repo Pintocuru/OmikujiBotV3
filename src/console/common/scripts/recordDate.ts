@@ -2,6 +2,8 @@
 // 記録・配信をカレンダーの日付ごとに分けるための、ローカル日付 'YYYY-MM-DD' を返す純粋関数
 // formatDateTime と同じく、ローカル日時で判定する (UTC にしない)
 
+import { parseStreamId } from '@/common/StreamId'
+
 const pad = (n: number) => String(n).padStart(2, '0')
 
 /** Date → ローカルの 'YYYY-MM-DD'。無効な Date は null */
@@ -21,11 +23,20 @@ export function dateKeyFromRecordedAt(recordedAt: string): string | null {
  * それも読めなければ null
  */
 export function dateKeyFromStreamId(streamId: string, updatedAt: number): string | null {
-  const m = /^(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})$/.exec(streamId)
-  if (m) {
-    const [year, month, day] = [Number(m[1]), Number(m[2]), Number(m[3])]
+  const parsed = parseStreamId(streamId)
+  if (parsed) {
+    const [year, month, day] = [Number(parsed.year), Number(parsed.month), Number(parsed.day)]
     const d = new Date(year, month - 1, day)
-    if (d.getFullYear() === year && d.getMonth() === month - 1 && d.getDate() === day) return `${m[1]}-${m[2]}-${m[3]}`
+    if (d.getFullYear() === year && d.getMonth() === month - 1 && d.getDate() === day) {
+      return `${parsed.year}-${parsed.month}-${parsed.day}`
+    }
   }
   return updatedAt ? toDateKey(new Date(updatedAt)) : null
+}
+
+/** ISO 日時 → <input type="datetime-local"> 用のローカル日時 ('YYYY-MM-DDTHH:mm')。読めなければ空文字 */
+export function toLocalInputValue(iso: string): string {
+  const date = new Date(iso)
+  const key = toDateKey(date)
+  return key ? `${key}T${pad(date.getHours())}:${pad(date.getMinutes())}` : ''
 }

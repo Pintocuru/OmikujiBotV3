@@ -1,7 +1,8 @@
-<!-- src/console/control/UsersConsole/components/UsersToolbar.vue -->
-<!-- ツールバー: 読み込みの状態・自動更新・更新ボタン -->
+<!-- src/console/common/components/ConsoleToolbar.vue -->
+<!-- 各画面の上部のツールバー: 読み込みの状態・自動更新・更新ボタン。画面ごとの操作は default スロットに入れる (開発用のボタンなど) -->
 <template>
   <div class="flex flex-wrap items-center justify-end gap-3 px-4 pt-3">
+    <slot />
     <ConnectionBadge :status="status" :lastLoadedAt="lastLoadedAt" />
     <label class="label cursor-pointer gap-2 text-sm" :title="t('common.toolbar.autoRefresh')">
       <Timer class="h-4 w-4" aria-hidden="true" />

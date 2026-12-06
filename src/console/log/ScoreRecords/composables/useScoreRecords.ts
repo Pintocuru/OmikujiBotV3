@@ -1,10 +1,9 @@
 // src/console/log/ScoreRecords/composables/useScoreRecords.ts
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, ref } from 'vue'
 import { scoreRecordApi } from '@/manager/services/scoreRecordApi'
-import { ConnectionError } from '@/manager/services/baseApiClient'
 import type { ScoreRecordType, UpdateScoreRecordRequestType } from '@/types/api'
-import type { ConsoleStatus } from '@/console/types'
 import { dateKeyFromRecordedAt } from '@/console/common/scripts/recordDate'
+import { errorMessageOf, useConsoleRefresh } from '@/console/common/composables/useConsoleRefresh'
 
 const REFRESH_INTERVAL_MS = 5000
 
@@ -13,15 +12,8 @@ export function useScoreRecords() {
   const records = ref<ScoreRecordType[]>([])
   const selectedDate = ref<string | null>(null) // カレンダーで選んだ日付 'YYYY-MM-DD'
   const selectedNumber = ref<number | null>(null)
-  const status = ref<ConsoleStatus>('loading')
-  const errorMessage = ref('')
   const actionError = ref('') // 修正・削除の失敗 (画面は残したまま、メッセージだけ出す)
   const saving = ref(false)
-  const lastLoadedAt = ref(0)
-  const autoRefresh = ref(true)
-
-  let timer: ReturnType<typeof setInterval> | undefined
-  let requestId = 0
 
   // 記録がある日付 (records の並び順 = 番号の降順で、先頭が最新記録の日付)
   const recordDates = computed(() => {
@@ -39,16 +31,6 @@ export function useScoreRecords() {
 
   const selectedRecord = computed(() => records.value.find((record) => record.number === selectedNumber.value) ?? null)
 
-  const handleError = (error: unknown) => {
-    if (error instanceof ConnectionError) {
-      status.value = 'offline'
-      errorMessage.value = ''
-    } else {
-      status.value = 'error'
-      errorMessage.value = error instanceof Error ? error.message : String(error)
-    }
-  }
-
   /**
    * 選択を整える
    * - 選択中の日付が記録を持たなくなったら、最新記録の日付へ移る
@@ -63,20 +45,15 @@ export function useScoreRecords() {
     }
   }
 
-  const refresh = async () => {
-    const id = ++requestId
-    try {
+  const { status, errorMessage, lastLoadedAt, autoRefresh, refresh } = useConsoleRefresh({
+    intervalMs: REFRESH_INTERVAL_MS,
+    load: async (isStale) => {
       const loaded = await scoreRecordApi.list()
-      if (id !== requestId) return
+      if (isStale()) return false
       records.value = [...loaded].sort((a, b) => b.number - a.number)
       syncSelection()
-      status.value = 'online'
-      errorMessage.value = ''
-      lastLoadedAt.value = Date.now()
-    } catch (error) {
-      if (id === requestId) handleError(error)
-    }
-  }
+    },
+  })
 
   const selectRecord = (number: number) => {
     selectedNumber.value = number
@@ -88,8 +65,6 @@ export function useScoreRecords() {
     selectedNumber.value = visibleRecords.value[0]?.number ?? null
   }
 
-  const messageOf = (error: unknown) => (error instanceof Error ? error.message : String(error))
-
   /** 記録のタイトル・概要・得点を直す。成功したら true (通し番号や記録日時は変わらない) */
   const updateRecord = async (input: UpdateScoreRecordRequestType): Promise<boolean> => {
     saving.value = true
@@ -99,7 +74,7 @@ export function useScoreRecords() {
       records.value = records.value.map((record) => (record.number === updated.number ? updated : record))
       return true
     } catch (error) {
-      actionError.value = messageOf(error)
+      actionError.value = errorMessageOf(error)
       return false
     } finally {
       saving.value = false
@@ -115,32 +90,12 @@ export function useScoreRecords() {
       syncSelection()
       return true
     } catch (error) {
-      actionError.value = messageOf(error)
+      actionError.value = errorMessageOf(error)
       return false
     } finally {
       await refresh()
     }
   }
-
-  const stopTimer = () => {
-    if (timer) clearInterval(timer)
-    timer = undefined
-  }
-  const startTimer = () => {
-    stopTimer()
-    timer = setInterval(() => {
-      if (autoRefresh.value && !document.hidden) void refresh()
-    }, REFRESH_INTERVAL_MS)
-  }
-
-  onMounted(() => {
-    void refresh()
-    startTimer()
-  })
-  onBeforeUnmount(() => {
-    requestId++
-    stopTimer()
-  })
 
   return {
     records,

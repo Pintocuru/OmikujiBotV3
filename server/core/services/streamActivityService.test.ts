@@ -1,7 +1,7 @@
 // server/core/services/streamActivityService.test.ts
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { OmikenCommentType } from '@/types/OmikenComment'
-import { createStreamId } from '@server/core/utils/streamId'
+import { createStreamId } from '@/common/StreamId'
 import {
   StreamActivityTracker,
   toStreamMeta,
