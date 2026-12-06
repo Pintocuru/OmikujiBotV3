@@ -12,7 +12,8 @@ export const gameLog = {
     title: 'Streams ({count})',
     empty: 'No saved streams yet.',
     deleteTooltip: 'Delete this stream’s logs',
-    deleteConfirm: 'Delete the logs for {stream}? This cannot be undone.',
+    removeTitle: 'Delete the logs for {stream}?',
+    removeText: 'This cannot be undone.',
   },
   ranking: {
     sort: { high: 'Highest first', low: 'Lowest first', new: 'Newest first' },

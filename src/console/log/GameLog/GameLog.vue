@@ -1,4 +1,3 @@
-<!-- src/console/log/GameLog/GameLog.vue -->
 <!-- ゲームの記録 (配信ごとのランキング・ユーザー別・ログ) を見る画面 -->
 <template>
   <div class="flex flex-col">
@@ -27,18 +26,23 @@
       :currentState="currentState"
       @selectDate="selectDate"
       @selectStream="selectStream"
-      @removeStream="removeStream"
+      @removeStream="confirmRemoveStream"
       @selectEventKey="selectEventKey"
     />
   </div>
 </template>
 
 <script setup lang="ts">
+  import { useI18n } from 'vue-i18n'
+  import { dialog } from '@/common/Dialog/dialogState'
   import StatusNotice from '@/console/common/components/StatusNotice.vue'
   import GameLogToolbar from './components/GameLogToolbar.vue'
   import GameLogBody from './components/GameLogBody.vue'
+  import { formatStreamId } from './scripts/summarizeState'
   import { useGameLog } from './composables/useGameLog'
   import { useMockGameLogs } from './composables/useMockGameLogs'
+
+  const { t } = useI18n()
 
   const {
     visibleStreams,
@@ -59,6 +63,15 @@
     selectEventKey,
     removeStream,
   } = useGameLog()
+
+  const confirmRemoveStream = async (streamId: string) => {
+    const stream = formatStreamId(streamId)
+    const confirmed = await dialog.confirmDelete({
+      title: t('gameLog.streams.removeTitle', { stream }),
+      text: t('gameLog.streams.removeText'),
+    })
+    if (confirmed) await removeStream(streamId)
+  }
 
   // 開発サーバー専用: テスト用の記録を追加して、追加した配信・イベントを開く
   const { adding, mockError, addMockGameLogs } = useMockGameLogs()

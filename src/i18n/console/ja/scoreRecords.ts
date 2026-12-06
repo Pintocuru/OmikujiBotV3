@@ -26,6 +26,7 @@ export const scoreRecords = {
     remove: '削除',
     removeTitle: '第{number}回の記録を削除しますか?',
     removeText: '記録は元に戻せません。通し番号は再利用されません。',
+    deleteTooltip: 'この記録を削除',
   },
   editDialog: {
     title: '第{number}回の記録を修正',

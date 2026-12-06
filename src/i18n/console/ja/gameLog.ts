@@ -12,7 +12,8 @@ export const gameLog = {
     title: '配信 ({count})',
     empty: '保存された配信はまだありません',
     deleteTooltip: 'この配信のログを削除',
-    deleteConfirm: '{stream} の配信ログを削除します。元に戻せません。よろしいですか?',
+    removeTitle: '{stream} の配信ログを削除しますか?',
+    removeText: '配信ログは元に戻せません。',
   },
   ranking: {
     sort: { high: '高い順', low: '低い順', new: '新しい順' },
