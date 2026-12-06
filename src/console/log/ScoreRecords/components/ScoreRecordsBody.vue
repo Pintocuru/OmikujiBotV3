@@ -3,7 +3,13 @@
   <main class="mx-auto grid w-full max-w-6xl gap-4 p-4 md:grid-cols-[18rem_minmax(0,1fr)]">
     <aside class="flex min-w-0 flex-col gap-4">
       <RecordCalendar :recordDates="recordDates" :selectedDate="selectedDate" @select="emit('selectDate', $event)" />
-      <ScoreRecordList :records="records" :selectedNumber="selectedNumber" @select="emit('select', $event)" />
+      <ScoreRecordList
+        :records="records"
+        :selectedNumber="selectedNumber"
+        @select="emit('select', $event)"
+        @edit="emit('edit', $event)"
+        @remove="emit('remove', $event)"
+      />
     </aside>
 
     <section class="flex min-w-0 flex-col gap-3">
@@ -16,31 +22,14 @@
       </p>
       <template v-else>
         <header class="flex flex-col gap-1">
-          <div class="flex items-start justify-between gap-2">
-            <h2 class="text-lg font-bold">
-              {{
-                t('scoreRecords.record.heading', {
-                  number: selectedRecord.number,
-                  title: selectedRecord.title || t('scoreRecords.record.untitled'),
-                })
-              }}
-            </h2>
-            <!-- 記録の修正 (タイトル・概要) / 削除 -->
-            <div class="flex shrink-0 gap-1">
-              <button
-                class="btn btn-ghost btn-xs gap-1"
-                :title="t('scoreRecords.record.editTitle')"
-                @click="emit('edit', selectedRecord)"
-              >
-                <Pencil class="h-3 w-3" />
-                {{ t('scoreRecords.record.edit') }}
-              </button>
-              <button class="btn btn-ghost btn-xs gap-1 text-error" @click="emit('remove', selectedRecord)">
-                <Trash2 class="h-3 w-3" />
-                {{ t('scoreRecords.record.remove') }}
-              </button>
-            </div>
-          </div>
+          <h2 class="text-lg font-bold">
+            {{
+              t('scoreRecords.record.heading', {
+                number: selectedRecord.number,
+                title: selectedRecord.title || t('scoreRecords.record.untitled'),
+              })
+            }}
+          </h2>
           <p class="text-xs opacity-60">{{ formatDateTime(Date.parse(selectedRecord.recordedAt)) }}</p>
           <p v-if="selectedRecord.description" class="whitespace-pre-wrap text-sm">{{ selectedRecord.description }}</p>
         </header>
@@ -123,7 +112,6 @@
   import { daisyUIColor } from '@/types/core/DaisyUiTheme'
   import { formatDateTime, formatNumber } from '@/console/common/scripts/formatters'
   import UserIcon from '@/console/common/components/UserIcon.vue'
-  import { Pencil, Trash2 } from '@lucide/vue'
   import RecordCalendar from '@/console/common/components/RecordCalendar.vue'
   import ScoreRecordList from './ScoreRecordList.vue'
 

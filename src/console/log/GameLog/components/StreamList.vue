@@ -1,4 +1,3 @@
-<!-- src/console/log/GameLog/components/StreamList.vue -->
 <template>
   <ul class="menu bg-base-200 rounded-box w-full gap-1">
     <li class="menu-title">{{ t('gameLog.streams.title', { count: streams.length }) }}</li>
@@ -19,7 +18,7 @@
           <button
             class="btn btn-ghost btn-xs btn-square"
             :aria-label="t('gameLog.streams.deleteTooltip')"
-            @click.stop="confirmRemove(stream.streamId)"
+            @click.stop="emit('remove', stream.streamId)"
           >
             <X class="w-3 h-3" />
           </button>
@@ -46,9 +45,4 @@
     select: [streamId: string]
     remove: [streamId: string]
   }>()
-
-  const confirmRemove = (streamId: string) => {
-    const stream = formatStreamId(streamId)
-    if (window.confirm(t('gameLog.streams.deleteConfirm', { stream }))) emit('remove', streamId)
-  }
 </script>

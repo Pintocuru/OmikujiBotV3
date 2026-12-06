@@ -26,6 +26,7 @@ export const scoreRecords = {
     remove: 'Delete',
     removeTitle: 'Delete record #{number}?',
     removeText: 'This record cannot be restored. Record numbers are never reused.',
+    deleteTooltip: 'Delete this record',
   },
   editDialog: {
     title: 'Edit record #{number}',
