@@ -12,5 +12,11 @@ export const common = {
   },
   toolbar: { autoRefresh: 'Auto-refresh', refresh: 'Refresh', error: 'Error', updatedAt: 'Updated {time}' },
   calendar: { previous: 'Previous month', next: 'Next month' },
-  scoreRecordFields: { titleLabel: 'Title', titlePlaceholder: 'You can save without a title', descriptionLabel: 'Description', descriptionPlaceholder: 'Optional notes about this record', recentTitles: 'Recent titles' },
+  scoreRecordFields: {
+    titleLabel: 'Title',
+    titlePlaceholder: 'You can save without a title',
+    descriptionLabel: 'Description',
+    descriptionPlaceholder: 'Optional notes about this record',
+    recentTitles: 'Recent titles',
+  },
 }

@@ -68,7 +68,9 @@
             <Plus class="h-4 w-4" />
           </button>
         </div>
-        <p class="text-xs opacity-60">{{ t('usersConsole.editor.imageHint', { maxMb: MAX_BADGE_IMAGE_MB, edge: MAX_BADGE_IMAGE_EDGE }) }}</p>
+        <p class="text-xs opacity-60">
+          {{ t('usersConsole.editor.imageHint', { maxMb: MAX_BADGE_IMAGE_MB, edge: MAX_BADGE_IMAGE_EDGE }) }}
+        </p>
       </div>
     </section>
 

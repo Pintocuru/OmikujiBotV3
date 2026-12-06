@@ -4,14 +4,18 @@
     <!-- マージされる範囲 -->
     <div class="alert alert-info alert-soft text-xs">
       <Info class="w-4 h-4 shrink-0" />
-      <span>{{ 'マージされるのはデータ(events / assets)だけです。画像・音声は、build.ts の extraFiles で別途コピー指定してください。' }}</span>
+      <span>{{
+        'マージされるのはデータ(events / assets)だけです。画像・音声は、build.ts の extraFiles で別途コピー指定してください。'
+      }}</span>
     </div>
 
     <!-- マージ順 -->
     <div class="flex items-end justify-between gap-2">
       <div class="min-w-0">
         <h3 class="font-bold text-sm">{{ 'マージ順' }}</h3>
-        <p class="text-xs text-base-content/60">{{ '上から順に取り込み、最後に本体を重ねます。同じキーは後のものが優先されます。' }}</p>
+        <p class="text-xs text-base-content/60">
+          {{ '上から順に取り込み、最後に本体を重ねます。同じキーは後のものが優先されます。' }}
+        </p>
       </div>
       <button type="button" class="btn btn-sm btn-secondary gap-2 shrink-0" @click="addItem">
         <Plus class="w-4 h-4" />
@@ -19,11 +23,7 @@
       </button>
     </div>
 
-    <NoParamsCard
-      v-if="items.length === 0"
-      :message="'マージ元なし'"
-      :sub="'「マージ元を追加」から追加'"
-    />
+    <NoParamsCard v-if="items.length === 0" :message="'マージ元なし'" :sub="'「マージ元を追加」から追加'" />
 
     <div class="space-y-1">
       <!-- ドラッグで並べ替えできるマージ元 (上から先に取り込む) -->
@@ -48,7 +48,11 @@
           </div>
 
           <!-- ビルドで解決できないとき、一覧の時点で分かるようにする -->
-          <span v-if="isProblem(item.sourceFile)" :title="'マージ元を解決できません(ビルドで失敗します)'" class="shrink-0">
+          <span
+            v-if="isProblem(item.sourceFile)"
+            :title="'マージ元を解決できません(ビルドで失敗します)'"
+            class="shrink-0"
+          >
             <AlertTriangle class="w-4 h-4 text-error" />
           </span>
           <span v-else-if="productScopeOf(item.sourceFile)" class="badge badge-sm badge-outline shrink-0">
@@ -66,7 +70,9 @@
         <Flag class="w-4 h-4 shrink-0 text-base-content/60" />
         <div class="min-w-0">
           <div class="font-medium">{{ 'この設定ファイル(本体)' }}</div>
-          <div class="text-xs text-base-content/60">{{ '最後にマージ。characters・ui・settings は本体のものが使われます' }}</div>
+          <div class="text-xs text-base-content/60">
+            {{ '最後にマージ。characters・ui・settings は本体のものが使われます' }}
+          </div>
         </div>
       </div>
     </div>
@@ -74,9 +80,7 @@
     <!-- 選択中のマージ元の設定 -->
     <template v-if="selectedItem">
       <div class="px-4 py-2 font-bold text-sm bg-base-300 rounded-t">
-        {{
-          `マージ元の設定: ${selectedItem.name || `マージ元${selectedIndex + 1}`}`
-        }}
+        {{ `マージ元の設定: ${selectedItem.name || `マージ元${selectedIndex + 1}`}` }}
       </div>
 
       <div class="space-y-4">

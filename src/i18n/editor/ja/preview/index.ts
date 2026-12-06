@@ -1,2 +1,2 @@
-// src/i18n/editor/preview/index.ts
+// src/i18n/editor/ja/preview/index.ts
 export * from './EditorPreviewMessages'

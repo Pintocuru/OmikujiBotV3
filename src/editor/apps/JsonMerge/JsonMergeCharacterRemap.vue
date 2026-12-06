@@ -40,7 +40,6 @@
     update: [characterMap: JsonMergeItemType['characterMap']]
   }>()
 
-
   // 空(置き換えなし)にしたら、キーごと外す
   const setTarget = (sourceKey: string, targetKey: string) => {
     const next = { ...props.characterMap }

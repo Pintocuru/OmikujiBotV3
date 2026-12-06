@@ -125,7 +125,11 @@
     </td>
     <td>
       <div v-if="user.isManual" class="tooltip tooltip-top" :data-tip="t('usersConsole.table.remove')">
-        <button class="btn btn-ghost btn-xs btn-square" :aria-label="t('usersConsole.table.remove')" @click="confirmRemove">
+        <button
+          class="btn btn-ghost btn-xs btn-square"
+          :aria-label="t('usersConsole.table.remove')"
+          @click="confirmRemove"
+        >
           <X class="w-3 h-3" />
         </button>
       </div>

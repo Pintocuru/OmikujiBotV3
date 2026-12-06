@@ -1,4 +1,4 @@
-// src/i18n/editor/apps/index.ts
+// src/i18n/editor/ja/apps/index.ts
 export * from './AppInfoEditor'
 export * from './AppItemsCharacters'
 export * from './BaseSettingsEditor'

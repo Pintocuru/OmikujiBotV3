@@ -23,7 +23,10 @@ const GeneratorSettingsSchema = z.object({
 })
 
 const EditorSettingsSchema = z.object({
-  locale: z.enum(locales.map((l) => l.value) as [LocaleType, ...LocaleType[]]).default('ja').catch('ja'), // 言語設定
+  locale: z
+    .enum(locales.map((l) => l.value) as [LocaleType, ...LocaleType[]])
+    .default('ja')
+    .catch('ja'), // 言語設定
 })
 
 const DeveloperSettingsSchema = z.object({
