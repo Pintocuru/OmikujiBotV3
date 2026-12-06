@@ -4,26 +4,24 @@
     <!-- マージされる範囲 -->
     <div class="alert alert-info alert-soft text-xs">
       <Info class="w-4 h-4 shrink-0" />
-      <span>{{
-        'マージされるのはデータ(events / assets)だけです。画像・音声は、build.ts の extraFiles で別途コピー指定してください。'
-      }}</span>
+      <span>マージされるのはデータ(events / assets)だけです。画像・音声は、build.ts の extraFiles で別途コピー指定してください。</span>
     </div>
 
     <!-- マージ順 -->
     <div class="flex items-end justify-between gap-2">
       <div class="min-w-0">
-        <h3 class="font-bold text-sm">{{ 'マージ順' }}</h3>
+        <h3 class="font-bold text-sm">マージ順</h3>
         <p class="text-xs text-base-content/60">
-          {{ '上から順に取り込み、最後に本体を重ねます。同じキーは後のものが優先されます。' }}
+          上から順に取り込み、最後に本体を重ねます。同じキーは後のものが優先されます。
         </p>
       </div>
       <button type="button" class="btn btn-sm btn-secondary gap-2 shrink-0" @click="addItem">
         <Plus class="w-4 h-4" />
-        {{ 'マージ元を追加' }}
+        マージ元を追加
       </button>
     </div>
 
-    <NoParamsCard v-if="items.length === 0" :message="'マージ元なし'" :sub="'「マージ元を追加」から追加'" />
+    <NoParamsCard v-if="items.length === 0" message="マージ元なし" sub="「マージ元を追加」から追加" />
 
     <div class="space-y-1">
       <!-- ドラッグで並べ替えできるマージ元 (上から先に取り込む) -->
@@ -35,7 +33,7 @@
           :class="selectedId === item.id ? 'ring-2 ring-primary' : 'hover:shadow-md'"
           @click="selectedId = item.id"
         >
-          <span class="drag-handle cursor-move shrink-0" :title="'ドラッグして並べ替え'">
+          <span class="drag-handle cursor-move shrink-0" title="ドラッグして並べ替え">
             <GripVertical class="w-4 h-4 text-base-content/60 hover:text-base-content" />
           </span>
           <span class="badge badge-sm badge-neutral shrink-0">{{ index + 1 }}</span>
@@ -50,13 +48,13 @@
           <!-- ビルドで解決できないとき、一覧の時点で分かるようにする -->
           <span
             v-if="isProblem(item.sourceFile)"
-            :title="'マージ元を解決できません(ビルドで失敗します)'"
+            title="マージ元を解決できません(ビルドで失敗します)"
             class="shrink-0"
           >
             <AlertTriangle class="w-4 h-4 text-error" />
           </span>
           <span v-else-if="productScopeOf(item.sourceFile)" class="badge badge-sm badge-outline shrink-0">
-            {{ 'Product' }}
+            Product
           </span>
 
           <div class="shrink-0" @click.stop>
@@ -69,9 +67,9 @@
       <div class="flex items-center gap-2 text-sm bg-base-200 p-2 rounded border border-dashed border-base-content/30">
         <Flag class="w-4 h-4 shrink-0 text-base-content/60" />
         <div class="min-w-0">
-          <div class="font-medium">{{ 'この設定ファイル(本体)' }}</div>
+          <div class="font-medium">この設定ファイル(本体)</div>
           <div class="text-xs text-base-content/60">
-            {{ '最後にマージ。characters・ui・settings は本体のものが使われます' }}
+            最後にマージ。characters・ui・settings は本体のものが使われます
           </div>
         </div>
       </div>
@@ -84,7 +82,7 @@
       </div>
 
       <div class="space-y-4">
-        <SettingItem icon="Pencil" :label="'マージ名'" :description="'識別しやすい名前'">
+        <SettingItem icon="Pencil" label="マージ名" description="識別しやすい名前">
           <input
             type="text"
             :value="selectedItem.name"
