@@ -17,9 +17,12 @@
     <ScoreRecordsBody
       v-if="status === 'loading' || status === 'online'"
       :status="status"
-      :records="records"
+      :records="visibleRecords"
+      :recordDates="recordDates"
+      :selectedDate="selectedDate"
       :selectedNumber="selectedNumber"
       :selectedRecord="selectedRecord"
+      @selectDate="selectDate"
       @select="selectRecord"
       @edit="openEditDialog"
       @remove="confirmRemove"
@@ -48,7 +51,9 @@
   const { t } = useI18n()
 
   const {
-    records,
+    visibleRecords,
+    recordDates,
+    selectedDate,
     selectedNumber,
     selectedRecord,
     status,
@@ -59,6 +64,7 @@
     autoRefresh,
     refresh,
     selectRecord,
+    selectDate,
     updateRecord,
     deleteRecord,
   } = useScoreRecords()

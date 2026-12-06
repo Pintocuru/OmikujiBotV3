@@ -1,7 +1,8 @@
 <!-- src/console/log/ScoreRecords/components/ScoreRecordsBody.vue -->
 <template>
   <main class="mx-auto grid w-full max-w-6xl gap-4 p-4 md:grid-cols-[18rem_minmax(0,1fr)]">
-    <aside>
+    <aside class="flex min-w-0 flex-col gap-4">
+      <RecordCalendar :recordDates="recordDates" :selectedDate="selectedDate" @select="emit('selectDate', $event)" />
       <ScoreRecordList :records="records" :selectedNumber="selectedNumber" @select="emit('select', $event)" />
     </aside>
 
@@ -123,18 +124,22 @@
   import { formatDateTime, formatNumber } from '@/console/common/scripts/formatters'
   import UserIcon from '@/console/common/components/UserIcon.vue'
   import { Pencil, Trash2 } from '@lucide/vue'
+  import RecordCalendar from '@/console/common/components/RecordCalendar.vue'
   import ScoreRecordList from './ScoreRecordList.vue'
 
   const { t } = useI18n()
 
   const props = defineProps<{
     status: ConsoleStatus
-    records: ScoreRecordType[]
+    records: ScoreRecordType[] // カレンダーで選んだ日の記録
+    recordDates: string[]
+    selectedDate: string | null
     selectedNumber: number | null
     selectedRecord: ScoreRecordType | null
   }>()
 
   const emit = defineEmits<{
+    selectDate: [date: string]
     select: [number: number]
     edit: [record: ScoreRecordType]
     remove: [record: ScoreRecordType]
