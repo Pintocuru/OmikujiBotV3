@@ -5,8 +5,6 @@ export const editorPreviewMessages = {
       resultTitle: 'おみくじ抽選結果',
       unnamedItem: '無名のアイテム',
       resultDetails: 'おみくじ: {name}\n重み: {weight}',
-      noSelectedEventTitle: 'イベントが選択されていません',
-      noSelectedEvent: 'テスト投稿するイベントを選択',
       noMatchingItem: '該当するおみくじがありません（すべて優先の場合は抽選されません）',
       missingScenarioTitle: 'シナリオが見つかりません',
       missingScenario: 'シナリオ「{key}」が見つかりません',

@@ -5,7 +5,6 @@ export const uiSettingsDisplay = {
       persistentCharacter: {
         label: '常時表示キャラクター',
         description: '未設定ならコメント受信時のみ表示',
-        none: 'なし',
       },
       characterSize: {
         label: 'キャラクターの大きさ',

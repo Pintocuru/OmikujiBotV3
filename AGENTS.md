@@ -60,3 +60,28 @@
   - `editor-i18n-language-split` ブランチへのコミット・プッシュ（依頼者側で実施）。
 - 詰まっている点:
   - サンドボックス環境では `.git/refs/heads/` への書き込み権限がなく、`git checkout -b editor-i18n-language-split` が失敗した。
+
+## 本体 editor i18n 未使用キー110件の削除（分割6） — editor-i18n-language-split
+
+- 状態: 進行中（実装・検証完了、プッシュ準備中）
+- 開始日: 2026-12-06
+- やったこと:
+  - 作業記録を追加した。
+  - 現在の本体ブランチが `main` であることと、Product サブモジュールに既存変更があることを確認した。
+  - 本体・Product のリモート追跡ブランチを更新して、分割4・5の反映先を確認した。
+  - 分割3の報告 `development/work/editor-i18n-unused-keys.md` が本体 `main` に存在し、110件の候補一覧を含むことを確認した。
+  - 依頼者の確認に基づき、Product は参照検索のみとし、本体だけを変更する方針で進める。
+  - 本体の `main` を起点に `editor-i18n-language-split` ブランチを作成した（既存の変更は保持）。
+  - 110件を本体・Product のコードおよびテストで完全一致検索し、動的なキー組み立ても候補名前空間ごとに確認した。本体では5件の動的参照を確認し、Product の現在のチェックアウトと分割4・5の各リモートブランチでは `uiSettings.common.emptyMessage` の2参照のみを確認した。
+  - Product 参照の1件と、本体の `formatBuildMismatchMessage` が接頭辞変数から動的生成する5件を保持し、残り104件を本体の日本語文言から削除した。
+  - TypeScript AST で基準時の110件がすべて存在し、削除後は保持対象6件のみが残ることを確認した。
+  - `development/work/editor-i18n-unused-keys-deleted.md` に削除キー、保持キーと参照先、検証結果を記録した。
+  - `npm run tsc` 成功、`npm run test` 成功（55ファイル・476テスト）、`npm run test:product` 成功（30ファイル・159テスト）。
+- 決めたこと:
+  - 既存の Product サブモジュール変更は保持し、Product 側のファイルは変更しない。
+  - 「未使用の可能性が高い」110件だけを両リポジトリで再検索し、参照が確認できない本体の日本語キーのみ削除する。
+  - 「動的参照の可能性あり」498件は削除しない。
+- 残っていること:
+  - 変更をコミットして `editor-i18n-language-split` ブランチへプッシュする。
+- 詰まっている点:
+  - なし。

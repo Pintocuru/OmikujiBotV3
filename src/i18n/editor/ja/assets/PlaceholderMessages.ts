@@ -12,7 +12,6 @@ export const placeholderMessages = {
     textMode: 'テキストモード',
     weightLabel: '重み',
     contentLabel: '内容',
-    contentPlaceholder: '内容を入力',
     addValue: '+ 値を追加',
     emptyValues: '内容が空です',
     drawTest: '抽選テスト',

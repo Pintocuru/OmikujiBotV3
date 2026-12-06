@@ -31,9 +31,5 @@ export const commonMapMessages = {
       stick: 'Stick',
       delaGothicOne: 'Dela Gothic One',
     },
-    scope: {
-      single: 'このイベント',
-      category: '{category}全体',
-    },
   },
 } as const

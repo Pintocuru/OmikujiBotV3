@@ -1,7 +1,7 @@
 // src/i18n/editor/ja/category/CategorySectionMessagesMap.ts
 export const categorySectionMessages = {
   categorySections: {
-    baseSettings: { label: '基本設定', description: 'データの名前や説明などを設定' },
+    baseSettings: { label: '基本設定' },
     trigger: { label: 'トリガー設定', description: 'おみくじを引くきっかけを設定' },
     mikuji: { label: 'みくじ箱設定', description: 'おみくじの抽選方法と確率を設定' },
     scenarios: {

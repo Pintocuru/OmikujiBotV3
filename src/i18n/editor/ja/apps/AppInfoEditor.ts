@@ -76,10 +76,6 @@ export const appInfoEditorMessages = {
           label: '言語(Language)',
           description: 'エディターの表示言語',
         },
-        initialCategory: {
-          label: '起動時に開くカテゴリ',
-          description: '起動時に開くカテゴリ',
-        },
       },
       common: {
         help: 'ヘルプを開く',

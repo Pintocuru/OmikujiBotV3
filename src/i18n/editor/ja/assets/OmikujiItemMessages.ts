@@ -19,7 +19,6 @@ export const omikujiItemMessages = {
       testTooltip: 'わんコメ起動中に投稿を確認',
       test: '抽選テスト',
       add: 'おみくじを追加',
-      columns: 'おみくじ / シナリオ / クールダウン',
       headerOmikuji: 'おみくじ',
     },
     summary: {
@@ -51,13 +50,11 @@ export const omikujiItemMessages = {
       missing: '「{key}」は存在しません',
       missingShort: 'シナリオが見つかりません',
       pick: 'シナリオを選ぶ',
-      change: '変更',
       edit: 'シナリオを編集',
       unlink: '接続を解除',
       create: '新しいシナリオを作成する',
       shared: '他に {count} 件のおみくじでも使用',
       controlNote: 'シナリオを実行せず、処理の流れを制御',
-      controlShort: '制御',
       dialog: {
         title: 'シナリオを選択',
         search: '名前・説明・Key で絞り込み',

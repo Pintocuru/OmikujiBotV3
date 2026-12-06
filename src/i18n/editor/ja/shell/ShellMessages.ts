@@ -6,14 +6,6 @@ export const shellMessages = {
       sidebar: 'メニューを開閉',
       themeLight: 'ライトモードに切り替え',
       themeDark: 'ダークモードに切り替え',
-      open: '開く',
-      openTip: '保存済みファイルを選択して開く',
-      openLocal: 'omikujiData.js を開く',
-      openLocalTip: 'ブラウザが読み込んだ omikujiData.js を編集',
-      openGenerator: 'ジェネレーター用を読み込み',
-      openGeneratorTip: '「ジェネレーター用に保存」した現在のIDのデータを開く',
-      tabPresets: 'プリセット',
-      tabPackages: 'パッケージ(ジェネレーター用)',
       generator: {
         editor: 'エディター',
         checking: 'わんコメ確認中...',
@@ -34,8 +26,6 @@ export const shellMessages = {
     },
     generatorView: {
       resetSession: 'セッションリセット',
-      hideTools: 'ツールを隠す',
-      showTools: 'ツールを表示',
       tools: 'ツール',
     },
     issues: {
