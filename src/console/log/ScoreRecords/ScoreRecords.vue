@@ -1,5 +1,5 @@
 <!-- src/console/log/ScoreRecords/ScoreRecords.vue -->
-<!-- 保存済みの得点・チームの記録帳。タイトル・概要の修正と、記録の削除ができる -->
+<!-- 保存済みの得点・チームの記録帳。タイトル・概要・得点の修正と、記録の削除ができる -->
 <template>
   <div class="flex flex-col">
     <ScoreRecordsToolbar
@@ -42,7 +42,7 @@
   import { ref } from 'vue'
   import { dialog } from '@/common/Dialog/dialogState'
   import StatusNotice from '@/console/common/components/StatusNotice.vue'
-  import type { ScoreRecordType } from '@/types/api'
+  import type { ScoreRecordType, UpdateScoreRecordRequestType } from '@/types/api'
   import ScoreRecordEditDialog from './components/ScoreRecordEditDialog.vue'
   import ScoreRecordsToolbar from './components/ScoreRecordsToolbar.vue'
   import ScoreRecordsBody from './components/ScoreRecordsBody.vue'
@@ -78,7 +78,7 @@
     editDialog.value?.open(record)
   }
 
-  const handleSave = async (input: { number: number; title: string; description: string }) => {
+  const handleSave = async (input: UpdateScoreRecordRequestType) => {
     if (await updateRecord(input)) editDialog.value?.close()
   }
 

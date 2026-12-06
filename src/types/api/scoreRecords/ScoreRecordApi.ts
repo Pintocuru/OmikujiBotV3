@@ -48,14 +48,20 @@ export type SaveScoreRecordResponseType = z.infer<typeof SaveScoreRecordResponse
 export const ScoreRecordListResponseSchema = z.array(ScoreRecordSchema)
 export type ScoreRecordListResponseType = z.infer<typeof ScoreRecordListResponseSchema>
 
-/** update-score-record: 記録のタイトル・概要を直す (得点やユーザーは変えない)。指定しなかった項目はそのまま */
+/** update-score-record: 記録のタイトル・概要・得点を直す。users / teamScores を渡したときはその内容で置き換える。指定しなかった項目はそのまま */
 export const UpdateScoreRecordRequestSchema = z
   .object({
     number: z.number().int().positive(),
     title: z.string().trim().max(SCORE_RECORD_TITLE_MAX).optional(),
     description: z.string().trim().max(SCORE_RECORD_DESCRIPTION_MAX).optional(),
+    users: z.array(ScoreRecordUserSchema).optional(),
+    teamScores: TeamScoresSchema.optional(),
   })
-  .refine((r) => r.title !== undefined || r.description !== undefined, 'title / description のいずれかが必要です')
+  .refine(
+    (r) =>
+      r.title !== undefined || r.description !== undefined || r.users !== undefined || r.teamScores !== undefined,
+    'title / description / users / teamScores のいずれかが必要です'
+  )
 export type UpdateScoreRecordRequestType = z.infer<typeof UpdateScoreRecordRequestSchema>
 
 export const UpdateScoreRecordResponseSchema = z.object({ record: ScoreRecordSchema })

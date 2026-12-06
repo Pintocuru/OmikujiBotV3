@@ -88,6 +88,28 @@ describe('scoreRecordService', () => {
     expect(await updateScoreRecord(99, { title: 'なし' })).toBeNull()
   })
 
+  it('ユーザーごとの得点・チームとチーム得点を直す', async () => {
+    await appendScoreRecord(input)
+
+    const updated = await updateScoreRecord(1, {
+      users: [
+        { userId: 'u1', userName: 'ユーザー', profileImage: '', score: 20, team: 'secondary' as const },
+        { userId: 'u2', userName: '二人目', profileImage: '', score: 5, team: null },
+      ],
+      teamScores: { primary: 3 },
+    })
+    expect(updated).toMatchObject({
+      number: 1,
+      title: 'テスト記録',
+      users: [
+        { userId: 'u1', score: 20, team: 'secondary' },
+        { userId: 'u2', score: 5, team: null },
+      ],
+      teamScores: { primary: 3 },
+    })
+    expect((await listScoreRecords())[0].users).toHaveLength(2)
+  })
+
   it('記録を削除しても nextNumber は減らさず、存在しない番号は false を返す', async () => {
     await appendScoreRecord(input)
     await appendScoreRecord(input)
