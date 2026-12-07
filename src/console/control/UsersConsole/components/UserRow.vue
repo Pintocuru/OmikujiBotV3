@@ -98,7 +98,7 @@
         <button
           type="button"
           class="h-5 w-5 shrink-0 rounded-full border border-dashed border-base-content/40"
-          :class="{ 'ring-1': user.team === null }"
+          :class="{ 'ring-2': user.team === null }"
           :aria-label="t('usersConsole.table.teamNone')"
           :aria-pressed="user.team === null"
           :title="t('usersConsole.table.teamNone')"
@@ -109,7 +109,7 @@
           :key="team"
           type="button"
           class="h-5 w-5 shrink-0 rounded-full border border-transparent"
-          :class="[TEAM_STYLE[team].solid, { 'ring-1 ring-offset-1': user.team === team }]"
+          :class="[TEAM_STYLE[team].solid, { 'ring-2 ring-offset-2': user.team === team }]"
           :aria-label="teamLabel(team)"
           :aria-pressed="user.team === team"
           :title="teamLabel(team)"
@@ -164,11 +164,11 @@
 
   const props = withDefaults(
     defineProps<{
-    user: UserListItemType
-    teams: readonly DaisyUIColorType[]
-    teamLabel: (team: DaisyUIColorType) => string
-    winner?: WinnerType | null
-    winnerEnabled?: boolean
+      user: UserListItemType
+      teams: readonly DaisyUIColorType[]
+      teamLabel: (team: DaisyUIColorType) => string
+      winner?: WinnerType | null
+      winnerEnabled?: boolean
     }>(),
     { winner: null, winnerEnabled: false }
   )
