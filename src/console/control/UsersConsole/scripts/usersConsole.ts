@@ -3,6 +3,7 @@
 import { TeamCountType, TeamFilter, TeamTotal, UserSortKey, UserSortDirection } from '@/console/types'
 import { TEAM_COLOR_ORDER, TeamScoresType, UserListItemType } from '@/types/api'
 import { DaisyUIColorType } from '@/types/core'
+import type { DeclareWinnerRequestType, WinnerType } from '@/types/api'
 
 /** 得点の入力欄の文字を、得点にする。数にできない (空欄・文字・無限大) ときは null */
 export function parseScoreInput(value: string): number | null {
@@ -100,4 +101,27 @@ export const TEAM_STYLE: Record<DaisyUIColorType, { solid: string }> = {
   success: { solid: 'bg-success text-success-content' },
   warning: { solid: 'bg-warning text-warning-content' },
   error: { solid: 'bg-error text-error-content' },
+}
+
+/**
+ * 優勝宣言のトグル判定 (純粋関数。コンソールのテストからも使う)
+ * - 現在の優勝と同じチーム / ユーザーなら、解除 (その項目の null) を送る
+ * - 違うなら、そのまま宣言する (サーバーが切り替えを行う)
+ */
+export function teamWinnerRequest(winner: WinnerType | null, team: DaisyUIColorType): DeclareWinnerRequestType {
+  return winner?.team === team ? { team: null } : { team }
+}
+
+export function userWinnerRequest(winner: WinnerType | null, userId: string): DeclareWinnerRequestType {
+  return winner?.userId === userId ? { userId: null } : { userId }
+}
+
+/** 現在の優勝チームか (ボタンの押された状態と行の強調に使う) */
+export function isWinnerTeam(winner: WinnerType | null, team: DaisyUIColorType): boolean {
+  return winner?.team === team
+}
+
+/** 現在の優勝ユーザーか (ボタンの押された状態と行の強調に使う) */
+export function isWinnerUser(winner: WinnerType | null, userId: string): boolean {
+  return winner?.userId === userId
 }

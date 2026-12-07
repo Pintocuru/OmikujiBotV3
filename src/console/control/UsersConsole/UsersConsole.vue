@@ -1,5 +1,5 @@
 <!-- src/console/control/UsersConsole/UsersConsole.vue -->
-<!-- ユーザーの得点・チーム・ピン留めを操作する画面 (OBS の表示に反映される) -->
+<!-- ユーザーの得点・チーム・ピン留め・優勝を操作する画面 (OBS の表示に反映される) -->
 <!-- 画面の部品: ConsoleToolbar / StatusNotice / TeamBars / UsersActions / UserTable。ここは組み立てと状態の受け渡しだけ -->
 <template>
   <div class="flex flex-col">
@@ -24,8 +24,11 @@
         :totals="teamTotals"
         :teamLabel="teamLabel"
         :teamFilter="teamFilter"
+        :winner="winner"
+        :winnerEnabled="winnerEnabled"
         @addTeamScore="addTeamScore"
         @filterTeam="teamFilter = $event"
+        @declareWinner="declareTeamWinner"
         @editTeamSettings="teamNameDialog?.open()"
       />
 
@@ -53,11 +56,14 @@
         :sortKey="sortKey"
         :sortDirection="sortDirection"
         :totalCount="users.length"
+        :winnerUserId="winner?.userId ?? null"
+        :winnerEnabled="winnerEnabled"
         @sort="changeSort"
         @addScore="addScore"
         @setScore="setScore"
         @setTeam="setTeam"
         @setPinned="setPinned"
+        @declareUserWinner="declareUserWinner"
         @remove="removeManualUser"
         @edit="openUserEditor"
       />
@@ -72,10 +78,12 @@
 
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
-  import { computed, ref } from 'vue'
+  import { computed, onMounted, ref } from 'vue'
   import ConsoleToolbar from '@/console/common/components/ConsoleToolbar.vue'
   import ErrorAlert from '@/console/common/components/ErrorAlert.vue'
   import StatusNotice from '@/console/common/components/StatusNotice.vue'
+  import { userStatsApi } from '@/manager/services/userStatsApi'
+  import { API_VERSION } from '@/version'
   import { useMockUsers } from './composables/useMockUsers'
   import { useTeamSettings } from './composables/useTeamSettings'
   import { loadRecordTitleSuggestion } from './composables/useRecordTitleSuggestion'
@@ -95,6 +103,7 @@
   const {
     users,
     teamScores,
+    winner,
     status,
     errorMessage,
     actionError,
@@ -113,6 +122,8 @@
     addManualUser,
     removeManualUser,
     resetCommentUsers,
+    declareTeamWinner,
+    declareUserWinner,
   } = useUsersConsole()
 
   // 開発サーバー専用: テスト用のユーザーを追加して、画面を取り直す
@@ -124,6 +135,13 @@
   // チームの数 (0 = チーム区分なし)
   const { teamCount, teams, teamLabel, ready: teamsReady, saveSettings } = useTeamSettings()
   const { query, teamFilter, sortKey, sortDirection, changeSort, visibleUsers } = useUserListView(users, teams)
+
+  // 接続先の API が優勝宣言 (declare-winner) を持たないときは、優勝ボタンを出さない
+  const winnerEnabled = ref(false)
+  onMounted(async () => {
+    const version = await userStatsApi.getApiVersion()
+    winnerEnabled.value = version !== null && version >= API_VERSION
+  })
 
   // 保存はチーム数とチーム名を1回で送る。失敗したら、画面上部に出す
   const saveTeamSettings = async (settings: Parameters<typeof saveSettings>[0]) => {

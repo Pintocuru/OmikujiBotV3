@@ -46,6 +46,7 @@ export const API_ACTION = {
   addManualUser: { method: 'POST', action: 'add-manual-user' },
   removeManualUser: { method: 'POST', action: 'remove-manual-user' },
   resetUsers: { method: 'POST', action: 'reset-users' }, // コメント由来のリストを空にする (手動ユーザーと操作結果は残る)
+  declareWinner: { method: 'POST', action: 'declare-winner' }, // 優勝の宣言・切り替え・解除 (配信者の手動操作。サーバーは計算しない)
   seedMockUsers: { method: 'POST', action: 'seed-mock-users' }, // 開発サーバー専用 (ctx.allowMock)
   loadTeamSettings: { method: 'GET', action: 'load-team-settings' },
   saveTeamSettings: { method: 'POST', action: 'save-team-settings' },

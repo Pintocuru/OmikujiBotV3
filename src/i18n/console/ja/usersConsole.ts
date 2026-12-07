@@ -10,6 +10,12 @@ export const usersConsole = {
     teamScoreControls: 'チーム自体の得点を調整',
     adjustTeamScore: 'チーム自体の得点を{delta}する',
   },
+  winner: {
+    declareTeam: '優勝チームにする',
+    undeclareTeam: '優勝チームを解除',
+    declareUser: '優勝ユーザーにする',
+    undeclareUser: '優勝ユーザーを解除',
+  },
   teamNameDialog: {
     title: 'チーム設定',
     description: '空欄にすると、初期の名前に戻ります。',

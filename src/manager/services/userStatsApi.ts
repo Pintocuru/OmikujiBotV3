@@ -3,6 +3,9 @@ import { API_ACTION } from '@server/api/actions'
 import {
   AddManualUserResponseSchema,
   AddManualUserResponseType,
+  DeclareWinnerRequestType,
+  DeclareWinnerResponseSchema,
+  DeclareWinnerResponseType,
   SeedMockUsersResponseSchema,
   SeedMockUsersResponseType,
   UserStatsRecord,
@@ -48,6 +51,18 @@ class UserStatsApiService extends BaseApiClient {
     this.validateResponse(response, 'ユーザーリストの取得に失敗しました')
 
     return UserListResponseSchema.parse(response.data)
+  }
+
+  /**
+   * 優勝を宣言・切り替え・解除する (配信者の手動操作)
+   * - team / userId のどちらかを送る (null はその項目の解除)
+   * - 同じ宣言の再送では、サーバーは revision を進めない
+   */
+  async declareWinner(request: DeclareWinnerRequestType): Promise<DeclareWinnerResponseType> {
+    const response = await this.post(API_ACTION.declareWinner.action, request)
+    this.validateResponse(response, '優勝宣言の送信に失敗しました')
+
+    return DeclareWinnerResponseSchema.parse(response.data)
   }
 
   /**

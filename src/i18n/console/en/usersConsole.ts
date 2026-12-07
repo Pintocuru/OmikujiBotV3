@@ -10,6 +10,12 @@ export const usersConsole = {
     teamScoreControls: 'Adjust team bonus score',
     adjustTeamScore: 'Change team bonus score by {delta}',
   },
+  winner: {
+    declareTeam: 'Declare team as winner',
+    undeclareTeam: 'Remove team win',
+    declareUser: 'Declare user as winner',
+    undeclareUser: 'Remove user win',
+  },
   teamNameDialog: {
     title: 'Team settings',
     description: 'Leave a name blank to restore its default.',

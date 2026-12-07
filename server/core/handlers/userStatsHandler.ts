@@ -20,6 +20,7 @@ import { getTeamSettings } from '@server/core/services/teamSettingsService'
 import { buildRecordTeamNames, buildRecordTeamScores, buildRecordUsers } from '@server/core/utils/scoreRecordSnapshot'
 import {
   AddManualUserRequestSchema,
+  DeclareWinnerRequestSchema,
   RemoveManualUserRequestSchema,
   SeedMockUsersRequestSchema,
   TeamScoresSchema,
@@ -30,6 +31,8 @@ import {
   UserStatsUpdateRequestSchema,
   UserStatsResetRequestSchema,
   SaveScoreRecordRequestSchema,
+  WinnerSchema,
+  WinnerType,
 } from '@/types/api'
 
 const LOCK_KEY = 'user-stats'
@@ -39,12 +42,14 @@ const LOCK_KEY = 'user-stats'
  * - revision: 変更のたびに +1 される通し番号
  * - baseRevision: 最後にリセットされたときの revision。これより古い since は差分で渡せない
  * - teamScores: チーム自体の得点 (ユーザーに依らない)。古いファイルにはないので、なければ空
+ * - winner: 優勝状態 (配信者の宣言。古いファイルにはないので、なければ null)
  */
 const UserStatsFileSchema = z.object({
   revision: z.number(),
   baseRevision: z.number(),
   users: z.record(z.string(), UserStatsControlSchema),
   teamScores: TeamScoresSchema.default({}),
+  winner: WinnerSchema.nullable().default(null),
 })
 
 interface StoreState {
@@ -52,6 +57,7 @@ interface StoreState {
   baseRevision: number
   users: Map<string, UserStatsControlType> // userId をキーに使うので、プロトタイプの影響を受けない Map で持つ
   teamScores: TeamScoresType
+  winner: WinnerType | null
 }
 
 let cache: StoreState | null = null
@@ -66,10 +72,11 @@ async function getState(): Promise<StoreState> {
       baseRevision: file.baseRevision,
       users: new Map(Object.entries(file.users)),
       teamScores: file.teamScores,
+      winner: file.winner,
     }
   } catch (error: any) {
     if (error?.code !== 'ENOENT') await backupUnreadableFile(error)
-    cache = { revision: 0, baseRevision: 0, users: new Map(), teamScores: {} }
+    cache = { revision: 0, baseRevision: 0, users: new Map(), teamScores: {}, winner: null }
   }
   return cache
 }
@@ -97,6 +104,7 @@ async function commit(next: StoreState): Promise<void> {
     baseRevision: next.baseRevision,
     users: Object.fromEntries(next.users),
     teamScores: next.teamScores,
+    winner: next.winner,
   }
   await saveFile('data', FILE_NAME.userStats, JSON.stringify(file))
   cache = next
@@ -105,6 +113,7 @@ async function commit(next: StoreState): Promise<void> {
 /**
  * 操作結果を取得
  * since 以降に変更されたユーザーだけを返す。since 未指定・リセット前の値・サーバより先の値のときは全件 (isFull)
+ * 優勝状態 (winner) は、差分取得でも常に現在の値を返す
  */
 export async function loadUserStats(since?: string): Promise<ApiResult> {
   const parsedSince = parseSince(since)
@@ -117,7 +126,7 @@ export async function loadUserStats(since?: string): Promise<ApiResult> {
       const isFull = sinceRevision === undefined || sinceRevision < state.baseRevision || sinceRevision > state.revision
 
       const entries = [...state.users].filter(([, control]) => isFull || control.rev > sinceRevision!)
-      return ok({ revision: state.revision, isFull, users: Object.fromEntries(entries) })
+      return ok({ revision: state.revision, isFull, users: Object.fromEntries(entries), winner: state.winner })
     })
   )
 }
@@ -189,8 +198,60 @@ export async function updateTeamScores(body: unknown): Promise<ApiResult> {
 }
 
 /**
+ * 優勝を宣言する (配信者の手動操作。得点による自動判定はしない)
+ * - team / userId のどちらかを受け取り、含まれる項目だけを置き換える (null はその項目の解除)
+ * - 両項目 null なら、優勝状態全体を null にする
+ * - 同じ宣言の再送では、revision を進めない
+ */
+export async function declareWinner(body: unknown): Promise<ApiResult> {
+  const parsed = parseWith(DeclareWinnerRequestSchema, body)
+  if (!parsed.ok) return badRequest(parsed.error)
+  const { team, userId } = parsed.data
+
+  return withLock(LOCK_KEY, () =>
+    guard('Declare winner', 'Failed to declare winner', async () => {
+      const state = await getState()
+
+      // 個人優勝は、コメント由来の名簿または操作結果にいるユーザーだけにできる
+      if (userId !== undefined && userId !== null) {
+        const exists =
+          getCommentUsers().some((user) => user.userId === userId) || state.users.has(userId)
+        if (!exists) return badRequest('Unknown userId')
+      }
+
+      const current = state.winner ?? { team: null, userId: null, declaredAt: 0 }
+      const nextTeam = team !== undefined ? team : current.team
+      const nextUserId = userId !== undefined ? userId : current.userId
+
+      // 変化がない (同じ宣言の再送) ときは、revision を進めない
+      if (
+        state.winner &&
+        state.winner.team === nextTeam &&
+        state.winner.userId === nextUserId
+      ) {
+        return ok({ revision: state.revision, winner: state.winner })
+      }
+
+      // 両項目の解除 (null) なら、優勝状態全体をなくす
+      if (nextTeam === null && nextUserId === null) {
+        if (!state.winner) return ok({ revision: state.revision, winner: null })
+        const revision = state.revision + 1
+        await commit({ ...state, revision, winner: null })
+        return ok({ revision, winner: null })
+      }
+
+      const winner: WinnerType = { team: nextTeam, userId: nextUserId, declaredAt: Date.now() }
+      const revision = state.revision + 1
+      await commit({ ...state, revision, winner })
+      return ok({ revision, winner })
+    })
+  )
+}
+
+/**
  * 操作結果の指定項目を全ユーザー分リセット
  * baseRevision は進めない。各ユーザーの rev を進めることで通常の差分として全対象を配信する
+ * 得点 (score) かチーム所属 (team) のリセットでは、優勝状態も解除する
  */
 export async function resetUserStats(body: unknown): Promise<ApiResult> {
   const parsed = parseWith(UserStatsResetRequestSchema, body)
@@ -202,6 +263,7 @@ export async function resetUserStats(body: unknown): Promise<ApiResult> {
       const revision = state.revision + 1
       const { targets } = parsed.data
       const hasUserTargets = targets.some((target) => target !== 'teamScore')
+      const clearWinner = targets.includes('score') || targets.includes('team')
 
       // チーム自体の得点だけなら、ユーザーごとの操作結果には触れない
       const users = hasUserTargets ? new Map(state.users) : state.users
@@ -213,7 +275,8 @@ export async function resetUserStats(body: unknown): Promise<ApiResult> {
       }
 
       const teamScores = targets.includes('teamScore') ? {} : state.teamScores
-      await commit({ ...state, revision, users, teamScores })
+      const winner = clearWinner ? null : state.winner
+      await commit({ ...state, revision, users, teamScores, winner })
       console.info(`🧹 Reset user stats targets: ${targets.join(', ')}`)
       return ok({ revision, targets, updated: hasUserTargets ? users.size : 0 })
     })
@@ -223,6 +286,7 @@ export async function resetUserStats(body: unknown): Promise<ApiResult> {
 /**
  * 現在の得点・チーム (チームに所属している、または得点があるユーザー・チーム自体の得点・チーム名) を固定記録として保存し、得点だけをリセットする。
  * UserStats の lock 内で実行し、記録のスナップショットとリセットの間に別操作が割り込まないようにする。
+ * 優勝状態は、結果表示として残す (解除しない)。
  */
 export async function saveScoreRecord(body: unknown): Promise<ApiResult> {
   const parsed = parseWith(SaveScoreRecordRequestSchema, body)
@@ -278,6 +342,7 @@ export async function loadUsers(): Promise<ApiResult> {
         revision: state.revision,
         users: buildUserList(getCommentUsers(), state.users, getStreamActivity()),
         teamScores: state.teamScores,
+        winner: state.winner,
       })
     })
   )
@@ -331,9 +396,26 @@ export async function removeManualUser(body: unknown): Promise<ApiResult> {
 
 /**
  * コメント由来のユーザーリストを空にする (手動の操作結果と手動ユーザーは残る)
+ * 個人優勝 (userId) だけを解除し、チーム優勝 (team) は残す
  */
 export async function resetUsers(): Promise<ApiResult> {
   resetCommentUsers()
+
+  // 優勝ユーザーが名簿から消えるため、個人優勝だけを解除する
+  const state = await getState()
+  if (state.winner?.userId != null) {
+    await withLock(LOCK_KEY, () =>
+      guard('Reset users', 'Failed to reset users', async () => {
+        const current = await getState()
+        if (!current.winner?.userId) return ok({ reset: true })
+        const revision = current.revision + 1
+        const winner: WinnerType = { ...current.winner, userId: null, declaredAt: Date.now() }
+        await commit({ ...current, revision, winner })
+        return ok({ reset: true })
+      })
+    )
+  }
+
   console.info('🧹 Reset comment users')
   return ok({ reset: true })
 }

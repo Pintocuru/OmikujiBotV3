@@ -1,11 +1,11 @@
 // src/console/control/UsersConsole/composables/useUsersConsole.ts
 import { ref, type Ref } from 'vue'
 import { userStatsApi } from '@/manager/services/userStatsApi'
-import type { TeamScoresType, UserListItemType, UserStatsResetTargetType, UserStatsUpdateType } from '@/types/api'
+import type { TeamScoresType, UserListItemType, UserStatsResetTargetType, UserStatsUpdateType, WinnerType } from '@/types/api'
 import type { DaisyUIColorType } from '@/types/core'
 import { applyBadgeDiff, type BadgeDiff } from '../scripts/badgeDiff'
 import { applyUserStatsReset } from '../scripts/userReset'
-import { chunkUpdates, scoreDelta } from '../scripts/usersConsole'
+import { chunkUpdates, scoreDelta, teamWinnerRequest, userWinnerRequest } from '../scripts/usersConsole'
 import { errorMessageOf, useConsoleRefresh } from '@/console/common/composables/useConsoleRefresh'
 
 const REFRESH_INTERVAL_MS = 3000
@@ -18,6 +18,7 @@ const REFRESH_INTERVAL_MS = 3000
 export function useUsersConsole() {
   const users = ref<UserListItemType[]>([])
   const teamScores = ref<TeamScoresType>({})
+  const winner = ref<WinnerType | null>(null) // 優勝状態 (load-users の応答から反映する)
   const actionError = ref('') // 操作の失敗 (画面は残したまま、メッセージだけ出す)
   const recordError = ref('') // 「記録してリセット」の失敗 (ダイアログの中に出す。画面上部の actionError とは分ける)
 
@@ -33,6 +34,7 @@ export function useUsersConsole() {
       if (pending > 0 || isStale()) return false
       users.value = response.users
       teamScores.value = response.teamScores
+      winner.value = response.winner ?? null
     },
   })
 
@@ -181,9 +183,39 @@ export function useUsersConsole() {
       () => userStatsApi.resetUsers()
     )
 
+  /**
+   * チームの優勝を宣言する。現在の優勝チームと同じボタンなら解除 (トグル)。
+   * 解除のときは、チーム優勝だけを消す (個人優勝があれば残る)
+   */
+  const declareTeamWinner = (team: DaisyUIColorType) =>
+    mutate(
+      () => {
+        const next = teamWinnerRequest(winner.value, team)
+        const current = winner.value ?? { team: null, userId: null, declaredAt: 0 }
+        const declaredAt = next.team === null ? current.declaredAt : Date.now()
+        const nextWinner: WinnerType = { ...current, team: next.team ?? null, declaredAt }
+        winner.value = nextWinner.team === null && nextWinner.userId === null ? null : nextWinner
+      },
+      () => userStatsApi.declareWinner(teamWinnerRequest(winner.value, team))
+    )
+
+  /** ユーザーの優勝を宣言する。現在の優勝ユーザーと同じボタンなら解除 (トグル) */
+  const declareUserWinner = (userId: string) =>
+    mutate(
+      () => {
+        const next = userWinnerRequest(winner.value, userId)
+        const current = winner.value ?? { team: null, userId: null, declaredAt: 0 }
+        const declaredAt = next.userId === null ? current.declaredAt : Date.now()
+        const nextWinner: WinnerType = { ...current, userId: next.userId ?? null, declaredAt }
+        winner.value = nextWinner.team === null && nextWinner.userId === null ? null : nextWinner
+      },
+      () => userStatsApi.declareWinner(userWinnerRequest(winner.value, userId))
+    )
+
   return {
     users,
     teamScores,
+    winner,
     status,
     errorMessage,
     actionError,
@@ -202,5 +234,7 @@ export function useUsersConsole() {
     addManualUser,
     removeManualUser,
     resetCommentUsers,
+    declareTeamWinner,
+    declareUserWinner,
   }
 }
