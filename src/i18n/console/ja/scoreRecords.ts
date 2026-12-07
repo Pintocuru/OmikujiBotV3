@@ -1,6 +1,6 @@
 // src/i18n/console/ja/scoreRecords.ts
 export const scoreRecords = {
-  label: 'チームログ',
+  label: 'リスナーログ',
   list: { title: '記録一覧 ({count})', empty: '保存された記録はありません' },
   body: {
     loading: '読み込み中...',

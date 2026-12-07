@@ -1,11 +1,11 @@
 // src/i18n/console/ja/usersConsole.ts
 export const usersConsole = {
-  label: 'チーム操作',
+  label: 'リスナー閲覧',
   common: { add: '追加' },
   errors: { action: '操作に失敗しました: {message}' },
   toolbox: { searchLabel: '名前で検索', teamSettings: 'チーム設定' },
   teamBars: {
-    title: 'チーム合計',
+    title: 'チーム',
     teamScoreLabel: 'チーム自体の得点',
     teamScoreControls: 'チーム自体の得点を調整',
     adjustTeamScore: 'チーム自体の得点を{delta}する',
