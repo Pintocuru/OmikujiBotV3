@@ -20,6 +20,30 @@ const translateBuildMismatch = (key: string, values?: Record<string, string>) =>
   String(i18n.global.t(key, values ?? {}))
 
 /**
+ * structuredClone は Vue の reactive proxy を複製できないため、
+ * ネストした proxy まで剥がしてから複製する。
+ * スプレッド代入などで proxy が生データ側へ混入するため、toRaw だけでは足りない。
+ */
+const deepToRaw = (value: unknown): unknown => {
+  const raw = toRaw(value)
+
+  if (Array.isArray(raw)) return raw.map(deepToRaw)
+
+  if (raw !== null && typeof raw === 'object') {
+    const prototype = Object.getPrototypeOf(raw)
+    if (prototype !== Object.prototype && prototype !== null) return raw
+
+    const result: Record<string, unknown> = {}
+    for (const [key, entry] of Object.entries(raw)) result[key] = deepToRaw(entry)
+    return result
+  }
+
+  return raw
+}
+
+const cloneData = (value: OmikujiDataType): OmikujiDataType => structuredClone(deepToRaw(value)) as OmikujiDataType
+
+/**
  * データマージ機能
  */
 export function useDataMerge(data: Ref<OmikujiDataType>, hasChanged: Ref<boolean>) {
@@ -55,7 +79,7 @@ export function useDataMerge(data: Ref<OmikujiDataType>, hasChanged: Ref<boolean
 
   // 部分マージ処理
   const processPartialMerge = (importedData: OmikujiDataType, preview: ImportPreview): OmikujiDataType => {
-    const result: OmikujiDataType = structuredClone(toRaw(data.value))
+    const result: OmikujiDataType = cloneData(data.value)
 
     // events
     const mergeEventCategory = <K extends EventCategoryType>(category: K) => {
