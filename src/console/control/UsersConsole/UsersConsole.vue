@@ -56,7 +56,7 @@
         :sortKey="sortKey"
         :sortDirection="sortDirection"
         :totalCount="users.length"
-        :winnerUserId="winner?.userId ?? null"
+        :winner="winner"
         :winnerEnabled="winnerEnabled"
         @sort="changeSort"
         @addScore="addScore"
