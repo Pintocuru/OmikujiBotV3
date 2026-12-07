@@ -17,7 +17,7 @@
         >
           <option value="">置き換えなし</option>
           <option v-for="(character, key) in characters" :key="key" :value="key">
-            {{ character.displayName || key }}
+            {{ character.name || key }}
           </option>
         </select>
       </div>

@@ -43,10 +43,10 @@ export const GAME_CONFIGS: GameConfigs = {
   // スイカゲーム
   スイカ: {
     small: [
-      { chance: 67, times: 15, points: 1, partyId: 'berryABm' }, // いちご：1点
+      { chance: 67, times: 15, points: 1, partyId: 'Strawber' }, // いちご：1点
       { chance: 50, times: 15, points: 3, partyId: 'Grape1Be' }, // ぶどう：3点
       { chance: 50, times: 10, points: 10, partyId: 'Dekopon6' }, // デコポン：10点
-      { chance: 50, times: 8, points: 20, partyId: 'Persimmo' }, // かき：20点
+      { chance: 50, times: 8, points: 20, partyId: 'Presimmo' }, // かき：20点
       { chance: 67, times: 5, points: 50, partyId: 'ApplekcL' }, // りんご：50点
     ],
     big: [
@@ -62,10 +62,10 @@ export const GAME_CONFIGS: GameConfigs = {
   // カボチャゲーム
   カボチャ: {
     small: [
-      { chance: 67, times: 15, points: 1, partyId: 'berryABm' }, // いちご strawberry
+      { chance: 67, times: 15, points: 1, partyId: 'Strawber' }, // いちご strawberry
       { chance: 50, times: 15, points: 3, partyId: 'Grape1Be' }, // ぶどう grape
       { chance: 50, times: 10, points: 10, partyId: 'Dekopon6' }, // デコポン dekopon
-      { chance: 50, times: 8, points: 20, partyId: 'Persimmo' }, // かき persimmon
+      { chance: 50, times: 8, points: 20, partyId: 'Presimmo' }, // かき Presimmon
       { chance: 67, times: 5, points: 50, partyId: 'ApplekcL' }, // りんご apple
     ],
     big: [
@@ -82,11 +82,11 @@ export const GAME_CONFIGS: GameConfigs = {
   // クジラゲーム
   クジラ: {
     small: [
-      { chance: 50, times: 5, points: 11, partyId: 'Clownfish' }, // クマノミ
+      { chance: 50, times: 5, points: 11, partyId: 'Clownfis' }, // クマノミ
       { chance: 50, times: 5, points: 22, partyId: 'Jellyfis' }, // クラゲ
       { chance: 50, times: 5, points: 33, partyId: 'Pufferfi' }, // フグ
-      { chance: 50, times: 5, points: 44, partyId: 'CrabI78W' }, // カニ
-      { chance: 50, times: 5, points: 55, partyId: 'TunapGIR' }, // ご期待ください
+      { chance: 50, times: 5, points: 44, partyId: 'CrabCrab' }, // カニ
+      { chance: 50, times: 5, points: 55, partyId: 'TunaTuna' }, // ご期待ください
     ],
     big: [
       { chance: 20, points: 0, damage: 3, partyId: 'OrcazXcx' }, // シャチ
