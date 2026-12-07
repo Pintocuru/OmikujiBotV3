@@ -5,7 +5,7 @@ import { generatorApi } from '@/manager/services/generatorApi'
 import { postSystemMessage } from '@/sdk/post/PostOneComme'
 import { PingOneSDK } from '@/sdk/connection/PingOneSDK'
 import { retryUntilSuccess } from '@/sdk/connection/retryUntilSuccess'
-import { isFileProtocol } from '@/common/AppEnv'
+import { isDev, isFileProtocol } from '@/common/AppEnv'
 import { POST_SETTINGS } from '@/sdk/PostSettings'
 import { GetOmikenComments } from '@/sdk/subscribe/OmikenComment/GetOmikenComments'
 import { OmikenCommentType } from '@/types/OmikenComment'
@@ -85,8 +85,14 @@ export function useAppInitializer() {
 
     try {
       // 1. データ読み込み (受信とは独立。file:// ではプラグインに届かないので、omikujiData.js のデータで進める)
-      if (isFileProtocol) console.info('[HTTP] プラグインとの同期は、この環境(file://)では行いません')
-      else await syncWithServer()
+      if (isDev) {
+        // 開発版では server/data/omikujiData.js を正とし、Generator 用 JSON で上書きしない
+        console.info('[Generator] 開発版のため omikujiData.js を使用します')
+      } else if (isFileProtocol) {
+        console.info('[HTTP] プラグインとの同期は、この環境(file://)では行いません')
+      } else {
+        await syncWithServer()
+      }
       // omikujiData.js もサーバーもデータなし: 画面(App.vue)に表示し、わんコメにも伝える
       if (!appStore.hasData) {
         postToOneComme('おみくじデータを読み込めませんでした(omikujiData.js もサーバーのデータもありません)', {
