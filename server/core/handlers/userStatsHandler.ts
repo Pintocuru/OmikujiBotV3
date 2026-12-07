@@ -126,7 +126,13 @@ export async function loadUserStats(since?: string): Promise<ApiResult> {
       const isFull = sinceRevision === undefined || sinceRevision < state.baseRevision || sinceRevision > state.revision
 
       const entries = [...state.users].filter(([, control]) => isFull || control.rev > sinceRevision!)
-      return ok({ revision: state.revision, isFull, users: Object.fromEntries(entries), winner: state.winner, teamScores: state.teamScores })
+      return ok({
+        revision: state.revision,
+        isFull,
+        users: Object.fromEntries(entries),
+        winner: state.winner,
+        teamScores: state.teamScores,
+      })
     })
   )
 }
@@ -214,8 +220,7 @@ export async function declareWinner(body: unknown): Promise<ApiResult> {
 
       // 個人優勝は、コメント由来の名簿または操作結果にいるユーザーだけにできる
       if (userId !== undefined && userId !== null) {
-        const exists =
-          getCommentUsers().some((user) => user.userId === userId) || state.users.has(userId)
+        const exists = getCommentUsers().some((user) => user.userId === userId) || state.users.has(userId)
         if (!exists) return badRequest('Unknown userId')
       }
 
@@ -224,11 +229,7 @@ export async function declareWinner(body: unknown): Promise<ApiResult> {
       const nextUserId = userId !== undefined ? userId : current.userId
 
       // 変化がない (同じ宣言の再送) ときは、revision を進めない
-      if (
-        state.winner &&
-        state.winner.team === nextTeam &&
-        state.winner.userId === nextUserId
-      ) {
+      if (state.winner && state.winner.team === nextTeam && state.winner.userId === nextUserId) {
         return ok({ revision: state.revision, winner: state.winner })
       }
 

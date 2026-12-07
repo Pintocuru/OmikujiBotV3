@@ -4,7 +4,10 @@
     <!-- マージされる範囲 -->
     <div class="alert alert-info alert-soft text-xs">
       <Info class="w-4 h-4 shrink-0" />
-      <span>マージされるのはデータ(events / assets)だけです。画像・音声は、build.ts の extraFiles で別途コピー指定してください。</span>
+      <span
+        >マージされるのはデータ(events / assets)だけです。画像・音声は、build.ts の extraFiles
+        で別途コピー指定してください。</span
+      >
     </div>
 
     <!-- マージ順 -->
@@ -46,11 +49,7 @@
           </div>
 
           <!-- ビルドで解決できないとき、一覧の時点で分かるようにする -->
-          <span
-            v-if="isProblem(item.sourceFile)"
-            title="マージ元を解決できません(ビルドで失敗します)"
-            class="shrink-0"
-          >
+          <span v-if="isProblem(item.sourceFile)" title="マージ元を解決できません(ビルドで失敗します)" class="shrink-0">
             <AlertTriangle class="w-4 h-4 text-error" />
           </span>
           <span v-else-if="productScopeOf(item.sourceFile)" class="badge badge-sm badge-outline shrink-0">

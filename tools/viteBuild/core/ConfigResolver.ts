@@ -114,6 +114,7 @@ export function resolveJson(jsonFileName: string, packageDir: string, projectRoo
     jsonFileName
   )
   // マージ元は、メインが Product にあれば Product → 本家 の順に探す (本家のプリセットを取り込む商品があるため)
-  const jsonSearchRoots = jsonPathRoot === productPresetRoot ? [productPresetRoot, publicPresetRoot] : [publicPresetRoot]
+  const jsonSearchRoots =
+    jsonPathRoot === productPresetRoot ? [productPresetRoot, publicPresetRoot] : [publicPresetRoot]
   return { jsonPathRoot, jsonSearchRoots, jsonPath }
 }

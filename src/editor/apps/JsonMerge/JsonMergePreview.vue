@@ -16,9 +16,7 @@
       </span>
     </div>
 
-    <p v-if="sources.hasError.value" class="text-sm text-warning">
-      ファイル一覧を取得できないため、確認できません
-    </p>
+    <p v-if="sources.hasError.value" class="text-sm text-warning">ファイル一覧を取得できないため、確認できません</p>
     <p v-else-if="state.failure.value" class="text-sm text-error wrap-break-word">{{ state.failure.value }}</p>
     <p v-else-if="!state.preview.value" class="text-sm text-base-content/60">
       {{ state.isRunning.value || !sources.isLoaded.value ? '確認中…' : 'マージ元がありません' }}

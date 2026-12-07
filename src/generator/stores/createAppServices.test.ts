@@ -91,8 +91,9 @@ describe.each([
 
     writer.userStatsSync.apply({
       revision: 1,
-winner: null, teamScores: {},
-            isFull: true,
+      winner: null,
+      teamScores: {},
+      isFull: true,
       users: { a: { rev: 1, updatedAt: 1, score: 5, team: 'success' } },
     })
     const composed = readers((s) => s.userStatsSync.getRecord('a'))

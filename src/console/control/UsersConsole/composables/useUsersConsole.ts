@@ -1,7 +1,13 @@
 // src/console/control/UsersConsole/composables/useUsersConsole.ts
 import { ref, type Ref } from 'vue'
 import { userStatsApi } from '@/manager/services/userStatsApi'
-import type { TeamScoresType, UserListItemType, UserStatsResetTargetType, UserStatsUpdateType, WinnerType } from '@/types/api'
+import type {
+  TeamScoresType,
+  UserListItemType,
+  UserStatsResetTargetType,
+  UserStatsUpdateType,
+  WinnerType,
+} from '@/types/api'
 import type { DaisyUIColorType } from '@/types/core'
 import { applyBadgeDiff, type BadgeDiff } from '../scripts/badgeDiff'
 import { applyUserStatsReset } from '../scripts/userReset'

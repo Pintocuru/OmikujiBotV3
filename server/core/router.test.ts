@@ -35,9 +35,7 @@ vi.mock('@server/core/services/streamActivityService', () => ({ getStreamActivit
 describe('router: アクション配線の完全性', () => {
   it('API_ACTION の全アクションに router の case がある', () => {
     const source = readFileSync(new URL('./router.ts', import.meta.url), 'utf8')
-    const missing = Object.keys(API_ACTION).filter(
-      (key) => !source.includes(`case API_ACTION.${key}.action:`)
-    )
+    const missing = Object.keys(API_ACTION).filter((key) => !source.includes(`case API_ACTION.${key}.action:`))
     expect(missing).toEqual([])
   })
 })
