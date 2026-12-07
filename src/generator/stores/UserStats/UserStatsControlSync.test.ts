@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest'
 import { shallowReactive } from 'vue'
 import { UserStatsManager } from '@/common/UserStats/UserStatsManager'
 import { UserStatsControlSync } from './UserStatsControlSync'
-import type { UserStatsControlType } from '@/types/api'
+import { UserStatsLoadResponseSchema, type UserStatsControlType } from '@/types/api'
 import type { OmikenCommentType } from '@/types/OmikenComment'
 
 const comment = (userId: string, tc = 1): OmikenCommentType =>
@@ -298,7 +298,9 @@ describe('UserStatsControlSync: 優勝状態 (winner)', () => {
     const manager = new UserStatsManager()
     const sync = new UserStatsControlSync(manager)
 
-    sync.apply({ revision: 1, winner: null, isFull: true, users: {} })
+    // 古いプラグインの応答は winner を含まない。スキーマの default で null に正規化する
+    const response = UserStatsLoadResponseSchema.parse({ revision: 1, isFull: true, users: {} })
+    sync.apply(response)
     expect(sync.winner).toBeNull()
   })
 
