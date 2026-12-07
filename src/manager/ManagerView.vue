@@ -6,7 +6,7 @@
     {{ t('manager.open') }}
   </button>
 
-  <!-- ダイアログは初めて開くときに読み込む(以降は開閉アニメーションを保つため常駐させる) -->
+  <!-- ダイアログ -->
   <ManagerDialog v-if="isDialogLoaded" v-model:open="isDialogOpen" />
 </template>
 
