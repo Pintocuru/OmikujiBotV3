@@ -16,6 +16,9 @@ const projectRoot = path.resolve(__dirname)
 // tsconfig.json からエイリアスを生成
 export const alias = { ...createViteAliases(projectRoot) }
 
+const serverDataDir = path.resolve(projectRoot, 'server/data').replace(/\\/g, '/')
+const omikujiDataFile = `${serverDataDir}/omikujiData.js`
+
 export default defineConfig({
   root: projectRoot,
   plugins: [
@@ -35,7 +38,11 @@ export default defineConfig({
     watch: {
       ignored: [
         path.resolve(projectRoot, 'server/presets/**'),
-        path.resolve(projectRoot, 'server/data/**'),
+        // server/data は監視しない。ただし omikujiData.js は index.html が読むので除外しない
+        (p: string) => {
+          const f = p.replace(/\\/g, '/')
+          return f.startsWith(`${serverDataDir}/`) && f !== omikujiDataFile
+        },
       ],
     },
   },
