@@ -30,7 +30,7 @@ describe('UserStatsControlSync', () => {
     const sync = new UserStatsControlSync(manager)
     manager.recordComment(comment('a'))
 
-    sync.apply({ revision: 1, isFull: true, users: { a: control({ score: 7, team: 'success', tags: { role: 'x' } }) } })
+    sync.apply({ revision: 1, winner: null, isFull: true, users: { a: control({ score: 7, team: 'success', tags: { role: 'x' } }) } })
 
     expect(sync.getRecord('a')).toMatchObject({
       userId: 'a',
@@ -65,7 +65,7 @@ describe('UserStatsControlSync', () => {
     const manager = new UserStatsManager()
     const sync = new UserStatsControlSync(manager)
     manager.recordComment(comment('a'))
-    sync.apply({ revision: 1, isFull: true, users: { a: control({ score: 7, team: 'success' }) } })
+    sync.apply({ revision: 1, winner: null, isFull: true, users: { a: control({ score: 7, team: 'success' }) } })
 
     const entry = manager.get('a')
     expect(entry).not.toHaveProperty('score')
@@ -79,7 +79,7 @@ describe('UserStatsControlSync', () => {
     manager.recordComment(comment('a'))
 
     const badges = [{ url: 'https://example.com/badge.png', label: '優勝' }]
-    sync.apply({ revision: 1, isFull: true, users: { a: control({ title: '不滅の挑戦者', badges }) } })
+    sync.apply({ revision: 1, winner: null, isFull: true, users: { a: control({ title: '不滅の挑戦者', badges }) } })
 
     expect(sync.getRecord('a')).toMatchObject({ title: '不滅の挑戦者', badges })
   })
@@ -198,7 +198,7 @@ winner: null,
     })
     expect(sync.getRecord('a')).toMatchObject({ score: 7, title: '覇者' })
 
-    sync.apply({ revision: 2, isFull: true, users: {} })
+    sync.apply({ revision: 2, winner: null, isFull: true, users: {} })
     expect(sync.getRecord('a')).toMatchObject({ score: 0, team: null, title: '', badges: [] })
   })
 
@@ -207,7 +207,7 @@ winner: null,
     const sync = new UserStatsControlSync(manager)
     manager.recordComment(comment('a'))
     manager.recordComment(comment('b'))
-    sync.apply({ revision: 1, isFull: true, users: { a: control({ score: 5 }) } })
+    sync.apply({ revision: 1, winner: null, isFull: true, users: { a: control({ score: 5 }) } })
 
     expect(sync.getAll().map((u) => [u.userId, u.score].join(':'))).toEqual(['a:5', 'b:0'])
   })
@@ -240,7 +240,7 @@ describe('UserStatsControlSync.applyRoster', () => {
     const manager = new UserStatsManager()
     const sync = new UserStatsControlSync(manager)
 
-    sync.apply({ revision: 1, isFull: true, users: { 'seeded-1': control({ score: 50, team: 'primary' }) } })
+    sync.apply({ revision: 1, winner: null, isFull: true, users: { 'seeded-1': control({ score: 50, team: 'primary' }) } })
     expect(sync.getAll()).toHaveLength(0)
 
     sync.applyRoster([rosterUser()])
@@ -298,7 +298,7 @@ describe('UserStatsControlSync: 優勝状態 (winner)', () => {
     const manager = new UserStatsManager()
     const sync = new UserStatsControlSync(manager)
 
-    sync.apply({ revision: 1, isFull: true, users: {} })
+    sync.apply({ revision: 1, winner: null, isFull: true, users: {} })
     expect(sync.winner).toBeNull()
   })
 
