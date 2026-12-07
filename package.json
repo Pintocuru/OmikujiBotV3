@@ -3,7 +3,7 @@
   "version": "3.0.0-beta9",
   "change_counter": 3.0000002009001,
   "data_version": 3.000001,
-  "api_version": 3.000003,
+  "api_version": 3.000004,
   "description": "わんコメ向け配信BOTエンジン(Generator・Editor・Console・Plugin)",
   "scripts": {
     "dev": "tsx server/start-dev-server.ts",
