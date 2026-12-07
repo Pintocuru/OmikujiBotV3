@@ -1,6 +1,5 @@
 <!-- src/console/control/UsersConsole/UsersConsole.vue -->
 <!-- ユーザーの得点・チーム・ピン留め・優勝を操作する画面 (OBS の表示に反映される) -->
-<!-- 画面の部品: ConsoleToolbar / StatusNotice / TeamBars / UsersActions / UserTable。ここは組み立てと状態の受け渡しだけ -->
 <template>
   <div class="flex flex-col">
     <!-- ツールバー -->
@@ -18,7 +17,7 @@
       <ErrorAlert v-if="actionError">{{ t('usersConsole.errors.action', { message: actionError }) }}</ErrorAlert>
       <ErrorAlert v-if="mockError">{{ usersDevMessages.mockError(mockError) }}</ErrorAlert>
 
-      <!-- チームごとの得点 (チーム設定を読み込むまでは出さない) -->
+      <!-- チームごとの得点 -->
       <TeamBars
         v-if="teamsReady"
         :totals="teamTotals"

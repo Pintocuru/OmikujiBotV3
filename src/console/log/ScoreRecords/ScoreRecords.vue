@@ -2,16 +2,21 @@
 <!-- 保存済みの得点・チームの記録帳。タイトル・概要・得点の修正と、記録の削除ができる -->
 <template>
   <div class="flex flex-col">
+    <!-- 更新ツールバー -->
     <ConsoleToolbar
       v-model:autoRefresh="autoRefresh"
       :status="status"
       :lastLoadedAt="lastLoadedAt"
       @refresh="refresh"
     />
+
+    <!-- ステータス＆エラー -->
     <StatusNotice :status="status" :errorMessage="errorMessage" />
     <div v-if="actionError && !editDialogOpen" class="mx-auto w-full max-w-6xl px-4 pt-4">
       <ErrorAlert>{{ t('scoreRecords.errors.action', { message: actionError }) }}</ErrorAlert>
     </div>
+
+    <!-- スコア記録一覧 -->
     <ScoreRecordsBody
       v-if="status === 'loading' || status === 'online'"
       :status="status"
@@ -25,6 +30,8 @@
       @edit="openEditDialog"
       @remove="confirmRemove"
     />
+
+    <!-- ダイアログ -->
     <ScoreRecordEditDialog
       ref="editDialog"
       :saving="saving"
