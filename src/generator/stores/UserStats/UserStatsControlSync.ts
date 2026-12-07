@@ -15,6 +15,7 @@ import type {
   UserStatsControlType,
   UserStatsEntry,
   UserStatsLoadResponseType,
+  TeamScoresType,
   UserStatsRecord,
   WinnerType,
 } from '@/types/api'
@@ -47,6 +48,7 @@ const toFields = (control: UserStatsControlType | undefined): UserStatsControlFi
 export class UserStatsControlSync {
   private readonly controls: Map<string, UserStatsControlType>
   private readonly winnerStore: { current: WinnerType | null }
+  private readonly teamScoresStore: { current: TeamScoresType }
   private lastRevision: number | undefined
 
   /**
@@ -57,10 +59,12 @@ export class UserStatsControlSync {
   constructor(
     private readonly manager: UserStatsManager,
     controls: Map<string, UserStatsControlType> = new Map(),
-    winnerStore: { current: WinnerType | null } = { current: null }
+    winnerStore: { current: WinnerType | null } = { current: null },
+    teamScoresStore: { current: TeamScoresType } = { current: {} }
   ) {
     this.controls = controls
     this.winnerStore = winnerStore
+    this.teamScoresStore = teamScoresStore
     // コメントで記録が作られた (更新された) ときに、手動ユーザーの作成・削除を反映する
     manager.onUpdate((record) => this.applyTo(record.userId))
   }
@@ -73,6 +77,11 @@ export class UserStatsControlSync {
   /** 現在の優勝状態 (優勝がなければ null。リアクティブな保存先を渡していれば、画面が追従する) */
   get winner(): WinnerType | null {
     return this.winnerStore.current
+  }
+
+  /** チーム自体の得点 (チームの合計は、メンバーの合計 + この値。リアクティブな保存先を渡していれば、画面が追従する) */
+  get teamScores(): TeamScoresType {
+    return this.teamScoresStore.current
   }
 
   /**
@@ -92,6 +101,7 @@ export class UserStatsControlSync {
     // 手動ユーザーの作成・削除だけを名簿に反映する (合成は読み取り時に行う)
     for (const userId of changed) this.applyTo(userId)
     this.winnerStore.current = response.winner ?? null
+    this.teamScoresStore.current = response.teamScores ?? {}
     this.lastRevision = response.revision
   }
 

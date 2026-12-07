@@ -1,5 +1,6 @@
 // src/generator/stores/UserStats/startUserStatsPolling.ts
 import { userStatsApi } from '@/manager/services/userStatsApi'
+import { ConnectionError } from '@/manager/services/baseApiClient'
 import type { UserStatsControlSync } from './UserStatsControlSync'
 import { USER_STATS_POLL_INTERVAL_MS } from '@/generator/GeneratorConstants'
 import { isHttpUnavailable } from '@/sdk/http/httpAvailability'
@@ -37,8 +38,10 @@ export function startUserStatsPolling(
         const list = await userStatsApi.loadUsers()
         sync.applyRoster(list.users)
       }
-    } catch {
-      // サーバーがない (OBS のみで使っているなど) ときは何もしない
+    } catch (error) {
+      // サーバーがない (OBS のみで使っているなど) ときは何もしない。
+      // それ以外の失敗 (応答の形式が合わない等) は、黙って捨てると得点・優勝が止まった理由が分からなくなるため記録する
+      if (!(error instanceof ConnectionError)) console.error('[UserStatsPolling] 操作結果の取り込みに失敗しました:', error)
     } finally {
       running = false
     }

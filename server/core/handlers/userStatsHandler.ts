@@ -126,7 +126,7 @@ export async function loadUserStats(since?: string): Promise<ApiResult> {
       const isFull = sinceRevision === undefined || sinceRevision < state.baseRevision || sinceRevision > state.revision
 
       const entries = [...state.users].filter(([, control]) => isFull || control.rev > sinceRevision!)
-      return ok({ revision: state.revision, isFull, users: Object.fromEntries(entries), winner: state.winner })
+      return ok({ revision: state.revision, isFull, users: Object.fromEntries(entries), winner: state.winner, teamScores: state.teamScores })
     })
   )
 }

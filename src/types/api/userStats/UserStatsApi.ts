@@ -180,6 +180,8 @@ export const UserStatsLoadResponseSchema = z.object({
   isFull: z.boolean(),
   users: z.record(z.string(), UserStatsControlSchema),
   winner: WinnerSchema.nullable().default(null),
+  // チーム自体の得点 (差分取得でも常に現在の値を返す。古い応答になくても default で読める)
+  teamScores: TeamScoresSchema.default({}),
 })
 export type UserStatsLoadResponseType = z.infer<typeof UserStatsLoadResponseSchema>
 
