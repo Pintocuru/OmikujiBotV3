@@ -204,3 +204,71 @@ describe('UserStatsControlSync', () => {
     expect(sync.getAll().map((u) => [u.userId, u.score].join(':'))).toEqual(['a:5', 'b:0'])
   })
 })
+
+describe('UserStatsControlSync.applyRoster', () => {
+  const rosterUser = (override: Record<string, unknown> = {}) =>
+    ({
+      userId: 'seeded-1',
+      userName: 'seeded',
+      profileImage: '',
+      isManual: false,
+      commentCount: 12,
+      streamCommentCount: 3,
+      giftPrice: 500,
+      lastCommentAt: 2000,
+      score: 0,
+      team: null,
+      order: null,
+      pinned: false,
+      tags: {},
+      title: '',
+      badges: [],
+      platformBadges: [],
+      platformAccessLevel: 'basic',
+      ...override,
+    }) as never
+
+  it('名簿にいないユーザーを取り込み、操作結果と合成できる', () => {
+    const manager = new UserStatsManager()
+    const sync = new UserStatsControlSync(manager)
+
+    sync.apply({ revision: 1, isFull: true, users: { 'seeded-1': control({ score: 50, team: 'primary' }) } })
+    expect(sync.getAll()).toHaveLength(0)
+
+    sync.applyRoster([rosterUser()])
+    expect(sync.getRecord('seeded-1')).toMatchObject({
+      userId: 'seeded-1',
+      tc: 12,
+      no: 3,
+      giftPrice: 500,
+      score: 50,
+      team: 'primary',
+    })
+  })
+
+  it('Generator 側の記録のほうが新しい場合は上書きしない', () => {
+    const manager = new UserStatsManager()
+    const sync = new UserStatsControlSync(manager)
+    manager.recordComment(comment('seeded-1', 20))
+
+    sync.applyRoster([rosterUser({ lastCommentAt: 500, commentCount: 3 })])
+    expect(manager.get('seeded-1')).toMatchObject({ tc: 20, lastVisit: 1000 })
+  })
+
+  it('サーバーのほうが新しい場合は取り込み、tc / giftPrice は後退させない', () => {
+    const manager = new UserStatsManager()
+    const sync = new UserStatsControlSync(manager)
+    manager.recordComment(comment('seeded-1', 20))
+
+    sync.applyRoster([rosterUser({ lastCommentAt: 3000, commentCount: 5, giftPrice: 100 })])
+    expect(manager.get('seeded-1')).toMatchObject({ tc: 20, giftPrice: 100, lastVisit: 3000 })
+  })
+
+  it('手動ユーザーは名簿取り込みでは作らない (操作結果が作る)', () => {
+    const manager = new UserStatsManager()
+    const sync = new UserStatsControlSync(manager)
+
+    sync.applyRoster([rosterUser({ userId: 'manual:1', isManual: true })])
+    expect(manager.get('manual:1')).toBeNull()
+  })
+})

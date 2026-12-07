@@ -5,7 +5,7 @@ import { USER_STATS_POLL_INTERVAL_MS } from '@/generator/GeneratorConstants'
 import { isHttpUnavailable } from '@/sdk/http/httpAvailability'
 
 // Pinia ストア経由だと private メンバーが型に合わなくなるため、必要なメンバーだけで受ける
-type UserStatsSync = Pick<UserStatsControlSync, 'revision' | 'apply' | 'restoreManualUsers'>
+type UserStatsSync = Pick<UserStatsControlSync, 'revision' | 'apply' | 'applyRoster' | 'restoreManualUsers'>
 
 /**
  * サーバーの操作結果 (load-user-stats) を、前回の revision 付きでポーリングして取り込む
@@ -13,7 +13,11 @@ type UserStatsSync = Pick<UserStatsControlSync, 'revision' | 'apply' | 'restoreM
  * - HTTP が使えない環境 (file://) では始めない(LiveConsole の操作の取り込みだけが使えない。通知は出さず、コンソールに記す)
  * - 戻り値は、ポーリングを止める関数
  */
-export function startUserStatsPolling(sync: UserStatsSync, intervalMs = USER_STATS_POLL_INTERVAL_MS): () => void {
+export function startUserStatsPolling(
+  sync: UserStatsSync,
+  intervalMs = USER_STATS_POLL_INTERVAL_MS,
+  options: { syncRoster?: boolean } = {}
+): () => void {
   if (isHttpUnavailable()) {
     console.info('[HTTP] LiveConsole の操作の取り込みは、この環境(file://)では使えません')
     return () => undefined
@@ -27,6 +31,12 @@ export function startUserStatsPolling(sync: UserStatsSync, intervalMs = USER_STA
     try {
       sync.apply(await userStatsApi.loadUserStats(sync.revision))
       sync.restoreManualUsers()
+      // 開発サーバーではコメントが Generator に届かないため、サーバー側名簿も取り込む
+      // (seed されたダミーユーザーへの操作結果を表示に反映するため)
+      if (options.syncRoster) {
+        const list = await userStatsApi.loadUsers()
+        sync.applyRoster(list.users)
+      }
     } catch {
       // サーバーがない (OBS のみで使っているなど) ときは何もしない
     } finally {

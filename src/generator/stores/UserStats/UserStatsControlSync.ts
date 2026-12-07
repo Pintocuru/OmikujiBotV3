@@ -9,8 +9,10 @@
 //   操作結果の取り込み (このクラスの shallowReactive な Map) の両方に追従する
 import { UserStatsEntrySchema } from '@/types/api'
 import type {
+  UserListItemType,
   UserStatsControlFieldsType,
   UserStatsControlType,
+  UserStatsEntry,
   UserStatsLoadResponseType,
   UserStatsRecord,
 } from '@/types/api'
@@ -91,6 +93,37 @@ export class UserStatsControlSync {
   /** 合成ビューの全件 (名簿にいるユーザー。コメントしない手動ユーザーは apply が名簿に作る) */
   getAll(): UserStatsRecord[] {
     return this.manager.getAll().map((entry) => ({ ...entry, ...toFields(this.controls.get(entry.userId)) }))
+  }
+
+  /**
+   * サーバー側名簿 (load-users) のコメント由来ユーザーを、Generator 側名簿に取り込む
+   * - 開発サーバーでは、ダミーユーザーはサーバー側名簿にだけ seed され、Generator はコメントを受け取れない。
+   *   そのままだと操作結果 (team / score) が届いても名簿にいないため合成ビューに載らず、表示されない
+   * - 手動ユーザーは操作結果 (apply) が名簿に作るため、ここでは扱わない
+   * - 既に名簿にいるユーザーは、サーバーの最終コメント時刻が新しいときだけ更新する
+   *   (Generator 自身が受け取ったコメントのほうが新しい場合は上書きしない)
+   */
+  applyRoster(users: UserListItemType[]): void {
+    for (const user of users) {
+      if (user.isManual) continue
+      const existing = this.manager.get(user.userId)
+      if (existing && user.lastCommentAt <= existing.lastVisit) continue
+
+      const entry: UserStatsEntry = UserStatsEntrySchema.parse({
+        userId: user.userId,
+        userName: user.userName,
+        profileImage: user.profileImage,
+        timestamp: user.lastCommentAt,
+        tc: Math.max(existing?.tc ?? 0, user.commentCount),
+        no: user.streamCommentCount,
+        isSyoken: user.commentCount === 1,
+        giftPrice: Math.max(existing?.giftPrice ?? 0, user.giftPrice),
+        lastVisit: user.lastCommentAt,
+        platformBadges: user.platformBadges,
+        platformAccessLevel: user.platformAccessLevel,
+      })
+      this.manager.upsert(entry)
+    }
   }
 
   /**

@@ -114,7 +114,7 @@ export function useAppInitializer() {
 
       // LiveConsole で操作した score / team / order などを取り込む (サーバーがなければ何もしない)
       stopPolling?.()
-      stopPolling = startUserStatsPolling(appStore.userStatsSync)
+      stopPolling = startUserStatsPolling(appStore.userStatsSync, undefined, { syncRoster: isDev })
 
       // 3. 受信は独立に接続 (待たない。失敗しても表示は止めず、致命的なエラーにもしない)
       startReceiving().catch((error) => {
