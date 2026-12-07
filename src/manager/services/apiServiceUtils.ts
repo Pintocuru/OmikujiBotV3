@@ -120,6 +120,7 @@ const ERROR_MESSAGES: Record<ApiActionName, string> = {
   'update-score-record': '記録の修正に失敗しました',
   'delete-score-record': '記録の削除に失敗しました',
   'update-team-scores': 'チームの得点の更新に失敗しました',
+  'declare-winner': '優勝の宣言に失敗しました',
 }
 
 /**
