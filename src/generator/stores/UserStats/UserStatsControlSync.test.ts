@@ -92,14 +92,14 @@ describe('UserStatsControlSync', () => {
 
     sync.apply({
       revision: 1,
-winner: null,
-            isFull: true,
+      winner: null,
+      isFull: true,
       users: { a: control({ rev: 1, updatedAt: 1, badges: [{ url: 'u1', label: 'l1' }] }) },
     })
     sync.apply({
       revision: 2,
-winner: null,
-            isFull: false,
+      winner: null,
+      isFull: false,
       users: {
         a: control({ rev: 2, updatedAt: 2, title: '栄光の覇者', badges: [{ url: 'u2', label: 'l2' }] }),
         b: control({ rev: 2, updatedAt: 2, title: '常連' }),
@@ -116,8 +116,8 @@ winner: null,
 
     sync.apply({
       revision: 1,
-winner: null,
-            isFull: true,
+      winner: null,
+      isFull: true,
       users: { 'manual:1': control({ isManual: true, userName: '手動さん', score: 3 }) },
     })
     expect(manager.get('manual:1')).toMatchObject({ userName: '手動さん' })
@@ -125,8 +125,8 @@ winner: null,
 
     sync.apply({
       revision: 2,
-winner: null,
-            isFull: true,
+      winner: null,
+      isFull: true,
       users: { 'manual:1': control({ rev: 2, updatedAt: 2, isManual: true, userName: '手動さん', isRemoved: true }) },
     })
     expect(manager.get('manual:1')).toBeNull()
@@ -141,8 +141,8 @@ winner: null,
 
     sync.apply({
       revision: 1,
-winner: null,
-            isFull: true,
+      winner: null,
+      isFull: true,
       users: {
         a: control({
           score: 12,
@@ -158,8 +158,8 @@ winner: null,
     })
     sync.apply({
       revision: 2,
-winner: null,
-            isFull: false,
+      winner: null,
+      isFull: false,
       users: {
         a: control({
           rev: 2,
@@ -192,8 +192,8 @@ winner: null,
     manager.recordComment(comment('a'))
     sync.apply({
       revision: 1,
-winner: null,
-            isFull: true,
+      winner: null,
+      isFull: true,
       users: { a: control({ score: 7, title: '覇者', badges: [{ url: 'u', label: 'l' }] }) },
     })
     expect(sync.getRecord('a')).toMatchObject({ score: 7, title: '覇者' })
