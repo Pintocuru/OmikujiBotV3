@@ -27,7 +27,7 @@
           :user="user"
           :teams="teams"
           :teamLabel="teamLabel"
-          :winnerUserId="winnerUserId"
+          :winner="winner"
           :winnerEnabled="winnerEnabled"
           @addScore="(userId, delta) => emit('addScore', userId, delta)"
           @setScore="(userId, score) => emit('setScore', userId, score)"
@@ -45,7 +45,7 @@
 <script setup lang="ts">
   import { computed } from 'vue'
   import { useI18n } from 'vue-i18n'
-  import type { UserListItemType } from '@/types/api'
+  import type { UserListItemType, WinnerType } from '@/types/api'
   import type { DaisyUIColorType } from '@/types/core'
   import type { UserSortDirection, UserSortKey } from '@/console/types'
   import UserRow from './UserRow.vue'
@@ -62,10 +62,10 @@
       sortKey: UserSortKey
       sortDirection: UserSortDirection
       totalCount: number
-      winnerUserId?: string | null
+      winner?: WinnerType | null
       winnerEnabled?: boolean
     }>(),
-    { winnerUserId: null, winnerEnabled: false }
+    { winner: null, winnerEnabled: false }
   )
 
   const query = defineModel<string>('query', { required: true })
