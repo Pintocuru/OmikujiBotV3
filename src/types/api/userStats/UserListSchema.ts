@@ -6,6 +6,7 @@ import { CommentBadgeSchema } from '@/types/core/CommentBadge'
 import { UserAccessLevelSchema } from '@/types/OmikenComment'
 import { z } from 'zod'
 import { TeamScoresSchema } from './UserStatsApi'
+import { WinnerSchema } from './WinnerSchema'
 
 /**
  * ユーザーリストの1件
@@ -41,6 +42,7 @@ export const UserListResponseSchema = z.object({
   revision: z.number(), // 操作結果のリビジョン
   users: z.array(UserListItemSchema),
   teamScores: TeamScoresSchema.default({}), // チーム自体の得点
+  winner: WinnerSchema.nullable().default(null), // 優勝状態 (古い応答に winner がなくても default で読める)
 })
 
 export type UserListResponseType = z.infer<typeof UserListResponseSchema>

@@ -8,23 +8,18 @@ import { ReactionStatsManager } from './ReactionManager/ReactionStatsManager'
 import { ExpressionEngine } from '@/engine/VariablePlaceholder/ExpressionEngine'
 import { PlaceholderVariable } from '@/engine/types/VariablePlaceholder'
 import { GameScriptManager } from '@/engine/GameScriptPlay/GameScriptManager'
+import type { WinnerType } from '@/types/api'
 
 /**
  * 配信の数値を持つ Service を作る
- *
- * 画面に出す値は、Service が Vue のリアクティブな状態として持つ (正本は Service のみ。画面側にコピーは置かない)。
- *   - streamStats / reactionStats / serviceMetaStore: クラスの中で shallowReactive を使う
- *   - userStats / userStatsSync / placeholderVariable: engine・common (サーバーも使う) は Vue に依存しないので、
- *     保存先の Map (userStats と、userStatsSync の操作結果) と ExpressionEngine (変数。Map を継承) を、ここで shallowReactive にして渡す
- * 画面側は get… を computed / watch の中で読むだけでよく、購読や更新通知は要らない。
- * 書き込みの経路 (Pinia のストア経由か、このファイルの中のインスタンスか) でも挙動は変わらない。
- *
- * 新しい Service を足すときも、画面に出す値は同じようにリアクティブな状態にすること。
  */
 export function createAppServices() {
   const userStats = new UserStatsManager(shallowReactive(new Map()))
-  // 操作結果の取り込みと、コメント統計との合成 (UserStatsControlSync.getRecord / getAll)
-  const userStatsSync = new UserStatsControlSync(userStats, shallowReactive(new Map()))
+  const userStatsSync = new UserStatsControlSync(
+    userStats,
+    shallowReactive(new Map()),
+    shallowReactive({ current: null as WinnerType | null })
+  )
   const scriptManager = new GameScriptManager()
   const serviceMetaStore = ServiceMetaStore.getInstance()
   const streamStats = new StreamStatsManager()

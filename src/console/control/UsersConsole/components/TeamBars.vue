@@ -15,7 +15,13 @@
     </div>
     <p v-if="totals.length === 0" class="py-2 text-sm opacity-60">{{ t('usersConsole.table.teamNone') }}</p>
     <ul v-else class="flex flex-col gap-2">
-      <li v-for="total in totals" :key="total.team" class="flex flex-wrap items-center gap-2 text-sm">
+      <!-- 優勝チームの行は、軽く強調する (押された優勝ボタンと合わせて、どの行か分かるように) -->
+      <li
+        v-for="total in totals"
+        :key="total.team"
+        class="flex flex-wrap items-center gap-2 rounded-box text-sm"
+        :class="isWinner(total.team) ? 'ring-1 ring-warning bg-warning/10' : ''"
+      >
         <button
           type="button"
           class="w-24 shrink-0 truncate text-left font-semibold hover:underline"
@@ -57,6 +63,19 @@
             {{ delta > 0 ? '+' : '' }}{{ delta }}
           </button>
         </div>
+        <!-- 優勝ボタン: 常に有効。同じチームをもう一度押すと解除 (トグル) -->
+        <button
+          v-if="winnerEnabled"
+          type="button"
+          class="btn btn-xs"
+          :class="isWinner(total.team) ? 'btn-warning' : 'btn-ghost'"
+          :aria-pressed="isWinner(total.team)"
+          :aria-label="winnerButtonLabel(total.team)"
+          :title="winnerButtonLabel(total.team)"
+          @click="emit('declareWinner', total.team)"
+        >
+          <Trophy class="h-3.5 w-3.5" />
+        </button>
       </li>
     </ul>
   </section>
@@ -64,24 +83,35 @@
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
   import { computed } from 'vue'
-  import { Flag, Pencil } from '@lucide/vue'
+  import { Flag, Pencil, Trophy } from '@lucide/vue'
   import { formatNumber } from '@/console/common/scripts/formatters'
   import type { TeamFilter, TeamTotal } from '@/console/types'
   import type { DaisyUIColorType } from '@/types/core'
-  import { TEAM_STYLE } from '../scripts/usersConsole'
+  import type { WinnerType } from '@/types/api'
+  import { TEAM_STYLE, isWinnerTeam } from '../scripts/usersConsole'
   const { t } = useI18n()
 
-  const props = defineProps<{
-    totals: TeamTotal[]
-    teamLabel: (team: DaisyUIColorType) => string
-    teamFilter: TeamFilter
-  }>()
+  const props = withDefaults(
+    defineProps<{
+      totals: TeamTotal[]
+      teamLabel: (team: DaisyUIColorType) => string
+      teamFilter: TeamFilter
+      winner?: WinnerType | null
+      winnerEnabled?: boolean
+    }>(),
+    { winner: null, winnerEnabled: false }
+  )
   const emit = defineEmits<{
     filterTeam: [team: TeamFilter]
     editTeamSettings: []
     addTeamScore: [team: DaisyUIColorType, delta: number]
+    declareWinner: [team: DaisyUIColorType]
   }>()
   const deltas = [-10, -1, 1, 10] as const
   const maxScore = computed(() => Math.max(...props.totals.map((total) => Math.max(total.totalScore, 0)), 1))
   const barWidth = (score: number) => `${Math.max((Math.max(score, 0) / maxScore.value) * 100, 2)}%`
+
+  const isWinner = (team: DaisyUIColorType) => isWinnerTeam(props.winner, team)
+  const winnerButtonLabel = (team: DaisyUIColorType) =>
+    isWinner(team) ? t('usersConsole.winner.undeclareTeam') : t('usersConsole.winner.declareTeam')
 </script>

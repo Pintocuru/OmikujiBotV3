@@ -7,6 +7,7 @@
 // - 手動で追加したユーザー (isManual) は、コメントしなくても、操作結果から名簿に作る
 // - 画面から getRecord / getAll を computed で読めば、コメントの記録 (Manager の shallowReactive な Map) と
 //   操作結果の取り込み (このクラスの shallowReactive な Map) の両方に追従する
+// - 優勝状態 (winner) は合成ビューには混ぜず、このクラスが単独で持つ (保存先を shallowReactive にすると、画面が追従する)
 import { UserStatsEntrySchema } from '@/types/api'
 import type {
   UserListItemType,
@@ -15,6 +16,7 @@ import type {
   UserStatsEntry,
   UserStatsLoadResponseType,
   UserStatsRecord,
+  WinnerType,
 } from '@/types/api'
 import type { UserStatsManager } from '@/common/UserStats/UserStatsManager'
 
@@ -44,6 +46,7 @@ const toFields = (control: UserStatsControlType | undefined): UserStatsControlFi
 
 export class UserStatsControlSync {
   private readonly controls: Map<string, UserStatsControlType>
+  private readonly winnerStore: { current: WinnerType | null }
   private lastRevision: number | undefined
 
   /**
@@ -53,9 +56,11 @@ export class UserStatsControlSync {
    */
   constructor(
     private readonly manager: UserStatsManager,
-    controls: Map<string, UserStatsControlType> = new Map()
+    controls: Map<string, UserStatsControlType> = new Map(),
+    winnerStore: { current: WinnerType | null } = { current: null }
   ) {
     this.controls = controls
+    this.winnerStore = winnerStore
     // コメントで記録が作られた (更新された) ときに、手動ユーザーの作成・削除を反映する
     manager.onUpdate((record) => this.applyTo(record.userId))
   }
@@ -65,9 +70,15 @@ export class UserStatsControlSync {
     return this.lastRevision
   }
 
+  /** 現在の優勝状態 (優勝がなければ null。リアクティブな保存先を渡していれば、画面が追従する) */
+  get winner(): WinnerType | null {
+    return this.winnerStore.current
+  }
+
   /**
    * load-user-stats の結果を取り込む
    * isFull のときは、保持している操作結果をこの内容で置き換える (含まれないユーザーは、操作結果なしに戻る)
+   * 優勝状態 (winner) は、差分取得でも常に応答の値で置き換える
    */
   apply(response: UserStatsLoadResponseType): void {
     const changed = new Set(Object.keys(response.users))
@@ -80,6 +91,7 @@ export class UserStatsControlSync {
 
     // 手動ユーザーの作成・削除だけを名簿に反映する (合成は読み取り時に行う)
     for (const userId of changed) this.applyTo(userId)
+    this.winnerStore.current = response.winner ?? null
     this.lastRevision = response.revision
   }
 

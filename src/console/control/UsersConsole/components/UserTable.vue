@@ -27,10 +27,13 @@
           :user="user"
           :teams="teams"
           :teamLabel="teamLabel"
+          :winnerUserId="winnerUserId"
+          :winnerEnabled="winnerEnabled"
           @addScore="(userId, delta) => emit('addScore', userId, delta)"
           @setScore="(userId, score) => emit('setScore', userId, score)"
           @setTeam="(userId, team) => emit('setTeam', userId, team)"
           @setPinned="(userId, pinned) => emit('setPinned', userId, pinned)"
+          @declareUserWinner="(userId) => emit('declareUserWinner', userId)"
           @remove="(userId) => emit('remove', userId)"
           @edit="(userId) => emit('edit', userId)"
         />
@@ -51,14 +54,19 @@
 
   const { t } = useI18n()
 
-  const props = defineProps<{
-    users: UserListItemType[]
-    teams: readonly DaisyUIColorType[]
-    teamLabel: (team: DaisyUIColorType) => string
-    sortKey: UserSortKey
-    sortDirection: UserSortDirection
-    totalCount: number
-  }>()
+  const props = withDefaults(
+    defineProps<{
+      users: UserListItemType[]
+      teams: readonly DaisyUIColorType[]
+      teamLabel: (team: DaisyUIColorType) => string
+      sortKey: UserSortKey
+      sortDirection: UserSortDirection
+      totalCount: number
+      winnerUserId?: string | null
+      winnerEnabled?: boolean
+    }>(),
+    { winnerUserId: null, winnerEnabled: false }
+  )
 
   const query = defineModel<string>('query', { required: true })
 
@@ -68,6 +76,7 @@
     setScore: [userId: string, score: number]
     setTeam: [userId: string, team: DaisyUIColorType | null]
     setPinned: [userId: string, pinned: boolean]
+    declareUserWinner: [userId: string]
     remove: [userId: string]
     edit: [userId: string]
   }>()

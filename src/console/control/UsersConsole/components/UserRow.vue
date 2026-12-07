@@ -1,6 +1,6 @@
 <!-- src/console/control/UsersConsole/components/UserRow.vue -->
 <template>
-  <tr class="hover:bg-base-200">
+  <tr class="hover:bg-base-200" :class="isWinner ? 'bg-warning/10' : ''">
     <td>
       <div
         class="tooltip tooltip-right"
@@ -63,6 +63,19 @@
           @click="emit('edit', user.userId)"
         >
           <Pencil class="h-3 w-3" />
+        </button>
+
+        <!-- 優勝ボタン: 常に有効。同じユーザーをもう一度押すと解除 (トグル) -->
+        <button
+          v-if="winnerEnabled"
+          class="btn btn-ghost btn-xs btn-square"
+          :class="isWinner ? 'text-warning' : 'opacity-30'"
+          :aria-pressed="isWinner"
+          :aria-label="winnerButtonLabel"
+          :title="winnerButtonLabel"
+          @click="emit('declareUserWinner', user.userId)"
+        >
+          <Trophy class="h-3 w-3" />
         </button>
 
         <!-- tc / ギフト -->
@@ -142,23 +155,30 @@
   import { dialog } from '@/common/Dialog/dialogState'
   import { formatNumber } from '@/console/common/scripts/formatters'
   import UserIcon from '@/console/common/components/UserIcon.vue'
-  import { parseScoreInput, TEAM_STYLE } from '../scripts/usersConsole'
+  import { computed } from 'vue'
+  import { isWinnerUser, parseScoreInput, TEAM_STYLE } from '../scripts/usersConsole'
   import { userTagEntries } from '../scripts/userTags'
-  import { Hand, Pencil, X } from '@lucide/vue'
+  import { Hand, Pencil, Trophy, X } from '@lucide/vue'
 
   const { t } = useI18n()
 
-  const props = defineProps<{
+  const props = withDefaults(
+    defineProps<{
     user: UserListItemType
     teams: readonly DaisyUIColorType[]
     teamLabel: (team: DaisyUIColorType) => string
-  }>()
+    winnerUserId?: string | null
+    winnerEnabled?: boolean
+    }>(),
+    { winnerUserId: null, winnerEnabled: false }
+  )
 
   const emit = defineEmits<{
     addScore: [userId: string, delta: number]
     setScore: [userId: string, score: number]
     setTeam: [userId: string, team: DaisyUIColorType | null]
     setPinned: [userId: string, pinned: boolean]
+    declareUserWinner: [userId: string]
     remove: [userId: string]
     edit: [userId: string]
   }>()
@@ -182,6 +202,11 @@
 
   const teamsOf = (user: UserListItemType): readonly DaisyUIColorType[] =>
     user.team !== null && !props.teams.includes(user.team) ? [...props.teams, user.team] : props.teams
+
+  const isWinner = computed(() => isWinnerUser(props.winnerUserId, props.user.userId))
+  const winnerButtonLabel = computed(() =>
+    isWinner.value ? t('usersConsole.winner.undeclareUser') : t('usersConsole.winner.declareUser')
+  )
 
   const onScore = (event: Event) => {
     const input = event.target as HTMLInputElement

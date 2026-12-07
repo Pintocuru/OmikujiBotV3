@@ -7,6 +7,7 @@ import { daisyUIColor } from '@/types/core'
 import { CommentBadgeSchema } from '@/types/core/CommentBadge'
 import { z } from 'zod'
 import { UserStatsControlFieldsType, UserStatsRecord, UserStatsRecordSchema } from './UserStatsRecordSchema'
+import { WinnerSchema } from './WinnerSchema'
 
 /**
  * 更新用 (set) で置き換えられるフィールド
@@ -172,11 +173,13 @@ export type UserStatsControlType = z.infer<typeof UserStatsControlSchema>
  * - since 以降に変更されたユーザーだけを返す
  * - isFull が true のときは全件。受け取り側は保持している操作結果を、この内容で置き換える
  *   (since 未指定 / リセット後 / サーバ側のリビジョンより先の値を持っているとき)
+ * - winner: 現在の優勝状態 (差分取得でも常に現在の値を返す。古い応答に winner がなくても default で読める)
  */
 export const UserStatsLoadResponseSchema = z.object({
   revision: z.number(),
   isFull: z.boolean(),
   users: z.record(z.string(), UserStatsControlSchema),
+  winner: WinnerSchema.nullable().default(null),
 })
 export type UserStatsLoadResponseType = z.infer<typeof UserStatsLoadResponseSchema>
 

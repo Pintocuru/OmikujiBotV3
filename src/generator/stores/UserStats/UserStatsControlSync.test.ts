@@ -2,6 +2,7 @@
 // 合成ビュー (UserStatsRecord) が、コメント由来の名簿 (UserStatsManager) と操作結果 (load-user-stats) から
 // 作られることの確認。Manager のレコードには操作結果のフィールドがないことも検査する。
 import { describe, expect, it } from 'vitest'
+import { shallowReactive } from 'vue'
 import { UserStatsManager } from '@/common/UserStats/UserStatsManager'
 import { UserStatsControlSync } from './UserStatsControlSync'
 import type { UserStatsControlType } from '@/types/api'
@@ -270,5 +271,49 @@ describe('UserStatsControlSync.applyRoster', () => {
 
     sync.applyRoster([rosterUser({ userId: 'manual:1', isManual: true })])
     expect(manager.get('manual:1')).toBeNull()
+  })
+})
+
+describe('UserStatsControlSync: 優勝状態 (winner)', () => {
+  const winnerValue = { team: 'success' as const, userId: 'a', declaredAt: 1000 }
+
+  it('既定では優勝はなく (null)、apply で取り込まれる', () => {
+    const manager = new UserStatsManager()
+    const sync = new UserStatsControlSync(manager)
+
+    expect(sync.winner).toBeNull()
+
+    sync.apply({ revision: 1, isFull: true, users: { a: control() }, winner: winnerValue })
+    expect(sync.winner).toEqual(winnerValue)
+  })
+
+  it('応答に winner がない (古いプラグイン) ときは、優勝は null のまま', () => {
+    const manager = new UserStatsManager()
+    const sync = new UserStatsControlSync(manager)
+
+    sync.apply({ revision: 1, isFull: true, users: {} })
+    expect(sync.winner).toBeNull()
+  })
+
+  it('shallowReactive な保存先を渡すと、apply の取り込みで画面が追従する', () => {
+    const manager = new UserStatsManager()
+    const store = shallowReactive<{ current: typeof winnerValue | null }>({ current: null })
+    const sync = new UserStatsControlSync(manager, new Map(), store)
+
+    expect(sync.winner).toBeNull()
+
+    sync.apply({ revision: 2, isFull: true, users: {}, winner: winnerValue })
+    expect(store.current).toEqual(winnerValue)
+    expect(sync.winner).toEqual(winnerValue)
+  })
+
+  it('優勝状態は合成ビュー (getRecord) には混ざらない', () => {
+    const manager = new UserStatsManager()
+    const sync = new UserStatsControlSync(manager)
+    manager.recordComment(comment('a'))
+
+    sync.apply({ revision: 1, isFull: true, users: { a: control() }, winner: winnerValue })
+
+    expect(sync.getRecord('a')).not.toHaveProperty('winner')
   })
 })
