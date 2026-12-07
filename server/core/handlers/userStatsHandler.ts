@@ -209,7 +209,7 @@ export async function declareWinner(body: unknown): Promise<ApiResult> {
   const { team, userId } = parsed.data
 
   return withLock(LOCK_KEY, () =>
-    guard('Declare winner', 'Failed to declare winner', async () => {
+    guard<unknown>('Declare winner', 'Failed to declare winner', async () => {
       const state = await getState()
 
       // 個人優勝は、コメント由来の名簿または操作結果にいるユーザーだけにできる
