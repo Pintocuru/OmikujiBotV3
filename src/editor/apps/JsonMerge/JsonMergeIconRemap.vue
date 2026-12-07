@@ -7,9 +7,7 @@
     layout="vertical"
   >
     <div class="space-y-2">
-      <div v-if="iconRemaps.length === 0" class="text-sm text-base-content/60">
-        置き換えなし
-      </div>
+      <div v-if="iconRemaps.length === 0" class="text-sm text-base-content/60">置き換えなし</div>
 
       <div v-for="(remap, index) in iconRemaps" :key="index" class="space-y-1">
         <div class="flex items-center gap-2">
@@ -46,9 +44,7 @@
           </span>
         </div>
         <!-- ビルドは「元」「新」が両方あるものだけ適用する -->
-        <p v-if="!remap.fromKey || !remap.toKey" class="text-xs text-warning">
-          元と新の両方を選ぶと有効になります
-        </p>
+        <p v-if="!remap.fromKey || !remap.toKey" class="text-xs text-warning">元と新の両方を選ぶと有効になります</p>
       </div>
 
       <button type="button" class="btn btn-sm btn-secondary gap-2" @click="addRemap">
