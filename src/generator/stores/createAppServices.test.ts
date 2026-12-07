@@ -91,7 +91,7 @@ describe.each([
 
     writer.userStatsSync.apply({
       revision: 1,
-winner: null,
+winner: null, teamScores: {},
             isFull: true,
       users: { a: { rev: 1, updatedAt: 1, score: 5, team: 'success' } },
     })
@@ -100,7 +100,7 @@ winner: null,
     // 名簿 (Manager) のレコードには、操作結果のフィールドがない
     expect(writer.userStats.get('a')).not.toHaveProperty('score')
 
-    writer.userStatsSync.apply({ revision: 2, winner: null, isFull: true, users: {} })
+    writer.userStatsSync.apply({ revision: 2, winner: null, teamScores: {}, isFull: true, users: {} })
     expect(readers((s) => s.userStatsSync.getRecord('a'))()).toMatchObject({ score: 0, team: null })
   })
 

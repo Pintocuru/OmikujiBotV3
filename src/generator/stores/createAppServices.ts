@@ -8,7 +8,7 @@ import { ReactionStatsManager } from './ReactionManager/ReactionStatsManager'
 import { ExpressionEngine } from '@/engine/VariablePlaceholder/ExpressionEngine'
 import { PlaceholderVariable } from '@/engine/types/VariablePlaceholder'
 import { GameScriptManager } from '@/engine/GameScriptPlay/GameScriptManager'
-import type { WinnerType } from '@/types/api'
+import type { TeamScoresType, WinnerType } from '@/types/api'
 
 /**
  * 配信の数値を持つ Service を作る
@@ -18,7 +18,8 @@ export function createAppServices() {
   const userStatsSync = new UserStatsControlSync(
     userStats,
     shallowReactive(new Map()),
-    shallowReactive({ current: null as WinnerType | null })
+    shallowReactive({ current: null as WinnerType | null }),
+    shallowReactive({ current: {} as TeamScoresType })
   )
   const scriptManager = new GameScriptManager()
   const serviceMetaStore = ServiceMetaStore.getInstance()

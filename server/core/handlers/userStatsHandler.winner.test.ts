@@ -138,6 +138,14 @@ describe('userStatsHandler: 優勝宣言 (declare-winner)', () => {
     expect(loadedUsers.data.winner).toMatchObject({ team: 'success', userId: 'c1' })
   })
 
+  it('load-user-stats はチーム自体の得点 (teamScores) を含む', async () => {
+    await handler.updateTeamScores({ updates: [{ team: 'success', addScore: 30 }] })
+
+    const loaded = await handler.loadUserStats()
+    expect(loaded.code).toBe(HTTP.OK)
+    expect(loaded.data.teamScores).toEqual({ success: 30 })
+  })
+
   it('優勝のないときの応答の winner は null', async () => {
     const loaded = await handler.loadUserStats()
     expect(loaded.data.winner).toBeNull()
