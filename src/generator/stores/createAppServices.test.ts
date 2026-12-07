@@ -100,7 +100,7 @@ winner: null,
     // 名簿 (Manager) のレコードには、操作結果のフィールドがない
     expect(writer.userStats.get('a')).not.toHaveProperty('score')
 
-    writer.userStatsSync.apply({ revision: 2, isFull: true, users: {} })
+    writer.userStatsSync.apply({ revision: 2, winner: null, isFull: true, users: {} })
     expect(readers((s) => s.userStatsSync.getRecord('a'))()).toMatchObject({ score: 0, team: null })
   })
 
