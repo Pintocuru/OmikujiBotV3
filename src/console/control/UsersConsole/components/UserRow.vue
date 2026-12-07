@@ -149,7 +149,7 @@
 
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
-  import type { UserListItemType } from '@/types/api'
+  import type { UserListItemType, WinnerType } from '@/types/api'
   import type { DaisyUIColorType } from '@/types/core'
   import type { UserAccessLevelType } from '@/types/OmikenComment'
   import { dialog } from '@/common/Dialog/dialogState'
@@ -167,10 +167,10 @@
     user: UserListItemType
     teams: readonly DaisyUIColorType[]
     teamLabel: (team: DaisyUIColorType) => string
-    winnerUserId?: string | null
+    winner?: WinnerType | null
     winnerEnabled?: boolean
     }>(),
-    { winnerUserId: null, winnerEnabled: false }
+    { winner: null, winnerEnabled: false }
   )
 
   const emit = defineEmits<{
@@ -203,7 +203,7 @@
   const teamsOf = (user: UserListItemType): readonly DaisyUIColorType[] =>
     user.team !== null && !props.teams.includes(user.team) ? [...props.teams, user.team] : props.teams
 
-  const isWinner = computed(() => isWinnerUser(props.winnerUserId, props.user.userId))
+  const isWinner = computed(() => isWinnerUser(props.winner ?? null, props.user.userId))
   const winnerButtonLabel = computed(() =>
     isWinner.value ? t('usersConsole.winner.undeclareUser') : t('usersConsole.winner.declareUser')
   )
