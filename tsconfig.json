@@ -16,7 +16,7 @@
     "jsx": "preserve",
     "paths": {
       "@/*": ["./src/*"],
-      "@product/*": ["./products/src/*"],
+      "@product/*": ["./products/src/*", "./src/productStub/*"],
       "@assets/*": ["./assets/*"],
       "@packages/*": ["./packages/*"],
       "@server/*": ["./server/*"],
