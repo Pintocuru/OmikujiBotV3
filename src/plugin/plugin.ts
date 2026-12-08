@@ -35,14 +35,15 @@ const plugin: OnePlugin = {
     }
   },
 
-  async filterComment(comment, _service, _userData) {
-    const omiken = processOmikenComment(comment)
+  async filterComment(comment, _service, userData) {
+    // filterComment 時点では回数の meta が付いていないため、総合数は userData.tc + 1 で補う
+    const omiken = processOmikenComment(comment, userData)
     if (!omiken) return comment
 
     // デバッグ
     console.info('[filterComment] comment:', comment)
     console.info('[filterComment] _service:', _service)
-    console.info('[filterComment] _userData:', _userData)
+    console.info('[filterComment] userData:', userData)
 
     // コメントしたユーザーを、サーバーのユーザーリスト (LiveConsole 用) に記録する
     recordUserComment(omiken)

@@ -11,12 +11,17 @@ type StatsEventListener = (record: UserStatsEntry) => void
 /** 最新コメント本文として保持する最大文字数 (表示は1行に省略するため、全文は持たない) */
 export const LAST_COMMENT_MAX_LENGTH = 500
 
+/** 記録済みコメントの ID を覚えておく件数の上限 */
+const SEEN_COMMENT_ID_MAX = 1000
+
 /**
  * 配信全体のユーザー名簿を管理するクラス
  * コメント受信のたびに更新され、コメント由来の値とプラットフォーム情報を保持する
  */
 export class UserStatsManager {
   private readonly listeners = new Set<StatsEventListener>()
+  /** 記録済みコメントの ID (再送で二重に数えないため。直近分だけ覚える) */
+  private readonly seenCommentIds = new Set<string>()
 
   /**
    * @param stats 記録の保存先。既定は普通の Map (サーバー側はこれ。Vue に依存しない)。
@@ -25,15 +30,27 @@ export class UserStatsManager {
    */
   constructor(private readonly stats: Map<string, UserStatsEntry> = new Map()) {}
 
+  /** このコメントを記録済みか (サーバー側で活動記録も合わせて止める判定に使う) */
+  hasRecordedComment(commentId: string): boolean {
+    return this.seenCommentIds.has(commentId)
+  }
+
   // コメントを受け取った時に呼び出す
   recordComment(omiken: OmikenCommentType): UserStatsEntry {
     const { userId, userName, profileImage, timestamp, accessLevel, platformBadges } = omiken
-    const { tc, no } = omiken.meta
     const giftPrice = omiken.giftPrice ?? 0
     // 最新コメント本文は表示用に保持する。長すぎる本文でメモリを圧迫しないよう、先頭で切る
     const lastComment = (omiken.comment ?? '').slice(0, LAST_COMMENT_MAX_LENGTH)
 
     const existing = this.stats.get(userId)
+
+    // 再送されたコメントは数え直さない (ギフト金額の二重計上も防ぐ)
+    if (existing && this.seenCommentIds.has(omiken.id)) return existing
+    this.rememberCommentId(omiken.id)
+
+    // meta の回数が欠ける経路では、観測した分だけ自前で数える (0 で上書きしない)
+    const tc = omiken.meta.tc > 0 ? omiken.meta.tc : (existing?.tc ?? 0) + 1
+    const no = omiken.meta.no > 0 ? omiken.meta.no : (existing?.no ?? 0) + 1
 
     const record: UserStatsEntry = existing
       ? {
@@ -49,25 +66,43 @@ export class UserStatsManager {
           platformBadges,
           platformAccessLevel: accessLevel,
         }
-      : {
-          userId,
-          userName,
-          profileImage,
-          timestamp,
-          tc,
-          no,
-          isSyoken: tc === 1,
-          giftPrice,
-          lastVisit: timestamp,
-          lastComment,
-          platformBadges,
-          platformAccessLevel: accessLevel,
-        }
+      : this.createRecord(omiken, { tc, no, giftPrice, lastComment })
 
     this.stats.set(userId, record)
     this.notifyListeners(record)
 
     return record
+  }
+
+  /** 名簿に無いユーザーの記録を作る。初見は、回数の出所が meta / userData のときだけ立てる (自前カウントの 1 は観測初回でしかないため) */
+  private createRecord(
+    omiken: OmikenCommentType,
+    counts: { tc: number; no: number; giftPrice: number; lastComment: string }
+  ): UserStatsEntry {
+    const { userId, userName, profileImage, timestamp, accessLevel, platformBadges } = omiken
+    return {
+      userId,
+      userName,
+      profileImage,
+      timestamp,
+      tc: counts.tc,
+      no: counts.no,
+      isSyoken: omiken.meta.tc === 1,
+      giftPrice: counts.giftPrice,
+      lastVisit: timestamp,
+      lastComment: counts.lastComment,
+      platformBadges,
+      platformAccessLevel: accessLevel,
+    }
+  }
+
+  private rememberCommentId(commentId: string): void {
+    this.seenCommentIds.add(commentId)
+    while (this.seenCommentIds.size > SEEN_COMMENT_ID_MAX) {
+      const oldest = this.seenCommentIds.values().next().value
+      if (oldest === undefined) break
+      this.seenCommentIds.delete(oldest)
+    }
   }
 
   // 記録をそのまま登録する (開発用のダミーユーザーなど。通常はコメントから recordComment で作る)
@@ -107,6 +142,7 @@ export class UserStatsManager {
   // セッションリセット
   reset(): void {
     this.stats.clear()
+    this.seenCommentIds.clear()
   }
 
   // コメントで記録が作られた・更新されたときのリスナーを登録（解除用関数を返す。UserStatsControlSync が使う）
