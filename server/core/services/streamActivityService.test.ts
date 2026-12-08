@@ -8,7 +8,7 @@ import {
   type StreamActivity,
   type StreamActivityFile,
   type StreamActivityStore,
-} from './streamActivityService'
+} from './streamActivityTracker'
 
 /** メモリ上の保存先 (枠 ID → 活動マップ) */
 class MemoryStore implements StreamActivityStore {
