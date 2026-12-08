@@ -1,7 +1,7 @@
 // server/core/utils/userList.ts
 // ユーザーリスト (load-users) を作る純粋関数
 import type { UserListItemType, UserStatsControlType, UserStatsEntry } from '@/types/api'
-import type { StreamActivity } from '@server/core/services/streamActivityService'
+import type { StreamActivity } from '@server/core/services/streamActivityTracker'
 
 /**
  * コメント由来のユーザー + 手動ユーザー に、操作結果 (score / team / tags / title / badges) を合わせる
