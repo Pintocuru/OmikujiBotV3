@@ -14,6 +14,7 @@ const record = (userId: string, tc: number): UserStatsEntry =>
     isSyoken: false,
     giftPrice: 0,
     lastVisit: 1,
+    lastComment: 'こんにちは',
     platformBadges: [{ url: 'https://example.com/member.png', label: 'メンバー' }],
     platformAccessLevel: 'member',
   }) as UserStatsEntry
@@ -78,6 +79,15 @@ describe('buildUserList', () => {
       streamCommentCount: 0,
       giftPrice: 0,
     })
+  })
+
+  it('最新コメント本文を名簿から合わせ、手動ユーザーは空文字にする', () => {
+    const controls = new Map<string, UserStatsControlType>([
+      ['manual:1', { rev: 1, updatedAt: 1, isManual: true, userName: '手動さん' }],
+    ])
+    const list = buildUserList([record('u1', 5)], controls, new Map())
+    expect(list.find((u) => u.userId === 'u1')).toMatchObject({ lastComment: 'こんにちは' })
+    expect(list.find((u) => u.userId === 'manual:1')).toMatchObject({ lastComment: '' })
   })
 
   it('手動ユーザーは、活動マップに同じ userId があっても 0 のまま (コメント由来のユーザーだけが対象)', () => {

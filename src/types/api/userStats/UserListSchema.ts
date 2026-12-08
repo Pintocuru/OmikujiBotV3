@@ -23,6 +23,7 @@ export const UserListItemSchema = z.object({
   streamCommentCount: z.number().default(0), // この配信 (枠) でのコメント数。手動ユーザーは 0
   giftPrice: z.number().default(0), // この配信 (枠) でのギフト金額の累計 (円に概算)。手動ユーザーは 0
   lastCommentAt: z.number().default(0), // 最後のコメントの時刻 (ms)。コメントしていなければ 0
+  lastComment: z.string().default(''), // 最後のコメント本文。コメントしていなければ空文字
   score: z.number().default(0),
   team: z.enum(daisyUIColor).nullable().default(null),
   order: z.number().nullable().default(null),

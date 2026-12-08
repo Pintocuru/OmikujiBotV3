@@ -23,6 +23,7 @@ export const UserStatsCommentStatsSchema = z.object({
   isSyoken: z.boolean().default(false), // その配信で初見かどうか
   giftPrice: z.number().default(0), // 個人ギフト金額
   lastVisit: z.number().default(() => Date.now()),
+  lastComment: z.string().default(''), // 最後のコメント本文 (LiveConsole の「最新コメント」列用。未コメントは空文字)
   platformBadges: z.array(CommentBadgeSchema).default([]), // わんコメ由来バッジ（観測値）
   platformAccessLevel: UserAccessLevelSchema, // わんコメ由来のアクセスレベル（観測値）
 })

@@ -141,6 +141,7 @@ export class UserStatsControlSync {
         isSyoken: user.commentCount === 1,
         giftPrice: Math.max(existing?.giftPrice ?? 0, user.giftPrice),
         lastVisit: user.lastCommentAt,
+        lastComment: user.lastComment,
         platformBadges: user.platformBadges,
         platformAccessLevel: user.platformAccessLevel,
       })

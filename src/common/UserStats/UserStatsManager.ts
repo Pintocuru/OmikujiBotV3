@@ -8,6 +8,9 @@ import { OmikenCommentType } from '@/types/OmikenComment'
 
 type StatsEventListener = (record: UserStatsEntry) => void
 
+/** 最新コメント本文として保持する最大文字数 (表示は1行に省略するため、全文は持たない) */
+export const LAST_COMMENT_MAX_LENGTH = 500
+
 /**
  * 配信全体のユーザー名簿を管理するクラス
  * コメント受信のたびに更新され、コメント由来の値とプラットフォーム情報を保持する
@@ -27,6 +30,8 @@ export class UserStatsManager {
     const { userId, userName, profileImage, timestamp, accessLevel, platformBadges } = omiken
     const { tc, no } = omiken.meta
     const giftPrice = omiken.giftPrice ?? 0
+    // 最新コメント本文は表示用に保持する。長すぎる本文でメモリを圧迫しないよう、先頭で切る
+    const lastComment = omiken.comment.slice(0, LAST_COMMENT_MAX_LENGTH)
 
     const existing = this.stats.get(userId)
 
@@ -40,6 +45,7 @@ export class UserStatsManager {
           profileImage,
           giftPrice: existing.giftPrice + giftPrice,
           lastVisit: timestamp,
+          lastComment,
           platformBadges,
           platformAccessLevel: accessLevel,
         }
@@ -53,6 +59,7 @@ export class UserStatsManager {
           isSyoken: tc === 1,
           giftPrice,
           lastVisit: timestamp,
+          lastComment,
           platformBadges,
           platformAccessLevel: accessLevel,
         }
