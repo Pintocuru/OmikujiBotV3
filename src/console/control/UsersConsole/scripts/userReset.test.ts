@@ -12,6 +12,7 @@ const createUser = (overrides: Partial<UserListItemType> = {}): UserListItemType
   streamCommentCount: 3,
   giftPrice: 500,
   lastCommentAt: 123456,
+  lastComment: 'こんにちは',
   score: 42,
   team: 'primary',
   order: 2,
