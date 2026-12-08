@@ -88,6 +88,7 @@ export const usersConsole = {
     gift: 'Gift amount',
     time: 'Time',
     latestComment: 'Latest comment',
+    stampOnly: '(emoji only)',
     relative: {
       justNow: 'Just now',
       minutes: '{value}m ago',
