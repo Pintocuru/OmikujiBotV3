@@ -8,8 +8,11 @@ export type ConsoleStatus = 'loading' | 'online' | 'offline' | 'error'
 export type RankingSortOrder = 'high' | 'low' | 'new'
 
 // ユーザー一覧の並べ替え
-export type UserSortKey = 'name' | 'team' | 'score'
+export type UserSortKey = 'name' | 'team' | 'score' | 'gift' | 'recent'
 export type UserSortDirection = 'asc' | 'desc'
+
+// ユーザー一覧の列 (表示・非表示の切り替え対象)
+export type UserColumnKey = 'user' | 'team' | 'score' | 'gift' | 'time' | 'latestComment'
 
 // チームでの絞り込み
 export type TeamFilter = 'all' | DaisyUIColorType

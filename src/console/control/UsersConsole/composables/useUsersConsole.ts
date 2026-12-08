@@ -109,13 +109,6 @@ export function useUsersConsole() {
       () => sendUpdates([{ userId, set: { team } }])
     )
 
-  /** ピン留めを付ける / 外す (ピン留めしたユーザーは、ユーザーリストの先頭に固定される) */
-  const setPinned = (userId: string, pinned: boolean) =>
-    mutate(
-      () => patchUser(userId, { pinned }),
-      () => sendUpdates([{ userId, set: { pinned } }])
-    )
-
   /**
    * 二つ名 (title)・アプリ付与バッジ・汎用タグを変更する。バッジは置き換えず、追加・削除の差分だけを送る
    * (編集中に Generator が付与したバッジを消さないため。title / tags は変えたときだけ送る)
@@ -233,7 +226,6 @@ export function useUsersConsole() {
     addTeamScore,
     setScore,
     setTeam,
-    setPinned,
     updateUserAwards,
     resetUserStats,
     saveScoreRecord,
