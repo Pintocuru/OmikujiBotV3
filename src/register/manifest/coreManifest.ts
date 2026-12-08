@@ -18,9 +18,9 @@ export const coreManifest = defineManifest({
   layouts: [commentBubbleLayout, gameRankingLayout, kujibikiPanelLayout],
   games: [gouseiSuikaGame, commentBotGame, userTagRegisterGame],
   componentSets: {
-    commentBubble: ['bubble', 'messageBoard'],
+    commentBubble: ['bubble'],
     gameRanking: ['standard'],
-    kujibikiPanel: ['standard', 'fortune', 'special'],
+    kujibikiPanel: ['standard', 'fortune'],
   },
 })
 

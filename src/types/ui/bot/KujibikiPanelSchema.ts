@@ -6,7 +6,6 @@ import { enterMotions } from '../../OmikujiData/assets/EnterMotionSchema'
 export const kujibikiComponentSets = {
   standard: ['omikuji', 'flower'],
   fortune: ['tarot', 'bigBang'],
-  special: ['faceCutout'],
 } as const
 
 export type KujibikiComponentSets = typeof kujibikiComponentSets

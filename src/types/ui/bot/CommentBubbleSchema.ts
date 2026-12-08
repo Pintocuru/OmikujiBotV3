@@ -16,7 +16,6 @@ export type ShownCharacter = {
 // CommentBubble のコンポーネントセット
 export const bubbleComponentSets = {
   bubble: ['standard', 'left', 'right'],
-  messageBoard: ['woodBoard', 'chalkBoard', 'rpgWindow'],
 } as const
 
 export type BubbleComponentSets = typeof bubbleComponentSets

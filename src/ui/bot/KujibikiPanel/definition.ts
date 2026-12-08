@@ -2,7 +2,6 @@
 import { defineUiRuntime } from '@/register/define/defineUi'
 import { registerStandardKujibikiComponents } from '@/ui/bot/KujibikiPanel/components/standard/register'
 import { registerFortuneKujibikiComponents } from '@/ui/bot/KujibikiPanel/components/fortune/register'
-import { registerSpecialKujibikiComponents } from '@/ui/bot/KujibikiPanel/components/special/register'
 
 export const kujibikiPanelRuntime = defineUiRuntime({
   kind: 'kujibikiPanel',
@@ -10,6 +9,5 @@ export const kujibikiPanelRuntime = defineUiRuntime({
   registerComponents: (select) => {
     registerStandardKujibikiComponents(select)
     registerFortuneKujibikiComponents(select)
-    registerSpecialKujibikiComponents(select)
   },
 })

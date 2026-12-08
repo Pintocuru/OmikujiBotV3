@@ -11,8 +11,8 @@ export const manifest = defineManifest({
   layouts: [commentBubbleLayout, gameRankingLayout, kujibikiPanelLayout],
   games: [gouseiSuikaGame, commentBotGame],
   componentSets: {
-    commentBubble: ['bubble', 'messageBoard'],
+    commentBubble: ['bubble'],
     gameRanking: ['standard'],
-    kujibikiPanel: ['standard', 'fortune', 'special'],
+    kujibikiPanel: ['standard', 'fortune'],
   },
 })
