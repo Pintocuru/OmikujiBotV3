@@ -39,7 +39,8 @@ const plugin: OnePlugin = {
     const omiken = processOmikenComment(comment)
     if (!omiken) return comment
 
-    // デバッグ用: _service, _userData の値を確認
+    // デバッグ
+    console.info('[filterComment] comment:', comment)
     console.info('[filterComment] _service:', _service)
     console.info('[filterComment] _userData:', _userData)
 
