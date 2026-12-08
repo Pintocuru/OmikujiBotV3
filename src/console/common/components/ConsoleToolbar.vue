@@ -80,12 +80,11 @@
     if (timer) clearInterval(timer)
   })
 
-  const elapsed = computed(() =>
-    primary.value ? formatElapsed(startTimeMsOf(primary.value), now.value) : ''
-  )
+  const elapsed = computed(() => (primary.value ? formatElapsed(startTimeMsOf(primary.value), now.value) : ''))
   const viewers = computed(() => (primary.value ? formatCount(primary.value.viewer) : ''))
   const likes = computed(() => (primary.value ? formatCount(primary.value.totalLikeCount) : ''))
   const streamTitle = computed(() => {
     const parts = [primary.value?.title, ...otherLiveTitles.value].filter(Boolean)
     return parts.length > 0 ? parts.join('\n') : undefined
   })
+</script>
