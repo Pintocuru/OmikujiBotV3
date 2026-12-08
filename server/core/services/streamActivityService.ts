@@ -14,9 +14,6 @@ import {
 } from '@server/core/services/streamActivityTracker'
 import { streamActivityFileStore } from '@server/core/services/streamActivityFileStore'
 
-export * from '@server/core/services/streamActivityTracker'
-export * from '@server/core/services/streamActivityFileStore'
-
 // ---------------------------------------------------------------------------
 // サーバー内で1つ持つ枠管理 (プラグイン・開発サーバー共通)
 // ---------------------------------------------------------------------------
