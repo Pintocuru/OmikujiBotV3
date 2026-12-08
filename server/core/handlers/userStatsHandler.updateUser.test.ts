@@ -59,12 +59,36 @@ describe('userStatsHandler: ユーザー情報の更新経路 (addScore / set / 
     const a = { url: 'a', label: 'A' }
     await handler.updateUserStats({ updates: [{ userId: 'u1', addBadges: [a] }] })
     const result = await handler.updateUserStats({
-      updates: [{ userId: 'u1', set: { badges: [{ url: 'x', label: 'X' }], pinned: true } as any }],
+      updates: [{ userId: 'u1', set: { badges: [{ url: 'x', label: 'X' }] } as any }],
     })
 
     expect(result.code).toBe(HTTP.OK)
     expect(state.userStats.users.u1.badges).toEqual([a])
-    expect(state.userStats.users.u1.pinned).toBe(true)
+  })
+
+  it('古いコンソールが set に pinned / order を入れても、黙って無視される', async () => {
+    const result = await handler.updateUserStats({
+      updates: [{ userId: 'u1', set: { title: '称号', pinned: true, order: 3 } as any }],
+    })
+
+    expect(result.code).toBe(HTTP.OK)
+    expect(state.userStats.users.u1.title).toBe('称号')
+    expect(state.userStats.users.u1).not.toHaveProperty('pinned')
+    expect(state.userStats.users.u1).not.toHaveProperty('order')
+  })
+
+  it('pinned / order が残った保存済みファイルも読め、それ以外の値はそのまま読める', async () => {
+    state.userStats = {
+      revision: 3,
+      baseRevision: 0,
+      users: { u1: { rev: 3, updatedAt: 1, score: 7, team: 'primary', pinned: true, order: 2, title: '覇者' } },
+    }
+    const result = await handler.loadUserStats()
+
+    expect(result.code).toBe(HTTP.OK)
+    expect(result.data.users.u1).toMatchObject({ score: 7, team: 'primary', title: '覇者' })
+    expect(result.data.users.u1).not.toHaveProperty('pinned')
+    expect(result.data.users.u1).not.toHaveProperty('order')
   })
 
   it('保存済みの score / badges は load でそのまま読める', async () => {

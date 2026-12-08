@@ -170,8 +170,6 @@ describe('UserStatsControlSync', () => {
         a: control({
           score: 12,
           team: 'success',
-          order: 2,
-          pinned: true,
           tags: { role: 'x' },
           title: '覇者',
           badges: [{ url: 'badge', label: '優勝' }],
@@ -189,8 +187,6 @@ describe('UserStatsControlSync', () => {
           rev: 2,
           updatedAt: 2,
           team: 'success',
-          order: 2,
-          pinned: true,
           tags: { role: 'x' },
           title: '覇者',
           badges: [{ url: 'badge', label: '優勝' }],
@@ -202,8 +198,6 @@ describe('UserStatsControlSync', () => {
     expect(sync.getRecord('a')).toMatchObject({
       score: 0,
       team: 'success',
-      order: 2,
-      pinned: true,
       tags: { role: 'x' },
       title: '覇者',
     })
@@ -252,8 +246,6 @@ describe('UserStatsControlSync.applyRoster', () => {
       lastComment: 'こんにちは',
       score: 0,
       team: null,
-      order: null,
-      pinned: false,
       tags: {},
       title: '',
       badges: [],

@@ -188,11 +188,6 @@ describe('sortUsers', () => {
     const tied = [namedUser('x', 'Xray', null, 0, { giftPrice: 100 }), namedUser('w', 'Whisky', null, 0, { giftPrice: 100 })]
     expect(sortUsers(tied, 'gift', 'desc').map((user) => user.userId)).toEqual(['w', 'x'])
   })
-
-  it('ピン留め・隠すの指定がなければ、サーバー側の pinned は使わない', () => {
-    const serverPinned = [namedUser('a', 'Alpha', null, 0), namedUser('z', 'Zulu', null, 0, { pinned: true })]
-    expect(sortUsers(serverPinned, 'name', 'asc').map((user) => user.userId)).toEqual(['a', 'z'])
-  })
 })
 
 describe('relativeTimeOf', () => {

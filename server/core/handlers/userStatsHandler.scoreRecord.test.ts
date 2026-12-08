@@ -78,8 +78,8 @@ const initialStats = {
       updatedAt: 1,
       score: 45,
       team: 'primary',
-      pinned: true,
-      order: 2,
+      pinned: true, // 廃止した旧フィールド (保存済みファイルに残っていても読める)
+      order: 2, // 同上
       tags: { role: '常連' },
       title: '常連さん',
       badges: [],
@@ -126,14 +126,14 @@ describe('userStatsHandler.saveScoreRecord', () => {
     expect(result.data.record.teamNames.primary).toBe('紅組')
     expect(state.savedUserStats.users.u1).toMatchObject({
       team: 'primary',
-      pinned: true,
-      order: 2,
       tags: { role: '常連' },
       title: '常連さん',
       badges: [],
       rev: 5,
     })
     expect(state.savedUserStats.users.u1).not.toHaveProperty('score')
+    expect(state.savedUserStats.users.u1).not.toHaveProperty('pinned') // 旧フィールドは保存し直しで落ちる
+    expect(state.savedUserStats.users.u1).not.toHaveProperty('order')
     expect(state.savedUserStats.users.gone).not.toHaveProperty('score')
     expect(state.savedUserStats.teamScores).toEqual({}) // チーム自体の得点もリセットされる
   })
