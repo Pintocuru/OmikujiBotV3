@@ -36,6 +36,45 @@ describe('UserStatsManager lastComment', () => {
   })
 })
 
+describe('UserStatsManager comment counts', () => {
+  const withMeta = (id: string, tc: number, no: number, giftPrice = 0) => {
+    const parsed = comment(1, 'メンバー1年目', 'member')
+    return { ...parsed, id, giftPrice, meta: { ...parsed.meta, tc, no } }
+  }
+
+  it('counts tc and no by itself when meta has no counts, without overwriting with 0', () => {
+    const manager = new UserStatsManager()
+    manager.recordComment(withMeta('c1', 0, 0))
+    const latest = manager.recordComment(withMeta('c2', 0, 0))
+
+    expect(latest.tc).toBe(2)
+    expect(latest.no).toBe(2)
+    // 回数の出所が不明な経路では、観測初回の戻りユーザーを初見と誤らない
+    expect(latest.isSyoken).toBe(false)
+  })
+
+  it('uses meta counts when present and marks the first-ever comment as syoken', () => {
+    const manager = new UserStatsManager()
+    const first = manager.recordComment(withMeta('c1', 1, 1))
+    expect(first.isSyoken).toBe(true)
+
+    const returning = new UserStatsManager()
+    const observed = returning.recordComment(withMeta('c1', 42, 1))
+    expect(observed.tc).toBe(42)
+    expect(observed.isSyoken).toBe(false)
+  })
+
+  it('does not count a resent comment twice, including gift price', () => {
+    const manager = new UserStatsManager()
+    manager.recordComment(withMeta('c1', 0, 0, 300))
+    const latest = manager.recordComment(withMeta('c1', 0, 0, 300))
+
+    expect(latest.tc).toBe(1)
+    expect(latest.giftPrice).toBe(300)
+    expect(manager.hasRecordedComment('c1')).toBe(true)
+  })
+})
+
 describe('UserStatsManager platform badges', () => {
   it('replaces platform badges and access level with the latest comment', () => {
     const manager = new UserStatsManager()

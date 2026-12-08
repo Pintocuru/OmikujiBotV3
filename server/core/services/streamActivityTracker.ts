@@ -22,8 +22,8 @@ export const STREAM_ACTIVITY_SAVE_INTERVAL_MS = 3000
 export interface StreamActivity {
   userName: string // コメントの最新の名前 (閲覧画面で表示する)
   profileImage: string // コメントの最新のアイコン (http(s) の URL のみ。なければ空)
-  tc: number // コメントの meta の最新値 (個人コメント総数)
-  no: number // コメントの meta の最新値 (この枠での個人コメント数)
+  tc: number // 個人コメント総数 (meta の絶対値、なければ観測した分だけ数えた値)
+  no: number // この枠での個人コメント数 (meta の絶対値、なければ枠内で数えた値)
   giftPrice: number // この枠でのギフト金額の累計
 }
 
@@ -86,15 +86,22 @@ function mergeOne(map: StreamActivityMap, userId: string, update: StreamActivity
   })
 }
 
-/** コメント1件を活動マップに反映する (tc / no は meta の最新値、giftPrice は加算。null は 0。保存できないアイコンは、直前のものを残す) */
+/**
+ * コメント1件を活動マップに反映する (giftPrice は加算。null は 0。保存できないアイコンは、直前のものを残す)
+ * tc / no は、meta に正の値があれば絶対値として使い、なければ前回値 +1 で数える。
+ * meta の絶対値が前回値 +1 より小さいときは前回値 +1 を使う (今回のコメントを数え漏らさないため)
+ */
 function applyComment(map: StreamActivityMap, omiken: OmikenCommentType): void {
   if (!isSafeRecordKey(omiken.userId)) return
-  mergeOne(map, omiken.userId, {
+  const previous = map.get(omiken.userId)
+  const counted = (metaValue: number, previousValue: number | undefined): number =>
+    Math.max(metaValue, (previousValue ?? 0) + 1)
+  map.set(omiken.userId, {
     userName: omiken.userName,
-    profileImage: toStorableProfileImage(omiken.profileImage),
-    tc: omiken.meta.tc,
-    no: omiken.meta.no,
-    giftPrice: omiken.giftPrice ?? 0,
+    profileImage: toStorableProfileImage(omiken.profileImage) || (previous?.profileImage ?? ''),
+    tc: counted(omiken.meta.tc, previous?.tc),
+    no: counted(omiken.meta.no, previous?.no),
+    giftPrice: (previous?.giftPrice ?? 0) + (omiken.giftPrice ?? 0),
   })
 }
 
@@ -109,7 +116,10 @@ export class StreamActivityTracker {
   /** awaiting: 最初の meta が届くまで (枠が分からない。更新は pending に積む) / ready: 枠が決まった */
   private phase: 'awaiting' | 'ready' = 'awaiting'
   private frame: Frame | null = null
-  private pending: StreamActivityMap = new Map()
+  /** 枠が決まるまでに届いたコメント (枠が決まったら、復元した活動マップの上に順に反映する) */
+  private pendingComments: OmikenCommentType[] = []
+  /** 枠が決まるまでに入れられた開発用ダミー値 */
+  private pendingSeeds: StreamActivityMap = new Map()
   private readonly services = new Map<string, ServiceState>() // サービスごとの、前回までの値
   private readonly liveServices = new Set<string>()
   private queue: Promise<void> = Promise.resolve() // meta の処理は1つずつ (復元・保存の途中で割り込まれないように)
@@ -125,7 +135,7 @@ export class StreamActivityTracker {
   /** コメントを1件記録する (userListService の recordUserComment から呼ぶ。更新はこの経路だけ) */
   recordComment(omiken: OmikenCommentType): void {
     if (this.phase === 'awaiting') {
-      applyComment(this.pending, omiken)
+      this.pendingComments.push(omiken)
       return
     }
     applyComment(this.frame!.users, omiken)
@@ -137,9 +147,22 @@ export class StreamActivityTracker {
     return this.frame?.id ?? null
   }
 
-  /** 現在の活動マップ (最初の meta が届くまでは、保留中の更新) */
+  /** 現在の活動マップ (最初の meta が届くまでは、保留中のコメントとダミー値から作る) */
   getActivity(): ReadonlyMap<string, StreamActivity> {
-    return this.phase === 'awaiting' ? this.pending : this.frame!.users
+    if (this.phase !== 'awaiting') return this.frame!.users
+    const view: StreamActivityMap = new Map(this.pendingSeeds)
+    for (const omiken of this.pendingComments) applyComment(view, omiken)
+    return view
+  }
+
+  /** 保留中のダミー値とコメントを、枠の活動マップに反映する (コメントは順に反映するので、meta の絶対値と自前カウントが混ざっても二重計上しない) */
+  private applyPending(users: StreamActivityMap): boolean {
+    const hasPending = this.pendingSeeds.size > 0 || this.pendingComments.length > 0
+    mergeInto(users, this.pendingSeeds)
+    for (const omiken of this.pendingComments) applyComment(users, omiken)
+    this.pendingSeeds = new Map()
+    this.pendingComments = []
+    return hasPending
   }
 
   /** meta を1件受け取る。処理は順番に行い、終わったら解決する (保存の失敗は記録するだけで、投げない) */
@@ -156,15 +179,14 @@ export class StreamActivityTracker {
    */
   startSingleFrame(): void {
     const frame: Frame = { id: createStreamId(this.now()), users: new Map() }
-    mergeInto(frame.users, this.pending)
-    this.pending = new Map()
+    this.applyPending(frame.users)
     this.frame = frame
     this.phase = 'ready'
   }
 
   /** 開発用のダミーユーザーの活動値を、そのまま入れる (開発サーバー専用。コメントの経路ではないので、加算ではなく置き換え。保存はしない) */
   seedActivity(users: Iterable<SeedActivity>): void {
-    const target = this.phase === 'awaiting' ? this.pending : this.frame!.users
+    const target = this.phase === 'awaiting' ? this.pendingSeeds : this.frame!.users
     for (const { userId, userName, profileImage, tc, no, giftPrice } of users) {
       if (isSafeRecordKey(userId)) {
         target.set(userId, {
@@ -272,9 +294,7 @@ export class StreamActivityTracker {
     }
 
     // ここから先は await を挟まない (復元と pending の合流のあいだに、コメントが入り込まないように)
-    const hasPending = this.pending.size > 0
-    mergeInto(frame.users, this.pending)
-    this.pending = new Map()
+    const hasPending = this.applyPending(frame.users)
     this.frame = frame
     this.phase = 'ready'
     if (hasPending) this.markDirty()

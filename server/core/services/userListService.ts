@@ -14,6 +14,7 @@ const manager = new UserStatsManager()
 /** コメントを1件記録する (プラグインの filterComment から呼ぶ) */
 export function recordUserComment(omiken: OmikenCommentType): void {
   if (omiken.userId === POST_SETTINGS.botUserId) return // OmikujiBot 自身のコメントは、ユーザーとして数えない (generator と同じ)
+  if (manager.hasRecordedComment(omiken.id)) return // 再送されたコメントは、名簿も活動も数え直さない
   manager.recordComment(omiken)
   recordStreamActivity(omiken) // 枠ごとのコメント数・ギフト金額 (名簿とは別に持つ。更新はこの経路だけ)
 }

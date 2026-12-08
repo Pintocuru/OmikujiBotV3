@@ -4,11 +4,11 @@ import type { OmikenCommentType } from '@/types/OmikenComment'
 import { createStreamId } from '@/common/StreamId'
 import {
   StreamActivityTracker,
-  toStreamMeta,
   type StreamActivity,
   type StreamActivityFile,
   type StreamActivityStore,
 } from './streamActivityTracker'
+import { toStreamMeta } from './streamActivityService'
 
 /** メモリ上の保存先 (枠 ID → 活動マップ) */
 class MemoryStore implements StreamActivityStore {
@@ -61,6 +61,36 @@ describe('StreamActivityTracker', () => {
       tracker.recordComment(comment('u1', 11, 2, null))
       tracker.recordComment(comment('u1', 12, 3, 200))
       expect(activityOf(tracker, 'u1')).toMatchObject({ tc: 12, no: 3, giftPrice: 500 })
+    })
+
+    it('meta に回数がなければ、枠内で自前カウントする', async () => {
+      await tracker.handleMeta({ serviceId: 'a', isLive: true, startTime: T1 })
+      tracker.recordComment(comment('u1', 0, 0, 100))
+      tracker.recordComment(comment('u1', 0, 0, 50))
+      expect(activityOf(tracker, 'u1')).toMatchObject({ tc: 2, no: 2, giftPrice: 150 })
+    })
+
+    it('meta の絶対値が前回値 +1 より小さいときは、今回のコメントを数える', async () => {
+      await tracker.handleMeta({ serviceId: 'a', isLive: true, startTime: T1 })
+      tracker.recordComment(comment('u1', 10, 10))
+      tracker.recordComment(comment('u1', 10, 10))
+      expect(activityOf(tracker, 'u1')).toMatchObject({ tc: 11, no: 11 })
+    })
+
+    it('復元した枠に meta なしの保留コメントが合流しても、二重計上しない', async () => {
+      store.files.set(ID1, new Map([['u1', { userName: 'u1', profileImage: '', tc: 20, no: 10, giftPrice: 0 }]]))
+      tracker.recordComment(comment('u1', 0, 0))
+      tracker.recordComment(comment('u1', 0, 0))
+      await tracker.handleMeta({ serviceId: 'a', isLive: true, startTime: T1 })
+      expect(activityOf(tracker, 'u1')).toMatchObject({ tc: 22, no: 12 })
+    })
+
+    it('復元した枠に meta の絶対値を持つ保留コメントが合流しても、二重計上しない', async () => {
+      store.files.set(ID1, new Map([['u1', { userName: 'u1', profileImage: '', tc: 20, no: 10, giftPrice: 0 }]]))
+      tracker.recordComment(comment('u1', 21, 11))
+      tracker.recordComment(comment('u1', 22, 12))
+      await tracker.handleMeta({ serviceId: 'a', isLive: true, startTime: T1 })
+      expect(activityOf(tracker, 'u1')).toMatchObject({ tc: 22, no: 12 })
     })
 
     it('__proto__ の userId は記録しない', async () => {
