@@ -185,7 +185,10 @@ describe('sortUsers', () => {
       'c',
       'h',
     ])
-    const tied = [namedUser('x', 'Xray', null, 0, { giftPrice: 100 }), namedUser('w', 'Whisky', null, 0, { giftPrice: 100 })]
+    const tied = [
+      namedUser('x', 'Xray', null, 0, { giftPrice: 100 }),
+      namedUser('w', 'Whisky', null, 0, { giftPrice: 100 }),
+    ]
     expect(sortUsers(tied, 'gift', 'desc').map((user) => user.userId)).toEqual(['w', 'x'])
   })
 })
