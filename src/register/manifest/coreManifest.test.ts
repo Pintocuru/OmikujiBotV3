@@ -42,6 +42,12 @@ describe('coreManifest(本体の全部入り)', () => {
     expect(Object.keys(getUiComponentSets('gameRanking'))).toEqual(['standard'])
   })
 
+  // messageBoard / special は Product へ移したため、本体のみでは登録されない
+  it('本体のみのセットだけが選択されている', () => {
+    expect(Object.keys(getUiComponentSets('commentBubble'))).toEqual(['bubble'])
+    expect(Object.keys(getUiComponentSets('kujibikiPanel'))).toEqual(['standard', 'fortune'])
+  })
+
   it('ゲームスクリプトとコンソール画面が登録されている', () => {
     expect(getRegisteredGameScriptKeys().sort()).toEqual(['CommentBot', 'GouseiSuika', 'UserTagRegister'])
     expect(getConsoleViewKeys()).toEqual(['eventPads', 'usersConsole', 'gameLog', 'scoreRecords'])
