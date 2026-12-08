@@ -1,7 +1,7 @@
 <!-- src/console/control/UsersConsole/components/TeamBars.vue -->
 <template>
   <section class="rounded-box bg-base-200 p-3">
-    <div class="mb-2 flex items-center gap-2">
+    <div class="flex items-center gap-2" :class="open ? 'mb-2' : ''">
       <h2 class="text-sm font-bold">{{ t('usersConsole.teamBars.title') }}</h2>
       <button
         type="button"
@@ -12,9 +12,25 @@
       >
         <Pencil class="h-3.5 w-3.5" />
       </button>
+      <!-- 畳んでいても、優勝チームだけは見出しで分かるようにする -->
+      <span v-if="!open && winnerTeam" class="inline-flex items-center gap-1 text-xs text-warning">
+        <Trophy class="h-3.5 w-3.5" />
+        {{ t('usersConsole.teamBars.winnerSummary', { team: teamLabel(winnerTeam) }) }}
+      </span>
+      <button
+        type="button"
+        class="btn btn-ghost btn-xs btn-square ml-auto"
+        :aria-expanded="open"
+        :aria-label="open ? t('usersConsole.teamBars.collapse') : t('usersConsole.teamBars.expand')"
+        :title="open ? t('usersConsole.teamBars.collapse') : t('usersConsole.teamBars.expand')"
+        @click="emit('toggleOpen')"
+      >
+        <ChevronUp v-if="open" class="h-4 w-4" />
+        <ChevronDown v-else class="h-4 w-4" />
+      </button>
     </div>
-    <p v-if="totals.length === 0" class="py-2 text-sm opacity-60">{{ t('usersConsole.table.teamNone') }}</p>
-    <ul v-else class="flex flex-col gap-2">
+    <p v-if="open && totals.length === 0" class="py-2 text-sm opacity-60">{{ t('usersConsole.table.teamNone') }}</p>
+    <ul v-else-if="open" class="flex flex-col gap-2">
       <!-- 優勝チームの行は、軽く強調する (押された優勝ボタンと合わせて、どの行か分かるように) -->
       <li
         v-for="total in totals"
@@ -83,7 +99,7 @@
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
   import { computed } from 'vue'
-  import { Flag, Pencil, Trophy } from '@lucide/vue'
+  import { ChevronDown, ChevronUp, Flag, Pencil, Trophy } from '@lucide/vue'
   import { formatNumber } from '@/console/common/scripts/formatters'
   import type { TeamFilter, TeamTotal } from '@/console/types'
   import type { DaisyUIColorType } from '@/types/core'
@@ -96,6 +112,7 @@
       totals: TeamTotal[]
       teamLabel: (team: DaisyUIColorType) => string
       teamFilter: TeamFilter
+      open: boolean
       winner?: WinnerType | null
       winnerEnabled?: boolean
     }>(),
@@ -106,12 +123,14 @@
     editTeamSettings: []
     addTeamScore: [team: DaisyUIColorType, delta: number]
     declareWinner: [team: DaisyUIColorType]
+    toggleOpen: []
   }>()
   const deltas = [-10, -1, 1, 10] as const
   const maxScore = computed(() => Math.max(...props.totals.map((total) => Math.max(total.totalScore, 0)), 1))
   const barWidth = (score: number) => `${Math.max((Math.max(score, 0) / maxScore.value) * 100, 2)}%`
 
   const isWinner = (team: DaisyUIColorType) => isWinnerTeam(props.winner, team)
+  const winnerTeam = computed(() => props.totals.find((total) => isWinner(total.team))?.team ?? null)
   const winnerButtonLabel = (team: DaisyUIColorType) =>
     isWinner(team) ? t('usersConsole.winner.undeclareTeam') : t('usersConsole.winner.declareTeam')
 </script>

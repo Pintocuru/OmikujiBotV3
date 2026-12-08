@@ -23,22 +23,31 @@
         :totals="teamTotals"
         :teamLabel="teamLabel"
         :teamFilter="teamFilter"
+        :open="settings.teamBarsOpen"
         :winner="winner"
         :winnerEnabled="winnerEnabled"
         @addTeamScore="addTeamScore"
         @filterTeam="teamFilter = $event"
         @declareWinner="declareTeamWinner"
         @editTeamSettings="teamNameDialog?.open()"
+        @toggleOpen="setTeamBarsOpen(!settings.teamBarsOpen)"
       />
 
       <!-- 操作バー (ユーザー追加・記録してリセット・その他の操作) -->
       <UsersActions
         :addingMock="addingMock"
+        :columns="settings.columns"
+        :showTeamColumn="teams.length > 0"
+        :sortKey="sortKey"
+        :sortDirection="sortDirection"
         @add="addManualUser"
         @reset="resetUserStats"
         @resetUsers="resetCommentUsers"
         @record="openScoreRecordDialog"
         @addMock="addMockUsersAndRefresh"
+        @setColumn="setColumn"
+        @selectSort="selectSort"
+        @toggleSortDirection="toggleSortDirection"
       />
 
       <!-- ユーザーリスト -->
@@ -55,13 +64,17 @@
         :sortKey="sortKey"
         :sortDirection="sortDirection"
         :totalCount="users.length"
+        :columns="settings.columns"
+        :pinnedIds="pinnedIds"
+        :hiddenIds="hiddenIds"
         :winner="winner"
         :winnerEnabled="winnerEnabled"
         @sort="changeSort"
         @addScore="addScore"
         @setScore="setScore"
         @setTeam="setTeam"
-        @setPinned="setPinned"
+        @togglePin="togglePinned"
+        @toggleHidden="toggleHidden"
         @declareUserWinner="declareUserWinner"
         @remove="removeManualUser"
         @edit="openUserEditor"
@@ -114,7 +127,6 @@
     addTeamScore,
     setScore,
     setTeam,
-    setPinned,
     updateUserAwards,
     resetUserStats,
     saveScoreRecord,
@@ -133,7 +145,23 @@
 
   // チームの数 (0 = チーム区分なし)
   const { teamCount, teams, teamLabel, ready: teamsReady, saveSettings } = useTeamSettings()
-  const { query, teamFilter, sortKey, sortDirection, changeSort, visibleUsers } = useUserListView(users, teams)
+  const {
+    query,
+    teamFilter,
+    settings,
+    sortKey,
+    sortDirection,
+    pinnedIds,
+    hiddenIds,
+    changeSort,
+    selectSort,
+    toggleSortDirection,
+    setColumn,
+    setTeamBarsOpen,
+    togglePinned,
+    toggleHidden,
+    visibleUsers,
+  } = useUserListView(users, teams)
 
   // 接続先の API が優勝宣言 (declare-winner) を持たないときは、優勝ボタンを出さない
   const winnerEnabled = ref(false)
