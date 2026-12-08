@@ -4,4 +4,6 @@
 // 実行時も、Product が無い環境では showProductPresets が false になり、この import 自体が走らない。
 
 /** 本体単体では Product 側の登録はない */
-export const registerAllPrivate = (): void => {}
+export const registerAllPrivate = (): void => {
+  // ( ´∀｀)＜ぬるぽ
+}
