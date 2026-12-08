@@ -11,7 +11,13 @@ export const common = {
     deleteTitle: 'Delete this?',
     deleteText: 'This action cannot be undone.',
   },
-  toolbar: { autoRefresh: 'Auto-refresh', refresh: 'Refresh', updatedAt: 'Updated {time}' },
+  toolbar: {
+    autoRefresh: 'Auto-refresh',
+    refresh: 'Refresh',
+    updatedAt: 'Updated {time}',
+    onAir: 'ON AIR',
+    offAir: 'OFF AIR',
+  },
   calendar: { previous: 'Previous month', next: 'Next month' },
   scoreRecordFields: {
     titleLabel: 'Title',
