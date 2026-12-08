@@ -1,6 +1,13 @@
 <!-- src/console/control/UsersConsole/components/UserTable.vue -->
 <template>
-  <UserSearchBar v-model:query="query" :shown="users.length" :total="totalCount" />
+  <UserSearchBar
+    v-model:query="query"
+    :shown="users.length"
+    :total="totalCount"
+    :columns="columns"
+    :showTeamColumn="teams.length > 0"
+    @setColumn="(key, visible) => emit('setColumn', key, visible)"
+  />
   <p v-if="users.length === 0" class="py-8 text-center opacity-60">{{ t('usersConsole.table.noMatch') }}</p>
   <div v-else class="overflow-x-auto">
     <table class="table table-sm table-fixed">
@@ -92,6 +99,7 @@
 
   const emit = defineEmits<{
     sort: [key: UserSortKey]
+    setColumn: [key: UserColumnKey, visible: boolean]
     addScore: [userId: string, delta: number]
     setScore: [userId: string, score: number]
     setTeam: [userId: string, team: DaisyUIColorType | null]

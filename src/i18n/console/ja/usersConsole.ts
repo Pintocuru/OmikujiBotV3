@@ -3,14 +3,12 @@ export const usersConsole = {
   label: 'リスナー閲覧',
   common: { add: '追加' },
   errors: { action: '操作に失敗しました: {message}' },
-  toolbox: { searchLabel: '名前で検索', teamSettings: 'チーム設定' },
+  toolbox: { searchLabel: '名前で検索', teamSettings: 'チーム設定', columns: '表示項目' },
   teamBars: {
     title: 'チーム',
     teamScoreLabel: 'チーム自体の得点',
     teamScoreControls: 'チーム自体の得点を調整',
     adjustTeamScore: 'チーム自体の得点を{delta}する',
-    expand: 'チームの詳細を開く',
-    collapse: 'チームの詳細を閉じる',
     winnerSummary: '優勝チーム: {team}',
   },
   winner: {
@@ -30,17 +28,6 @@ export const usersConsole = {
     menu: 'その他の操作',
     listTitle: 'ユーザーの一覧',
     reset: 'ユーザーを空にする',
-    displayTitle: '表示項目',
-    sortTitle: '並び順',
-    sort: {
-      name: 'ユーザー名',
-      team: 'チーム',
-      score: '得点',
-      gift: 'ギフト金額',
-      recent: '新着順',
-    },
-    directionAsc: '昇順',
-    directionDesc: '降順',
   },
   scoreRecord: {
     button: '記録してリセット',

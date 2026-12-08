@@ -55,19 +55,6 @@ export function useUserListView(users: Ref<UserListItemType[]>, teams: Ref<reado
     else settings.value = { ...settings.value, sortKey: key, sortDirection: defaultSortDirection(key) }
   }
 
-  /** 並び順メニューからの選択。同じキーを選んでも向きは変えない */
-  const selectSort = (key: UserSortKey) => {
-    if (settings.value.sortKey !== key)
-      settings.value = { ...settings.value, sortKey: key, sortDirection: defaultSortDirection(key) }
-  }
-
-  const toggleSortDirection = () => {
-    settings.value = {
-      ...settings.value,
-      sortDirection: settings.value.sortDirection === 'asc' ? 'desc' : 'asc',
-    }
-  }
-
   const setColumn = (key: UserColumnKey, visible: boolean) => {
     settings.value = setColumnVisible(settings.value, key, visible)
   }
@@ -112,8 +99,6 @@ export function useUserListView(users: Ref<UserListItemType[]>, teams: Ref<reado
     pinnedIds,
     hiddenIds,
     changeSort,
-    selectSort,
-    toggleSortDirection,
     setColumn,
     setTeamBarsOpen,
     togglePinned,

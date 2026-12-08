@@ -1,32 +1,33 @@
 <!-- src/console/control/UsersConsole/components/TeamBars.vue -->
 <template>
   <section class="rounded-box bg-base-200 p-3">
-    <div class="flex items-center gap-2" :class="open ? 'mb-2' : ''">
-      <h2 class="text-sm font-bold">{{ t('usersConsole.teamBars.title') }}</h2>
+    <div class="flex items-center gap-1" :class="open ? 'mb-2' : ''">
+      <!-- 見出し行ぜんたいが開閉ボタン (畳んでいても、優勝チームだけは見出しで分かるようにする) -->
+      <h2 class="min-w-0 grow text-sm font-bold">
+        <button
+          type="button"
+          class="flex min-h-8 w-full items-center gap-2 rounded-btn px-1 text-left hover:bg-base-300"
+          :aria-expanded="open"
+          @click="emit('toggleOpen')"
+        >
+          <ChevronUp v-if="open" class="h-4 w-4 shrink-0" aria-hidden="true" />
+          <ChevronDown v-else class="h-4 w-4 shrink-0" aria-hidden="true" />
+          {{ t('usersConsole.teamBars.title') }}
+          <span v-if="!open && winnerTeam" class="inline-flex items-center gap-1 text-xs font-normal text-warning">
+            <Trophy class="h-3.5 w-3.5" aria-hidden="true" />
+            {{ t('usersConsole.teamBars.winnerSummary', { team: teamLabel(winnerTeam) }) }}
+          </span>
+        </button>
+      </h2>
+      <!-- 設定は別ボタン (button の入れ子は不可)。開閉ボタンから離して右端に置く -->
       <button
         type="button"
-        class="btn btn-ghost btn-xs btn-square"
+        class="btn btn-ghost btn-sm btn-square"
         :aria-label="t('usersConsole.toolbox.teamSettings')"
         :title="t('usersConsole.toolbox.teamSettings')"
         @click="emit('editTeamSettings')"
       >
-        <Pencil class="h-3.5 w-3.5" />
-      </button>
-      <!-- 畳んでいても、優勝チームだけは見出しで分かるようにする -->
-      <span v-if="!open && winnerTeam" class="inline-flex items-center gap-1 text-xs text-warning">
-        <Trophy class="h-3.5 w-3.5" />
-        {{ t('usersConsole.teamBars.winnerSummary', { team: teamLabel(winnerTeam) }) }}
-      </span>
-      <button
-        type="button"
-        class="btn btn-ghost btn-xs btn-square ml-auto"
-        :aria-expanded="open"
-        :aria-label="open ? t('usersConsole.teamBars.collapse') : t('usersConsole.teamBars.expand')"
-        :title="open ? t('usersConsole.teamBars.collapse') : t('usersConsole.teamBars.expand')"
-        @click="emit('toggleOpen')"
-      >
-        <ChevronUp v-if="open" class="h-4 w-4" />
-        <ChevronDown v-else class="h-4 w-4" />
+        <Pencil class="h-4 w-4" />
       </button>
     </div>
     <p v-if="open && totals.length === 0" class="py-2 text-sm opacity-60">{{ t('usersConsole.table.teamNone') }}</p>

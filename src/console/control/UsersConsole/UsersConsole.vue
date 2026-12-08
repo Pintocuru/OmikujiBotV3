@@ -36,18 +36,11 @@
       <!-- 操作バー (ユーザー追加・記録してリセット・その他の操作) -->
       <UsersActions
         :addingMock="addingMock"
-        :columns="settings.columns"
-        :showTeamColumn="teams.length > 0"
-        :sortKey="sortKey"
-        :sortDirection="sortDirection"
         @add="addManualUser"
         @reset="resetUserStats"
         @resetUsers="resetCommentUsers"
         @record="openScoreRecordDialog"
         @addMock="addMockUsersAndRefresh"
-        @setColumn="setColumn"
-        @selectSort="selectSort"
-        @toggleSortDirection="toggleSortDirection"
       />
 
       <!-- ユーザーリスト -->
@@ -70,6 +63,7 @@
         :winner="winner"
         :winnerEnabled="winnerEnabled"
         @sort="changeSort"
+        @setColumn="setColumn"
         @addScore="addScore"
         @setScore="setScore"
         @setTeam="setTeam"
@@ -154,8 +148,6 @@
     pinnedIds,
     hiddenIds,
     changeSort,
-    selectSort,
-    toggleSortDirection,
     setColumn,
     setTeamBarsOpen,
     togglePinned,
