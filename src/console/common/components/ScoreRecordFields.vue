@@ -37,7 +37,7 @@
 
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
-  import { ref, useId } from 'vue'
+  import { ref } from 'vue'
   import { SCORE_RECORD_DESCRIPTION_MAX, SCORE_RECORD_TITLE_MAX } from '@/types/api'
   import { onEnter } from '../scripts/imeEnter'
 
@@ -51,7 +51,8 @@
   const description = defineModel<string>('description', { required: true })
   const emit = defineEmits<{ submit: [] }>()
 
-  const listId = useId()
+  // useId は Vue 3.5 以降。わんコメ同梱の Vue が古いと setup が失敗するため、自前で一意な ID を作る
+  const listId = `score-record-title-${Math.random().toString(36).slice(2, 10)}`
   const titleInput = ref<HTMLInputElement>()
 
   /** タイトル欄にフォーカスして全選択する (そのまま打てば、前回のタイトルを書き換えられる) */

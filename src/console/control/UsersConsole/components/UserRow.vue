@@ -147,6 +147,8 @@
       <span v-if="user.lastComment" class="block truncate text-xs" :title="user.lastComment">
         {{ user.lastComment }}
       </span>
+      <!-- 絵文字(<img>)だけのコメントは本文が空になる。コメント済みなら未コメント(—)と区別して表示する -->
+      <span v-else-if="user.lastCommentAt > 0" class="text-xs opacity-40">{{ t('usersConsole.table.stampOnly') }}</span>
       <span v-else class="opacity-40">—</span>
     </td>
 

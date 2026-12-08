@@ -90,6 +90,7 @@ export const usersConsole = {
     gift: 'ギフト金額',
     time: '時刻',
     latestComment: '最新コメント',
+    stampOnly: '(スタンプ)',
     relative: {
       justNow: 'たった今',
       minutes: '{value}分前',
