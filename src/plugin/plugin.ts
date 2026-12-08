@@ -40,11 +40,6 @@ const plugin: OnePlugin = {
     const omiken = processOmikenComment(comment, userData)
     if (!omiken) return comment
 
-    // デバッグ
-    console.info('[filterComment] comment:', comment)
-    console.info('[filterComment] _service:', _service)
-    console.info('[filterComment] userData:', userData)
-
     // コメントしたユーザーを、サーバーのユーザーリスト (LiveConsole 用) に記録する
     recordUserComment(omiken)
 
