@@ -31,7 +31,7 @@ export class UserStatsManager {
     const { tc, no } = omiken.meta
     const giftPrice = omiken.giftPrice ?? 0
     // 最新コメント本文は表示用に保持する。長すぎる本文でメモリを圧迫しないよう、先頭で切る
-    const lastComment = omiken.comment.slice(0, LAST_COMMENT_MAX_LENGTH)
+    const lastComment = (omiken.comment ?? '').slice(0, LAST_COMMENT_MAX_LENGTH)
 
     const existing = this.stats.get(userId)
 

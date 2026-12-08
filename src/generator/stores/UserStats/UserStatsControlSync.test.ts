@@ -15,6 +15,7 @@ const comment = (userId: string, tc = 1): OmikenCommentType =>
     profileImage: '',
     timestamp: 1000,
     giftPrice: 0,
+    comment: 'テストコメント',
     meta: { tc, lc: tc, no: tc, isAgain: false, isExternal: false },
   }) as OmikenCommentType
 
