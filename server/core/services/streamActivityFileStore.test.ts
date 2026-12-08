@@ -26,7 +26,7 @@ vi.mock('./fileSystemService', () => ({
   },
 }))
 
-const { streamActivityFileStore } = await import('./streamActivityService')
+const { streamActivityFileStore } = await import('./streamActivityFileStore')
 
 describe('streamActivityFileStore', () => {
   beforeEach(() => {
