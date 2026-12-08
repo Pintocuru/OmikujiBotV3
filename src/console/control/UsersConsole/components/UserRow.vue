@@ -81,7 +81,11 @@
         </button>
 
         <!-- コメント数 -->
-        <span v-if="user.isManual" class="badge badge-outline badge-sm shrink-0" :title="t('usersConsole.table.manual')">
+        <span
+          v-if="user.isManual"
+          class="badge badge-outline badge-sm shrink-0"
+          :title="t('usersConsole.table.manual')"
+        >
           <Hand class="h-3 w-3" />
         </span>
         <span v-else class="shrink-0 text-xs opacity-50">{{ commentCountLabel(user) }}</span>

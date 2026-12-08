@@ -64,7 +64,8 @@ export function parseUsersConsoleViewSettings(raw: string | null): UsersConsoleV
 
   return {
     sortKey: SORT_KEYS.includes(parsed.sortKey as UserSortKey) ? (parsed.sortKey as UserSortKey) : defaults.sortKey,
-    sortDirection: parsed.sortDirection === 'asc' || parsed.sortDirection === 'desc' ? parsed.sortDirection : defaults.sortDirection,
+    sortDirection:
+      parsed.sortDirection === 'asc' || parsed.sortDirection === 'desc' ? parsed.sortDirection : defaults.sortDirection,
     columns,
     teamBarsOpen: typeof parsed.teamBarsOpen === 'boolean' ? parsed.teamBarsOpen : defaults.teamBarsOpen,
     pinnedUserIds: stringArrayOf(parsed.pinnedUserIds),

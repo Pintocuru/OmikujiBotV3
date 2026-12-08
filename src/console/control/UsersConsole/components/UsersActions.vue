@@ -89,7 +89,11 @@
             <button type="button" @click="emit('toggleSortDirection')">
               <ArrowUp v-if="sortDirection === 'asc'" class="h-4 w-4" />
               <ArrowDown v-else class="h-4 w-4" />
-              {{ sortDirection === 'asc' ? t('usersConsole.actions.directionAsc') : t('usersConsole.actions.directionDesc') }}
+              {{
+                sortDirection === 'asc'
+                  ? t('usersConsole.actions.directionAsc')
+                  : t('usersConsole.actions.directionDesc')
+              }}
             </button>
           </li>
         </ul>
