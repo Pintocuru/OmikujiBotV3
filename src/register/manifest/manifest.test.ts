@@ -137,7 +137,7 @@ describe('componentSets(UI 内コンポーネントのセット選択)', () => {
     const def = (labelKey: string) => ({ labelKey, loader })
     const selection = new Set(['bubble'])
     registerUiComponents('manifestTestSplit', { bubble: { standard: def('standard') } }, selection)
-    registerUiComponents('manifestTestSplit', { messageBoard: { woodBoard: def('woodBoard') } }, selection)
+    registerUiComponents('manifestTestSplit', { setB: { b: def('b') } }, selection)
     expect(() => validateUiComponentSetSelection('manifestTestSplit', selection)).not.toThrow()
     expect(Object.keys(getUiComponentSets('manifestTestSplit'))).toEqual(['bubble'])
   })
