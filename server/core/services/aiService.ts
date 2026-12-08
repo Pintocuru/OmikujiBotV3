@@ -132,6 +132,40 @@ const responseShape = (data: unknown): unknown => {
   }
 }
 
+/** 200 番台以外の返事を、失敗の種類に分ける (診断に必要な情報だけをログに出す) */
+const failureOf = (slot: AiSlotConfig, response: AiHttpResponse): ProviderOutcome => {
+  console.error(`AI (${slot.provider}) HTTP failure`, {
+    status: response.status,
+    error: errorDetails(response.data, [slot.apiKey]),
+    headers: {
+      contentType: response.headers['content-type'],
+      requestId: response.headers['x-goog-request-id'] ?? response.headers['x-request-id'],
+    },
+  })
+  if (response.status === 429)
+    return { ok: false, kind: 'rateLimited', retryAfterMs: parseRetryAfterMs(response.headers) }
+  if (response.status === 401 || response.status === 403) return { ok: false, kind: 'unauthorized' }
+  return { ok: false, kind: 'error' }
+}
+
+/** 返事の本文は、開発時の調査用 (console.debug は、プラグインの製品ビルドでは除去される: vite.botPlugin.build.ts) */
+const logResponseDiagnostics = (slot: AiSlotConfig, response: AiHttpResponse): void => {
+  const data = response.data as Record<string, unknown> | null
+  const choices = Array.isArray(data?.choices) ? data?.choices : undefined
+  const choice = choices?.[0] as Record<string, unknown> | undefined
+  const message = choice?.message as Record<string, unknown> | undefined
+  const content = message?.content
+  const reasoning = message?.reasoning
+  console.debug(`AI (${slot.provider}) response diagnostics`, {
+    status: response.status,
+    finishReason: choice?.finish_reason,
+    content: typeof content === 'string' ? redactSecrets(content, [slot.apiKey]).slice(0, 2000) : undefined,
+    reasoningLength: typeof reasoning === 'string' ? reasoning.length : undefined,
+    usage: data?.usage,
+    usageBreakdown: data?.usage_breakdown,
+  })
+}
+
 export type AiAskOutcome =
   { ok: true; text: string; slot: AiSlotKeyType } | { ok: false; reason: 'notConfigured' | 'rateLimited' | 'failed' }
 
@@ -194,20 +228,7 @@ export class AiRelay {
         )
         await this.wait(RETRY_503_DELAY_MS)
       }
-      if (response.status < 200 || response.status >= 300) {
-        console.error(`AI (${slot.provider}) HTTP failure`, {
-          status: response.status,
-          error: errorDetails(response.data, [slot.apiKey]),
-          headers: {
-            contentType: response.headers['content-type'],
-            requestId: response.headers['x-goog-request-id'] ?? response.headers['x-request-id'],
-          },
-        })
-        if (response.status === 429)
-          return { ok: false, kind: 'rateLimited', retryAfterMs: parseRetryAfterMs(response.headers) }
-        if (response.status === 401 || response.status === 403) return { ok: false, kind: 'unauthorized' }
-        return { ok: false, kind: 'error' }
-      }
+      if (response.status < 200 || response.status >= 300) return failureOf(slot, response)
       const text = extractText(slot.provider, response.data)
       if (!text) {
         console.error(`AI (${slot.provider}) response parsing failed`, responseShape(response.data))
@@ -237,21 +258,7 @@ export class AiRelay {
     // 診断用: プロンプト本文・URL・APIキー/ヘッダーは出さない (プロンプトは長さだけ)
     console.debug(`AI (${slot.provider}) request`, { model: slot.model, tokenParam, promptLength: prompt.length })
     const response = await this.post(url, body, headers, TIMEOUT_MS)
-    const data = response.data as Record<string, unknown> | null
-    const choices = Array.isArray(data?.choices) ? data?.choices : undefined
-    const choice = choices?.[0] as Record<string, unknown> | undefined
-    const message = choice?.message as Record<string, unknown> | undefined
-    const content = message?.content
-    const reasoning = message?.reasoning
-    // 返事の本文は、開発時の調査用 (console.debug は、プラグインの製品ビルドでは除去される: vite.botPlugin.build.ts)
-    console.debug(`AI (${slot.provider}) response diagnostics`, {
-      status: response.status,
-      finishReason: choice?.finish_reason,
-      content: typeof content === 'string' ? redactSecrets(content, [slot.apiKey]).slice(0, 2000) : undefined,
-      reasoningLength: typeof reasoning === 'string' ? reasoning.length : undefined,
-      usage: data?.usage,
-      usageBreakdown: data?.usage_breakdown,
-    })
+    logResponseDiagnostics(slot, response)
     return response
   }
 }

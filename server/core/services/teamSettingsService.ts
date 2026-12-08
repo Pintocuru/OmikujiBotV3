@@ -6,6 +6,7 @@ import { withLock } from '@server/core/utils/mutex'
 import { TeamSettingsSchema, type TeamSettingsType } from '@/types/api'
 
 const DEFAULT_SETTINGS: TeamSettingsType = { teamCount: 8, teamNames: {} }
+// メモリのキャッシュ。書き込みはこのサービスだけが行う前提 (teamSettings.json を手で書き換えたときは、サーバーを再起動する)
 let cache: TeamSettingsType | null = null
 
 const cloneSettings = (settings: TeamSettingsType): TeamSettingsType => ({

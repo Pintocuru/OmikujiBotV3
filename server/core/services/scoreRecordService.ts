@@ -48,10 +48,21 @@ export async function appendScoreRecord(
 export async function listScoreRecords(): Promise<ScoreRecordType[]> {
   return withLock(LOCK_KEY, async () => (await readStore()).records)
 }
-/** 記録保存後に UserStats の保存が失敗した場合のロールバック */
+/**
+ * 記録保存後に UserStats の保存が失敗した場合のロールバック
+ * 保存前の状態 (previous) へ丸ごと戻すと、追記と取り消しの間に行われた記録の編集・削除まで消してしまう。
+ * そのため、追記した1件 (番号は previous.nextNumber) だけを取り除く。
+ * nextNumber を戻すのは、追記のあとに別の記録が追加されていないときだけ (追記は saveScoreRecord だけが行い、UserStats の lock 内で直列になる)
+ */
 export async function rollbackScoreRecords(previous: unknown): Promise<void> {
   const validated = StoreSchema.parse(previous)
-  await withLock(LOCK_KEY, () => fileSystem.saveFile('data', FILE_NAME.scoreRecords, JSON.stringify(validated)))
+  const appendedNumber = validated.nextNumber
+  await withLock(LOCK_KEY, async () => {
+    const store = await readStore()
+    const records = store.records.filter((record) => record.number !== appendedNumber)
+    const nextNumber = store.nextNumber === appendedNumber + 1 ? appendedNumber : store.nextNumber
+    await fileSystem.saveFile('data', FILE_NAME.scoreRecords, JSON.stringify({ nextNumber, records }))
+  })
 }
 
 /** 記録のタイトル・概要・日時・得点を直す。指定しなかった項目はそのまま。その番号の記録がなければ null */
