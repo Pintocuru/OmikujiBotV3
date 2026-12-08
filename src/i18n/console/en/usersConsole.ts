@@ -3,14 +3,12 @@ export const usersConsole = {
   label: 'User Controls',
   common: { add: 'Add' },
   errors: { action: 'Action failed: {message}' },
-  toolbox: { searchLabel: 'Search by name', teamSettings: 'Team settings' },
+  toolbox: { searchLabel: 'Search by name', teamSettings: 'Team settings', columns: 'Columns' },
   teamBars: {
     title: 'Team totals',
     teamScoreLabel: 'Team bonus score',
     teamScoreControls: 'Adjust team bonus score',
     adjustTeamScore: 'Change team bonus score by {delta}',
-    expand: 'Show team details',
-    collapse: 'Hide team details',
     winnerSummary: 'Winning team: {team}',
   },
   winner: {
@@ -30,17 +28,6 @@ export const usersConsole = {
     menu: 'More actions',
     listTitle: 'User list',
     reset: 'Clear users',
-    displayTitle: 'Columns',
-    sortTitle: 'Sort by',
-    sort: {
-      name: 'User name',
-      team: 'Team',
-      score: 'Score',
-      gift: 'Gift amount',
-      recent: 'Recent comments',
-    },
-    directionAsc: 'Ascending',
-    directionDesc: 'Descending',
   },
   scoreRecord: {
     button: 'Save record & reset',

@@ -1,5 +1,5 @@
 <!-- src/console/control/UsersConsole/components/UsersActions.vue -->
-<!-- 操作バー: ユーザーの追加 / 記録してリセット / その他の操作 (メニュー) -->
+<!-- 操作バー: ユーザーの追加 / 記録してリセット / リセット・一覧の消去 (メニュー) -->
 <!-- よく使う「記録してリセット」だけを出し、項目を選ぶリセットや一覧の消去はメニューにまとめる -->
 <template>
   <div class="flex flex-wrap items-center gap-2 rounded-box bg-base-200 p-3">
@@ -64,38 +64,6 @@
               {{ usersDevMessages.mock }}
             </button>
           </li>
-          <li class="menu-title mt-1">{{ t('usersConsole.actions.displayTitle') }}</li>
-          <li v-for="column in columnOptions" :key="column.key">
-            <label class="flex items-center gap-2" :class="column.key === 'user' ? 'opacity-50' : ''">
-              <input
-                type="checkbox"
-                class="checkbox checkbox-sm"
-                :checked="columns[column.key]"
-                :disabled="column.key === 'user'"
-                @change="onColumnChange(column.key, $event)"
-              />
-              {{ column.label }}
-            </label>
-          </li>
-          <li class="menu-title mt-1">{{ t('usersConsole.actions.sortTitle') }}</li>
-          <li v-for="option in sortOptions" :key="option.key">
-            <button type="button" :aria-pressed="sortKey === option.key" @click="emit('selectSort', option.key)">
-              <Check v-if="sortKey === option.key" class="h-4 w-4" />
-              <span v-else class="h-4 w-4" />
-              {{ option.label }}
-            </button>
-          </li>
-          <li>
-            <button type="button" @click="emit('toggleSortDirection')">
-              <ArrowUp v-if="sortDirection === 'asc'" class="h-4 w-4" />
-              <ArrowDown v-else class="h-4 w-4" />
-              {{
-                sortDirection === 'asc'
-                  ? t('usersConsole.actions.directionAsc')
-                  : t('usersConsole.actions.directionDesc')
-              }}
-            </button>
-          </li>
         </ul>
       </div>
     </div>
@@ -106,10 +74,8 @@
 
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
-  import { computed, ref } from 'vue'
-  import { ArrowDown, ArrowUp, Check, Ellipsis, Plus, UserPlus } from '@lucide/vue'
-  import type { UserColumnKey, UserSortDirection, UserSortKey } from '@/console/types'
-  import { USER_COLUMN_KEYS } from '../scripts/usersConsoleView'
+  import { ref } from 'vue'
+  import { Ellipsis, Plus, UserPlus } from '@lucide/vue'
   import { dialog } from '@/common/Dialog/dialogState'
   import { isDev } from '@/common/AppEnv'
   import { onEnter } from '@/console/common/scripts/imeEnter'
@@ -119,12 +85,8 @@
 
   const { t } = useI18n()
 
-  const props = defineProps<{
+  defineProps<{
     addingMock: boolean
-    columns: Record<UserColumnKey, boolean>
-    showTeamColumn: boolean
-    sortKey: UserSortKey
-    sortDirection: UserSortDirection
   }>()
   const emit = defineEmits<{
     add: [userName: string]
@@ -132,34 +94,7 @@
     resetUsers: []
     record: []
     addMock: []
-    setColumn: [key: UserColumnKey, visible: boolean]
-    selectSort: [key: UserSortKey]
-    toggleSortDirection: []
   }>()
-
-  // 表示項目の選択肢。ユーザー列は常時表示なので、チェックボックスは無効表示にする
-  const columnOptions = computed(() =>
-    USER_COLUMN_KEYS.filter((key) => key !== 'team' || props.showTeamColumn).map((key) => ({
-      key,
-      label: t(`usersConsole.table.${key}`),
-    }))
-  )
-
-  const sortOptions = computed<{ key: UserSortKey; label: string }[]>(() =>
-    (
-      [
-        { key: 'recent', label: t('usersConsole.actions.sort.recent') },
-        { key: 'name', label: t('usersConsole.actions.sort.name') },
-        { key: 'team', label: t('usersConsole.actions.sort.team') },
-        { key: 'score', label: t('usersConsole.actions.sort.score') },
-        { key: 'gift', label: t('usersConsole.actions.sort.gift') },
-      ] as { key: UserSortKey; label: string }[]
-    ).filter((option) => option.key !== 'team' || props.showTeamColumn)
-  )
-
-  const onColumnChange = (key: UserColumnKey, event: Event) => {
-    emit('setColumn', key, (event.target as HTMLInputElement).checked)
-  }
 
   const newUserName = ref('')
   const usersResetDialog = ref<InstanceType<typeof UsersResetDialog>>()
