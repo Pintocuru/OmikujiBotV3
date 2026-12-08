@@ -71,6 +71,20 @@ describe('scoreRecordService', () => {
     expect(next.record.number).toBe(1)
   })
 
+  it('ロールバックは、追記と取り消しの間の編集・削除を巻き込まない', async () => {
+    await appendScoreRecord(input) // #1
+    await appendScoreRecord({ ...input, title: '2件目' }) // #2
+    const saved = await appendScoreRecord({ ...input, title: '取り消す記録' }) // #3
+
+    await updateScoreRecord(2, { title: '編集済み' })
+    await deleteScoreRecord(1)
+    await rollbackScoreRecords(saved.previous)
+
+    const records = await listScoreRecords()
+    expect(records.map((record) => [record.number, record.title])).toEqual([[2, '編集済み']])
+    expect(state.files.get('score-records.json')).toMatchObject({ nextNumber: 3 })
+  })
+
   it('記録帳が壊れている場合は空で上書きせず失敗する', async () => {
     state.files.set('score-records.json', { invalid: true })
     await expect(appendScoreRecord(input)).rejects.toThrow()

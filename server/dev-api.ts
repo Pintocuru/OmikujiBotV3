@@ -12,8 +12,11 @@ import { generateDummyUserStats } from '@/common/MockUser/MockGenerators'
 import { registerProductRoutesOnce } from './core/productRoutes'
 
 // Product独自のAPIルートを開発用APIサーバーに追加 (products/ が無いときは何もしない)
+// products/ は Submodule で、無い環境もある。import の指定を変数にして、tsc が存在しないファイルを解決しようとしないようにする
+// (plugin.ts は import.meta.glob で同じ事情に対応している。ここは Node で動くため、変数にした動的 import を使う)
+const PRODUCT_ROUTES_MODULE = '../products/server/registerPrivateRoutes'
 try {
-  const productRoutes = await import('../products/server/registerPrivateRoutes')
+  const productRoutes = (await import(PRODUCT_ROUTES_MODULE)) as { registerPrivateServerRoutes: () => void }
   registerProductRoutesOnce([productRoutes.registerPrivateServerRoutes])
 } catch (error) {
   if ((error as NodeJS.ErrnoException).code !== 'ERR_MODULE_NOT_FOUND') throw error

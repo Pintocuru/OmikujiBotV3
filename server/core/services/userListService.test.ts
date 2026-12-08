@@ -8,6 +8,7 @@ const comment = (userId: string, tc: number, no: number, giftPrice: number | nul
     userId,
     userName: userId,
     profileImage: '',
+    comment: '',
     timestamp: 1,
     giftPrice,
     meta: { tc, no, lc: 0 },
