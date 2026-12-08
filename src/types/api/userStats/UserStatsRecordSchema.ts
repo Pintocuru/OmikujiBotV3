@@ -29,10 +29,8 @@ export const UserStatsCommentStatsSchema = z.object({
 })
 export type UserStatsCommentStatsType = z.infer<typeof UserStatsCommentStatsSchema>
 
-/** 操作結果 (score / team / order / pinned / tags / title / badges)。外部から変更できるフィールドは UserStatsPatchSchema */
+/** 操作結果 (score / team / tags / title / badges)。外部から変更できるフィールドは UserStatsPatchSchema */
 export const UserStatsControlFieldsSchema = z.object({
-  order: z.number().optional(), // 並び替え用（UI 側で自由に使える）
-  pinned: z.boolean().optional(), // ピン留め (LiveConsole で操作。ユーザーリストの先頭に固定する)
   team: z.enum(daisyUIColor).nullable().default(null),
   score: z.number().default(0),
   tags: z.record(z.string(), z.string()).default({}), // タグ

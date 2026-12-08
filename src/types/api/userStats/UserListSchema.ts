@@ -11,7 +11,7 @@ import { WinnerSchema } from './WinnerSchema'
 /**
  * ユーザーリストの1件
  * - isManual: 手動で追加したユーザー (コメントしていない人。userId は 'manual:' で始まる)
- * - score / team / order / pinned / tags / title / badges は、操作結果 (update-user-stats) の値
+ * - score / team / tags / title / badges は、操作結果 (update-user-stats) の値
  * - platformBadges / platformAccessLevel は、コメントから観測したわんコメ由来の情報
  */
 export const UserListItemSchema = z.object({
@@ -26,8 +26,6 @@ export const UserListItemSchema = z.object({
   lastComment: z.string().default(''), // 最後のコメント本文。コメントしていなければ空文字
   score: z.number().default(0),
   team: z.enum(daisyUIColor).nullable().default(null),
-  order: z.number().nullable().default(null),
-  pinned: z.boolean().default(false), // ピン留め (LiveConsole のユーザーリストで、常に先頭に表示する)
   tags: z.record(z.string(), z.string()).default({}),
   title: z.string().default(''), // 称号 (二つ名)。未設定は空文字
   badges: z.array(CommentBadgeSchema).default([]), // アプリ付与バッジ ({ url, label })

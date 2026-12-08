@@ -15,8 +15,6 @@ const createUser = (overrides: Partial<UserListItemType> = {}): UserListItemType
   lastComment: 'こんにちは',
   score: 42,
   team: 'primary',
-  order: 2,
-  pinned: true,
   tags: { role: '参加者' },
   title: '称号',
   badges: [{ url: 'badge.png', label: 'バッジ' }],
@@ -46,8 +44,6 @@ describe('applyUserStatsReset', () => {
     expect(result.users.map(({ score }) => score)).toEqual([0, 0])
     expect(result.users[0]).toMatchObject({
       team: 'primary',
-      order: 2,
-      pinned: true,
       tags: { role: '参加者' },
       title: '称号',
       badges: [{ url: 'badge.png', label: 'バッジ' }],
@@ -62,7 +58,7 @@ describe('applyUserStatsReset', () => {
     expect(result.teamScores).toEqual({})
   })
 
-  it('team: チーム所属だけをリセットし、並び順・ピン・タグは残す', () => {
+  it('team: チーム所属だけをリセットし、タグ・称号・バッジは残す', () => {
     const state = createState()
     const result = applyUserStatsReset(state, ['team'])
 
@@ -70,8 +66,6 @@ describe('applyUserStatsReset', () => {
     expect(result.users[0]).toMatchObject({
       score: 42,
       team: null,
-      order: 2,
-      pinned: true,
       tags: { role: '参加者' },
       title: '称号',
       badges: [{ url: 'badge.png', label: 'バッジ' }],
@@ -85,23 +79,19 @@ describe('applyUserStatsReset', () => {
     expect(result.users[0]).toMatchObject({
       score: 42,
       team: 'primary',
-      order: 2,
-      pinned: true,
       tags: {},
       title: '',
       badges: [],
     })
   })
 
-  it('全項目を選んでも手動ユーザー・並び順・ピンは残る', () => {
+  it('全項目を選んでも手動ユーザーは残る', () => {
     const result = applyUserStatsReset(createState(), ['score', 'teamScore', 'team', 'tags', 'title', 'badges'])
 
     expect(result.users).toHaveLength(2)
     expect(result.users[0]).toMatchObject({
       score: 0,
       team: null,
-      order: 2,
-      pinned: true,
       tags: {},
       title: '',
       badges: [],

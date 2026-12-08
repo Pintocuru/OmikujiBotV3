@@ -1,6 +1,6 @@
 // src/common/UserStats/UserStatsManager.ts
 // コメント由来の名簿 (UserStatsEntry) を管理するクラス。
-// 操作結果 (score / team / order / pinned / tags / badges) は持たない。保存されるのは
+// 操作結果 (score / team / tags / badges) は持たない。保存されるのは
 // UserStatsControlSchema (サーバー) で、Manager のレコードは保存形式でも合成ビュー (UserStatsRecord) でもない。
 // 操作結果との合成は、generator 側では UserStatsControlSync、サーバー側では buildUserList が担う。
 import { UserStatsEntry } from '@/types/api'

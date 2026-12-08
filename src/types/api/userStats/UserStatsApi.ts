@@ -17,8 +17,6 @@ import { WinnerSchema } from './WinnerSchema'
  * ※ zod 4 は .pick().partial() だと default が効いて未指定が上書きされるため、明示的に定義している。
  */
 export const UserStatsPatchSchema = z.object({
-  order: z.number().optional(), // 席順。0 は席順なし (設定を外すときに送る)
-  pinned: z.boolean().optional(), // ピン留め。false で外す
   team: z.enum(daisyUIColor).nullable().optional(),
   tags: z.record(z.string(), z.string()).optional(),
   title: z.string().optional(), // 称号 (二つ名)。set で置き換える。未設定は空文字
@@ -136,7 +134,6 @@ export type TeamScoresUpdateResponseType = z.infer<typeof TeamScoresUpdateRespon
  * 操作結果のリセット対象
  * - score: ユーザーの得点 / teamScore: チーム自体の得点 / team: チーム所属
  * - tags: タグ / title: 二つ名 / badges: アプリ付与バッジ
- * 並び順 (order) とピン留め (pinned) はリセット対象に含めない
  */
 export const UserStatsResetTargetSchema = z.enum(['score', 'teamScore', 'team', 'tags', 'title', 'badges'])
 export type UserStatsResetTargetType = z.infer<typeof UserStatsResetTargetSchema>

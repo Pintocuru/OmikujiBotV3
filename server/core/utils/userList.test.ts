@@ -56,6 +56,21 @@ describe('buildUserList', () => {
     })
   })
 
+  it('出力に pinned / order を含めない (操作結果に残っていてもコメント由来・手動ユーザーとも)', () => {
+    const legacy = { rev: 1, updatedAt: 1, pinned: true, order: 2 } as UserStatsControlType
+    const controls = new Map<string, UserStatsControlType>([
+      ['u1', legacy],
+      ['manual:1', { ...legacy, isManual: true, userName: '手動さん' }],
+    ])
+    const list = buildUserList([record('u1', 1)], controls, new Map())
+
+    expect(list).toHaveLength(2)
+    for (const item of list) {
+      expect(item).not.toHaveProperty('pinned')
+      expect(item).not.toHaveProperty('order')
+    }
+  })
+
   it('操作結果にないユーザーの称号は空文字、アプリ付与バッジは空配列', () => {
     const [item] = buildUserList([record('u2', 1)], new Map(), new Map())
     expect(item).toMatchObject({ title: '', badges: [] })

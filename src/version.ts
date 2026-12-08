@@ -1,5 +1,5 @@
 // src/version.ts
-import package_json from '../package.json'
+import package_json from '../package.json' with { type: 'json' }
 
 // アプリケーションのバージョン情報
 export const BUILD_DATE = buildDate()
