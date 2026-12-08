@@ -26,6 +26,7 @@ export function buildUserList(
       streamCommentCount: activity.get(user.userId)?.no ?? 0,
       giftPrice: activity.get(user.userId)?.giftPrice ?? 0,
       lastCommentAt: user.lastVisit,
+      lastComment: user.lastComment,
       score: control?.score ?? 0,
       team: control?.team ?? null,
       order: control?.order || null, // 0 は席順なし
@@ -52,6 +53,7 @@ export function buildUserList(
       streamCommentCount: 0,
       giftPrice: 0,
       lastCommentAt: 0,
+      lastComment: '',
       score: control.score ?? 0,
       team: control.team ?? null,
       order: control.order || null, // 0 は席順なし

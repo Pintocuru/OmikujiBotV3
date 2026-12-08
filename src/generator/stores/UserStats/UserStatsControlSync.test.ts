@@ -249,6 +249,7 @@ describe('UserStatsControlSync.applyRoster', () => {
       streamCommentCount: 3,
       giftPrice: 500,
       lastCommentAt: 2000,
+      lastComment: 'こんにちは',
       score: 0,
       team: null,
       order: null,
@@ -280,6 +281,7 @@ describe('UserStatsControlSync.applyRoster', () => {
       tc: 12,
       no: 3,
       giftPrice: 500,
+      lastComment: 'こんにちは',
       score: 50,
       team: 'primary',
     })

@@ -95,6 +95,7 @@ export const generateDummyUserStats = (count: number, locale: LocaleType = 'ja')
       tc: randInt(tc.min, tc.max),
       no: randInt(no.min, no.max),
       score: randInt(score.min, score.max),
+      lastComment: pickRandom(['こんにちは！', 'おつかれさまです', '888888', '初見です、よろしくお願いします', 'すごい！']),
       tags: {},
       giftPrice: Math.random() < giftPrice.zeroProbability ? 0 : randInt(giftPrice.min, giftPrice.max),
     })
