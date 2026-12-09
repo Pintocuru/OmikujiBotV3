@@ -3,9 +3,7 @@
   <div class="space-y-3">
     <div class="flex items-center justify-between">
       <h4 class="font-semibold text-md">{{ t('iconKeyChanger.mappingTitle') }}</h4>
-      <button class="btn btn-sm btn-ghost" @click="$emit('clearAll')" :disabled="!hasChanges">
-        {{ t('mapping.clearAll') }}
-      </button>
+      <IconButton action="clear" size="sm" :disabled="!hasChanges" @click="$emit('clearAll')" />
     </div>
 
     <div
@@ -49,6 +47,7 @@
   import CharacterThumb from '@/editor/parts/CharacterPicker/CharacterThumb.vue'
   import { useCharacterLookup } from '../CharacterChanger/composables/useCharacterLookup'
   import IconKeyChoices from './IconKeyChoices.vue'
+  import IconButton from '@/editor/parts/IconButton.vue'
   import { toCompositeKey } from './compositeKey'
 
   const { t } = useI18n()
