@@ -60,3 +60,10 @@ export const CharacterSchema = BaseRecordSchema.extend({
   displayOption: normalizedObject(DisplayOptionSchema, 'assets.characters.displayOption'),
 })
 export type CharacterType = z.infer<typeof CharacterSchema>
+
+// 表示するキャラクターへの参照(キャラクターと表情。アニメーションは表情のデータに従う)
+export const CharacterReferenceSchema = z.object({
+  characterKey: z.string().default('').catch(''),
+  iconKey: z.string().default('default').catch('default'),
+})
+export type CharacterReferenceType = z.infer<typeof CharacterReferenceSchema>

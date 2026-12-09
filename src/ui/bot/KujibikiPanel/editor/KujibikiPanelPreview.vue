@@ -1,7 +1,7 @@
 <!-- src/ui/bot/KujibikiPanel/editor/KujibikiPanelPreview.vue -->
 <template>
   <HudPreview maxHeightClass="h-[440px]">
-    <KujibikiPanelSelector :settings="settings" :messages="activeMessages" editorPreview />
+    <KujibikiPanelSelector :settings="settings" :character="character" :messages="activeMessages" editorPreview />
 
     <template #hud>
       <button class="btn btn-xs btn-ghost" @click="fortune">🎲</button>
@@ -15,10 +15,16 @@
   import type { DisplayedBotMessage } from '@/ui/common/useBotDisplay'
   import KujibikiPanelSelector from '@/ui/bot/KujibikiPanel/KujibikiPanelSelector.vue'
   import HudPreview from '@/editor/parts/HudPreview.vue'
+  import { useCharacterLookup } from '@/editor/helpers/CharacterChanger/composables/useCharacterLookup'
+  import { resolveKujibikiCharacter } from '../composables/resolveKujibikiCharacter'
 
   const props = defineProps<{
     settings: KujibikiPanelType
   }>()
+
+  // エディターでは編集中のデータのキャラクターを使う
+  const characterLookup = useCharacterLookup()
+  const character = computed(() => resolveKujibikiCharacter(props.settings.character, characterLookup))
 
   const mockData = [
     { slot0: '大吉', slot1: '運気は上昇の一途。思い切った行動が吉と出るでしょう。', name: 'さくらさん', message: '1' },

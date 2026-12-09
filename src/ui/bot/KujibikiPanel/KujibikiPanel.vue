@@ -1,6 +1,6 @@
 <!-- src/ui/bot/KujibikiPanel/KujibikiPanel.vue -->
 <template>
-  <KujibikiPanelSelector :settings="settings" :messages="activeMessages" />
+  <KujibikiPanelSelector :settings="settings" :character="character" :messages="activeMessages" />
 </template>
 
 <script setup lang="ts">
@@ -10,10 +10,16 @@
   import { useFilteredBotMessages } from '@/ui/common/useFilteredBotMessages'
   import { useBotDisplay, withDisplay } from '@/ui/common/useBotDisplay'
 
+  import { useAppCharacters } from '@/ui/common/useAppCharacters'
   import { useAppStore } from '@/generator/stores/useAppStore'
+  import { resolveKujibikiCharacter } from './composables/resolveKujibikiCharacter'
 
   const appStore = useAppStore()
   const settings = computed(() => KujibikiPanelSchema.parse(appStore.data.ui?.settings?.kujibikiPanel ?? {}))
+
+  // ジェネレーターは appStore のキャラクターで解決する
+  const appCharacters = useAppCharacters()
+  const character = computed(() => resolveKujibikiCharacter(settings.value.character, appCharacters))
 
   const { messages } = useFilteredBotMessages('kujibikiPanel', {
     displaySeconds: settings.value.displaySeconds,

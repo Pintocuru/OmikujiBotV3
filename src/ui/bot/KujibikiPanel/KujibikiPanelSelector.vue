@@ -12,7 +12,7 @@
       :is="currentComponent"
       :messages="messages"
       :label="settings.label"
-      :imagePath="settings.imagePath"
+      :character="character"
       :iconSize="settings.iconSize"
     />
   </MotionWrapper>
@@ -24,6 +24,7 @@
 <script setup lang="ts">
   import { computed, shallowRef, watch, type Component } from 'vue'
   import type { KujibikiPanelType } from '@/types/ui'
+  import type { ShownCharacter } from '@/types/ui'
   import type { DisplayedBotMessage } from '@/ui/common/useBotDisplay'
   import MotionWrapper from '@/ui/common/MotionVariants/MotionWrapper.vue'
   import { getKujibikiPanelComponent } from './KujibikiPanelRegistry'
@@ -32,6 +33,7 @@
   const props = withDefaults(
     defineProps<{
       settings: KujibikiPanelType
+      character?: ShownCharacter | null
       messages: DisplayedBotMessage[]
       editorPreview?: boolean
     }>(),

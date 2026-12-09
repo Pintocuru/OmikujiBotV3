@@ -41,10 +41,10 @@
   import { storeToRefs } from 'pinia'
   import {
     CookieCounterSchema,
-    CookieCounterCharacterSchema,
     CookieCounterCountersSchema,
     CookieCounterType,
   } from '@/types/ui/counter/CookieCounterSchema'
+  import { CharacterReferenceSchema } from '@/types/OmikujiData/assets/CharacterSchema'
   import { getCookieCounterComponent, getCookieCounterComponentSets } from '../CookieCounterRegistry'
   import CookieCounterPreview from './CookieCounterPreview.vue'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
@@ -98,13 +98,13 @@
   }
 
   // ---- characters 更新 ----
-  const characterAt = (index: number) => cookieCounter.value.characters[index] ?? CookieCounterCharacterSchema.parse({})
+  const characterAt = (index: number) => cookieCounter.value.characters[index] ?? CharacterReferenceSchema.parse({})
 
   // 指定の番号まで空で埋めて、その番号だけ差し替える
   const setCharacter = (index: number, payload: SelectPayload) => {
     const next = [...cookieCounter.value.characters]
-    while (next.length <= index) next.push(CookieCounterCharacterSchema.parse({}))
-    next[index] = CookieCounterCharacterSchema.parse(payload)
+    while (next.length <= index) next.push(CharacterReferenceSchema.parse({}))
+    next[index] = CharacterReferenceSchema.parse(payload)
     updateField('characters', next)
   }
 
