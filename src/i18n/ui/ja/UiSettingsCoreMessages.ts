@@ -20,7 +20,6 @@ export const uiSettingsCore = {
       resetToDefault: '既定に戻す',
       defaultOption: '(既定: {value})',
       defaultOnly: '(既定)',
-      emptyMessage: '(未記入)',
       loadError: {
         unregistered: '未登録の表示タイプ: {id}',
         loadFailed: '表示タイプ「{id}」の読み込みに失敗しました',
