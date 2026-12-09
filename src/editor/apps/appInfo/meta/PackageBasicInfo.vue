@@ -4,10 +4,7 @@
   <SettingItem icon="Hash" label="id" descriptionKey="packageMeta.basic.id.description">
     <div class="flex items-center gap-3">
       <span class="font-mono text-sm text-base-content/60">{{ meta.id }}</span>
-      <button class="btn btn-sm btn-ghost gap-2" @click="handleRegenerateId">
-        <RefreshCw class="w-4 h-4" />
-        {{ t('packageMeta.basic.id.regenerate') }}
-      </button>
+      <IconButton action="regenerate" size="sm" @click="handleRegenerateId" />
     </div>
   </SettingItem>
 
@@ -42,9 +39,9 @@
 <script setup lang="ts">
   import { computed } from 'vue'
   import { useI18n } from 'vue-i18n'
-  import { RefreshCw } from '@lucide/vue'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
   import SettingItem from '@/editor/parts/SettingItem.vue'
+  import IconButton from '@/editor/parts/IconButton.vue'
   import { storeToRefs } from 'pinia'
   import { dialog } from '@/common/Dialog/dialogState'
   import { generateId } from '@/types/core'
