@@ -3,3 +3,4 @@
 // カテゴリごとの型定義を公開
 export * from './bot'
 export * from './game'
+export * from './counter'

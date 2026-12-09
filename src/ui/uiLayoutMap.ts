@@ -15,6 +15,8 @@ export const uiLayoutMap: Partial<Record<NonNullable<UiLayoutType>, UiKind[]>> =
   gameRanking: ['gameRanking'],
   // おみくじ
   kujibikiPanel: ['kujibikiPanel', 'characterStage'],
+  // ライバーカウンター
+  cookieCounter: ['cookieCounter'],
 }
 
 /**

@@ -4,7 +4,7 @@ import { z } from 'zod'
 /**
  * レイアウトプリセット
  */
-export const uiLayouts = ['commentBubble', 'gameRanking', 'kujibikiPanel'] as const
+export const uiLayouts = ['commentBubble', 'gameRanking', 'kujibikiPanel', 'cookieCounter'] as const
 
 export const UiLayoutSchema = z.string()
 export type UiLayoutType = z.infer<typeof UiLayoutSchema>
