@@ -25,14 +25,17 @@ export const appInfoEditorMessages = {
       ui: {
         title: 'UI(アイテム)',
         description: 'ジェネレーターで表示できるUI',
+        empty: '該当する項目はありません',
       },
       layout: {
         title: 'レイアウト',
         description: 'UIの配置プリセット',
+        empty: '該当する項目はありません',
       },
       gameScript: {
         title: 'スクリプト',
         description: '複雑な処理でミニゲーム等を実現します',
+        empty: '該当する項目はありません',
       },
     },
     settings: {
