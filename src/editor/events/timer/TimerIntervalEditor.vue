@@ -107,6 +107,14 @@
     :helpUrl="TIMER_CONDITION_HELP_URL"
     :helpLabel="t('timerInterval.conditionHelpLabel')"
   >
+    <template #help>
+      <p class="text-xs">{{ t('timerInterval.conditionHelpDescription') }}</p>
+      <div class="text-xs">
+        <p class="font-semibold">{{ t('timerInterval.conditionHelpExampleLabel') }}</p>
+        <code class="block mt-1">fireworks_on == 1</code>
+        <code class="block">announce_count &lt; 5</code>
+      </div>
+    </template>
     <input
       type="text"
       :value="modelValue.expression ?? ''"
