@@ -14,30 +14,6 @@ export const triggerGiftMessages = {
       all: {
         label: '全て',
       },
-      blue: {
-        label: '200円未満',
-      },
-      lightBlue: {
-        label: '200-499円',
-      },
-      green: {
-        label: '500-999円',
-      },
-      yellow: {
-        label: '1000-1999円',
-      },
-      orange: {
-        label: '2000-4999円',
-      },
-      pink: {
-        label: '5000-9999円',
-      },
-      red: {
-        label: '10000円-19999円',
-      },
-      purple: {
-        label: '20000円以上',
-      },
     },
   },
 } as const
