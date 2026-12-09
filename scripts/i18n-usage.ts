@@ -58,9 +58,10 @@ const descendantLeaves = (pattern: string): string[] =>
 for (const file of sourceFiles) {
   const source = readFileSync(file, 'utf8')
   const sourcePath = file.split(String.fromCharCode(92)).join('/')
-  const constantStrings = new Map(
-    [...source.matchAll(/\bconst\s+(\w+)\s*=\s*(['"])([^'"\n]+)\2/g)].map((match) => [match[1], match[3]])
-  )
+  const constantStrings = new Map<string, string>([
+    ...[...source.matchAll(/\b(?:const|let)\s+(\w+)\s*=\s*(['"])([^'"\n]+)\2/g)].map((match) => [match[1], match[3]] as [string, string]),
+    ...[...source.matchAll(/\b(?:const|let)\s+(\w+)\s*=\s*`([^`]+)`/g)].map((match) => [match[1], match[2]] as [string, string]),
+  ])
 
   // import alias が別関数を指す場合、そのローカル名 t は vue-i18n API として扱わない。
   const hasNonI18nTAlias = [...source.matchAll(/import\s*\{([^}]+)\}\s*from\s*(['"])([^'"]+)\2/g)]
@@ -81,7 +82,10 @@ for (const file of sourceFiles) {
   // t(variable) のように引数の出所を静的に追えない参照は、未解決として隠さず手動確認へ出す。
   const variableCall = new RegExp('(?<![\\w$.])' + translationApis + "\\s*\\(\\s*([A-Za-z_$][\\w$]*)\\s*[,)]", 'g')
   for (const match of source.matchAll(variableCall)) {
-    if (!constantStrings.has(match[1])) manualReview.push({
+    const value = constantStrings.get(match[1])
+    if (value !== undefined) {
+      add(sourcePath, value.includes('${') ? toPattern(value, constantStrings) : value, 'dynamic variable call')
+    } else manualReview.push({
       source: sourcePath,
       pattern: match[1],
       dynamic: true,
@@ -218,9 +222,6 @@ const mainDiff = mainLeafKeyCount === null ? null : leafKeys.length - mainLeafKe
 
 const reportPath = resolve('development/work/editor-i18n-cleanup-report.md')
 mkdirSync(dirname(reportPath), { recursive: true })
-const previous = existsSync(reportPath)
-  ? readFileSync(reportPath, 'utf8')
-  : '# Editor i18n 使用状況レポート\n'
 // これらは受け取ったキーを翻訳 API に渡すだけの中継部品・コールバック。
 // キーの出所は呼び出し側の labelKey/titleKey 等、または既知の翻訳関数呼び出し側で検出する。
 const passThroughWrappers = new Set([
@@ -267,7 +268,7 @@ const section = [
   ...unresolvedDynamic.map((ref) => '- ' + ref.pattern + ' (' + ref.kind + '; ' + ref.source + ')'),
   '',
 ].join('\n')
-writeFileSync(reportPath, previous.trimEnd() + '\n\n' + section, 'utf8')
+writeFileSync(reportPath, '# Editor i18n 使用状況レポート\n\n' + section, 'utf8')
 console.log(
   '[i18n:usage] ' + leafKeys.length + ' keys; unused ' + unused.length +
   '; dynamic-only ' + dynamicOnly.length +
