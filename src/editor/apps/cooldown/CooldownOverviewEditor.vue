@@ -53,17 +53,15 @@
               </label>
             </td>
             <td class="align-top">
-              <CooldownPeerList :peers="row.blockedBy" @go="goTo" />
+              <CooldownPeerList :peers="row.blockedBy" />
             </td>
             <td class="align-top">
-              <CooldownPeerList :peers="row.blocks" @go="goTo" />
+              <CooldownPeerList :peers="row.blocks" />
             </td>
           </tr>
         </tbody>
       </table>
     </div>
-
-    <p class="text-xs opacity-60">{{ t('cooldownOverview.note') }}</p>
   </div>
 </template>
 
