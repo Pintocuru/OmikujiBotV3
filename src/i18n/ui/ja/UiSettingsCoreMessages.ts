@@ -43,6 +43,7 @@ export const uiSettingsCore = {
         zeroNote: 'コンソールのチーム数が0(チーム区分なし)のため、本番ではチーム表示は出ません',
       },
       character: {
+        title: 'チームキャラクター設定',
         label: 'チーム{n}のキャラクター',
       },
     },
