@@ -63,7 +63,7 @@ for (const file of sourceFiles) {
     : '(?:t|te|tm|rt|tc|translate|\\$t)'
 
   // vue-i18n のキー参照 API。別関数の alias t は除外する。
-  const staticCall = new RegExp(translationApis + "\\s*\\(\\s*(['\\"])([^'\\"\\n]+)\\1", 'g')
+  const staticCall = new RegExp(translationApis + String.raw`\s*\(\s*(['"])([^'"\n]+)\1`, 'g')
   for (const match of source.matchAll(staticCall)) {
     // コメント例 notify.success(t('...')) をキー参照として数えない。
     if (match[2] !== '...') add(sourcePath, match[2], 'static call')
