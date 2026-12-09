@@ -15,6 +15,6 @@ export const manifest = defineManifest({
     commentBubble: ['bubble'],
     gameRanking: ['standard'],
     cookieCounter: ['standard'],
-    kujibikiPanel: ['standard', 'fortune'],
+    kujibikiPanel: ['standard'],
   },
 })

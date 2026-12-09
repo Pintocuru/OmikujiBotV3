@@ -22,7 +22,7 @@ export const coreManifest = defineManifest({
     commentBubble: ['bubble'],
     gameRanking: ['standard'],
     cookieCounter: ['standard'],
-    kujibikiPanel: ['standard', 'fortune'],
+    kujibikiPanel: ['standard'],
   },
 })
 
