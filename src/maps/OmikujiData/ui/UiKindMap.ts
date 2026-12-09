@@ -13,6 +13,7 @@ const knownUiKindIcons = {
   kujibikiPanel: 'Sparkles',
   userComment: 'MessagesSquare',
   cookieCounter: 'Hash',
+  userBoard: 'Users',
 } satisfies Record<KnownUiKind, LucideIconName>
 
 /** UI 種別のアイコン。本体以外の UI(Product など)は、definition.ts の icon が registerUiDefinitions で追加する */
