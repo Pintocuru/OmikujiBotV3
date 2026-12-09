@@ -30,7 +30,7 @@ for (const file of sourceFiles) {
   for (const match of source.matchAll(staticCall)) add(file, match[2], 'static call')
   const dynamicCall = /(?:\b(?:t|translate)|\$t)\s*\(\s*\x60([^\x60]+)\x60/g
   for (const match of source.matchAll(dynamicCall)) add(file, toPattern(match[1]), 'dynamic call')
-  const keyProperty = /(?:labelKey|descriptionKey|titleKey|i18nPrefix|i18n-prefix|keyPrefix)\s*[:=]\s*(['"])([^'"\n]+)\1/g
+  const keyProperty = /(?:labelKey|descriptionKey|titleKey|label-key|description-key|title-key|i18nPrefix|i18n-prefix|i18n-base-of|keyPrefix)\s*[:=]\s*(['"])([^'"\n]+)\1/g
   for (const match of source.matchAll(keyProperty)) add(file, match[2], 'key property')
   const prefixFunction = /(?:function\s+|const\s+)([\w$]*(?:I18nBase|KeyPrefix|Prefix)[\w$]*)[\s\S]{0,1800}?\n?}/g
   for (const match of source.matchAll(prefixFunction)) {
