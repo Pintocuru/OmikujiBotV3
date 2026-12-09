@@ -15,7 +15,8 @@
     "test:product": "cross-env OMIKUJI_TEST_TARGET=product vitest run",
     "build": "tsx packages/build.ts",
     "build:private": "tsx products/packages/build.ts",
-    "build:plugin": "vite build --config tools/viteConfig/vite.botPlugin.build.ts"
+    "build:plugin": "vite build --config tools/viteConfig/vite.botPlugin.build.ts",
+    "i18n:usage": "tsx scripts/i18n-usage.ts"
   },
   "type": "module",
   "author": "Pintocuru",
