@@ -32,8 +32,6 @@ export const appItemsCharactersMessages = {
     layer: {
       title: '画像レイヤー',
       add: 'レイヤーを追加',
-      moveUp: 'レイヤーを上へ移動',
-      moveDown: 'レイヤーを下へ移動',
       remove: 'レイヤーを削除',
       path: 'レイヤー{n}の画像パス',
       detect: '画像を検出',

@@ -32,7 +32,6 @@ export const packageMetaMessages = {
     basic: {
       id: {
         description: 'プラグインでの保存名',
-        regenerate: '再生成',
         confirmTitle: 'IDを変更しますか？',
         confirmText: '変更すると、パッケージIDを再生成します。',
         confirm: '変更する',

@@ -1,7 +1,6 @@
 // src/i18n/editor/ja/helpers/CharacterChangerMessages.ts
 export const characterChangerMessages = {
   mapping: {
-    clearAll: 'すべてクリア',
     before: '変更前',
     after: '変更後',
     emptyKey: '空欄',
