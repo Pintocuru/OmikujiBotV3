@@ -1,14 +1,14 @@
 # Editor i18n 使用状況レポート
 
-## 検証強化レポート: 2026-12-09T12:41:28.333Z
+## 検証強化レポート: 2026-12-09T21:02:23.818Z
 
 - main 葉キー数: 1432
-- 現ブランチ葉キー数: 1399
-- main → 現ブランチ差: -33
-- 参照あり(静的・動的): 1399
-- 参照ゼロ候補: 0
-- 動的参照でのみ到達: 408
-- 解決できない動的参照: 3
+- 現ブランチ葉キー数: 1359
+- main → 現ブランチ差: -73
+- 参照あり(静的・動的): 1353
+- 参照ゼロ候補: 6
+- 動的参照でのみ到達: 369
+- 解決できない動的参照: 0
 - 参照先なし: 0
 - 要手動確認(t(variable)): 0
 
@@ -25,8 +25,15 @@
 - src/editor/shell/IssuesBadge.vue
 - src/manager/components/ManagerFileItem.vue
 - src/common/buildValidation/DataMismatchNotice.vue
+- src/editor/parts/IconRadioGroup.vue
 
 ### 参照ゼロ候補
+- characterImage.layer.moveUp
+- characterImage.layer.moveDown
+- packageMeta.basic.id.regenerate
+- scenarioStep.toolbar.copy
+- scenarioStep.toolbar.paste
+- mapping.clearAll
 
 ### 動的参照でのみ到達できるキー
 - categories.jsonMerge.label
@@ -179,34 +186,6 @@
 - uiSettings.fontFamily.categories.rounded
 - uiSettings.fontFamily.categories.handwriting
 - uiSettings.fontFamily.categories.display
-- mapText.fontFamily.notoSansJp
-- mapText.fontFamily.mplus1p
-- mapText.fontFamily.mplus2
-- mapText.fontFamily.bizUdGothic
-- mapText.fontFamily.lineSeedJp
-- mapText.fontFamily.kosugiMaru
-- mapText.fontFamily.mplusRounded1c
-- mapText.fontFamily.kiwiMaru
-- mapText.fontFamily.notoSerifJp
-- mapText.fontFamily.shipporiMincho
-- mapText.fontFamily.kaiseiDecol
-- mapText.fontFamily.zenOldMincho
-- mapText.fontFamily.zenAntique
-- mapText.fontFamily.hachiMaruPop
-- mapText.fontFamily.yuseiMagic
-- mapText.fontFamily.zenKurenaido
-- mapText.fontFamily.kleeOne
-- mapText.fontFamily.yujiMai
-- mapText.fontFamily.newTegomin
-- mapText.fontFamily.dotGothic
-- mapText.fontFamily.wdxlLubrifont
-- mapText.fontFamily.pottaOne
-- mapText.fontFamily.mochiyPop
-- mapText.fontFamily.rocknrollOne
-- mapText.fontFamily.reggaeOne
-- mapText.fontFamily.rampartOne
-- mapText.fontFamily.stick
-- mapText.fontFamily.delaGothicOne
 - categories.jsonMerge.description
 - categories.comments.description
 - categories.timers.description
@@ -234,6 +213,13 @@
 - editorPreview.testComment.themes.game
 - editorPreview.testComment.themes.music
 - editorPreview.testComment.themes.craft
+- common.actions.addValue
+- common.actions.drawTest
+- common.actions.edit
+- common.actions.moveDown
+- common.actions.moveUp
+- common.actions.regenerate
+- common.actions.clear
 - editorUi.colorPicker.tabs.cute
 - editorUi.colorPicker.tabs.cool
 - editorUi.colorPicker.tabs.cyber
@@ -267,27 +253,9 @@
 - triggerGift.kinds.paid.label
 - triggerGift.kinds.free.label
 - triggerGift.kinds.member.label
-- triggerGift.conditions.all.label
-- triggerGift.conditions.blue.label
-- triggerGift.conditions.lightBlue.label
-- triggerGift.conditions.green.label
-- triggerGift.conditions.yellow.label
-- triggerGift.conditions.orange.label
-- triggerGift.conditions.pink.label
-- triggerGift.conditions.red.label
-- triggerGift.conditions.purple.label
 - mapText.syokenCondition.syoken.label
 - mapText.syokenCondition.again.label
 - mapText.syokenCondition.firstVisit.label
-- timerInterval.presets.s30
-- timerInterval.presets.s60
-- timerInterval.presets.s120
-- timerInterval.presets.s180
-- timerInterval.presets.s300
-- timerInterval.presets.s600
-- timerInterval.presets.s900
-- timerInterval.presets.s1800
-- timerInterval.presets.s3600
 - serviceTrigger.conditions.upVote
 - serviceTrigger.conditions.viewer
 - serviceTrigger.conditions.follower
@@ -439,6 +407,3 @@
 - appInfoEditor.features.gameScript.description
 
 ### 解決できない動的参照
-- i18nBase(key) (dynamic call: unresolved function interpolation; src/editor/parts/IconRadioGroup.vue)
-- i18nBase(key) (dynamic call: unresolved function interpolation; src/editor/parts/IconRadioGroup.vue)
-- i18nBase(key) (dynamic call: unresolved function interpolation; src/editor/parts/IconRadioGroup.vue)
