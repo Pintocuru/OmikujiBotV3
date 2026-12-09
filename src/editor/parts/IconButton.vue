@@ -55,9 +55,10 @@
 
   defineEmits<{ click: [event: MouseEvent] }>()
 
-  const { t } = useI18n()
+  const composer = useI18n()
+  const { t } = composer
   const action = computed(() => props.action)
-  const tip = computed(() => t(props.tipKey ?? `common.actions.${action.value}`))
+  const tip = computed(() => (props.tipKey ? composer.t(props.tipKey) : t(`common.actions.${action.value}`)))
   const IconComponent = computed(() => resolveLucideIcon(props.icon ?? actionIcons[props.action]))
   const buttonClass = computed(() => [
     'btn',
