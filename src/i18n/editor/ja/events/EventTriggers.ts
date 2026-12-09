@@ -73,16 +73,5 @@ export const eventTriggersMessages = {
     conditionLabel: '動作条件（判定式）',
     conditionDescription: '式が成立したときだけ実行。空欄なら常に実行',
     conditionHelpLabel: '書き方と例',
-    presets: {
-      s30: '30秒',
-      s60: '1分',
-      s120: '2分',
-      s180: '3分',
-      s300: '5分',
-      s600: '10分',
-      s900: '15分',
-      s1800: '30分',
-      s3600: '1時間',
-    },
   },
 } as const
