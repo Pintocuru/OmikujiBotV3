@@ -26,6 +26,7 @@ const attachments: Partial<Record<UiKind, UiEditorEntry>> = {
     preview: () => import('@/ui/bot/KujibikiPanel/editor/KujibikiPanelMessagePreview.vue'),
   },
   userComment: () => import('@/ui/comment/UserComment/editor/UserCommentEditor.vue'),
+  userBoard: () => import('@/ui/user/UserBoard/editor/UserBoardEditor.vue'),
 }
 
 /** Product 固有 UI などのエディター添付を登録する(二重登録は例外) */
