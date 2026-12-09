@@ -7,6 +7,7 @@ import {
   mkdirSync,
   mkdtempSync,
   readFileSync,
+  rmSync,
   writeFileSync,
 } from 'node:fs'
 import { dirname, resolve } from 'node:path'
@@ -38,11 +39,17 @@ const sourceFiles = [...globSync('src/**/*.ts'), ...globSync('src/**/*.vue')].fi
     !normalized.startsWith('src/console/')
 })
 const add = (source: string, pattern: string, kind: string) =>
-  refs.push({ source, pattern, dynamic: pattern.includes('__DYNAMIC_SEGMENT__'), kind })
-const toPattern = (template: string, constants: Map<string, string>) =>
-  template.replace(/\$\{([^}]+)\}/g, (_match, expression: string) =>
-    constants.get(expression.trim()) ?? '__DYNAMIC_SEGMENT__'
-  )
+  refs.push({ source, pattern, dynamic: pattern.includes('__DYNAMIC_SEGMENT__') || pattern.includes('__DYNAMIC_MULTI_SEGMENT__'), kind })
+const toPattern = (template: string, constants: Map<string, string>, depth = 0): string => {
+  if (depth > 5) return template.replace(/\$\{[^}]+\}/g, '__DYNAMIC_SEGMENT__')
+  return template.replace(/\$\{([^}]+)\}/g, (_match, expression: string) => {
+    const resolved = constants.get(expression.trim())
+    if (resolved === undefined) {
+      return expression.includes('(') ? '__DYNAMIC_MULTI_SEGMENT__' : '__DYNAMIC_SEGMENT__'
+    }
+    return resolved.includes('${') ? toPattern(resolved, constants, depth + 1) : resolved
+  })
+}
 const existsAsPath = (pattern: string): boolean =>
   allPaths.has(pattern) || [...allPaths].some((path) => path.startsWith(pattern + '.'))
 const descendantLeaves = (pattern: string): string[] =>
@@ -214,6 +221,20 @@ mkdirSync(dirname(reportPath), { recursive: true })
 const previous = existsSync(reportPath)
   ? readFileSync(reportPath, 'utf8')
   : '# Editor i18n 使用状況レポート\n'
+// これらは受け取ったキーを翻訳 API に渡すだけの中継部品・コールバック。
+// キーの出所は呼び出し側の labelKey/titleKey 等、または既知の翻訳関数呼び出し側で検出する。
+const passThroughWrappers = new Set([
+  'src/editor/parts/SettingItem.vue',
+  'src/editor/parts/SectionCard.vue',
+  'src/editor/parts/SubSectionHeader.vue',
+  'src/editor/helpers/useTestPost.ts',
+  'src/editor/ui/conditions/LayoutEditor.vue',
+  'src/editor/shell/IssuesBadge.vue',
+  'src/manager/components/ManagerFileItem.vue',
+  'src/common/buildValidation/DataMismatchNotice.vue',
+])
+const unresolvedManualReview = manualReview.filter((ref) => !passThroughWrappers.has(ref.source))
+
 const section = [
   '## 検証強化レポート: ' + new Date().toISOString(),
   '',
@@ -225,13 +246,16 @@ const section = [
   '- 動的参照でのみ到達: ' + dynamicOnly.length,
   '- 解決できない動的参照: ' + unresolvedDynamic.length,
   '- 参照先なし: ' + missingRefs.length,
-  '- 要手動確認(t(variable)): ' + manualReview.length,
+  '- 要手動確認(t(variable)): ' + unresolvedManualReview.length,
   '',
   '### 参照先なし',
   ...missingRefs.map((ref) => '- ' + ref.pattern + ' (' + ref.kind + '; ' + ref.source + ')'),
   '',
   '### 要手動確認(t(variable))',
-  ...manualReview.map((ref) => '- ' + ref.pattern + ' (' + ref.source + ')'),
+  ...unresolvedManualReview.map((ref) => '- ' + ref.pattern + ' (' + ref.source + ')'),
+  '',
+  '### 中継点として許可した部品',
+  ...[...passThroughWrappers].map((file) => '- ' + file),
   '',
   '### 参照ゼロ候補',
   ...unused.map((key) => '- ' + key),
@@ -249,7 +273,7 @@ console.log(
   '; dynamic-only ' + dynamicOnly.length +
   '; unresolved dynamic ' + unresolvedDynamic.length +
   '; missing refs ' + missingRefs.length +
-  '; manual review ' + manualReview.length +
+  '; manual review ' + unresolvedManualReview.length +
   '; main ' + (mainLeafKeyCount ?? 'unavailable') +
   '; delta ' + (mainDiff === null ? 'unavailable' : (mainDiff >= 0 ? '+' : '') + mainDiff)
 )
