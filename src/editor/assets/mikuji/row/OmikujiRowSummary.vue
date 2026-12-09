@@ -16,7 +16,13 @@
         <!-- おみくじ名前 -->
         <span class="truncate">{{ item.name || t('omikujiItem.summary.unnamed') }}</span>
         <!-- 名前・説明の編集 -->
-        <IconButton action="edit" size="sm" class="shrink-0" @click.stop="emit('open', 'base')" />
+        <IconButton
+          action="edit"
+          size="sm"
+          tip-key="omikujiItem.summary.editNameDescription"
+          class="shrink-0"
+          @click.stop="emit('open', 'base')"
+        />
       </div>
       <!-- 説明 -->
       <div v-if="item.description" class="text-xs opacity-70 truncate">{{ item.description }}</div>
