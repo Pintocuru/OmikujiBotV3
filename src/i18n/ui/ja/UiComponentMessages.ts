@@ -16,9 +16,7 @@ export const uiComponentMessages = {
     },
     kujibikiPanel: {
       tarot: { label: 'タロット' },
-      bigBang: { label: 'ビッグバン' },
       omikuji: { label: 'おみくじ' },
-      flower: { label: 'フラワー占い' },
     },
   },
 } as const
