@@ -1457,3 +1457,572 @@
 - mapText.gameMeta.UserTagRegister.description
 
 ### 解決できない動的参照(要手動確認)
+
+## 検証強化レポート: 2026-12-09T11:09:39.523Z
+
+- main 葉キー数: 1432
+- 現ブランチ葉キー数: 1409
+- main → 現ブランチ差: -23
+- 参照あり(静的・動的): 1327
+- 参照ゼロ候補: 82
+- 動的参照でのみ到達: 332
+- 解決できない動的参照: 0
+- 参照先なし: 96
+- 要手動確認(t(variable)): 37
+
+### 参照先なし
+- Deep Ocean (static call; src/editor/parts/ColorPicker/presets/cool.ts)
+- Midnight Navy (static call; src/editor/parts/ColorPicker/presets/cool.ts)
+- Cobalt (static call; src/editor/parts/ColorPicker/presets/cool.ts)
+- Graphite Blue (static call; src/editor/parts/ColorPicker/presets/cool.ts)
+- Slate Teal (static call; src/editor/parts/ColorPicker/presets/cool.ts)
+- Steel (static call; src/editor/parts/ColorPicker/presets/cool.ts)
+- Monochrome (static call; src/editor/parts/ColorPicker/presets/cool.ts)
+- Ink Black (static call; src/editor/parts/ColorPicker/presets/cool.ts)
+- Snow White (static call; src/editor/parts/ColorPicker/presets/cool.ts)
+- Frost (static call; src/editor/parts/ColorPicker/presets/cool.ts)
+- Silver Moon (static call; src/editor/parts/ColorPicker/presets/cool.ts)
+- Arctic Mint (static call; src/editor/parts/ColorPicker/presets/cool.ts)
+- Warm Toast (static call; src/editor/parts/ColorPicker/presets/cozy.ts)
+- Milk Tea (static call; src/editor/parts/ColorPicker/presets/cozy.ts)
+- Honey Butter (static call; src/editor/parts/ColorPicker/presets/cozy.ts)
+- Pancake (static call; src/editor/parts/ColorPicker/presets/cozy.ts)
+- Fresh Salad (static call; src/editor/parts/ColorPicker/presets/cozy.ts)
+- Matcha Latte (static call; src/editor/parts/ColorPicker/presets/cozy.ts)
+- Sunny Day (static call; src/editor/parts/ColorPicker/presets/cozy.ts)
+- Tomato Soup (static call; src/editor/parts/ColorPicker/presets/cozy.ts)
+- Curry Spice (static call; src/editor/parts/ColorPicker/presets/cozy.ts)
+- Berry Jam (static call; src/editor/parts/ColorPicker/presets/cozy.ts)
+- Forest Walk (static call; src/editor/parts/ColorPicker/presets/cozy.ts)
+- Cocoa (static call; src/editor/parts/ColorPicker/presets/cozy.ts)
+- Sakura Milk (static call; src/editor/parts/ColorPicker/presets/cute.ts)
+- Strawberry Cream (static call; src/editor/parts/ColorPicker/presets/cute.ts)
+- Rose Quartz (static call; src/editor/parts/ColorPicker/presets/cute.ts)
+- Peach Soda (static call; src/editor/parts/ColorPicker/presets/cute.ts)
+- Lemon Cream (static call; src/editor/parts/ColorPicker/presets/cute.ts)
+- Mint Choco (static call; src/editor/parts/ColorPicker/presets/cute.ts)
+- Cotton Candy (static call; src/editor/parts/ColorPicker/presets/cute.ts)
+- Baby Blue (static call; src/editor/parts/ColorPicker/presets/cute.ts)
+- Dream Pop (static call; src/editor/parts/ColorPicker/presets/cute.ts)
+- Lavender Milk (static call; src/editor/parts/ColorPicker/presets/cute.ts)
+- Cherry Pop (static call; src/editor/parts/ColorPicker/presets/cute.ts)
+- Bubblegum (static call; src/editor/parts/ColorPicker/presets/cute.ts)
+- Neon Pink (static call; src/editor/parts/ColorPicker/presets/cyber.ts)
+- Cyan Glitch (static call; src/editor/parts/ColorPicker/presets/cyber.ts)
+- Matrix (static call; src/editor/parts/ColorPicker/presets/cyber.ts)
+- Synthwave (static call; src/editor/parts/ColorPicker/presets/cyber.ts)
+- Laser Lime (static call; src/editor/parts/ColorPicker/presets/cyber.ts)
+- Hologram (static call; src/editor/parts/ColorPicker/presets/cyber.ts)
+- Night City (static call; src/editor/parts/ColorPicker/presets/cyber.ts)
+- Violet Circuit (static call; src/editor/parts/ColorPicker/presets/cyber.ts)
+- Red Alert (static call; src/editor/parts/ColorPicker/presets/cyber.ts)
+- Blue Screen (static call; src/editor/parts/ColorPicker/presets/cyber.ts)
+- Toxic (static call; src/editor/parts/ColorPicker/presets/cyber.ts)
+- Chrome (static call; src/editor/parts/ColorPicker/presets/cyber.ts)
+- Gothic Rose (static call; src/editor/parts/ColorPicker/presets/dark.ts)
+- Vampire (static call; src/editor/parts/ColorPicker/presets/dark.ts)
+- Black Lace (static call; src/editor/parts/ColorPicker/presets/dark.ts)
+- Midnight Violet (static call; src/editor/parts/ColorPicker/presets/dark.ts)
+- Rosary (static call; src/editor/parts/ColorPicker/presets/dark.ts)
+- Ghost Night (static call; src/editor/parts/ColorPicker/presets/dark.ts)
+- Blood Moon (static call; src/editor/parts/ColorPicker/presets/dark.ts)
+- Graveyard (static call; src/editor/parts/ColorPicker/presets/dark.ts)
+- Halloween Pumpkin (static call; src/editor/parts/ColorPicker/presets/dark.ts)
+- Witch Brew (static call; src/editor/parts/ColorPicker/presets/dark.ts)
+- Cursed Candy (static call; src/editor/parts/ColorPicker/presets/dark.ts)
+- Bat Wing (static call; src/editor/parts/ColorPicker/presets/dark.ts)
+- Showa Cafe (static call; src/editor/parts/ColorPicker/presets/retro.ts)
+- Cream Soda (static call; src/editor/parts/ColorPicker/presets/retro.ts)
+- Retro Pop (static call; src/editor/parts/ColorPicker/presets/retro.ts)
+- Vintage Rose (static call; src/editor/parts/ColorPicker/presets/retro.ts)
+- Sepia (static call; src/editor/parts/ColorPicker/presets/retro.ts)
+- Old Film (static call; src/editor/parts/ColorPicker/presets/retro.ts)
+- Pixel Arcade (static call; src/editor/parts/ColorPicker/presets/retro.ts)
+- Brass Gear (static call; src/editor/parts/ColorPicker/presets/retro.ts)
+- Copper Pipe (static call; src/editor/parts/ColorPicker/presets/retro.ts)
+- Verdigris (static call; src/editor/parts/ColorPicker/presets/retro.ts)
+- Clockwork (static call; src/editor/parts/ColorPicker/presets/retro.ts)
+- Airship (static call; src/editor/parts/ColorPicker/presets/retro.ts)
+- ... (static call; src/common/Notice/notify.ts)
+- uiSettings.userBoard.character.title (static call; src/ui/user/UserBoard/editor/UserBoardEditor.vue)
+- uiSettings.cookieCounter.character.title (static call; src/ui/counter/CookieCounter/editor/CookieCounterEditor.vue)
+- sectionTabs (key property; src/editor/ui/UiEditor.vue)
+- i18nBaseOf (key property; src/editor/ui/UiEditor.vue)
+- sec.labelKey (key property; src/editor/ui/UiEditor.vue)
+- sec.descriptionKey (key property; src/editor/ui/UiEditor.vue)
+- titleKey (key property; src/editor/parts/SubSection.vue)
+- descriptionKey (key property; src/editor/parts/SubSection.vue)
+- `categories.${selectedCategory}.label` (key property; src/editor/content/ContentArea.vue)
+- `categories.${selectedCategory}.description` (key property; src/editor/content/ContentArea.vue)
+- content.section.labelKey (key property; src/editor/content/ItemEditor.vue)
+- content.section.descriptionKey (key property; src/editor/content/ItemEditor.vue)
+- stepChoiceI18nBase (key property; src/editor/assets/scenarios/items/ScenarioStepItem.vue)
+- `mapText.gameParams.${gameKey}.${input.key}.label` (key property; src/editor/assets/scenarios/gameScript/GameScriptParamFields.vue)
+- `mapText.gameParams.${gameKey}.${input.key}.description` (key property; src/editor/assets/scenarios/gameScript/GameScriptParamFields.vue)
+- sectionTabs (key property; src/editor/apps/appInfo/AppInfoEditor.vue)
+- i18nBaseOf (key property; src/editor/apps/appInfo/AppInfoEditor.vue)
+- sec.labelKey (key property; src/editor/apps/appInfo/AppInfoEditor.vue)
+- sec.descriptionKey (key property; src/editor/apps/appInfo/AppInfoEditor.vue)
+- field.labelKey (key property; src/editor/apps/appInfo/meta/PackageBasicInfo.vue)
+- field.descriptionKey (key property; src/editor/apps/appInfo/meta/PackageBasicInfo.vue)
+- `appInfoEditor.features.${section.id}.title` (key property; src/editor/apps/appInfo/AvailableFeatures/AvailableFeaturesInfo.vue)
+- `appInfoEditor.features.${section.id}.description` (key property; src/editor/apps/appInfo/AvailableFeatures/AvailableFeaturesInfo.vue)
+
+### 要手動確認(t(variable))
+- key (src/manager/stores/useApiCore.ts)
+- key (src/manager/stores/useApiFileActions.ts)
+- key (src/manager/stores/useApiFileActions.ts)
+- key (src/manager/stores/useApiLoadActions.ts)
+- key (src/manager/stores/useApiLoadActions.ts)
+- key (src/manager/stores/useApiSaveActions.ts)
+- key (src/manager/stores/useApiSaveActions.ts)
+- key (src/manager/composables/useOpenLocal.ts)
+- key (src/manager/composables/useOpenPackage.ts)
+- key (src/manager/composables/useOpenPackage.ts)
+- key (src/engine/GameScriptPlay/GameScriptManager.ts)
+- key (src/editor/stores/composables/useDataIO.ts)
+- key (src/editor/stores/composables/useDataIO.ts)
+- key (src/editor/stores/composables/useDataMerge.ts)
+- key (src/editor/stores/composables/useDataMerge.ts)
+- key (src/editor/shell/useSaveActions.ts)
+- key (src/editor/shell/useSaveActions.ts)
+- key (src/editor/helpers/confirmSaveWithIssues.ts)
+- key (src/editor/helpers/confirmSaveWithIssues.ts)
+- key (src/editor/helpers/useTestPost.ts)
+- key (src/editor/helpers/useTestPost.ts)
+- key (src/editor/helpers/useTestPost.ts)
+- key (src/editor/helpers/shared/processTestPlaceholder.ts)
+- key (src/editor/helpers/presetsExport/useConfigExport.ts)
+- key (src/editor/helpers/KeyEditor/keyEditorValidation.ts)
+- key (src/editor/helpers/KeyEditor/composables/useKeyEditor.ts)
+- key (src/editor/helpers/KeyEditor/composables/useKeyEditor.ts)
+- key (src/common/buildValidation/validateAgainstBuild.test.ts)
+- key (src/manager/components/ManagerFileItem.vue)
+- key (src/editor/ui/conditions/LayoutEditor.vue)
+- key (src/editor/shell/IssuesBadge.vue)
+- key (src/editor/parts/SectionCard.vue)
+- key (src/editor/parts/SettingItem.vue)
+- key (src/editor/parts/SubSectionHeader.vue)
+- key (src/editor/assets/scenarios/gameScript/GameScriptParamFields.vue)
+- key (src/editor/assets/scenarios/gameScript/GameScriptParamFields.vue)
+- key (src/common/buildValidation/DataMismatchNotice.vue)
+
+### 参照ゼロ候補
+- mapText.gameParams.GouseiSuika.mode.label
+- mapText.gameParams.GouseiSuika.mode.description
+- mapText.gameParams.GouseiSuika.life.label
+- mapText.gameParams.GouseiSuika.life.description
+- mapText.gameParams.CommentBot.theme.label
+- mapText.gameParams.CommentBot.theme.description
+- mapText.gameParams.CommentBot.name.label
+- mapText.gameParams.CommentBot.name.description
+- mapText.gameParams.CommentBot.comments.label
+- mapText.gameParams.CommentBot.comments.description
+- mapText.gameParams.CommentBot.users.label
+- mapText.gameParams.CommentBot.users.description
+- mapText.gameParams.UserTagRegister.key.label
+- mapText.gameParams.UserTagRegister.key.description
+- mapText.gameParams.UserTagRegister.mode.label
+- mapText.gameParams.UserTagRegister.mode.description
+- mapText.gameParams.UserTagRegister.mode.options.fixed
+- mapText.gameParams.UserTagRegister.mode.options.regex
+- mapText.gameParams.UserTagRegister.value.label
+- mapText.gameParams.UserTagRegister.value.description
+- mapText.gameParams.UserTagRegister.pattern.label
+- mapText.gameParams.UserTagRegister.pattern.description
+- appInfoEditor.features.ui.title
+- appInfoEditor.features.ui.description
+- appInfoEditor.features.layout.title
+- appInfoEditor.features.layout.description
+- appInfoEditor.features.gameScript.title
+- appInfoEditor.features.gameScript.description
+- presets.comments.omikuji.label
+- presets.comments.omikuji.description
+- presets.comments.fortune.label
+- presets.comments.fortune.description
+- presets.comments.dice.label
+- presets.comments.dice.description
+- presets.comments.greeting.label
+- presets.comments.greeting.description
+- presets.comments.excludeUser.label
+- presets.comments.excludeUser.description
+- presets.timers.hourlyChime.label
+- presets.timers.hourlyChime.description
+- presets.timers.reminder.label
+- presets.timers.reminder.description
+- presets.timers.viewerWordParty.label
+- presets.timers.viewerWordParty.description
+- presets.services.upVotePeak.label
+- presets.services.upVotePeak.description
+- presets.services.viewerEvery10.label
+- presets.services.viewerEvery10.description
+- presets.services.followerUp.label
+- presets.services.followerUp.description
+- presets.reactions.maxLevel.label
+- presets.reactions.maxLevel.description
+- presets.reactions.heartBurst.label
+- presets.reactions.heartBurst.description
+- presets.mikuji.omikuji5.label
+- presets.mikuji.omikuji5.description
+- presets.mikuji.fortune.label
+- presets.mikuji.fortune.description
+- presets.mikuji.coinToss.label
+- presets.mikuji.coinToss.description
+- presets.scenarios.thanks.label
+- presets.scenarios.thanks.description
+- presets.scenarios.cheer.label
+- presets.scenarios.cheer.description
+- presets.placeholders.luckyColor.label
+- presets.placeholders.luckyColor.description
+- presets.placeholders.luckyItem.label
+- presets.placeholders.luckyItem.description
+- presets.placeholders.cheerWord.label
+- presets.placeholders.cheerWord.description
+- presets.characters.basic.label
+- presets.characters.basic.description
+- presets.characters.cool.label
+- presets.characters.cool.description
+- presets.characters.dark.label
+- presets.characters.dark.description
+- connections.noBox
+- uiSettings.kujibikiPanel.character.description
+- uiSettings.cookieCounter.character.description
+- uiSettings.common.emptyMessage
+- uiSettings.userBoard.component.label
+- uiSettings.userBoard.component.description
+
+### 動的参照でのみ到達できるキー
+- categories.jsonMerge.label
+- categories.comments.label
+- categories.timers.label
+- categories.services.label
+- categories.reactions.label
+- categories.pads.label
+- categories.scenarios.label
+- categories.placeholders.label
+- categories.orphans.label
+- categories.cooldown.label
+- categories.appInfo.label
+- mapText.defaultPlaceholder.viewer.label
+- mapText.defaultPlaceholder.upVote.label
+- mapText.defaultPlaceholder.follower.label
+- mapText.defaultPlaceholder.lc.label
+- mapText.defaultPlaceholder.tc.label
+- mapText.defaultPlaceholder.commenter.label
+- mapText.defaultPlaceholder.syoken.label
+- mapText.defaultPlaceholder.user.label
+- mapText.defaultPlaceholder.userId.label
+- mapText.defaultPlaceholder.price.label
+- mapText.defaultPlaceholder.giftCount.label
+- mapText.defaultPlaceholder.viewer.short
+- mapText.defaultPlaceholder.upVote.short
+- mapText.defaultPlaceholder.follower.short
+- mapText.defaultPlaceholder.lc.short
+- mapText.defaultPlaceholder.tc.short
+- mapText.defaultPlaceholder.commenter.short
+- mapText.defaultPlaceholder.syoken.short
+- mapText.defaultPlaceholder.user.short
+- mapText.defaultPlaceholder.userId.short
+- mapText.defaultPlaceholder.price.short
+- mapText.defaultPlaceholder.giftCount.short
+- uiSettings.gameRanking.sortOrder.options.new
+- uiSettings.gameRanking.sortOrder.options.high
+- uiSettings.gameRanking.sortOrder.options.low
+- uiSettings.counterSelector.default.options.syoken
+- uiSettings.counterSelector.default.options.commenter
+- uiSettings.counterSelector.default.options.lc
+- uiSettings.counterSelector.default.options.totalComments
+- uiSettings.counterSelector.default.options.upVote
+- uiSettings.counterSelector.default.options.viewer
+- uiSettings.counterSelector.default.options.totalPrice
+- uiSettings.counterSelector.default.options.follower
+- uiSettings.counterSelector.default.options.reaction
+- uiSettings.userComment.nameMode.options.userName
+- uiSettings.userComment.nameMode.options.anonymous
+- mapText.enterMotion.none.label
+- mapText.enterMotion.slideUp.label
+- mapText.enterMotion.slideDown.label
+- mapText.enterMotion.slideLeft.label
+- mapText.enterMotion.slideRight.label
+- mapText.enterMotion.flipInY.label
+- mapText.enterMotion.flipX.label
+- mapText.enterMotion.rotateIn.label
+- mapText.enterMotion.zoomIn.label
+- mapText.enterMotion.zoomInUp.label
+- mapText.enterMotion.zoomInDown.label
+- mapText.enterMotion.backInUp.label
+- mapText.enterMotion.backInDown.label
+- mapText.enterMotion.bounce.label
+- mapText.enterMotion.fade.label
+- uiSettings.commentBubble.preview.sample1
+- uiSettings.commentBubble.preview.sample2
+- uiSettings.characterStage.slots.axisX.label
+- uiSettings.characterStage.slots.axisY.label
+- uiSettings.characterStage.slots.axisX.description
+- uiSettings.characterStage.slots.axisY.description
+- uiSettings.characterStage.slots.anchors.topLeft
+- uiSettings.characterStage.slots.anchors.top
+- uiSettings.characterStage.slots.anchors.topRight
+- uiSettings.characterStage.slots.anchors.left
+- uiSettings.characterStage.slots.anchors.center
+- uiSettings.characterStage.slots.anchors.right
+- uiSettings.characterStage.slots.anchors.bottomLeft
+- uiSettings.characterStage.slots.anchors.bottom
+- uiSettings.characterStage.slots.anchors.bottomRight
+- mapText.uiLayout.commentBubble.description
+- mapText.uiLayout.gameRanking.description
+- mapText.uiLayout.cookieCounter.description
+- mapText.uiLayout.kujibikiPanel.description
+- mapText.uiLayout.userComment.description
+- mapText.uiLayout.userBoard.description
+- mapText.uiLayout.commentBubble.label
+- mapText.uiLayout.gameRanking.label
+- mapText.uiLayout.cookieCounter.label
+- mapText.uiLayout.kujibikiPanel.label
+- mapText.uiLayout.userComment.label
+- mapText.uiLayout.userBoard.label
+- mapText.uiKind.characterStage.label
+- mapText.uiKind.commentBubble.label
+- mapText.uiKind.gameRanking.label
+- mapText.uiKind.cookieCounter.label
+- mapText.uiKind.kujibikiPanel.label
+- mapText.uiKind.userComment.label
+- mapText.uiKind.userBoard.label
+- uiSettings.fontFamily.categories.all
+- uiSettings.fontFamily.categories.gothic
+- uiSettings.fontFamily.categories.mincho
+- uiSettings.fontFamily.categories.rounded
+- uiSettings.fontFamily.categories.handwriting
+- uiSettings.fontFamily.categories.display
+- mapText.fontFamily.notoSansJp
+- mapText.fontFamily.mplus1p
+- mapText.fontFamily.mplus2
+- mapText.fontFamily.bizUdGothic
+- mapText.fontFamily.lineSeedJp
+- mapText.fontFamily.kosugiMaru
+- mapText.fontFamily.mplusRounded1c
+- mapText.fontFamily.kiwiMaru
+- mapText.fontFamily.notoSerifJp
+- mapText.fontFamily.shipporiMincho
+- mapText.fontFamily.kaiseiDecol
+- mapText.fontFamily.zenOldMincho
+- mapText.fontFamily.zenAntique
+- mapText.fontFamily.hachiMaruPop
+- mapText.fontFamily.yuseiMagic
+- mapText.fontFamily.zenKurenaido
+- mapText.fontFamily.kleeOne
+- mapText.fontFamily.yujiMai
+- mapText.fontFamily.newTegomin
+- mapText.fontFamily.dotGothic
+- mapText.fontFamily.wdxlLubrifont
+- mapText.fontFamily.pottaOne
+- mapText.fontFamily.mochiyPop
+- mapText.fontFamily.rocknrollOne
+- mapText.fontFamily.reggaeOne
+- mapText.fontFamily.rampartOne
+- mapText.fontFamily.stick
+- mapText.fontFamily.delaGothicOne
+- categories.jsonMerge.description
+- categories.comments.description
+- categories.timers.description
+- categories.services.description
+- categories.reactions.description
+- categories.pads.description
+- categories.mikuji.description
+- categories.scenarios.description
+- categories.placeholders.description
+- categories.orphans.description
+- categories.cooldown.description
+- categories.appInfo.description
+- navigation.groups.events
+- navigation.groups.assets
+- navigation.groups.ui
+- navigation.groups.check
+- navigation.groups.other
+- shell.generator.background.checker
+- shell.generator.background.dark
+- shell.generator.background.light
+- editorPreview.testComment.pickMode.even
+- editorPreview.testComment.pickMode.regular
+- editorPreview.testComment.themes.chat
+- editorPreview.testComment.themes.cooking
+- editorPreview.testComment.themes.game
+- editorPreview.testComment.themes.music
+- editorPreview.testComment.themes.craft
+- editorUi.colorPicker.tabs.cute
+- editorUi.colorPicker.tabs.cool
+- editorUi.colorPicker.tabs.cyber
+- editorUi.colorPicker.tabs.retro
+- editorUi.colorPicker.tabs.dark
+- editorUi.colorPicker.tabs.cozy
+- editorUi.colorPicker.fields.name
+- editorUi.colorPicker.fields.text
+- editorUi.colorPicker.fields.background
+- editorUi.colorPicker.fields.accent
+- keyEditor.usage.events.comments
+- keyEditor.usage.events.timers
+- keyEditor.usage.events.services
+- keyEditor.usage.events.reactions
+- keyEditor.usage.events.pads
+- keyEditor.warning.notes.mikuji
+- keyEditor.warning.notes.scenarios
+- keyEditor.warning.notes.placeholders
+- keyEditor.warning.notes.characters
+- triggerAccess.conditions.basic.label
+- triggerAccess.conditions.member.label
+- triggerAccess.conditions.moderator.label
+- triggerAccess.conditions.owner.label
+- triggerAccess.conditions.anonymous.label
+- mapText.countUnit.lc.label
+- mapText.countUnit.tc.label
+- mapText.countComparison.lowerBound.label
+- mapText.countComparison.upperBound.label
+- mapText.countComparison.equal.label
+- mapText.countComparison.loop.label
+- triggerGift.kinds.paid.label
+- triggerGift.kinds.free.label
+- triggerGift.kinds.member.label
+- triggerGift.conditions.all.label
+- triggerGift.conditions.blue.label
+- triggerGift.conditions.lightBlue.label
+- triggerGift.conditions.green.label
+- triggerGift.conditions.yellow.label
+- triggerGift.conditions.orange.label
+- triggerGift.conditions.pink.label
+- triggerGift.conditions.red.label
+- triggerGift.conditions.purple.label
+- mapText.syokenCondition.syoken.label
+- mapText.syokenCondition.again.label
+- mapText.syokenCondition.firstVisit.label
+- timerInterval.presets.s30
+- timerInterval.presets.s60
+- timerInterval.presets.s120
+- timerInterval.presets.s180
+- timerInterval.presets.s300
+- timerInterval.presets.s600
+- timerInterval.presets.s900
+- timerInterval.presets.s1800
+- timerInterval.presets.s3600
+- serviceTrigger.conditions.upVote
+- serviceTrigger.conditions.viewer
+- serviceTrigger.conditions.follower
+- mapText.serviceCondition.changed.label
+- mapText.serviceCondition.increased.label
+- mapText.serviceCondition.decreased.label
+- mapText.serviceCondition.greaterThanPeak.label
+- mapText.serviceCondition.lowerBound.label
+- mapText.serviceCondition.upperBound.label
+- mapText.serviceCondition.equal.label
+- mapText.serviceCondition.loop.label
+- mapText.serviceCondition.changed.description
+- mapText.serviceCondition.increased.description
+- mapText.serviceCondition.decreased.description
+- mapText.serviceCondition.greaterThanPeak.description
+- mapText.serviceCondition.lowerBound.description
+- mapText.serviceCondition.upperBound.description
+- mapText.serviceCondition.equal.description
+- mapText.serviceCondition.loop.description
+- mapText.reactionCondition.milestone.label
+- mapText.reactionCondition.burstSustain.label
+- mapText.reactionCondition.equal.label
+- mapText.reactionCondition.burstReach.label
+- mapText.reactionCondition.burstDrop.label
+- mapText.reactionCondition.milestone.description
+- mapText.reactionCondition.burstSustain.description
+- mapText.reactionCondition.equal.description
+- mapText.reactionCondition.burstReach.description
+- mapText.reactionCondition.burstDrop.description
+- mapText.uiKind.characterStage.description
+- mapText.uiKind.commentBubble.description
+- mapText.uiKind.gameRanking.description
+- mapText.uiKind.cookieCounter.description
+- mapText.uiKind.kujibikiPanel.description
+- mapText.uiKind.userComment.description
+- mapText.uiKind.userBoard.description
+- scenarioStep.wordParty.none
+- scenarioStep.wordParty.fixed
+- scenarioStep.wordParty.viewer
+- scenarioStep.wordParty.upVote
+- mapText.sound.cute
+- mapText.sound.bubble
+- mapText.sound.twinkle
+- mapText.sound.bounce
+- mapText.sound.jingle
+- mapText.sound.collect
+- mapText.sound.cash
+- mapText.sound.notification
+- mapText.sound.news
+- mapText.sound.decision
+- mapText.sound.transition
+- mapText.sound.congrats
+- mapText.sound.fanfare
+- mapText.sound.carnival
+- mapText.sound.baseball
+- mapText.sound.warn
+- mapText.sound.cancel
+- mapText.sound.negative
+- mapText.sound.fail
+- mapText.sound.explosion
+- uiSettings.slots.gameRanking.gameKey.title
+- uiSettings.slots.gameRanking.listName.title
+- uiSettings.slots.gameRanking.symbol.title
+- uiSettings.slots.gameRanking.scoreText.title
+- uiSettings.slots.gameRanking.score.title
+- uiSettings.slots.kujibikiPanel.result.title
+- uiSettings.slots.kujibikiPanel.detail.title
+- uiSettings.slots.kujibikiPanel.subResult.title
+- uiSettings.slots.kujibikiPanel.subDetail.title
+- uiSettings.slots.gameRanking.gameKey.description
+- uiSettings.slots.gameRanking.listName.description
+- uiSettings.slots.gameRanking.symbol.description
+- uiSettings.slots.gameRanking.scoreText.description
+- uiSettings.slots.gameRanking.score.description
+- uiSettings.slots.kujibikiPanel.result.description
+- uiSettings.slots.kujibikiPanel.detail.description
+- uiSettings.slots.kujibikiPanel.subResult.description
+- uiSettings.slots.kujibikiPanel.subDetail.description
+- mapText.gameOutputs.GouseiSuika.gouseisuika_points
+- mapText.omikujiControlCommand.return.label
+- mapText.omikujiControlCommand.continue.label
+- mapText.omikujiItemKind.scenario.label
+- mapText.omikujiItemKind.control.label
+- mapText.omikujiControlCommand.return.description
+- mapText.omikujiControlCommand.continue.description
+- mapText.omikujiItemKind.scenario.description
+- mapText.omikujiItemKind.control.description
+- mapText.displayMode.comment.label
+- mapText.displayMode.voice.label
+- mapText.displayMode.none.label
+- mapText.displayMode.comment.description
+- mapText.displayMode.voice.description
+- mapText.displayMode.none.description
+- characterService.cards.colorNames.name
+- characterService.cards.colorNames.text
+- characterService.cards.colorNames.background
+- characterService.cards.colorNames.accent
+- mapText.loopMotion.none.label
+- mapText.loopMotion.bounce.label
+- mapText.loopMotion.shake.label
+- mapText.loopMotion.swing.label
+- mapText.loopMotion.wobble.label
+- mapText.loopMotion.rotate.label
+- mapText.loopMotion.rotateR.label
+- mapText.loopMotion.rubberBand.label
+- mapText.loopMotion.jello.label
+- mapText.loopMotion.tilt.label
+- mapText.loopMotion.headShake.label
+- mapText.loopMotion.pulse.label
+- mapText.loopMotion.flash.label
+- mapText.loopMotion.tada.label
+- mapText.loopMotion.combo.label
+- mapText.loopMotion.joyful.label
+- mapText.loopMotion.gentle.label
+- mapText.characterEmotion.default.label
+- mapText.characterEmotion.happy.label
+- mapText.characterEmotion.surprised.label
+- mapText.characterEmotion.sad.label
+- mapText.characterEmotion.angry.label
+- mapText.characterEmotion.thinking.label
+- appInfoEditor.settings.generator.commentType.options.OneComme
+
+### 解決できない動的参照
