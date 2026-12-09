@@ -8,8 +8,9 @@
   "scripts": {
     "dev": "tsx server/start-dev-server.ts",
     "fix": "tsx tools/runFix.ts",
-    "check": "npm run tsc && npm run test && npm run test:product",
-    "tsc": "npx vue-tsc --noEmit",
+    "check": "npm run tsc && npm run depcruise && npm run test && npm run test:product",
+    "tsc": "tsx tools/runCheck.ts vue-tsc",
+    "depcruise": "tsx tools/runCheck.ts depcruise",
     "test": "vitest run",
     "test:product": "cross-env OMIKUJI_TEST_TARGET=product vitest run",
     "build": "tsx packages/build.ts",
