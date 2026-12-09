@@ -1,4 +1,4 @@
-// products/src/ui/user/UserBoard/composables/useTeamNames.ts
+// src/ui/user/UserBoard/composables/useTeamNames.ts
 // チーム設定 (チーム名とチーム数) の取得: サーバーの TeamSettings が正で、コンソールでの変更に追随する
 import { computed, getCurrentInstance, onBeforeUnmount, onMounted, readonly, ref } from 'vue'
 import { teamSettingsApi } from '@/manager/services/teamSettingsApi'

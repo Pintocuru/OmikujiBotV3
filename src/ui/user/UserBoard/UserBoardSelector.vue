@@ -1,4 +1,4 @@
-<!-- products/src/ui/user/UserBoard/UserBoardSelector.vue -->
+<!-- src/ui/user/UserBoard/UserBoardSelector.vue -->
 <template>
   <div class="relative" :class="useFontFamily(fontFamily)">
     <component

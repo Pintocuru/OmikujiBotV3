@@ -1,4 +1,4 @@
-<!-- products/src/ui/user/UserBoard/components/standard/Podium.vue -->
+<!-- src/ui/user/UserBoard/components/standard/Podium.vue -->
 <!-- 個人の得点 (表彰台)。上位3名を、左から 2位・1位・3位の並びで表示する -->
 <template>
   <div class="flex flex-col gap-2 rounded-2xl p-3 shadow-xl" :style="boardRootStyle(settings)">

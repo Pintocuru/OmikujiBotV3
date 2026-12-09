@@ -1,4 +1,4 @@
-// products/src/ui/user/UserBoard/scripts/boardData.ts
+// src/ui/user/UserBoard/scripts/boardData.ts
 // ユーザーボードの表示データを作る (純粋関数)
 import { generateDummyUserStats } from '@/common/MockUser'
 import { TEAM_COLOR_ORDER, type TeamScoresType, type UserStatsRecord } from '@/types/api'

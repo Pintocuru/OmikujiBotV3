@@ -1,4 +1,4 @@
-// products/src/ui/user/UserBoard/composables/useTeamScores.ts
+// src/ui/user/UserBoard/composables/useTeamScores.ts
 import { computed } from 'vue'
 import { useAppStore } from '@/generator/stores/useAppStore'
 import type { TeamScoresType } from '@/types/api'

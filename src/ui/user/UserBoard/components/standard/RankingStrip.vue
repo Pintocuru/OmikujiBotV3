@@ -1,4 +1,4 @@
-<!-- products/src/ui/user/UserBoard/components/standard/RankingStrip.vue -->
+<!-- src/ui/user/UserBoard/components/standard/RankingStrip.vue -->
 <!-- 個人の得点 (横一列)。得点の高い順に、画面の端に置ける高さで並べる -->
 <template>
   <div class="flex items-stretch gap-1 rounded-2xl p-2 shadow-xl" :style="boardRootStyle(settings)">

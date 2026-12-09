@@ -1,4 +1,4 @@
-<!-- products/src/ui/user/UserBoard/parts/TeamCharacter.vue -->
+<!-- src/ui/user/UserBoard/parts/TeamCharacter.vue -->
 <!-- チームのキャラクター (画像のないチームは、チーム色の丸) -->
 <template>
   <LayerImage

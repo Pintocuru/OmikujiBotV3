@@ -1,4 +1,4 @@
-<!-- products/src/ui/user/UserBoard/UserBoard.vue -->
+<!-- src/ui/user/UserBoard/UserBoard.vue -->
 <!-- LiveConsole で操作した、ユーザーの得点・チーム・優勝を表示する (表示はコンポーネントで選ぶ) -->
 <template>
   <UserBoardSelector

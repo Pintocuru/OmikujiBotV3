@@ -1,4 +1,4 @@
-// products/src/ui/user/UserBoard/composables/teamCharacters.test.ts
+// src/ui/user/UserBoard/composables/teamCharacters.test.ts
 import { describe, expect, it } from 'vitest'
 import { resolveTeamCharacters } from './teamCharacters'
 

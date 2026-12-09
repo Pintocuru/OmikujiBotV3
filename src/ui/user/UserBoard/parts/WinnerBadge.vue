@@ -1,4 +1,4 @@
-<!-- products/src/ui/user/UserBoard/parts/WinnerBadge.vue -->
+<!-- src/ui/user/UserBoard/parts/WinnerBadge.vue -->
 <!-- 優勝のバッジ (金色のグラデーションと、緩やかな脈動。縮小表示でも目立つ大きさにしない) -->
 <template>
   <span class="winner-badge inline-flex shrink-0 items-center gap-0.5 rounded-full px-1.5 py-0.5 text-xs font-bold">

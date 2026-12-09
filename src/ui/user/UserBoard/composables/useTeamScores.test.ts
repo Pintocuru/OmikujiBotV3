@@ -1,4 +1,4 @@
-// products/src/ui/user/UserBoard/composables/useTeamScores.test.ts
+// src/ui/user/UserBoard/composables/useTeamScores.test.ts
 // チーム得点の読み取り口: appStore があるときは userStatsSync.teamScores、ない (Editor プレビュー) ときは空。
 import { describe, expect, it, vi } from 'vitest'
 import { shallowReactive } from 'vue'

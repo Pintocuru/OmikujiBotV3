@@ -1,4 +1,4 @@
-// products/src/ui/user/UserBoard/composables/useUserStatsList.ts
+// src/ui/user/UserBoard/composables/useUserStatsList.ts
 import { computed } from 'vue'
 import { useAppStore } from '@/generator/stores/useAppStore'
 

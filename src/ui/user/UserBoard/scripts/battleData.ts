@@ -1,4 +1,4 @@
-// products/src/ui/user/UserBoard/scripts/battleData.ts
+// src/ui/user/UserBoard/scripts/battleData.ts
 // battle セット (1 vs 1 のチーム戦) の表示データを作る (純粋関数)
 import { TEAM_COLOR_ORDER, type TeamScoresType } from '@/types/api'
 import type { DaisyUIColorType } from '@/types/core'

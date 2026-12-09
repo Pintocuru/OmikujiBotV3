@@ -1,4 +1,4 @@
-// products/src/ui/user/UserBoard/composables/useWinner.test.ts
+// src/ui/user/UserBoard/composables/useWinner.test.ts
 // 優勝状態の読み取り口: appStore があるときは userStatsSync.winner、ない (Editor プレビュー) ときは null。
 import { describe, expect, it, vi } from 'vitest'
 import { shallowReactive } from 'vue'
