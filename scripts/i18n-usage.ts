@@ -93,9 +93,9 @@ for (const ref of refs) {
   } else if (ref.dynamic) {
     const found = matches(ref.pattern)
     const typedValues = typedDynamicKeys[sourcePath]?.[ref.pattern]
-    const resolved = found.length ? found : typedValues?.map((value) =>
-      ref.pattern.replace('__DYNAMIC_SEGMENT__', value)
-    ) ?? []
+    const resolved = typedValues
+      ? typedValues.map((value) => ref.pattern.replace('__DYNAMIC_SEGMENT__', value))
+      : found
     if (!resolved.length || resolved.some((key) => !leafKeys.includes(key))) unresolvedDynamic.push(ref)
     else for (const key of resolved) matchedDynamic.add(key)
   } else if (leafKeys.includes(ref.pattern)) matchedStatic.add(ref.pattern)
