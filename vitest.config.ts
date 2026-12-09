@@ -1,6 +1,6 @@
 // vitest.config.ts
 import { defineConfig } from 'vitest/config'
-import { alias } from './vite.config'
+import { alias } from './vite.config.ts'
 
 const target = process.env.OMIKUJI_TEST_TARGET ?? 'engine'
 
