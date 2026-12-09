@@ -29,7 +29,7 @@
           class="badge badge-sm select-none"
           :class="(modelValue ?? []).includes(condition) ? 'badge-secondary' : 'badge-ghost'"
         >
-          {{ t(`triggerGift.conditions.${condition}.label`) }}
+          {{ condition === 'all' ? t('triggerGift.conditions.all.label') : giftConditionMap[condition] }}
         </span>
       </label>
     </div>
@@ -39,6 +39,7 @@
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
   import { GiftConditionType, GiftKindType, giftConditions, giftKinds } from '@/types/engine/trigger'
+  import { giftConditionMap } from '@/maps/engine/trigger'
   import SettingItem from '@/editor/parts/SettingItem.vue'
 
   const { t } = useI18n()
