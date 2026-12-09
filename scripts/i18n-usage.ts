@@ -55,14 +55,24 @@ for (const file of sourceFiles) {
     [...source.matchAll(/\bconst\s+(\w+)\s*=\s*(['"])([^'"\n]+)\2/g)].map((match) => [match[1], match[3]])
   )
 
-  // vue-i18n のキー参照 API。t / te / tm / rt / tc / translate / $t を対象にする。
-  const staticCall = /(?:\b(?:t|te|tm|rt|tc|translate)|\$t)\s*\(\s*(['"])([^'"\n]+)\1/g
-  for (const match of source.matchAll(staticCall)) add(sourcePath, match[2], 'static call')
-  const dynamicCall = /(?:\b(?:t|te|tm|rt|tc|translate)|\$t)\s*\(\s*\x60([^\x60]+)\x60/g
+  // import alias が別関数を指す場合、そのローカル名 t は vue-i18n API として扱わない。
+  const hasNonI18nTAlias = [...source.matchAll(/import\s*\{([^}]+)\}\s*from\s*(['"])([^'"]+)\2/g)]
+    .some((match) => match[3] !== 'vue-i18n' && match[1].split(',').some((specifier) => /\bas\s+t\b/.test(specifier)))
+  const translationApis = hasNonI18nTAlias
+    ? '(?:te|tm|rt|tc|translate|\\$t)'
+    : '(?:t|te|tm|rt|tc|translate|\\$t)'
+
+  // vue-i18n のキー参照 API。別関数の alias t は除外する。
+  const staticCall = new RegExp(translationApis + "\\s*\\(\\s*(['"])([^'"\\n]+)\\1", 'g')
+  for (const match of source.matchAll(staticCall)) {
+    // コメント例 notify.success(t('...')) をキー参照として数えない。
+    if (match[2] !== '...') add(sourcePath, match[2], 'static call')
+  }
+  const dynamicCall = new RegExp(translationApis + "\\s*\\(\\s*`([^`]+)`", 'g')
   for (const match of source.matchAll(dynamicCall)) add(sourcePath, toPattern(match[1], constantStrings), 'dynamic call')
 
   // t(variable) のように引数の出所を静的に追えない参照は、未解決として隠さず手動確認へ出す。
-  const variableCall = /(?:\b(?:t|te|tm|rt|tc|translate)|\$t)\s*\(\s*([A-Za-z_$][\w$]*)\s*[,)]/g
+  const variableCall = new RegExp(translationApis + "\\s*\\(\\s*([A-Za-z_$][\\w$]*)\\s*[,)]", 'g')
   for (const match of source.matchAll(variableCall)) {
     if (!constantStrings.has(match[1])) manualReview.push({
       source: sourcePath,
@@ -73,7 +83,17 @@ for (const file of sourceFiles) {
   }
 
   const keyProperty = /(?:labelKey|descriptionKey|titleKey|label-key|description-key|title-key|i18nPrefix|i18n-prefix|i18n-base-of|keyPrefix)\s*[:=]\s*(['"])([^'"\n]+)\1/g
-  for (const match of source.matchAll(keyProperty)) add(sourcePath, match[2], 'key property')
+  for (const match of source.matchAll(keyProperty)) {
+    const value = match[2].trim()
+    // Vue の :labelKey="sec.labelKey" のような式は値そのものが翻訳キーではない。
+    if (/^[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*$/.test(value)) continue
+    // 属性式内の template literal は動的セグメントとして解決する。
+    if (value.startsWith('`') && value.endsWith('`')) {
+      add(sourcePath, toPattern(value.slice(1, -1), constantStrings), 'key property')
+    } else {
+      add(sourcePath, value, 'key property')
+    }
+  }
 
   const prefixFunction = /(?:function\s+|const\s+)([\w$]*(?:I18nBase|KeyPrefix|Prefix)[\w$]*)[\s\S]{0,1800}?\n?}/g
   for (const match of source.matchAll(prefixFunction)) {
