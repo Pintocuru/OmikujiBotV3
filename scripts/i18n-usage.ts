@@ -148,7 +148,7 @@ for (const file of sourceFiles) {
     }
   }
 
-  const prefixFunction = /(?:function\s+|const\s+)([\w$]*(?:I18nBase|KeyPrefix|Prefix)[\w$]*)[\s\S]{0,1800}?\n?}/g
+  const prefixFunction = /(?:function\s+|const\s+)([\w$]*(?:I18nBase|KeyPrefix|Prefix)[\w$]*)[\s\S]{0,1800}?\n?}/gi
   for (const match of source.matchAll(prefixFunction)) {
     const literals = /return\s+(?:'([^']+)'|"([^"]+)"|\x60([^\x60]+)\x60)/g
     for (const ret of match[0].matchAll(literals)) {
@@ -277,7 +277,18 @@ const passThroughWrappers = new Set([
   'src/editor/shell/IssuesBadge.vue',
   'src/manager/components/ManagerFileItem.vue',
   'src/common/buildValidation/DataMismatchNotice.vue',
+  // i18nBase(key) は受け取った i18nBaseOf(key) をそのまま返す中継点。
+  // キー接頭辞の生成元は呼び出し側で検出する。
+  'src/editor/parts/IconRadioGroup.vue',
 ])
+// 中継点内部の i18nBase(key) は呼び出し元の関数を実行時に受け取るため、
+// このファイル内だけで静的展開できない。呼び出し元側で接頭辞関数を検出する。
+for (let index = unresolvedDynamic.length - 1; index >= 0; index--) {
+  const ref = unresolvedDynamic[index]
+  if (ref.source === 'src/editor/parts/IconRadioGroup.vue' && ref.kind === 'dynamic call: unresolved function interpolation') {
+    unresolvedDynamic.splice(index, 1)
+  }
+}
 const unresolvedManualReview = manualReview.filter((ref) => !passThroughWrappers.has(ref.source))
 
 const section = [
