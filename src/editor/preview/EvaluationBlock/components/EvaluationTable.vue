@@ -28,24 +28,21 @@
             </span>
           </td>
           <td class="whitespace-nowrap">
-            <div class="tooltip tooltip-left" :data-tip="t('editorPreview.evaluationBlock.edit')">
-              <button
-                class="btn btn-xs btn-ghost btn-square opacity-60"
-                :aria-label="t('editorPreview.evaluationBlock.edit')"
-                @click="emit('edit', key, value)"
-              >
-                <Pencil class="w-4 h-4" />
-              </button>
-            </div>
-            <div class="tooltip tooltip-left" :data-tip="t('editorPreview.evaluationBlock.delete')">
-              <button
-                class="btn btn-xs btn-error btn-square opacity-60"
-                :aria-label="t('editorPreview.evaluationBlock.delete')"
-                @click="emit('remove', key)"
-              >
-                <Trash2 class="w-4 h-4" />
-              </button>
-            </div>
+            <IconButton
+              action="edit"
+              tip-key="editorPreview.evaluationBlock.edit"
+              tooltip-position="left"
+              class="opacity-60"
+              @click="emit('edit', key, value)"
+            />
+            <IconButton
+              action="delete"
+              variant="error"
+              tip-key="editorPreview.evaluationBlock.delete"
+              tooltip-position="left"
+              class="opacity-60"
+              @click="emit('remove', key)"
+            />
           </td>
         </tr>
         <tr v-if="rows.length === 0">
@@ -64,8 +61,8 @@
 
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
-  import { Pencil, Trash2 } from '@lucide/vue'
   import type { VarEntry, VarValue } from '../evaluationStats'
+  import IconButton from '@/editor/parts/IconButton.vue'
 
   defineProps<{ rows: VarEntry[]; total: number; flashKeys: Set<string> }>()
   const emit = defineEmits<{
