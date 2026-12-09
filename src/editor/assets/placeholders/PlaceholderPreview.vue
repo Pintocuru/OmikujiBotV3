@@ -3,7 +3,7 @@
   <div class="tooltip tooltip-bottom" :data-tip="t('placeholder.previewTooltip')">
     <button @click="handleDraw" class="btn btn-sm btn-outline gap-2" :disabled="!values.length">
       <Dices class="w-4 h-4" />
-      {{ t('placeholder.drawTest') }}
+      {{ t('common.actions.drawTest') }}
     </button>
   </div>
 </template>

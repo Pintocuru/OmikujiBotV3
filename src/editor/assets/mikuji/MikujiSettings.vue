@@ -11,7 +11,7 @@
         @click="postTestMikuji(mikujiKey)"
       >
         <Dices class="w-4 h-4" />
-        {{ t('omikujiItem.list.test') }}
+        {{ t('common.actions.drawTest') }}
       </button>
     </div>
 
