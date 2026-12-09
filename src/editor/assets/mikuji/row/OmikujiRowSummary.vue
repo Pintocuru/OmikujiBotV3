@@ -16,15 +16,7 @@
         <!-- おみくじ名前 -->
         <span class="truncate">{{ item.name || t('omikujiItem.summary.unnamed') }}</span>
         <!-- 名前・説明の編集 -->
-        <div class="tooltip tooltip-top" :data-tip="t('omikujiItem.summary.editNameDescription')">
-          <button
-            class="btn btn-sm btn-ghost btn-square shrink-0"
-            :aria-label="t('omikujiItem.summary.editNameDescription')"
-            @click.stop="emit('open', 'base')"
-          >
-            <Pencil class="w-4 h-4" />
-          </button>
-        </div>
+        <IconButton action="edit" size="sm" class="shrink-0" @click.stop="emit('open', 'base')" />
       </div>
       <!-- 説明 -->
       <div v-if="item.description" class="text-xs opacity-70 truncate">{{ item.description }}</div>
@@ -77,9 +69,10 @@
 
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
-  import { Filter, GripVertical, Pencil, Scale, Sparkles } from '@lucide/vue'
+  import { Filter, GripVertical, Scale, Sparkles } from '@lucide/vue'
   import type { OmikujiItemType } from '@/types/OmikujiData/'
   import MenuDropdown from '@/editor/parts/MenuDropdown.vue'
+  import IconButton from '@/editor/parts/IconButton.vue'
 
   const { t } = useI18n()
 
