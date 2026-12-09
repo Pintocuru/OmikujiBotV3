@@ -1,6 +1,8 @@
 // src/i18n/editor/ja/content/ConnectionMessages.ts
 export const connectionMessages = {
   connections: {
+    searching: '検索中…',
+    scenarioMissing: 'シナリオが見つかりません（{key}）',
     noBox: '接続がありません…',
     boxMissing: '「{key}」は存在しません',
     childPlaceholders: '入れ子のプレースホルダー',

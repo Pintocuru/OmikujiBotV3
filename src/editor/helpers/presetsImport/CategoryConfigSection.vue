@@ -11,7 +11,7 @@
         <input type="checkbox" :checked="config.enabled" @change="handleEnabledChange" class="checkbox checkbox-sm" />
         <span class="font-medium">{{ getCategoryDisplayName(category) }}</span>
         <span class="badge badge-sm badge-secondary">
-          {{ t(`presetImport.itemCount.${config.count === 1 ? 'one' : 'other'}`, { count: config.count }) }}
+          {{ t('presetImport.itemCount', { count: config.count }) }}
         </span>
       </div>
     </div>

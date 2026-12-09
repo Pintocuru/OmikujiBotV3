@@ -17,12 +17,12 @@ export async function confirmSaveWithIssues(): Promise<boolean> {
 
   const { total, byCategory } = summarizeParseIssues(loadIssues)
   const items = Object.entries(byCategory).map(([category, count]) => {
-    const countText = t(`saveIssues.count.${count === 1 ? 'one' : 'other'}`, { count })
+    const countText = t('saveIssues.count', { count })
     return `${category}: ${countText}`
   })
   return dialog.confirm({
     tone: 'warning',
-    title: t(`saveIssues.title.${total === 1 ? 'one' : 'other'}`, { count: total }),
+    title: t('saveIssues.title', { count: total }),
     text: t('saveIssues.description'),
     items,
     note: t('saveIssues.recommendation'),

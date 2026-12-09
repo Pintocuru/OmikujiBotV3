@@ -9,4 +9,4 @@ export const clipboardMessages = {
     pasteInvalidJson: 'クリップボードの内容がJSON形式ではありません',
     pasteInvalidFormat: 'JSONの形式が一致しません',
   },
-}
+} as const

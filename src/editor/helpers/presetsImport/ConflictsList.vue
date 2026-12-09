@@ -2,7 +2,7 @@
 <template>
   <div class="text-sm">
     <div class="text-warning pb-1">
-      {{ t(`presetImport.conflicts.${conflicts.length === 1 ? 'one' : 'other'}`, { count: conflicts.length }) }}
+      {{ t('presetImport.conflicts', { count: conflicts.length }) }}
     </div>
     <div class="max-h-25 overflow-y-auto">
       <span

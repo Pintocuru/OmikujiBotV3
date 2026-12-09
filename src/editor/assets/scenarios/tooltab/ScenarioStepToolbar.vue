@@ -111,7 +111,7 @@
     const parsed = await clipboard.pasteJson()
 
     if (parsed === null) {
-      notify.error(t('scenarioStep.toolbar.pasteFailed', { error: clipboard.lastError.value }))
+      console.error('[ScenarioStepToolbar] JSONペースト失敗:', clipboard.lastError.value)
       return
     }
 

@@ -6,7 +6,6 @@ export const placeholderMessages = {
     weightNote: '重みには1以上の整数を指定してください。',
     textInputLabel: 'テキスト入力',
     lineCount: '{count}行',
-    lineCountSingular: '{count}行',
     hasErrorTitle: '入力エラーがあります',
     hasErrorBody: '{count}行にエラーがあります。修正してから保存',
     textMode: 'テキストモード',
@@ -22,4 +21,4 @@ export const placeholderMessages = {
     weightFormat: '重みを指定する場合は「重み,内容」の形式で入力します（例：3,大吉）。省略すると重みは1になります。',
     textareaPlaceholder: '3,大吉\n1,小吉\n凶',
   },
-}
+} as const
