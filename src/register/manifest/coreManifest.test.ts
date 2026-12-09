@@ -42,10 +42,10 @@ describe('coreManifest(本体の全部入り)', () => {
     expect(Object.keys(getUiComponentSets('gameRanking'))).toEqual(['standard'])
   })
 
-  // messageBoard / special は Product へ移したため、本体のみでは登録されない
-  it('本体のみのセットだけが選択されている', () => {
-    expect(Object.keys(getUiComponentSets('commentBubble'))).toEqual(['bubble'])
-    expect(Object.keys(getUiComponentSets('kujibikiPanel'))).toEqual(['standard', 'fortune'])
+  it('CookieCounter は standard セットのみを登録する', () => {
+    const sets = getUiComponentSets('cookieCounter')
+    expect(Object.keys(sets)).toEqual(['standard'])
+    expect(Object.keys(sets.standard ?? {}).sort()).toEqual(['pixelBadge', 'sakura'])
   })
 
   it('ゲームスクリプトとコンソール画面が登録されている', () => {

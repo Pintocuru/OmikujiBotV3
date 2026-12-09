@@ -10,6 +10,10 @@ export const uiComponentMessages = {
       standard: { label: 'スタンダード' },
       suikaGame: { label: 'スイカゲーム風ランキング' },
     },
+    cookieCounter: {
+      pixelBadge: { label: 'ピクセルバッジ' },
+      sakura: { label: 'さくらツイン🌸' },
+    },
     kujibikiPanel: {
       tarot: { label: 'タロット' },
       bigBang: { label: 'ビッグバン' },

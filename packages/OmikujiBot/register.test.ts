@@ -30,15 +30,16 @@ describe('packages/OmikujiBot の登録(main + editor)', () => {
   })
 
   it('4 種の UI が、アイコン付きで登録されている', () => {
-    const kinds = ['characterStage', 'commentBubble', 'gameRanking', 'kujibikiPanel']
+    const kinds = ['characterStage', 'commentBubble', 'cookieCounter', 'gameRanking', 'kujibikiPanel']
     expect(getRegisteredUiKinds().sort()).toEqual(kinds)
     for (const kind of kinds) expect(uiKindIcons[kind]).toBeTruthy()
   })
 
   it('3 つのレイアウトが登録され、使う UI がマニフェストから導出される', () => {
-    expect(getRegisteredLayoutKeys().sort()).toEqual(['commentBubble', 'gameRanking', 'kujibikiPanel'])
+    expect(getRegisteredLayoutKeys().sort()).toEqual(['commentBubble', 'cookieCounter', 'gameRanking', 'kujibikiPanel'])
     expect(getLayoutUis('commentBubble')).toEqual(['commentBubble', 'characterStage'])
     expect(getLayoutUis('gameRanking')).toEqual(['gameRanking'])
+    expect(getLayoutUis('cookieCounter')).toEqual(['cookieCounter'])
     expect(getLayoutUis('kujibikiPanel')).toEqual(['kujibikiPanel', 'characterStage'])
   })
 })
