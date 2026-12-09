@@ -42,6 +42,12 @@ describe('coreManifest(本体の全部入り)', () => {
     expect(Object.keys(getUiComponentSets('gameRanking'))).toEqual(['standard'])
   })
 
+  it('CookieCounter は standard セットのみを登録する', () => {
+    const sets = getUiComponentSets('cookieCounter')
+    expect(Object.keys(sets)).toEqual(['standard'])
+    expect(Object.keys(sets.standard ?? {}).sort()).toEqual(['pixelBadge', 'sakura'])
+  })
+
   it('ゲームスクリプトとコンソール画面が登録されている', () => {
     expect(getRegisteredGameScriptKeys().sort()).toEqual(['CommentBot', 'GouseiSuika', 'UserTagRegister'])
     expect(getConsoleViewKeys()).toEqual(['eventPads', 'usersConsole', 'gameLog', 'scoreRecords'])
