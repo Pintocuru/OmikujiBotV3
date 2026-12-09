@@ -34,6 +34,9 @@ export const uiComponentMessages = {
         label: '個人の得点(横一列)',
         description: '得点の高い順に、ユーザーを横一列に並べて表示します。画面の上端や下端に置くのに向いています',
       },
+      winner: {
+        label: '優勝',
+      },
     },
   },
 } as const
