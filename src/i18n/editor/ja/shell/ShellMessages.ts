@@ -45,7 +45,6 @@ export const shellMessages = {
       presetNameEmpty: 'ファイル名を入力',
       presetNameInvalid: '使えない文字が含まれています ( \\ / : * ? " < > | )',
       presetNameTaken: '同名のファイルがあります',
-      generatorTip: 'ジェネレーター用データとして、同じIDの保存済みデータに保存',
       omikujiData: 'omikujiData.js に保存',
     },
   },
