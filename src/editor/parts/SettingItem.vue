@@ -18,6 +18,7 @@
         </span>
 
         <!-- 詳細説明を開くインフォメーションアイコン -->
+        <!-- TODO: slotが多すぎる気がするので、もう少し減らしたいのだが… -->
         <details v-if="helpUrl" class="dropdown dropdown-end">
           <summary
             class="btn btn-ghost btn-xs btn-circle text-info list-none"
@@ -26,7 +27,7 @@
             <Info class="w-4 h-4" />
           </summary>
           <div
-            class="dropdown-content z-[1] card card-compact bg-base-100 text-base-content shadow-xl border border-base-300 w-72 p-3 gap-2"
+            class="dropdown-content z-1 card card-compact bg-base-100 text-base-content shadow-xl border border-base-300 w-72 p-3 gap-2"
           >
             <slot name="help" />
             <a :href="helpUrl" target="_blank" rel="noopener noreferrer" class="link link-primary text-xs self-end">
