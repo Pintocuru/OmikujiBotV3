@@ -36,7 +36,13 @@ describe('packages/OmikujiBot の登録(main + editor)', () => {
   })
 
   it('5 つのレイアウトが登録され、使う UI がマニフェストから導出される', () => {
-    expect(getRegisteredLayoutKeys().sort()).toEqual(['commentBubble', 'cookieCounter', 'gameRanking', 'kujibikiPanel', 'userComment'])
+    expect(getRegisteredLayoutKeys().sort()).toEqual([
+      'commentBubble',
+      'cookieCounter',
+      'gameRanking',
+      'kujibikiPanel',
+      'userComment',
+    ])
     expect(getLayoutUis('commentBubble')).toEqual(['commentBubble', 'characterStage'])
     expect(getLayoutUis('gameRanking')).toEqual(['gameRanking'])
     expect(getLayoutUis('cookieCounter')).toEqual(['cookieCounter'])

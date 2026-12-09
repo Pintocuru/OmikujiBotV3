@@ -24,7 +24,9 @@
 <style scoped>
   .user-comment-enter-active,
   .user-comment-leave-active {
-    transition: opacity 0.3s ease, transform 0.3s ease;
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s ease;
   }
   .user-comment-enter-from {
     opacity: 0;

@@ -37,7 +37,10 @@ describe('buildEntries', () => {
     expect(entries.map((e) => e.id)).toEqual(['1', '3'])
   })
   it('新しいものから maxItems 件を、古い順で返す', () => {
-    const entries = buildEntries([1, 2, 3, 4].map((n) => make(String(n), origin(n))), { ...defaults, maxItems: 2 })
+    const entries = buildEntries(
+      [1, 2, 3, 4].map((n) => make(String(n), origin(n))),
+      { ...defaults, maxItems: 2 }
+    )
     expect(entries.map((e) => e.id)).toEqual(['3', '4'])
   })
   it('コメントと結果を取り出す', () => {
@@ -55,7 +58,11 @@ describe('buildEntries: 二つ名', () => {
   const origin = (n: number) => ({ userName: `u${n}`, userId: `id${n}`, comment: `コメント${n}` })
   const users: Record<string, UserCommentUser> = { id1: { title: '隊長' }, id2: { title: '' } }
   it('二つ名を取り出す。未登録のユーザー・二つ名なしは空', () => {
-    const entries = buildEntries([make('1', origin(1)), make('2', origin(2)), make('3', origin(3))], defaults, (id) => users[id] ?? null)
+    const entries = buildEntries(
+      [make('1', origin(1)), make('2', origin(2)), make('3', origin(3))],
+      defaults,
+      (id) => users[id] ?? null
+    )
     expect(entries.map((e) => e.title)).toEqual(['隊長', '', ''])
   })
 })

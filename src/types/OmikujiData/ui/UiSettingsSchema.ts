@@ -6,7 +6,14 @@ import { CookieCounterSchema } from '@/types/ui/counter'
 import { UserCommentSchema } from '@/types/ui/comment'
 
 /** Public に残す UI 種別 */
-export const knownUiKinds = ['characterStage', 'commentBubble', 'kujibikiPanel', 'gameRanking', 'cookieCounter', 'userComment'] as const
+export const knownUiKinds = [
+  'characterStage',
+  'commentBubble',
+  'kujibikiPanel',
+  'gameRanking',
+  'cookieCounter',
+  'userComment',
+] as const
 
 export type KnownUiKind = (typeof knownUiKinds)[number]
 export type UiKind = KnownUiKind | (string & {})
