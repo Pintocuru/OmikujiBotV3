@@ -42,6 +42,12 @@ describe('coreManifest(本体の全部入り)', () => {
     expect(Object.keys(getUiComponentSets('gameRanking'))).toEqual(['standard'])
   })
 
+  it('UserComment は standard セットのみを登録する', () => {
+    const sets = getUiComponentSets('userComment')
+    expect(Object.keys(sets)).toEqual(['standard'])
+    expect(Object.keys(sets.standard ?? {})).toEqual(['standard'])
+  })
+
   it('CookieCounter は standard セットのみを登録する', () => {
     const sets = getUiComponentSets('cookieCounter')
     expect(Object.keys(sets)).toEqual(['standard'])

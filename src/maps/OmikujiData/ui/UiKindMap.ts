@@ -11,6 +11,7 @@ const knownUiKindIcons = {
   commentBubble: 'MessageSquare',
   gameRanking: 'Trophy',
   kujibikiPanel: 'Sparkles',
+  userComment: 'MessagesSquare',
   cookieCounter: 'Hash',
 } satisfies Record<KnownUiKind, LucideIconName>
 
