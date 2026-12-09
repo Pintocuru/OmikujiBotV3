@@ -39,8 +39,6 @@ export const connectionMessages = {
     picker: {
       title: 'みくじ箱を選択',
       empty: 'みくじ箱がありません…',
-      noDescription: '説明はありません',
-      select: '選択',
       unlink: '接続を解除',
       create: 'みくじ箱を新規作成',
       edit: '編集へ',

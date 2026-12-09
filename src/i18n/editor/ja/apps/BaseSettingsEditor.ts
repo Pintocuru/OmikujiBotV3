@@ -25,7 +25,6 @@ export const baseSettingsMessages = {
       label: 'タグ',
       description: 'データに関連するタグ',
       placeholder: 'タグを追加',
-      add: '追加',
     },
   },
 } as const

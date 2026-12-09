@@ -36,7 +36,6 @@ export const navigationSidebarNavigationMessages = {
       duplicate: '複製',
       copyJson: 'JSONコピー',
       pasteJson: 'JSON貼り付け',
-      delete: '削除',
       toggleSuccess: '有効・無効を更新',
       duplicateSuccess: '項目を複製',
       pasteNotObject: 'クリップボードの内容が項目のJSONではありません',

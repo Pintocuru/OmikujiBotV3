@@ -58,9 +58,6 @@ const typedDynamicKeys: Record<string, Record<string, string[]>> = {
   'src/common/buildValidation/validateAgainstBuild.ts': {
     'uiSettings.common.buildMismatch.types.__DYNAMIC_SEGMENT__': ['ui', 'layout', 'gameScript'],
   },
-  'src/editor/apps/appInfo/AvailableFeatures/AvailableFeaturesInfo.vue': {
-    'appInfoEditor.features.__DYNAMIC_SEGMENT__.empty': ['ui', 'layout', 'gameScript'],
-  },
 }
 const matches = (pattern: string): string[] => {
   const escaped = pattern.split('__DYNAMIC_SEGMENT__').map((part) =>

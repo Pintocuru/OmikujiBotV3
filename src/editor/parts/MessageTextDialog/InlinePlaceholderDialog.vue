@@ -22,7 +22,7 @@
           <span class="text-sm font-semibold">{{ t('scenarioStep.inlinePh.candidates') }}</span>
           <button class="btn btn-sm btn-secondary gap-2" @click="addItem">
             <Plus class="w-4 h-4" />
-            {{ t('scenarioStep.common.add') }}
+            {{ t('common.actions.add') }}
           </button>
         </div>
 
@@ -39,7 +39,7 @@
             />
             <button
               class="btn btn-sm btn-ghost btn-circle opacity-0 group-hover:opacity-100 transition-opacity shrink-0"
-              :aria-label="t('scenarioStep.common.remove')"
+              :aria-label="t('common.actions.delete')"
               :disabled="items.length <= 1"
               @click="removeItem(idx)"
             >
@@ -51,7 +51,7 @@
     </div>
 
     <template #actions>
-      <button class="btn btn-sm btn-ghost" @click="close">{{ t('scenarioStep.common.cancel') }}</button>
+      <button class="btn btn-sm btn-ghost" @click="close">{{ t('common.actions.cancel') }}</button>
       <button class="btn btn-sm btn-primary gap-2" :disabled="!canInsert" @click="insert">
         <CornerDownLeft class="w-4 h-4" />
         {{ t('scenarioStep.common.insert') }}

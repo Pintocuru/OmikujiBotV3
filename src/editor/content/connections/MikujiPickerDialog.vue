@@ -20,14 +20,14 @@
         <div class="text-xs opacity-60 mt-1 break-all">
           {{ t('connections.connectDialog.keyLabel') }}: {{ box.key }}
         </div>
-        <div class="text-sm mt-1">{{ box.description || t('connections.picker.noDescription') }}</div>
+        <div class="text-sm mt-1">{{ box.description || t('common.states.noDescription') }}</div>
         <div class="text-xs opacity-60 mt-1">
           {{ t('connections.picker.eventsCount', { count: eventsOfBox(box.key).length }) }} /
           {{ t('connections.picker.scenariosCount', { count: scenariosOfBox(box.key).length }) }}
         </div>
         <div class="flex gap-2 mt-2">
           <button class="btn btn-sm btn-neutral" @click="handleSelect(box.key)">
-            {{ t('connections.picker.select') }}
+            {{ t('common.actions.select') }}
           </button>
           <button class="btn btn-sm btn-ghost" @click="goToBox(box.key)">
             {{ t('connections.picker.edit') }}

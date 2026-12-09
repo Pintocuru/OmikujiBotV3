@@ -13,7 +13,7 @@
       :data-tip="t('editorPreview.evaluationBlock.pauseTip')"
       @click="paused = !paused"
     >
-      {{ paused ? t('editorPreview.evaluationBlock.resume') : t('editorPreview.evaluationBlock.stop') }}
+      {{ paused ? t('editorPreview.evaluationBlock.resume') : t('common.actions.stop') }}
     </button>
   </div>
 </template>
