@@ -16,6 +16,7 @@ const attachments: Partial<Record<UiKind, UiEditorEntry>> = {
     preview: () => import('@/ui/bot/CharacterStage/editor/CharacterStagePreview.vue'),
   },
   commentBubble: () => import('@/ui/bot/CommentBubble/editor/CommentBubbleEditor.vue'),
+  cookieCounter: () => import('@/ui/counter/CookieCounter/editor/CookieCounterEditor.vue'),
   gameRanking: {
     editor: () => import('@/ui/game/GameRanking/editor/GameRankingEditor.vue'),
     preview: () => import('@/ui/game/GameRanking/editor/GameRankingMessagePreview.vue'),

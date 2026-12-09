@@ -10,6 +10,10 @@ export const uiMapMessages = {
         label: 'ゲームランキング',
         description: 'ゲーム結果をランキング形式で表示',
       },
+      cookieCounter: {
+        label: 'ライバーカウンター',
+        description: '同時接続数や高評価数などのカウンターを表示',
+      },
       kujibikiPanel: {
         label: 'くじ引きパネル',
         description: 'おみくじ・占いの結果をパネル形式で表示',
@@ -27,6 +31,10 @@ export const uiMapMessages = {
       gameRanking: {
         label: 'ゲームランキング',
         description: 'スイカゲームなどの結果をランキング形式で表示',
+      },
+      cookieCounter: {
+        label: 'ライバーカウンター',
+        description: '同時接続数や高評価数などを表示',
       },
       kujibikiPanel: {
         label: 'くじ引きパネル',

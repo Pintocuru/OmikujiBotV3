@@ -1,5 +1,5 @@
 // src/i18n/ui/ja/UiSettingsComponentsMessages.ts
-// UI 設定の翻訳: kujibikiPanel / gameRanking / fontFamily / layout / unused / editorSections
+// UI 設定の翻訳: kujibikiPanel / gameRanking / cookieCounter / fontFamily / layout / unused / editorSections
 export const uiSettingsComponents = {
   uiSettings: {
     kujibikiPanel: {
@@ -41,6 +41,48 @@ export const uiSettingsComponents = {
       preview: {
         add: 'ダミーのデータを1件追加',
         clear: 'データを空にする(未記録の表示を確認)',
+      },
+    },
+    counterSelector: {
+      orderTitle: '表示順(最大 {max} 個): 現在 {count} 個',
+      form: {
+        variableName: '変数名',
+        variablePlaceholder: 'point など',
+        displayName: '表示名',
+        displayPlaceholder: 'ポイント',
+        add: '追加',
+        save: '保存',
+        cancel: 'キャンセル',
+      },
+      default: {
+        label: '標準カウンター',
+        description: '表示する項目を選択',
+        options: {
+          syoken: '初コメ',
+          commenter: 'コメントをしたユーザー数',
+          lc: '配信コメント数',
+          totalComments: '累計コメント数',
+          upVote: '高評価数',
+          viewer: '同時接続数',
+          totalPrice: 'ギフト金額',
+          follower: '登録者数',
+          reaction: 'リアクション数(Youtubeのみ)',
+        },
+      },
+      variable: {
+        label: '評価ブロックカウンター',
+        description: '評価ブロック名とラベルを入力',
+      },
+    },
+    cookieCounter: {
+      incrementAll: '🎲 全て +1',
+      character: {
+        label: 'キャラクター{n}',
+        description: '表示するキャラクターと表情。回転などの動きは表情の設定に従います',
+      },
+      color: {
+        add: '色を追加',
+        remove: 'この色を削除',
       },
     },
     fontFamily: {
