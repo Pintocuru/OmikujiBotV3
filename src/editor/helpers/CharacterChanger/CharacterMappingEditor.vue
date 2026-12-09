@@ -72,7 +72,7 @@
 
   const { characterArray, getCharacterName } = useCharacterLookup()
 
-  const usageInUse = (count: number) => t(`mapping.usageInUse.${count === 1 ? 'one' : 'other'}`, { count })
+  const usageInUse = (count: number) => t('mapping.usageInUse', { count })
 
   // マッピング値を取得
   const getMappingValue = (charKey: string) => props.characterMappings[charKey] || ''

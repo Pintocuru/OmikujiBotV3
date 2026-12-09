@@ -7,14 +7,8 @@ export const characterChangerMessages = {
     emptyKey: '空欄',
     noChange: '変更しない',
     undefinedKey: '未定義: {key}',
-    usageCount: {
-      one: '{count}箇所',
-      other: '{count}箇所',
-    },
-    usageInUse: {
-      one: '{count}箇所で使用中',
-      other: '{count}箇所で使用中',
-    },
+    usageCount: '{count}箇所',
+    usageInUse: '{count}箇所で使用中',
     review: '変更内容の確認',
     caution: '⚠️ この操作は関連するシナリオに影響し、元に戻せません。',
     itemChange: '「{before}」 → 「{after}」 ({usageCount})',

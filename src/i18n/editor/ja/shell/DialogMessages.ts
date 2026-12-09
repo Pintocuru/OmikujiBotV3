@@ -9,4 +9,4 @@ export const dialogMessages = {
     deleteTitle: '削除しますか？',
     deleteText: 'この操作は取り消せません',
   },
-}
+} as const

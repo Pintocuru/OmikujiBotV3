@@ -1,5 +1,5 @@
 // src/i18n/editor/index.ts
-import * as maps from './ja/OmikujiDataMaps'
+import * as maps from './ja/maps'
 import * as apps from './ja/apps'
 import * as assets from './ja/assets'
 import * as category from './ja/category'

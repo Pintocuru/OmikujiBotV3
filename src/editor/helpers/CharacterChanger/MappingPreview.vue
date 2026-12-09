@@ -38,5 +38,5 @@
 
   const { getCharacterName } = useCharacterLookup()
 
-  const usageCountLabel = (count: number) => t(`mapping.usageCount.${count === 1 ? 'one' : 'other'}`, { count })
+  const usageCountLabel = (count: number) => t('mapping.usageCount', { count })
 </script>

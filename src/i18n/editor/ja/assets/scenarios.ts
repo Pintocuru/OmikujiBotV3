@@ -133,7 +133,6 @@ export const scenarioStepMessages = {
       copy: 'JSONコピー',
       pasteTip: 'クリップボードのJSONをステップとして読み込む',
       paste: 'JSONペースト',
-      pasteFailed: '[ScenarioStepToolbar] JSONペースト失敗: {error}',
       pasteTitle: 'JSONを貼り付け',
       pasteText: '現在のデータの扱い',
       pasteOverwrite: 'クリップボードから貼り付けました（上書き）',

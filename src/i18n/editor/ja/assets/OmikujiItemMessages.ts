@@ -97,7 +97,6 @@ export const omikujiItemMessages = {
       label: '適用する発動条件',
       description: 'トリガーの種類',
       help: {
-        conditionName: '',
         conditionDescription: '【追加発動条件】は、コメント内容やチャット数などを基に、イベントの発動を制御',
         allRequired: '複数の条件がある場合、すべて満たすと発動',
         adminCommands: '管理者限定コマンドなどにも応用可能',

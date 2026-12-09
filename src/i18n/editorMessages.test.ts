@@ -71,8 +71,7 @@ describe('editor 系 i18n(editor・manager・ui)の ja/ 配下', () => {
   })
 
   it('モジュール間で同じ葉キーパスを定義していない', () => {
-    const allowlist = new Set(['connections.searching', 'connections.scenarioMissing'])
-    const duplicates = duplicateLeafPaths().filter(([key]) => !allowlist.has(key))
+    const duplicates = duplicateLeafPaths()
     expect(duplicates, duplicates.map(([key, files]) => `${key}: ${files.join(', ')}`).join('\n')).toEqual([])
   })
 

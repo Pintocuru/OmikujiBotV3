@@ -3,9 +3,7 @@
   <!-- 追加発動条件の説明 -->
   <InformationCard>
     <p>
-      <code class="label bg-accent text-accent-content">{{ t('omikujiItem.criteria.help.conditionName') }}</code>{{
-        t('omikujiItem.criteria.help.conditionDescription')
-      }}
+      {{ t('omikujiItem.criteria.help.conditionDescription') }}
     </p>
     <p>{{ t('omikujiItem.criteria.help.allRequired') }}</p>
     <p>{{ t('omikujiItem.criteria.help.adminCommands') }}</p>

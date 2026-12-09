@@ -21,7 +21,7 @@
           <span class="label-text font-medium">{{ t('placeholder.textInputLabel') }}</span>
           <div class="flex items-center gap-2">
             <span class="label-text-alt">
-              {{ t(lineCount === 1 ? 'placeholder.lineCountSingular' : 'placeholder.lineCount', { count: lineCount }) }}
+              {{ t('placeholder.lineCount', { count: lineCount }) }}
             </span>
 
             <!-- ヘルプボタン -->

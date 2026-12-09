@@ -4,12 +4,7 @@
     <div class="font-semibold">
       {{ query.trim() }} :
       {{
-        t(
-          summary.matched === 1
-            ? 'editorPreview.evaluationBlock.matchedCountOne'
-            : 'editorPreview.evaluationBlock.matchedCountOther',
-          { count: summary.matched }
-        )
+        t('editorPreview.evaluationBlock.matchedCount', { count: summary.matched })
       }}
     </div>
 
