@@ -135,7 +135,7 @@ for (const file of sourceFiles) {
     })
   }
 
-  const keyProperty = /(?:labelKey|descriptionKey|titleKey|label-key|description-key|title-key|i18nPrefix|i18n-prefix|i18n-base-of|keyPrefix)\s*[:=]\s*(['"])([^'"\n]+)\1/g
+  const keyProperty = /(?:labelKey|descriptionKey|titleKey|tipKey|label-key|description-key|title-key|tip-key|i18nPrefix|i18n-prefix|i18n-base-of|keyPrefix)\s*[:=]\s*(['"])([^'"\n]+)\1/g
   for (const match of source.matchAll(keyProperty)) {
     const value = match[2].trim()
     // Vue の :labelKey="sec.labelKey" のような式は値そのものが翻訳キーではない。
