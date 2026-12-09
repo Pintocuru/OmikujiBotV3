@@ -4,7 +4,8 @@ import type { InjectionKey, Ref } from 'vue'
 import type { useCharacters } from '@/common/characters/useCharacters'
 import { TEAM_COLOR_ORDER } from '@/types/api'
 import type { DaisyUIColorType } from '@/types/core'
-import type { ShownCharacter, UserBoardType } from '@/types/ui/user'
+import type { ShownCharacter } from '@/types/ui'
+import type { UserBoardType } from '@/types/ui/user
 
 type CharacterResolver = Pick<
   ReturnType<typeof useCharacters>,
