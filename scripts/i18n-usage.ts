@@ -17,7 +17,7 @@ flatten(editorMessages.ja)
 const refs: Ref[] = []
 const unresolvedDynamic: Ref[] = []
 const sourceFiles = [...globSync('src/**/*.ts'), ...globSync('src/**/*.vue')].filter((file) => {
-  const normalized = file.replaceAll('\\\\', '/')
+  const normalized = file.split(String.fromCharCode(92)).join('/')
   return !normalized.includes('/i18n/editor/ja/') && !normalized.startsWith('src/console/')
 })
 const add = (source: string, pattern: string, kind: string) =>
@@ -29,7 +29,7 @@ const toPattern = (template: string, constants: Map<string, string>) =>
 
 for (const file of sourceFiles) {
   const source = readFileSync(file, 'utf8')
-  const sourcePath = file.replaceAll('\\\\', '/')
+  const sourcePath = file.split(String.fromCharCode(92)).join('/')
   const constantStrings = new Map(
     [...source.matchAll(/\bconst\s+(\w+)\s*=\s*(['\"])([^'\"\n]+)\2/g)].map((match) => [match[1], match[3]])
   )
