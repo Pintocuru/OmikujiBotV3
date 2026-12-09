@@ -1,13 +1,26 @@
-import { existsSync, globSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import {
+  execFileSync,
+} from 'node:child_process'
+import {
+  existsSync,
+  globSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { editorMessages } from '../src/i18n/editor'
 
 type Ref = { source: string; pattern: string; dynamic: boolean; kind: string }
 const leafKeys: string[] = []
+const allPaths = new Set<string>()
 const flatten = (value: unknown, prefix = ''): void => {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return
   for (const [key, child] of Object.entries(value)) {
     const path = prefix ? prefix + '.' + key : key
+    allPaths.add(path)
     if (typeof child === 'string') leafKeys.push(path)
     else flatten(child, path)
   }
@@ -16,9 +29,14 @@ flatten(editorMessages.ja)
 
 const refs: Ref[] = []
 const unresolvedDynamic: Ref[] = []
+const missingRefs: Ref[] = []
+const manualReview: Ref[] = []
 const sourceFiles = [...globSync('src/**/*.ts'), ...globSync('src/**/*.vue')].filter((file) => {
   const normalized = file.split(String.fromCharCode(92)).join('/')
-  return !normalized.includes('/i18n/editor/ja/') && !normalized.startsWith('src/console/')
+  // Console は src/i18n/console の独立辞書・独立 i18n インスタンスを使うため Editor 辞書の検証対象外。
+  return !normalized.includes('/i18n/editor/ja/') &&
+    !normalized.startsWith('src/i18n/console/') &&
+    !normalized.startsWith('src/console/')
 })
 const add = (source: string, pattern: string, kind: string) =>
   refs.push({ source, pattern, dynamic: pattern.includes('__DYNAMIC_SEGMENT__'), kind })
@@ -26,19 +44,38 @@ const toPattern = (template: string, constants: Map<string, string>) =>
   template.replace(/\$\{([^}]+)\}/g, (_match, expression: string) =>
     constants.get(expression.trim()) ?? '__DYNAMIC_SEGMENT__'
   )
+const existsAsPath = (pattern: string): boolean =>
+  allPaths.has(pattern) || [...allPaths].some((path) => path.startsWith(pattern + '.'))
+const descendantLeaves = (pattern: string): string[] =>
+  leafKeys.filter((key) => key === pattern || key.startsWith(pattern + '.'))
 
 for (const file of sourceFiles) {
   const source = readFileSync(file, 'utf8')
   const sourcePath = file.split(String.fromCharCode(92)).join('/')
   const constantStrings = new Map(
-    [...source.matchAll(/\bconst\s+(\w+)\s*=\s*(['\"])([^'\"\n]+)\2/g)].map((match) => [match[1], match[3]])
+    [...source.matchAll(/\bconst\s+(\w+)\s*=\s*(['"])([^'"\n]+)\2/g)].map((match) => [match[1], match[3]])
   )
-  const staticCall = /(?:\b(?:t|translate)|\$t)\s*\(\s*(['"])([^'"\n]+)\1/g
+
+  // vue-i18n のキー参照 API。t / te / tm / rt / tc / translate / $t を対象にする。
+  const staticCall = /(?:\b(?:t|te|tm|rt|tc|translate)|\$t)\s*\(\s*(['"])([^'"\n]+)\1/g
   for (const match of source.matchAll(staticCall)) add(sourcePath, match[2], 'static call')
-  const dynamicCall = /(?:\b(?:t|translate)|\$t)\s*\(\s*\x60([^\x60]+)\x60/g
+  const dynamicCall = /(?:\b(?:t|te|tm|rt|tc|translate)|\$t)\s*\(\s*\x60([^\x60]+)\x60/g
   for (const match of source.matchAll(dynamicCall)) add(sourcePath, toPattern(match[1], constantStrings), 'dynamic call')
+
+  // t(variable) のように引数の出所を静的に追えない参照は、未解決として隠さず手動確認へ出す。
+  const variableCall = /(?:\b(?:t|te|tm|rt|tc|translate)|\$t)\s*\(\s*([A-Za-z_$][\w$]*)\s*[,)]/g
+  for (const match of source.matchAll(variableCall)) {
+    if (!constantStrings.has(match[1])) manualReview.push({
+      source: sourcePath,
+      pattern: match[1],
+      dynamic: true,
+      kind: 'variable key argument',
+    })
+  }
+
   const keyProperty = /(?:labelKey|descriptionKey|titleKey|label-key|description-key|title-key|i18nPrefix|i18n-prefix|i18n-base-of|keyPrefix)\s*[:=]\s*(['"])([^'"\n]+)\1/g
   for (const match of source.matchAll(keyProperty)) add(sourcePath, match[2], 'key property')
+
   const prefixFunction = /(?:function\s+|const\s+)([\w$]*(?:I18nBase|KeyPrefix|Prefix)[\w$]*)[\s\S]{0,1800}?\n?}/g
   for (const match of source.matchAll(prefixFunction)) {
     const literals = /return\s+(?:'([^']+)'|"([^"]+)"|\x60([^\x60]+)\x60)/g
@@ -47,10 +84,13 @@ for (const file of sourceFiles) {
       add(sourcePath, toPattern(value, constantStrings), 'prefix function: ' + match[1])
     }
   }
-}
 
-const matchedStatic = new Set<string>()
-const matchedDynamic = new Set<string>()
+  // 補助検出: src 全体にある辞書キーと完全一致する文字列リテラルも参照候補として拾う。
+  const exactLiteral = /(['"])([A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*){1,})\1/g
+  for (const match of source.matchAll(exactLiteral)) {
+    if (allPaths.has(match[2])) add(sourcePath, match[2], 'exact key literal')
+  }
+}
 
 // 型・スキーマで値の集合が限定されている動的キー。
 // 値の根拠は各ファイルの union 型 / Zod enum / 固定配列。
@@ -66,6 +106,16 @@ const matches = (pattern: string): string[] => {
   const expression = new RegExp('^' + escaped.join('[^.]+') + '$')
   return leafKeys.filter((key) => expression.test(key))
 }
+const matchedStatic = new Set<string>()
+const matchedDynamic = new Set<string>()
+const missingSeen = new Set<string>()
+const unresolvedSeen = new Set<string>()
+const addMissing = (ref: Ref) => {
+  const id = ref.source + '|' + ref.pattern + '|' + ref.kind
+  if (missingSeen.has(id)) return
+  missingSeen.add(id)
+  missingRefs.push(ref)
+}
 for (const ref of refs) {
   const sourcePath = ref.source.replaceAll('\\', '/')
   if (ref.kind.startsWith('prefix function')) {
@@ -73,9 +123,16 @@ for (const ref of refs) {
       const pattern = ref.pattern + '.' + suffix
       if (ref.dynamic) {
         const found = matches(pattern)
-        if (!found.length) unresolvedDynamic.push({ ...ref, pattern })
-        else for (const key of found) matchedDynamic.add(key)
-      } else if (leafKeys.includes(pattern)) matchedDynamic.add(pattern)
+        if (!found.length) {
+          const id = ref.source + '|' + pattern
+          if (!unresolvedSeen.has(id)) {
+            unresolvedSeen.add(id)
+            unresolvedDynamic.push({ ...ref, pattern })
+          }
+        } else for (const key of found) matchedDynamic.add(key)
+      } else if (existsAsPath(pattern)) {
+        for (const key of descendantLeaves(pattern)) matchedDynamic.add(key)
+      } else addMissing({ ...ref, pattern })
     }
   } else if (ref.dynamic) {
     const found = matches(ref.pattern)
@@ -83,26 +140,79 @@ for (const ref of refs) {
     const resolved = typedValues
       ? typedValues.map((value) => ref.pattern.replace('__DYNAMIC_SEGMENT__', value))
       : found
-    if (!resolved.length || resolved.some((key) => !leafKeys.includes(key))) unresolvedDynamic.push(ref)
-    else for (const key of resolved) matchedDynamic.add(key)
-  } else if (leafKeys.includes(ref.pattern)) matchedStatic.add(ref.pattern)
+    if (!resolved.length || resolved.some((key) => !existsAsPath(key))) {
+      const id = ref.source + '|' + ref.pattern
+      if (!unresolvedSeen.has(id)) {
+        unresolvedSeen.add(id)
+        unresolvedDynamic.push(ref)
+      }
+    } else {
+      for (const pattern of resolved) for (const key of descendantLeaves(pattern)) matchedDynamic.add(key)
+    }
+  } else if (existsAsPath(ref.pattern)) {
+    for (const key of descendantLeaves(ref.pattern)) matchedStatic.add(key)
+  } else addMissing(ref)
 }
+
 const allReferenced = new Set([...matchedStatic, ...matchedDynamic])
 const unused = leafKeys.filter((key) => !allReferenced.has(key))
 const dynamicOnly = [...matchedDynamic].filter((key) => !matchedStatic.has(key))
+
+// main の辞書を一時 worktree で実際に import し、同じ flatten 処理で葉キー数を測る。
+const getMainLeafKeyCount = (): number | null => {
+  const tempPath = mkdtempSync(resolve('.i18n-main-'))
+  try {
+    execFileSync('git', ['worktree', 'add', '--detach', tempPath, 'main'], { stdio: 'pipe' })
+    const code = [
+      "import { editorMessages } from './src/i18n/editor/index.ts'",
+      'let count = 0',
+      'const walk = (value) => { if (!value || typeof value !== \'object\' || Array.isArray(value)) return; for (const child of Object.values(value)) { if (typeof child === \'string\') count++; else walk(child) } }',
+      'walk(editorMessages.ja)',
+      'console.log(count)',
+    ].join(';')
+    const output = execFileSync(process.execPath, ['--import', 'tsx', '--input-type=module', '-e', code], {
+      cwd: tempPath,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'pipe'],
+    })
+    const count = Number(output.trim().split(/\r?\n/).at(-1))
+    return Number.isFinite(count) ? count : null
+  } catch {
+    return null
+  } finally {
+    try {
+      execFileSync('git', ['worktree', 'remove', '--force', tempPath], { stdio: 'pipe' })
+    } catch {
+      rmSync(tempPath, { recursive: true, force: true })
+    }
+  }
+}
+const mainLeafKeyCount = getMainLeafKeyCount()
+const mainDiff = mainLeafKeyCount === null ? null : leafKeys.length - mainLeafKeyCount
+
 const reportPath = resolve('development/work/editor-i18n-cleanup-report.md')
 mkdirSync(dirname(reportPath), { recursive: true })
 const previous = existsSync(reportPath)
   ? readFileSync(reportPath, 'utf8')
   : '# Editor i18n 使用状況レポート\n'
 const section = [
-  '## 実行結果: ' + new Date().toISOString(),
+  '## 検証強化レポート: ' + new Date().toISOString(),
   '',
-  '- 葉キー数: ' + leafKeys.length,
-  '- 参照あり(静的含む): ' + allReferenced.size,
+  '- main 葉キー数: ' + (mainLeafKeyCount ?? '測定失敗'),
+  '- 現ブランチ葉キー数: ' + leafKeys.length,
+  '- main → 現ブランチ差: ' + (mainDiff === null ? '算出不可' : (mainDiff >= 0 ? '+' : '') + mainDiff),
+  '- 参照あり(静的・動的): ' + allReferenced.size,
   '- 参照ゼロ候補: ' + unused.length,
   '- 動的参照でのみ到達: ' + dynamicOnly.length,
   '- 解決できない動的参照: ' + unresolvedDynamic.length,
+  '- 参照先なし: ' + missingRefs.length,
+  '- 要手動確認(t(variable)): ' + manualReview.length,
+  '',
+  '### 参照先なし',
+  ...missingRefs.map((ref) => '- ' + ref.pattern + ' (' + ref.kind + '; ' + ref.source + ')'),
+  '',
+  '### 要手動確認(t(variable))',
+  ...manualReview.map((ref) => '- ' + ref.pattern + ' (' + ref.source + ')'),
   '',
   '### 参照ゼロ候補',
   ...unused.map((key) => '- ' + key),
@@ -110,11 +220,18 @@ const section = [
   '### 動的参照でのみ到達できるキー',
   ...dynamicOnly.map((key) => '- ' + key),
   '',
-  '### 解決できない動的参照(要手動確認)',
+  '### 解決できない動的参照',
   ...unresolvedDynamic.map((ref) => '- ' + ref.pattern + ' (' + ref.kind + '; ' + ref.source + ')'),
   '',
 ].join('\n')
 writeFileSync(reportPath, previous.trimEnd() + '\n\n' + section, 'utf8')
-console.log('[i18n:usage] ' + leafKeys.length + ' keys; unused ' + unused.length +
-  '; dynamic-only ' + dynamicOnly.length + '; unresolved dynamic ' + unresolvedDynamic.length)
-if (unresolvedDynamic.length) process.exitCode = 1
+console.log(
+  '[i18n:usage] ' + leafKeys.length + ' keys; unused ' + unused.length +
+  '; dynamic-only ' + dynamicOnly.length +
+  '; unresolved dynamic ' + unresolvedDynamic.length +
+  '; missing refs ' + missingRefs.length +
+  '; manual review ' + manualReview.length +
+  '; main ' + (mainLeafKeyCount ?? 'unavailable') +
+  '; delta ' + (mainDiff === null ? 'unavailable' : (mainDiff >= 0 ? '+' : '') + mainDiff)
+)
+if (unresolvedDynamic.length || missingRefs.length) process.exitCode = 1
