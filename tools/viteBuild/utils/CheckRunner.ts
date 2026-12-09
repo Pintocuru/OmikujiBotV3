@@ -5,18 +5,18 @@ import path from 'path'
 import { execSync } from 'child_process'
 
 /** ビルド前に通すチェック */
-const CHECKS = [
+export const CHECKS = [
   { name: 'vue-tsc', command: 'npx vue-tsc --noEmit' },
   { name: 'depcruise', command: 'npx depcruise src --config tools/depcruise/dependency-cruiser.config.ts' },
 ] as const
 
-type CheckName = (typeof CHECKS)[number]['name']
+export type CheckName = (typeof CHECKS)[number]['name']
 
 /** 成功したチェックの記録先 (node_modules 配下なので git 管理外) */
 const CACHE_PATH = 'node_modules/.cache/omikuji-build-checks.json'
 
 /** チェック結果に影響するものだけを対象にする (vue-tsc の include と同じ範囲 + 設定ファイル) */
-const SOURCE_DIRS = ['src', 'packages', 'server', 'tools']
+const SOURCE_DIRS = ['src', 'packages', 'server', 'tools', 'products']
 const ROOT_FILES = ['tsconfig.json', 'package-lock.json']
 const EXTENSIONS = new Set(['.ts', '.vue', '.json'])
 const SKIP_DIRS = new Set(['node_modules', 'dist', 'build', 'archives', '.git'])
@@ -65,6 +65,23 @@ const readCache = (file: string): Partial<Record<CheckName, string>> => {
   } catch {
     return {}
   }
+}
+
+/**
+ * チェック成功を記録する (ビルド外で実行した tsc 等の成功を、ビルド前チェックのキャッシュへ反映する)
+ */
+export function markCheckPassed(projectRoot: string, name: CheckName) {
+  const cacheFile = path.join(projectRoot, CACHE_PATH)
+  const cache = readCache(cacheFile)
+  cache[name] = hashSources(projectRoot)
+  fs.mkdirSync(path.dirname(cacheFile), { recursive: true })
+  fs.writeFileSync(cacheFile, JSON.stringify(cache, null, 2))
+}
+
+/** 前回成功時からソースが変わっていなければ true */
+export function isCheckPassed(projectRoot: string, name: CheckName): boolean {
+  const cache = readCache(path.join(projectRoot, CACHE_PATH))
+  return cache[name] === hashSources(projectRoot)
 }
 
 /**
