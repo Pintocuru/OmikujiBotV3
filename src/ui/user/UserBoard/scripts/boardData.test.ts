@@ -1,4 +1,4 @@
-// products/src/ui/user/UserBoard/scripts/boardData.test.ts
+// src/ui/user/UserBoard/scripts/boardData.test.ts
 import { describe, expect, it } from 'vitest'
 import { TEAM_COLOR_ORDER, type UserStatsRecord } from '@/types/api'
 import type { DaisyUIColorType } from '@/types/core'

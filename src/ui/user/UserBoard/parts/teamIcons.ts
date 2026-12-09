@@ -1,4 +1,4 @@
-// products/src/ui/user/UserBoard/parts/teamIcons.ts
+// src/ui/user/UserBoard/parts/teamIcons.ts
 // チームのアイコン: TEAM_COLOR_ORDER の順に割り当てる (色に頼らず、チームを見分けるための目印)
 import type { Component } from 'vue'
 import { Circle, Droplets, Flame, Heart, Leaf, Moon, Sparkles, Star, Zap } from '@lucide/vue'

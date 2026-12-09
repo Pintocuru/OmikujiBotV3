@@ -18,7 +18,14 @@ import { scoreRecordsView } from '@/console/log/ScoreRecords/definition'
 
 /** 本体のレイアウトとゲームスクリプト(エディター定義は uiEditorAttachments から導出される) */
 export const coreManifest = defineManifest({
-  layouts: [commentBubbleLayout, gameRankingLayout, kujibikiPanelLayout, cookieCounterLayout, userCommentLayout, userBoardLayout],
+  layouts: [
+    commentBubbleLayout,
+    gameRankingLayout,
+    kujibikiPanelLayout,
+    cookieCounterLayout,
+    userCommentLayout,
+    userBoardLayout,
+  ],
   games: [gouseiSuikaGame, commentBotGame, userTagRegisterGame],
   componentSets: {
     commentBubble: ['bubble'],

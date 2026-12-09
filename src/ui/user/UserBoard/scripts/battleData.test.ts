@@ -1,4 +1,4 @@
-// products/src/ui/user/UserBoard/scripts/battleData.test.ts
+// src/ui/user/UserBoard/scripts/battleData.test.ts
 import { describe, expect, it } from 'vitest'
 import { BATTLE_TEAMS, buildBattle } from './battleData'
 

@@ -1,4 +1,4 @@
-// products/src/ui/user/UserBoard/composables/useTeamNames.test.ts
+// src/ui/user/UserBoard/composables/useTeamNames.test.ts
 // チーム名: サーバー設定を優先し、未設定・取得失敗のときは既定名 (チーム1〜8) で表示を続ける。
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 

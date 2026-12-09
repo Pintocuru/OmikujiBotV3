@@ -11,7 +11,14 @@ import { gouseiSuikaGame } from '@/games/scripts/game/GouseiSuika/definition'
 import { commentBotGame } from '@/games/scripts/tool/CommentBot/definition'
 
 export const manifest = defineManifest({
-  layouts: [commentBubbleLayout, gameRankingLayout, kujibikiPanelLayout, cookieCounterLayout, userCommentLayout, userBoardLayout],
+  layouts: [
+    commentBubbleLayout,
+    gameRankingLayout,
+    kujibikiPanelLayout,
+    cookieCounterLayout,
+    userCommentLayout,
+    userBoardLayout,
+  ],
   games: [gouseiSuikaGame, commentBotGame],
   componentSets: {
     commentBubble: ['bubble'],

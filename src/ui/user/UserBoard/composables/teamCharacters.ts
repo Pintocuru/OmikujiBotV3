@@ -1,4 +1,4 @@
-// products/src/ui/user/UserBoard/composables/teamCharacters.ts
+// src/ui/user/UserBoard/composables/teamCharacters.ts
 // チームのキャラクター: 設定 (characters) を、チーム色ごとの表示用データに解決する
 import type { InjectionKey, Ref } from 'vue'
 import type { useCharacters } from '@/common/characters/useCharacters'
