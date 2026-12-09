@@ -111,7 +111,7 @@
 
           <button class="btn btn-sm btn-ghost gap-2 mt-1 w-full" @click="addPlaceholderValue(ph.key)">
             <Plus class="w-4 h-4" />
-            {{ t('scenarioStep.placeholderPanel.addValue') }}
+            {{ t('common.actions.addValue') }}
           </button>
         </div>
       </div>
