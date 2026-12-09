@@ -50,6 +50,18 @@ export const lucideIconMap = {
 
   // ── 操作 ──
   Pencil: L.Pencil,
+  Plus: L.Plus,
+  CopyPlus: L.CopyPlus,
+  Copy: L.Copy,
+  ClipboardPaste: L.ClipboardPaste,
+  ExternalLink: L.ExternalLink,
+  Unlink: L.Unlink,
+  Square: L.Square,
+  Dices: L.Dices,
+  ArrowUp: L.ArrowUp,
+  ArrowDown: L.ArrowDown,
+  RefreshCw: L.RefreshCw,
+  Eraser: L.Eraser,
   Trash2: L.Trash2,
   Send: L.Send,
   Search: L.Search,
