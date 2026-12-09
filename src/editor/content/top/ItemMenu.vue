@@ -41,7 +41,7 @@
           @click="emit('remove')"
         >
           <Trash2 class="w-4 h-4" />
-          {{ t('navigation.menu.delete') }}
+          {{ t('common.actions.delete') }}
         </button>
       </li>
     </ul>

@@ -47,7 +47,7 @@
               :class="isRunning ? 'btn-ghost' : 'btn-primary'"
               @click="toggleAuto"
             >
-              {{ isRunning ? t('editorPreview.virtualStream.stop') : t('editorPreview.virtualStream.auto') }}
+              {{ isRunning ? t('common.actions.stop') : t('common.actions.auto') }}
             </button>
             <button
               class="btn btn-xs join-item tooltip tooltip-top"

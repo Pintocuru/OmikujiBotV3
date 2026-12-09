@@ -59,9 +59,7 @@ export const omikujiItemMessages = {
         search: '名前・説明・Key で絞り込み',
         keyLabel: 'キー',
         empty: '該当するシナリオがありません…',
-        noDescription: '説明はありません',
         steps: 'ステップ {count}件',
-        select: '選択',
       },
     },
     header: {

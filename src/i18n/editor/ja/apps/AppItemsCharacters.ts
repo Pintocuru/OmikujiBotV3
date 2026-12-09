@@ -6,7 +6,6 @@ export const appItemsCharactersMessages = {
   characterImage: {
     newEmotionPlaceholder: '新しいエモーションキー（例: surprised）',
     numericKeyError: '数字だけのキーは使えません。英字を含めてください。',
-    add: '追加',
     animation: {
       title: 'アニメーション・プレビュー',
       type: '動作タイプ',

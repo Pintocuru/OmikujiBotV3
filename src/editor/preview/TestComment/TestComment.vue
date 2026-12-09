@@ -105,7 +105,7 @@
             class="btn btn-xs join-item flex-1"
             :class="isRunning ? 'btn-ghost' : 'btn-primary'"
           >
-            {{ isRunning ? t('editorPreview.testComment.stop') : t('editorPreview.testComment.auto') }}
+            {{ isRunning ? t('common.actions.stop') : t('common.actions.auto') }}
           </button>
 
           <button @click="burstSend" class="btn btn-xs btn-warning join-item flex-1">×100</button>

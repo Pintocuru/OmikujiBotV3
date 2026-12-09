@@ -14,7 +14,7 @@
       :disabled="!newEmotionKey.trim() || isNumericKey"
     >
       <Plus class="w-4 h-4" />
-      {{ t('characterImage.add') }}
+      {{ t('common.actions.add') }}
     </button>
   </div>
   <p v-if="isNumericKey" class="text-error text-xs mb-2">{{ t('characterImage.numericKeyError') }}</p>

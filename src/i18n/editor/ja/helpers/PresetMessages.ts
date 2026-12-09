@@ -1,7 +1,6 @@
 // src/i18n/editor/ja/helpers/PresetMessages.ts
 export const presetMessages = {
   modalFooter: {
-    cancel: 'キャンセル',
     save: '保存',
   },
   saveIssues: {

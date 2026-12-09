@@ -36,10 +36,10 @@
         <div class="text-xs opacity-60 mt-1 break-all">
           {{ t('omikujiItem.scenario.dialog.keyLabel') }}: {{ scenario.key }}
         </div>
-        <div class="text-sm mt-1">{{ scenario.description || t('omikujiItem.scenario.dialog.noDescription') }}</div>
+        <div class="text-sm mt-1">{{ scenario.description || t('common.states.noDescription') }}</div>
         <div class="flex gap-2 mt-2">
           <button class="btn btn-sm btn-secondary" @click="handleSelect(scenario.key)">
-            {{ t('omikujiItem.scenario.dialog.select') }}
+            {{ t('common.actions.select') }}
           </button>
         </div>
       </div>

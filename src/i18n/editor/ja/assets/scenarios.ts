@@ -2,9 +2,6 @@
 export const scenarioStepMessages = {
   scenarioStep: {
     common: {
-      cancel: 'キャンセル',
-      add: '追加',
-      remove: '削除',
       insert: '挿入',
       none: '（なし）',
       unselected: '未選択',

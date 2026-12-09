@@ -101,7 +101,7 @@
               />
               <button
                 class="btn btn-sm btn-ghost btn-circle opacity-0 group-hover:opacity-100 shrink-0"
-                :aria-label="t('scenarioStep.common.remove')"
+                :aria-label="t('common.actions.delete')"
                 @click="removePlaceholderValue(ph.key, idx)"
               >
                 <Trash2 class="w-4 h-4" />
@@ -136,7 +136,7 @@
       <!-- プレースホルダーを追加 -->
       <button class="btn btn-xs btn-secondary gap-2" @click="showAddPlaceholder = !showAddPlaceholder">
         <Plus class="w-4 h-4" />
-        {{ t('scenarioStep.common.add') }}
+        {{ t('common.actions.add') }}
       </button>
     </div>
   </div>
