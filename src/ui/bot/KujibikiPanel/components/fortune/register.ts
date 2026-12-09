@@ -6,7 +6,11 @@ import { registerKujibikiPanelComponents, type KujibikiPanelComponent } from '..
  * KujibikiPanel 占いセット
  */
 const fortuneComponents = {
-  tarot: { labelKey: 'uiComponents.kujibikiPanel.tarot.label', isVisual: false, loader: () => import('./Tarot.vue') },
+  flower: {
+    labelKey: 'uiComponents.kujibikiPanel.flower.label',
+    isVisual: false,
+    loader: () => import('./Flower.vue'),
+  },
   bigBang: {
     labelKey: 'uiComponents.kujibikiPanel.bigBang.label',
     isVisual: false,

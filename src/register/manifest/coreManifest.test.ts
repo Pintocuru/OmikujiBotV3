@@ -48,6 +48,13 @@ describe('coreManifest(本体の全部入り)', () => {
     expect(Object.keys(sets.standard ?? {}).sort()).toEqual(['pixelBadge', 'sakura'])
   })
 
+  it('KujibikiPanel は standard と fortune セットを登録する', () => {
+    const sets = getUiComponentSets('kujibikiPanel')
+    expect(Object.keys(sets).sort()).toEqual(['fortune', 'standard'])
+    expect(Object.keys(sets.standard ?? {}).sort()).toEqual(['omikuji', 'tarot'])
+    expect(Object.keys(sets.fortune ?? {}).sort()).toEqual(['bigBang', 'flower'])
+  })
+
   it('ゲームスクリプトとコンソール画面が登録されている', () => {
     expect(getRegisteredGameScriptKeys().sort()).toEqual(['CommentBot', 'GouseiSuika', 'UserTagRegister'])
     expect(getConsoleViewKeys()).toEqual(['eventPads', 'usersConsole', 'gameLog', 'scoreRecords'])

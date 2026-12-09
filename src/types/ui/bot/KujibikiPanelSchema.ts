@@ -4,8 +4,8 @@ import { enterMotions } from '../../OmikujiData/assets/EnterMotionSchema'
 
 // KujibikiPanel のコンポーネントセット
 export const kujibikiComponentSets = {
-  standard: ['omikuji', 'flower'],
-  fortune: ['tarot', 'bigBang'],
+  standard: ['omikuji', 'tarot'],
+  fortune: ['flower', 'bigBang'],
 } as const
 
 export type KujibikiComponentSets = typeof kujibikiComponentSets

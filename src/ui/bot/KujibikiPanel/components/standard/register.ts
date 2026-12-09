@@ -11,11 +11,7 @@ const standardComponents = {
     isVisual: false,
     loader: () => import('./Omikuji.vue'),
   },
-  flower: {
-    labelKey: 'uiComponents.kujibikiPanel.flower.label',
-    isVisual: false,
-    loader: () => import('./Flower.vue'),
-  },
+  tarot: { labelKey: 'uiComponents.kujibikiPanel.tarot.label', isVisual: false, loader: () => import('./Tarot.vue') },
 } satisfies Record<KujibikiComponentOf<'standard'>, KujibikiPanelComponent>
 
 export const registerStandardKujibikiComponents = (select: ReadonlySet<string>) =>
