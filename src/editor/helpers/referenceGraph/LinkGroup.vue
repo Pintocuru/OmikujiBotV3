@@ -8,7 +8,7 @@
       class="flex items-center gap-2 rounded-lg bg-neutral text-neutral-content px-2 py-1 text-xs"
     >
       <span class="loading loading-spinner loading-xs" />
-      {{ t('connections.searching') }}
+      {{ t('common.states.searching') }}
     </div>
     <div v-else-if="items.length === 0" class="rounded-lg bg-neutral text-neutral-content px-2 py-1 text-xs">
       {{ emptyText }}
@@ -47,7 +47,7 @@
       </div>
 
       <!-- 更新中は前の結果を出したまま、小さく表示する -->
-      <span v-if="isLoading" class="tooltip tooltip-top" :data-tip="t('connections.searching')">
+      <span v-if="isLoading" class="tooltip tooltip-top" :data-tip="t('common.states.searching')">
         <span class="loading loading-spinner loading-xs opacity-60" />
       </span>
     </div>
