@@ -4,6 +4,7 @@ import { CharacterStageSchema, CommentBubbleSchema, KujibikiPanelSchema } from '
 import { GameRankingSchema } from '@/types/ui/game'
 import { CookieCounterSchema } from '@/types/ui/counter'
 import { UserCommentSchema } from '@/types/ui/comment'
+import { UserBoardSchema } from '@/types/ui/user'
 
 /** Public に残す UI 種別 */
 export const knownUiKinds = [
@@ -13,6 +14,7 @@ export const knownUiKinds = [
   'gameRanking',
   'cookieCounter',
   'userComment',
+  'userBoard',
 ] as const
 
 export type KnownUiKind = (typeof knownUiKinds)[number]
@@ -28,6 +30,7 @@ const knownUiSchemas = {
   gameRanking: GameRankingSchema,
   cookieCounter: CookieCounterSchema,
   userComment: UserCommentSchema,
+  userBoard: UserBoardSchema,
 } as const
 
 /** UI設定 (未知のキーは loose で通す) */
