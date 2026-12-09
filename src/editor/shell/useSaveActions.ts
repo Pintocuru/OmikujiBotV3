@@ -62,7 +62,7 @@ export const useSaveActions = () => {
       title: isProduct ? 'Product プリセットとして保存' : t('shell.save.preset'),
       text: isProduct ? 'Product プリセットの名前を入力してください' : t('shell.save.presetPrompt'),
       defaultValue: generateDateFileName(),
-      confirmLabel: isProduct ? '保存' : t('shell.save.presetConfirm'),
+      confirmLabel: isProduct ? '保存' : t('common.actions.save'),
       validate: (value: string) => {
         const name = value.trim()
         if (!name) return t('shell.save.presetNameEmpty')
@@ -121,10 +121,10 @@ export const useSaveActions = () => {
     // 製品版(プラグインサーバー)
     return {
       id: 'generator',
-      label: t('shell.save.generator'),
+      label: t('common.actions.saveForGenerator'),
       run: () => managerStore.saveToGenerator(),
       class: 'btn-primary',
-      tip: t('shell.save.generatorTip'),
+      tip: t('common.actions.saveForGeneratorTip'),
       disabled: isBusy.value,
       large: false,
     }
