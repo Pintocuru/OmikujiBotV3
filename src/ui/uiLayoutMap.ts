@@ -19,6 +19,8 @@ export const uiLayoutMap: Partial<Record<NonNullable<UiLayoutType>, UiKind[]>> =
   cookieCounter: ['cookieCounter'],
   // ユーザーコメント
   userComment: ['userComment'],
+  // ユーザーボード
+  userBoard: ['userBoard'],
 }
 
 /**
