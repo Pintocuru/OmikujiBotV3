@@ -33,9 +33,7 @@
             {{ t('omikujiItem.scenario.dialog.steps', { count: Object.keys(scenario.steps).length }) }}
           </span>
         </div>
-        <div class="text-xs opacity-60 mt-1 break-all">
-          {{ t('common.labels.key') }}: {{ scenario.key }}
-        </div>
+        <div class="text-xs opacity-60 mt-1 break-all">{{ t('common.labels.key') }}: {{ scenario.key }}</div>
         <div class="text-sm mt-1">{{ scenario.description || t('common.states.noDescription') }}</div>
         <div class="flex gap-2 mt-2">
           <button class="btn btn-sm btn-secondary" @click="handleSelect(scenario.key)">
