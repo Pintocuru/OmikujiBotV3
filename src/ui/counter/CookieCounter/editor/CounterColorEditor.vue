@@ -31,7 +31,6 @@
 </template>
 
 <script setup lang="ts">
-  import { useI18n } from 'vue-i18n'
   import { CharacterColorSchema, type CharacterColorType } from '@/types/OmikujiData/'
   import SettingItem from '@/editor/parts/SettingItem.vue'
   import ColorPicker from '@/editor/parts/ColorPicker/ColorPicker.vue'
@@ -44,8 +43,6 @@
   const emit = defineEmits<{
     'update:colors': [value: CharacterColorType[]]
   }>()
-
-  const { t } = useI18n()
 
   const maxColors = 8
 
