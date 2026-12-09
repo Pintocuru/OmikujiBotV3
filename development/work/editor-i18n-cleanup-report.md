@@ -1,12 +1,12 @@
 # Editor i18n 使用状況レポート
 
-## 検証強化レポート: 2026-12-09T12:08:34.001Z
+## 検証強化レポート: 2026-12-09T12:16:44.635Z
 
 - main 葉キー数: 1432
-- 現ブランチ葉キー数: 1406
-- main → 現ブランチ差: -26
+- 現ブランチ葉キー数: 1403
+- main → 現ブランチ差: -29
 - 参照あり(静的・動的): 1403
-- 参照ゼロ候補: 3
+- 参照ゼロ候補: 0
 - 動的参照でのみ到達: 412
 - 解決できない動的参照: 0
 - 参照先なし: 0
@@ -27,9 +27,6 @@
 - src/common/buildValidation/DataMismatchNotice.vue
 
 ### 参照ゼロ候補
-- connections.noBox
-- shell.save.generatorTip
-- uiSettings.common.emptyMessage
 
 ### 動的参照でのみ到達できるキー
 - categories.jsonMerge.label
