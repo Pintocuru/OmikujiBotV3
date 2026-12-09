@@ -37,6 +37,15 @@ export const uiSettingsCore = {
         separator: '、',
       },
     },
+    userBoard: {
+      previewTeamCount: {
+        label: 'プレビュー用チーム数',
+        zeroNote: 'コンソールのチーム数が0(チーム区分なし)のため、本番ではチーム表示は出ません',
+      },
+      character: {
+        label: 'チーム{n}のキャラクター',
+      },
+    },
     characterStage: {
       noSettings: {
         line1: 'シナリオで個別に編集するものです。',
