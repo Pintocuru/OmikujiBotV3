@@ -48,7 +48,7 @@
       disabled?: boolean
       outline?: boolean
       block?: boolean
-      tooltipPosition?: 'top' | 'bottom'
+      tooltipPosition?: 'top' | 'bottom' | 'left' | 'right'
     }>(),
     { size: 'xs', tooltipPosition: 'top' }
   )

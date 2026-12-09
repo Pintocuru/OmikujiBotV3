@@ -13,7 +13,7 @@ export const commonMessages = {
       drawTest: '抽選テスト',
       duplicate: '複製',
       duplicateSuccess: '項目を複製',
-      edit: '名前・説明を編集',
+      edit: '編集',
       moveDown: 'レイヤーを下へ移動',
       moveUp: 'レイヤーを上へ移動',
       regenerate: '再生成',
