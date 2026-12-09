@@ -1,12 +1,12 @@
 # Editor i18n 使用状況レポート
 
-## 検証強化レポート: 2026-12-09T21:02:23.818Z
+## 検証強化レポート: 2026-12-09T21:05:37.132Z
 
 - main 葉キー数: 1432
-- 現ブランチ葉キー数: 1359
-- main → 現ブランチ差: -73
+- 現ブランチ葉キー数: 1353
+- main → 現ブランチ差: -79
 - 参照あり(静的・動的): 1353
-- 参照ゼロ候補: 6
+- 参照ゼロ候補: 0
 - 動的参照でのみ到達: 369
 - 解決できない動的参照: 0
 - 参照先なし: 0
@@ -28,12 +28,6 @@
 - src/editor/parts/IconRadioGroup.vue
 
 ### 参照ゼロ候補
-- characterImage.layer.moveUp
-- characterImage.layer.moveDown
-- packageMeta.basic.id.regenerate
-- scenarioStep.toolbar.copy
-- scenarioStep.toolbar.paste
-- mapping.clearAll
 
 ### 動的参照でのみ到達できるキー
 - categories.jsonMerge.label
