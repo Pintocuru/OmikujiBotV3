@@ -6,6 +6,7 @@ export const commonMessages = {
       auto: '自動',
       cancel: 'キャンセル',
       delete: '削除',
+      drawTest: '抽選テスト',
       select: '選択',
       stop: '停止',
     },
