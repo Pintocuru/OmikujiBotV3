@@ -42,7 +42,7 @@
   </div>
 
   <button @click="addValue(handleUpdate)" class="btn btn-sm btn-neutral w-full mt-4">
-    {{ t('common.actions.addValue') }}
+    + {{ t('common.actions.addValue') }}
   </button>
 </template>
 
