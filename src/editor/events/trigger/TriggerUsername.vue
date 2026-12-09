@@ -7,11 +7,7 @@
       class="textarea textarea-bordered w-full min-h-30"
       rows="6"
     />
-    <div class="text-sm text-gray-500 mt-2">
-      <p>{{ t('triggerUsername.hints.regex') }}</p>
-      <p>{{ t('triggerUsername.hints.normal') }}</p>
-      <p>{{ t('triggerUsername.hints.negative') }}</p>
-    </div>
+    <div class="text-sm text-gray-500 mt-2"></div>
   </SettingItem>
 </template>
 

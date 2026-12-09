@@ -2,8 +2,7 @@
 export const triggerAccessMessages = {
   triggerAccess: {
     label: 'ユーザーの役職',
-    description: 'ユーザーの役職に応じた発動条件を設定',
-    // バッジなどの選択肢の文言もここに統合する
+    description: 'ユーザーの役職で判定',
     conditions: {
       basic: {
         label: '一般ユーザー',
