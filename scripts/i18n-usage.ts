@@ -39,14 +39,35 @@ const sourceFiles = [...globSync('src/**/*.ts'), ...globSync('src/**/*.vue')].fi
 })
 const add = (source: string, pattern: string, kind: string) =>
   refs.push({ source, pattern, dynamic: pattern.includes('__DYNAMIC_SEGMENT__') || pattern.includes('__DYNAMIC_MULTI_SEGMENT__'), kind })
-const toPattern = (template: string, constants: Map<string, string>, depth = 0): string => {
-  if (depth > 5) return template.replace(/\$\{[^}]+\}/g, '__DYNAMIC_SEGMENT__')
+const toPattern = (
+  template: string,
+  constants: Map<string, string>,
+  functionTemplates: Map<string, string>,
+  unresolved: string[] = [],
+  depth = 0,
+): string => {
+  if (depth > 5) {
+    unresolved.push('template expansion depth exceeded')
+    return '__UNRESOLVED_DYNAMIC__'
+  }
   return template.replace(/\$\{([^}]+)\}/g, (_match, expression: string) => {
-    const resolved = constants.get(expression.trim())
-    if (resolved === undefined) {
-      return expression.includes('(') ? '__DYNAMIC_MULTI_SEGMENT__' : '__DYNAMIC_SEGMENT__'
+    const value = expression.trim()
+    const functionCall = value.match(/^([A-Za-z_$][\w$]*)\s*\(/)
+    if (functionCall) {
+      const functionTemplate = functionTemplates.get(functionCall[1])
+      if (functionTemplate === undefined) {
+        unresolved.push(value)
+        return '__UNRESOLVED_DYNAMIC__'
+      }
+      return toPattern(functionTemplate, constants, functionTemplates, unresolved, depth + 1)
     }
-    return resolved.includes('${') ? toPattern(resolved, constants, depth + 1) : resolved
+    const constant = constants.get(value)
+    if (constant !== undefined) {
+      return constant.includes('${')
+        ? toPattern(constant, constants, functionTemplates, unresolved, depth + 1)
+        : constant
+    }
+    return '__DYNAMIC_SEGMENT__'
   })
 }
 const existsAsPath = (pattern: string): boolean =>
@@ -62,6 +83,27 @@ for (const file of sourceFiles) {
     ...[...source.matchAll(/\b(?:const|let)\s+(\w+)\s*=\s*`([^`]+)`/g)].map((match) => [match[1], match[2]] as [string, string]),
   ])
 
+  // 関数呼び出しを含むテンプレート補間を、同一ファイル内の関数テンプレートへ展開する。
+  const functionTemplates = new Map<string, string>([
+    ...[...source.matchAll(/\b(?:const|let)\s+([A-Za-z_$][\w$]*)\s*=\s*\([^)]*\)\s*=>\s*`([^`]+)`/g)]
+      .map((match) => [match[1], match[2]] as [string, string]),
+    ...[...source.matchAll(/\bfunction\s+([A-Za-z_$][\w$]*)\s*\([^)]*\)\s*\{[\s\S]*?return\s+`([^`]+)`/g)]
+      .map((match) => [match[1], match[2]] as [string, string]),
+  ])
+  const addTemplatePattern = (template: string, kind: string) => {
+    const unresolved: string[] = []
+    const pattern = toPattern(template, constantStrings, functionTemplates, unresolved)
+    for (const expression of new Set(unresolved)) {
+      unresolvedDynamic.push({
+        source: sourcePath,
+        pattern: expression,
+        dynamic: true,
+        kind: kind + ': unresolved function interpolation',
+      })
+    }
+    if (!pattern.includes('__UNRESOLVED_DYNAMIC__')) add(sourcePath, pattern, kind)
+  }
+
   // import alias が別関数を指す場合、そのローカル名 t は vue-i18n API として扱わない。
   const hasNonI18nTAlias = [...source.matchAll(/import\s*\{([^}]+)\}\s*from\s*(['"])([^'"]+)\2/g)]
     .some((match) => match[3] !== 'vue-i18n' && match[1].split(',').some((specifier) => /\bas\s+t\b/.test(specifier)))
@@ -76,14 +118,15 @@ for (const file of sourceFiles) {
     if (match[2] !== '...') add(sourcePath, match[2], 'static call')
   }
   const dynamicCall = new RegExp('(?<![\\w$.])' + translationApis + "\\s*\\(\\s*`([^`]+)`", 'g')
-  for (const match of source.matchAll(dynamicCall)) add(sourcePath, toPattern(match[1], constantStrings), 'dynamic call')
+  for (const match of source.matchAll(dynamicCall)) addTemplatePattern(match[1], 'dynamic call')
 
   // t(variable) のように引数の出所を静的に追えない参照は、未解決として隠さず手動確認へ出す。
   const variableCall = new RegExp('(?<![\\w$.])' + translationApis + "\\s*\\(\\s*([A-Za-z_$][\\w$]*)\\s*[,)]", 'g')
   for (const match of source.matchAll(variableCall)) {
     const value = constantStrings.get(match[1])
     if (value !== undefined) {
-      add(sourcePath, value.includes('${') ? toPattern(value, constantStrings) : value, 'dynamic variable call')
+      if (value.includes('${')) addTemplatePattern(value, 'dynamic variable call')
+      else add(sourcePath, value, 'dynamic variable call')
     } else manualReview.push({
       source: sourcePath,
       pattern: match[1],
@@ -99,7 +142,7 @@ for (const file of sourceFiles) {
     if (/^[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*$/.test(value)) continue
     // 属性式内の template literal は動的セグメントとして解決する。
     if (value.startsWith('`') && value.endsWith('`')) {
-      add(sourcePath, toPattern(value.slice(1, -1), constantStrings), 'key property')
+      addTemplatePattern(value.slice(1, -1), 'key property')
     } else {
       add(sourcePath, value, 'key property')
     }
@@ -110,7 +153,7 @@ for (const file of sourceFiles) {
     const literals = /return\s+(?:'([^']+)'|"([^"]+)"|\x60([^\x60]+)\x60)/g
     for (const ret of match[0].matchAll(literals)) {
       const value = ret[1] ?? ret[2] ?? ret[3]
-      add(sourcePath, toPattern(value, constantStrings), 'prefix function: ' + match[1])
+      addTemplatePattern(value, 'prefix function: ' + match[1])
     }
   }
 
