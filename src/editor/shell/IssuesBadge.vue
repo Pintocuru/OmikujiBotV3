@@ -28,7 +28,7 @@
       </ul>
 
       <template #actions>
-        <button class="btn btn-sm btn-ghost" @click="isOpen = false">{{ t('shell.issues.close') }}</button>
+        <button class="btn btn-sm btn-ghost" @click="isOpen = false">{{ t('common.actions.close') }}</button>
       </template>
     </BaseDialog>
   </template>
