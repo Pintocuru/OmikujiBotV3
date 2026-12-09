@@ -90,11 +90,11 @@
   import type { SelectPayload } from '@/editor/parts/CharacterPicker/types'
   import { useCharacterLookup } from '@/editor/helpers/CharacterChanger/composables/useCharacterLookup'
   import DisplayStyleSelector from '@/ui/common/DisplayStyleSelector.vue'
-  import UserBoardSelector from '@product/ui/user/UserBoard/UserBoardSelector.vue'
-  import { buildPreviewUsers } from '@product/ui/user/UserBoard/scripts/boardData'
-  import { buildPreviewTeamScores } from '@product/ui/user/UserBoard/scripts/battleData'
-  import { resolveTeamCharacters } from '@product/ui/user/UserBoard/composables/teamCharacters'
-  import { useTeamSettings } from '@product/ui/user/UserBoard/composables/useTeamNames'
+  import UserBoardSelector from '../UserBoardSelector.vue'
+  import { buildPreviewUsers } from '../scripts/boardData'
+  import { buildPreviewTeamScores } from '../scripts/battleData'
+  import { resolveTeamCharacters } from '../composables/teamCharacters'
+  import { useTeamSettings } from '../composables/useTeamNames'
 
   const { t } = useI18n()
 
