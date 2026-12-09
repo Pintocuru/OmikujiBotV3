@@ -50,7 +50,7 @@
           @click="handleDelete"
         >
           <Trash2 class="w-3 h-3" />
-          {{ t('navigation.menu.delete') }}
+          {{ t('common.actions.delete') }}
         </button>
       </li>
     </ul>
