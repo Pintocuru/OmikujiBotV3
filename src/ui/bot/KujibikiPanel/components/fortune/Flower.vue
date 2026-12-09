@@ -1,4 +1,4 @@
-<!-- src/ui/bot/KujibikiPanel/components/standard/Flower.vue -->
+<!-- src/ui/bot/KujibikiPanel/components/fortune/Flower.vue -->
 <template>
   <div class="relative flex items-center justify-center">
     <!-- レターカード -->
