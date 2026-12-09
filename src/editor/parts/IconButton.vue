@@ -50,6 +50,7 @@
       disabled?: boolean
       outline?: boolean
       block?: boolean
+      circle?: boolean
       tooltipPosition?: 'top' | 'bottom' | 'left' | 'right'
     }>(),
     { size: 'xs', tooltipPosition: 'top' }
@@ -66,6 +67,6 @@
     'btn',
     props.outline ? 'btn-outline' : `btn-${props.variant ?? 'ghost'}`,
     `btn-${props.size}`,
-    props.block ? 'w-full' : 'btn-square',
+    props.circle ? 'btn-circle' : props.block ? 'w-full' : 'btn-square',
   ])
 </script>
