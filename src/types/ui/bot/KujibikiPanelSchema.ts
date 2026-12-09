@@ -1,7 +1,7 @@
 // src/types/ui/bot/KujibikiPanelSchema.ts
 import { z } from 'zod'
 import { enterMotions } from '../../OmikujiData/assets/EnterMotionSchema'
-import { CharacterReferenceSchema } from '../OmikujiData/assets/CharacterSchema'
+import { CharacterReferenceSchema } from '../../OmikujiData/assets/CharacterSchema'
 
 // KujibikiPanel のコンポーネントセット
 export const kujibikiComponentSets = {
