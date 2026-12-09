@@ -49,7 +49,7 @@ export const useImportManager = () => {
 
       return { success: true, data: validatedData }
     } catch (error) {
-      const message = error instanceof Error ? error.message : i18n.global.t('importManager.unknownError')
+      const message = error instanceof Error ? error.message : i18n.global.t('common.states.unknownError')
       return { success: false, error: message }
     } finally {
       isLoading.value = false
