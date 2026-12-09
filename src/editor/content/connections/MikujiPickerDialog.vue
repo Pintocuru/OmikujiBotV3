@@ -18,7 +18,7 @@
           <span class="font-bold truncate">{{ box.name || box.key }}</span>
         </div>
         <div class="text-xs opacity-60 mt-1 break-all">
-          {{ t('connections.connectDialog.keyLabel') }}: {{ box.key }}
+          {{ t('common.labels.key') }}: {{ box.key }}
         </div>
         <div class="text-sm mt-1">{{ box.description || t('common.states.noDescription') }}</div>
         <div class="text-xs opacity-60 mt-1">
@@ -38,10 +38,10 @@
 
     <template #actions>
       <button v-if="selectedKey" class="btn btn-sm btn-ghost" @click="handleSelect('')">
-        {{ t('connections.picker.unlink') }}
+        {{ t('common.actions.unlink') }}
       </button>
       <button class="btn btn-sm btn-primary" @click="createAndSelect">
-        {{ t('connections.picker.create') }}
+        {{ t('common.actions.createMikujiBox') }}
       </button>
     </template>
   </BaseDialog>

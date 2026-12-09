@@ -72,7 +72,7 @@
     <NoParamsCard v-else :message="t('scenarioStep.scenarioCall.empty')" />
 
     <button @click="addValue(handleUpdate)" class="btn btn-sm btn-neutral w-full mt-4">
-      {{ t('scenarioStep.scenarioCall.addValue') }}
+      + {{ t('common.actions.addValue') }}
     </button>
   </SettingItem>
 </template>

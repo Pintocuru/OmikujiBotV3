@@ -48,7 +48,6 @@ export const scenarioStepMessages = {
       inUse: '使用中',
       insertTip: '挿入',
       insertKey: '{ph} を挿入',
-      addValue: '値を追加',
     },
     messageSettings: {
       message: 'メッセージ',
@@ -84,7 +83,6 @@ export const scenarioStepMessages = {
       circularShort: '(循環参照)',
       circular: '⚠️ 循環参照: {path}',
       empty: 'シナリオが空です',
-      addValue: '+ 値を追加',
     },
     gameScript: {
       gameLabel: 'スクリプト',
