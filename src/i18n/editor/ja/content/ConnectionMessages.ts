@@ -2,7 +2,6 @@
 export const connectionMessages = {
   connections: {
     scenarioMissing: 'シナリオが見つかりません（{key}）',
-    noBox: '接続がありません…',
     boxMissing: '「{key}」は存在しません',
     childPlaceholders: '入れ子のプレースホルダー',
     noChildPlaceholders: 'なし',
