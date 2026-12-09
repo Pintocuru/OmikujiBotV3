@@ -16,9 +16,10 @@ flatten(editorMessages.ja)
 
 const refs: Ref[] = []
 const unresolvedDynamic: Ref[] = []
-const sourceFiles = [...globSync('src/**/*.ts'), ...globSync('src/**/*.vue')].filter(
-  (file) => !file.includes('/i18n/editor/ja/')
-)
+const sourceFiles = [...globSync('src/**/*.ts'), ...globSync('src/**/*.vue')].filter((file) => {
+  const normalized = file.replaceAll('\\\\', '/')
+  return !normalized.includes('/i18n/editor/ja/') && !normalized.startsWith('src/console/')
+})
 const add = (source: string, pattern: string, kind: string) =>
   refs.push({ source, pattern, dynamic: pattern.includes('__DYNAMIC_SEGMENT__'), kind })
 const toPattern = (template: string, constants: Map<string, string>) =>
@@ -28,21 +29,22 @@ const toPattern = (template: string, constants: Map<string, string>) =>
 
 for (const file of sourceFiles) {
   const source = readFileSync(file, 'utf8')
+  const sourcePath = file.replaceAll('\\\\', '/')
   const constantStrings = new Map(
     [...source.matchAll(/\bconst\s+(\w+)\s*=\s*(['\"])([^'\"\n]+)\2/g)].map((match) => [match[1], match[3]])
   )
   const staticCall = /(?:\b(?:t|translate)|\$t)\s*\(\s*(['"])([^'"\n]+)\1/g
-  for (const match of source.matchAll(staticCall)) add(file, match[2], 'static call')
+  for (const match of source.matchAll(staticCall)) add(sourcePath, match[2], 'static call')
   const dynamicCall = /(?:\b(?:t|translate)|\$t)\s*\(\s*\x60([^\x60]+)\x60/g
-  for (const match of source.matchAll(dynamicCall)) add(file, toPattern(match[1], constantStrings), 'dynamic call')
+  for (const match of source.matchAll(dynamicCall)) add(sourcePath, toPattern(match[1], constantStrings), 'dynamic call')
   const keyProperty = /(?:labelKey|descriptionKey|titleKey|label-key|description-key|title-key|i18nPrefix|i18n-prefix|i18n-base-of|keyPrefix)\s*[:=]\s*(['"])([^'"\n]+)\1/g
-  for (const match of source.matchAll(keyProperty)) add(file, match[2], 'key property')
+  for (const match of source.matchAll(keyProperty)) add(sourcePath, match[2], 'key property')
   const prefixFunction = /(?:function\s+|const\s+)([\w$]*(?:I18nBase|KeyPrefix|Prefix)[\w$]*)[\s\S]{0,1800}?\n?}/g
   for (const match of source.matchAll(prefixFunction)) {
     const literals = /return\s+(?:'([^']+)'|"([^"]+)"|\x60([^\x60]+)\x60)/g
     for (const ret of match[0].matchAll(literals)) {
       const value = ret[1] ?? ret[2] ?? ret[3]
-      add(file, toPattern(value, constantStrings), 'prefix function: ' + match[1])
+      add(sourcePath, toPattern(value, constantStrings), 'prefix function: ' + match[1])
     }
   }
 }
@@ -58,18 +60,6 @@ const typedDynamicKeys: Record<string, Record<string, string[]>> = {
   },
   'src/editor/apps/appInfo/AvailableFeatures/AvailableFeaturesInfo.vue': {
     'appInfoEditor.features.__DYNAMIC_SEGMENT__.empty': ['ui', 'layout', 'gameScript'],
-  },
-  'src/console/shell/ServerStatus.vue': {
-    'shell.server.__DYNAMIC_SEGMENT__': ['checking', 'online', 'offline'],
-  },
-  'src/console/control/UsersConsole/components/UserRow.vue': {
-    'usersConsole.table.relative.__DYNAMIC_SEGMENT__': ['minutes', 'hours', 'days'],
-  },
-  'src/console/control/UsersConsole/components/UserSearchBar.vue': {
-    'usersConsole.table.__DYNAMIC_SEGMENT__': ['user', 'team', 'score', 'gift', 'time', 'latestComment'],
-  },
-  'src/console/control/UsersConsole/components/UsersResetDialog.vue': {
-    'usersConsole.reset.targets.__DYNAMIC_SEGMENT__': ['score', 'teamScore', 'team', 'tags', 'title', 'badges'],
   },
 }
 const matches = (pattern: string): string[] => {
