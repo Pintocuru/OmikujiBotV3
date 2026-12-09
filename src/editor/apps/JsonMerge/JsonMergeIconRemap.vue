@@ -47,18 +47,16 @@
         <p v-if="!remap.fromKey || !remap.toKey" class="text-xs text-warning">元と新の両方を選ぶと有効になります</p>
       </div>
 
-      <button type="button" class="btn btn-sm btn-secondary gap-2" @click="addRemap">
-        <Plus class="w-4 h-4" />
-        置き換えを追加
-      </button>
+      <IconButton action="add" size="sm" variant="secondary" @click="addRemap" />
     </div>
   </SettingItem>
 </template>
 
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
-  import { ArrowRight, Plus, X } from '@lucide/vue'
+  import { ArrowRight, X } from '@lucide/vue'
   import SettingItem from '@/editor/parts/SettingItem.vue'
+  import IconButton from '@/editor/parts/IconButton.vue'
   import { characterEmotions, type JsonMergeIconRemapType } from '@/types/OmikujiData'
 
   const props = defineProps<{
