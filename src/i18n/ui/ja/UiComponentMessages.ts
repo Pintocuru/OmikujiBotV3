@@ -18,5 +18,8 @@ export const uiComponentMessages = {
       tarot: { label: 'タロット' },
       omikuji: { label: 'おみくじ' },
     },
+    userComment: {
+      standard: { label: 'スタンダード' },
+    },
   },
 } as const

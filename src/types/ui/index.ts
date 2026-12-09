@@ -4,3 +4,4 @@
 export * from './bot'
 export * from './game'
 export * from './counter'
+export * from './comment'

@@ -3,9 +3,10 @@ import { z } from 'zod'
 import { CharacterStageSchema, CommentBubbleSchema, KujibikiPanelSchema } from '@/types/ui/bot'
 import { GameRankingSchema } from '@/types/ui/game'
 import { CookieCounterSchema } from '@/types/ui/counter'
+import { UserCommentSchema } from '@/types/ui/comment'
 
 /** Public に残す UI 種別 */
-export const knownUiKinds = ['characterStage', 'commentBubble', 'kujibikiPanel', 'gameRanking', 'cookieCounter'] as const
+export const knownUiKinds = ['characterStage', 'commentBubble', 'kujibikiPanel', 'gameRanking', 'cookieCounter', 'userComment'] as const
 
 export type KnownUiKind = (typeof knownUiKinds)[number]
 export type UiKind = KnownUiKind | (string & {})
@@ -19,6 +20,7 @@ const knownUiSchemas = {
   kujibikiPanel: KujibikiPanelSchema,
   gameRanking: GameRankingSchema,
   cookieCounter: CookieCounterSchema,
+  userComment: UserCommentSchema,
 } as const
 
 /** UI設定 (未知のキーは loose で通す) */

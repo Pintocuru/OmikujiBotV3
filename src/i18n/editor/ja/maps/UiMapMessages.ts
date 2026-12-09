@@ -18,6 +18,10 @@ export const uiMapMessages = {
         label: 'くじ引きパネル',
         description: 'おみくじ・占いの結果をパネル形式で表示',
       },
+      userComment: {
+        label: 'ユーザーコメント',
+        description: 'おみくじが反応したコメントと結果を、レス風に縦に並べて表示',
+      },
     },
     uiKind: {
       characterStage: {
@@ -39,6 +43,10 @@ export const uiMapMessages = {
       kujibikiPanel: {
         label: 'くじ引きパネル',
         description: 'おみくじ・占いの結果をパネル形式で表示します。',
+      },
+      userComment: {
+        label: 'ユーザーコメント',
+        description: 'おみくじが反応したコメントと結果を、レス風に縦に並べて表示',
       },
     },
   },

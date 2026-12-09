@@ -29,17 +29,18 @@ describe('packages/OmikujiBot の登録(main + editor)', () => {
     expect(collectRegistrationProblems()).toEqual([])
   })
 
-  it('4 種の UI が、アイコン付きで登録されている', () => {
-    const kinds = ['characterStage', 'commentBubble', 'cookieCounter', 'gameRanking', 'kujibikiPanel']
+  it('6 種の UI が、アイコン付きで登録されている', () => {
+    const kinds = ['characterStage', 'commentBubble', 'cookieCounter', 'gameRanking', 'kujibikiPanel', 'userComment']
     expect(getRegisteredUiKinds().sort()).toEqual(kinds)
     for (const kind of kinds) expect(uiKindIcons[kind]).toBeTruthy()
   })
 
-  it('3 つのレイアウトが登録され、使う UI がマニフェストから導出される', () => {
-    expect(getRegisteredLayoutKeys().sort()).toEqual(['commentBubble', 'cookieCounter', 'gameRanking', 'kujibikiPanel'])
+  it('5 つのレイアウトが登録され、使う UI がマニフェストから導出される', () => {
+    expect(getRegisteredLayoutKeys().sort()).toEqual(['commentBubble', 'cookieCounter', 'gameRanking', 'kujibikiPanel', 'userComment'])
     expect(getLayoutUis('commentBubble')).toEqual(['commentBubble', 'characterStage'])
     expect(getLayoutUis('gameRanking')).toEqual(['gameRanking'])
     expect(getLayoutUis('cookieCounter')).toEqual(['cookieCounter'])
     expect(getLayoutUis('kujibikiPanel')).toEqual(['kujibikiPanel', 'characterStage'])
+    expect(getLayoutUis('userComment')).toEqual(['userComment'])
   })
 })
