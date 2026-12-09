@@ -21,8 +21,10 @@ const sourceFiles = [...globSync('src/**/*.ts'), ...globSync('src/**/*.vue')].fi
 )
 const add = (source: string, pattern: string, kind: string) =>
   refs.push({ source, pattern, dynamic: pattern.includes('__DYNAMIC_SEGMENT__'), kind })
-const toPattern = (template: string) =>
-  template.replace(/\$\{[^}]+\}/g, '__DYNAMIC_SEGMENT__')
+const toPattern = (template: string, constants: Map<string, string>) =>
+  template.replace(/\$\{([^}]+)\}/g, (_match, expression: string) =>
+    constants.get(expression.trim()) ?? '__DYNAMIC_SEGMENT__'
+  )
 
 for (const file of sourceFiles) {
   const source = readFileSync(file, 'utf8')
@@ -32,7 +34,7 @@ for (const file of sourceFiles) {
   const staticCall = /(?:\b(?:t|translate)|\$t)\s*\(\s*(['"])([^'"\n]+)\1/g
   for (const match of source.matchAll(staticCall)) add(file, match[2], 'static call')
   const dynamicCall = /(?:\b(?:t|translate)|\$t)\s*\(\s*\x60([^\x60]+)\x60/g
-  for (const match of source.matchAll(dynamicCall)) add(file, toPattern(match[1]), 'dynamic call')
+  for (const match of source.matchAll(dynamicCall)) add(file, toPattern(match[1], constantStrings), 'dynamic call')
   const keyProperty = /(?:labelKey|descriptionKey|titleKey|label-key|description-key|title-key|i18nPrefix|i18n-prefix|i18n-base-of|keyPrefix)\s*[:=]\s*(['"])([^'"\n]+)\1/g
   for (const match of source.matchAll(keyProperty)) add(file, match[2], 'key property')
   const prefixFunction = /(?:function\s+|const\s+)([\w$]*(?:I18nBase|KeyPrefix|Prefix)[\w$]*)[\s\S]{0,1800}?\n?}/g
@@ -40,7 +42,7 @@ for (const file of sourceFiles) {
     const literals = /return\s+(?:'([^']+)'|"([^"]+)"|\x60([^\x60]+)\x60)/g
     for (const ret of match[0].matchAll(literals)) {
       const value = ret[1] ?? ret[2] ?? ret[3]
-      add(file, toPattern(value), 'prefix function: ' + match[1])
+      add(file, toPattern(value, constantStrings), 'prefix function: ' + match[1])
     }
   }
 }
@@ -78,7 +80,7 @@ const matches = (pattern: string): string[] => {
   return leafKeys.filter((key) => expression.test(key))
 }
 for (const ref of refs) {
-  const sourcePath = ref.source.replaceAll('\\\\', '/')
+  const sourcePath = ref.source.replaceAll('\\', '/')
   if (ref.kind.startsWith('prefix function')) {
     for (const suffix of ['label', 'description']) {
       const pattern = ref.pattern + '.' + suffix
