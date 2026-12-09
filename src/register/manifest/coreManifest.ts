@@ -15,6 +15,7 @@ import { usersConsoleView } from '@/console/control/UsersConsole/definition'
 import { gameLogView } from '@/console/log/GameLog/definition'
 import { scoreRecordsView } from '@/console/log/ScoreRecords/definition'
 
+/** 本体のレイアウトとゲームスクリプト(エディター定義は uiEditorAttachments から導出される) */
 export const coreManifest = defineManifest({
   layouts: [commentBubbleLayout, gameRankingLayout, kujibikiPanelLayout, cookieCounterLayout, userCommentLayout],
   games: [gouseiSuikaGame, commentBotGame, userTagRegisterGame],
@@ -27,4 +28,5 @@ export const coreManifest = defineManifest({
   },
 })
 
+/** 本体のコンソール画面。タブの並び順は、この配列の並び順 */
 export const coreConsoleViews = [eventPadsView, usersConsoleView, gameLogView, scoreRecordsView]
