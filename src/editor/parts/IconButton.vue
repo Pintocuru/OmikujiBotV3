@@ -17,9 +17,12 @@
   import { computed } from 'vue'
   import { useI18n } from 'vue-i18n'
   import type { DaisyUIColorType } from '@/types/core'
+  import type { commonMessages } from '@/i18n/editor/ja/common/CommonMessages'
   import { LucideIconName, resolveLucideIcon } from '@/common/LucideIcon/useLucideIcon'
 
-  const actionIcons: Record<string, LucideIconName> = {
+  type CommonAction = keyof typeof commonMessages.common.actions
+
+  const actionIcons: Partial<Record<CommonAction, LucideIconName>> = {
     add: 'Plus',
     addValue: 'Plus',
     delete: 'Trash2',
@@ -31,7 +34,6 @@
     stop: 'Square',
     drawTest: 'Dices',
     edit: 'Pencil',
-    rename: 'Pencil',
     moveUp: 'ArrowUp',
     moveDown: 'ArrowDown',
     regenerate: 'RefreshCw',
@@ -40,7 +42,7 @@
 
   const props = withDefaults(
     defineProps<{
-      action: string
+      action: CommonAction
       icon?: LucideIconName
       size?: 'xs' | 'sm'
       variant?: DaisyUIColorType
