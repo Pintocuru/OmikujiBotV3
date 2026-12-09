@@ -99,20 +99,23 @@
                 :value="val.content"
                 @change="updatePlaceholderValue(ph.key, idx, $event)"
               />
-              <button
-                class="btn btn-sm btn-ghost btn-circle opacity-0 group-hover:opacity-100 shrink-0"
-                :aria-label="t('common.actions.delete')"
+              <IconButton
+                action="delete"
+                size="sm"
+                circle
+                class="opacity-0 group-hover:opacity-100 shrink-0"
                 @click="removePlaceholderValue(ph.key, idx)"
-              >
-                <Trash2 class="w-4 h-4" />
-              </button>
+              />
             </div>
           </div>
 
-          <button class="btn btn-sm btn-ghost gap-2 mt-1 w-full" @click="addPlaceholderValue(ph.key)">
-            <Plus class="w-4 h-4" />
-            {{ t('common.actions.addValue') }}
-          </button>
+          <IconButton
+            action="addValue"
+            size="sm"
+            block
+            class="w-full mt-1"
+            @click="addPlaceholderValue(ph.key)"
+          />
         </div>
       </div>
 
@@ -134,20 +137,18 @@
       </div>
 
       <!-- プレースホルダーを追加 -->
-      <button class="btn btn-xs btn-secondary gap-2" @click="showAddPlaceholder = !showAddPlaceholder">
-        <Plus class="w-4 h-4" />
-        {{ t('common.actions.add') }}
-      </button>
+      <IconButton action="add" variant="secondary" @click="showAddPlaceholder = !showAddPlaceholder" />
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
-  import { Plus, ChevronRight, CornerDownLeft, Trash2, Braces } from '@lucide/vue'
+  import { ChevronRight, CornerDownLeft, Braces } from '@lucide/vue'
   import { usePlaceholderEditor } from './composables/usePlaceholderEditor'
   import { toRef } from 'vue'
   import { handleNormalizedValues } from '@/types/OmikujiData'
+  import IconButton from '@/editor/parts/IconButton.vue'
 
   const { t } = useI18n()
 
