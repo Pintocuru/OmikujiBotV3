@@ -9,27 +9,15 @@ import { UiKind, UiLayoutType } from '@/types/OmikujiData'
  * label は editor/i18n/maps/UiMapMessages.ts にあります
  */
 export const uiLayoutMap: Partial<Record<NonNullable<UiLayoutType>, UiKind[]>> = {
-  // フキダシ
   commentBubble: ['commentBubble', 'characterStage'],
-  // ゲームランキング
   gameRanking: ['gameRanking'],
-  // おみくじ
   kujibikiPanel: ['kujibikiPanel', 'characterStage'],
-  // ライバーカウンター
   cookieCounter: ['cookieCounter'],
+  userComment: ['userComment'],
 }
 
-/**
- * マニフェスト(defineLayout の uis)から導出した、レイアウト → UI の対応表。
- * 導出した表を先に見て、無ければ静的な uiLayoutMap(ビルドツール用)を見る
- */
 const derivedLayoutUis: Record<string, readonly UiKind[]> = {}
-
-export const registerLayoutUis = (key: string, kinds: readonly UiKind[]) => {
-  derivedLayoutUis[key] = [...kinds]
-}
-
-/** レイアウトが使う UI の種別。未登録のレイアウトは undefined(プロトタイプ上のキーは拾わない) */
+export const registerLayoutUis = (key: string, kinds: readonly UiKind[]) => { derivedLayoutUis[key] = [...kinds] }
 export const getLayoutUis = (key: string): readonly UiKind[] | undefined => {
   if (Object.hasOwn(derivedLayoutUis, key)) return derivedLayoutUis[key]
   if (Object.hasOwn(uiLayoutMap, key)) return uiLayoutMap[key]
