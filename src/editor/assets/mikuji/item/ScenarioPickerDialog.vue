@@ -34,7 +34,7 @@
           </span>
         </div>
         <div class="text-xs opacity-60 mt-1 break-all">
-          {{ t('omikujiItem.scenario.dialog.keyLabel') }}: {{ scenario.key }}
+          {{ t('common.labels.key') }}: {{ scenario.key }}
         </div>
         <div class="text-sm mt-1">{{ scenario.description || t('common.states.noDescription') }}</div>
         <div class="flex gap-2 mt-2">
@@ -47,7 +47,7 @@
 
     <template #actions>
       <button v-if="selectedKey" class="btn btn-sm btn-ghost" @click="handleSelect('')">
-        {{ t('omikujiItem.scenario.unlink') }}
+        {{ t('common.actions.unlink') }}
       </button>
       <button class="btn btn-sm btn-primary" @click="createAndSelect">
         {{ t('omikujiItem.scenario.create') }}
