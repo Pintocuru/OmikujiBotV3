@@ -1,7 +1,7 @@
 <!-- src/ui/bot/KujibikiPanel/editor/KujibikiPanelMessagePreview.vue -->
 <template>
   <HudPreview maxHeightClass="h-[440px]">
-    <KujibikiPanelSelector :settings="settings" :messages="messages" editorPreview />
+    <KujibikiPanelSelector :settings="settings" :character="character" :messages="messages" editorPreview />
   </HudPreview>
 </template>
 
@@ -14,6 +14,8 @@
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
   import HudPreview from '@/editor/parts/HudPreview.vue'
   import KujibikiPanelSelector from '@/ui/bot/KujibikiPanel/KujibikiPanelSelector.vue'
+  import { useCharacterLookup } from '@/editor/helpers/CharacterChanger/composables/useCharacterLookup'
+  import { resolveKujibikiCharacter } from '@/ui/bot/KujibikiPanel/composables/resolveKujibikiCharacter'
 
   // UI プレビュー共通の props
   const props = defineProps<{
@@ -24,7 +26,11 @@
   }>()
 
   const { data } = storeToRefs(useOmikujiStore())
-  const settings = computed(() => data.value.ui.settings.kujibikiPanel ?? KujibikiPanelSchema.parse({}))
+  const settings = computed(() => KujibikiPanelSchema.parse(data.value.ui.settings.kujibikiPanel ?? {}))
+
+  // エディターでは編集中のデータのキャラクターを使う
+  const characterLookup = useCharacterLookup()
+  const character = computed(() => resolveKujibikiCharacter(settings.value.character, characterLookup))
 
   // step の内容を 1 件の表示メッセージにする(KujibikiPanelPreview のモックと同じ形)
   const messages = computed<DisplayedBotMessage[]>(() => [

@@ -57,17 +57,14 @@
 
   <!-- 画像系コンポーネント専用設定 -->
   <template v-if="isVisual">
-    <SettingItem
-      labelKey="uiSettings.kujibikiPanel.imagePath.label"
-      descriptionKey="uiSettings.kujibikiPanel.imagePath.description"
-    >
-      <input
-        type="text"
-        class="input input-bordered w-full"
-        :value="kujibikiPanel.imagePath"
-        @input="(e) => updateField('imagePath', (e.target as HTMLInputElement).value)"
-      />
-    </SettingItem>
+    <!-- フレームキャラクター -->
+    <CharacterSlotsDialog
+      class="mt-4"
+      :title="t('uiSettings.kujibikiPanel.character.title')"
+      :characters="[kujibikiPanel.character]"
+      :slot-label="(n) => t('uiSettings.kujibikiPanel.character.label', { n })"
+      @select="(_index, payload) => updateField('character', CharacterReferenceSchema.parse(payload))"
+    />
 
     <SettingItem
       labelKey="uiSettings.kujibikiPanel.iconSize.label"
@@ -97,11 +94,13 @@
   import { useI18n } from 'vue-i18n'
   import { storeToRefs } from 'pinia'
   import { KujibikiPanelType, KujibikiPanelSchema } from '@/types/ui'
+  import { CharacterReferenceSchema } from '@/types/OmikujiData/assets/CharacterSchema'
   import { getKujibikiPanelComponent, getKujibikiPanelComponentSets } from '../KujibikiPanelRegistry'
   import KujibikiPanelPreview from './KujibikiPanelPreview.vue'
   import SettingItem from '@/editor/parts/SettingItem.vue'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
   import DisplayStyleSelector from '@/ui/common/DisplayStyleSelector.vue'
+  import CharacterSlotsDialog from '@/ui/common/CharacterSlotsDialog.vue'
   import { enterMotions } from '@/types/OmikujiData'
 
   const { t } = useI18n()
@@ -109,8 +108,8 @@
   const omikujiStore = useOmikujiStore()
   const { data } = storeToRefs(omikujiStore)
 
-  const kujibikiPanel = computed<KujibikiPanelType>(
-    () => data.value.ui.settings.kujibikiPanel ?? KujibikiPanelSchema.parse({})
+  const kujibikiPanel = computed<KujibikiPanelType>(() =>
+    KujibikiPanelSchema.parse(data.value.ui.settings.kujibikiPanel ?? {})
   )
 
   const componentOptions = computed(() => {
