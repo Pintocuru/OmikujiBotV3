@@ -17,18 +17,23 @@
           <AlertTriangle class="w-4 h-4 text-error" />
         </span>
 
-        <!-- チートシート等のヘルプリンク -->
-        <a
-          v-if="helpUrl"
-          :href="helpUrl"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="link link-hover inline-flex items-center gap-0.5 text-info"
-          :title="helpLabel ?? t('appInfoEditor.settings.common.help')"
-        >
-          <Info class="w-4 h-4" />
-          <span v-if="helpLabel" class="text-xs">{{ helpLabel }}</span>
-        </a>
+        <!-- 詳細説明を開くインフォメーションアイコン -->
+        <details v-if="helpUrl" class="dropdown dropdown-end">
+          <summary
+            class="btn btn-ghost btn-xs btn-circle text-info list-none"
+            :aria-label="helpLabel ?? t('appInfoEditor.settings.common.help')"
+          >
+            <Info class="w-4 h-4" />
+          </summary>
+          <div
+            class="dropdown-content z-[1] card card-compact bg-base-100 text-base-content shadow-xl border border-base-300 w-72 p-3 gap-2"
+          >
+            <slot name="help" />
+            <a :href="helpUrl" target="_blank" rel="noopener noreferrer" class="link link-primary text-xs self-end">
+              詳細を見る
+            </a>
+          </div>
+        </details>
 
         <slot name="label-extra" />
       </div>
