@@ -22,7 +22,6 @@ export const uiMapMessages = {
         label: 'ユーザーコメント',
         description: 'おみくじが反応したコメントと結果を、レス風に縦に並べて表示',
       },
-    },
       userBoard: {
         label: 'ユーザーボード',
         description: 'ユーザーの得点・チームをリストやスコアボードで表示',
