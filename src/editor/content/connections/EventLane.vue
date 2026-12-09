@@ -33,7 +33,7 @@
         <span class="text-sm">{{ t('connections.noBoxHint') }}</span>
         <button class="btn btn-sm btn-neutral" @click="pickerOpen = true">{{ t('connections.chooseBox') }}</button>
         <button class="btn btn-sm btn-outline" @click="createAndConnect">
-          {{ t('connections.createBox') }}
+          {{ t('common.actions.createMikujiBox') }}
         </button>
       </div>
     </template>
