@@ -63,16 +63,16 @@ for (const file of sourceFiles) {
     : '(?:t|te|tm|rt|tc|translate|\\$t)'
 
   // vue-i18n のキー参照 API。別関数の alias t は除外する。
-  const staticCall = new RegExp(translationApis + String.raw`\s*\(\s*(['"])([^'"\n]+)\1`, 'g')
+  const staticCall = new RegExp('(?<![\\w$.])' + translationApis + String.raw`\\s*\\(\\s*(['\"])([^'\"\\n]+)\\1`, 'g')
   for (const match of source.matchAll(staticCall)) {
     // コメント例 notify.success(t('...')) をキー参照として数えない。
     if (match[2] !== '...') add(sourcePath, match[2], 'static call')
   }
-  const dynamicCall = new RegExp(translationApis + "\\s*\\(\\s*`([^`]+)`", 'g')
+  const dynamicCall = new RegExp('(?<![\\w$.])' + translationApis + "\\\\s*\\\\(\\\\s*`([^`]+)`", 'g')
   for (const match of source.matchAll(dynamicCall)) add(sourcePath, toPattern(match[1], constantStrings), 'dynamic call')
 
   // t(variable) のように引数の出所を静的に追えない参照は、未解決として隠さず手動確認へ出す。
-  const variableCall = new RegExp(translationApis + "\\s*\\(\\s*([A-Za-z_$][\\w$]*)\\s*[,)]", 'g')
+  const variableCall = new RegExp('(?<![\\w$.])' + translationApis + "\\\\s*\\\\(\\\\s*([A-Za-z_$][\\\\w$]*)\\\\s*[,)]", 'g')
   for (const match of source.matchAll(variableCall)) {
     if (!constantStrings.has(match[1])) manualReview.push({
       source: sourcePath,
