@@ -33,9 +33,6 @@ export const navigationSidebarNavigationMessages = {
     menu: {
       enable: '有効にする',
       disable: '無効にする',
-      duplicate: '複製',
-      copyJson: 'JSONコピー',
-      pasteJson: 'JSON貼り付け',
       toggleSuccess: '有効・無効を更新',
       duplicateSuccess: '項目を複製',
       pasteNotObject: 'クリップボードの内容が項目のJSONではありません',
