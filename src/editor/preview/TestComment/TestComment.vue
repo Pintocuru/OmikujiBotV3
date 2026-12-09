@@ -113,9 +113,7 @@
 
         <!-- 直近の送信 -->
         <p class="text-xs opacity-60 truncate" :title="lastCommentDisplay">
-          {{
-            t('editorPreview.testComment.sentCount', { count })
-          }}
+          {{ t('editorPreview.testComment.sentCount', { count }) }}
           / {{ lastCommentDisplay }}
         </p>
       </template>
