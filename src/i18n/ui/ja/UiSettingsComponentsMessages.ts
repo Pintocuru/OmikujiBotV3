@@ -78,6 +78,7 @@ export const uiSettingsComponents = {
     cookieCounter: {
       incrementAll: '🎲 全て +1',
       character: {
+        title: 'キャラクター設定',
         label: 'キャラクター{n}',
         description: '表示するキャラクターと表情。回転などの動きは表情の設定に従います',
       },
