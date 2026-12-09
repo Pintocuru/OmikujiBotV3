@@ -14,7 +14,6 @@ export const uiSettingsComponents = {
       character: {
         title: 'フレームキャラクター',
         label: 'キャラクター{n}',
-        description: '顔ハメ看板のフレームに使うキャラクターと表情を指定します',
       },
       iconSize: {
         label: 'アイコンサイズ',
@@ -80,7 +79,6 @@ export const uiSettingsComponents = {
       character: {
         title: 'キャラクター設定',
         label: 'キャラクター{n}',
-        description: '表示するキャラクターと表情。回転などの動きは表情の設定に従います',
       },
       color: {
         add: '色を追加',
