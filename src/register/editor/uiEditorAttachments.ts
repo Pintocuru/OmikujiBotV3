@@ -8,6 +8,7 @@ import type { UiEditorEntry, UiDefinition } from '@/register/define/defineUi'
 import { collectManifestEditorProblems, collectManifestUis } from '@/register/manifest/registerManifest'
 import type { UiKind } from '@/types/OmikujiData'
 
+/** 本体の既知 UI のエディター添付。Product 固有 UI は registerUiEditorAttachment() で追加する */
 const attachments: Partial<Record<UiKind, UiEditorEntry>> = {
   characterStage: {
     editor: () => import('@/ui/bot/CharacterStage/editor/CharacterStageEditor.vue'),
@@ -27,11 +28,16 @@ const attachments: Partial<Record<UiKind, UiEditorEntry>> = {
   userComment: () => import('@/ui/comment/UserComment/editor/UserCommentEditor.vue'),
 }
 
+/** Product 固有 UI などのエディター添付を登録する(二重登録は例外) */
 export const registerUiEditorAttachment = (kind: UiKind, entry: UiEditorEntry): void => {
   if (attachments[kind]) throw new Error(`UI ${kind}: エディターの添付が二重登録されています`)
   attachments[kind] = entry
 }
 
+/**
+ * manifest のレイアウトが使う UI のエディター定義を、添付表から導出する。
+ * 過不足(未登録の添付)があれば、何も返さずに例外にする
+ */
 export const resolveManifestEditors = (manifest: Manifest): UiDefinition[] => {
   const editors: UiDefinition[] = []
   const problems: string[] = []
@@ -43,8 +49,12 @@ export const resolveManifestEditors = (manifest: Manifest): UiDefinition[] => {
     }
     editors.push({ ...ui, editor: entry })
   }
-  if (problems.length > 0) throw new Error(`エディターの登録に問題があります:\n${problems.map((p) => `- ${p}`).join('\n')}`)
+  if (problems.length > 0) {
+    throw new Error(`エディターの登録に問題があります:\n${problems.map((p) => `- ${p}`).join('\n')}`)
+  }
   const excess = collectManifestEditorProblems(manifest, editors)
-  if (excess.length > 0) throw new Error(`エディターの登録に問題があります:\n${excess.map((p) => `- ${p}`).join('\n')}`)
+  if (excess.length > 0) {
+    throw new Error(`エディターの登録に問題があります:\n${excess.map((p) => `- ${p}`).join('\n')}`)
+  }
   return editors
 }
