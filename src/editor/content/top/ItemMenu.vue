@@ -28,7 +28,7 @@
       <li>
         <button class="flex items-center gap-2 text-xs" @click="emit('duplicate')">
           <Copy class="w-4 h-4" />
-          {{ t('navigation.menu.duplicate') }}
+          {{ t('common.actions.duplicate') }}
         </button>
       </li>
 
