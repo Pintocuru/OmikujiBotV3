@@ -3,22 +3,18 @@
 <template>
   <!-- ツールバー -->
   <div class="flex justify-end gap-2">
-    <div class="tooltip tooltip-bottom" :data-tip="t('omikujiItem.list.testTooltip')">
-      <!-- 抽選テスト -->
-      <button
-        class="btn btn-sm btn-outline gap-2"
-        :disabled="omikujiItem.length === 0"
-        @click="postTestMikuji(mikujiKey)"
-      >
-        <Dices class="w-4 h-4" />
-        {{ t('common.actions.drawTest') }}
-      </button>
-    </div>
+    <!-- 抽選テスト -->
+    <IconButton
+      action="drawTest"
+      size="sm"
+      outline
+      tooltip-position="bottom"
+      tip-key="omikujiItem.list.testTooltip"
+      :disabled="omikujiItem.length === 0"
+      @click="postTestMikuji(mikujiKey)"
+    />
 
-    <button class="btn btn-sm btn-secondary gap-2" @click="add">
-      <Plus class="w-4 h-4" />
-      {{ t('omikujiItem.list.add') }}
-    </button>
+    <IconButton action="add" size="sm" variant="secondary" tip-key="omikujiItem.list.add" @click="add" />
   </div>
 
   <!-- おみくじ一覧 -->
@@ -54,7 +50,7 @@
   import { computed, toRef } from 'vue'
   import { useI18n } from 'vue-i18n'
   import { VueDraggable } from 'vue-draggable-plus'
-  import { Dices, Plus } from '@lucide/vue'
+  import IconButton from '@/editor/parts/IconButton.vue'
   import type { OmikujiItemType } from '@/types/OmikujiData/'
   import { useTestPost } from '@/editor/helpers/useTestPost'
   import { useBoxOmikujiList } from './composables/useBoxOmikujiList'
