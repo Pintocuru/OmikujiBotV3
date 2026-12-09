@@ -20,10 +20,7 @@
       <div class="flex flex-col gap-2">
         <div class="flex items-center justify-between">
           <span class="text-sm font-semibold">{{ t('scenarioStep.inlinePh.candidates') }}</span>
-          <button class="btn btn-sm btn-secondary gap-2" @click="addItem">
-            <Plus class="w-4 h-4" />
-            {{ t('common.actions.add') }}
-          </button>
+          <IconButton action="add" size="sm" variant="secondary" @click="addItem" />
         </div>
 
         <div class="flex flex-col gap-1.5 max-h-56 overflow-y-auto pr-1">
@@ -37,14 +34,14 @@
               :autofocus="idx === 0"
               @keydown.enter="idx === items.length - 1 ? addItem() : undefined"
             />
-            <button
-              class="btn btn-sm btn-ghost btn-circle opacity-0 group-hover:opacity-100 transition-opacity shrink-0"
-              :aria-label="t('common.actions.delete')"
+            <IconButton
+              action="delete"
+              size="sm"
+              circle
+              class="opacity-0 group-hover:opacity-100 transition-opacity shrink-0"
               :disabled="items.length <= 1"
               @click="removeItem(idx)"
-            >
-              <Trash2 class="w-4 h-4" />
-            </button>
+            />
           </div>
         </div>
       </div>
@@ -63,8 +60,9 @@
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
   import { ref, computed } from 'vue'
-  import { Plus, Trash2, CornerDownLeft, Info } from '@lucide/vue'
+  import { CornerDownLeft, Info } from '@lucide/vue'
   import BaseDialog from '@/editor/parts/BaseDialog.vue'
+  import IconButton from '@/editor/parts/IconButton.vue'
 
   const { t } = useI18n()
 
