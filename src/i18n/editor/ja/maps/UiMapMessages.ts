@@ -23,6 +23,11 @@ export const uiMapMessages = {
         description: 'おみくじが反応したコメントと結果を、レス風に縦に並べて表示',
       },
     },
+      userBoard: {
+        label: 'ユーザーボード',
+        description: 'ユーザーの得点・チームをリストやスコアボードで表示',
+      },
+    },
     uiKind: {
       characterStage: {
         label: '画像演出',
