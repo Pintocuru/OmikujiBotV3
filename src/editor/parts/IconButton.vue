@@ -1,6 +1,6 @@
 <!-- src/editor/parts/IconButton.vue -->
 <template>
-  <div class="tooltip tooltip-top" :data-tip="tip">
+  <div :class="['tooltip', `tooltip-${tooltipPosition}`, block && 'w-full']" :data-tip="tip">
     <button
       type="button"
       :class="buttonClass"
@@ -46,8 +46,11 @@
       variant?: DaisyUIColorType
       tipKey?: string
       disabled?: boolean
+      outline?: boolean
+      block?: boolean
+      tooltipPosition?: 'top' | 'bottom'
     }>(),
-    { size: 'xs' }
+    { size: 'xs', tooltipPosition: 'top' }
   )
 
   defineEmits<{ click: [event: MouseEvent] }>()
@@ -56,7 +59,10 @@
   const action = computed(() => props.action)
   const tip = computed(() => t(props.tipKey ?? `common.actions.${action.value}`))
   const IconComponent = computed(() => resolveLucideIcon(props.icon ?? actionIcons[props.action]))
-  const buttonClass = computed(
-    () => `btn btn-${props.variant ?? 'ghost'} btn-${props.size} btn-square`
-  )
+  const buttonClass = computed(() => [
+    'btn',
+    props.outline ? 'btn-outline' : `btn-${props.variant ?? 'ghost'}`,
+    `btn-${props.size}`,
+    props.block ? 'w-full' : 'btn-square',
+  ])
 </script>
