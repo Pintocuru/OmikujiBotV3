@@ -1,7 +1,7 @@
 {
   "name": "omikuji-bot",
-  "version": "3.0.0-beta9",
-  "change_counter": 3.0000002009001,
+  "version": "3.0.0-beta11",
+  "change_counter": 3.0000002011001,
   "data_version": 3.000001,
   "api_version": 3.000005,
   "description": "わんコメ向け配信BOTエンジン(Generator・Editor・Console・Plugin)",
@@ -26,7 +26,7 @@
     "おみくじBOT"
   ],
   "dependencies": {
-    "@lucide/vue": "^1.88.0",
+    "@lucide/vue": "^1.89.0",
     "@vueuse/motion": "^3.0.3",
     "animate.css": "^4.1.1",
     "cally": "^0.10.1",
@@ -37,7 +37,7 @@
     "pinia": "^3.0.4",
     "vue": "^3.5.47",
     "vue-draggable-plus": "^0.6.1",
-    "vue-i18n": "^11.4.25",
+    "vue-i18n": "^11.4.27",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -55,7 +55,7 @@
     "archiver": "^8.0.0",
     "cors": "^2.8.6",
     "cross-env": "^10.1.0",
-    "dependency-cruiser": "^18.9.0",
+    "dependency-cruiser": "^18.9.1",
     "eslint": "^10.16.0",
     "eslint-import-resolver-typescript": "^4.4.6",
     "eslint-plugin-vue": "^10.13.0",
@@ -67,10 +67,10 @@
     "terser": "^5.51.4",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
-    "vite": "^8.4.1",
+    "vite": "^8.4.2",
     "vite-plugin-checker": "^0.14.5",
     "vitest": "^4.1.12",
     "vue-eslint-parser": "^10.5.1",
-    "vue-tsc": "^3.4.0"
+    "vue-tsc": "^3.4.1"
   }
 }
