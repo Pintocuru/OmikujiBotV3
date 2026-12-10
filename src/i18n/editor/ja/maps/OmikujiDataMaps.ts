@@ -1,6 +1,5 @@
 // src/i18n/editor/ja/maps/OmikujiDataMaps.ts
 import { characterMapMessages } from './CharacterMapMessages'
-import { commonMapMessages } from './CommonMapMessages'
 import { engineMapMessages } from './EngineMapMessages'
 import { eventMapMessages } from './EventMapMessages'
 import { scenarioMapMessages } from './ScenarioMapMessages'
@@ -12,7 +11,6 @@ export const omikujiDataMapMessages = {
     ...scenarioMapMessages.mapText,
     ...eventMapMessages.mapText,
     ...uiMapMessages.mapText,
-    ...commonMapMessages.mapText,
     ...engineMapMessages.mapText,
   },
 } as const
