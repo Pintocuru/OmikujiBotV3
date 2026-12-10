@@ -26,6 +26,11 @@ export const uiComponentMessages = {
         label: '個人の得点リスト',
         description: '得点の高い順に、ユーザーを表示します',
       },
+      rankingPlain: {
+        label: '個人の得点リスト(背景なし)',
+        description:
+          '背景のない小さな文字で、得点の高い順にユーザーを表示します(0点は非表示)。縁取りの色には背景色を使うので、ゲーム画面の全体表示に重ねる用途に向いています',
+      },
       podium: {
         label: '個人の得点(表彰台)',
         description: '得点の上位3名を、表彰台の形で表示します',

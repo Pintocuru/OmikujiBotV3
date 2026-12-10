@@ -37,7 +37,7 @@
       </span>
     </div>
 
-    <!-- ユーザーが足りない分は、プレースホルダで limit 件の幅を確保する -->
+    <!-- ユーザーが足りない分は、プレースホルダで RANKING_STRIP_SIZE 件の幅を確保する -->
     <div
       v-for="rank in emptyRanks"
       :key="rank"
@@ -59,7 +59,13 @@
   import { computed } from 'vue'
   import type { UserStatsRecord, WinnerType } from '@/types/api'
   import type { UserBoardType } from '@/types/ui/user'
-  import { buildPlaceholderRanks, buildRanking, formatScore, selectRankingRows } from '../../scripts/boardData'
+  import {
+    buildPlaceholderRanks,
+    buildRanking,
+    formatScore,
+    RANKING_STRIP_SIZE,
+    selectRankingRows,
+  } from '../../scripts/boardData'
   import {
     boardRootStyle,
     mix,
@@ -81,9 +87,9 @@
 
   // 圏外の優勝者を末尾に足せるよう、切り捨てなしの順位から表示行を選ぶ
   const rows = computed(() =>
-    selectRankingRows(buildRanking(props.users, Number.POSITIVE_INFINITY), props.settings.limit, props.winner?.userId)
+    selectRankingRows(buildRanking(props.users, Number.POSITIVE_INFINITY), RANKING_STRIP_SIZE, props.winner?.userId)
   )
-  const emptyRanks = computed(() => buildPlaceholderRanks(rows.value.length, props.settings.limit))
+  const emptyRanks = computed(() => buildPlaceholderRanks(rows.value.length, RANKING_STRIP_SIZE))
 
   // 優勝ユーザーの行は、金色のリングで強調する (優勝でない行は通常表示のまま)
   const isWinner = (userId: string) => props.winner?.userId === userId

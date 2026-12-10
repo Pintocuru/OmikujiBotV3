@@ -13,7 +13,7 @@ export interface RankingRow {
 
 /**
  * 個人ランキング: 全ユーザー (0 点・マイナスを含む) を、得点の高い順に並べる
- * 同じ得点は同じ順位にする (1, 1, 3, ...)。行数を limit に揃える補完は、呼び出し側 (コンポーネント) で行う
+ * 同じ得点は同じ順位にする (1, 1, 3, ...)。行数を揃える補完は、呼び出し側 (コンポーネント) で行う
  */
 export function buildRanking(users: UserStatsRecord[], limit: number): RankingRow[] {
   const sorted = [...users].sort((a, b) => b.score - a.score || byName(a, b))
@@ -41,6 +41,19 @@ export function selectRankingRows(rows: RankingRow[], limit: number, winnerUserI
 export function buildPlaceholderRanks(rowCount: number, limit: number): number[] {
   return Array.from({ length: Math.max(limit - rowCount, 0) }, (_, index) => rowCount + index + 1)
 }
+
+/** Ranking (縦リスト) の表示上限。スクロールしないので、配信の人数で途切れない大きさにしてある */
+export const RANKING_LIMIT = 50
+
+/** RankingStrip (横一列) の表示数。足りない分はプレースホルダで幅を確保する */
+export const RANKING_STRIP_SIZE = 10
+
+/** RankingPlain (背景なし) の表示上限。ゲーム画面に重ねるため、Ranking より少なくしてある */
+export const RANKING_PLAIN_LIMIT = 10
+
+/** 0 点のユーザーを除く (得点を持つユーザーだけを順位の対象にする) */
+export const excludeZeroScore = (users: UserStatsRecord[]): UserStatsRecord[] =>
+  users.filter((user) => user.score !== 0)
 
 /** 個人の得点の表記 (桁区切り。小数は 2 桁まで) */
 export const formatScore = (score: number): string => score.toLocaleString('ja-JP', { maximumFractionDigits: 2 })

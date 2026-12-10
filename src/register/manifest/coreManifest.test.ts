@@ -45,7 +45,7 @@ describe('coreManifest(本体の全部入り)', () => {
   it('UserBoard は standard セットのみを登録する', () => {
     const sets = getUiComponentSets('userBoard')
     expect(Object.keys(sets)).toEqual(['standard'])
-    expect(Object.keys(sets.standard ?? {}).sort()).toEqual(['podium', 'ranking', 'rankingStrip'])
+    expect(Object.keys(sets.standard ?? {}).sort()).toEqual(['podium', 'ranking', 'rankingPlain', 'rankingStrip'])
   })
 
   it('UserComment は standard セットのみを登録する', () => {

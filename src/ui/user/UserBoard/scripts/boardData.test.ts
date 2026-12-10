@@ -8,6 +8,7 @@ import {
   buildPreviewUsers,
   buildRanking,
   buildTeamBars,
+  excludeZeroScore,
   formatScore,
   formatShare,
   pickAvatarMembers,
@@ -50,6 +51,28 @@ describe('buildRanking', () => {
     const users = [user('a', 1), user('b', 3), user('c', 2)]
     buildRanking(users, 10)
     expect(users.map((u) => u.userId)).toEqual(['a', 'b', 'c'])
+  })
+})
+
+describe('excludeZeroScore', () => {
+  it('0 点のユーザーを除き、順位は得点のあるユーザーだけでつく', () => {
+    const users = [user('a', 0), user('b', 3), user('c', 0), user('d', 1)]
+    const rows = buildRanking(excludeZeroScore(users), Number.POSITIVE_INFINITY)
+    expect(rows.map((r) => [r.user.userId, r.rank])).toEqual([
+      ['b', 1],
+      ['d', 2],
+    ])
+  })
+
+  it('全員 0 点なら空。マイナスは 0 点ではないので残す', () => {
+    expect(excludeZeroScore([user('a'), user('b')])).toEqual([])
+    expect(excludeZeroScore([user('a', -2)]).map((u) => u.userId)).toEqual(['a'])
+  })
+
+  it('元の配列を変更しない', () => {
+    const users = [user('a', 0), user('b', 1)]
+    excludeZeroScore(users)
+    expect(users).toHaveLength(2)
   })
 })
 

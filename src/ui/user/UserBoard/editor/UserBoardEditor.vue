@@ -56,24 +56,6 @@
     :slot-label="(n) => t('uiSettings.userBoard.character.label', { n })"
     @select="setCharacter"
   />
-
-  <!-- 表示件数 -->
-  <SettingItem
-    v-if="currentDefinition?.hasLimit"
-    labelKey="uiSettings.userBoard.limit.label"
-    descriptionKey="uiSettings.userBoard.limit.description"
-    :showReset="true"
-    @reset="resetField('limit')"
-  >
-    <input
-      type="number"
-      min="1"
-      max="30"
-      class="input input-bordered w-24"
-      :value="board.limit"
-      @input="(e) => update('limit', Number((e.target as HTMLInputElement).value))"
-    />
-  </SettingItem>
 </template>
 
 <script setup lang="ts">
@@ -156,10 +138,5 @@
   // 更新関数
   const update = <K extends keyof UserBoardType>(field: K, value: UserBoardType[K]) => {
     updateItemSettings('userBoard', { [field]: value })
-  }
-
-  // リセット関数
-  const resetField = (field: keyof UserBoardType) => {
-    update(field, UserBoardSchema.parse({})[field])
   }
 </script>

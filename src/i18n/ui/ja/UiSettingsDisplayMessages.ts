@@ -8,10 +8,6 @@ export const uiSettingsDisplay = {
         label: 'カラー設定',
         description: '表示カラー（チームの色はLiveConsoleで割り当て）',
       },
-      limit: {
-        label: '表示件数',
-        description: '得点リストの表示人数（最大30）',
-      },
     },
     commentBubble: {
       persistentCharacter: {

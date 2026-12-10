@@ -13,7 +13,7 @@
     "depcruise": "tsx tools/runCheck.ts depcruise",
     "i18n:usage": "tsx tools/i18n-usage.ts",
     "test": "vitest run",
-    "test:product": "cross-env OMIKUJI_TEST_TARGET=product vitest run",
+    "test:product": "tsx tools/runProductTest.ts",
     "build": "tsx packages/build.ts",
     "build:private": "tsx products/packages/build.ts",
     "build:plugin": "vite build --config tools/viteConfig/vite.botPlugin.build.ts"
