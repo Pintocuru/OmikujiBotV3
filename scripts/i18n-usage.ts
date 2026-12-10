@@ -133,7 +133,7 @@ for (const file of sourceFiles) {
   }
   // IconButton は呼び出し元の action 属性を静的参照として検出するため、内部の動的 t() は数えない。
   if (!passThroughWrappers.has(sourcePath)) {
-    const dynamicCall = new RegExp('(?<![\\\\w$.])' + translationApis + "\\\\s*\\\\(\\\\s*\\x60([^\\x60]+)\\x60", 'g')
+    const dynamicCall = new RegExp('(?<![\\w$.])' + translationApis + "\\s*\\(\\s*\\x60([^\\x60]+)\\x60", 'g')
     for (const match of source.matchAll(dynamicCall)) addTemplatePattern(match[1], 'dynamic call')
   }
 
@@ -153,10 +153,10 @@ for (const file of sourceFiles) {
   }
 
   // IconButton の action 属性は、呼び出し側の静的キー参照として数える。
-  for (const tag of source.matchAll(/<IconButton\\b([^>]*)>/g)) {
+  for (const tag of source.matchAll(/<IconButton\b([^>]*)>/g)) {
     const attributes = tag[1]
-    const staticAction = attributes.match(/(?:^|\\s)action\\s*=\\s*(?:"([^"]+)"|'([^']+)')/)
-    const boundAction = attributes.match(/(?:^|\\s):action\\s*=\\s*(?:"'([^']+)'"|'"([^']+)"')/)
+    const staticAction = attributes.match(/(?:^|\s)action\s*=\s*(?:"([^"]+)"|'([^']+)')/)
+    const boundAction = attributes.match(/(?:^|\s):action\s*=\s*(?:"'([^']+)'"|'"([^']+)"')/)
     const actionValue = staticAction?.[1] ?? staticAction?.[2] ?? boundAction?.[1] ?? boundAction?.[2]
     if (actionValue) add(sourcePath, 'common.actions.' + actionValue, 'IconButton action')
   }
