@@ -1,6 +1,12 @@
 <!-- src/editor/events/trigger/TriggerGift.vue -->
 <template>
-  <SettingItem icon="Gift" labelKey="triggerGift.label" descriptionKey="triggerGift.description">
+  <SettingItem
+    icon="Gift"
+    labelKey="triggerGift.label"
+    descriptionKey="triggerGift.description"
+    infoKey="triggerGift.info"
+    :infoUrl="TRIGGER_CHECKER_GIFT_HELP_URL"
+  >
     <!-- ギフトの種類(空 = 種類を問わない) -->
     <p class="mb-1 text-xs opacity-70">{{ t('triggerGift.kindsLabel') }}</p>
     <div class="mb-3 flex flex-wrap gap-2">
@@ -41,6 +47,7 @@
   import { GiftConditionType, GiftKindType, giftConditions, giftKinds } from '@/types/engine/trigger'
   import { giftConditionMap } from '@/maps/engine/trigger'
   import SettingItem from '@/editor/parts/SettingItem.vue'
+  import { TRIGGER_CHECKER_GIFT_HELP_URL } from '@/editor/constants/docsUrl'
 
   const { t } = useI18n()
 
