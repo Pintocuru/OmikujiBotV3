@@ -12,11 +12,7 @@
   </SettingItem>
 
   <!-- URL (読み取り専用) -->
-  <SettingItem
-    icon="Link"
-    labelKey="packageMeta.distribution.url.label"
-    descriptionKey="packageMeta.distribution.url.description"
-  >
+  <SettingItem icon="Link" labelKey="packageMeta.distribution.url.label">
     <div class="flex items-center gap-3">
       <span class="text-sm text-base-content/60 break-all">
         {{ meta.url || t('packageMeta.distribution.url.unset') }}

@@ -1,6 +1,6 @@
 <!-- src/editor/apps/BaseSettings/BaseTagEditor.vue -->
 <template>
-  <SettingItem icon="Tags" labelKey="baseSettings.tags.label" descriptionKey="baseSettings.tags.description">
+  <SettingItem icon="Tags" labelKey="baseSettings.tags.label">
     <div class="space-y-2">
       <!-- 設定済みのタグ -->
       <VueDraggable v-model="localTags" class="flex flex-wrap gap-2">

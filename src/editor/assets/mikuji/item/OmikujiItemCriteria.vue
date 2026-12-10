@@ -13,7 +13,6 @@
   <SettingItem
     icon="Filter"
     labelKey="omikujiItem.criteria.label"
-    descriptionKey="omikujiItem.criteria.description"
     :variant="activeConditions.size === 0 ? 'warning' : undefined"
   >
     <IconCheckGroup

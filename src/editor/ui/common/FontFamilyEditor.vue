@@ -9,12 +9,7 @@
   </div>
 
   <!-- フォントファミリー -->
-  <SettingItem
-    icon="Type"
-    layout="vertical"
-    labelKey="uiSettings.fontFamily.label"
-    descriptionKey="uiSettings.fontFamily.description"
-  >
+  <SettingItem icon="Type" layout="vertical" labelKey="uiSettings.fontFamily.label">
     <div class="w-full space-y-3">
       <!-- カテゴリタブ -->
       <div role="tablist" class="tabs tabs-bordered tabs-sm w-full">

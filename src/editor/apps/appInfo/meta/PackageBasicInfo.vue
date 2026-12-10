@@ -11,13 +11,7 @@
   <!-- その他のメタ情報 -->
   <template v-for="field in metaFields" :key="field.key">
     <!-- タグは特別表示 -->
-    <SettingItem
-      v-if="field.key === 'tags'"
-      layout="vertical"
-      :icon="field.icon"
-      :labelKey="field.labelKey"
-      :descriptionKey="field.descriptionKey"
-    >
+    <SettingItem v-if="field.key === 'tags'" layout="vertical" :icon="field.icon" :labelKey="field.labelKey">
       <div class="flex items-center gap-2 flex-wrap">
         <span v-for="(tag, index) in meta.tags" :key="index" class="badge badge-outline text-xs">
           {{ tag }}
@@ -26,7 +20,7 @@
     </SettingItem>
 
     <!-- 通常フィールド -->
-    <SettingItem v-else :icon="field.icon" :labelKey="field.labelKey" :descriptionKey="field.descriptionKey">
+    <SettingItem v-else :icon="field.icon" :labelKey="field.labelKey">
       <div class="flex items-center gap-3">
         <span :class="['text-sm text-base-content/60', field.mono && 'font-mono']">
           {{ meta[field.key] }}
@@ -61,35 +55,30 @@
       key: 'name',
       icon: 'Package',
       labelKey: 'packageMeta.basic.name.label',
-      descriptionKey: 'packageMeta.basic.name.description',
       mono: false,
     },
     {
       key: 'description',
       icon: 'FileText',
       labelKey: 'packageMeta.basic.description.label',
-      descriptionKey: 'packageMeta.basic.description.description',
       mono: false,
     },
     {
       key: 'version',
       icon: 'Tag',
       labelKey: 'packageMeta.basic.version.label',
-      descriptionKey: 'packageMeta.basic.version.description',
       mono: true,
     },
     {
       key: 'author',
       icon: 'User',
       labelKey: 'packageMeta.basic.author.label',
-      descriptionKey: 'packageMeta.basic.author.description',
       mono: false,
     },
     {
       key: 'tags',
       icon: 'Tags',
       labelKey: 'packageMeta.basic.tags.label',
-      descriptionKey: 'packageMeta.basic.tags.description',
       mono: false,
     },
   ] as const

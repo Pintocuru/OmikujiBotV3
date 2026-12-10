@@ -9,11 +9,7 @@
   </InformationCard>
 
   <!-- 適用する発動条件 -->
-  <SettingItem
-    icon="Filter"
-    labelKey="commentTrigger.setting.label"
-    descriptionKey="commentTrigger.setting.description"
-  >
+  <SettingItem icon="Filter" labelKey="commentTrigger.setting.label">
     <IconCheckGroup
       v-model="conditions"
       i18n-prefix="commentTrigger.conditions"

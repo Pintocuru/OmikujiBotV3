@@ -48,11 +48,7 @@
     </SubSection>
 
     <!-- ジェネレーター用画像設定 -->
-    <SubSection
-      icon="Image"
-      title-key="categorySections.imageSettings.label"
-      description-key="categorySections.imageSettings.description"
-    >
+    <SubSection icon="Image" title-key="categorySections.imageSettings.label">
       <CharacterImageSettings :modelValue="selectedItem.image" :selectedItemKey="selectedItemKey" />
     </SubSection>
   </template>

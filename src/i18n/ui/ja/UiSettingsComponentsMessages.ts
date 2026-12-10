@@ -5,7 +5,6 @@ export const uiSettingsComponents = {
     kujibikiPanel: {
       title: {
         label: 'タイトル',
-        description: 'タイトル',
       },
       displaySeconds: {
         label: '表示時間（秒）',
@@ -17,13 +16,11 @@ export const uiSettingsComponents = {
       },
       iconSize: {
         label: 'アイコンサイズ',
-        description: '中央に配置するアイコンのサイズ',
       },
     },
     gameRanking: {
       sortOrder: {
         label: '順位のソート',
-        description: '得点の高い順・低い順・新しい順から選択',
         options: {
           new: '新着順',
           high: 'スコア高い順',
@@ -56,7 +53,6 @@ export const uiSettingsComponents = {
       },
       default: {
         label: '標準カウンター',
-        description: '表示する項目を選択',
         options: {
           syoken: '初コメ',
           commenter: 'コメントをしたユーザー数',
@@ -87,7 +83,6 @@ export const uiSettingsComponents = {
     },
     fontFamily: {
       label: 'フォントファミリー',
-      description: '表示フォント',
       previewTitle: 'プレビュータイトル',
       previewText: 'これはフォント確認用のサンプルです。',
       default: 'デフォルト',
@@ -125,7 +120,6 @@ export const uiSettingsComponents = {
       },
       common: {
         label: 'フォント設定',
-        description: '表示フォントを設定',
       },
     },
   },

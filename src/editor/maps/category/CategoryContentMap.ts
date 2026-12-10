@@ -38,7 +38,6 @@ export type CategoryContentDef = {
 const triggerSection: ItemContentDef['section'] = {
   icon: 'Filter',
   labelKey: 'categorySections.trigger.label',
-  descriptionKey: 'categorySections.trigger.description',
 }
 
 // おみくじのセクション
@@ -78,7 +77,6 @@ export const categoryContentMap: Record<CategoryType, CategoryContentDef> = {
       section: {
         icon: 'Timer',
         labelKey: 'categorySections.timerInterval.label',
-        descriptionKey: 'categorySections.timerInterval.description',
       },
     },
   },
@@ -113,7 +111,6 @@ export const categoryContentMap: Record<CategoryType, CategoryContentDef> = {
       section: {
         icon: 'Brackets',
         labelKey: 'categorySections.placeholder.label',
-        descriptionKey: 'categorySections.placeholder.description',
       },
     },
   },

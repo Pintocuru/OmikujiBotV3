@@ -51,12 +51,7 @@
   </SettingItem>
 
   <!-- フキダシアニメーション -->
-  <SettingItem
-    labelKey="uiSettings.common.bubbleMotion.label"
-    descriptionKey="uiSettings.common.bubbleMotion.description"
-    :showReset="true"
-    @reset="resetField('bubbleMotion')"
-  >
+  <SettingItem labelKey="uiSettings.common.bubbleMotion.label" :showReset="true" @reset="resetField('bubbleMotion')">
     <select
       :value="bubble.bubbleMotion"
       @change="(e) => update('bubbleMotion', (e.target as HTMLSelectElement).value as EnterMotionType)"

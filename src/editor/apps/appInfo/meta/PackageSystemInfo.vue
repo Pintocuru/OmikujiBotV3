@@ -12,11 +12,7 @@
   </SettingItem>
 
   <!-- ジェネレータバージョン (読み取り専用) -->
-  <SettingItem
-    icon="Tag"
-    labelKey="packageMeta.system.appVersion.label"
-    descriptionKey="packageMeta.system.appVersion.description"
-  >
+  <SettingItem icon="Tag" labelKey="packageMeta.system.appVersion.label">
     <div class="flex items-center gap-3">
       <span class="text-sm text-base-content/60">{{ meta.generatorVersion }}</span>
 

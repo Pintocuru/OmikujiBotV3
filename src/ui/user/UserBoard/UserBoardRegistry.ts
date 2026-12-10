@@ -16,7 +16,8 @@ export type TeamMode = 'none' | 'server' | 'fixed2'
 
 /** この UI 固有のメタ。 */
 type Meta = {
-  descriptionKey: string // エディターの選択肢に出す説明の i18n キー
+  // エディターの選択肢に出す説明の i18n キー (現状は選択肢に描画されない。rankingPlain のみ保持)
+  descriptionKey?: string
   teamMode: TeamMode // チーム数の決め方 (チーム数は保存設定ではなく、サーバーのチーム設定が正)
   hasTeamCharacters: boolean // チームのキャラクター(characters)の設定を使うか
 }

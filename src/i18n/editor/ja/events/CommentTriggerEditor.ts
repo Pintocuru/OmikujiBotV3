@@ -7,7 +7,6 @@ export const commentTriggerMessages = {
     },
     setting: {
       label: '適用する発動条件',
-      description: 'トリガーの種類',
     },
     noParams: {
       message: 'すべてのコメントで適用されます',

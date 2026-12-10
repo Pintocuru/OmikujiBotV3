@@ -11,7 +11,6 @@ export const packageMetaMessages = {
       },
       appVersion: {
         label: 'アプリバージョン',
-        description: 'アプリのバージョン',
       },
       dataVersion: {
         label: 'データバージョン',
@@ -25,7 +24,6 @@ export const packageMetaMessages = {
       },
       url: {
         label: '配布サイトURL',
-        description: 'パッケージの配布サイトやプロジェクトページのURL',
         unset: '未設定',
       },
     },
@@ -39,23 +37,18 @@ export const packageMetaMessages = {
       },
       name: {
         label: 'パッケージ名',
-        description: 'パッケージ（データ）の名前',
       },
       description: {
         label: 'パッケージ説明',
-        description: '表示できる内容の概要',
       },
       version: {
         label: 'バージョン',
-        description: 'パッケージのバージョン',
       },
       author: {
         label: '作者',
-        description: 'パッケージの作成者',
       },
       tags: {
         label: 'タグ',
-        description: 'パッケージの分類タグ',
       },
     },
   },

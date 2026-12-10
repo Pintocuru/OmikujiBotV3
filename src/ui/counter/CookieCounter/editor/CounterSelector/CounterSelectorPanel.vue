@@ -1,12 +1,7 @@
 <!-- src/ui/counter/CookieCounter/editor/CounterSelector/CounterSelectorPanel.vue -->
 <template>
   <!-- 標準カウンター -->
-  <SettingItem
-    labelKey="uiSettings.counterSelector.default.label"
-    descriptionKey="uiSettings.counterSelector.default.description"
-    :showReset="true"
-    @reset="emit('reset', 'default')"
-  >
+  <SettingItem labelKey="uiSettings.counterSelector.default.label" :showReset="true" @reset="emit('reset', 'default')">
     <div class="flex flex-wrap gap-2">
       <div
         v-for="key in streamDefaultKeyLabels"
