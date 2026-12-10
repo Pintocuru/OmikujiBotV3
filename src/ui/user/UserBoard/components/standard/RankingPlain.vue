@@ -70,7 +70,11 @@
   import WinnerBadge from '../../parts/WinnerBadge.vue'
 
   const props = withDefaults(
-    defineProps<{ users: UserStatsRecord[]; settings: UserBoardType; winner?: WinnerType | null }>(),
+    defineProps<{
+      users: UserStatsRecord[]
+      settings: UserBoardType
+      winner?: WinnerType | null
+    }>(),
     {
       winner: null,
     }
