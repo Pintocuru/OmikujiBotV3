@@ -76,6 +76,7 @@ export const appInfoEditorMessages = {
       },
       common: {
         help: 'ヘルプを開く',
+        infoLink: '詳細を見る',
         reset: 'デフォルト値に戻す',
         warning: '注意が必要な設定です',
       },
