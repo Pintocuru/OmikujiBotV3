@@ -95,3 +95,37 @@ describe('mergeMessages', () => {
     expect(b).toEqual({ x: { b: 2 }, y: 3 })
   })
 })
+
+// 本体と Product で同じキーパスを同値で定義すると、多言語追加時に同じ文言を
+// 2 回翻訳することになるため禁止する。値違いの意図的な上書きは許可リストで許す。
+const allowedProductOverrides: Record<string, string> = {
+  // 例: 'uiSettings.example.label': 'Product だけ文言が異なるため',
+}
+
+const loadProductLeaves = async (): Promise<Map<string, string> | null> => {
+  try {
+    const { privateMessages } = await import('../../products/src/i18n/index')
+    const leaves = new Map<string, string>()
+    for (const messages of privateMessages) {
+      if (messages.ja) for (const [key, value] of flattenLeaves(messages.ja)) leaves.set(key, value)
+    }
+    return leaves
+  } catch {
+    return null
+  }
+}
+
+describe('本体と Product の辞書衝突', () => {
+  it('同一キーパスの同値定義がない', async () => {
+    const productLeaves = await loadProductLeaves()
+    if (!productLeaves) {
+      console.warn('[i18n] Product submodule が取得できないため衝突検査をスキップしました')
+      return
+    }
+    const mainLeaves = new Map(flattenLeaves(editorMessages.ja))
+    const collisions = [...productLeaves.entries()]
+      .filter(([key, value]) => mainLeaves.get(key) === value && !(key in allowedProductOverrides))
+      .map(([key]) => key)
+    expect(collisions, collisions.join('\n')).toEqual([])
+  })
+})
