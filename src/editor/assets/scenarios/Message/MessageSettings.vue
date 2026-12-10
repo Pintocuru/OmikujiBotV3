@@ -17,6 +17,8 @@
         icon="MessageSquare"
         layout="vertical"
         labelKey="scenarioStep.messageSettings.message"
+        infoKey="scenarioStep.messageSettings.messageInfo"
+        :infoUrl="CONTENT_PLACEHOLDER_HELP_URL"
       >
         <MessageTextDialog v-model="bubbleText" />
       </SettingItem>
@@ -74,6 +76,7 @@
   import { getUiSlotsEditor } from '@/editor/ui/uiEditorRegistry'
   import { getUiLoader } from '@/ui/uiRegistry'
   import UnregisteredUiNotice from '../preview/UnregisteredUiNotice.vue'
+  import { CONTENT_PLACEHOLDER_HELP_URL } from '@/editor/constants/docsUrl'
 
   const { t } = useI18n()
 

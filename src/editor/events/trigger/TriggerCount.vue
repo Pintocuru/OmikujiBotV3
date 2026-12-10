@@ -1,6 +1,12 @@
 <!-- src/editor/events/trigger/TriggerCount.vue -->
 <template>
-  <SettingItem icon="Hash" labelKey="triggerCount.label" descriptionKey="triggerCount.description">
+  <SettingItem
+    icon="Hash"
+    labelKey="triggerCount.label"
+    descriptionKey="triggerCount.description"
+    infoKey="triggerCount.info"
+    :infoUrl="TRIGGER_CHECKER_COUNT_HELP_URL"
+  >
     <!-- 対象の値 -->
     <div class="flex flex-wrap gap-2 pb-2">
       <span
@@ -44,6 +50,7 @@
   import SettingItem from '@/editor/parts/SettingItem.vue'
   import { countComparisonConditions, countUnitConditions } from '@/types/engine/trigger/CountCondition'
   import { CountConditionType } from '@/types/engine/trigger'
+  import { TRIGGER_CHECKER_COUNT_HELP_URL } from '@/editor/constants/docsUrl'
 
   const { t } = useI18n()
   const props = defineProps<{

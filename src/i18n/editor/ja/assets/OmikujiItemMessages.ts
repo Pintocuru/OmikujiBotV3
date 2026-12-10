@@ -87,6 +87,7 @@ export const omikujiItemMessages = {
     control: {
       label: '評価ブロック',
       description: 'この制御の実行時に評価',
+      info: '変数の代入・計算をします。表示はメッセージ側の [[変数名]]。\n式はそのまま記述。{{ }} で囲まないでください。',
     },
     criteria: {
       label: '適用する発動条件',

@@ -53,6 +53,8 @@ export const scenarioStepMessages = {
       message: 'メッセージ',
       slots: '表示内容の項目',
       noPost: 'このUIには投稿を表示するメッセージはありません',
+      messageInfo:
+        '<<user>> などの予約語・定義済み・インラインランダムが使えます。\n変数の表示は [[変数名]]。詳細はドキュメントへ。',
     },
     stepsEditor: {
       empty: 'ステップがありません',
@@ -138,6 +140,7 @@ export const scenarioStepMessages = {
     },
     variable: {
       label: '評価ブロック内容',
+      info: '変数の代入・計算をします（書く場所）。表示はメッセージ側の [[変数名]]。\n式はそのまま記述。{{ }} で囲まないでください。',
     },
   },
 } as const

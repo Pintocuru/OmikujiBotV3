@@ -4,10 +4,12 @@ export const eventTriggersMessages = {
     label: 'チャット数',
     description: '配信中のチャット数で判定',
     placeholder: '数値',
+    info: '単位は lc（配信枠の通し番号）か tc（ユーザー累計）。\n比較は以上・以下・等しい・倍数から選びます。',
   },
   triggerSyoken: {
     label: '初見判定ちゃん',
     description: '初見ユーザー、または配信中の初回コメントを判定',
+    info: '初見（累計1回目）・7日以上経過・配信枠での初回の3種。\n複数選択可。違いの詳細はドキュメントを参照。',
   },
   triggerUserId: {
     label: '適用するユーザーID',
