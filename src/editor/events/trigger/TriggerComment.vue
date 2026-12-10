@@ -1,6 +1,12 @@
 <!-- src/editor/events/trigger/TriggerComment.vue -->
 <template>
-  <SettingItem icon="MessageSquare" labelKey="triggerComment.label" descriptionKey="triggerComment.description">
+  <SettingItem
+    icon="MessageSquare"
+    labelKey="triggerComment.label"
+    descriptionKey="triggerComment.description"
+    infoKey="triggerComment.info"
+    :infoUrl="TRIGGER_CHECKER_CHAT_WORD_HELP_URL"
+  >
     <textarea
       v-model="textValue"
       :placeholder="t('triggerComment.placeholder')"
@@ -14,6 +20,7 @@
   import { computed } from 'vue'
   import { useI18n } from 'vue-i18n'
   import SettingItem from '@/editor/parts/SettingItem.vue'
+  import { TRIGGER_CHECKER_CHAT_WORD_HELP_URL } from '@/editor/constants/docsUrl'
 
   const { t } = useI18n()
 
