@@ -130,7 +130,7 @@
   type TimerIntervalModel = {
     mode: TimerEventType['mode']
     intervalSeconds: number
-    isBaseZero: number
+    isBaseZero: boolean
     rangeMinSeconds: number
     rangeMaxSeconds: number
     expression: string
