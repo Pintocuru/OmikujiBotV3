@@ -24,7 +24,6 @@ export const uiComponentMessages = {
     userBoard: {
       ranking: {
         label: '個人の得点リスト',
-        description: '得点の高い順に、ユーザーを表示します',
       },
       rankingPlain: {
         label: '個人の得点リスト(背景なし)',
@@ -33,11 +32,9 @@ export const uiComponentMessages = {
       },
       podium: {
         label: '個人の得点(表彰台)',
-        description: '得点の上位3名を、表彰台の形で表示します',
       },
       rankingStrip: {
         label: '個人の得点(横一列)',
-        description: '得点の高い順に、ユーザーを横一列に並べて表示します。画面の上端や下端に置くのに向いています',
       },
       winner: {
         label: '優勝',

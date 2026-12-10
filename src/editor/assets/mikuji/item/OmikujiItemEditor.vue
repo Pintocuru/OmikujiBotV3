@@ -4,12 +4,7 @@
   <OmikujiItemScenario :omikujiItem="omikujiItem" @update="updateItem" />
 
   <!-- 実行内容 -->
-  <SettingItem
-    icon="Zap"
-    v-if="shouldShowKindSelector"
-    labelKey="omikujiItem.editor.kind.label"
-    descriptionKey="omikujiItem.editor.kind.description"
-  >
+  <SettingItem icon="Zap" v-if="shouldShowKindSelector" labelKey="omikujiItem.editor.kind.label">
     <div class="flex flex-wrap gap-2">
       <span
         v-for="key in omikujiItemKinds"
@@ -24,12 +19,7 @@
   </SettingItem>
 
   <!-- 制御の種類 (control のみ) -->
-  <SettingItem
-    icon="SlidersHorizontal"
-    v-if="isControlItem(omikujiItem)"
-    labelKey="omikujiItem.editor.command.label"
-    descriptionKey="omikujiItem.editor.command.description"
-  >
+  <SettingItem icon="SlidersHorizontal" v-if="isControlItem(omikujiItem)" labelKey="omikujiItem.editor.command.label">
     <div class="flex flex-wrap gap-2">
       <span
         v-for="command in omikujiControlCommands"
@@ -77,11 +67,11 @@
   type ControlItem = Extract<OmikujiItemType, { kind: 'control' }>
   const isControlItem = (item: OmikujiItemType): item is ControlItem => item.kind === 'control'
 
-  // サブタイトルの表示内容 (control は command ごと)
+  // サブタイトルの表示内容 (control の command 行でのみ描画される)
   const headerMeta = computed(() => ({
     description: isControlItem(props.omikujiItem)
       ? t(`mapText.omikujiControlCommand.${props.omikujiItem.command}.description`)
-      : t(`mapText.omikujiItemKind.${props.omikujiItem.kind}.description`),
+      : '',
   }))
 
   // アイテムのプロパティ更新

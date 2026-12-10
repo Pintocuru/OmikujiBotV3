@@ -1,7 +1,7 @@
 <!-- src/editor/content/TopPage.vue -->
 <!-- TOPページの殻。各セクションは top/ 配下、共通の操作は composables/useTopItemActions に分けている -->
 <template>
-  <SectionCard icon="Home" labelKey="topPage.label" descriptionKey="topPage.description">
+  <SectionCard icon="Home" labelKey="topPage.label">
     <div class="space-y-4">
       <TopUiSection />
       <TopCharacterSection @edit="openEdit" />

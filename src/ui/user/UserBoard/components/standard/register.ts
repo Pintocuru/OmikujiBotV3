@@ -8,7 +8,6 @@ import { registerUserBoardComponents, type UserBoardComponent } from '../../User
 const standardComponents = {
   ranking: {
     labelKey: 'uiComponents.userBoard.ranking.label',
-    descriptionKey: 'uiComponents.userBoard.ranking.description',
     teamMode: 'none',
     hasTeamCharacters: false,
     loader: () => import('./Ranking.vue'),
@@ -22,14 +21,12 @@ const standardComponents = {
   },
   podium: {
     labelKey: 'uiComponents.userBoard.podium.label',
-    descriptionKey: 'uiComponents.userBoard.podium.description',
     teamMode: 'none',
     hasTeamCharacters: false,
     loader: () => import('./Podium.vue'),
   },
   rankingStrip: {
     labelKey: 'uiComponents.userBoard.rankingStrip.label',
-    descriptionKey: 'uiComponents.userBoard.rankingStrip.description',
     teamMode: 'none',
     hasTeamCharacters: false,
     loader: () => import('./RankingStrip.vue'),

@@ -17,27 +17,17 @@
   </SettingItem>
 
   <!-- 有効・無効の切り替えボタン -->
-  <SettingItem
-    icon="ToggleRight"
-    v-if="showEnabledToggle"
-    labelKey="baseSettings.isEnabled.label"
-    descriptionKey="baseSettings.isEnabled.description"
-  >
+  <SettingItem icon="ToggleRight" v-if="showEnabledToggle" labelKey="baseSettings.isEnabled.label">
     <input type="checkbox" v-model="isEnabled" class="toggle toggle-primary" />
   </SettingItem>
 
   <!-- 名前 -->
-  <SettingItem icon="Zap" labelKey="baseSettings.name.label" descriptionKey="baseSettings.name.description">
+  <SettingItem icon="Zap" labelKey="baseSettings.name.label">
     <input type="text" v-model="name" class="input w-full" />
   </SettingItem>
 
   <!-- 説明 -->
-  <SettingItem
-    v-if="isDescription"
-    icon="Info"
-    labelKey="baseSettings.description.label"
-    descriptionKey="baseSettings.description.description"
-  >
+  <SettingItem v-if="isDescription" icon="Info" labelKey="baseSettings.description.label">
     <input type="text" v-model="description" class="input w-full" />
   </SettingItem>
 

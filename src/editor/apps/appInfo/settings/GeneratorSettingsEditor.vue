@@ -55,7 +55,6 @@
   <SettingItem
     icon="Volume2"
     labelKey="appInfoEditor.settings.generator.soundEnabled.label"
-    descriptionKey="appInfoEditor.settings.generator.soundEnabled.description"
     :showReset="true"
     @reset="reset('generator', 'soundEnabled')"
   >

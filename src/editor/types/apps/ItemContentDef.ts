@@ -10,7 +10,7 @@ export type ItemContentDef = {
   /** セクションの中身(子エディター) */
   component: Component
   /** SubSection の見出し。ラベルと説明は i18n キー */
-  section: { icon: LucideIconName; labelKey: string; descriptionKey: string }
+  section: { icon: LucideIconName; labelKey: string; descriptionKey?: string }
   /**
    * 子エディターの v-model に渡すアイテムのプロパティ名。
    * 省略するとアイテム全体を渡し、null なら v-model を渡さない(子がキーから自分で読む場合)

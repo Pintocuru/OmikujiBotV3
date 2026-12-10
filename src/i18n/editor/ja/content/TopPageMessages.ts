@@ -2,7 +2,6 @@
 export const topPageMessages = {
   topPage: {
     label: 'TOPページ',
-    description: '編集する項目を選択',
     count: '{count}件',
     orderHelp: {
       title: 'トリガー（判定）の順番',

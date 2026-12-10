@@ -10,20 +10,16 @@ export const baseSettingsMessages = {
     },
     isEnabled: {
       label: '有効にする',
-      description: 'おみくじの有効・無効',
     },
 
     name: {
       label: '名前',
-      description: '識別しやすい名前',
     },
     description: {
       label: '説明',
-      description: 'データの紹介文',
     },
     tags: {
       label: 'タグ',
-      description: 'データに関連するタグ',
       placeholder: 'タグを追加',
     },
   },

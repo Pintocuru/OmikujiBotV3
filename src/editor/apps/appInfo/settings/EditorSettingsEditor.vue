@@ -13,7 +13,6 @@
     v-if="isDev"
     variant="warning"
     labelKey="appInfoEditor.settings.editor.theme.label"
-    descriptionKey="appInfoEditor.settings.editor.theme.description"
     :showReset="true"
     @reset="reset('developer', 'daisyUiTheme')"
   >
@@ -37,7 +36,6 @@
   <SettingItem
     icon="Languages"
     labelKey="appInfoEditor.settings.editor.locale.label"
-    descriptionKey="appInfoEditor.settings.editor.locale.description"
     :showReset="true"
     @reset="reset('editor', 'locale')"
   >

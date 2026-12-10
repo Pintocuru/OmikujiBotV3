@@ -1,10 +1,6 @@
 <!-- src/ui/common/DisplayStyleSelector.vue -->
 <template>
-  <SettingItem
-    v-if="Object.keys(options).length > 1"
-    labelKey="uiSettings.common.displayStyle.label"
-    descriptionKey="uiSettings.common.displayStyle.description"
-  >
+  <SettingItem v-if="Object.keys(options).length > 1" labelKey="uiSettings.common.displayStyle.label">
     <div class="flex flex-wrap gap-2">
       <div
         v-for="(config, key) in options"

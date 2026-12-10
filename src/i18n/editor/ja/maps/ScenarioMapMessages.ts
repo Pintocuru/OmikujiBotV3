@@ -73,11 +73,9 @@ export const scenarioMapMessages = {
     omikujiItemKind: {
       scenario: {
         label: 'シナリオ実行',
-        description: '下記の内容をわんコメやジェネレーターに表示',
       },
       control: {
         label: '処理を制御する',
-        description: 'シナリオを実行せず、処理の流れを制御',
       },
     },
     omikujiControlCommand: {

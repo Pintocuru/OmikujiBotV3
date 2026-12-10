@@ -34,11 +34,7 @@
 
   <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
     <!-- 順位のソート -->
-    <SettingItem
-      labelKey="uiSettings.gameRanking.sortOrder.label"
-      descriptionKey="uiSettings.gameRanking.sortOrder.description"
-      layout="vertical"
-    >
+    <SettingItem labelKey="uiSettings.gameRanking.sortOrder.label" layout="vertical">
       <div class="flex flex-wrap gap-2">
         <div
           v-for="key in rankingSortOrders"
@@ -84,7 +80,7 @@
   </div>
 
   <!-- カラー設定 -->
-  <SettingItem labelKey="uiSettings.common.color.label" descriptionKey="uiSettings.common.color.description">
+  <SettingItem labelKey="uiSettings.common.color.label">
     <ColorPicker :modelValue="ranking.color" @update:modelValue="(val) => update('color', val)" />
   </SettingItem>
 </template>

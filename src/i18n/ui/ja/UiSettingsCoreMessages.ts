@@ -6,15 +6,12 @@ export const uiSettingsCore = {
       characterSlots: { summary: '設定済み {count} / {total}', edit: '設定', close: '閉じる' },
       color: {
         label: 'カラー設定',
-        description: '表示カラー',
       },
       bubbleMotion: {
         label: 'フキダシアニメーション',
-        description: 'フキダシの表示アニメーション',
       },
       displayStyle: {
         label: '表示スタイル',
-        description: '表示形式を選択',
       },
       unregistered: '未登録: {id}',
       resetToDefault: '既定に戻す',

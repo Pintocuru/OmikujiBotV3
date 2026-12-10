@@ -47,7 +47,7 @@
     section: string
     icon: LucideIconName
     labelKey: string
-    descriptionKey: string
+    descriptionKey?: string
     components: Component[]
   }
 
@@ -57,7 +57,6 @@
       section: 'appSettings',
       icon: 'Settings',
       labelKey: 'appInfoEditor.appSettings.label',
-      descriptionKey: 'appInfoEditor.appSettings.description',
       components: [markRaw(EditorSettingsEditor), markRaw(GeneratorSettingsEditor)],
     },
     {
@@ -71,7 +70,6 @@
       section: 'packageBasic',
       icon: 'Info',
       labelKey: 'appInfoEditor.packageBasic.label',
-      descriptionKey: 'appInfoEditor.packageBasic.description',
       components: [markRaw(PackageBasicInfo)],
     },
     {
@@ -85,7 +83,6 @@
       section: 'packageSystem',
       icon: 'Cpu',
       labelKey: 'appInfoEditor.packageSystem.label',
-      descriptionKey: 'appInfoEditor.packageSystem.description',
       components: [markRaw(PackageSystemInfo)],
     },
   ]

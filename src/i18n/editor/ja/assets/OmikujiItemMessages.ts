@@ -77,11 +77,9 @@ export const omikujiItemMessages = {
     editor: {
       kind: {
         label: '実行内容',
-        description: 'このおみくじの処理内容',
       },
       command: {
         label: '制御の種類',
-        description: '処理の流れを制御する方法',
       },
     },
     control: {
@@ -91,7 +89,6 @@ export const omikujiItemMessages = {
     },
     criteria: {
       label: '適用する発動条件',
-      description: 'トリガーの種類',
       help: {
         conditionDescription: '【追加発動条件】は、コメント内容やチャット数などを基に、イベントの発動を制御',
         allRequired: '複数の条件がある場合、すべて満たすと発動',

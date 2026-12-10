@@ -12,10 +12,7 @@
   />
 
   <!-- フキダシアニメーション -->
-  <SettingItem
-    labelKey="uiSettings.common.bubbleMotion.label"
-    descriptionKey="uiSettings.common.bubbleMotion.description"
-  >
+  <SettingItem labelKey="uiSettings.common.bubbleMotion.label">
     <select
       v-model="kujibikiPanel.animation"
       @change="updateField('animation', ($event.target as HTMLSelectElement).value)"
@@ -28,10 +25,7 @@
   </SettingItem>
 
   <!-- タイトル -->
-  <SettingItem
-    labelKey="uiSettings.kujibikiPanel.title.label"
-    descriptionKey="uiSettings.kujibikiPanel.title.description"
-  >
+  <SettingItem labelKey="uiSettings.kujibikiPanel.title.label">
     <input
       type="text"
       class="input input-bordered w-full"
@@ -66,10 +60,7 @@
       @select="(_index, payload) => updateField('character', CharacterReferenceSchema.parse(payload))"
     />
 
-    <SettingItem
-      labelKey="uiSettings.kujibikiPanel.iconSize.label"
-      descriptionKey="uiSettings.kujibikiPanel.iconSize.description"
-    >
+    <SettingItem labelKey="uiSettings.kujibikiPanel.iconSize.label">
       <div class="flex flex-col gap-2 w-full">
         <!-- スライダー -->
         <input
