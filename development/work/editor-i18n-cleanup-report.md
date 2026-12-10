@@ -1,18 +1,246 @@
 # Editor i18n 使用状況レポート
 
-## 検証強化レポート: 2026-12-10T03:03:49.485Z
+## 検証強化レポート: 2026-12-10T03:42:51.237Z
 
-- main 葉キー数: 1353
-- 現ブランチ葉キー数: 1353
+- 本体辞書の葉キー数: 1353
+- Product 辞書の葉キー数: 577
+- 合成後のユニーク葉キー数: 1710
+- main 葉キー数(比較元): 1353
 - main → 現ブランチ差: +0
-- 参照あり(静的・動的): 1353
-- 参照ゼロ候補: 0
-- 動的参照でのみ到達: 362
+- 参照あり(静的・動的): 1689
+- 参照ゼロ候補: 21
+- Product 側の参照ゼロ候補: 321
+- 本体/Product キー衝突: 220
+- 動的参照でのみ到達: 462
 - 解決できない動的参照: 0
 - 参照先なし: 0
 - 要手動確認(t(variable)): 0
 
-### 参照先なし
+### 参照先なし（Product コード）
+
+### 参照先なし（本体コード）
+
+### 本体と Product のキー衝突
+- mapText.gameMeta.GouseiSuika.label [本体 + Product]
+- mapText.gameMeta.GouseiSuika.description [本体 + Product]
+- mapText.gameMeta.CommentBot.label [本体 + Product]
+- mapText.gameMeta.CommentBot.description [本体 + Product]
+- mapText.gameParams.GouseiSuika.mode.label [本体 + Product]
+- mapText.gameParams.GouseiSuika.mode.description [本体 + Product]
+- mapText.gameParams.GouseiSuika.life.label [本体 + Product]
+- mapText.gameParams.GouseiSuika.life.description [本体 + Product]
+- mapText.gameParams.CommentBot.theme.label [本体 + Product]
+- mapText.gameParams.CommentBot.theme.description [本体 + Product]
+- mapText.gameParams.CommentBot.name.label [本体 + Product]
+- mapText.gameParams.CommentBot.name.description [本体 + Product]
+- mapText.gameParams.CommentBot.comments.label [本体 + Product]
+- mapText.gameParams.CommentBot.comments.description [本体 + Product]
+- mapText.gameParams.CommentBot.users.label [本体 + Product]
+- mapText.gameParams.CommentBot.users.description [本体 + Product]
+- mapText.gameOutputs.GouseiSuika.gouseisuika_points [本体 + Product]
+- mapText.scenarioStepKind.message.label [本体 + Product]
+- mapText.scenarioStepKind.message.description [本体 + Product]
+- mapText.scenarioStepKind.sound.label [本体 + Product]
+- mapText.scenarioStepKind.sound.description [本体 + Product]
+- mapText.scenarioStepKind.wordParty.label [本体 + Product]
+- mapText.scenarioStepKind.wordParty.description [本体 + Product]
+- mapText.scenarioStepKind.variable.label [本体 + Product]
+- mapText.scenarioStepKind.variable.description [本体 + Product]
+- mapText.scenarioStepKind.gameScript.label [本体 + Product]
+- mapText.scenarioStepKind.gameScript.description [本体 + Product]
+- mapText.scenarioStepKind.scenarioCall.label [本体 + Product]
+- mapText.scenarioStepKind.scenarioCall.description [本体 + Product]
+- mapText.omikujiItemKind.scenario.label [本体 + Product]
+- mapText.omikujiItemKind.scenario.description [本体 + Product]
+- mapText.omikujiItemKind.control.label [本体 + Product]
+- mapText.omikujiItemKind.control.description [本体 + Product]
+- mapText.omikujiControlCommand.return.label [本体 + Product]
+- mapText.omikujiControlCommand.return.description [本体 + Product]
+- mapText.omikujiControlCommand.continue.label [本体 + Product]
+- mapText.omikujiControlCommand.continue.description [本体 + Product]
+- mapText.sound.cute [本体 + Product]
+- mapText.sound.bubble [本体 + Product]
+- mapText.sound.twinkle [本体 + Product]
+- mapText.sound.bounce [本体 + Product]
+- mapText.sound.jingle [本体 + Product]
+- mapText.sound.collect [本体 + Product]
+- mapText.sound.cash [本体 + Product]
+- mapText.sound.notification [本体 + Product]
+- mapText.sound.news [本体 + Product]
+- mapText.sound.decision [本体 + Product]
+- mapText.sound.transition [本体 + Product]
+- mapText.sound.congrats [本体 + Product]
+- mapText.sound.fanfare [本体 + Product]
+- mapText.sound.carnival [本体 + Product]
+- mapText.sound.baseball [本体 + Product]
+- mapText.sound.warn [本体 + Product]
+- mapText.sound.cancel [本体 + Product]
+- mapText.sound.negative [本体 + Product]
+- mapText.sound.fail [本体 + Product]
+- mapText.sound.explosion [本体 + Product]
+- mapText.uiLayout.commentBubble.label [本体 + Product]
+- mapText.uiLayout.commentBubble.description [本体 + Product]
+- mapText.uiLayout.gameRanking.label [本体 + Product]
+- mapText.uiLayout.gameRanking.description [本体 + Product]
+- mapText.uiLayout.kujibikiPanel.label [本体 + Product]
+- mapText.uiLayout.kujibikiPanel.description [本体 + Product]
+- mapText.uiKind.characterStage.label [本体 + Product]
+- mapText.uiKind.characterStage.description [本体 + Product]
+- mapText.uiKind.commentBubble.label [本体 + Product]
+- mapText.uiKind.commentBubble.description [本体 + Product]
+- mapText.uiKind.gameRanking.label [本体 + Product]
+- mapText.uiKind.gameRanking.description [本体 + Product]
+- mapText.uiKind.kujibikiPanel.label [本体 + Product]
+- mapText.uiKind.kujibikiPanel.description [本体 + Product]
+- mapText.uiKind.userBoard.label [本体 + Product]
+- mapText.uiKind.userBoard.description [本体 + Product]
+- uiComponents.commentBubble.standard.label [本体 + Product]
+- uiComponents.commentBubble.left.label [本体 + Product]
+- uiComponents.commentBubble.right.label [本体 + Product]
+- uiComponents.gameRanking.standard.label [本体 + Product]
+- uiComponents.gameRanking.suikaGame.label [本体 + Product]
+- uiComponents.kujibikiPanel.tarot.label [本体 + Product]
+- uiComponents.kujibikiPanel.omikuji.label [本体 + Product]
+- uiSettings.kujibikiPanel.title.label [本体 + Product]
+- uiSettings.kujibikiPanel.title.description [本体 + Product]
+- uiSettings.kujibikiPanel.displaySeconds.label [本体 + Product]
+- uiSettings.kujibikiPanel.displaySeconds.description [本体 + Product]
+- uiSettings.kujibikiPanel.character.title [本体 + Product]
+- uiSettings.kujibikiPanel.character.label [本体 + Product]
+- uiSettings.kujibikiPanel.iconSize.label [本体 + Product]
+- uiSettings.kujibikiPanel.iconSize.description [本体 + Product]
+- uiSettings.gameRanking.sortOrder.label [本体 + Product]
+- uiSettings.gameRanking.sortOrder.description [本体 + Product]
+- uiSettings.gameRanking.sortOrder.options.new [本体 + Product]
+- uiSettings.gameRanking.sortOrder.options.high [本体 + Product]
+- uiSettings.gameRanking.sortOrder.options.low [本体 + Product]
+- uiSettings.gameRanking.limit.label [本体 + Product]
+- uiSettings.gameRanking.limit.description [本体 + Product]
+- uiSettings.gameRanking.uniqueUser.label [本体 + Product]
+- uiSettings.gameRanking.uniqueUser.description [本体 + Product]
+- uiSettings.gameRanking.preview.add [本体 + Product]
+- uiSettings.gameRanking.preview.clear [本体 + Product]
+- uiSettings.counterSelector.orderTitle [本体 + Product]
+- uiSettings.counterSelector.form.variableName [本体 + Product]
+- uiSettings.counterSelector.form.variablePlaceholder [本体 + Product]
+- uiSettings.counterSelector.form.displayName [本体 + Product]
+- uiSettings.counterSelector.form.displayPlaceholder [本体 + Product]
+- uiSettings.counterSelector.form.add [本体 + Product]
+- uiSettings.counterSelector.form.save [本体 + Product]
+- uiSettings.counterSelector.form.cancel [本体 + Product]
+- uiSettings.counterSelector.default.label [本体 + Product]
+- uiSettings.counterSelector.default.description [本体 + Product]
+- uiSettings.counterSelector.default.options.syoken [本体 + Product]
+- uiSettings.counterSelector.default.options.commenter [本体 + Product]
+- uiSettings.counterSelector.default.options.lc [本体 + Product]
+- uiSettings.counterSelector.default.options.totalComments [本体 + Product]
+- uiSettings.counterSelector.default.options.upVote [本体 + Product]
+- uiSettings.counterSelector.default.options.viewer [本体 + Product]
+- uiSettings.counterSelector.default.options.totalPrice [本体 + Product]
+- uiSettings.counterSelector.default.options.follower [本体 + Product]
+- uiSettings.counterSelector.default.options.reaction [本体 + Product]
+- uiSettings.counterSelector.variable.label [本体 + Product]
+- uiSettings.counterSelector.variable.description [本体 + Product]
+- uiSettings.fontFamily.label [本体 + Product]
+- uiSettings.fontFamily.description [本体 + Product]
+- uiSettings.fontFamily.previewTitle [本体 + Product]
+- uiSettings.fontFamily.previewText [本体 + Product]
+- uiSettings.fontFamily.default [本体 + Product]
+- uiSettings.fontFamily.categories.all [本体 + Product]
+- uiSettings.fontFamily.categories.gothic [本体 + Product]
+- uiSettings.fontFamily.categories.mincho [本体 + Product]
+- uiSettings.fontFamily.categories.rounded [本体 + Product]
+- uiSettings.fontFamily.categories.handwriting [本体 + Product]
+- uiSettings.fontFamily.categories.display [本体 + Product]
+- uiSettings.layout.label [本体 + Product]
+- uiSettings.layout.description [本体 + Product]
+- uiSettings.layout.mismatch [本体 + Product]
+- uiSettings.unused.label [本体 + Product]
+- uiSettings.unused.description [本体 + Product]
+- uiSettings.unused.empty [本体 + Product]
+- uiSettings.unused.delete [本体 + Product]
+- uiSettings.unused.deleteAll [本体 + Product]
+- uiSettings.unused.deleteOneConfirm [本体 + Product]
+- uiSettings.unused.deleteAllConfirm.one [本体 + Product]
+- uiSettings.unused.deleteAllConfirm.other [本体 + Product]
+- uiSettings.unused.deleteSuccess [本体 + Product]
+- uiSettings.editorSections.layout.label [本体 + Product]
+- uiSettings.editorSections.layout.description [本体 + Product]
+- uiSettings.editorSections.common.label [本体 + Product]
+- uiSettings.editorSections.common.description [本体 + Product]
+- uiSettings.common.characterSlots.summary [本体 + Product]
+- uiSettings.common.characterSlots.edit [本体 + Product]
+- uiSettings.common.characterSlots.close [本体 + Product]
+- uiSettings.common.color.label [本体 + Product]
+- uiSettings.common.color.description [本体 + Product]
+- uiSettings.common.bubbleMotion.label [本体 + Product]
+- uiSettings.common.bubbleMotion.description [本体 + Product]
+- uiSettings.common.displayStyle.label [本体 + Product]
+- uiSettings.common.displayStyle.description [本体 + Product]
+- uiSettings.common.unregistered [本体 + Product]
+- uiSettings.common.resetToDefault [本体 + Product]
+- uiSettings.common.defaultOption [本体 + Product]
+- uiSettings.common.defaultOnly [本体 + Product]
+- uiSettings.common.loadError.unregistered [本体 + Product]
+- uiSettings.common.loadError.loadFailed [本体 + Product]
+- uiSettings.characterStage.noSettings.line1 [本体 + Product]
+- uiSettings.characterStage.noSettings.line2 [本体 + Product]
+- uiSettings.characterStage.preview.noImageCharacter [本体 + Product]
+- uiSettings.characterStage.preview.spawn [本体 + Product]
+- uiSettings.characterStage.preview.hideAll [本体 + Product]
+- uiSettings.characterStage.slots.hint [本体 + Product]
+- uiSettings.characterStage.slots.secondsUnit [本体 + Product]
+- uiSettings.characterStage.slots.anchorHint [本体 + Product]
+- uiSettings.characterStage.slots.scaleUnit [本体 + Product]
+- uiSettings.characterStage.slots.durationUnit [本体 + Product]
+- uiSettings.characterStage.slots.clearYes [本体 + Product]
+- uiSettings.characterStage.slots.clearNo [本体 + Product]
+- uiSettings.characterStage.slots.axisX.label [本体 + Product]
+- uiSettings.characterStage.slots.axisX.description [本体 + Product]
+- uiSettings.characterStage.slots.axisY.label [本体 + Product]
+- uiSettings.characterStage.slots.axisY.description [本体 + Product]
+- uiSettings.characterStage.slots.anchors.topLeft [本体 + Product]
+- uiSettings.characterStage.slots.anchors.top [本体 + Product]
+- uiSettings.characterStage.slots.anchors.topRight [本体 + Product]
+- uiSettings.characterStage.slots.anchors.left [本体 + Product]
+- uiSettings.characterStage.slots.anchors.center [本体 + Product]
+- uiSettings.characterStage.slots.anchors.right [本体 + Product]
+- uiSettings.characterStage.slots.anchors.bottomLeft [本体 + Product]
+- uiSettings.characterStage.slots.anchors.bottom [本体 + Product]
+- uiSettings.characterStage.slots.anchors.bottomRight [本体 + Product]
+- uiSettings.slots.gameRanking.gameKey.title [本体 + Product]
+- uiSettings.slots.gameRanking.gameKey.description [本体 + Product]
+- uiSettings.slots.gameRanking.listName.title [本体 + Product]
+- uiSettings.slots.gameRanking.listName.description [本体 + Product]
+- uiSettings.slots.gameRanking.symbol.title [本体 + Product]
+- uiSettings.slots.gameRanking.symbol.description [本体 + Product]
+- uiSettings.slots.gameRanking.scoreText.title [本体 + Product]
+- uiSettings.slots.gameRanking.scoreText.description [本体 + Product]
+- uiSettings.slots.gameRanking.score.title [本体 + Product]
+- uiSettings.slots.gameRanking.score.description [本体 + Product]
+- uiSettings.slots.kujibikiPanel.result.title [本体 + Product]
+- uiSettings.slots.kujibikiPanel.result.description [本体 + Product]
+- uiSettings.slots.kujibikiPanel.detail.title [本体 + Product]
+- uiSettings.slots.kujibikiPanel.detail.description [本体 + Product]
+- uiSettings.slots.kujibikiPanel.subResult.title [本体 + Product]
+- uiSettings.slots.kujibikiPanel.subResult.description [本体 + Product]
+- uiSettings.slots.kujibikiPanel.subDetail.title [本体 + Product]
+- uiSettings.slots.kujibikiPanel.subDetail.description [本体 + Product]
+- uiSettings.slots.characterStage.seconds.title [本体 + Product]
+- uiSettings.slots.characterStage.scale.title [本体 + Product]
+- uiSettings.slots.characterStage.motion.title [本体 + Product]
+- uiSettings.slots.characterStage.clearPrevious.title [本体 + Product]
+- uiSettings.slots.characterStage.motionDuration.title [本体 + Product]
+- uiSettings.slots.characterStage.anchor.title [本体 + Product]
+- uiSettings.commentBubble.persistentCharacter.label [本体 + Product]
+- uiSettings.commentBubble.persistentCharacter.description [本体 + Product]
+- uiSettings.commentBubble.characterSize.label [本体 + Product]
+- uiSettings.commentBubble.characterSize.description [本体 + Product]
+- uiSettings.commentBubble.characterSize.current [本体 + Product]
+- uiSettings.commentBubble.preview.replay [本体 + Product]
+- uiSettings.commentBubble.preview.userName [本体 + Product]
+- uiSettings.commentBubble.preview.sample1 [本体 + Product]
+- uiSettings.commentBubble.preview.sample2 [本体 + Product]
 
 ### 要手動確認(t(variable))
 
@@ -29,369 +257,813 @@
 - src/editor/parts/IconButton.vue
 
 ### 参照ゼロ候補
+- uiSettings.kujibikiPanel.character.description [Product]
+- uiSettings.editorSections.unused.label [Product]
+- uiSettings.editorSections.unused.description [Product]
+- uiSettings.common.unregisteredDescription [Product]
+- uiSettings.commentBubble.persistentCharacter.none [Product]
+- uiSettings.flightSeat.presets.grid3x3 [Product]
+- uiSettings.flightSeat.presets.row [Product]
+- uiSettings.flightSeat.presets.column [Product]
+- uiSettings.flightSeat.presets.standardCabin [Product]
+- uiSettings.flightSeat.presets.regionalJet [Product]
+- uiSettings.flightSeat.presets.wideBody [Product]
+- uiSettings.flightSeat.presets.fullLongHaul [Product]
+- uiSettings.flightSeat.presets.jumboCabin [Product]
+- uiSettings.flightSeat.presets.normalClass [Product]
+- uiSettings.flightSeat.presets.smallClass [Product]
+- uiSettings.flightSeat.presets.twoClasses [Product]
+- uiSettings.flightSeat.presets.wholeGrade [Product]
+- uiSettings.flightSeat.presets.friends100 [Product]
+- uiSettings.flightSeat.presets.fill300 [Product]
+- uiSettings.labelMaker.component.label [Product]
+- uiSettings.labelMaker.component.description [Product]
+
+### Product 側の参照ゼロ候補
+- mapText.gameMeta.GouseiSuika.label [本体 + Product]
+- mapText.gameMeta.GouseiSuika.description [本体 + Product]
+- mapText.gameMeta.CommentBot.label [本体 + Product]
+- mapText.gameMeta.CommentBot.description [本体 + Product]
+- mapText.gameParams.GouseiSuika.mode.label [本体 + Product]
+- mapText.gameParams.GouseiSuika.mode.description [本体 + Product]
+- mapText.gameParams.GouseiSuika.life.label [本体 + Product]
+- mapText.gameParams.GouseiSuika.life.description [本体 + Product]
+- mapText.gameParams.CommentBot.theme.label [本体 + Product]
+- mapText.gameParams.CommentBot.theme.description [本体 + Product]
+- mapText.gameParams.CommentBot.name.label [本体 + Product]
+- mapText.gameParams.CommentBot.name.description [本体 + Product]
+- mapText.gameParams.CommentBot.comments.label [本体 + Product]
+- mapText.gameParams.CommentBot.comments.description [本体 + Product]
+- mapText.gameParams.CommentBot.users.label [本体 + Product]
+- mapText.gameParams.CommentBot.users.description [本体 + Product]
+- mapText.gameOutputs.GouseiSuika.gouseisuika_points [本体 + Product]
+- mapText.scenarioStepKind.message.label [本体 + Product]
+- mapText.scenarioStepKind.message.description [本体 + Product]
+- mapText.scenarioStepKind.sound.label [本体 + Product]
+- mapText.scenarioStepKind.sound.description [本体 + Product]
+- mapText.scenarioStepKind.wordParty.label [本体 + Product]
+- mapText.scenarioStepKind.wordParty.description [本体 + Product]
+- mapText.scenarioStepKind.variable.label [本体 + Product]
+- mapText.scenarioStepKind.variable.description [本体 + Product]
+- mapText.scenarioStepKind.gameScript.label [本体 + Product]
+- mapText.scenarioStepKind.gameScript.description [本体 + Product]
+- mapText.scenarioStepKind.scenarioCall.label [本体 + Product]
+- mapText.scenarioStepKind.scenarioCall.description [本体 + Product]
+- mapText.omikujiItemKind.scenario.label [本体 + Product]
+- mapText.omikujiItemKind.scenario.description [本体 + Product]
+- mapText.omikujiItemKind.control.label [本体 + Product]
+- mapText.omikujiItemKind.control.description [本体 + Product]
+- mapText.omikujiControlCommand.return.label [本体 + Product]
+- mapText.omikujiControlCommand.return.description [本体 + Product]
+- mapText.omikujiControlCommand.continue.label [本体 + Product]
+- mapText.omikujiControlCommand.continue.description [本体 + Product]
+- mapText.sound.cute [本体 + Product]
+- mapText.sound.bubble [本体 + Product]
+- mapText.sound.twinkle [本体 + Product]
+- mapText.sound.bounce [本体 + Product]
+- mapText.sound.jingle [本体 + Product]
+- mapText.sound.collect [本体 + Product]
+- mapText.sound.cash [本体 + Product]
+- mapText.sound.notification [本体 + Product]
+- mapText.sound.news [本体 + Product]
+- mapText.sound.decision [本体 + Product]
+- mapText.sound.transition [本体 + Product]
+- mapText.sound.congrats [本体 + Product]
+- mapText.sound.fanfare [本体 + Product]
+- mapText.sound.carnival [本体 + Product]
+- mapText.sound.baseball [本体 + Product]
+- mapText.sound.warn [本体 + Product]
+- mapText.sound.cancel [本体 + Product]
+- mapText.sound.negative [本体 + Product]
+- mapText.sound.fail [本体 + Product]
+- mapText.sound.explosion [本体 + Product]
+- mapText.uiLayout.commentBubble.label [本体 + Product]
+- mapText.uiLayout.commentBubble.description [本体 + Product]
+- mapText.uiLayout.gameRanking.label [本体 + Product]
+- mapText.uiLayout.gameRanking.description [本体 + Product]
+- mapText.uiLayout.kujibikiPanel.label [本体 + Product]
+- mapText.uiLayout.kujibikiPanel.description [本体 + Product]
+- mapText.uiKind.characterStage.label [本体 + Product]
+- mapText.uiKind.characterStage.description [本体 + Product]
+- mapText.uiKind.commentBubble.label [本体 + Product]
+- mapText.uiKind.commentBubble.description [本体 + Product]
+- mapText.uiKind.gameRanking.label [本体 + Product]
+- mapText.uiKind.gameRanking.description [本体 + Product]
+- mapText.uiKind.kujibikiPanel.label [本体 + Product]
+- mapText.uiKind.kujibikiPanel.description [本体 + Product]
+- mapText.uiKind.userBoard.label [本体 + Product]
+- mapText.uiKind.userBoard.description [本体 + Product]
+- uiComponents.commentBubble.standard.label [本体 + Product]
+- uiComponents.commentBubble.left.label [本体 + Product]
+- uiComponents.commentBubble.right.label [本体 + Product]
+- uiComponents.gameRanking.standard.label [本体 + Product]
+- uiComponents.gameRanking.suikaGame.label [本体 + Product]
+- uiComponents.kujibikiPanel.tarot.label [本体 + Product]
+- uiComponents.kujibikiPanel.omikuji.label [本体 + Product]
+- uiSettings.kujibikiPanel.title.label [本体 + Product]
+- uiSettings.kujibikiPanel.title.description [本体 + Product]
+- uiSettings.kujibikiPanel.displaySeconds.label [本体 + Product]
+- uiSettings.kujibikiPanel.displaySeconds.description [本体 + Product]
+- uiSettings.kujibikiPanel.character.title [本体 + Product]
+- uiSettings.kujibikiPanel.character.label [本体 + Product]
+- uiSettings.kujibikiPanel.iconSize.label [本体 + Product]
+- uiSettings.kujibikiPanel.iconSize.description [本体 + Product]
+- uiSettings.gameRanking.sortOrder.label [本体 + Product]
+- uiSettings.gameRanking.sortOrder.description [本体 + Product]
+- uiSettings.gameRanking.sortOrder.options.new [本体 + Product]
+- uiSettings.gameRanking.sortOrder.options.high [本体 + Product]
+- uiSettings.gameRanking.sortOrder.options.low [本体 + Product]
+- uiSettings.gameRanking.limit.label [本体 + Product]
+- uiSettings.gameRanking.limit.description [本体 + Product]
+- uiSettings.gameRanking.uniqueUser.label [本体 + Product]
+- uiSettings.gameRanking.uniqueUser.description [本体 + Product]
+- uiSettings.gameRanking.preview.add [本体 + Product]
+- uiSettings.gameRanking.preview.clear [本体 + Product]
+- uiSettings.counterSelector.orderTitle [本体 + Product]
+- uiSettings.counterSelector.form.variableName [本体 + Product]
+- uiSettings.counterSelector.form.variablePlaceholder [本体 + Product]
+- uiSettings.counterSelector.form.displayName [本体 + Product]
+- uiSettings.counterSelector.form.displayPlaceholder [本体 + Product]
+- uiSettings.counterSelector.form.add [本体 + Product]
+- uiSettings.counterSelector.form.save [本体 + Product]
+- uiSettings.counterSelector.form.cancel [本体 + Product]
+- uiSettings.counterSelector.default.label [本体 + Product]
+- uiSettings.counterSelector.default.description [本体 + Product]
+- uiSettings.counterSelector.default.options.syoken [本体 + Product]
+- uiSettings.counterSelector.default.options.commenter [本体 + Product]
+- uiSettings.counterSelector.default.options.lc [本体 + Product]
+- uiSettings.counterSelector.default.options.totalComments [本体 + Product]
+- uiSettings.counterSelector.default.options.upVote [本体 + Product]
+- uiSettings.counterSelector.default.options.viewer [本体 + Product]
+- uiSettings.counterSelector.default.options.totalPrice [本体 + Product]
+- uiSettings.counterSelector.default.options.follower [本体 + Product]
+- uiSettings.counterSelector.default.options.reaction [本体 + Product]
+- uiSettings.counterSelector.variable.label [本体 + Product]
+- uiSettings.counterSelector.variable.description [本体 + Product]
+- uiSettings.fontFamily.label [本体 + Product]
+- uiSettings.fontFamily.description [本体 + Product]
+- uiSettings.fontFamily.previewTitle [本体 + Product]
+- uiSettings.fontFamily.previewText [本体 + Product]
+- uiSettings.fontFamily.default [本体 + Product]
+- uiSettings.fontFamily.categories.all [本体 + Product]
+- uiSettings.fontFamily.categories.gothic [本体 + Product]
+- uiSettings.fontFamily.categories.mincho [本体 + Product]
+- uiSettings.fontFamily.categories.rounded [本体 + Product]
+- uiSettings.fontFamily.categories.handwriting [本体 + Product]
+- uiSettings.fontFamily.categories.display [本体 + Product]
+- uiSettings.layout.label [本体 + Product]
+- uiSettings.layout.description [本体 + Product]
+- uiSettings.layout.mismatch [本体 + Product]
+- uiSettings.unused.label [本体 + Product]
+- uiSettings.unused.description [本体 + Product]
+- uiSettings.unused.empty [本体 + Product]
+- uiSettings.unused.delete [本体 + Product]
+- uiSettings.unused.deleteAll [本体 + Product]
+- uiSettings.unused.deleteOneConfirm [本体 + Product]
+- uiSettings.unused.deleteAllConfirm.one [本体 + Product]
+- uiSettings.unused.deleteAllConfirm.other [本体 + Product]
+- uiSettings.unused.deleteSuccess [本体 + Product]
+- uiSettings.editorSections.layout.label [本体 + Product]
+- uiSettings.editorSections.layout.description [本体 + Product]
+- uiSettings.editorSections.common.label [本体 + Product]
+- uiSettings.editorSections.common.description [本体 + Product]
+- uiSettings.common.displayStyle.label [本体 + Product]
+- uiSettings.common.displayStyle.description [本体 + Product]
+- uiSettings.common.resetToDefault [本体 + Product]
+- uiSettings.common.defaultOption [本体 + Product]
+- uiSettings.common.defaultOnly [本体 + Product]
+- uiSettings.characterStage.noSettings.line1 [本体 + Product]
+- uiSettings.characterStage.noSettings.line2 [本体 + Product]
+- uiSettings.characterStage.preview.noImageCharacter [本体 + Product]
+- uiSettings.characterStage.preview.spawn [本体 + Product]
+- uiSettings.characterStage.preview.hideAll [本体 + Product]
+- uiSettings.characterStage.slots.hint [本体 + Product]
+- uiSettings.characterStage.slots.secondsUnit [本体 + Product]
+- uiSettings.characterStage.slots.anchorHint [本体 + Product]
+- uiSettings.characterStage.slots.scaleUnit [本体 + Product]
+- uiSettings.characterStage.slots.durationUnit [本体 + Product]
+- uiSettings.characterStage.slots.clearYes [本体 + Product]
+- uiSettings.characterStage.slots.clearNo [本体 + Product]
+- uiSettings.characterStage.slots.axisX.label [本体 + Product]
+- uiSettings.characterStage.slots.axisX.description [本体 + Product]
+- uiSettings.characterStage.slots.axisY.label [本体 + Product]
+- uiSettings.characterStage.slots.axisY.description [本体 + Product]
+- uiSettings.characterStage.slots.anchors.topLeft [本体 + Product]
+- uiSettings.characterStage.slots.anchors.top [本体 + Product]
+- uiSettings.characterStage.slots.anchors.topRight [本体 + Product]
+- uiSettings.characterStage.slots.anchors.left [本体 + Product]
+- uiSettings.characterStage.slots.anchors.center [本体 + Product]
+- uiSettings.characterStage.slots.anchors.right [本体 + Product]
+- uiSettings.characterStage.slots.anchors.bottomLeft [本体 + Product]
+- uiSettings.characterStage.slots.anchors.bottom [本体 + Product]
+- uiSettings.characterStage.slots.anchors.bottomRight [本体 + Product]
+- uiSettings.slots.gameRanking.gameKey.title [本体 + Product]
+- uiSettings.slots.gameRanking.gameKey.description [本体 + Product]
+- uiSettings.slots.gameRanking.listName.title [本体 + Product]
+- uiSettings.slots.gameRanking.listName.description [本体 + Product]
+- uiSettings.slots.gameRanking.symbol.title [本体 + Product]
+- uiSettings.slots.gameRanking.symbol.description [本体 + Product]
+- uiSettings.slots.gameRanking.scoreText.title [本体 + Product]
+- uiSettings.slots.gameRanking.scoreText.description [本体 + Product]
+- uiSettings.slots.gameRanking.score.title [本体 + Product]
+- uiSettings.slots.gameRanking.score.description [本体 + Product]
+- uiSettings.slots.kujibikiPanel.result.title [本体 + Product]
+- uiSettings.slots.kujibikiPanel.result.description [本体 + Product]
+- uiSettings.slots.kujibikiPanel.detail.title [本体 + Product]
+- uiSettings.slots.kujibikiPanel.detail.description [本体 + Product]
+- uiSettings.slots.kujibikiPanel.subResult.title [本体 + Product]
+- uiSettings.slots.kujibikiPanel.subResult.description [本体 + Product]
+- uiSettings.slots.kujibikiPanel.subDetail.title [本体 + Product]
+- uiSettings.slots.kujibikiPanel.subDetail.description [本体 + Product]
+- uiSettings.slots.characterStage.seconds.title [本体 + Product]
+- uiSettings.slots.characterStage.scale.title [本体 + Product]
+- uiSettings.slots.characterStage.motion.title [本体 + Product]
+- uiSettings.slots.characterStage.clearPrevious.title [本体 + Product]
+- uiSettings.slots.characterStage.motionDuration.title [本体 + Product]
+- uiSettings.slots.characterStage.anchor.title [本体 + Product]
+- uiSettings.commentBubble.persistentCharacter.label [本体 + Product]
+- uiSettings.commentBubble.persistentCharacter.description [本体 + Product]
+- uiSettings.commentBubble.characterSize.label [本体 + Product]
+- uiSettings.commentBubble.characterSize.description [本体 + Product]
+- uiSettings.commentBubble.characterSize.current [本体 + Product]
+- uiSettings.commentBubble.preview.replay [本体 + Product]
+- uiSettings.commentBubble.preview.userName [本体 + Product]
+- uiSettings.commentBubble.preview.sample1 [本体 + Product]
+- uiSettings.commentBubble.preview.sample2 [本体 + Product]
+- mapText.gameMeta.BomberSpin.label [Product]
+- mapText.gameMeta.BomberSpin.description [Product]
+- mapText.gameMeta.DwarfBomb.label [Product]
+- mapText.gameMeta.DwarfBomb.description [Product]
+- mapText.gameMeta.MultiplyBonanza.label [Product]
+- mapText.gameMeta.MultiplyBonanza.description [Product]
+- mapText.gameMeta.GoogolClover.label [Product]
+- mapText.gameMeta.GoogolClover.description [Product]
+- mapText.gameMeta.HugEmAll.label [Product]
+- mapText.gameMeta.HugEmAll.description [Product]
+- mapText.gameMeta.FortuneRanking.label [Product]
+- mapText.gameMeta.FortuneRanking.description [Product]
+- mapText.gameMeta.SnipeTimer.label [Product]
+- mapText.gameMeta.SnipeTimer.description [Product]
+- mapText.gameParams.BomberSpin.symbol.label [Product]
+- mapText.gameParams.BomberSpin.symbol.description [Product]
+- mapText.gameParams.BomberSpin.spin.label [Product]
+- mapText.gameParams.BomberSpin.spin.description [Product]
+- mapText.gameParams.DwarfBomb.mode.label [Product]
+- mapText.gameParams.DwarfBomb.mode.description [Product]
+- mapText.gameParams.MultiplyBonanza.mode.label [Product]
+- mapText.gameParams.MultiplyBonanza.mode.description [Product]
+- mapText.gameParams.HugEmAll.mode.label [Product]
+- mapText.gameParams.HugEmAll.mode.description [Product]
+- mapText.gameParams.FortuneRanking.projectName.label [Product]
+- mapText.gameParams.FortuneRanking.projectName.description [Product]
+- mapText.gameParams.FortuneRanking.fruits.label [Product]
+- mapText.gameParams.FortuneRanking.fruits.description [Product]
+- mapText.gameParams.SnipeTimer.min.label [Product]
+- mapText.gameParams.SnipeTimer.min.description [Product]
+- mapText.gameParams.SnipeTimer.max.label [Product]
+- mapText.gameParams.SnipeTimer.max.description [Product]
+- mapText.gameParams.SnipeTimer.adjust.label [Product]
+- mapText.gameParams.SnipeTimer.adjust.description [Product]
+- mapText.gameOutputs.BomberSpin.bomberspin_payout [Product]
+- mapText.gameOutputs.DwarfBomb.dwarfbomb_payout [Product]
+- mapText.gameOutputs.DwarfBomb.dwarfbomb_day [Product]
+- mapText.gameOutputs.MultiplyBonanza.multiplybonanza_payout [Product]
+- mapText.gameOutputs.HugEmAll.hugemall_payout [Product]
+- mapText.gameOutputs.GoogolClover.googolclover_score [Product]
+- mapText.uiLayout.sesupinTest.label [Product]
+- mapText.uiLayout.sesupinTest.description [Product]
+- mapText.uiLayout.greedyChocolate.label [Product]
+- mapText.uiLayout.greedyChocolate.description [Product]
+- mapText.uiLayout.lifeHourglass.label [Product]
+- mapText.uiLayout.lifeHourglass.description [Product]
+- mapText.uiLayout.liverBingo.label [Product]
+- mapText.uiLayout.liverBingo.description [Product]
+- mapText.uiLayout.cookieCounterPetit.label [Product]
+- mapText.uiLayout.cookieCounterPetit.description [Product]
+- mapText.uiKind.deadAir.label [Product]
+- mapText.uiKind.deadAir.description [Product]
+- mapText.uiKind.flightSeat.label [Product]
+- mapText.uiKind.flightSeat.description [Product]
+- mapText.uiKind.lifeHourglass.label [Product]
+- mapText.uiKind.lifeHourglass.description [Product]
+- mapText.uiKind.liverBingo.label [Product]
+- mapText.uiKind.liverBingo.description [Product]
+- mapText.uiKind.labelMaker.label [Product]
+- mapText.uiKind.labelMaker.description [Product]
+- mapText.uiKind.snipeTimer.label [Product]
+- mapText.uiKind.snipeTimer.description [Product]
+- mapText.uiKind.flashBanner.label [Product]
+- mapText.uiKind.flashBanner.description [Product]
+- mapText.uiKind.amidakujiUi.label [Product]
+- mapText.uiKind.amidakujiUi.description [Product]
+- mapText.uiKind.liveClock.label [Product]
+- mapText.uiKind.liveClock.description [Product]
+- mapText.uiKind.toastWidgets.label [Product]
+- mapText.uiKind.toastWidgets.description [Product]
+- uiSettings.kujibikiPanel.character.description [Product]
+- uiSettings.editorSections.unused.label [Product]
+- uiSettings.editorSections.unused.description [Product]
+- uiSettings.common.unregisteredDescription [Product]
+- uiSettings.slots.liveClock.message.title [Product]
+- uiSettings.slots.liveClock.message.description [Product]
+- uiSettings.slots.flashBanner.defaultMessage.title [Product]
+- uiSettings.slots.flashBanner.defaultMessage.description [Product]
+- uiSettings.slots.snipeTimer.targetAt.title [Product]
+- uiSettings.slots.snipeTimer.targetAt.description [Product]
+- uiSettings.slots.characterStage.seconds.description [Product]
+- uiSettings.slots.characterStage.xMin.title [Product]
+- uiSettings.slots.characterStage.xMin.description [Product]
+- uiSettings.slots.characterStage.xMax.title [Product]
+- uiSettings.slots.characterStage.xMax.description [Product]
+- uiSettings.slots.characterStage.yMin.title [Product]
+- uiSettings.slots.characterStage.yMin.description [Product]
+- uiSettings.slots.characterStage.yMax.title [Product]
+- uiSettings.slots.characterStage.yMax.description [Product]
+- uiSettings.slots.characterStage.scale.description [Product]
+- uiSettings.slots.characterStage.motion.description [Product]
+- uiSettings.slots.characterStage.clearPrevious.description [Product]
+- uiSettings.slots.characterStage.motionDuration.description [Product]
+- uiSettings.slots.characterStage.anchor.description [Product]
+- uiSettings.commentBubble.persistentCharacter.none [Product]
+- uiSettings.flightSeat.presets.grid3x3 [Product]
+- uiSettings.flightSeat.presets.row [Product]
+- uiSettings.flightSeat.presets.column [Product]
+- uiSettings.flightSeat.presets.standardCabin [Product]
+- uiSettings.flightSeat.presets.regionalJet [Product]
+- uiSettings.flightSeat.presets.wideBody [Product]
+- uiSettings.flightSeat.presets.fullLongHaul [Product]
+- uiSettings.flightSeat.presets.jumboCabin [Product]
+- uiSettings.flightSeat.presets.normalClass [Product]
+- uiSettings.flightSeat.presets.smallClass [Product]
+- uiSettings.flightSeat.presets.twoClasses [Product]
+- uiSettings.flightSeat.presets.wholeGrade [Product]
+- uiSettings.flightSeat.presets.friends100 [Product]
+- uiSettings.flightSeat.presets.fill300 [Product]
+- uiSettings.labelMaker.component.label [Product]
+- uiSettings.labelMaker.component.description [Product]
 
 ### 動的参照でのみ到達できるキー
-- categories.jsonMerge.label
-- categories.comments.label
-- categories.timers.label
-- categories.services.label
-- categories.reactions.label
-- categories.pads.label
-- categories.scenarios.label
-- categories.placeholders.label
-- categories.orphans.label
-- categories.cooldown.label
-- categories.appInfo.label
-- presets.comments.omikuji.label
-- presets.comments.fortune.label
-- presets.comments.dice.label
-- presets.comments.greeting.label
-- presets.comments.excludeUser.label
-- presets.timers.hourlyChime.label
-- presets.timers.reminder.label
-- presets.timers.viewerWordParty.label
-- presets.services.upVotePeak.label
-- presets.services.viewerEvery10.label
-- presets.services.followerUp.label
-- presets.reactions.maxLevel.label
-- presets.reactions.heartBurst.label
-- presets.mikuji.omikuji5.label
-- presets.mikuji.fortune.label
-- presets.mikuji.coinToss.label
-- presets.scenarios.thanks.label
-- presets.scenarios.cheer.label
-- presets.placeholders.luckyColor.label
-- presets.placeholders.luckyItem.label
-- presets.placeholders.cheerWord.label
-- presets.characters.basic.label
-- presets.characters.cool.label
-- presets.characters.dark.label
-- presets.comments.omikuji.description
-- presets.comments.fortune.description
-- presets.comments.dice.description
-- presets.comments.greeting.description
-- presets.comments.excludeUser.description
-- presets.timers.hourlyChime.description
-- presets.timers.reminder.description
-- presets.timers.viewerWordParty.description
-- presets.services.upVotePeak.description
-- presets.services.viewerEvery10.description
-- presets.services.followerUp.description
-- presets.reactions.maxLevel.description
-- presets.reactions.heartBurst.description
-- presets.mikuji.omikuji5.description
-- presets.mikuji.fortune.description
-- presets.mikuji.coinToss.description
-- presets.scenarios.thanks.description
-- presets.scenarios.cheer.description
-- presets.placeholders.luckyColor.description
-- presets.placeholders.luckyItem.description
-- presets.placeholders.cheerWord.description
-- presets.characters.basic.description
-- presets.characters.cool.description
-- presets.characters.dark.description
-- mapText.defaultPlaceholder.viewer.label
-- mapText.defaultPlaceholder.upVote.label
-- mapText.defaultPlaceholder.follower.label
-- mapText.defaultPlaceholder.lc.label
-- mapText.defaultPlaceholder.tc.label
-- mapText.defaultPlaceholder.commenter.label
-- mapText.defaultPlaceholder.syoken.label
-- mapText.defaultPlaceholder.user.label
-- mapText.defaultPlaceholder.userId.label
-- mapText.defaultPlaceholder.price.label
-- mapText.defaultPlaceholder.giftCount.label
-- mapText.defaultPlaceholder.viewer.short
-- mapText.defaultPlaceholder.upVote.short
-- mapText.defaultPlaceholder.follower.short
-- mapText.defaultPlaceholder.lc.short
-- mapText.defaultPlaceholder.tc.short
-- mapText.defaultPlaceholder.commenter.short
-- mapText.defaultPlaceholder.syoken.short
-- mapText.defaultPlaceholder.user.short
-- mapText.defaultPlaceholder.userId.short
-- mapText.defaultPlaceholder.price.short
-- mapText.defaultPlaceholder.giftCount.short
-- uiSettings.gameRanking.sortOrder.options.new
-- uiSettings.gameRanking.sortOrder.options.high
-- uiSettings.gameRanking.sortOrder.options.low
-- uiSettings.counterSelector.default.options.syoken
-- uiSettings.counterSelector.default.options.commenter
-- uiSettings.counterSelector.default.options.lc
-- uiSettings.counterSelector.default.options.totalComments
-- uiSettings.counterSelector.default.options.upVote
-- uiSettings.counterSelector.default.options.viewer
-- uiSettings.counterSelector.default.options.totalPrice
-- uiSettings.counterSelector.default.options.follower
-- uiSettings.counterSelector.default.options.reaction
-- uiSettings.userComment.nameMode.options.userName
-- uiSettings.userComment.nameMode.options.anonymous
-- mapText.enterMotion.none.label
-- mapText.enterMotion.slideUp.label
-- mapText.enterMotion.slideDown.label
-- mapText.enterMotion.slideLeft.label
-- mapText.enterMotion.slideRight.label
-- mapText.enterMotion.flipInY.label
-- mapText.enterMotion.flipX.label
-- mapText.enterMotion.rotateIn.label
-- mapText.enterMotion.zoomIn.label
-- mapText.enterMotion.zoomInUp.label
-- mapText.enterMotion.zoomInDown.label
-- mapText.enterMotion.backInUp.label
-- mapText.enterMotion.backInDown.label
-- mapText.enterMotion.bounce.label
-- mapText.enterMotion.fade.label
-- uiSettings.commentBubble.preview.sample1
-- uiSettings.commentBubble.preview.sample2
-- uiSettings.characterStage.slots.axisX.label
-- uiSettings.characterStage.slots.axisY.label
-- uiSettings.characterStage.slots.axisX.description
-- uiSettings.characterStage.slots.axisY.description
-- uiSettings.characterStage.slots.anchors.topLeft
-- uiSettings.characterStage.slots.anchors.top
-- uiSettings.characterStage.slots.anchors.topRight
-- uiSettings.characterStage.slots.anchors.left
-- uiSettings.characterStage.slots.anchors.center
-- uiSettings.characterStage.slots.anchors.right
-- uiSettings.characterStage.slots.anchors.bottomLeft
-- uiSettings.characterStage.slots.anchors.bottom
-- uiSettings.characterStage.slots.anchors.bottomRight
-- mapText.uiKind.characterStage.label
-- mapText.uiKind.commentBubble.label
-- mapText.uiKind.gameRanking.label
-- mapText.uiKind.cookieCounter.label
-- mapText.uiKind.kujibikiPanel.label
-- mapText.uiKind.userComment.label
-- mapText.uiKind.userBoard.label
-- uiSettings.fontFamily.categories.all
-- uiSettings.fontFamily.categories.gothic
-- uiSettings.fontFamily.categories.mincho
-- uiSettings.fontFamily.categories.rounded
-- uiSettings.fontFamily.categories.handwriting
-- uiSettings.fontFamily.categories.display
-- categories.jsonMerge.description
-- categories.comments.description
-- categories.timers.description
-- categories.services.description
-- categories.reactions.description
-- categories.pads.description
-- categories.mikuji.description
-- categories.scenarios.description
-- categories.placeholders.description
-- categories.orphans.description
-- categories.cooldown.description
-- categories.appInfo.description
-- navigation.groups.events
-- navigation.groups.assets
-- navigation.groups.ui
-- navigation.groups.check
-- navigation.groups.other
-- shell.generator.background.checker
-- shell.generator.background.dark
-- shell.generator.background.light
-- editorPreview.testComment.pickMode.even
-- editorPreview.testComment.pickMode.regular
-- editorPreview.testComment.themes.chat
-- editorPreview.testComment.themes.cooking
-- editorPreview.testComment.themes.game
-- editorPreview.testComment.themes.music
-- editorPreview.testComment.themes.craft
-- editorUi.colorPicker.tabs.cute
-- editorUi.colorPicker.tabs.cool
-- editorUi.colorPicker.tabs.cyber
-- editorUi.colorPicker.tabs.retro
-- editorUi.colorPicker.tabs.dark
-- editorUi.colorPicker.tabs.cozy
-- editorUi.colorPicker.fields.name
-- editorUi.colorPicker.fields.text
-- editorUi.colorPicker.fields.background
-- editorUi.colorPicker.fields.accent
-- keyEditor.usage.events.comments
-- keyEditor.usage.events.timers
-- keyEditor.usage.events.services
-- keyEditor.usage.events.reactions
-- keyEditor.usage.events.pads
-- keyEditor.warning.notes.mikuji
-- keyEditor.warning.notes.scenarios
-- keyEditor.warning.notes.placeholders
-- keyEditor.warning.notes.characters
-- triggerAccess.conditions.basic.label
-- triggerAccess.conditions.member.label
-- triggerAccess.conditions.moderator.label
-- triggerAccess.conditions.owner.label
-- triggerAccess.conditions.anonymous.label
-- mapText.countUnit.lc.label
-- mapText.countUnit.tc.label
-- mapText.countComparison.lowerBound.label
-- mapText.countComparison.upperBound.label
-- mapText.countComparison.equal.label
-- mapText.countComparison.loop.label
-- triggerGift.kinds.paid.label
-- triggerGift.kinds.free.label
-- triggerGift.kinds.member.label
-- mapText.syokenCondition.syoken.label
-- mapText.syokenCondition.again.label
-- mapText.syokenCondition.firstVisit.label
-- serviceTrigger.conditions.upVote
-- serviceTrigger.conditions.viewer
-- serviceTrigger.conditions.follower
-- mapText.serviceCondition.changed.label
-- mapText.serviceCondition.increased.label
-- mapText.serviceCondition.decreased.label
-- mapText.serviceCondition.greaterThanPeak.label
-- mapText.serviceCondition.lowerBound.label
-- mapText.serviceCondition.upperBound.label
-- mapText.serviceCondition.equal.label
-- mapText.serviceCondition.loop.label
-- mapText.serviceCondition.changed.description
-- mapText.serviceCondition.increased.description
-- mapText.serviceCondition.decreased.description
-- mapText.serviceCondition.greaterThanPeak.description
-- mapText.serviceCondition.lowerBound.description
-- mapText.serviceCondition.upperBound.description
-- mapText.serviceCondition.equal.description
-- mapText.serviceCondition.loop.description
-- mapText.reactionCondition.milestone.label
-- mapText.reactionCondition.burstSustain.label
-- mapText.reactionCondition.equal.label
-- mapText.reactionCondition.burstReach.label
-- mapText.reactionCondition.burstDrop.label
-- mapText.reactionCondition.milestone.description
-- mapText.reactionCondition.burstSustain.description
-- mapText.reactionCondition.equal.description
-- mapText.reactionCondition.burstReach.description
-- mapText.reactionCondition.burstDrop.description
-- mapText.uiKind.characterStage.description
-- mapText.uiKind.commentBubble.description
-- mapText.uiKind.gameRanking.description
-- mapText.uiKind.cookieCounter.description
-- mapText.uiKind.kujibikiPanel.description
-- mapText.uiKind.userComment.description
-- mapText.uiKind.userBoard.description
-- scenarioStep.wordParty.none
-- scenarioStep.wordParty.fixed
-- scenarioStep.wordParty.viewer
-- scenarioStep.wordParty.upVote
-- mapText.sound.cute
-- mapText.sound.bubble
-- mapText.sound.twinkle
-- mapText.sound.bounce
-- mapText.sound.jingle
-- mapText.sound.collect
-- mapText.sound.cash
-- mapText.sound.notification
-- mapText.sound.news
-- mapText.sound.decision
-- mapText.sound.transition
-- mapText.sound.congrats
-- mapText.sound.fanfare
-- mapText.sound.carnival
-- mapText.sound.baseball
-- mapText.sound.warn
-- mapText.sound.cancel
-- mapText.sound.negative
-- mapText.sound.fail
-- mapText.sound.explosion
-- uiSettings.slots.gameRanking.gameKey.title
-- uiSettings.slots.gameRanking.listName.title
-- uiSettings.slots.gameRanking.symbol.title
-- uiSettings.slots.gameRanking.scoreText.title
-- uiSettings.slots.gameRanking.score.title
-- uiSettings.slots.kujibikiPanel.result.title
-- uiSettings.slots.kujibikiPanel.detail.title
-- uiSettings.slots.kujibikiPanel.subResult.title
-- uiSettings.slots.kujibikiPanel.subDetail.title
-- uiSettings.slots.gameRanking.gameKey.description
-- uiSettings.slots.gameRanking.listName.description
-- uiSettings.slots.gameRanking.symbol.description
-- uiSettings.slots.gameRanking.scoreText.description
-- uiSettings.slots.gameRanking.score.description
-- uiSettings.slots.kujibikiPanel.result.description
-- uiSettings.slots.kujibikiPanel.detail.description
-- uiSettings.slots.kujibikiPanel.subResult.description
-- uiSettings.slots.kujibikiPanel.subDetail.description
-- mapText.gameOutputs.GouseiSuika.gouseisuika_points
-- mapText.gameParams.UserTagRegister.mode.options.fixed
-- mapText.gameParams.UserTagRegister.mode.options.regex
-- mapText.gameParams.GouseiSuika.mode.label
-- mapText.gameParams.GouseiSuika.life.label
-- mapText.gameParams.CommentBot.theme.label
-- mapText.gameParams.CommentBot.name.label
-- mapText.gameParams.CommentBot.comments.label
-- mapText.gameParams.CommentBot.users.label
-- mapText.gameParams.UserTagRegister.key.label
-- mapText.gameParams.UserTagRegister.mode.label
-- mapText.gameParams.UserTagRegister.value.label
-- mapText.gameParams.UserTagRegister.pattern.label
-- mapText.gameParams.GouseiSuika.mode.description
-- mapText.gameParams.GouseiSuika.life.description
-- mapText.gameParams.CommentBot.theme.description
-- mapText.gameParams.CommentBot.name.description
-- mapText.gameParams.CommentBot.comments.description
-- mapText.gameParams.CommentBot.users.description
-- mapText.gameParams.UserTagRegister.key.description
-- mapText.gameParams.UserTagRegister.mode.description
-- mapText.gameParams.UserTagRegister.value.description
-- mapText.gameParams.UserTagRegister.pattern.description
-- mapText.omikujiControlCommand.return.label
-- mapText.omikujiControlCommand.continue.label
-- mapText.omikujiItemKind.scenario.label
-- mapText.omikujiItemKind.control.label
-- mapText.omikujiControlCommand.return.description
-- mapText.omikujiControlCommand.continue.description
-- mapText.omikujiItemKind.scenario.description
-- mapText.omikujiItemKind.control.description
-- mapText.displayMode.comment.label
-- mapText.displayMode.voice.label
-- mapText.displayMode.none.label
-- mapText.displayMode.comment.description
-- mapText.displayMode.voice.description
-- mapText.displayMode.none.description
-- characterService.cards.colorNames.name
-- characterService.cards.colorNames.text
-- characterService.cards.colorNames.background
-- characterService.cards.colorNames.accent
-- mapText.loopMotion.none.label
-- mapText.loopMotion.bounce.label
-- mapText.loopMotion.shake.label
-- mapText.loopMotion.swing.label
-- mapText.loopMotion.wobble.label
-- mapText.loopMotion.rotate.label
-- mapText.loopMotion.rotateR.label
-- mapText.loopMotion.rubberBand.label
-- mapText.loopMotion.jello.label
-- mapText.loopMotion.tilt.label
-- mapText.loopMotion.headShake.label
-- mapText.loopMotion.pulse.label
-- mapText.loopMotion.flash.label
-- mapText.loopMotion.tada.label
-- mapText.loopMotion.combo.label
-- mapText.loopMotion.joyful.label
-- mapText.loopMotion.gentle.label
-- mapText.characterEmotion.default.label
-- mapText.characterEmotion.happy.label
-- mapText.characterEmotion.surprised.label
-- mapText.characterEmotion.sad.label
-- mapText.characterEmotion.angry.label
-- mapText.characterEmotion.thinking.label
-- appInfoEditor.settings.generator.commentType.options.OneComme
-- mapText.uiLayout.commentBubble.label
-- mapText.uiLayout.gameRanking.label
-- mapText.uiLayout.cookieCounter.label
-- mapText.uiLayout.kujibikiPanel.label
-- mapText.uiLayout.userComment.label
-- mapText.uiLayout.userBoard.label
-- mapText.uiLayout.commentBubble.description
-- mapText.uiLayout.gameRanking.description
-- mapText.uiLayout.cookieCounter.description
-- mapText.uiLayout.kujibikiPanel.description
-- mapText.uiLayout.userComment.description
-- mapText.uiLayout.userBoard.description
-- appInfoEditor.features.ui.title
-- appInfoEditor.features.layout.title
-- appInfoEditor.features.gameScript.title
-- appInfoEditor.features.ui.description
-- appInfoEditor.features.layout.description
-- appInfoEditor.features.gameScript.description
+- categories.jsonMerge.label [本体]
+- categories.comments.label [本体]
+- categories.timers.label [本体]
+- categories.services.label [本体]
+- categories.reactions.label [本体]
+- categories.pads.label [本体]
+- categories.scenarios.label [本体]
+- categories.placeholders.label [本体]
+- categories.orphans.label [本体]
+- categories.cooldown.label [本体]
+- categories.appInfo.label [本体]
+- presets.comments.omikuji.label [本体]
+- presets.comments.fortune.label [本体]
+- presets.comments.dice.label [本体]
+- presets.comments.greeting.label [本体]
+- presets.comments.excludeUser.label [本体]
+- presets.timers.hourlyChime.label [本体]
+- presets.timers.reminder.label [本体]
+- presets.timers.viewerWordParty.label [本体]
+- presets.services.upVotePeak.label [本体]
+- presets.services.viewerEvery10.label [本体]
+- presets.services.followerUp.label [本体]
+- presets.reactions.maxLevel.label [本体]
+- presets.reactions.heartBurst.label [本体]
+- presets.mikuji.omikuji5.label [本体]
+- presets.mikuji.fortune.label [本体]
+- presets.mikuji.coinToss.label [本体]
+- presets.scenarios.thanks.label [本体]
+- presets.scenarios.cheer.label [本体]
+- presets.placeholders.luckyColor.label [本体]
+- presets.placeholders.luckyItem.label [本体]
+- presets.placeholders.cheerWord.label [本体]
+- presets.characters.basic.label [本体]
+- presets.characters.cool.label [本体]
+- presets.characters.dark.label [本体]
+- presets.comments.omikuji.description [本体]
+- presets.comments.fortune.description [本体]
+- presets.comments.dice.description [本体]
+- presets.comments.greeting.description [本体]
+- presets.comments.excludeUser.description [本体]
+- presets.timers.hourlyChime.description [本体]
+- presets.timers.reminder.description [本体]
+- presets.timers.viewerWordParty.description [本体]
+- presets.services.upVotePeak.description [本体]
+- presets.services.viewerEvery10.description [本体]
+- presets.services.followerUp.description [本体]
+- presets.reactions.maxLevel.description [本体]
+- presets.reactions.heartBurst.description [本体]
+- presets.mikuji.omikuji5.description [本体]
+- presets.mikuji.fortune.description [本体]
+- presets.mikuji.coinToss.description [本体]
+- presets.scenarios.thanks.description [本体]
+- presets.scenarios.cheer.description [本体]
+- presets.placeholders.luckyColor.description [本体]
+- presets.placeholders.luckyItem.description [本体]
+- presets.placeholders.cheerWord.description [本体]
+- presets.characters.basic.description [本体]
+- presets.characters.cool.description [本体]
+- presets.characters.dark.description [本体]
+- mapText.defaultPlaceholder.viewer.label [本体]
+- mapText.defaultPlaceholder.upVote.label [本体]
+- mapText.defaultPlaceholder.follower.label [本体]
+- mapText.defaultPlaceholder.lc.label [本体]
+- mapText.defaultPlaceholder.tc.label [本体]
+- mapText.defaultPlaceholder.commenter.label [本体]
+- mapText.defaultPlaceholder.syoken.label [本体]
+- mapText.defaultPlaceholder.user.label [本体]
+- mapText.defaultPlaceholder.userId.label [本体]
+- mapText.defaultPlaceholder.price.label [本体]
+- mapText.defaultPlaceholder.giftCount.label [本体]
+- mapText.defaultPlaceholder.viewer.short [本体]
+- mapText.defaultPlaceholder.upVote.short [本体]
+- mapText.defaultPlaceholder.follower.short [本体]
+- mapText.defaultPlaceholder.lc.short [本体]
+- mapText.defaultPlaceholder.tc.short [本体]
+- mapText.defaultPlaceholder.commenter.short [本体]
+- mapText.defaultPlaceholder.syoken.short [本体]
+- mapText.defaultPlaceholder.user.short [本体]
+- mapText.defaultPlaceholder.userId.short [本体]
+- mapText.defaultPlaceholder.price.short [本体]
+- mapText.defaultPlaceholder.giftCount.short [本体]
+- uiSettings.gameRanking.sortOrder.options.new [本体 + Product]
+- uiSettings.gameRanking.sortOrder.options.high [本体 + Product]
+- uiSettings.gameRanking.sortOrder.options.low [本体 + Product]
+- uiSettings.counterSelector.default.options.syoken [本体 + Product]
+- uiSettings.counterSelector.default.options.commenter [本体 + Product]
+- uiSettings.counterSelector.default.options.lc [本体 + Product]
+- uiSettings.counterSelector.default.options.totalComments [本体 + Product]
+- uiSettings.counterSelector.default.options.upVote [本体 + Product]
+- uiSettings.counterSelector.default.options.viewer [本体 + Product]
+- uiSettings.counterSelector.default.options.totalPrice [本体 + Product]
+- uiSettings.counterSelector.default.options.follower [本体 + Product]
+- uiSettings.counterSelector.default.options.reaction [本体 + Product]
+- uiSettings.userComment.nameMode.options.userName [本体]
+- uiSettings.userComment.nameMode.options.anonymous [本体]
+- mapText.enterMotion.none.label [本体]
+- mapText.enterMotion.slideUp.label [本体]
+- mapText.enterMotion.slideDown.label [本体]
+- mapText.enterMotion.slideLeft.label [本体]
+- mapText.enterMotion.slideRight.label [本体]
+- mapText.enterMotion.flipInY.label [本体]
+- mapText.enterMotion.flipX.label [本体]
+- mapText.enterMotion.rotateIn.label [本体]
+- mapText.enterMotion.zoomIn.label [本体]
+- mapText.enterMotion.zoomInUp.label [本体]
+- mapText.enterMotion.zoomInDown.label [本体]
+- mapText.enterMotion.backInUp.label [本体]
+- mapText.enterMotion.backInDown.label [本体]
+- mapText.enterMotion.bounce.label [本体]
+- mapText.enterMotion.fade.label [本体]
+- uiSettings.commentBubble.preview.sample1 [本体 + Product]
+- uiSettings.commentBubble.preview.sample2 [本体 + Product]
+- uiSettings.characterStage.slots.axisX.label [本体 + Product]
+- uiSettings.characterStage.slots.axisY.label [本体 + Product]
+- uiSettings.characterStage.slots.axisX.description [本体 + Product]
+- uiSettings.characterStage.slots.axisY.description [本体 + Product]
+- uiSettings.characterStage.slots.anchors.topLeft [本体 + Product]
+- uiSettings.characterStage.slots.anchors.top [本体 + Product]
+- uiSettings.characterStage.slots.anchors.topRight [本体 + Product]
+- uiSettings.characterStage.slots.anchors.left [本体 + Product]
+- uiSettings.characterStage.slots.anchors.center [本体 + Product]
+- uiSettings.characterStage.slots.anchors.right [本体 + Product]
+- uiSettings.characterStage.slots.anchors.bottomLeft [本体 + Product]
+- uiSettings.characterStage.slots.anchors.bottom [本体 + Product]
+- uiSettings.characterStage.slots.anchors.bottomRight [本体 + Product]
+- mapText.uiKind.characterStage.label [本体 + Product]
+- mapText.uiKind.commentBubble.label [本体 + Product]
+- mapText.uiKind.gameRanking.label [本体 + Product]
+- mapText.uiKind.cookieCounter.label [本体]
+- mapText.uiKind.kujibikiPanel.label [本体 + Product]
+- mapText.uiKind.userComment.label [本体]
+- mapText.uiKind.userBoard.label [本体 + Product]
+- mapText.uiKind.deadAir.label [Product]
+- mapText.uiKind.flightSeat.label [Product]
+- mapText.uiKind.lifeHourglass.label [Product]
+- mapText.uiKind.liverBingo.label [Product]
+- mapText.uiKind.labelMaker.label [Product]
+- mapText.uiKind.snipeTimer.label [Product]
+- mapText.uiKind.flashBanner.label [Product]
+- mapText.uiKind.amidakujiUi.label [Product]
+- mapText.uiKind.liveClock.label [Product]
+- mapText.uiKind.toastWidgets.label [Product]
+- uiSettings.fontFamily.categories.all [本体 + Product]
+- uiSettings.fontFamily.categories.gothic [本体 + Product]
+- uiSettings.fontFamily.categories.mincho [本体 + Product]
+- uiSettings.fontFamily.categories.rounded [本体 + Product]
+- uiSettings.fontFamily.categories.handwriting [本体 + Product]
+- uiSettings.fontFamily.categories.display [本体 + Product]
+- categories.jsonMerge.description [本体]
+- categories.comments.description [本体]
+- categories.timers.description [本体]
+- categories.services.description [本体]
+- categories.reactions.description [本体]
+- categories.pads.description [本体]
+- categories.mikuji.description [本体]
+- categories.scenarios.description [本体]
+- categories.placeholders.description [本体]
+- categories.orphans.description [本体]
+- categories.cooldown.description [本体]
+- categories.appInfo.description [本体]
+- navigation.groups.events [本体]
+- navigation.groups.assets [本体]
+- navigation.groups.ui [本体]
+- navigation.groups.check [本体]
+- navigation.groups.other [本体]
+- shell.generator.background.checker [本体]
+- shell.generator.background.dark [本体]
+- shell.generator.background.light [本体]
+- editorPreview.testComment.pickMode.even [本体]
+- editorPreview.testComment.pickMode.regular [本体]
+- editorPreview.testComment.themes.chat [本体]
+- editorPreview.testComment.themes.cooking [本体]
+- editorPreview.testComment.themes.game [本体]
+- editorPreview.testComment.themes.music [本体]
+- editorPreview.testComment.themes.craft [本体]
+- editorUi.colorPicker.tabs.cute [本体]
+- editorUi.colorPicker.tabs.cool [本体]
+- editorUi.colorPicker.tabs.cyber [本体]
+- editorUi.colorPicker.tabs.retro [本体]
+- editorUi.colorPicker.tabs.dark [本体]
+- editorUi.colorPicker.tabs.cozy [本体]
+- editorUi.colorPicker.fields.name [本体]
+- editorUi.colorPicker.fields.text [本体]
+- editorUi.colorPicker.fields.background [本体]
+- editorUi.colorPicker.fields.accent [本体]
+- keyEditor.usage.events.comments [本体]
+- keyEditor.usage.events.timers [本体]
+- keyEditor.usage.events.services [本体]
+- keyEditor.usage.events.reactions [本体]
+- keyEditor.usage.events.pads [本体]
+- keyEditor.warning.notes.mikuji [本体]
+- keyEditor.warning.notes.scenarios [本体]
+- keyEditor.warning.notes.placeholders [本体]
+- keyEditor.warning.notes.characters [本体]
+- triggerAccess.conditions.basic.label [本体]
+- triggerAccess.conditions.member.label [本体]
+- triggerAccess.conditions.moderator.label [本体]
+- triggerAccess.conditions.owner.label [本体]
+- triggerAccess.conditions.anonymous.label [本体]
+- mapText.countUnit.lc.label [本体]
+- mapText.countUnit.tc.label [本体]
+- mapText.countComparison.lowerBound.label [本体]
+- mapText.countComparison.upperBound.label [本体]
+- mapText.countComparison.equal.label [本体]
+- mapText.countComparison.loop.label [本体]
+- triggerGift.kinds.paid.label [本体]
+- triggerGift.kinds.free.label [本体]
+- triggerGift.kinds.member.label [本体]
+- mapText.syokenCondition.syoken.label [本体]
+- mapText.syokenCondition.again.label [本体]
+- mapText.syokenCondition.firstVisit.label [本体]
+- serviceTrigger.conditions.upVote [本体]
+- serviceTrigger.conditions.viewer [本体]
+- serviceTrigger.conditions.follower [本体]
+- mapText.serviceCondition.changed.label [本体]
+- mapText.serviceCondition.increased.label [本体]
+- mapText.serviceCondition.decreased.label [本体]
+- mapText.serviceCondition.greaterThanPeak.label [本体]
+- mapText.serviceCondition.lowerBound.label [本体]
+- mapText.serviceCondition.upperBound.label [本体]
+- mapText.serviceCondition.equal.label [本体]
+- mapText.serviceCondition.loop.label [本体]
+- mapText.serviceCondition.changed.description [本体]
+- mapText.serviceCondition.increased.description [本体]
+- mapText.serviceCondition.decreased.description [本体]
+- mapText.serviceCondition.greaterThanPeak.description [本体]
+- mapText.serviceCondition.lowerBound.description [本体]
+- mapText.serviceCondition.upperBound.description [本体]
+- mapText.serviceCondition.equal.description [本体]
+- mapText.serviceCondition.loop.description [本体]
+- mapText.reactionCondition.milestone.label [本体]
+- mapText.reactionCondition.burstSustain.label [本体]
+- mapText.reactionCondition.equal.label [本体]
+- mapText.reactionCondition.burstReach.label [本体]
+- mapText.reactionCondition.burstDrop.label [本体]
+- mapText.reactionCondition.milestone.description [本体]
+- mapText.reactionCondition.burstSustain.description [本体]
+- mapText.reactionCondition.equal.description [本体]
+- mapText.reactionCondition.burstReach.description [本体]
+- mapText.reactionCondition.burstDrop.description [本体]
+- mapText.uiKind.characterStage.description [本体 + Product]
+- mapText.uiKind.commentBubble.description [本体 + Product]
+- mapText.uiKind.gameRanking.description [本体 + Product]
+- mapText.uiKind.cookieCounter.description [本体]
+- mapText.uiKind.kujibikiPanel.description [本体 + Product]
+- mapText.uiKind.userComment.description [本体]
+- mapText.uiKind.userBoard.description [本体 + Product]
+- mapText.uiKind.deadAir.description [Product]
+- mapText.uiKind.flightSeat.description [Product]
+- mapText.uiKind.lifeHourglass.description [Product]
+- mapText.uiKind.liverBingo.description [Product]
+- mapText.uiKind.labelMaker.description [Product]
+- mapText.uiKind.snipeTimer.description [Product]
+- mapText.uiKind.flashBanner.description [Product]
+- mapText.uiKind.amidakujiUi.description [Product]
+- mapText.uiKind.liveClock.description [Product]
+- mapText.uiKind.toastWidgets.description [Product]
+- scenarioStep.wordParty.none [本体]
+- scenarioStep.wordParty.fixed [本体]
+- scenarioStep.wordParty.viewer [本体]
+- scenarioStep.wordParty.upVote [本体]
+- mapText.sound.cute [本体 + Product]
+- mapText.sound.bubble [本体 + Product]
+- mapText.sound.twinkle [本体 + Product]
+- mapText.sound.bounce [本体 + Product]
+- mapText.sound.jingle [本体 + Product]
+- mapText.sound.collect [本体 + Product]
+- mapText.sound.cash [本体 + Product]
+- mapText.sound.notification [本体 + Product]
+- mapText.sound.news [本体 + Product]
+- mapText.sound.decision [本体 + Product]
+- mapText.sound.transition [本体 + Product]
+- mapText.sound.congrats [本体 + Product]
+- mapText.sound.fanfare [本体 + Product]
+- mapText.sound.carnival [本体 + Product]
+- mapText.sound.baseball [本体 + Product]
+- mapText.sound.warn [本体 + Product]
+- mapText.sound.cancel [本体 + Product]
+- mapText.sound.negative [本体 + Product]
+- mapText.sound.fail [本体 + Product]
+- mapText.sound.explosion [本体 + Product]
+- uiSettings.slots.gameRanking.gameKey.title [本体 + Product]
+- uiSettings.slots.gameRanking.listName.title [本体 + Product]
+- uiSettings.slots.gameRanking.symbol.title [本体 + Product]
+- uiSettings.slots.gameRanking.scoreText.title [本体 + Product]
+- uiSettings.slots.gameRanking.score.title [本体 + Product]
+- uiSettings.slots.kujibikiPanel.result.title [本体 + Product]
+- uiSettings.slots.kujibikiPanel.detail.title [本体 + Product]
+- uiSettings.slots.kujibikiPanel.subResult.title [本体 + Product]
+- uiSettings.slots.kujibikiPanel.subDetail.title [本体 + Product]
+- uiSettings.slots.liveClock.message.title [Product]
+- uiSettings.slots.flashBanner.defaultMessage.title [Product]
+- uiSettings.slots.snipeTimer.targetAt.title [Product]
+- uiSettings.slots.characterStage.xMin.title [Product]
+- uiSettings.slots.characterStage.xMax.title [Product]
+- uiSettings.slots.characterStage.yMin.title [Product]
+- uiSettings.slots.characterStage.yMax.title [Product]
+- uiSettings.slots.gameRanking.gameKey.description [本体 + Product]
+- uiSettings.slots.gameRanking.listName.description [本体 + Product]
+- uiSettings.slots.gameRanking.symbol.description [本体 + Product]
+- uiSettings.slots.gameRanking.scoreText.description [本体 + Product]
+- uiSettings.slots.gameRanking.score.description [本体 + Product]
+- uiSettings.slots.kujibikiPanel.result.description [本体 + Product]
+- uiSettings.slots.kujibikiPanel.detail.description [本体 + Product]
+- uiSettings.slots.kujibikiPanel.subResult.description [本体 + Product]
+- uiSettings.slots.kujibikiPanel.subDetail.description [本体 + Product]
+- uiSettings.slots.liveClock.message.description [Product]
+- uiSettings.slots.flashBanner.defaultMessage.description [Product]
+- uiSettings.slots.snipeTimer.targetAt.description [Product]
+- uiSettings.slots.characterStage.seconds.description [Product]
+- uiSettings.slots.characterStage.xMin.description [Product]
+- uiSettings.slots.characterStage.xMax.description [Product]
+- uiSettings.slots.characterStage.yMin.description [Product]
+- uiSettings.slots.characterStage.yMax.description [Product]
+- uiSettings.slots.characterStage.scale.description [Product]
+- uiSettings.slots.characterStage.motion.description [Product]
+- uiSettings.slots.characterStage.clearPrevious.description [Product]
+- uiSettings.slots.characterStage.motionDuration.description [Product]
+- uiSettings.slots.characterStage.anchor.description [Product]
+- mapText.gameOutputs.GouseiSuika.gouseisuika_points [本体 + Product]
+- mapText.gameOutputs.BomberSpin.bomberspin_payout [Product]
+- mapText.gameOutputs.DwarfBomb.dwarfbomb_payout [Product]
+- mapText.gameOutputs.DwarfBomb.dwarfbomb_day [Product]
+- mapText.gameOutputs.MultiplyBonanza.multiplybonanza_payout [Product]
+- mapText.gameOutputs.HugEmAll.hugemall_payout [Product]
+- mapText.gameOutputs.GoogolClover.googolclover_score [Product]
+- mapText.gameParams.UserTagRegister.mode.options.fixed [本体]
+- mapText.gameParams.UserTagRegister.mode.options.regex [本体]
+- mapText.gameParams.GouseiSuika.mode.label [本体 + Product]
+- mapText.gameParams.GouseiSuika.life.label [本体 + Product]
+- mapText.gameParams.CommentBot.theme.label [本体 + Product]
+- mapText.gameParams.CommentBot.name.label [本体 + Product]
+- mapText.gameParams.CommentBot.comments.label [本体 + Product]
+- mapText.gameParams.CommentBot.users.label [本体 + Product]
+- mapText.gameParams.UserTagRegister.key.label [本体]
+- mapText.gameParams.UserTagRegister.mode.label [本体]
+- mapText.gameParams.UserTagRegister.value.label [本体]
+- mapText.gameParams.UserTagRegister.pattern.label [本体]
+- mapText.gameParams.BomberSpin.symbol.label [Product]
+- mapText.gameParams.BomberSpin.spin.label [Product]
+- mapText.gameParams.DwarfBomb.mode.label [Product]
+- mapText.gameParams.MultiplyBonanza.mode.label [Product]
+- mapText.gameParams.HugEmAll.mode.label [Product]
+- mapText.gameParams.FortuneRanking.projectName.label [Product]
+- mapText.gameParams.FortuneRanking.fruits.label [Product]
+- mapText.gameParams.SnipeTimer.min.label [Product]
+- mapText.gameParams.SnipeTimer.max.label [Product]
+- mapText.gameParams.SnipeTimer.adjust.label [Product]
+- mapText.gameParams.GouseiSuika.mode.description [本体 + Product]
+- mapText.gameParams.GouseiSuika.life.description [本体 + Product]
+- mapText.gameParams.CommentBot.theme.description [本体 + Product]
+- mapText.gameParams.CommentBot.name.description [本体 + Product]
+- mapText.gameParams.CommentBot.comments.description [本体 + Product]
+- mapText.gameParams.CommentBot.users.description [本体 + Product]
+- mapText.gameParams.UserTagRegister.key.description [本体]
+- mapText.gameParams.UserTagRegister.mode.description [本体]
+- mapText.gameParams.UserTagRegister.value.description [本体]
+- mapText.gameParams.UserTagRegister.pattern.description [本体]
+- mapText.gameParams.BomberSpin.symbol.description [Product]
+- mapText.gameParams.BomberSpin.spin.description [Product]
+- mapText.gameParams.DwarfBomb.mode.description [Product]
+- mapText.gameParams.MultiplyBonanza.mode.description [Product]
+- mapText.gameParams.HugEmAll.mode.description [Product]
+- mapText.gameParams.FortuneRanking.projectName.description [Product]
+- mapText.gameParams.FortuneRanking.fruits.description [Product]
+- mapText.gameParams.SnipeTimer.min.description [Product]
+- mapText.gameParams.SnipeTimer.max.description [Product]
+- mapText.gameParams.SnipeTimer.adjust.description [Product]
+- mapText.omikujiControlCommand.return.label [本体 + Product]
+- mapText.omikujiControlCommand.continue.label [本体 + Product]
+- mapText.omikujiItemKind.scenario.label [本体 + Product]
+- mapText.omikujiItemKind.control.label [本体 + Product]
+- mapText.omikujiControlCommand.return.description [本体 + Product]
+- mapText.omikujiControlCommand.continue.description [本体 + Product]
+- mapText.omikujiItemKind.scenario.description [本体 + Product]
+- mapText.omikujiItemKind.control.description [本体 + Product]
+- mapText.displayMode.comment.label [本体]
+- mapText.displayMode.voice.label [本体]
+- mapText.displayMode.none.label [本体]
+- mapText.displayMode.comment.description [本体]
+- mapText.displayMode.voice.description [本体]
+- mapText.displayMode.none.description [本体]
+- characterService.cards.colorNames.name [本体]
+- characterService.cards.colorNames.text [本体]
+- characterService.cards.colorNames.background [本体]
+- characterService.cards.colorNames.accent [本体]
+- mapText.loopMotion.none.label [本体]
+- mapText.loopMotion.bounce.label [本体]
+- mapText.loopMotion.shake.label [本体]
+- mapText.loopMotion.swing.label [本体]
+- mapText.loopMotion.wobble.label [本体]
+- mapText.loopMotion.rotate.label [本体]
+- mapText.loopMotion.rotateR.label [本体]
+- mapText.loopMotion.rubberBand.label [本体]
+- mapText.loopMotion.jello.label [本体]
+- mapText.loopMotion.tilt.label [本体]
+- mapText.loopMotion.headShake.label [本体]
+- mapText.loopMotion.pulse.label [本体]
+- mapText.loopMotion.flash.label [本体]
+- mapText.loopMotion.tada.label [本体]
+- mapText.loopMotion.combo.label [本体]
+- mapText.loopMotion.joyful.label [本体]
+- mapText.loopMotion.gentle.label [本体]
+- mapText.characterEmotion.default.label [本体]
+- mapText.characterEmotion.happy.label [本体]
+- mapText.characterEmotion.surprised.label [本体]
+- mapText.characterEmotion.sad.label [本体]
+- mapText.characterEmotion.angry.label [本体]
+- mapText.characterEmotion.thinking.label [本体]
+- appInfoEditor.settings.generator.commentType.options.OneComme [本体]
+- mapText.uiLayout.commentBubble.label [本体 + Product]
+- mapText.uiLayout.gameRanking.label [本体 + Product]
+- mapText.uiLayout.cookieCounter.label [本体]
+- mapText.uiLayout.kujibikiPanel.label [本体 + Product]
+- mapText.uiLayout.userComment.label [本体]
+- mapText.uiLayout.userBoard.label [本体]
+- mapText.uiLayout.sesupinTest.label [Product]
+- mapText.uiLayout.greedyChocolate.label [Product]
+- mapText.uiLayout.lifeHourglass.label [Product]
+- mapText.uiLayout.liverBingo.label [Product]
+- mapText.uiLayout.cookieCounterPetit.label [Product]
+- mapText.uiLayout.commentBubble.description [本体 + Product]
+- mapText.uiLayout.gameRanking.description [本体 + Product]
+- mapText.uiLayout.cookieCounter.description [本体]
+- mapText.uiLayout.kujibikiPanel.description [本体 + Product]
+- mapText.uiLayout.userComment.description [本体]
+- mapText.uiLayout.userBoard.description [本体]
+- mapText.uiLayout.sesupinTest.description [Product]
+- mapText.uiLayout.greedyChocolate.description [Product]
+- mapText.uiLayout.lifeHourglass.description [Product]
+- mapText.uiLayout.liverBingo.description [Product]
+- mapText.uiLayout.cookieCounterPetit.description [Product]
+- appInfoEditor.features.ui.title [本体]
+- appInfoEditor.features.layout.title [本体]
+- appInfoEditor.features.gameScript.title [本体]
+- appInfoEditor.features.ui.description [本体]
+- appInfoEditor.features.layout.description [本体]
+- appInfoEditor.features.gameScript.description [本体]
+- uiSettings.labelMaker.target.options.user [Product]
+- uiSettings.labelMaker.target.options.draw [Product]
+- uiSettings.flightSeat.statKey.userName [Product]
+- uiSettings.flightSeat.statKey.tc [Product]
+- uiSettings.flightSeat.statKey.giftPrice [Product]
+- uiSettings.liverBingo.item.source.counter.syoken [Product]
+- uiSettings.liverBingo.item.source.counter.commenter [Product]
+- uiSettings.liverBingo.item.source.counter.totalComments [Product]
+- uiSettings.liverBingo.item.source.counter.totalPrice [Product]
+- uiSettings.liverBingo.item.source.counter.reaction [Product]
+- uiSettings.liverBingo.item.source.counter.follower [Product]
+- uiSettings.liverBingo.item.source.counter.upVote [Product]
+- uiSettings.liverBingo.item.source.counter.viewer [Product]
+- uiSettings.liverBingo.item.source.note.totalPrice [Product]
+- uiSettings.liverBingo.item.source.note.viewer [Product]
+- uiSettings.liverBingo.item.source.note.variable [Product]
+- uiSettings.liverBingo.patterns.error.list [Product]
+- uiSettings.liverBingo.patterns.error.save [Product]
+- uiSettings.liverBingo.patterns.error.load [Product]
+- uiSettings.liverBingo.patterns.error.remove [Product]
+- uiSettings.flashBanner.scrollReturnMode.loop.label [Product]
+- uiSettings.flashBanner.scrollReturnMode.fade.label [Product]
+- uiSettings.flashBanner.scrollReturnMode.loop.description [Product]
+- uiSettings.flashBanner.scrollReturnMode.fade.description [Product]
 
 ### 解決できない動的参照

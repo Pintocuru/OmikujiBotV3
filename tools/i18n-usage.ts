@@ -2,6 +2,7 @@ import {
   execFileSync,
 } from 'node:child_process'
 import {
+  existsSync,
   globSync,
   mkdirSync,
   mkdtempSync,
@@ -13,18 +14,36 @@ import { dirname, resolve } from 'node:path'
 import { editorMessages } from '../src/i18n/editor'
 
 type Ref = { source: string; pattern: string; dynamic: boolean; kind: string }
+type DictionaryOrigin = 'main' | 'Product'
+const productI18nPath = resolve('products/src/i18n/index.ts')
+if (!existsSync(productI18nPath)) {
+  console.error('[i18n:usage] Product submodule is unavailable (products/src/i18n/index.ts not found).')
+  process.exit(1)
+}
+const { privateMessages } = await import('../products/src/i18n/index.ts')
 const leafKeys: string[] = []
 const allPaths = new Set<string>()
-const flatten = (value: unknown, prefix = ''): void => {
+const leafOrigins = new Map<string, Set<DictionaryOrigin>>()
+const flatten = (value: unknown, origin: DictionaryOrigin, prefix = ''): void => {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return
   for (const [key, child] of Object.entries(value)) {
     const path = prefix ? prefix + '.' + key : key
     allPaths.add(path)
-    if (typeof child === 'string') leafKeys.push(path)
-    else flatten(child, path)
+    if (typeof child === 'string') {
+      let origins = leafOrigins.get(path)
+      if (!origins) {
+        origins = new Set()
+        leafOrigins.set(path, origins)
+        leafKeys.push(path)
+      }
+      origins.add(origin)
+    } else flatten(child, origin, path)
   }
 }
-flatten(editorMessages.ja)
+flatten(editorMessages.ja, 'main')
+for (const messages of privateMessages) {
+  if (messages.ja) flatten(messages.ja, 'Product')
+}
 
 const refs: Ref[] = []
 const passThroughWrappers = new Set([
@@ -44,12 +63,18 @@ const passThroughWrappers = new Set([
 const unresolvedDynamic: Ref[] = []
 const missingRefs: Ref[] = []
 const manualReview: Ref[] = []
-const sourceFiles = [...globSync('src/**/*.ts'), ...globSync('src/**/*.vue')].filter((file) => {
+const sourceFiles = [
+  ...globSync('src/**/*.ts'),
+  ...globSync('src/**/*.vue'),
+  ...globSync('products/src/**/*.ts'),
+  ...globSync('products/src/**/*.vue'),
+].filter((file) => {
   const normalized = file.split(String.fromCharCode(92)).join('/')
-  // Console は src/i18n/console の独立辞書・独立 i18n インスタンスを使うため Editor 辞書の検証対象外。
+  // Console は独立辞書・独立 i18n インスタンスを使うため Editor 辞書の検証対象外。
   return !normalized.includes('/i18n/editor/ja/') &&
-    !normalized.startsWith('src/i18n/console/') &&
-    !normalized.startsWith('src/console/')
+    !normalized.includes('/i18n/console/') &&
+    !normalized.startsWith('src/console/') &&
+    !normalized.startsWith('products/src/console/')
 })
 const add = (source: string, pattern: string, kind: string) =>
   refs.push({ source, pattern, dynamic: pattern.includes('__DYNAMIC_SEGMENT__') || pattern.includes('__DYNAMIC_MULTI_SEGMENT__'), kind })
@@ -208,6 +233,15 @@ const matches = (pattern: string): string[] => {
 }
 const matchedStatic = new Set<string>()
 const matchedDynamic = new Set<string>()
+const matchedByOrigin: Record<DictionaryOrigin, Set<string>> = {
+  main: new Set(),
+  Product: new Set(),
+}
+const markMatched = (key: string, dynamic: boolean, origin: DictionaryOrigin): void => {
+  if (dynamic) matchedDynamic.add(key)
+  else matchedStatic.add(key)
+  matchedByOrigin[origin].add(key)
+}
 const missingSeen = new Set<string>()
 const unresolvedSeen = new Set<string>()
 const addMissing = (ref: Ref) => {
@@ -218,6 +252,7 @@ const addMissing = (ref: Ref) => {
 }
 for (const ref of refs) {
   const sourcePath = ref.source.replaceAll('\\', '/')
+  const sourceOrigin: DictionaryOrigin = sourcePath.startsWith('products/src/') ? 'Product' : 'main'
   if (ref.kind.startsWith('prefix function')) {
     for (const suffix of ['label', 'description']) {
       const pattern = ref.pattern + '.' + suffix
@@ -229,9 +264,9 @@ for (const ref of refs) {
             unresolvedSeen.add(id)
             unresolvedDynamic.push({ ...ref, pattern })
           }
-        } else for (const key of found) matchedDynamic.add(key)
+        } else for (const key of found) markMatched(key, true, sourceOrigin)
       } else if (existsAsPath(pattern)) {
-        for (const key of descendantLeaves(pattern)) matchedDynamic.add(key)
+        for (const key of descendantLeaves(pattern)) markMatched(key, true, sourceOrigin)
       } else addMissing({ ...ref, pattern })
     }
   } else if (ref.dynamic) {
@@ -247,16 +282,30 @@ for (const ref of refs) {
         unresolvedDynamic.push(ref)
       }
     } else {
-      for (const pattern of resolved) for (const key of descendantLeaves(pattern)) matchedDynamic.add(key)
+      for (const pattern of resolved) {
+        for (const key of descendantLeaves(pattern)) markMatched(key, true, sourceOrigin)
+      }
     }
   } else if (existsAsPath(ref.pattern)) {
-    for (const key of descendantLeaves(ref.pattern)) matchedStatic.add(key)
+    for (const key of descendantLeaves(ref.pattern)) markMatched(key, false, sourceOrigin)
   } else addMissing(ref)
 }
 
 const allReferenced = new Set([...matchedStatic, ...matchedDynamic])
 const unused = leafKeys.filter((key) => !allReferenced.has(key))
 const dynamicOnly = [...matchedDynamic].filter((key) => !matchedStatic.has(key))
+const mainLeafKeyCountCurrent = leafKeys.filter((key) => leafOrigins.get(key)?.has('main')).length
+const productLeafKeys = leafKeys.filter((key) => leafOrigins.get(key)?.has('Product'))
+const productUnused = productLeafKeys.filter((key) => !matchedByOrigin.Product.has(key))
+const collisions = leafKeys.filter((key) => leafOrigins.get(key)?.size === 2)
+const formatKey = (key: string): string => {
+  const origins = leafOrigins.get(key)
+  const labels = [
+    origins?.has('main') ? '本体' : '',
+    origins?.has('Product') ? 'Product' : '',
+  ].filter(Boolean)
+  return key + ' [' + labels.join(' + ') + ']'
+}
 
 // main の辞書を一時 worktree で実際に import し、同じ flatten 処理で葉キー数を測る。
 const getMainLeafKeyCount = (): number | null => {
@@ -288,7 +337,7 @@ const getMainLeafKeyCount = (): number | null => {
   }
 }
 const mainLeafKeyCount = getMainLeafKeyCount()
-const mainDiff = mainLeafKeyCount === null ? null : leafKeys.length - mainLeafKeyCount
+const mainDiff = mainLeafKeyCount === null ? null : mainLeafKeyCountCurrent - mainLeafKeyCount
 
 const reportPath = resolve('development/work/editor-i18n-cleanup-report.md')
 mkdirSync(dirname(reportPath), { recursive: true })
@@ -302,22 +351,34 @@ for (let index = unresolvedDynamic.length - 1; index >= 0; index--) {
   }
 }
 const unresolvedManualReview = manualReview.filter((ref) => !passThroughWrappers.has(ref.source))
+const productMissingRefs = missingRefs.filter((ref) => ref.source.replaceAll('\\', '/').startsWith('products/src/'))
+const mainMissingRefs = missingRefs.filter((ref) => !ref.source.replaceAll('\\', '/').startsWith('products/src/'))
 
 const section = [
   '## 検証強化レポート: ' + new Date().toISOString(),
   '',
-  '- main 葉キー数: ' + (mainLeafKeyCount ?? '測定失敗'),
-  '- 現ブランチ葉キー数: ' + leafKeys.length,
+  '- 本体辞書の葉キー数: ' + mainLeafKeyCountCurrent,
+  '- Product 辞書の葉キー数: ' + productLeafKeys.length,
+  '- 合成後のユニーク葉キー数: ' + leafKeys.length,
+  '- main 葉キー数(比較元): ' + (mainLeafKeyCount ?? '測定失敗'),
   '- main → 現ブランチ差: ' + (mainDiff === null ? '算出不可' : (mainDiff >= 0 ? '+' : '') + mainDiff),
   '- 参照あり(静的・動的): ' + allReferenced.size,
   '- 参照ゼロ候補: ' + unused.length,
+  '- Product 側の参照ゼロ候補: ' + productUnused.length,
+  '- 本体/Product キー衝突: ' + collisions.length,
   '- 動的参照でのみ到達: ' + dynamicOnly.length,
   '- 解決できない動的参照: ' + unresolvedDynamic.length,
   '- 参照先なし: ' + missingRefs.length,
   '- 要手動確認(t(variable)): ' + unresolvedManualReview.length,
   '',
-  '### 参照先なし',
-  ...missingRefs.map((ref) => '- ' + ref.pattern + ' (' + ref.kind + '; ' + ref.source + ')'),
+  '### 参照先なし（Product コード）',
+  ...productMissingRefs.map((ref) => '- ' + ref.pattern + ' [辞書由来: なし] (' + ref.kind + '; ' + ref.source + ')'),
+  '',
+  '### 参照先なし（本体コード）',
+  ...mainMissingRefs.map((ref) => '- ' + ref.pattern + ' [辞書由来: なし] (' + ref.kind + '; ' + ref.source + ')'),
+  '',
+  '### 本体と Product のキー衝突',
+  ...collisions.map((key) => '- ' + formatKey(key)),
   '',
   '### 要手動確認(t(variable))',
   ...unresolvedManualReview.map((ref) => '- ' + ref.pattern + ' (' + ref.source + ')'),
@@ -326,10 +387,13 @@ const section = [
   ...[...passThroughWrappers].map((file) => '- ' + file),
   '',
   '### 参照ゼロ候補',
-  ...unused.map((key) => '- ' + key),
+  ...unused.map((key) => '- ' + formatKey(key)),
+  '',
+  '### Product 側の参照ゼロ候補',
+  ...productUnused.map((key) => '- ' + formatKey(key)),
   '',
   '### 動的参照でのみ到達できるキー',
-  ...dynamicOnly.map((key) => '- ' + key),
+  ...dynamicOnly.map((key) => '- ' + formatKey(key)),
   '',
   '### 解決できない動的参照',
   ...unresolvedDynamic.map((ref) => '- ' + ref.pattern + ' (' + ref.kind + '; ' + ref.source + ')'),
@@ -337,7 +401,9 @@ const section = [
 ].join('\n')
 writeFileSync(reportPath, '# Editor i18n 使用状況レポート\n\n' + section, 'utf8')
 console.log(
-  '[i18n:usage] ' + leafKeys.length + ' keys; unused ' + unused.length +
+  '[i18n:usage] ' + leafKeys.length + ' unique keys (' + mainLeafKeyCountCurrent + ' main, ' + productLeafKeys.length + ' Product); unused ' + unused.length +
+  '; Product unused ' + productUnused.length +
+  '; collisions ' + collisions.length +
   '; dynamic-only ' + dynamicOnly.length +
   '; unresolved dynamic ' + unresolvedDynamic.length +
   '; missing refs ' + missingRefs.length +
