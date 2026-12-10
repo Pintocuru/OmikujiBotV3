@@ -17,26 +17,20 @@
           <AlertTriangle class="w-4 h-4 text-error" />
         </span>
 
-        <!-- 詳細説明を開くインフォメーションアイコン -->
-        <!-- TODO: slotが多すぎる気がするので、もう少し減らしたいのだが… -->
-        <details v-if="helpUrl" class="dropdown dropdown-end">
-          <summary
-            class="btn btn-ghost btn-xs btn-circle text-info list-none"
-            :aria-label="helpLabel ?? t('appInfoEditor.settings.common.help')"
+        <!-- 説明ダイアログを開くインフォメーションアイコン -->
+        <div v-if="hasInfo" class="tooltip tooltip-top" :data-tip="t('appInfoEditor.settings.common.help')">
+          <button
+            type="button"
+            class="btn btn-ghost btn-xs btn-circle text-info"
+            :aria-label="infoLabel ?? t('appInfoEditor.settings.common.help')"
+            @click="openInfo"
           >
             <Info class="w-4 h-4" />
-          </summary>
-          <div
-            class="dropdown-content z-1 card card-compact bg-base-100 text-base-content shadow-xl border border-base-300 w-72 p-3 gap-2"
-          >
-            <slot name="help" />
-            <a :href="helpUrl" target="_blank" rel="noopener noreferrer" class="link link-primary text-xs self-end">
-              詳細を見る
-            </a>
-          </div>
-        </details>
+          </button>
+        </div>
 
-        <slot name="label-extra" />
+        <!-- 編集ボタン(対象アイテムの詳細設定ダイアログなどを開く) -->
+        <IconButton v-if="showEdit" action="edit" size="sm" variant="secondary" @click="$emit('edit')" />
       </div>
 
       <span v-if="description" class="text-xs line-clamp-3 wrap-break-word" :title="description">
@@ -58,43 +52,74 @@
         <RotateCcw class="w-3 h-3" />
       </button>
     </div>
+
+    <!-- 説明ダイアログ。テーマが効くよう body へ移す -->
+    <Teleport to="body">
+      <div :data-theme="theme">
+        <BaseDialog v-model:open="infoOpen" :title="label" size="xl">
+          <div class="space-y-3 text-sm">
+            <p v-if="infoText" class="whitespace-pre-wrap">{{ infoText }}</p>
+            <a
+              v-if="infoUrl"
+              :href="infoUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="link link-primary"
+            >
+              {{ infoLinkLabel ?? t('appInfoEditor.settings.common.infoLink') }}
+            </a>
+          </div>
+        </BaseDialog>
+      </div>
+    </Teleport>
   </div>
 </template>
 
 <script setup lang="ts">
-  import { computed } from 'vue'
+  import { computed, ref } from 'vue'
   import { useI18n } from 'vue-i18n'
   import { DaisyUIColorType } from '@/types/core'
   import { RotateCcw, AlertTriangle, Info } from '@lucide/vue'
   import { LucideIconName, resolveLucideIcon } from '@/common/LucideIcon/useLucideIcon'
+  import BaseDialog from '@/editor/parts/BaseDialog.vue'
+  import IconButton from '@/editor/parts/IconButton.vue'
 
   const props = withDefaults(
     defineProps<{
       // i18n 用
       labelKey?: string
       descriptionKey?: string
+      infoKey?: string
       // 開発用
       label?: string
       description?: string
+      info?: string
+      infoUrl?: string
+      infoLinkLabel?: string
+      infoLabel?: string
       // オプション
       variant?: DaisyUIColorType | null
       icon?: LucideIconName
       showReset?: boolean
       showWarning?: boolean
+      showEdit?: boolean
       layout?: 'horizontal' | 'vertical'
-      helpUrl?: string
-      helpLabel?: string
     }>(),
-    { showReset: false, layout: 'horizontal' }
+    { showReset: false, showEdit: false, layout: 'horizontal' }
   )
 
-  defineEmits<{ reset: [] }>()
+  defineEmits<{ reset: []; edit: [] }>()
 
   const { t } = useI18n()
 
   const tr = (key?: string, fallback?: string) => (key ? t(key) : (fallback ?? ''))
   const label = computed(() => tr(props.labelKey, props.label))
   const description = computed(() => tr(props.descriptionKey, props.description))
+  // infoKey を優先し、未指定なら info を使う(labelKey/label と同型の解決)
+  const infoText = computed(() => tr(props.infoKey, props.info))
+
+  // info か infoUrl のどちらかがあれば Info アイコンを出す
+  const hasInfo = computed(() => infoText.value !== '' || Boolean(props.infoUrl))
 
   const isVertical = computed(() => props.layout === 'vertical')
 
@@ -103,4 +128,15 @@
 
   // 文字列から lucide アイコンコンポーネントを取得
   const IconComponent = computed(() => (props.icon ? resolveLucideIcon(props.icon) : undefined))
+
+  // 説明ダイアログの開閉。テーマはボタン位置から引き継ぐ(Teleport 先には data-theme が届かないため)
+  const infoOpen = ref(false)
+  const theme = ref<string | undefined>(undefined)
+  const openInfo = () => {
+    theme.value =
+      document.querySelector('[data-theme]')?.getAttribute('data-theme') ??
+      document.documentElement.getAttribute('data-theme') ??
+      undefined
+    infoOpen.value = true
+  }
 </script>
