@@ -1,15 +1,6 @@
-import {
-  execFileSync,
-} from 'node:child_process'
-import {
-  existsSync,
-  globSync,
-  mkdirSync,
-  mkdtempSync,
-  readFileSync,
-  rmSync,
-  writeFileSync,
-} from 'node:fs'
+// tools/i18n-usage.ts
+import { execFileSync } from 'node:child_process'
+import { existsSync, globSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { editorMessages } from '../src/i18n/editor'
@@ -31,7 +22,13 @@ const leafOrigins = new Map<string, Set<DictionaryOrigin>>()
 const leafValues = new Map<string, Map<DictionaryOrigin, string>>()
 const pathKinds = new Map<string, Map<DictionaryOrigin, string>>()
 const kindOf = (value: unknown): string =>
-  typeof value === 'string' ? 'string' : Array.isArray(value) ? 'array' : value && typeof value === 'object' ? 'object' : typeof value
+  typeof value === 'string'
+    ? 'string'
+    : Array.isArray(value)
+      ? 'array'
+      : value && typeof value === 'object'
+        ? 'object'
+        : typeof value
 const flatten = (value: unknown, origin: DictionaryOrigin, prefix = ''): void => {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return
   for (const [key, child] of Object.entries(value)) {
@@ -91,19 +88,26 @@ const sourceFiles = [
 ].filter((file) => {
   const normalized = file.split(String.fromCharCode(92)).join('/')
   // Console は独立辞書・独立 i18n インスタンスを使うため Editor 辞書の検証対象外。
-  return !normalized.includes('/i18n/editor/ja/') &&
+  return (
+    !normalized.includes('/i18n/editor/ja/') &&
     !normalized.includes('/i18n/console/') &&
     !normalized.startsWith('src/console/') &&
     !normalized.startsWith('products/src/console/')
+  )
 })
 const add = (source: string, pattern: string, kind: string) =>
-  refs.push({ source, pattern, dynamic: pattern.includes('__DYNAMIC_SEGMENT__') || pattern.includes('__DYNAMIC_MULTI_SEGMENT__'), kind })
+  refs.push({
+    source,
+    pattern,
+    dynamic: pattern.includes('__DYNAMIC_SEGMENT__') || pattern.includes('__DYNAMIC_MULTI_SEGMENT__'),
+    kind,
+  })
 const toPattern = (
   template: string,
   constants: Map<string, string>,
   functionTemplates: Map<string, string>,
   unresolved: string[] = [],
-  depth = 0,
+  depth = 0
 ): string => {
   if (depth > 5) {
     unresolved.push('template expansion depth exceeded')
@@ -138,16 +142,22 @@ for (const file of sourceFiles) {
   const source = readFileSync(file, 'utf8')
   const sourcePath = file.split(String.fromCharCode(92)).join('/')
   const constantStrings = new Map<string, string>([
-    ...[...source.matchAll(/\b(?:const|let)\s+(\w+)\s*=\s*(['"])([^'"\n]+)\2/g)].map((match) => [match[1], match[3]] as [string, string]),
-    ...[...source.matchAll(/\b(?:const|let)\s+(\w+)\s*=\s*`([^`]+)`/g)].map((match) => [match[1], match[2]] as [string, string]),
+    ...[...source.matchAll(/\b(?:const|let)\s+(\w+)\s*=\s*(['"])([^'"\n]+)\2/g)].map(
+      (match) => [match[1], match[3]] as [string, string]
+    ),
+    ...[...source.matchAll(/\b(?:const|let)\s+(\w+)\s*=\s*`([^`]+)`/g)].map(
+      (match) => [match[1], match[2]] as [string, string]
+    ),
   ])
 
   // 関数呼び出しを含むテンプレート補間を、同一ファイル内の関数テンプレートへ展開する。
   const functionTemplates = new Map<string, string>([
-    ...[...source.matchAll(/\b(?:const|let)\s+([A-Za-z_$][\w$]*)\s*=\s*\([^)]*\)\s*=>\s*`([^`]+)`/g)]
-      .map((match) => [match[1], match[2]] as [string, string]),
-    ...[...source.matchAll(/\bfunction\s+([A-Za-z_$][\w$]*)\s*\([^)]*\)\s*\{[\s\S]*?return\s+`([^`]+)`/g)]
-      .map((match) => [match[1], match[2]] as [string, string]),
+    ...[...source.matchAll(/\b(?:const|let)\s+([A-Za-z_$][\w$]*)\s*=\s*\([^)]*\)\s*=>\s*`([^`]+)`/g)].map(
+      (match) => [match[1], match[2]] as [string, string]
+    ),
+    ...[...source.matchAll(/\bfunction\s+([A-Za-z_$][\w$]*)\s*\([^)]*\)\s*\{[\s\S]*?return\s+`([^`]+)`/g)].map(
+      (match) => [match[1], match[2]] as [string, string]
+    ),
   ])
   const addTemplatePattern = (template: string, kind: string) => {
     const unresolved: string[] = []
@@ -164,11 +174,10 @@ for (const file of sourceFiles) {
   }
 
   // import alias が別関数を指す場合、そのローカル名 t は vue-i18n API として扱わない。
-  const hasNonI18nTAlias = [...source.matchAll(/import\s*\{([^}]+)\}\s*from\s*(['"])([^'"]+)\2/g)]
-    .some((match) => match[3] !== 'vue-i18n' && match[1].split(',').some((specifier) => /\bas\s+t\b/.test(specifier)))
-  const translationApis = hasNonI18nTAlias
-    ? '(?:te|tm|rt|tc|translate|\\$t)'
-    : '(?:t|te|tm|rt|tc|translate|\\$t)'
+  const hasNonI18nTAlias = [...source.matchAll(/import\s*\{([^}]+)\}\s*from\s*(['"])([^'"]+)\2/g)].some(
+    (match) => match[3] !== 'vue-i18n' && match[1].split(',').some((specifier) => /\bas\s+t\b/.test(specifier))
+  )
+  const translationApis = hasNonI18nTAlias ? '(?:te|tm|rt|tc|translate|\\$t)' : '(?:t|te|tm|rt|tc|translate|\\$t)'
 
   // vue-i18n のキー参照 API。別関数の alias t は除外する。
   const staticCall = new RegExp('(?<![\\w$.])' + translationApis + String.raw`\s*\(\s*(['"])([^'"\n]+)\1`, 'g')
@@ -178,23 +187,24 @@ for (const file of sourceFiles) {
   }
   // IconButton は呼び出し元の action 属性を静的参照として検出するため、内部の動的 t() は数えない。
   if (!passThroughWrappers.has(sourcePath)) {
-    const dynamicCall = new RegExp('(?<![\\w$.])' + translationApis + "\\s*\\(\\s*\\x60([^\\x60]+)\\x60", 'g')
+    const dynamicCall = new RegExp('(?<![\\w$.])' + translationApis + '\\s*\\(\\s*\\x60([^\\x60]+)\\x60', 'g')
     for (const match of source.matchAll(dynamicCall)) addTemplatePattern(match[1], 'dynamic call')
   }
 
   // t(variable) のように引数の出所を静的に追えない参照は、未解決として隠さず手動確認へ出す。
-  const variableCall = new RegExp('(?<![\\w$.])' + translationApis + "\\s*\\(\\s*([A-Za-z_$][\\w$]*)\\s*[,)]", 'g')
+  const variableCall = new RegExp('(?<![\\w$.])' + translationApis + '\\s*\\(\\s*([A-Za-z_$][\\w$]*)\\s*[,)]', 'g')
   for (const match of source.matchAll(variableCall)) {
     const value = constantStrings.get(match[1])
     if (value !== undefined) {
       if (value.includes('${')) addTemplatePattern(value, 'dynamic variable call')
       else add(sourcePath, value, 'dynamic variable call')
-    } else manualReview.push({
-      source: sourcePath,
-      pattern: match[1],
-      dynamic: true,
-      kind: 'variable key argument',
-    })
+    } else
+      manualReview.push({
+        source: sourcePath,
+        pattern: match[1],
+        dynamic: true,
+        kind: 'variable key argument',
+      })
   }
 
   // IconButton の action 属性は、呼び出し側の静的キー参照として数える。
@@ -206,7 +216,8 @@ for (const file of sourceFiles) {
     if (actionValue) add(sourcePath, 'common.actions.' + actionValue, 'IconButton action')
   }
 
-  const keyProperty = /(?:labelKey|descriptionKey|titleKey|tipKey|label-key|description-key|title-key|tip-key|i18nPrefix|i18n-prefix|i18n-base-of|keyPrefix)\s*[:=]\s*(['"])([^'"\n]+)\1/g
+  const keyProperty =
+    /(?:labelKey|descriptionKey|titleKey|tipKey|label-key|description-key|title-key|tip-key|i18nPrefix|i18n-prefix|i18n-base-of|keyPrefix)\s*[:=]\s*(['"])([^'"\n]+)\1/g
   for (const match of source.matchAll(keyProperty)) {
     const value = match[2].trim()
     // Vue の :labelKey="sec.labelKey" のような式は値そのものが翻訳キーではない。
@@ -297,9 +308,7 @@ for (const ref of refs) {
   } else if (ref.dynamic) {
     const found = matches(ref.pattern)
     const typedValues = typedDynamicKeys[sourcePath]?.[ref.pattern]
-    const resolved = typedValues
-      ? typedValues.map((value) => ref.pattern.replace('__DYNAMIC_SEGMENT__', value))
-      : found
+    const resolved = typedValues ? typedValues.map((value) => ref.pattern.replace('__DYNAMIC_SEGMENT__', value)) : found
     if (!resolved.length || resolved.some((key) => !existsAsPath(key))) {
       const id = ref.source + '|' + ref.pattern
       if (!unresolvedSeen.has(id)) {
@@ -324,21 +333,26 @@ const productLeafKeys = leafKeys.filter((key) => leafOrigins.get(key)?.has('Prod
 const productUnused = productLeafKeys.filter((key) => !matchedByOrigin.Product.has(key))
 const collisions = leafKeys.filter((key) => leafOrigins.get(key)?.size === 2)
 // 衝突の3分類: 同値 / 値違い / 型違い（片方だけ葉で、もう片方がオブジェクト等）
-const sameValueCollisions = collisions.filter((key) => leafValues.get(key)?.get('main') === leafValues.get(key)?.get('Product'))
-const diffValueCollisions = collisions.filter((key) => leafValues.get(key)?.get('main') !== leafValues.get(key)?.get('Product'))
+const sameValueCollisions = collisions.filter(
+  (key) => leafValues.get(key)?.get('main') === leafValues.get(key)?.get('Product')
+)
+const diffValueCollisions = collisions.filter(
+  (key) => leafValues.get(key)?.get('main') !== leafValues.get(key)?.get('Product')
+)
 const typeCollisions = [...pathKinds.entries()]
   .filter(([, kinds]) => kinds.size === 2 && kinds.get('main') !== kinds.get('Product'))
   .map(([key]) => key)
 // 参照状況の4分類（件数のみ）
-const referencedByMainOnly = leafKeys.filter((key) => matchedByOrigin.main.has(key) && !matchedByOrigin.Product.has(key))
-const referencedByProductOnly = leafKeys.filter((key) => !matchedByOrigin.main.has(key) && matchedByOrigin.Product.has(key))
+const referencedByMainOnly = leafKeys.filter(
+  (key) => matchedByOrigin.main.has(key) && !matchedByOrigin.Product.has(key)
+)
+const referencedByProductOnly = leafKeys.filter(
+  (key) => !matchedByOrigin.main.has(key) && matchedByOrigin.Product.has(key)
+)
 const referencedByBoth = leafKeys.filter((key) => matchedByOrigin.main.has(key) && matchedByOrigin.Product.has(key))
 const formatKey = (key: string): string => {
   const origins = leafOrigins.get(key)
-  const labels = [
-    origins?.has('main') ? '本体' : '',
-    origins?.has('Product') ? 'Product' : '',
-  ].filter(Boolean)
+  const labels = [origins?.has('main') ? '本体' : '', origins?.has('Product') ? 'Product' : ''].filter(Boolean)
   return key + ' [' + labels.join(' + ') + ']'
 }
 
@@ -354,19 +368,25 @@ const getMainLeafKeyCount = (): number | null => {
     const code = [
       "import { editorMessages } from './src/i18n/editor/index.ts'",
       'let count = 0',
-      'const walk = (value) => { if (!value || typeof value !== \'object\' || Array.isArray(value)) return; for (const child of Object.values(value)) { if (typeof child === \'string\') count++; else walk(child) } }',
+      "const walk = (value) => { if (!value || typeof value !== 'object' || Array.isArray(value)) return; for (const child of Object.values(value)) { if (typeof child === 'string') count++; else walk(child) } }",
       'walk(editorMessages.ja)',
       'console.log(count)',
     ].join(';')
-    const output = execFileSync(process.execPath, ['--import', pathToFileURL(resolve('node_modules/tsx/dist/loader.mjs')).href, '--input-type=module', '-e', code], {
-      cwd: tempPath,
-      encoding: 'utf8',
-      stdio: ['ignore', 'pipe', 'pipe'],
-    })
+    const output = execFileSync(
+      process.execPath,
+      ['--import', pathToFileURL(resolve('node_modules/tsx/dist/loader.mjs')).href, '--input-type=module', '-e', code],
+      {
+        cwd: tempPath,
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'pipe'],
+      }
+    )
     const count = Number(output.trim().split(/\r?\n/).at(-1))
     return Number.isFinite(count) ? count : null
   } catch (error) {
-    console.warn('[i18n:usage] main 葉キー数の測定に失敗しました: ' + (error instanceof Error ? error.message : String(error)))
+    console.warn(
+      '[i18n:usage] main 葉キー数の測定に失敗しました: ' + (error instanceof Error ? error.message : String(error))
+    )
     return null
   } finally {
     // 後片付けの失敗でレポート生成まで落とさない。Windows ではファイルロックで
@@ -377,7 +397,13 @@ const getMainLeafKeyCount = (): number | null => {
       try {
         rmSync(tempPath, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 })
       } catch (error) {
-        console.warn('[i18n:usage] 一時フォルダを削除できませんでした: ' + tempPath + ' (' + (error instanceof Error ? error.message : String(error)) + ')')
+        console.warn(
+          '[i18n:usage] 一時フォルダを削除できませんでした: ' +
+            tempPath +
+            ' (' +
+            (error instanceof Error ? error.message : String(error)) +
+            ')'
+        )
       }
     }
     try {
@@ -397,7 +423,10 @@ mkdirSync(dirname(reportPath), { recursive: true })
 // このファイル内だけで静的展開できない。呼び出し元側で接頭辞関数を検出する。
 for (let index = unresolvedDynamic.length - 1; index >= 0; index--) {
   const ref = unresolvedDynamic[index]
-  if (ref.source === 'src/editor/parts/IconRadioGroup.vue' && ref.kind === 'dynamic call: unresolved function interpolation') {
+  if (
+    ref.source === 'src/editor/parts/IconRadioGroup.vue' &&
+    ref.kind === 'dynamic call: unresolved function interpolation'
+  ) {
     unresolvedDynamic.splice(index, 1)
   }
 }
@@ -417,8 +446,23 @@ const section = [
   '- 参照あり(静的・動的): ' + allReferenced.size,
   '- 参照ゼロ候補: ' + unused.length,
   '- Product コードから直接参照されないキー(本体コード経由の参照を含む): ' + productUnused.length,
-  '- 参照状況: 本体コードのみ ' + referencedByMainOnly.length + ' / Product コードのみ ' + referencedByProductOnly.length + ' / 両方 ' + referencedByBoth.length + ' / どこからも参照されない ' + unused.length,
-  '- 本体/Product キー衝突: ' + collisions.length + '（同値 ' + sameValueCollisions.length + ' / 値違い ' + diffValueCollisions.length + ' / 型違い ' + typeCollisions.length + '）',
+  '- 参照状況: 本体コードのみ ' +
+    referencedByMainOnly.length +
+    ' / Product コードのみ ' +
+    referencedByProductOnly.length +
+    ' / 両方 ' +
+    referencedByBoth.length +
+    ' / どこからも参照されない ' +
+    unused.length,
+  '- 本体/Product キー衝突: ' +
+    collisions.length +
+    '（同値 ' +
+    sameValueCollisions.length +
+    ' / 値違い ' +
+    diffValueCollisions.length +
+    ' / 型違い ' +
+    typeCollisions.length +
+    '）',
   '- 動的参照でのみ到達: ' + dynamicOnly.length,
   '- 解決できない動的参照: ' + unresolvedDynamic.length,
   '- 参照先なし: ' + missingRefs.length,
@@ -438,11 +482,27 @@ const section = [
   '| キー | 本体の値 | Product の値 |',
   '|---|---|---|',
   ...diffValueCollisions.map(
-    (key) => '| ' + key + ' | ' + (leafValues.get(key)?.get('main') ?? '') + ' | ' + (leafValues.get(key)?.get('Product') ?? '') + ' |'
+    (key) =>
+      '| ' +
+      key +
+      ' | ' +
+      (leafValues.get(key)?.get('main') ?? '') +
+      ' | ' +
+      (leafValues.get(key)?.get('Product') ?? '') +
+      ' |'
   ),
   '',
   '### 本体と Product のキー衝突（型違い）',
-  ...typeCollisions.map((key) => '- ' + key + ' [本体: ' + pathKinds.get(key)?.get('main') + ' / Product: ' + pathKinds.get(key)?.get('Product') + ']'),
+  ...typeCollisions.map(
+    (key) =>
+      '- ' +
+      key +
+      ' [本体: ' +
+      pathKinds.get(key)?.get('main') +
+      ' / Product: ' +
+      pathKinds.get(key)?.get('Product') +
+      ']'
+  ),
   '',
   '### 要手動確認(t(variable))',
   ...unresolvedManualReview.map((ref) => '- ' + ref.pattern + ' (' + ref.source + ')'),
@@ -465,14 +525,29 @@ const section = [
 ].join('\n')
 writeFileSync(reportPath, '# Editor i18n 使用状況レポート\n\n' + section, 'utf8')
 console.log(
-  '[i18n:usage] ' + leafKeys.length + ' unique keys (' + mainLeafKeyCountCurrent + ' main, ' + productLeafKeys.length + ' Product); unused ' + unused.length +
-  '; Product unused ' + productUnused.length +
-  '; collisions ' + collisions.length +
-  '; dynamic-only ' + dynamicOnly.length +
-  '; unresolved dynamic ' + unresolvedDynamic.length +
-  '; missing refs ' + missingRefs.length +
-  '; manual review ' + unresolvedManualReview.length +
-  '; main ' + (mainLeafKeyCount ?? 'unavailable') +
-  '; delta ' + (mainDiff === null ? 'unavailable' : (mainDiff >= 0 ? '+' : '') + mainDiff)
+  '[i18n:usage] ' +
+    leafKeys.length +
+    ' unique keys (' +
+    mainLeafKeyCountCurrent +
+    ' main, ' +
+    productLeafKeys.length +
+    ' Product); unused ' +
+    unused.length +
+    '; Product unused ' +
+    productUnused.length +
+    '; collisions ' +
+    collisions.length +
+    '; dynamic-only ' +
+    dynamicOnly.length +
+    '; unresolved dynamic ' +
+    unresolvedDynamic.length +
+    '; missing refs ' +
+    missingRefs.length +
+    '; manual review ' +
+    unresolvedManualReview.length +
+    '; main ' +
+    (mainLeafKeyCount ?? 'unavailable') +
+    '; delta ' +
+    (mainDiff === null ? 'unavailable' : (mainDiff >= 0 ? '+' : '') + mainDiff)
 )
 if (unresolvedDynamic.length || missingRefs.length) process.exitCode = 1

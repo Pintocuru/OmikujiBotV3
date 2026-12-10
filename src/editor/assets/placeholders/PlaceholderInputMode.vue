@@ -41,14 +41,7 @@
     <NoParamsCard :message="t('placeholder.emptyValues')" />
   </div>
 
-  <IconButton
-    action="addValue"
-    size="sm"
-    variant="neutral"
-    block
-    class="w-full mt-4"
-    @click="addValue(handleUpdate)"
-  />
+  <IconButton action="addValue" size="sm" variant="neutral" block class="w-full mt-4" @click="addValue(handleUpdate)" />
 </template>
 
 <script setup lang="ts">
