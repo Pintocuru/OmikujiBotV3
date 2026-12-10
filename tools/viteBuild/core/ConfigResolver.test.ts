@@ -4,7 +4,34 @@ import os from 'os'
 import path from 'path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { UnsafeSourcePathError } from '@/common/JsonMerge/sourcePath'
-import { resolveJson } from './ConfigResolver'
+import { resolveJson, resolvePackageBuildConfigs } from './ConfigResolver'
+
+describe('resolvePackageBuildConfigs の Docs URL', () => {
+  it('banner と readmeURL が Docs リポジトリの <category>/<series>/ を指す', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'config-resolver-url-'))
+    fs.writeFileSync(path.join(dir, 'main.ts'), '')
+    try {
+      const [config] = resolvePackageBuildConfigs([
+        {
+          key: 'UserBoardRanking',
+          category: 'common',
+          dir,
+          project: { title: 'UserBoard Ranking', description: '', tags: [], boothId: '', licenseLabel: '' },
+          variants: [{ variant: '', jsonFileName: null, extraFiles: [] }],
+        },
+      ])
+
+      expect(config.banner).toBe(
+        'https://raw.githubusercontent.com/Pintocuru/OmikujiBotV3-Docs/refs/heads/main/common/UserBoardRanking/UserBoardRanking.webp'
+      )
+      expect(config.template.readmeURL).toBe(
+        'https://raw.githubusercontent.com/Pintocuru/OmikujiBotV3-Docs/refs/heads/main/common/UserBoardRanking/README.ja.md'
+      )
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true })
+    }
+  })
+})
 
 describe('resolveJson', () => {
   let tmp: string

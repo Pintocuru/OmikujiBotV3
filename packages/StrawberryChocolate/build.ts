@@ -3,6 +3,7 @@ import { definePackage } from '@tools/viteBuild'
 import { PackageProject, PackageVariant } from '@tools/types'
 
 const PROJECT: PackageProject = {
+  docsCategory: 'common',
   title: 'ストロベリーショコラ',
   description: '世話好きなお姉さん「ストロベリーショコラ」が挨拶してくれるジェネレーター',
   tags: [
