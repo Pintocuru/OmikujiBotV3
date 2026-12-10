@@ -24,11 +24,22 @@ const { privateMessages } = await import('../products/src/i18n/index.ts')
 const leafKeys: string[] = []
 const allPaths = new Set<string>()
 const leafOrigins = new Map<string, Set<DictionaryOrigin>>()
+// 衝突の分類用: 由来ごとの葉の値と、各パスの型
+const leafValues = new Map<string, Map<DictionaryOrigin, string>>()
+const pathKinds = new Map<string, Map<DictionaryOrigin, string>>()
+const kindOf = (value: unknown): string =>
+  typeof value === 'string' ? 'string' : Array.isArray(value) ? 'array' : value && typeof value === 'object' ? 'object' : typeof value
 const flatten = (value: unknown, origin: DictionaryOrigin, prefix = ''): void => {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return
   for (const [key, child] of Object.entries(value)) {
     const path = prefix ? prefix + '.' + key : key
     allPaths.add(path)
+    let kinds = pathKinds.get(path)
+    if (!kinds) {
+      kinds = new Map()
+      pathKinds.set(path, kinds)
+    }
+    kinds.set(origin, kindOf(child))
     if (typeof child === 'string') {
       let origins = leafOrigins.get(path)
       if (!origins) {
@@ -37,6 +48,12 @@ const flatten = (value: unknown, origin: DictionaryOrigin, prefix = ''): void =>
         leafKeys.push(path)
       }
       origins.add(origin)
+      let values = leafValues.get(path)
+      if (!values) {
+        values = new Map()
+        leafValues.set(path, values)
+      }
+      values.set(origin, child)
     } else flatten(child, origin, path)
   }
 }
@@ -198,6 +215,11 @@ for (const file of sourceFiles) {
       add(sourcePath, value, 'key property')
     }
   }
+  // オブジェクトリテラルの labelKey: `...${...}` 形式（FlightSeat の preset 等）
+  const keyPropertyTemplate = /(?:labelKey|descriptionKey|titleKey|tipKey)\s*:\s*\x60([^\x60]+)\x60/g
+  for (const match of source.matchAll(keyPropertyTemplate)) {
+    addTemplatePattern(match[1], 'key property')
+  }
 
   const prefixFunction = /(?:function\s+|const\s+)([\w$]*(?:I18nBase|KeyPrefix|Prefix)[\w$]*)[\s\S]{0,1800}?\n?}/gi
   for (const match of source.matchAll(prefixFunction)) {
@@ -298,6 +320,16 @@ const mainLeafKeyCountCurrent = leafKeys.filter((key) => leafOrigins.get(key)?.h
 const productLeafKeys = leafKeys.filter((key) => leafOrigins.get(key)?.has('Product'))
 const productUnused = productLeafKeys.filter((key) => !matchedByOrigin.Product.has(key))
 const collisions = leafKeys.filter((key) => leafOrigins.get(key)?.size === 2)
+// 衝突の3分類: 同値 / 値違い / 型違い（片方だけ葉で、もう片方がオブジェクト等）
+const sameValueCollisions = collisions.filter((key) => leafValues.get(key)?.get('main') === leafValues.get(key)?.get('Product'))
+const diffValueCollisions = collisions.filter((key) => leafValues.get(key)?.get('main') !== leafValues.get(key)?.get('Product'))
+const typeCollisions = [...pathKinds.entries()]
+  .filter(([, kinds]) => kinds.size === 2 && kinds.get('main') !== kinds.get('Product'))
+  .map(([key]) => key)
+// 参照状況の4分類（件数のみ）
+const referencedByMainOnly = leafKeys.filter((key) => matchedByOrigin.main.has(key) && !matchedByOrigin.Product.has(key))
+const referencedByProductOnly = leafKeys.filter((key) => !matchedByOrigin.main.has(key) && matchedByOrigin.Product.has(key))
+const referencedByBoth = leafKeys.filter((key) => matchedByOrigin.main.has(key) && matchedByOrigin.Product.has(key))
 const formatKey = (key: string): string => {
   const origins = leafOrigins.get(key)
   const labels = [
@@ -364,8 +396,9 @@ const section = [
   '- main → 現ブランチ差: ' + (mainDiff === null ? '算出不可' : (mainDiff >= 0 ? '+' : '') + mainDiff),
   '- 参照あり(静的・動的): ' + allReferenced.size,
   '- 参照ゼロ候補: ' + unused.length,
-  '- Product 側の参照ゼロ候補: ' + productUnused.length,
-  '- 本体/Product キー衝突: ' + collisions.length,
+  '- Product コードから直接参照されないキー(本体コード経由の参照を含む): ' + productUnused.length,
+  '- 参照状況: 本体コードのみ ' + referencedByMainOnly.length + ' / Product コードのみ ' + referencedByProductOnly.length + ' / 両方 ' + referencedByBoth.length + ' / どこからも参照されない ' + unused.length,
+  '- 本体/Product キー衝突: ' + collisions.length + '（同値 ' + sameValueCollisions.length + ' / 値違い ' + diffValueCollisions.length + ' / 型違い ' + typeCollisions.length + '）',
   '- 動的参照でのみ到達: ' + dynamicOnly.length,
   '- 解決できない動的参照: ' + unresolvedDynamic.length,
   '- 参照先なし: ' + missingRefs.length,
@@ -377,8 +410,19 @@ const section = [
   '### 参照先なし（本体コード）',
   ...mainMissingRefs.map((ref) => '- ' + ref.pattern + ' [辞書由来: なし] (' + ref.kind + '; ' + ref.source + ')'),
   '',
-  '### 本体と Product のキー衝突',
-  ...collisions.map((key) => '- ' + formatKey(key)),
+  '### 本体と Product のキー衝突（同値: 重複のみ）',
+  ...sameValueCollisions.map((key) => '- ' + formatKey(key)),
+  '',
+  '### 本体と Product のキー衝突（値違い）',
+  '',
+  '| キー | 本体の値 | Product の値 |',
+  '|---|---|---|',
+  ...diffValueCollisions.map(
+    (key) => '| ' + key + ' | ' + (leafValues.get(key)?.get('main') ?? '') + ' | ' + (leafValues.get(key)?.get('Product') ?? '') + ' |'
+  ),
+  '',
+  '### 本体と Product のキー衝突（型違い）',
+  ...typeCollisions.map((key) => '- ' + key + ' [本体: ' + pathKinds.get(key)?.get('main') + ' / Product: ' + pathKinds.get(key)?.get('Product') + ']'),
   '',
   '### 要手動確認(t(variable))',
   ...unresolvedManualReview.map((ref) => '- ' + ref.pattern + ' (' + ref.source + ')'),
@@ -389,7 +433,7 @@ const section = [
   '### 参照ゼロ候補',
   ...unused.map((key) => '- ' + formatKey(key)),
   '',
-  '### Product 側の参照ゼロ候補',
+  '### Product コードから直接参照されないキー(本体コード経由の参照を含む)',
   ...productUnused.map((key) => '- ' + formatKey(key)),
   '',
   '### 動的参照でのみ到達できるキー',

@@ -1,17 +1,18 @@
 # Editor i18n 使用状況レポート
 
-## 検証強化レポート: 2026-12-10T03:42:51.237Z
+## 検証強化レポート: 2026-12-10T04:26:02.857Z
 
-- 本体辞書の葉キー数: 1353
+- 本体辞書の葉キー数: 1357
 - Product 辞書の葉キー数: 577
-- 合成後のユニーク葉キー数: 1710
-- main 葉キー数(比較元): 1353
-- main → 現ブランチ差: +0
-- 参照あり(静的・動的): 1689
-- 参照ゼロ候補: 21
-- Product 側の参照ゼロ候補: 321
-- 本体/Product キー衝突: 220
-- 動的参照でのみ到達: 462
+- 合成後のユニーク葉キー数: 1714
+- main 葉キー数(比較元): 1432
+- main → 現ブランチ差: -75
+- 参照あり(静的・動的): 1707
+- 参照ゼロ候補: 7
+- Product コードから直接参照されないキー(本体コード経由の参照を含む): 307
+- 参照状況: 本体コードのみ 1422 / Product コードのみ 260 / 両方 25 / どこからも参照されない 7
+- 本体/Product キー衝突: 220（同値 220 / 値違い 0 / 型違い 0）
+- 動的参照でのみ到達: 476
 - 解決できない動的参照: 0
 - 参照先なし: 0
 - 要手動確認(t(variable)): 0
@@ -20,7 +21,7 @@
 
 ### 参照先なし（本体コード）
 
-### 本体と Product のキー衝突
+### 本体と Product のキー衝突（同値: 重複のみ）
 - mapText.gameMeta.GouseiSuika.label [本体 + Product]
 - mapText.gameMeta.GouseiSuika.description [本体 + Product]
 - mapText.gameMeta.CommentBot.label [本体 + Product]
@@ -242,6 +243,13 @@
 - uiSettings.commentBubble.preview.sample1 [本体 + Product]
 - uiSettings.commentBubble.preview.sample2 [本体 + Product]
 
+### 本体と Product のキー衝突（値違い）
+
+| キー | 本体の値 | Product の値 |
+|---|---|---|
+
+### 本体と Product のキー衝突（型違い）
+
 ### 要手動確認(t(variable))
 
 ### 中継点として許可した部品
@@ -262,24 +270,10 @@
 - uiSettings.editorSections.unused.description [Product]
 - uiSettings.common.unregisteredDescription [Product]
 - uiSettings.commentBubble.persistentCharacter.none [Product]
-- uiSettings.flightSeat.presets.grid3x3 [Product]
-- uiSettings.flightSeat.presets.row [Product]
-- uiSettings.flightSeat.presets.column [Product]
-- uiSettings.flightSeat.presets.standardCabin [Product]
-- uiSettings.flightSeat.presets.regionalJet [Product]
-- uiSettings.flightSeat.presets.wideBody [Product]
-- uiSettings.flightSeat.presets.fullLongHaul [Product]
-- uiSettings.flightSeat.presets.jumboCabin [Product]
-- uiSettings.flightSeat.presets.normalClass [Product]
-- uiSettings.flightSeat.presets.smallClass [Product]
-- uiSettings.flightSeat.presets.twoClasses [Product]
-- uiSettings.flightSeat.presets.wholeGrade [Product]
-- uiSettings.flightSeat.presets.friends100 [Product]
-- uiSettings.flightSeat.presets.fill300 [Product]
 - uiSettings.labelMaker.component.label [Product]
 - uiSettings.labelMaker.component.description [Product]
 
-### Product 側の参照ゼロ候補
+### Product コードから直接参照されないキー(本体コード経由の参照を含む)
 - mapText.gameMeta.GouseiSuika.label [本体 + Product]
 - mapText.gameMeta.GouseiSuika.description [本体 + Product]
 - mapText.gameMeta.CommentBot.label [本体 + Product]
@@ -585,20 +579,6 @@
 - uiSettings.slots.characterStage.motionDuration.description [Product]
 - uiSettings.slots.characterStage.anchor.description [Product]
 - uiSettings.commentBubble.persistentCharacter.none [Product]
-- uiSettings.flightSeat.presets.grid3x3 [Product]
-- uiSettings.flightSeat.presets.row [Product]
-- uiSettings.flightSeat.presets.column [Product]
-- uiSettings.flightSeat.presets.standardCabin [Product]
-- uiSettings.flightSeat.presets.regionalJet [Product]
-- uiSettings.flightSeat.presets.wideBody [Product]
-- uiSettings.flightSeat.presets.fullLongHaul [Product]
-- uiSettings.flightSeat.presets.jumboCabin [Product]
-- uiSettings.flightSeat.presets.normalClass [Product]
-- uiSettings.flightSeat.presets.smallClass [Product]
-- uiSettings.flightSeat.presets.twoClasses [Product]
-- uiSettings.flightSeat.presets.wholeGrade [Product]
-- uiSettings.flightSeat.presets.friends100 [Product]
-- uiSettings.flightSeat.presets.fill300 [Product]
 - uiSettings.labelMaker.component.label [Product]
 - uiSettings.labelMaker.component.description [Product]
 
@@ -745,6 +725,23 @@
 - mapText.uiKind.amidakujiUi.label [Product]
 - mapText.uiKind.liveClock.label [Product]
 - mapText.uiKind.toastWidgets.label [Product]
+- mapText.uiKind.characterStage.description [本体 + Product]
+- mapText.uiKind.commentBubble.description [本体 + Product]
+- mapText.uiKind.gameRanking.description [本体 + Product]
+- mapText.uiKind.cookieCounter.description [本体]
+- mapText.uiKind.kujibikiPanel.description [本体 + Product]
+- mapText.uiKind.userComment.description [本体]
+- mapText.uiKind.userBoard.description [本体 + Product]
+- mapText.uiKind.deadAir.description [Product]
+- mapText.uiKind.flightSeat.description [Product]
+- mapText.uiKind.lifeHourglass.description [Product]
+- mapText.uiKind.liverBingo.description [Product]
+- mapText.uiKind.labelMaker.description [Product]
+- mapText.uiKind.snipeTimer.description [Product]
+- mapText.uiKind.flashBanner.description [Product]
+- mapText.uiKind.amidakujiUi.description [Product]
+- mapText.uiKind.liveClock.description [Product]
+- mapText.uiKind.toastWidgets.description [Product]
 - uiSettings.fontFamily.categories.all [本体 + Product]
 - uiSettings.fontFamily.categories.gothic [本体 + Product]
 - uiSettings.fontFamily.categories.mincho [本体 + Product]
@@ -843,23 +840,55 @@
 - mapText.reactionCondition.equal.description [本体]
 - mapText.reactionCondition.burstReach.description [本体]
 - mapText.reactionCondition.burstDrop.description [本体]
-- mapText.uiKind.characterStage.description [本体 + Product]
-- mapText.uiKind.commentBubble.description [本体 + Product]
-- mapText.uiKind.gameRanking.description [本体 + Product]
-- mapText.uiKind.cookieCounter.description [本体]
-- mapText.uiKind.kujibikiPanel.description [本体 + Product]
-- mapText.uiKind.userComment.description [本体]
-- mapText.uiKind.userBoard.description [本体 + Product]
-- mapText.uiKind.deadAir.description [Product]
-- mapText.uiKind.flightSeat.description [Product]
-- mapText.uiKind.lifeHourglass.description [Product]
-- mapText.uiKind.liverBingo.description [Product]
-- mapText.uiKind.labelMaker.description [Product]
-- mapText.uiKind.snipeTimer.description [Product]
-- mapText.uiKind.flashBanner.description [Product]
-- mapText.uiKind.amidakujiUi.description [Product]
-- mapText.uiKind.liveClock.description [Product]
-- mapText.uiKind.toastWidgets.description [Product]
+- mapText.gameOutputs.GouseiSuika.gouseisuika_points [本体 + Product]
+- mapText.gameOutputs.BomberSpin.bomberspin_payout [Product]
+- mapText.gameOutputs.DwarfBomb.dwarfbomb_payout [Product]
+- mapText.gameOutputs.DwarfBomb.dwarfbomb_day [Product]
+- mapText.gameOutputs.MultiplyBonanza.multiplybonanza_payout [Product]
+- mapText.gameOutputs.HugEmAll.hugemall_payout [Product]
+- mapText.gameOutputs.GoogolClover.googolclover_score [Product]
+- mapText.gameParams.UserTagRegister.mode.options.fixed [本体]
+- mapText.gameParams.UserTagRegister.mode.options.regex [本体]
+- mapText.gameParams.GouseiSuika.mode.label [本体 + Product]
+- mapText.gameParams.GouseiSuika.life.label [本体 + Product]
+- mapText.gameParams.CommentBot.theme.label [本体 + Product]
+- mapText.gameParams.CommentBot.name.label [本体 + Product]
+- mapText.gameParams.CommentBot.comments.label [本体 + Product]
+- mapText.gameParams.CommentBot.users.label [本体 + Product]
+- mapText.gameParams.UserTagRegister.key.label [本体]
+- mapText.gameParams.UserTagRegister.mode.label [本体]
+- mapText.gameParams.UserTagRegister.value.label [本体]
+- mapText.gameParams.UserTagRegister.pattern.label [本体]
+- mapText.gameParams.BomberSpin.symbol.label [Product]
+- mapText.gameParams.BomberSpin.spin.label [Product]
+- mapText.gameParams.DwarfBomb.mode.label [Product]
+- mapText.gameParams.MultiplyBonanza.mode.label [Product]
+- mapText.gameParams.HugEmAll.mode.label [Product]
+- mapText.gameParams.FortuneRanking.projectName.label [Product]
+- mapText.gameParams.FortuneRanking.fruits.label [Product]
+- mapText.gameParams.SnipeTimer.min.label [Product]
+- mapText.gameParams.SnipeTimer.max.label [Product]
+- mapText.gameParams.SnipeTimer.adjust.label [Product]
+- mapText.gameParams.GouseiSuika.mode.description [本体 + Product]
+- mapText.gameParams.GouseiSuika.life.description [本体 + Product]
+- mapText.gameParams.CommentBot.theme.description [本体 + Product]
+- mapText.gameParams.CommentBot.name.description [本体 + Product]
+- mapText.gameParams.CommentBot.comments.description [本体 + Product]
+- mapText.gameParams.CommentBot.users.description [本体 + Product]
+- mapText.gameParams.UserTagRegister.key.description [本体]
+- mapText.gameParams.UserTagRegister.mode.description [本体]
+- mapText.gameParams.UserTagRegister.value.description [本体]
+- mapText.gameParams.UserTagRegister.pattern.description [本体]
+- mapText.gameParams.BomberSpin.symbol.description [Product]
+- mapText.gameParams.BomberSpin.spin.description [Product]
+- mapText.gameParams.DwarfBomb.mode.description [Product]
+- mapText.gameParams.MultiplyBonanza.mode.description [Product]
+- mapText.gameParams.HugEmAll.mode.description [Product]
+- mapText.gameParams.FortuneRanking.projectName.description [Product]
+- mapText.gameParams.FortuneRanking.fruits.description [Product]
+- mapText.gameParams.SnipeTimer.min.description [Product]
+- mapText.gameParams.SnipeTimer.max.description [Product]
+- mapText.gameParams.SnipeTimer.adjust.description [Product]
 - scenarioStep.wordParty.none [本体]
 - scenarioStep.wordParty.fixed [本体]
 - scenarioStep.wordParty.viewer [本体]
@@ -922,55 +951,6 @@
 - uiSettings.slots.characterStage.clearPrevious.description [Product]
 - uiSettings.slots.characterStage.motionDuration.description [Product]
 - uiSettings.slots.characterStage.anchor.description [Product]
-- mapText.gameOutputs.GouseiSuika.gouseisuika_points [本体 + Product]
-- mapText.gameOutputs.BomberSpin.bomberspin_payout [Product]
-- mapText.gameOutputs.DwarfBomb.dwarfbomb_payout [Product]
-- mapText.gameOutputs.DwarfBomb.dwarfbomb_day [Product]
-- mapText.gameOutputs.MultiplyBonanza.multiplybonanza_payout [Product]
-- mapText.gameOutputs.HugEmAll.hugemall_payout [Product]
-- mapText.gameOutputs.GoogolClover.googolclover_score [Product]
-- mapText.gameParams.UserTagRegister.mode.options.fixed [本体]
-- mapText.gameParams.UserTagRegister.mode.options.regex [本体]
-- mapText.gameParams.GouseiSuika.mode.label [本体 + Product]
-- mapText.gameParams.GouseiSuika.life.label [本体 + Product]
-- mapText.gameParams.CommentBot.theme.label [本体 + Product]
-- mapText.gameParams.CommentBot.name.label [本体 + Product]
-- mapText.gameParams.CommentBot.comments.label [本体 + Product]
-- mapText.gameParams.CommentBot.users.label [本体 + Product]
-- mapText.gameParams.UserTagRegister.key.label [本体]
-- mapText.gameParams.UserTagRegister.mode.label [本体]
-- mapText.gameParams.UserTagRegister.value.label [本体]
-- mapText.gameParams.UserTagRegister.pattern.label [本体]
-- mapText.gameParams.BomberSpin.symbol.label [Product]
-- mapText.gameParams.BomberSpin.spin.label [Product]
-- mapText.gameParams.DwarfBomb.mode.label [Product]
-- mapText.gameParams.MultiplyBonanza.mode.label [Product]
-- mapText.gameParams.HugEmAll.mode.label [Product]
-- mapText.gameParams.FortuneRanking.projectName.label [Product]
-- mapText.gameParams.FortuneRanking.fruits.label [Product]
-- mapText.gameParams.SnipeTimer.min.label [Product]
-- mapText.gameParams.SnipeTimer.max.label [Product]
-- mapText.gameParams.SnipeTimer.adjust.label [Product]
-- mapText.gameParams.GouseiSuika.mode.description [本体 + Product]
-- mapText.gameParams.GouseiSuika.life.description [本体 + Product]
-- mapText.gameParams.CommentBot.theme.description [本体 + Product]
-- mapText.gameParams.CommentBot.name.description [本体 + Product]
-- mapText.gameParams.CommentBot.comments.description [本体 + Product]
-- mapText.gameParams.CommentBot.users.description [本体 + Product]
-- mapText.gameParams.UserTagRegister.key.description [本体]
-- mapText.gameParams.UserTagRegister.mode.description [本体]
-- mapText.gameParams.UserTagRegister.value.description [本体]
-- mapText.gameParams.UserTagRegister.pattern.description [本体]
-- mapText.gameParams.BomberSpin.symbol.description [Product]
-- mapText.gameParams.BomberSpin.spin.description [Product]
-- mapText.gameParams.DwarfBomb.mode.description [Product]
-- mapText.gameParams.MultiplyBonanza.mode.description [Product]
-- mapText.gameParams.HugEmAll.mode.description [Product]
-- mapText.gameParams.FortuneRanking.projectName.description [Product]
-- mapText.gameParams.FortuneRanking.fruits.description [Product]
-- mapText.gameParams.SnipeTimer.min.description [Product]
-- mapText.gameParams.SnipeTimer.max.description [Product]
-- mapText.gameParams.SnipeTimer.adjust.description [Product]
 - mapText.omikujiControlCommand.return.label [本体 + Product]
 - mapText.omikujiControlCommand.continue.label [本体 + Product]
 - mapText.omikujiItemKind.scenario.label [本体 + Product]
@@ -1041,6 +1021,20 @@
 - appInfoEditor.features.ui.description [本体]
 - appInfoEditor.features.layout.description [本体]
 - appInfoEditor.features.gameScript.description [本体]
+- uiSettings.flightSeat.presets.grid3x3 [Product]
+- uiSettings.flightSeat.presets.row [Product]
+- uiSettings.flightSeat.presets.column [Product]
+- uiSettings.flightSeat.presets.standardCabin [Product]
+- uiSettings.flightSeat.presets.regionalJet [Product]
+- uiSettings.flightSeat.presets.wideBody [Product]
+- uiSettings.flightSeat.presets.fullLongHaul [Product]
+- uiSettings.flightSeat.presets.jumboCabin [Product]
+- uiSettings.flightSeat.presets.normalClass [Product]
+- uiSettings.flightSeat.presets.smallClass [Product]
+- uiSettings.flightSeat.presets.twoClasses [Product]
+- uiSettings.flightSeat.presets.wholeGrade [Product]
+- uiSettings.flightSeat.presets.friends100 [Product]
+- uiSettings.flightSeat.presets.fill300 [Product]
 - uiSettings.labelMaker.target.options.user [Product]
 - uiSettings.labelMaker.target.options.draw [Product]
 - uiSettings.flightSeat.statKey.userName [Product]
