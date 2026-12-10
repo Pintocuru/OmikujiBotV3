@@ -8,15 +8,15 @@
   "scripts": {
     "dev": "tsx server/start-dev-server.ts",
     "fix": "tsx tools/runFix.ts",
-    "check": "npm run tsc && npm run depcruise && npm run test && npm run test:product",
+    "check": "i18n:usage && npm run tsc && npm run depcruise && npm run test && npm run test:product",
     "tsc": "tsx tools/runCheck.ts vue-tsc",
     "depcruise": "tsx tools/runCheck.ts depcruise",
+    "i18n:usage": "tsx tools/i18n-usage.ts",
     "test": "vitest run",
     "test:product": "cross-env OMIKUJI_TEST_TARGET=product vitest run",
     "build": "tsx packages/build.ts",
     "build:private": "tsx products/packages/build.ts",
-    "build:plugin": "vite build --config tools/viteConfig/vite.botPlugin.build.ts",
-    "i18n:usage": "tsx scripts/i18n-usage.ts"
+    "build:plugin": "vite build --config tools/viteConfig/vite.botPlugin.build.ts"
   },
   "type": "module",
   "author": "Pintocuru",

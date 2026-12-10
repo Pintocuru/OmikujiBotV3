@@ -1,13 +1,13 @@
 # Editor i18n 使用状況レポート
 
-## 検証強化レポート: 2026-12-09T21:05:37.132Z
+## 検証強化レポート: 2026-12-10T03:03:49.485Z
 
-- main 葉キー数: 1432
+- main 葉キー数: 1353
 - 現ブランチ葉キー数: 1353
-- main → 現ブランチ差: -79
+- main → 現ブランチ差: +0
 - 参照あり(静的・動的): 1353
 - 参照ゼロ候補: 0
-- 動的参照でのみ到達: 369
+- 動的参照でのみ到達: 362
 - 解決できない動的参照: 0
 - 参照先なし: 0
 - 要手動確認(t(variable)): 0
@@ -26,6 +26,7 @@
 - src/manager/components/ManagerFileItem.vue
 - src/common/buildValidation/DataMismatchNotice.vue
 - src/editor/parts/IconRadioGroup.vue
+- src/editor/parts/IconButton.vue
 
 ### 参照ゼロ候補
 
@@ -155,18 +156,6 @@
 - uiSettings.characterStage.slots.anchors.bottomLeft
 - uiSettings.characterStage.slots.anchors.bottom
 - uiSettings.characterStage.slots.anchors.bottomRight
-- mapText.uiLayout.commentBubble.description
-- mapText.uiLayout.gameRanking.description
-- mapText.uiLayout.cookieCounter.description
-- mapText.uiLayout.kujibikiPanel.description
-- mapText.uiLayout.userComment.description
-- mapText.uiLayout.userBoard.description
-- mapText.uiLayout.commentBubble.label
-- mapText.uiLayout.gameRanking.label
-- mapText.uiLayout.cookieCounter.label
-- mapText.uiLayout.kujibikiPanel.label
-- mapText.uiLayout.userComment.label
-- mapText.uiLayout.userBoard.label
 - mapText.uiKind.characterStage.label
 - mapText.uiKind.commentBubble.label
 - mapText.uiKind.gameRanking.label
@@ -207,13 +196,6 @@
 - editorPreview.testComment.themes.game
 - editorPreview.testComment.themes.music
 - editorPreview.testComment.themes.craft
-- common.actions.addValue
-- common.actions.drawTest
-- common.actions.edit
-- common.actions.moveDown
-- common.actions.moveUp
-- common.actions.regenerate
-- common.actions.clear
 - editorUi.colorPicker.tabs.cute
 - editorUi.colorPicker.tabs.cool
 - editorUi.colorPicker.tabs.cyber
@@ -393,6 +375,18 @@
 - mapText.characterEmotion.angry.label
 - mapText.characterEmotion.thinking.label
 - appInfoEditor.settings.generator.commentType.options.OneComme
+- mapText.uiLayout.commentBubble.label
+- mapText.uiLayout.gameRanking.label
+- mapText.uiLayout.cookieCounter.label
+- mapText.uiLayout.kujibikiPanel.label
+- mapText.uiLayout.userComment.label
+- mapText.uiLayout.userBoard.label
+- mapText.uiLayout.commentBubble.description
+- mapText.uiLayout.gameRanking.description
+- mapText.uiLayout.cookieCounter.description
+- mapText.uiLayout.kujibikiPanel.description
+- mapText.uiLayout.userComment.description
+- mapText.uiLayout.userBoard.description
 - appInfoEditor.features.ui.title
 - appInfoEditor.features.layout.title
 - appInfoEditor.features.gameScript.title
