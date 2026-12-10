@@ -49,7 +49,7 @@ export const RANKING_LIMIT = 50
 export const RANKING_STRIP_SIZE = 10
 
 /** RankingPlain (背景なし) の表示上限。ゲーム画面に重ねるため、Ranking より少なくしてある */
-export const RANKING_PLAIN_LIMIT = 10
+export const RANKING_PLAIN_LIMIT = 50
 
 /** 0 点のユーザーを除く (得点を持つユーザーだけを順位の対象にする) */
 export const excludeZeroScore = (users: UserStatsRecord[]): UserStatsRecord[] =>
