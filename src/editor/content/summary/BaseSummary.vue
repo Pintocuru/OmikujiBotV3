@@ -9,11 +9,9 @@
     :description="
       selectedCategory === 'placeholders' || selectedCategory === 'characters' ? `key: ${selectedRecord?.key}` : ''
     "
+    show-edit
+    @edit="editOpen = true"
   >
-    <template #label-extra>
-      <IconButton action="edit" size="xs" variant="secondary" @click="editOpen = true" />
-    </template>
-
     <section v-if="selectedRecord" class="rounded-box p-2 space-y-2">
       <div v-if="selectedRecord.description" class="wrap-break-word">
         {{ selectedRecord.description }}
@@ -39,7 +37,6 @@
   import { useSelectedRecord } from '../composables/useSelectedRecord'
   import ItemEditDialog from './ItemEditDialog.vue'
   import SettingItem from '@/editor/parts/SettingItem.vue'
-  import IconButton from '@/editor/parts/IconButton.vue'
 
   const { selectedCategory, selectedItemKey } = storeToRefs(useNavigationStore())
   const { selectedRecord } = useSelectedRecord()

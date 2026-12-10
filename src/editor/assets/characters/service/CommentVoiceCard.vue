@@ -1,11 +1,7 @@
 <!-- src/editor/assets/characters/service/CommentVoiceCard.vue -->
 <!-- BOTコメント表現の要約(表示方法・枠・表示用画像)。編集はダイアログで行い、入力は即時に反映される -->
 <template>
-  <SettingItem icon="Send" layout="vertical" labelKey="characterService.voice.label">
-    <template #label-extra>
-      <IconButton action="edit" size="sm" variant="secondary" @click="editOpen = true" />
-    </template>
-
+  <SettingItem icon="Send" layout="vertical" labelKey="characterService.voice.label" show-edit @edit="editOpen = true">
     <div class="flex flex-col gap-4 p-2">
       <div class="flex gap-2">
         <span class="badge badge-primary">{{ t(`mapText.displayMode.${currentOption.mode}.label`) }}</span>
@@ -41,7 +37,6 @@
   import BaseDialog from '@/editor/parts/BaseDialog.vue'
   import CommentVoiceSettings from './CommentVoiceSettings.vue'
   import SettingItem from '@/editor/parts/SettingItem.vue'
-  import IconButton from '@/editor/parts/IconButton.vue'
 
   const props = defineProps<{
     modelValue?: DisplayOptionType

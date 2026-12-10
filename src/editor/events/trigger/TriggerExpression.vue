@@ -4,17 +4,9 @@
     icon="Brackets"
     labelKey="triggerExpression.label"
     descriptionKey="triggerExpression.description"
-    :helpUrl="TRIGGER_EXPRESSION_HELP_URL"
-    :helpLabel="t('triggerExpression.helpLabel')"
+    infoKey="triggerExpression.info"
+    :infoUrl="TRIGGER_EXPRESSION_HELP_URL"
   >
-    <template #help>
-      <p class="text-xs">{{ t('triggerExpression.helpDescription') }}</p>
-      <div class="text-xs">
-        <p class="font-semibold">{{ t('triggerExpression.helpExampleLabel') }}</p>
-        <code class="block mt-1">lc >= 10</code>
-        <code class="block">price >= 500</code>
-      </div>
-    </template>
     <input type="text" v-model="text" :placeholder="'<<lc>> > 20'" class="input input-bordered w-full font-mono" />
   </SettingItem>
 </template>

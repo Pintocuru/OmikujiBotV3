@@ -72,8 +72,7 @@ export const eventTriggersMessages = {
     rangeUnit: '秒',
     conditionLabel: '動作条件（判定式）',
     conditionDescription: '式が成立したときだけ実行。空欄なら常に実行',
-    conditionHelpLabel: '書き方と例',
-    conditionHelpDescription: '空欄なら毎回実行します。式が true のとき実行し、false のときはその回をスキップします。',
-    conditionHelpExampleLabel: '例',
+    conditionInfo:
+      '空欄なら毎回実行します。式が true のとき実行し、false のときはその回をスキップします。\n\n例\nfireworks_on == 1\nannounce_count < 5',
   },
 } as const

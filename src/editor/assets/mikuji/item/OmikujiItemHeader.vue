@@ -25,9 +25,6 @@
       labelKey="omikujiItem.header.cooldown.label"
       descriptionKey="omikujiItem.header.cooldown.description"
     >
-      <template #label-extra>
-        <CooldownHelpButton />
-      </template>
       <div class="flex items-center gap-1">
         <input
           type="number"
@@ -36,6 +33,7 @@
           step="0.1"
           class="input input-bordered input-sm w-full"
         />
+        <CooldownHelpButton />
       </div>
     </SettingItem>
   </div>
