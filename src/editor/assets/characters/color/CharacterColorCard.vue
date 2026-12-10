@@ -1,10 +1,7 @@
 <!-- src/editor/assets/characters/color/CharacterColorCard.vue -->
 <!-- キャラクターの色の要約カード(フキダシのサンプルと、4色の色見本)。編集はダイアログで行い、入力は即時に反映される -->
 <template>
-  <SettingItem icon="Palette" layout="vertical" labelKey="characterService.cards.edit">
-    <template #label-extra>
-      <IconButton action="edit" size="sm" variant="secondary" @click="editOpen = true" />
-    </template>
+  <SettingItem icon="Palette" layout="vertical" labelKey="characterService.cards.edit" show-edit @edit="editOpen = true">
     <div class="flex flex-col gap-4 p-2">
       <!-- 色見本 -->
       <ul class="flex gap-x-4 gap-y-2 text-sm">
@@ -38,7 +35,6 @@
   import BaseDialog from '@/editor/parts/BaseDialog.vue'
   import CharacterColorSettings from './CharacterColorSettings.vue'
   import SettingItem from '@/editor/parts/SettingItem.vue'
-  import IconButton from '@/editor/parts/IconButton.vue'
 
   const props = defineProps<{
     modelValue?: CharacterColorType
