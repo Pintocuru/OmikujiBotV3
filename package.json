@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "tsx server/start-dev-server.ts",
     "fix": "tsx tools/runFix.ts",
-    "check": "i18n:usage && npm run tsc && npm run depcruise && npm run test && npm run test:product",
+    "check": "npm run i18n:usage && npm run tsc && npm run depcruise && npm run test && npm run test:product",
     "tsc": "tsx tools/runCheck.ts vue-tsc",
     "depcruise": "tsx tools/runCheck.ts depcruise",
     "i18n:usage": "tsx tools/i18n-usage.ts",
