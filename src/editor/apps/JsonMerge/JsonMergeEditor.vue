@@ -18,10 +18,7 @@
           上から順に取り込み、最後に本体を重ねます。同じキーは後のものが優先されます。
         </p>
       </div>
-      <button type="button" class="btn btn-sm btn-secondary gap-2 shrink-0" @click="addItem">
-        <Plus class="w-4 h-4" />
-        マージ元を追加
-      </button>
+      <IconButton action="add" size="sm" variant="secondary" class="shrink-0" @click="addItem" />
     </div>
 
     <NoParamsCard v-if="items.length === 0" message="マージ元なし" sub="「マージ元を追加」から追加" />
@@ -119,9 +116,10 @@
   import { computed } from 'vue'
   import { storeToRefs } from 'pinia'
   import { VueDraggable } from 'vue-draggable-plus'
-  import { AlertTriangle, Flag, GripVertical, Info, Plus } from '@lucide/vue'
+  import { AlertTriangle, Flag, GripVertical, Info } from '@lucide/vue'
   import NoParamsCard from '@/editor/parts/NoParamsCard.vue'
   import SettingItem from '@/editor/parts/SettingItem.vue'
+  import IconButton from '@/editor/parts/IconButton.vue'
   import MenuDropdown from '@/editor/parts/MenuDropdown.vue'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
   import JsonMergeSourceFileSelector from './JsonMergeSourceFileSelector.vue'

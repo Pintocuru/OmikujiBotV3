@@ -28,10 +28,7 @@
           </button>
 
           <!-- シナリオ編集画面へ飛ぶボタン -->
-          <button class="btn btn-xs btn-secondary gap-2" @click="goToScenario">
-            <ExternalLink class="w-4 h-4" />
-            {{ t('omikujiItem.scenario.edit') }}
-          </button>
+          <IconButton action="open" variant="secondary" tip-key="omikujiItem.scenario.edit" @click="goToScenario" />
 
           <!-- 同じシナリオを実行する、ほかのおみくじの数 -->
           <span v-if="sharedCount > 0" class="badge badge-sm badge-outline">
@@ -59,13 +56,14 @@
 <script setup lang="ts">
   import { computed, ref } from 'vue'
   import { useI18n } from 'vue-i18n'
-  import { Ban, ExternalLink, Zap } from '@lucide/vue'
+  import { Ban, Zap } from '@lucide/vue'
   import type { OmikujiItemType } from '@/types/OmikujiData/'
   import { useGetAssetData } from '@/editor/stores/useGetAssetData'
   import { useNavigationStore } from '@/editor/stores/useNavigationStore'
   import { useReferenceGraph } from '@/editor/helpers/referenceGraph/useReferenceGraph'
   import ScenarioPickerDialog from './ScenarioPickerDialog.vue'
   import SettingItem from '@/editor/parts/SettingItem.vue'
+  import IconButton from '@/editor/parts/IconButton.vue'
 
   const props = defineProps<{ omikujiItem: OmikujiItemType }>()
   const emit = defineEmits<{ update: [item: OmikujiItemType] }>()

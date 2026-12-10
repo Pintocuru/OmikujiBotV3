@@ -107,6 +107,14 @@
     :helpUrl="TIMER_CONDITION_HELP_URL"
     :helpLabel="t('timerInterval.conditionHelpLabel')"
   >
+    <template #help>
+      <p class="text-xs">{{ t('timerInterval.conditionHelpDescription') }}</p>
+      <div class="text-xs">
+        <p class="font-semibold">{{ t('timerInterval.conditionHelpExampleLabel') }}</p>
+        <code class="block mt-1">fireworks_on == 1</code>
+        <code class="block">announce_count &lt; 5</code>
+      </div>
+    </template>
     <input
       type="text"
       :value="modelValue.expression ?? ''"
@@ -123,8 +131,9 @@
   import SettingItem from '@/editor/parts/SettingItem.vue'
   import { TimerEventType } from '@/types/OmikujiData'
   import { TIMER_CONDITION_HELP_URL } from '@/editor/constants/docsUrl'
+  import { formatDuration } from '@/common/formatDuration'
 
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
 
   type TimerIntervalModel = {
     mode: TimerEventType['mode']
@@ -151,7 +160,7 @@
 
   const intervalPresets = computed(() =>
     [30, 60, 120, 180, 300, 600, 900, 1800, 3600].map((value) => ({
-      label: t(`timerInterval.presets.s${value}`),
+      label: formatDuration(value, locale.value),
       value,
     }))
   )

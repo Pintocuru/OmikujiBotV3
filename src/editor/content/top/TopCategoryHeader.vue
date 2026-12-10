@@ -7,7 +7,7 @@
         <slot name="help" />
       </template>
       <span class="text-sm font-normal text-base-content/60">
-        {{ t(count === 1 ? 'topPage.countOne' : 'topPage.count', { count }) }}
+        {{ t('topPage.count', { count }) }}
       </span>
     </SubSectionHeader>
   </div>

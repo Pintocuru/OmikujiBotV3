@@ -49,7 +49,7 @@
     const t = i18n.global.t
     return {
       ok: t('dialog.ok'),
-      cancel: t('dialog.cancel'),
+      cancel: t('common.actions.cancel'),
       confirm: t('dialog.confirm'),
       delete: t('dialog.delete'),
       deleteTitle: t('dialog.deleteTitle'),

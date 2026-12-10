@@ -3,9 +3,7 @@
   <div class="space-y-3">
     <div class="flex items-center justify-between">
       <h4 class="font-semibold text-md">{{ t('characterChanger.mappingTitle') }}</h4>
-      <button class="btn btn-sm btn-ghost" @click="$emit('clearAll')" :disabled="!hasChanges">
-        {{ t('mapping.clearAll') }}
-      </button>
+      <IconButton action="clear" size="sm" :disabled="!hasChanges" @click="$emit('clearAll')" />
     </div>
 
     <div
@@ -55,6 +53,7 @@
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
   import { useCharacterLookup } from './composables/useCharacterLookup'
+  import IconButton from '@/editor/parts/IconButton.vue'
 
   const { t } = useI18n()
 
@@ -72,7 +71,7 @@
 
   const { characterArray, getCharacterName } = useCharacterLookup()
 
-  const usageInUse = (count: number) => t(`mapping.usageInUse.${count === 1 ? 'one' : 'other'}`, { count })
+  const usageInUse = (count: number) => t('mapping.usageInUse', { count })
 
   // マッピング値を取得
   const getMappingValue = (charKey: string) => props.characterMappings[charKey] || ''

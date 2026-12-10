@@ -6,7 +6,6 @@ export const appItemsCharactersMessages = {
   characterImage: {
     newEmotionPlaceholder: '新しいエモーションキー（例: surprised）',
     numericKeyError: '数字だけのキーは使えません。英字を含めてください。',
-    add: '追加',
     animation: {
       title: 'アニメーション・プレビュー',
       type: '動作タイプ',
@@ -33,8 +32,6 @@ export const appItemsCharactersMessages = {
     layer: {
       title: '画像レイヤー',
       add: 'レイヤーを追加',
-      moveUp: 'レイヤーを上へ移動',
-      moveDown: 'レイヤーを下へ移動',
       remove: 'レイヤーを削除',
       path: 'レイヤー{n}の画像パス',
       detect: '画像を検出',
@@ -70,14 +67,14 @@ export const appItemsCharactersMessages = {
     },
     voice: {
       label: 'わんコメPost',
-      come: 'わんコメへのPost',
+      come: 'Post方法',
       desc: 'Post（投稿）の種類',
-      note1: 'わんコメに専用の枠を作成すると、各キャラクターごとに',
-      noteCode: '「読み上げ」設定',
-      note2: 'を個別に設定できます。',
-      seeAlso: '詳しくは',
+      note1: 'わんコメに専用の枠を作成すると、各キャラクターごとに「読み上げ」設定を個別に設定できます。',
+      noteCode: '',
+      note2: '',
+      seeAlso: '詳しくはこちら',
       link: '読み上げ機能を使う',
-      readIt: 'を参照',
+      readIt: '',
       frameLabel: '枠のID名',
       frameDesc: '空欄なら、わんコメの最上段の枠を使用',
       voiceNote1: 'わんコメの「規定読み上げエンジン」のボイスで読み上げます。',

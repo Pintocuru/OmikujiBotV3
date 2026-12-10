@@ -10,24 +10,18 @@
     />
 
     <template #hud>
-      <button
-        type="button"
-        class="btn btn-xs btn-ghost tooltip tooltip-left"
-        :data-tip="t('uiSettings.gameRanking.preview.add')"
-        :aria-label="t('uiSettings.gameRanking.preview.add')"
+      <IconButton
+        action="add"
+        tooltip-position="left"
+        tip-key="uiSettings.gameRanking.preview.add"
         @click="addPreviewMessage"
-      >
-        <Plus :size="16" />
-      </button>
-      <button
-        type="button"
-        class="btn btn-xs btn-ghost tooltip tooltip-left"
-        :data-tip="t('uiSettings.gameRanking.preview.clear')"
-        :aria-label="t('uiSettings.gameRanking.preview.clear')"
+      />
+      <IconButton
+        action="clear"
+        tooltip-position="left"
+        tip-key="uiSettings.gameRanking.preview.clear"
         @click="clearPreviewMessages"
-      >
-        <Trash2 :size="16" />
-      </button>
+      />
     </template>
   </HudPreview>
 
@@ -98,7 +92,6 @@
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
   import { computed, ref, watch } from 'vue'
-  import { Plus, Trash2 } from '@lucide/vue'
   import { storeToRefs } from 'pinia'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
   import { GameRankingType, rankingSortOrders } from '@/types/ui/game/GameRankingSchema'
@@ -111,6 +104,7 @@
   import GameRankingSelector from '@/ui/game/GameRanking/GameRankingSelector.vue'
   import SettingItem from '@/editor/parts/SettingItem.vue'
   import ColorPicker from '@/editor/parts/ColorPicker/ColorPicker.vue'
+  import IconButton from '@/editor/parts/IconButton.vue'
 
   const { t } = useI18n()
 

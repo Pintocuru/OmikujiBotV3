@@ -3,7 +3,7 @@
   <div class="flex justify-end gap-2">
     <button @click="onCancel" class="btn btn-sm btn-ghost gap-2">
       <X class="w-4 h-4" />
-      {{ t('modalFooter.cancel') }}
+      {{ t('common.actions.cancel') }}
     </button>
     <button @click="onSave" class="btn btn-sm btn-primary gap-2" :disabled="disabled">
       <Save class="w-4 h-4" />

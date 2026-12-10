@@ -1,0 +1,336 @@
+import {
+  execFileSync,
+} from 'node:child_process'
+import {
+  globSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs'
+import { dirname, resolve } from 'node:path'
+import { editorMessages } from '../src/i18n/editor'
+
+type Ref = { source: string; pattern: string; dynamic: boolean; kind: string }
+const leafKeys: string[] = []
+const allPaths = new Set<string>()
+const flatten = (value: unknown, prefix = ''): void => {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return
+  for (const [key, child] of Object.entries(value)) {
+    const path = prefix ? prefix + '.' + key : key
+    allPaths.add(path)
+    if (typeof child === 'string') leafKeys.push(path)
+    else flatten(child, path)
+  }
+}
+flatten(editorMessages.ja)
+
+const refs: Ref[] = []
+const unresolvedDynamic: Ref[] = []
+const missingRefs: Ref[] = []
+const manualReview: Ref[] = []
+const sourceFiles = [...globSync('src/**/*.ts'), ...globSync('src/**/*.vue')].filter((file) => {
+  const normalized = file.split(String.fromCharCode(92)).join('/')
+  // Console は src/i18n/console の独立辞書・独立 i18n インスタンスを使うため Editor 辞書の検証対象外。
+  return !normalized.includes('/i18n/editor/ja/') &&
+    !normalized.startsWith('src/i18n/console/') &&
+    !normalized.startsWith('src/console/')
+})
+const add = (source: string, pattern: string, kind: string) =>
+  refs.push({ source, pattern, dynamic: pattern.includes('__DYNAMIC_SEGMENT__') || pattern.includes('__DYNAMIC_MULTI_SEGMENT__'), kind })
+const toPattern = (
+  template: string,
+  constants: Map<string, string>,
+  functionTemplates: Map<string, string>,
+  unresolved: string[] = [],
+  depth = 0,
+): string => {
+  if (depth > 5) {
+    unresolved.push('template expansion depth exceeded')
+    return '__UNRESOLVED_DYNAMIC__'
+  }
+  return template.replace(/\$\{([^}]+)\}/g, (_match, expression: string) => {
+    const value = expression.trim()
+    const functionCall = value.match(/^([A-Za-z_$][\w$]*)\s*\(/)
+    if (functionCall) {
+      const functionTemplate = functionTemplates.get(functionCall[1])
+      if (functionTemplate === undefined) {
+        unresolved.push(value)
+        return '__UNRESOLVED_DYNAMIC__'
+      }
+      return toPattern(functionTemplate, constants, functionTemplates, unresolved, depth + 1)
+    }
+    const constant = constants.get(value)
+    if (constant !== undefined) {
+      return constant.includes('${')
+        ? toPattern(constant, constants, functionTemplates, unresolved, depth + 1)
+        : constant
+    }
+    return '__DYNAMIC_SEGMENT__'
+  })
+}
+const existsAsPath = (pattern: string): boolean =>
+  allPaths.has(pattern) || [...allPaths].some((path) => path.startsWith(pattern + '.'))
+const descendantLeaves = (pattern: string): string[] =>
+  leafKeys.filter((key) => key === pattern || key.startsWith(pattern + '.'))
+
+for (const file of sourceFiles) {
+  const source = readFileSync(file, 'utf8')
+  const sourcePath = file.split(String.fromCharCode(92)).join('/')
+  const constantStrings = new Map<string, string>([
+    ...[...source.matchAll(/\b(?:const|let)\s+(\w+)\s*=\s*(['"])([^'"\n]+)\2/g)].map((match) => [match[1], match[3]] as [string, string]),
+    ...[...source.matchAll(/\b(?:const|let)\s+(\w+)\s*=\s*`([^`]+)`/g)].map((match) => [match[1], match[2]] as [string, string]),
+  ])
+
+  // 関数呼び出しを含むテンプレート補間を、同一ファイル内の関数テンプレートへ展開する。
+  const functionTemplates = new Map<string, string>([
+    ...[...source.matchAll(/\b(?:const|let)\s+([A-Za-z_$][\w$]*)\s*=\s*\([^)]*\)\s*=>\s*`([^`]+)`/g)]
+      .map((match) => [match[1], match[2]] as [string, string]),
+    ...[...source.matchAll(/\bfunction\s+([A-Za-z_$][\w$]*)\s*\([^)]*\)\s*\{[\s\S]*?return\s+`([^`]+)`/g)]
+      .map((match) => [match[1], match[2]] as [string, string]),
+  ])
+  const addTemplatePattern = (template: string, kind: string) => {
+    const unresolved: string[] = []
+    const pattern = toPattern(template, constantStrings, functionTemplates, unresolved)
+    for (const expression of new Set(unresolved)) {
+      unresolvedDynamic.push({
+        source: sourcePath,
+        pattern: expression,
+        dynamic: true,
+        kind: kind + ': unresolved function interpolation',
+      })
+    }
+    if (!pattern.includes('__UNRESOLVED_DYNAMIC__')) add(sourcePath, pattern, kind)
+  }
+
+  // import alias が別関数を指す場合、そのローカル名 t は vue-i18n API として扱わない。
+  const hasNonI18nTAlias = [...source.matchAll(/import\s*\{([^}]+)\}\s*from\s*(['"])([^'"]+)\2/g)]
+    .some((match) => match[3] !== 'vue-i18n' && match[1].split(',').some((specifier) => /\bas\s+t\b/.test(specifier)))
+  const translationApis = hasNonI18nTAlias
+    ? '(?:te|tm|rt|tc|translate|\\$t)'
+    : '(?:t|te|tm|rt|tc|translate|\\$t)'
+
+  // vue-i18n のキー参照 API。別関数の alias t は除外する。
+  const staticCall = new RegExp('(?<![\\w$.])' + translationApis + String.raw`\s*\(\s*(['"])([^'"\n]+)\1`, 'g')
+  for (const match of source.matchAll(staticCall)) {
+    // コメント例 notify.success(t('...')) をキー参照として数えない。
+    if (match[2] !== '...') add(sourcePath, match[2], 'static call')
+  }
+  const dynamicCall = new RegExp('(?<![\\w$.])' + translationApis + "\\s*\\(\\s*`([^`]+)`", 'g')
+  for (const match of source.matchAll(dynamicCall)) addTemplatePattern(match[1], 'dynamic call')
+
+  // t(variable) のように引数の出所を静的に追えない参照は、未解決として隠さず手動確認へ出す。
+  const variableCall = new RegExp('(?<![\\w$.])' + translationApis + "\\s*\\(\\s*([A-Za-z_$][\\w$]*)\\s*[,)]", 'g')
+  for (const match of source.matchAll(variableCall)) {
+    const value = constantStrings.get(match[1])
+    if (value !== undefined) {
+      if (value.includes('${')) addTemplatePattern(value, 'dynamic variable call')
+      else add(sourcePath, value, 'dynamic variable call')
+    } else manualReview.push({
+      source: sourcePath,
+      pattern: match[1],
+      dynamic: true,
+      kind: 'variable key argument',
+    })
+  }
+
+  const keyProperty = /(?:labelKey|descriptionKey|titleKey|tipKey|label-key|description-key|title-key|tip-key|i18nPrefix|i18n-prefix|i18n-base-of|keyPrefix)\s*[:=]\s*(['"])([^'"\n]+)\1/g
+  for (const match of source.matchAll(keyProperty)) {
+    const value = match[2].trim()
+    // Vue の :labelKey="sec.labelKey" のような式は値そのものが翻訳キーではない。
+    if (/^[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*$/.test(value)) continue
+    // 属性式内の template literal は動的セグメントとして解決する。
+    if (value.startsWith('`') && value.endsWith('`')) {
+      addTemplatePattern(value.slice(1, -1), 'key property')
+    } else {
+      add(sourcePath, value, 'key property')
+    }
+  }
+
+  const prefixFunction = /(?:function\s+|const\s+)([\w$]*(?:I18nBase|KeyPrefix|Prefix)[\w$]*)[\s\S]{0,1800}?\n?}/gi
+  for (const match of source.matchAll(prefixFunction)) {
+    const literals = /return\s+(?:'([^']+)'|"([^"]+)"|\x60([^\x60]+)\x60)/g
+    for (const ret of match[0].matchAll(literals)) {
+      const value = ret[1] ?? ret[2] ?? ret[3]
+      addTemplatePattern(value, 'prefix function: ' + match[1])
+    }
+  }
+
+  // 補助検出: src 全体にある辞書キーと完全一致する文字列リテラルも参照候補として拾う。
+  const exactLiteral = /(['"])([A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*){1,})\1/g
+  for (const match of source.matchAll(exactLiteral)) {
+    if (allPaths.has(match[2])) add(sourcePath, match[2], 'exact key literal')
+  }
+}
+
+// 型・スキーマで値の集合が限定されている動的キー。
+// 値の根拠は各ファイルの union 型 / Zod enum / 固定配列。
+const typedDynamicKeys: Record<string, Record<string, string[]>> = {
+  'src/common/buildValidation/validateAgainstBuild.ts': {
+    'uiSettings.common.buildMismatch.types.__DYNAMIC_SEGMENT__': ['ui', 'layout', 'gameScript'],
+  },
+}
+const matches = (pattern: string): string[] => {
+  const escaped = pattern.split(/(__DYNAMIC_MULTI_SEGMENT__|__DYNAMIC_SEGMENT__)/).map((part) => {
+    if (part === '__DYNAMIC_MULTI_SEGMENT__') return '.+'
+    if (part === '__DYNAMIC_SEGMENT__') return '[^.]+'
+    return part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  })
+  const expression = new RegExp('^' + escaped.join('') + '$')
+  return leafKeys.filter((key) => expression.test(key))
+}
+const matchedStatic = new Set<string>()
+const matchedDynamic = new Set<string>()
+const missingSeen = new Set<string>()
+const unresolvedSeen = new Set<string>()
+const addMissing = (ref: Ref) => {
+  const id = ref.source + '|' + ref.pattern + '|' + ref.kind
+  if (missingSeen.has(id)) return
+  missingSeen.add(id)
+  missingRefs.push(ref)
+}
+for (const ref of refs) {
+  const sourcePath = ref.source.replaceAll('\\', '/')
+  if (ref.kind.startsWith('prefix function')) {
+    for (const suffix of ['label', 'description']) {
+      const pattern = ref.pattern + '.' + suffix
+      if (ref.dynamic) {
+        const found = matches(pattern)
+        if (!found.length) {
+          const id = ref.source + '|' + pattern
+          if (!unresolvedSeen.has(id)) {
+            unresolvedSeen.add(id)
+            unresolvedDynamic.push({ ...ref, pattern })
+          }
+        } else for (const key of found) matchedDynamic.add(key)
+      } else if (existsAsPath(pattern)) {
+        for (const key of descendantLeaves(pattern)) matchedDynamic.add(key)
+      } else addMissing({ ...ref, pattern })
+    }
+  } else if (ref.dynamic) {
+    const found = matches(ref.pattern)
+    const typedValues = typedDynamicKeys[sourcePath]?.[ref.pattern]
+    const resolved = typedValues
+      ? typedValues.map((value) => ref.pattern.replace('__DYNAMIC_SEGMENT__', value))
+      : found
+    if (!resolved.length || resolved.some((key) => !existsAsPath(key))) {
+      const id = ref.source + '|' + ref.pattern
+      if (!unresolvedSeen.has(id)) {
+        unresolvedSeen.add(id)
+        unresolvedDynamic.push(ref)
+      }
+    } else {
+      for (const pattern of resolved) for (const key of descendantLeaves(pattern)) matchedDynamic.add(key)
+    }
+  } else if (existsAsPath(ref.pattern)) {
+    for (const key of descendantLeaves(ref.pattern)) matchedStatic.add(key)
+  } else addMissing(ref)
+}
+
+const allReferenced = new Set([...matchedStatic, ...matchedDynamic])
+const unused = leafKeys.filter((key) => !allReferenced.has(key))
+const dynamicOnly = [...matchedDynamic].filter((key) => !matchedStatic.has(key))
+
+// main の辞書を一時 worktree で実際に import し、同じ flatten 処理で葉キー数を測る。
+const getMainLeafKeyCount = (): number | null => {
+  const tempPath = mkdtempSync(resolve('.i18n-main-'))
+  try {
+    execFileSync('git', ['worktree', 'add', '--detach', tempPath, 'main'], { stdio: 'pipe' })
+    const code = [
+      "import { editorMessages } from './src/i18n/editor/index.ts'",
+      'let count = 0',
+      'const walk = (value) => { if (!value || typeof value !== \'object\' || Array.isArray(value)) return; for (const child of Object.values(value)) { if (typeof child === \'string\') count++; else walk(child) } }',
+      'walk(editorMessages.ja)',
+      'console.log(count)',
+    ].join(';')
+    const output = execFileSync(process.execPath, ['--import', 'tsx', '--input-type=module', '-e', code], {
+      cwd: tempPath,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'pipe'],
+    })
+    const count = Number(output.trim().split(/\r?\n/).at(-1))
+    return Number.isFinite(count) ? count : null
+  } catch {
+    return null
+  } finally {
+    try {
+      execFileSync('git', ['worktree', 'remove', '--force', tempPath], { stdio: 'pipe' })
+    } catch {
+      rmSync(tempPath, { recursive: true, force: true })
+    }
+  }
+}
+const mainLeafKeyCount = getMainLeafKeyCount()
+const mainDiff = mainLeafKeyCount === null ? null : leafKeys.length - mainLeafKeyCount
+
+const reportPath = resolve('development/work/editor-i18n-cleanup-report.md')
+mkdirSync(dirname(reportPath), { recursive: true })
+// これらは受け取ったキーを翻訳 API に渡すだけの中継部品・コールバック。
+// キーの出所は呼び出し側の labelKey/titleKey 等、または既知の翻訳関数呼び出し側で検出する。
+const passThroughWrappers = new Set([
+  'src/editor/parts/SettingItem.vue',
+  'src/editor/parts/SectionCard.vue',
+  'src/editor/parts/SubSectionHeader.vue',
+  'src/editor/helpers/useTestPost.ts',
+  'src/editor/ui/conditions/LayoutEditor.vue',
+  'src/editor/shell/IssuesBadge.vue',
+  'src/manager/components/ManagerFileItem.vue',
+  'src/common/buildValidation/DataMismatchNotice.vue',
+  // i18nBase(key) は受け取った i18nBaseOf(key) をそのまま返す中継点。
+  // キー接頭辞の生成元は呼び出し側で検出する。
+  'src/editor/parts/IconRadioGroup.vue',
+])
+// 中継点内部の i18nBase(key) は呼び出し元の関数を実行時に受け取るため、
+// このファイル内だけで静的展開できない。呼び出し元側で接頭辞関数を検出する。
+for (let index = unresolvedDynamic.length - 1; index >= 0; index--) {
+  const ref = unresolvedDynamic[index]
+  if (ref.source === 'src/editor/parts/IconRadioGroup.vue' && ref.kind === 'dynamic call: unresolved function interpolation') {
+    unresolvedDynamic.splice(index, 1)
+  }
+}
+const unresolvedManualReview = manualReview.filter((ref) => !passThroughWrappers.has(ref.source))
+
+const section = [
+  '## 検証強化レポート: ' + new Date().toISOString(),
+  '',
+  '- main 葉キー数: ' + (mainLeafKeyCount ?? '測定失敗'),
+  '- 現ブランチ葉キー数: ' + leafKeys.length,
+  '- main → 現ブランチ差: ' + (mainDiff === null ? '算出不可' : (mainDiff >= 0 ? '+' : '') + mainDiff),
+  '- 参照あり(静的・動的): ' + allReferenced.size,
+  '- 参照ゼロ候補: ' + unused.length,
+  '- 動的参照でのみ到達: ' + dynamicOnly.length,
+  '- 解決できない動的参照: ' + unresolvedDynamic.length,
+  '- 参照先なし: ' + missingRefs.length,
+  '- 要手動確認(t(variable)): ' + unresolvedManualReview.length,
+  '',
+  '### 参照先なし',
+  ...missingRefs.map((ref) => '- ' + ref.pattern + ' (' + ref.kind + '; ' + ref.source + ')'),
+  '',
+  '### 要手動確認(t(variable))',
+  ...unresolvedManualReview.map((ref) => '- ' + ref.pattern + ' (' + ref.source + ')'),
+  '',
+  '### 中継点として許可した部品',
+  ...[...passThroughWrappers].map((file) => '- ' + file),
+  '',
+  '### 参照ゼロ候補',
+  ...unused.map((key) => '- ' + key),
+  '',
+  '### 動的参照でのみ到達できるキー',
+  ...dynamicOnly.map((key) => '- ' + key),
+  '',
+  '### 解決できない動的参照',
+  ...unresolvedDynamic.map((ref) => '- ' + ref.pattern + ' (' + ref.kind + '; ' + ref.source + ')'),
+  '',
+].join('\n')
+writeFileSync(reportPath, '# Editor i18n 使用状況レポート\n\n' + section, 'utf8')
+console.log(
+  '[i18n:usage] ' + leafKeys.length + ' keys; unused ' + unused.length +
+  '; dynamic-only ' + dynamicOnly.length +
+  '; unresolved dynamic ' + unresolvedDynamic.length +
+  '; missing refs ' + missingRefs.length +
+  '; manual review ' + unresolvedManualReview.length +
+  '; main ' + (mainLeafKeyCount ?? 'unavailable') +
+  '; delta ' + (mainDiff === null ? 'unavailable' : (mainDiff >= 0 ? '+' : '') + mainDiff)
+)
+if (unresolvedDynamic.length || missingRefs.length) process.exitCode = 1

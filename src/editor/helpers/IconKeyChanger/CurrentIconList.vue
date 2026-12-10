@@ -49,7 +49,7 @@
 
   const { getCharacter, getCharacterName } = useCharacterLookup()
 
-  const usageCountLabel = (count: number) => t(`mapping.usageCount.${count === 1 ? 'one' : 'other'}`, { count })
+  const usageCountLabel = (count: number) => t('mapping.usageCount', { count })
 </script>
 
 <style scoped src="@/editor/helpers/shared/softPulse.css"></style>

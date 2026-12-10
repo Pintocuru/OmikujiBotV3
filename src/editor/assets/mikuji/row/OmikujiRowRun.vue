@@ -8,20 +8,24 @@
       <span class="truncate" :class="runState.cls">{{ runState.label }}</span>
     </button>
     <!-- シナリオ編集画面へ飛ぶボタン(シナリオを指定している steps のみ) -->
-    <button v-if="scenarioKey" class="btn btn-xs btn-secondary gap-2" @click="goToScenario">
-      <ExternalLink class="w-4 h-4" />
-      {{ t('omikujiItem.scenario.edit') }}
-    </button>
+    <IconButton
+      v-if="scenarioKey"
+      action="open"
+      variant="secondary"
+      tip-key="omikujiItem.scenario.edit"
+      @click="goToScenario"
+    />
   </div>
 </template>
 
 <script setup lang="ts">
   import { computed } from 'vue'
   import { useI18n } from 'vue-i18n'
-  import { Ban, ExternalLink, Zap } from '@lucide/vue'
+  import { Ban, Zap } from '@lucide/vue'
   import type { OmikujiItemType } from '@/types/OmikujiData/'
   import { useGetAssetData } from '@/editor/stores/useGetAssetData'
   import { useNavigationStore } from '@/editor/stores/useNavigationStore'
+  import IconButton from '@/editor/parts/IconButton.vue'
 
   const props = defineProps<{
     item: OmikujiItemType

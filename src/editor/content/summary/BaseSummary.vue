@@ -11,9 +11,7 @@
     "
   >
     <template #label-extra>
-      <button class="btn btn-xs btn-secondary gap-2" @click="editOpen = true">
-        <Pencil class="w-4 h-4" />
-      </button>
+      <IconButton action="edit" size="xs" variant="secondary" @click="editOpen = true" />
     </template>
 
     <section v-if="selectedRecord" class="rounded-box p-2 space-y-2">
@@ -37,11 +35,11 @@
 <script setup lang="ts">
   import { ref, watch } from 'vue'
   import { storeToRefs } from 'pinia'
-  import { Pencil } from '@lucide/vue'
   import { useNavigationStore } from '@/editor/stores/useNavigationStore'
   import { useSelectedRecord } from '../composables/useSelectedRecord'
   import ItemEditDialog from './ItemEditDialog.vue'
   import SettingItem from '@/editor/parts/SettingItem.vue'
+  import IconButton from '@/editor/parts/IconButton.vue'
 
   const { selectedCategory, selectedItemKey } = storeToRefs(useNavigationStore())
   const { selectedRecord } = useSelectedRecord()
