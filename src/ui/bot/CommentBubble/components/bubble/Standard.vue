@@ -17,9 +17,9 @@
 </template>
 
 <script setup lang="ts">
-  import type { CommentBubbleComponentProps } from '../../CommentBubbleRegistry'
+  import type { CommentBubbleComponentProps } from '@/ui/bot/CommentBubble/CommentBubbleRegistry'
   import CommentDisplay from './CommentDisplay.vue'
-  import ShownImage from '../../parts/ShownImage.vue'
+  import ShownImage from '@/ui/bot/CommentBubble/parts/ShownImage.vue'
 
   defineProps<CommentBubbleComponentProps>()
 </script>

@@ -50,7 +50,7 @@
   import { computed } from 'vue'
   import type { UserStatsRecord, WinnerType } from '@/types/api'
   import type { UserBoardType } from '@/types/ui/user'
-  import { buildRanking, formatScore, RANKING_LIMIT, selectRankingRows } from '../../scripts/boardData'
+  import { buildRanking, formatScore, RANKING_LIMIT, selectRankingRows } from '@/ui/user/UserBoard/scripts/boardData'
   import {
     boardRootStyle,
     rankBadgeStyle,
@@ -58,9 +58,9 @@
     scoreBadgeStyle,
     teamColor,
     winnerRowStyle,
-  } from '../../parts/boardStyle'
-  import UserAvatar from '../../parts/UserAvatar.vue'
-  import WinnerBadge from '../../parts/WinnerBadge.vue'
+  } from '@/ui/user/UserBoard/parts/boardStyle'
+  import UserAvatar from '@/ui/user/UserBoard/parts/UserAvatar.vue'
+  import WinnerBadge from '@/ui/user/UserBoard/parts/WinnerBadge.vue'
 
   const props = withDefaults(
     defineProps<{ users: UserStatsRecord[]; settings: UserBoardType; winner?: WinnerType | null }>(),

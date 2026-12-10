@@ -26,9 +26,9 @@
   import { CharacterColorSchema, type CharacterType, type FontFamilyType } from '@/types/OmikujiData'
   import type { CommentBubbleType, ShownCharacter } from '@/types/ui'
   import { withDisplay, type DisplayedBotMessage } from '@/ui/common/useBotDisplay'
-  import { getCommentBubbleComponent } from '../CommentBubbleRegistry'
-  import CommentBubbleSelector from '../CommentBubbleSelector.vue'
-  import { previewColorKey } from '../parts/previewColor'
+  import { getCommentBubbleComponent } from '@/ui/bot/CommentBubble/CommentBubbleRegistry'
+  import CommentBubbleSelector from '@/ui/bot/CommentBubble/CommentBubbleSelector.vue'
+  import { previewColorKey } from '@/ui/bot/CommentBubble/parts/previewColor'
   import HudPreview from '@/editor/parts/HudPreview.vue'
 
   const props = defineProps<{

@@ -60,9 +60,9 @@
   import HudPreview from '@/editor/parts/HudPreview.vue'
   import SettingItem from '@/editor/parts/SettingItem.vue'
   import DisplayStyleSelector from '@/ui/common/DisplayStyleSelector.vue'
-  import UserCommentSelector from '../UserCommentSelector.vue'
-  import { getUserCommentComponent, getUserCommentComponentSets } from '../UserCommentRegistry'
-  import { resolveCommentName, resolveCommentTitle } from '../scripts/userCommentName'
+  import UserCommentSelector from '@/ui/comment/UserComment/UserCommentSelector.vue'
+  import { getUserCommentComponent, getUserCommentComponentSets } from '@/ui/comment/UserComment/UserCommentRegistry'
+  import { resolveCommentName, resolveCommentTitle } from '@/ui/comment/UserComment/scripts/userCommentName'
 
   const { t } = useI18n()
   const omikujiStore = useOmikujiStore()

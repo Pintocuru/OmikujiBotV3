@@ -160,7 +160,7 @@
 <script setup lang="ts">
   import { computed } from 'vue'
   import SettingItem from '@/editor/parts/SettingItem.vue'
-  import { STAGE_DEFAULTS } from '../resolveStageSlots'
+  import { STAGE_DEFAULTS } from '@/ui/bot/CharacterStage/resolveStageSlots'
   import { enterMotions } from '@/types/OmikujiData'
   import { stageAnchors } from '@/types/ui'
   import { useI18n } from 'vue-i18n'

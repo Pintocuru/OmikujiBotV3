@@ -1,6 +1,6 @@
 // src/ui/user/UserBoard/components/standard/register.ts
 import type { BoardComponentOf } from '@/types/ui/user'
-import { registerUserBoardComponents, type UserBoardComponent } from '../../UserBoardRegistry'
+import { registerUserBoardComponents, type UserBoardComponent } from '@/ui/user/UserBoard/UserBoardRegistry'
 
 /**
  * UserBoard 標準セット (個人の得点: リスト・表彰台・横一列)

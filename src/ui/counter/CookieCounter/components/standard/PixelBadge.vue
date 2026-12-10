@@ -53,9 +53,9 @@
 <script setup lang="ts">
   import { ref, toRef } from 'vue'
   import type { CharacterColorType } from '@/types/OmikujiData/'
-  import LabelText from '../../parts/LabelText.vue'
-  import { formatCounterValue, pickCounterColor } from '../../composables/useStreamCounterDisplay'
-  import { useLabelResolver } from '../../composables/useLiverLabelResolver'
+  import LabelText from '@/ui/counter/CookieCounter/parts/LabelText.vue'
+  import { formatCounterValue, pickCounterColor } from '@/ui/counter/CookieCounter/composables/useStreamCounterDisplay'
+  import { useLabelResolver } from '@/ui/counter/CookieCounter/composables/useLiverLabelResolver'
 
   const props = defineProps<{
     keys: string[]

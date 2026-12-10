@@ -64,7 +64,7 @@
   import { storeToRefs } from 'pinia'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
   import { UserBoardCharacterSchema, UserBoardSchema, type UserBoardType } from '@/types/ui/user'
-  import { getUserBoardComponent, getUserBoardComponentSets } from '../UserBoardRegistry'
+  import { getUserBoardComponent, getUserBoardComponentSets } from '@/ui/user/UserBoard/UserBoardRegistry'
   import HudPreview from '@/editor/parts/HudPreview.vue'
   import SettingItem from '@/editor/parts/SettingItem.vue'
   import ColorPicker from '@/editor/parts/ColorPicker/ColorPicker.vue'
@@ -72,11 +72,11 @@
   import type { SelectPayload } from '@/editor/parts/CharacterPicker/types'
   import { useCharacterLookup } from '@/editor/helpers/CharacterChanger/composables/useCharacterLookup'
   import DisplayStyleSelector from '@/ui/common/DisplayStyleSelector.vue'
-  import UserBoardSelector from '../UserBoardSelector.vue'
-  import { buildPreviewUsers } from '../scripts/boardData'
-  import { buildPreviewTeamScores } from '../scripts/battleData'
-  import { resolveTeamCharacters } from '../composables/teamCharacters'
-  import { useTeamSettings } from '../composables/useTeamNames'
+  import UserBoardSelector from '@/ui/user/UserBoard/UserBoardSelector.vue'
+  import { buildPreviewUsers } from '@/ui/user/UserBoard/scripts/boardData'
+  import { buildPreviewTeamScores } from '@/ui/user/UserBoard/scripts/battleData'
+  import { resolveTeamCharacters } from '@/ui/user/UserBoard/composables/teamCharacters'
+  import { useTeamSettings } from '@/ui/user/UserBoard/composables/useTeamNames'
 
   const { t } = useI18n()
 

@@ -31,7 +31,7 @@
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
   import { usePreviewCounters } from './usePreviewCounters'
   import { useCharacterLookup } from '@/editor/helpers/CharacterChanger/composables/useCharacterLookup'
-  import { resolveCookieCharacters } from '../composables/resolveCookieCharacters'
+  import { resolveCookieCharacters } from '@/ui/counter/CookieCounter/composables/resolveCookieCharacters'
 
   const props = defineProps<{
     cookieCounter: CookieCounterType

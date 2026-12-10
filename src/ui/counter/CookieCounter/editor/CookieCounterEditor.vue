@@ -45,7 +45,7 @@
     CookieCounterType,
   } from '@/types/ui/counter/CookieCounterSchema'
   import { CharacterReferenceSchema } from '@/types/OmikujiData/assets/CharacterSchema'
-  import { getCookieCounterComponent, getCookieCounterComponentSets } from '../CookieCounterRegistry'
+  import { getCookieCounterComponent, getCookieCounterComponentSets } from '@/ui/counter/CookieCounter/CookieCounterRegistry'
   import CookieCounterPreview from './CookieCounterPreview.vue'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
   import DisplayStyleSelector from '@/ui/common/DisplayStyleSelector.vue'
