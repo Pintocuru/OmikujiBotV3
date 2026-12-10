@@ -18,10 +18,13 @@
       class="textarea textarea-bordered textarea-sm w-full"
       :placeholder="t('scenarioStep.messageDialog.inlinePlaceholder', { ph: '<<userName>>' })"
     />
-    <button class="btn btn-sm btn-secondary gap-2" @click="openDialog">
-      <PencilLine class="w-4 h-4" />
-      <span class="hidden sm:inline">{{ t('scenarioStep.messageDialog.detailEdit') }}</span>
-    </button>
+    <IconButton
+      action="edit"
+      size="sm"
+      variant="secondary"
+      tip-key="scenarioStep.messageDialog.detailEdit"
+      @click="openDialog"
+    />
   </div>
 
   <!-- メインダイアログ(高さはこのダイアログ専用に指定。モーダルの max-h-[90vh] に収まるよう calc) -->
@@ -99,7 +102,7 @@
   import PlaceholderPanel from './PlaceholderPanel.vue'
   import MessagePreviewPanel from './MessagePreviewPanel.vue'
   import InlinePlaceholderDialog from './InlinePlaceholderDialog.vue'
-  import { PencilLine } from '@lucide/vue'
+  import IconButton from '@/editor/parts/IconButton.vue'
 
   const { t } = useI18n()
 

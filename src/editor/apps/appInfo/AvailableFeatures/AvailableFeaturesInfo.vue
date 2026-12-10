@@ -20,7 +20,7 @@
       </div>
 
       <div v-if="section.items.length === 0" class="text-center py-4 text-base-content/60">
-        {{ t(`appInfoEditor.features.${section.id}.empty`) }}
+        {{ t('common.states.noItems') }}
       </div>
     </div>
   </div>

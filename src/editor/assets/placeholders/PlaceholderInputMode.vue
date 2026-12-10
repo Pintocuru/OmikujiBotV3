@@ -41,9 +41,14 @@
     <NoParamsCard :message="t('placeholder.emptyValues')" />
   </div>
 
-  <button @click="addValue(handleUpdate)" class="btn btn-sm btn-neutral w-full mt-4">
-    {{ t('placeholder.addValue') }}
-  </button>
+  <IconButton
+    action="addValue"
+    size="sm"
+    variant="neutral"
+    block
+    class="w-full mt-4"
+    @click="addValue(handleUpdate)"
+  />
 </template>
 
 <script setup lang="ts">
@@ -53,6 +58,7 @@
   import NoParamsCard from '@/editor/parts/NoParamsCard.vue'
   import MenuDropdown from '@/editor/parts/MenuDropdown.vue'
   import MessageTextDialog from '@/editor/parts/MessageTextDialog/MessageTextDialog.vue'
+  import IconButton from '@/editor/parts/IconButton.vue'
 
   const { t } = useI18n()
 

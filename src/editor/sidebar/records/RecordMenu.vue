@@ -21,7 +21,7 @@
       <li>
         <button class="flex items-center gap-2 text-xs" @click="handleDuplicate">
           <Copy class="w-3 h-3" />
-          {{ t('navigation.menu.duplicate') }}
+          {{ t('common.actions.duplicate') }}
         </button>
       </li>
 
@@ -29,7 +29,7 @@
       <li>
         <button class="flex items-center gap-2 text-xs" @click="handleCopyJson">
           <ClipboardCopy class="w-3 h-3" />
-          {{ t('navigation.menu.copyJson') }}
+          {{ t('common.actions.copyJson') }}
         </button>
       </li>
 
@@ -37,7 +37,7 @@
       <li>
         <button class="flex items-center gap-2 text-xs" @click="handlePasteJson">
           <ClipboardPaste class="w-3 h-3" />
-          {{ t('navigation.menu.pasteJson') }}
+          {{ t('common.actions.pasteJson') }}
         </button>
       </li>
 
@@ -50,7 +50,7 @@
           @click="handleDelete"
         >
           <Trash2 class="w-3 h-3" />
-          {{ t('navigation.menu.delete') }}
+          {{ t('common.actions.delete') }}
         </button>
       </li>
     </ul>
@@ -117,7 +117,7 @@
       omikujiStore.duplicateAsset(props.category, props.item.key)
     }
 
-    notify.success(t('navigation.menu.duplicateSuccess'))
+    notify.success(t('common.actions.duplicateSuccess'))
     close()
   }
 

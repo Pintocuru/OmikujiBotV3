@@ -1,7 +1,7 @@
 // src/i18n/editor/ja/content/ConnectionMessages.ts
 export const connectionMessages = {
   connections: {
-    noBox: '接続がありません…',
+    scenarioMissing: 'シナリオが見つかりません（{key}）',
     boxMissing: '「{key}」は存在しません',
     childPlaceholders: '入れ子のプレースホルダー',
     noChildPlaceholders: 'なし',
@@ -24,7 +24,6 @@ export const connectionMessages = {
     },
     noBoxHint: 'みくじ箱を選択、または新規作成',
     chooseBox: 'みくじ箱を選ぶ',
-    createBox: 'みくじ箱を新規作成',
     linkedEvents: 'イベント',
     linkedScenarios: 'シナリオ',
     noEvents: '接続されたイベントはありません…',
@@ -37,10 +36,6 @@ export const connectionMessages = {
     picker: {
       title: 'みくじ箱を選択',
       empty: 'みくじ箱がありません…',
-      noDescription: '説明はありません',
-      select: '選択',
-      unlink: '接続を解除',
-      create: 'みくじ箱を新規作成',
       edit: '編集へ',
       eventsCount: 'イベント {count}件',
       scenariosCount: 'シナリオ {count}件',
@@ -54,10 +49,8 @@ export const connectionMessages = {
     connectDialog: {
       title: 'おみくじ箱に追加',
       hint: '選択した箱に、このシナリオをおみくじアイテムとして追加',
-      keyLabel: 'キー',
       connect: '追加する',
       empty: '追加先のみくじ箱がありません…',
-      cancel: '閉じる',
     },
   },
 } as const

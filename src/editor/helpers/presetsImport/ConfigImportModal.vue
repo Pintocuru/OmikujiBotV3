@@ -11,7 +11,7 @@
     <div v-if="importManager.previewData.value" class="space-y-4">
       <p class="text-sm opacity-70">
         {{
-          t(`presetImport.totalItems.${importManager.previewData.value.totalItems === 1 ? 'one' : 'other'}`, {
+          t('presetImport.totalItems', {
             count: importManager.previewData.value.totalItems,
           })
         }}

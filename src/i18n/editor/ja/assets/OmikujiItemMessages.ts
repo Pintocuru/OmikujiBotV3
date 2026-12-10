@@ -16,7 +16,6 @@ export const omikujiItemMessages = {
     },
     list: {
       testTooltip: 'わんコメ起動中に投稿を確認',
-      test: '抽選テスト',
       add: 'おみくじを追加',
       headerOmikuji: 'おみくじ',
     },
@@ -50,18 +49,14 @@ export const omikujiItemMessages = {
       missingShort: 'シナリオが見つかりません',
       pick: 'シナリオを選ぶ',
       edit: 'シナリオを編集',
-      unlink: '接続を解除',
       create: '新しいシナリオを作成する',
       shared: '他に {count} 件のおみくじでも使用',
       controlNote: 'シナリオを実行せず、処理の流れを制御',
       dialog: {
         title: 'シナリオを選択',
         search: '名前・説明・Key で絞り込み',
-        keyLabel: 'キー',
         empty: '該当するシナリオがありません…',
-        noDescription: '説明はありません',
         steps: 'ステップ {count}件',
-        select: '選択',
       },
     },
     header: {
@@ -97,7 +92,6 @@ export const omikujiItemMessages = {
       label: '適用する発動条件',
       description: 'トリガーの種類',
       help: {
-        conditionName: '',
         conditionDescription: '【追加発動条件】は、コメント内容やチャット数などを基に、イベントの発動を制御',
         allRequired: '複数の条件がある場合、すべて満たすと発動',
         adminCommands: '管理者限定コマンドなどにも応用可能',

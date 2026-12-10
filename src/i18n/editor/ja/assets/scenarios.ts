@@ -2,9 +2,6 @@
 export const scenarioStepMessages = {
   scenarioStep: {
     common: {
-      cancel: 'キャンセル',
-      add: '追加',
-      remove: '削除',
       insert: '挿入',
       none: '（なし）',
       unselected: '未選択',
@@ -51,7 +48,6 @@ export const scenarioStepMessages = {
       inUse: '使用中',
       insertTip: '挿入',
       insertKey: '{ph} を挿入',
-      addValue: '値を追加',
     },
     messageSettings: {
       message: 'メッセージ',
@@ -87,7 +83,6 @@ export const scenarioStepMessages = {
       circularShort: '(循環参照)',
       circular: '⚠️ 循環参照: {path}',
       empty: 'シナリオが空です',
-      addValue: '+ 値を追加',
     },
     gameScript: {
       gameLabel: 'スクリプト',
@@ -130,10 +125,7 @@ export const scenarioStepMessages = {
       testTip: 'わんコメ起動中に投稿を確認',
       test: 'テスト投稿',
       copyTip: 'ステップをJSON形式でコピー',
-      copy: 'JSONコピー',
       pasteTip: 'クリップボードのJSONをステップとして読み込む',
-      paste: 'JSONペースト',
-      pasteFailed: '[ScenarioStepToolbar] JSONペースト失敗: {error}',
       pasteTitle: 'JSONを貼り付け',
       pasteText: '現在のデータの扱い',
       pasteOverwrite: 'クリップボードから貼り付けました（上書き）',

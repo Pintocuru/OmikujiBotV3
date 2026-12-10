@@ -3,13 +3,7 @@
 <template>
   <SettingItem icon="Palette" layout="vertical" labelKey="characterService.cards.edit">
     <template #label-extra>
-      <button
-        class="btn btn-sm btn-secondary btn-square"
-        :aria-label="t('characterService.cards.edit')"
-        @click="editOpen = true"
-      >
-        <Pencil class="w-4 h-4" />
-      </button>
+      <IconButton action="edit" size="sm" variant="secondary" @click="editOpen = true" />
     </template>
     <div class="flex flex-col gap-4 p-2">
       <!-- 色見本 -->
@@ -40,11 +34,11 @@
 <script setup lang="ts">
   import { computed, ref } from 'vue'
   import { useI18n } from 'vue-i18n'
-  import { Pencil } from '@lucide/vue'
   import { CharacterColorSchema, type CharacterColorType } from '@/types/OmikujiData/'
   import BaseDialog from '@/editor/parts/BaseDialog.vue'
   import CharacterColorSettings from './CharacterColorSettings.vue'
   import SettingItem from '@/editor/parts/SettingItem.vue'
+  import IconButton from '@/editor/parts/IconButton.vue'
 
   const props = defineProps<{
     modelValue?: CharacterColorType

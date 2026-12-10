@@ -20,42 +20,19 @@
       </button>
 
       <!-- 並び替え -->
-      <div class="tooltip tooltip-top" :data-tip="t('characterImage.layer.moveUp')">
-        <button
-          type="button"
-          class="btn btn-sm btn-ghost btn-square"
-          :aria-label="t('characterImage.layer.moveUp')"
-          :disabled="index === 0"
-          @click="emit('moveUp')"
-        >
-          <ChevronUp class="w-4 h-4" />
-        </button>
-      </div>
+      <IconButton action="moveUp" size="sm" :disabled="index === 0" @click="emit('moveUp')" />
 
       <!-- 並び替え -->
-      <div class="tooltip tooltip-top" :data-tip="t('characterImage.layer.moveDown')">
-        <button
-          type="button"
-          class="btn btn-sm btn-ghost btn-square"
-          :aria-label="t('characterImage.layer.moveDown')"
-          :disabled="index === total - 1"
-          @click="emit('moveDown')"
-        >
-          <ChevronDown class="w-4 h-4" />
-        </button>
-      </div>
+      <IconButton action="moveDown" size="sm" :disabled="index === total - 1" @click="emit('moveDown')" />
 
       <!-- 削除 -->
-      <div class="tooltip tooltip-top" :data-tip="t('characterImage.layer.remove')">
-        <button
-          type="button"
-          class="btn btn-sm btn-error btn-square"
-          :aria-label="t('characterImage.layer.remove')"
-          @click="emit('remove')"
-        >
-          <X class="w-4 h-4" />
-        </button>
-      </div>
+      <IconButton
+        action="delete"
+        size="sm"
+        variant="error"
+        tip-key="characterImage.layer.remove"
+        @click="emit('remove')"
+      />
     </div>
 
     <div class="flex items-center gap-1">
@@ -88,8 +65,9 @@
 
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
-  import { ChevronDown, ChevronUp, ScanSearch, TriangleAlert, X } from '@lucide/vue'
+  import { ScanSearch, TriangleAlert } from '@lucide/vue'
   import ImagePreview from '@/common/LayerImage/ImagePreview.vue'
+  import IconButton from '@/editor/parts/IconButton.vue'
   import { useLayerStatus } from './composables/useLayerStatus'
 
   const { t } = useI18n()

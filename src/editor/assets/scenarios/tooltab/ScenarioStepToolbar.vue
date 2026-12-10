@@ -22,28 +22,23 @@
         </button>
 
         <!-- JSONコピー -->
-        <button
-          @click="handleCopy"
-          class="btn btn-sm btn-ghost tooltip tooltip-top gap-2"
-          :data-tip="t('scenarioStep.toolbar.copyTip')"
-          type="button"
+        <IconButton
+          action="copyJson"
+          size="sm"
+          tip-key="scenarioStep.toolbar.copyTip"
           :disabled="clipboard.isCopying.value"
-        >
-          <ClipboardCopy class="w-4 h-4" />
-          {{ t('scenarioStep.toolbar.copy') }}
-        </button>
+          @click="handleCopy"
+        />
 
         <!-- JSONペースト -->
-        <button
-          @click="handlePaste"
-          class="btn btn-sm btn-secondary tooltip tooltip-top"
-          :data-tip="t('scenarioStep.toolbar.pasteTip')"
-          type="button"
+        <IconButton
+          action="pasteJson"
+          size="sm"
+          variant="secondary"
+          tip-key="scenarioStep.toolbar.pasteTip"
           :disabled="clipboard.isPasting.value"
-        >
-          <ClipboardPaste class="w-4 h-4" />
-          {{ t('scenarioStep.toolbar.paste') }}
-        </button>
+          @click="handlePaste"
+        />
       </div>
     </div>
   </div>
@@ -58,7 +53,8 @@
   import { dialog } from '@/common/Dialog/dialogState'
   import { notify } from '@/common/Notice/notify'
   import { useTestPost } from '@/editor/helpers/useTestPost'
-  import { Send, ClipboardCopy, ClipboardPaste } from '@lucide/vue'
+  import { Send } from '@lucide/vue'
+  import IconButton from '@/editor/parts/IconButton.vue'
   import { useJsonClipboard } from '@/editor/helpers/useJsonClipboard'
 
   // Props
@@ -111,7 +107,7 @@
     const parsed = await clipboard.pasteJson()
 
     if (parsed === null) {
-      notify.error(t('scenarioStep.toolbar.pasteFailed', { error: clipboard.lastError.value }))
+      console.error('[ScenarioStepToolbar] JSONペースト失敗:', clipboard.lastError.value)
       return
     }
 

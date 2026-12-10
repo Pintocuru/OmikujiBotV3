@@ -8,14 +8,13 @@
       :placeholder="t('characterImage.newEmotionPlaceholder')"
       v-model="newEmotionKey"
     />
-    <button
-      class="btn btn-sm btn-secondary gap-2"
+    <IconButton
+      action="add"
+      size="sm"
+      variant="secondary"
       @click="handleAddEmotion"
       :disabled="!newEmotionKey.trim() || isNumericKey"
-    >
-      <Plus class="w-4 h-4" />
-      {{ t('characterImage.add') }}
-    </button>
+    />
   </div>
   <p v-if="isNumericKey" class="text-error text-xs mb-2">{{ t('characterImage.numericKeyError') }}</p>
 
@@ -41,12 +40,12 @@
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
   import { computed, nextTick, ref } from 'vue'
-  import { Plus } from '@lucide/vue'
   import { CharacterImageSetSchema, CharacterImageSetType, CharacterImageType } from '@/types/OmikujiData'
   import EmotionPresetButtons from './EmotionPresetButtons.vue'
 
   import EmotionGrid from './EmotionGrid.vue'
   import EmotionEditModal from './EmotionEditModal.vue'
+  import IconButton from '@/editor/parts/IconButton.vue'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
   import { dialog } from '@/common/Dialog/dialogState'
   import { NUMERIC_KEY_PATTERN, duplicateEmotion, renameEmotion } from './composables/emotionOperations'

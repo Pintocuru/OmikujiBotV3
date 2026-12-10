@@ -28,7 +28,7 @@
       <li>
         <button class="flex items-center gap-2 text-xs" @click="emit('duplicate')">
           <Copy class="w-4 h-4" />
-          {{ t('navigation.menu.duplicate') }}
+          {{ t('common.actions.duplicate') }}
         </button>
       </li>
 
@@ -41,7 +41,7 @@
           @click="emit('remove')"
         >
           <Trash2 class="w-4 h-4" />
-          {{ t('navigation.menu.delete') }}
+          {{ t('common.actions.delete') }}
         </button>
       </li>
     </ul>

@@ -4,7 +4,7 @@
   <!-- 参照関係の再構築中(この間の結果は「なし」とは言えない) -->
   <div v-if="isSearching" class="flex items-center gap-2 py-6 justify-center text-base-content/60">
     <span class="loading loading-spinner loading-sm" />
-    <span class="text-sm">{{ t('orphans.searching') }}</span>
+    <span class="text-sm">{{ t('common.states.searching') }}</span>
   </div>
 
   <NoParamsCard v-else-if="orphanGroups.length === 0" :message="t('orphans.empty')" />
@@ -32,7 +32,7 @@
             <div class="text-xs text-base-content/60 truncate">{{ orphan.key }}</div>
           </div>
           <button class="btn btn-ghost btn-sm" @click="goToItem(orphan.category, orphan.key)">
-            {{ t('orphans.open') }}
+            {{ t('common.actions.open') }}
           </button>
           <button class="btn btn-outline btn-error btn-sm" @click="removeOrphan(orphan)">
             {{ t('orphans.remove') }}

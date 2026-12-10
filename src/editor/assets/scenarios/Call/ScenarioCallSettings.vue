@@ -43,14 +43,13 @@
                 </select>
 
                 <!-- 該当シナリオへ移動 -->
-                <button
+                <IconButton
                   v-if="value.content && !isCircular(value.content)"
-                  class="btn btn-xs btn-secondary gap-2"
+                  action="open"
+                  variant="secondary"
+                  tip-key="omikujiItem.scenario.edit"
                   @click="goToItem('scenarios', value.content)"
-                >
-                  <ExternalLink class="w-4 h-4" />
-                  {{ t('omikujiItem.scenario.edit') }}
-                </button>
+                />
               </div>
             </div>
 
@@ -71,9 +70,14 @@
     <!-- 空の場合 -->
     <NoParamsCard v-else :message="t('scenarioStep.scenarioCall.empty')" />
 
-    <button @click="addValue(handleUpdate)" class="btn btn-sm btn-neutral w-full mt-4">
-      {{ t('scenarioStep.scenarioCall.addValue') }}
-    </button>
+    <IconButton
+      action="addValue"
+      size="sm"
+      variant="neutral"
+      block
+      class="w-full mt-4"
+      @click="addValue(handleUpdate)"
+    />
   </SettingItem>
 </template>
 
@@ -87,7 +91,7 @@
   import { useNavigationStore } from '@/editor/stores/useNavigationStore'
   import type { CategoryType } from '@/types/OmikujiData'
   import SettingItem from '@/editor/parts/SettingItem.vue'
-  import { ExternalLink } from '@lucide/vue'
+  import IconButton from '@/editor/parts/IconButton.vue'
 
   const { t } = useI18n()
 

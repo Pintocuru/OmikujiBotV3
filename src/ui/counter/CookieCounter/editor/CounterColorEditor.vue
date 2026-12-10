@@ -7,30 +7,34 @@
         <div class="flex-1">
           <ColorPicker :modelValue="color" @update:modelValue="(val) => updateAt(index, val)" />
         </div>
-        <button
-          class="btn btn-ghost btn-sm mt-3"
+        <IconButton
+          action="delete"
+          size="sm"
+          tip-key="uiSettings.cookieCounter.color.remove"
+          class="mt-3"
           :disabled="colors.length <= 1"
-          :title="t('uiSettings.cookieCounter.color.remove')"
           @click="removeAt(index)"
-        >
-          <Trash2 class="h-4 w-4" />
-        </button>
+        />
       </div>
 
-      <button class="btn btn-outline btn-sm self-start" :disabled="colors.length >= maxColors" @click="add">
-        <Plus class="h-4 w-4" />
-        {{ t('uiSettings.cookieCounter.color.add') }}
-      </button>
+      <IconButton
+        action="add"
+        size="sm"
+        outline
+        tip-key="uiSettings.cookieCounter.color.add"
+        class="self-start"
+        :disabled="colors.length >= maxColors"
+        @click="add"
+      />
     </div>
   </SettingItem>
 </template>
 
 <script setup lang="ts">
-  import { useI18n } from 'vue-i18n'
-  import { Plus, Trash2 } from '@lucide/vue'
   import { CharacterColorSchema, type CharacterColorType } from '@/types/OmikujiData/'
   import SettingItem from '@/editor/parts/SettingItem.vue'
   import ColorPicker from '@/editor/parts/ColorPicker/ColorPicker.vue'
+  import IconButton from '@/editor/parts/IconButton.vue'
 
   const props = defineProps<{
     colors: CharacterColorType[]
@@ -39,8 +43,6 @@
   const emit = defineEmits<{
     'update:colors': [value: CharacterColorType[]]
   }>()
-
-  const { t } = useI18n()
 
   const maxColors = 8
 

@@ -20,7 +20,6 @@ export const uiSettingsCore = {
       resetToDefault: '既定に戻す',
       defaultOption: '(既定: {value})',
       defaultOnly: '(既定)',
-      emptyMessage: '(未記入)',
       loadError: {
         unregistered: '未登録の表示タイプ: {id}',
         loadFailed: '表示タイプ「{id}」の読み込みに失敗しました',
@@ -43,6 +42,7 @@ export const uiSettingsCore = {
         zeroNote: 'コンソールのチーム数が0(チーム区分なし)のため、本番ではチーム表示は出ません',
       },
       character: {
+        title: 'チームキャラクター設定',
         label: 'チーム{n}のキャラクター',
       },
     },

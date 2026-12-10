@@ -3,12 +3,61 @@ import { describe, expect, it } from 'vitest'
 import { editorMessages } from '@/i18n/editor'
 import { mergeMessages } from '@/i18n/mergeLocaleMessages'
 
-const isPlainObject = (v: unknown): boolean => typeof v === 'object' && v !== null && !Array.isArray(v)
+const isPlainObject = (v: unknown): v is Record<string, unknown> =>
+  typeof v === 'object' && v !== null && !Array.isArray(v)
 
-// ja/ 配下の文言ファイルは、文言オブジェクト以外を export しない(mergeMessageModules が export を全て文言として扱うため)
-const modules = import.meta.glob(['./editor/ja/**/*.ts', './ui/ja/**/*.ts', './manager/ja.ts', '!./**/*.test.ts'], {
-  eager: true,
-}) as Record<string, Record<string, unknown>>
+const flattenLeaves = (value: unknown, prefix = ''): Array<[string, string]> => {
+  if (!isPlainObject(value)) return []
+  return Object.entries(value).flatMap(([key, child]) => {
+    const path = prefix ? `${prefix}.${key}` : key
+    return typeof child === 'string' ? [[path, child]] : flattenLeaves(child, path)
+  })
+}
+
+// Barrel export と辞書の再集約ファイルは、同じ定義を再 export するため検査対象外
+const modules = import.meta.glob(
+  [
+    './editor/ja/**/*.ts',
+    '!./editor/ja/**/index.ts',
+    '!./editor/ja/**/OmikujiDataMaps.ts',
+    './ui/ja/**/*.ts',
+    '!./ui/ja/index.ts',
+    './manager/ja.ts',
+    '!./**/*.test.ts',
+  ],
+  { eager: true }
+) as Record<string, Record<string, unknown>>
+
+const duplicateLeafPaths = () => {
+  const owners = new Map<string, string[]>()
+  for (const [file, mod] of Object.entries(modules)) {
+    for (const value of Object.values(mod)) {
+      for (const [key] of flattenLeaves(value)) {
+        owners.set(key, [...(owners.get(key) ?? []), file])
+      }
+    }
+  }
+  return [...owners.entries()].filter(([, files]) => new Set(files).size > 1)
+}
+
+const identicalSiblingValues = () => {
+  const warnings: string[] = []
+  const visit = (value: unknown, file: string, prefix = ''): void => {
+    if (!isPlainObject(value)) return
+    const siblings = new Map<string, string[]>()
+    for (const [key, child] of Object.entries(value)) {
+      if (typeof child === 'string') siblings.set(child, [...(siblings.get(child) ?? []), key])
+      else visit(child, file, prefix ? `${prefix}.${key}` : key)
+    }
+    for (const [text, keys] of siblings) {
+      if (keys.length > 1) warnings.push(`${file}: ${prefix || '(root)'}: ${keys.join(', ')} = ${JSON.stringify(text)}`)
+    }
+  }
+  for (const [file, mod] of Object.entries(modules)) {
+    for (const value of Object.values(mod)) visit(value, file)
+  }
+  return warnings
+}
 
 describe('editor 系 i18n(editor・manager・ui)の ja/ 配下', () => {
   it('文言ファイルを読み込めている', () => {
@@ -19,6 +68,17 @@ describe('editor 系 i18n(editor・manager・ui)の ja/ 配下', () => {
     for (const [name, value] of Object.entries(mod)) {
       expect(isPlainObject(value), `${name} がオブジェクトではありません`).toBe(true)
     }
+  })
+
+  it('モジュール間で同じ葉キーパスを定義していない', () => {
+    const duplicates = duplicateLeafPaths()
+    expect(duplicates, duplicates.map(([key, files]) => `${key}: ${files.join(', ')}`).join('\n')).toEqual([])
+  })
+
+  it('同一親の下に同じ値の兄弟キーがあれば警告する', () => {
+    const warnings = identicalSiblingValues()
+    if (warnings.length) console.warn('[i18n] 同値の兄弟キー候補:\n' + warnings.join('\n'))
+    expect(warnings).toBeDefined()
   })
 
   it('対応ロケールは ja のみ', () => {

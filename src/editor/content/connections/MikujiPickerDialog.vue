@@ -17,17 +17,15 @@
           <Package class="w-4 h-4 shrink-0" />
           <span class="font-bold truncate">{{ box.name || box.key }}</span>
         </div>
-        <div class="text-xs opacity-60 mt-1 break-all">
-          {{ t('connections.connectDialog.keyLabel') }}: {{ box.key }}
-        </div>
-        <div class="text-sm mt-1">{{ box.description || t('connections.picker.noDescription') }}</div>
+        <div class="text-xs opacity-60 mt-1 break-all">{{ t('common.labels.key') }}: {{ box.key }}</div>
+        <div class="text-sm mt-1">{{ box.description || t('common.states.noDescription') }}</div>
         <div class="text-xs opacity-60 mt-1">
           {{ t('connections.picker.eventsCount', { count: eventsOfBox(box.key).length }) }} /
           {{ t('connections.picker.scenariosCount', { count: scenariosOfBox(box.key).length }) }}
         </div>
         <div class="flex gap-2 mt-2">
           <button class="btn btn-sm btn-neutral" @click="handleSelect(box.key)">
-            {{ t('connections.picker.select') }}
+            {{ t('common.actions.select') }}
           </button>
           <button class="btn btn-sm btn-ghost" @click="goToBox(box.key)">
             {{ t('connections.picker.edit') }}
@@ -38,10 +36,10 @@
 
     <template #actions>
       <button v-if="selectedKey" class="btn btn-sm btn-ghost" @click="handleSelect('')">
-        {{ t('connections.picker.unlink') }}
+        {{ t('common.actions.unlink') }}
       </button>
       <button class="btn btn-sm btn-primary" @click="createAndSelect">
-        {{ t('connections.picker.create') }}
+        {{ t('common.actions.createMikujiBox') }}
       </button>
     </template>
   </BaseDialog>

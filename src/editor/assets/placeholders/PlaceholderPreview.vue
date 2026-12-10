@@ -1,11 +1,14 @@
 <!-- src/editor/assets/placeholders/PlaceholderPreview.vue -->
 <template>
-  <div class="tooltip tooltip-bottom" :data-tip="t('placeholder.previewTooltip')">
-    <button @click="handleDraw" class="btn btn-sm btn-outline gap-2" :disabled="!values.length">
-      <Dices class="w-4 h-4" />
-      {{ t('placeholder.drawTest') }}
-    </button>
-  </div>
+  <IconButton
+    action="drawTest"
+    size="sm"
+    outline
+    tooltip-position="bottom"
+    tip-key="placeholder.previewTooltip"
+    :disabled="!values.length"
+    @click="handleDraw"
+  />
 </template>
 
 <script setup lang="ts">
@@ -16,10 +19,10 @@
   import { processTestPlaceholder } from '@/editor/helpers/shared/processTestPlaceholder'
 
   import { notify } from '@/common/Notice/notify'
-  import { Dices } from '@lucide/vue'
   import { calcWeightPercentages, drawByWeight } from '@/engine/DrawOmikuji/DrawOmikuji'
   import { postSpeech } from '@/sdk/post/PostOneComme'
   import { useGetAssetData } from '@/editor/stores/useGetAssetData'
+  import IconButton from '@/editor/parts/IconButton.vue'
 
   const { t } = useI18n()
 
