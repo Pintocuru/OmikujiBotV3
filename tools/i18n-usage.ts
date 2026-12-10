@@ -27,6 +27,20 @@ const flatten = (value: unknown, prefix = ''): void => {
 flatten(editorMessages.ja)
 
 const refs: Ref[] = []
+const passThroughWrappers = new Set([
+  'src/editor/parts/SettingItem.vue',
+  'src/editor/parts/SectionCard.vue',
+  'src/editor/parts/SubSectionHeader.vue',
+  'src/editor/helpers/useTestPost.ts',
+  'src/editor/ui/conditions/LayoutEditor.vue',
+  'src/editor/shell/IssuesBadge.vue',
+  'src/manager/components/ManagerFileItem.vue',
+  'src/common/buildValidation/DataMismatchNotice.vue',
+  // i18nBase(key) は受け取った i18nBaseOf(key) をそのまま返す中継点。
+  'src/editor/parts/IconRadioGroup.vue',
+  // action から翻訳キーを組み立てる中継点。呼び出し側の action 属性を検出する。
+  'src/editor/parts/IconButton.vue',
+])
 const unresolvedDynamic: Ref[] = []
 const missingRefs: Ref[] = []
 const manualReview: Ref[] = []
@@ -117,8 +131,11 @@ for (const file of sourceFiles) {
     // コメント例 notify.success(t('...')) をキー参照として数えない。
     if (match[2] !== '...') add(sourcePath, match[2], 'static call')
   }
-  const dynamicCall = new RegExp('(?<![\\w$.])' + translationApis + "\\s*\\(\\s*`([^`]+)`", 'g')
-  for (const match of source.matchAll(dynamicCall)) addTemplatePattern(match[1], 'dynamic call')
+  // IconButton は呼び出し元の action 属性を静的参照として検出するため、内部の動的 t() は数えない。
+  if (!passThroughWrappers.has(sourcePath)) {
+    const dynamicCall = new RegExp('(?<![\\w$.])' + translationApis + "\\s*\\(\\s*\\x60([^\\x60]+)\\x60", 'g')
+    for (const match of source.matchAll(dynamicCall)) addTemplatePattern(match[1], 'dynamic call')
+  }
 
   // t(variable) のように引数の出所を静的に追えない参照は、未解決として隠さず手動確認へ出す。
   const variableCall = new RegExp('(?<![\\w$.])' + translationApis + "\\s*\\(\\s*([A-Za-z_$][\\w$]*)\\s*[,)]", 'g')
@@ -133,6 +150,15 @@ for (const file of sourceFiles) {
       dynamic: true,
       kind: 'variable key argument',
     })
+  }
+
+  // IconButton の action 属性は、呼び出し側の静的キー参照として数える。
+  for (const tag of source.matchAll(/<IconButton\b([^>]*)>/g)) {
+    const attributes = tag[1]
+    const staticAction = attributes.match(/(?:^|\s)action\s*=\s*(?:"([^"]+)"|'([^']+)')/)
+    const boundAction = attributes.match(/(?:^|\s):action\s*=\s*(?:"'([^']+)'"|'"([^']+)"')/)
+    const actionValue = staticAction?.[1] ?? staticAction?.[2] ?? boundAction?.[1] ?? boundAction?.[2]
+    if (actionValue) add(sourcePath, 'common.actions.' + actionValue, 'IconButton action')
   }
 
   const keyProperty = /(?:labelKey|descriptionKey|titleKey|tipKey|label-key|description-key|title-key|tip-key|i18nPrefix|i18n-prefix|i18n-base-of|keyPrefix)\s*[:=]\s*(['"])([^'"\n]+)\1/g
@@ -266,21 +292,7 @@ const mainDiff = mainLeafKeyCount === null ? null : leafKeys.length - mainLeafKe
 
 const reportPath = resolve('development/work/editor-i18n-cleanup-report.md')
 mkdirSync(dirname(reportPath), { recursive: true })
-// これらは受け取ったキーを翻訳 API に渡すだけの中継部品・コールバック。
-// キーの出所は呼び出し側の labelKey/titleKey 等、または既知の翻訳関数呼び出し側で検出する。
-const passThroughWrappers = new Set([
-  'src/editor/parts/SettingItem.vue',
-  'src/editor/parts/SectionCard.vue',
-  'src/editor/parts/SubSectionHeader.vue',
-  'src/editor/helpers/useTestPost.ts',
-  'src/editor/ui/conditions/LayoutEditor.vue',
-  'src/editor/shell/IssuesBadge.vue',
-  'src/manager/components/ManagerFileItem.vue',
-  'src/common/buildValidation/DataMismatchNotice.vue',
-  // i18nBase(key) は受け取った i18nBaseOf(key) をそのまま返す中継点。
-  // キー接頭辞の生成元は呼び出し側で検出する。
-  'src/editor/parts/IconRadioGroup.vue',
-])
+// passThroughWrappers は参照抽出前に定義し、中継点内部の動的キーを除外する。
 // 中継点内部の i18nBase(key) は呼び出し元の関数を実行時に受け取るため、
 // このファイル内だけで静的展開できない。呼び出し元側で接頭辞関数を検出する。
 for (let index = unresolvedDynamic.length - 1; index >= 0; index--) {
