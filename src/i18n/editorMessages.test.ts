@@ -104,7 +104,9 @@ const allowedProductOverrides: Record<string, string> = {
 
 const loadProductLeaves = async (): Promise<Map<string, string> | null> => {
   try {
-    const { privateMessages } = await import('../../products/src/i18n/index')
+    // Product は任意 (未取得の clone もある) ので、tsc が解決を試みないよう指定子を変数にする
+    const specifier: string = '../../products/src/i18n/index'
+    const { privateMessages } = await import(/* @vite-ignore */ specifier)
     const leaves = new Map<string, string>()
     for (const messages of privateMessages) {
       if (messages.ja) for (const [key, value] of flattenLeaves(messages.ja)) leaves.set(key, value)

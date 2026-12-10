@@ -9,15 +9,20 @@ const standardComponents = {
   ranking: {
     labelKey: 'uiComponents.userBoard.ranking.label',
     descriptionKey: 'uiComponents.userBoard.ranking.description',
-    hasLimit: true,
     teamMode: 'none',
     hasTeamCharacters: false,
     loader: () => import('./Ranking.vue'),
   },
+  rankingPlain: {
+    labelKey: 'uiComponents.userBoard.rankingPlain.label',
+    descriptionKey: 'uiComponents.userBoard.rankingPlain.description',
+    teamMode: 'none',
+    hasTeamCharacters: false,
+    loader: () => import('./RankingPlain.vue'),
+  },
   podium: {
     labelKey: 'uiComponents.userBoard.podium.label',
     descriptionKey: 'uiComponents.userBoard.podium.description',
-    hasLimit: false,
     teamMode: 'none',
     hasTeamCharacters: false,
     loader: () => import('./Podium.vue'),
@@ -25,7 +30,6 @@ const standardComponents = {
   rankingStrip: {
     labelKey: 'uiComponents.userBoard.rankingStrip.label',
     descriptionKey: 'uiComponents.userBoard.rankingStrip.description',
-    hasLimit: true,
     teamMode: 'none',
     hasTeamCharacters: false,
     loader: () => import('./RankingStrip.vue'),

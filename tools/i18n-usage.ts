@@ -17,11 +17,13 @@ import { editorMessages } from '../src/i18n/editor'
 type Ref = { source: string; pattern: string; dynamic: boolean; kind: string }
 type DictionaryOrigin = 'main' | 'Product'
 const productI18nPath = resolve('products/src/i18n/index.ts')
-if (!existsSync(productI18nPath)) {
-  console.error('[i18n:usage] Product submodule is unavailable (products/src/i18n/index.ts not found).')
-  process.exit(1)
-}
-const { privateMessages } = await import('../products/src/i18n/index.ts')
+// Product は任意 (サブモジュール未取得の clone でも本体だけで動く)。未取得なら Product 辞書は空として扱う。
+// tsc が解決を試みないようファイル URL で読み込む。
+const productAvailable = existsSync(productI18nPath)
+const { privateMessages }: { privateMessages: { ja?: unknown }[] } = productAvailable
+  ? await import(pathToFileURL(productI18nPath).href)
+  : { privateMessages: [] }
+if (!productAvailable) console.warn('[i18n:usage] Product submodule が未取得のため、本体の辞書とコードだけを検査します')
 const leafKeys: string[] = []
 const allPaths = new Set<string>()
 const leafOrigins = new Map<string, Set<DictionaryOrigin>>()
@@ -406,6 +408,7 @@ const mainMissingRefs = missingRefs.filter((ref) => !ref.source.replaceAll('\\',
 const section = [
   '## 検証強化レポート: ' + new Date().toISOString(),
   '',
+  '- Product サブモジュール: ' + (productAvailable ? '取得済み' : '未取得 (本体のみを検査)'),
   '- 本体辞書の葉キー数: ' + mainLeafKeyCountCurrent,
   '- Product 辞書の葉キー数: ' + productLeafKeys.length,
   '- 合成後のユニーク葉キー数: ' + leafKeys.length,
