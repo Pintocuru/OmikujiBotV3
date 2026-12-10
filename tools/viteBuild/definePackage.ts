@@ -17,5 +17,11 @@ export function definePackage(
   if (variants.length === 0) throw new Error(`[Package] variants が空です: ${buildFileUrl}`)
 
   const dir = path.dirname(fileURLToPath(buildFileUrl))
-  return { key: path.basename(dir), category: path.basename(path.dirname(dir)), dir, project, variants }
+  return {
+    key: path.basename(dir),
+    category: project.docsCategory ?? path.basename(path.dirname(dir)),
+    dir,
+    project,
+    variants,
+  }
 }
