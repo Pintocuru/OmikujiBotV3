@@ -12,6 +12,7 @@ import {
 } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { editorMessages } from '../src/i18n/editor'
 
 type Ref = { source: string; pattern: string; dynamic: boolean; kind: string }
@@ -354,14 +355,15 @@ const getMainLeafKeyCount = (): number | null => {
       'walk(editorMessages.ja)',
       'console.log(count)',
     ].join(';')
-    const output = execFileSync(process.execPath, ['--import', resolve('node_modules/tsx/dist/loader.mjs'), '--input-type=module', '-e', code], {
+    const output = execFileSync(process.execPath, ['--import', pathToFileURL(resolve('node_modules/tsx/dist/loader.mjs')).href, '--input-type=module', '-e', code], {
       cwd: tempPath,
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'pipe'],
     })
     const count = Number(output.trim().split(/\r?\n/).at(-1))
     return Number.isFinite(count) ? count : null
-  } catch {
+  } catch (error) {
+    console.warn('[i18n:usage] main 葉キー数の測定に失敗しました: ' + (error instanceof Error ? error.message : String(error)))
     return null
   } finally {
     // 後片付けの失敗でレポート生成まで落とさない。Windows ではファイルロックで
