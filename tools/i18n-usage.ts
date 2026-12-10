@@ -10,7 +10,6 @@ import {
   rmSync,
   writeFileSync,
 } from 'node:fs'
-import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { editorMessages } from '../src/i18n/editor'
@@ -342,10 +341,12 @@ const formatKey = (key: string): string => {
 }
 
 // main の辞書を一時 worktree で実際に import し、同じ flatten 処理で葉キー数を測る。
-// 一時フォルダはリポジトリ外（OS の temp）に作る。リポジトリ内だとエディタの
-// ファイル監視等でロックされ、Windows で削除に失敗することがある。
+// 一時フォルダは node_modules/.cache 配下に作る。リポジトリ直下に作ると
+// 削除失敗時に残骸が目立つし、OS の temp だと node_modules の解決が効かない。
 const getMainLeafKeyCount = (): number | null => {
-  const tempPath = mkdtempSync(join(tmpdir(), 'i18n-main-'))
+  const cacheBase = resolve('node_modules/.cache')
+  mkdirSync(cacheBase, { recursive: true })
+  const tempPath = mkdtempSync(join(cacheBase, 'i18n-main-'))
   try {
     execFileSync('git', ['worktree', 'add', '--detach', tempPath, 'main'], { stdio: 'pipe' })
     const code = [
