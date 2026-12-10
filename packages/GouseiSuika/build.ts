@@ -3,6 +3,7 @@ import { definePackage } from '@tools/viteBuild'
 import { PackageProject, PackageVariant } from '@tools/types'
 
 const PROJECT: PackageProject = {
+  docsCategory: '2026-Q4',
   title: 'スイカジェネレーター +カボチャ&クジラ',
   description: 'コメントでスイカゲーム風のおみくじを楽しめるジェネレーター',
   tags: ['スイカジェネレーター', 'カボチャジェネレーター', 'クジラジェネレーター'],

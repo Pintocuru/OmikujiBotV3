@@ -3,6 +3,7 @@ import { definePackage } from '@tools/viteBuild'
 import { PackageProject, PackageVariant } from '@tools/types'
 
 const PROJECT: PackageProject = {
+  docsCategory: 'common',
   title: 'UserBoard Ranking',
   description: 'LiveConsoleで操作したユーザーの得点ランキングを、配信画面に表示するジェネレーター',
   tags: ['UserBoard', 'ランキング', '得点', 'ユーザー'],
