@@ -1,6 +1,6 @@
 // src/ui/bot/CommentBubble/components/bubble/register.ts
 import type { BubbleComponentOf } from '@/types/ui'
-import { registerCommentBubbleComponents, type CommentBubbleComponent } from '../../CommentBubbleRegistry'
+import { registerCommentBubbleComponents, type CommentBubbleComponent } from '@/ui/bot/CommentBubble/CommentBubbleRegistry'
 
 /**
  * CommentBubble フキダシセット

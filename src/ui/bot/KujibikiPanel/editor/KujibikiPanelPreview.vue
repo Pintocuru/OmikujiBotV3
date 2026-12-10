@@ -16,7 +16,7 @@
   import KujibikiPanelSelector from '@/ui/bot/KujibikiPanel/KujibikiPanelSelector.vue'
   import HudPreview from '@/editor/parts/HudPreview.vue'
   import { useCharacterLookup } from '@/editor/helpers/CharacterChanger/composables/useCharacterLookup'
-  import { resolveKujibikiCharacter } from '../composables/resolveKujibikiCharacter'
+  import { resolveKujibikiCharacter } from '@/ui/bot/KujibikiPanel/composables/resolveKujibikiCharacter'
 
   const props = defineProps<{
     settings: KujibikiPanelType

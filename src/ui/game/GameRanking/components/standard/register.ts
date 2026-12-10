@@ -1,6 +1,6 @@
 // src/ui/game/GameRanking/components/standard/register.ts
 import type { RankingComponentOf } from '@/types/ui'
-import { registerGameRankingComponents, type GameRankingComponent } from '../../GameRankingRegistry'
+import { registerGameRankingComponents, type GameRankingComponent } from '@/ui/game/GameRanking/GameRankingRegistry'
 
 /**
  * GameRanking 標準セット

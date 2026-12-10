@@ -65,7 +65,7 @@
     formatScore,
     RANKING_STRIP_SIZE,
     selectRankingRows,
-  } from '../../scripts/boardData'
+  } from '@/ui/user/UserBoard/scripts/boardData'
   import {
     boardRootStyle,
     mix,
@@ -74,9 +74,9 @@
     scoreBadgeStyle,
     teamColor,
     winnerRowStyle,
-  } from '../../parts/boardStyle'
-  import UserAvatar from '../../parts/UserAvatar.vue'
-  import WinnerBadge from '../../parts/WinnerBadge.vue'
+  } from '@/ui/user/UserBoard/parts/boardStyle'
+  import UserAvatar from '@/ui/user/UserBoard/parts/UserAvatar.vue'
+  import WinnerBadge from '@/ui/user/UserBoard/parts/WinnerBadge.vue'
 
   const props = withDefaults(
     defineProps<{ users: UserStatsRecord[]; settings: UserBoardType; winner?: WinnerType | null }>(),

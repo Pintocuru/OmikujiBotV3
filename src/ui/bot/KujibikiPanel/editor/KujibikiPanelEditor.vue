@@ -86,7 +86,7 @@
   import { storeToRefs } from 'pinia'
   import { KujibikiPanelType, KujibikiPanelSchema } from '@/types/ui'
   import { CharacterReferenceSchema } from '@/types/OmikujiData/assets/CharacterSchema'
-  import { getKujibikiPanelComponent, getKujibikiPanelComponentSets } from '../KujibikiPanelRegistry'
+  import { getKujibikiPanelComponent, getKujibikiPanelComponentSets } from '@/ui/bot/KujibikiPanel/KujibikiPanelRegistry'
   import KujibikiPanelPreview from './KujibikiPanelPreview.vue'
   import SettingItem from '@/editor/parts/SettingItem.vue'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'

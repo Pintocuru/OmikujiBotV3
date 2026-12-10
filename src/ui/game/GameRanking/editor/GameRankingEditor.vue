@@ -93,7 +93,7 @@
   import { GameRankingType, rankingSortOrders } from '@/types/ui/game/GameRankingSchema'
   import type { BotMessageRankingType } from '@/types/generator'
   import { generateDummyMessages } from '@/common/MockUser/MockGenerators'
-  import { getGameRankingComponent, getGameRankingComponentSets } from '../GameRankingRegistry'
+  import { getGameRankingComponent, getGameRankingComponentSets } from '@/ui/game/GameRanking/GameRankingRegistry'
   import { GameRankingSchema } from '@/types/ui/game/GameRankingSchema'
   import DisplayStyleSelector from '@/ui/common/DisplayStyleSelector.vue'
   import HudPreview from '@/editor/parts/HudPreview.vue'

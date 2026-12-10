@@ -1,6 +1,6 @@
 // src/ui/bot/KujibikiPanel/components/standard/register.ts
 import type { KujibikiComponentOf } from '@/types/ui'
-import { registerKujibikiPanelComponents, type KujibikiPanelComponent } from '../../KujibikiPanelRegistry'
+import { registerKujibikiPanelComponents, type KujibikiPanelComponent } from '@/ui/bot/KujibikiPanel/KujibikiPanelRegistry'
 
 /**
  * KujibikiPanel 標準セット

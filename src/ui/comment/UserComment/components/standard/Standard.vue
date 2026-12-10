@@ -17,7 +17,7 @@
 </template>
 
 <script setup lang="ts">
-  import type { UserCommentEntry } from '../../scripts/userCommentEntries'
+  import type { UserCommentEntry } from '@/ui/comment/UserComment/scripts/userCommentEntries'
   defineProps<{ entries: UserCommentEntry[] }>()
 </script>
 

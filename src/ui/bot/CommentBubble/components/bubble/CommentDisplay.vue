@@ -35,7 +35,7 @@
   import type { DisplayedBotMessage } from '@/ui/common/useBotDisplay'
   import { useAppCharacters } from '@/ui/common/useAppCharacters'
   import MotionWrapper from '@/ui/common/MotionVariants/MotionWrapper.vue'
-  import { previewColorKey } from '../../parts/previewColor'
+  import { previewColorKey } from '@/ui/bot/CommentBubble/parts/previewColor'
   import CommentBubbleItem from './CommentBubbleItem.vue'
 
   const ROW_HEIGHT = 40 // 1件ごとの縦ずらし量(px)

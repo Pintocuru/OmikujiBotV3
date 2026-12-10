@@ -64,10 +64,10 @@
     formatScore,
     RANKING_PLAIN_LIMIT,
     selectRankingRows,
-  } from '../../scripts/boardData'
-  import { boardPlainRootStyle, RANK_ROW_ALPHA, teamColor, winnerRowStyle } from '../../parts/boardStyle'
-  import UserAvatar from '../../parts/UserAvatar.vue'
-  import WinnerBadge from '../../parts/WinnerBadge.vue'
+  } from '@/ui/user/UserBoard/scripts/boardData'
+  import { boardPlainRootStyle, RANK_ROW_ALPHA, teamColor, winnerRowStyle } from '@/ui/user/UserBoard/parts/boardStyle'
+  import UserAvatar from '@/ui/user/UserBoard/parts/UserAvatar.vue'
+  import WinnerBadge from '@/ui/user/UserBoard/parts/WinnerBadge.vue'
 
   const props = withDefaults(
     defineProps<{

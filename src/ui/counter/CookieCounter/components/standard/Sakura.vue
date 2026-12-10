@@ -49,7 +49,7 @@
   import type { CookieCounterType } from '@/types/ui/counter/CookieCounterSchema'
   import type { ShownCharacter } from '@/types/ui'
   import LayerImage from '@/common/LayerImage/LayerImage.vue'
-  import { useCookieLabelResolver } from '../../composables/useCookieLabelResolver'
+  import { useCookieLabelResolver } from '@/ui/counter/CookieCounter/composables/useCookieLabelResolver'
   import { useTransition, TransitionPresets } from '@vueuse/core'
 
   const props = defineProps<{

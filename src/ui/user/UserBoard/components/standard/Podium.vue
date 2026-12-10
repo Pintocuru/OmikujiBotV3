@@ -88,7 +88,7 @@
   import { computed } from 'vue'
   import type { UserStatsRecord, WinnerType } from '@/types/api'
   import type { UserBoardType } from '@/types/ui/user'
-  import { buildPodium, buildRanking, formatScore, PODIUM_SIZE, selectRankingRows } from '../../scripts/boardData'
+  import { buildPodium, buildRanking, formatScore, PODIUM_SIZE, selectRankingRows } from '@/ui/user/UserBoard/scripts/boardData'
   import {
     boardRootStyle,
     mix,
@@ -98,9 +98,9 @@
     teamColor,
     winnerRingStyle,
     winnerRowStyle,
-  } from '../../parts/boardStyle'
-  import UserAvatar from '../../parts/UserAvatar.vue'
-  import WinnerBadge from '../../parts/WinnerBadge.vue'
+  } from '@/ui/user/UserBoard/parts/boardStyle'
+  import UserAvatar from '@/ui/user/UserBoard/parts/UserAvatar.vue'
+  import WinnerBadge from '@/ui/user/UserBoard/parts/WinnerBadge.vue'
 
   // 表彰台は3名固定で、表示件数の設定は使わない
   const props = withDefaults(

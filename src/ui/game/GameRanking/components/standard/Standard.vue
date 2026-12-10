@@ -7,8 +7,8 @@
   import { computed } from 'vue'
   import { BotMessageRankingType } from '@/types/generator'
   import { GameRankingType } from '@/types/ui'
-  import { uniqueByLatestUser } from '../../scripts/uniqueByLatestUser'
-  import GameRankingList from '../../parts/GameRankingList.vue'
+  import { uniqueByLatestUser } from '@/ui/game/GameRanking/scripts/uniqueByLatestUser'
+  import GameRankingList from '@/ui/game/GameRanking/parts/GameRankingList.vue'
 
   const props = defineProps<{
     rankingMessages: BotMessageRankingType[]

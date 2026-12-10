@@ -33,10 +33,10 @@
   import type { BotMessageSlotsType } from '@/types/generator'
   import HudPreview from '@/editor/parts/HudPreview.vue'
   import { useCharacterLookup } from '@/editor/helpers/CharacterChanger/composables/useCharacterLookup'
-  import CharacterStageLayer from '../CharacterStageLayer.vue'
-  import { buildStageItem } from '../buildStageItem'
-  import { resolveStageSlots, STAGE_DEFAULTS } from '../resolveStageSlots'
-  import type { StageItem } from '../types'
+  import CharacterStageLayer from '@/ui/bot/CharacterStage/CharacterStageLayer.vue'
+  import { buildStageItem } from '@/ui/bot/CharacterStage/buildStageItem'
+  import { resolveStageSlots, STAGE_DEFAULTS } from '@/ui/bot/CharacterStage/resolveStageSlots'
+  import type { StageItem } from '@/ui/bot/CharacterStage/types'
 
   // slots / characterKey / iconKey は ScenarioStep の message から渡る。空の slot は既定値(STAGE_DEFAULTS)になる
   const props = defineProps<{
