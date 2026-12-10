@@ -10,7 +10,8 @@ import {
   rmSync,
   writeFileSync,
 } from 'node:fs'
-import { dirname, resolve } from 'node:path'
+import { tmpdir } from 'node:os'
+import { dirname, join, resolve } from 'node:path'
 import { editorMessages } from '../src/i18n/editor'
 
 type Ref = { source: string; pattern: string; dynamic: boolean; kind: string }
@@ -340,8 +341,10 @@ const formatKey = (key: string): string => {
 }
 
 // main の辞書を一時 worktree で実際に import し、同じ flatten 処理で葉キー数を測る。
+// 一時フォルダはリポジトリ外（OS の temp）に作る。リポジトリ内だとエディタの
+// ファイル監視等でロックされ、Windows で削除に失敗することがある。
 const getMainLeafKeyCount = (): number | null => {
-  const tempPath = mkdtempSync(resolve('.i18n-main-'))
+  const tempPath = mkdtempSync(join(tmpdir(), 'i18n-main-'))
   try {
     execFileSync('git', ['worktree', 'add', '--detach', tempPath, 'main'], { stdio: 'pipe' })
     const code = [
@@ -351,7 +354,7 @@ const getMainLeafKeyCount = (): number | null => {
       'walk(editorMessages.ja)',
       'console.log(count)',
     ].join(';')
-    const output = execFileSync(process.execPath, ['--import', 'tsx', '--input-type=module', '-e', code], {
+    const output = execFileSync(process.execPath, ['--import', resolve('node_modules/tsx/dist/loader.mjs'), '--input-type=module', '-e', code], {
       cwd: tempPath,
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'pipe'],
@@ -361,10 +364,21 @@ const getMainLeafKeyCount = (): number | null => {
   } catch {
     return null
   } finally {
+    // 後片付けの失敗でレポート生成まで落とさない。Windows ではファイルロックで
+    // 削除に失敗することがあるため、リトライ付きで試し、ダメなら警告だけ出す。
     try {
       execFileSync('git', ['worktree', 'remove', '--force', tempPath], { stdio: 'pipe' })
     } catch {
-      rmSync(tempPath, { recursive: true, force: true })
+      try {
+        rmSync(tempPath, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 })
+      } catch (error) {
+        console.warn('[i18n:usage] 一時フォルダを削除できませんでした: ' + tempPath + ' (' + (error instanceof Error ? error.message : String(error)) + ')')
+      }
+    }
+    try {
+      execFileSync('git', ['worktree', 'prune'], { stdio: 'pipe' })
+    } catch {
+      // prune 失敗は致命的ではない
     }
   }
 }
