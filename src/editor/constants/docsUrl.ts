@@ -19,19 +19,13 @@ export const TRIGGER_CHECKER_CHAT_WORD_HELP_URL = docsUrl(
 )
 
 /** 発動条件: 初見判定ちゃん */
-export const TRIGGER_CHECKER_SYOKEN_HELP_URL = docsUrl(
-  'core/ConfigEditor/sub/TriggerChecker.md#初見判定ちゃん'
-)
+export const TRIGGER_CHECKER_SYOKEN_HELP_URL = docsUrl('core/ConfigEditor/sub/TriggerChecker.md#初見判定ちゃん')
 
 /** 発動条件: チャット数 */
-export const TRIGGER_CHECKER_COUNT_HELP_URL = docsUrl(
-  'core/ConfigEditor/sub/TriggerChecker.md#チャット数'
-)
+export const TRIGGER_CHECKER_COUNT_HELP_URL = docsUrl('core/ConfigEditor/sub/TriggerChecker.md#チャット数')
 
 /** 発動条件: ギフト（種類と金額の段階） */
-export const TRIGGER_CHECKER_GIFT_HELP_URL = docsUrl(
-  'core/ConfigEditor/sub/TriggerChecker.md#3-ギフト'
-)
+export const TRIGGER_CHECKER_GIFT_HELP_URL = docsUrl('core/ConfigEditor/sub/TriggerChecker.md#3-ギフト')
 
 /** 評価ブロック */
 export const VARIABLE_PLACEHOLDER_HELP_URL = docsUrl('core/ConfigEditor/sub/VariablePlaceholder.md')

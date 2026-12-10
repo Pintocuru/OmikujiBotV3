@@ -1,7 +1,13 @@
 <!-- src/editor/assets/characters/color/CharacterColorCard.vue -->
 <!-- キャラクターの色の要約カード(フキダシのサンプルと、4色の色見本)。編集はダイアログで行い、入力は即時に反映される -->
 <template>
-  <SettingItem icon="Palette" layout="vertical" labelKey="characterService.cards.edit" show-edit @edit="editOpen = true">
+  <SettingItem
+    icon="Palette"
+    layout="vertical"
+    labelKey="characterService.cards.edit"
+    show-edit
+    @edit="editOpen = true"
+  >
     <div class="flex flex-col gap-4 p-2">
       <!-- 色見本 -->
       <ul class="flex gap-x-4 gap-y-2 text-sm">

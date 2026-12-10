@@ -59,13 +59,7 @@
         <BaseDialog v-model:open="infoOpen" :title="label" size="xl">
           <div class="space-y-3 text-sm">
             <p v-if="infoText" class="whitespace-pre-wrap">{{ infoText }}</p>
-            <a
-              v-if="infoUrl"
-              :href="infoUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="link link-primary"
-            >
+            <a v-if="infoUrl" :href="infoUrl" target="_blank" rel="noopener noreferrer" class="link link-primary">
               {{ infoLinkLabel ?? t('appInfoEditor.settings.common.infoLink') }}
             </a>
           </div>

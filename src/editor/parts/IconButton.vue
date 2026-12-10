@@ -1,13 +1,7 @@
 <!-- src/editor/parts/IconButton.vue -->
 <template>
   <div :class="['tooltip', `tooltip-${tooltipPosition}`, block && 'w-full']" :data-tip="tip">
-    <button
-      type="button"
-      :class="buttonClass"
-      :aria-label="tip"
-      :disabled="disabled"
-      @click="$emit('click', $event)"
-    >
+    <button type="button" :class="buttonClass" :aria-label="tip" :disabled="disabled" @click="$emit('click', $event)">
       <component :is="IconComponent" class="w-4 h-4" />
     </button>
   </div>

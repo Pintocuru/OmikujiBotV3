@@ -109,13 +109,7 @@
             </div>
           </div>
 
-          <IconButton
-            action="addValue"
-            size="sm"
-            block
-            class="w-full mt-1"
-            @click="addPlaceholderValue(ph.key)"
-          />
+          <IconButton action="addValue" size="sm" block class="w-full mt-1" @click="addPlaceholderValue(ph.key)" />
         </div>
       </div>
 
