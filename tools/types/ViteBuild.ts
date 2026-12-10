@@ -13,6 +13,8 @@ export type PackageProject = {
   licenseLabel: string
   /** README・バナーの置き場所のシリーズ名 (既定: key) */
   series?: string
+  /** README・バナーの置き場所のカテゴリ (既定: フォルダ由来の category。packages 直下の平置きパッケージは明示する) */
+  docsCategory?: string
 }
 
 /**

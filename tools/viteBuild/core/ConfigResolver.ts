@@ -44,7 +44,7 @@ function resolveVariant(def: PackageDefinition, v: PackageVariant): ResolvedPack
   const variantLabel = variant ? `${variant} ` : ''
   const series = project.series ?? key
   const version = `${APP_VERSION}+${BUILD_DATE_SHORT}`
-  const docsBase = `${DOCS_RAW_BASE}${category}/${series}/`
+  const docsBase = `${DOCS_RAW_BASE}/${category}/${series}/`
 
   return {
     packageRoot: PROJECT_ROOT,

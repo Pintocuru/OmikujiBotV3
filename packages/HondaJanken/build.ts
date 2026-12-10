@@ -3,6 +3,7 @@ import { definePackage } from '@tools/viteBuild'
 import { PackageProject, PackageVariant } from '@tools/types'
 
 const PROJECT: PackageProject = {
+  docsCategory: '2026-Q4',
   title: 'じゃんけん HondaJanken',
   description: '「じゃんけん」ミニゲームが楽しめるジェネレーター',
   tags: ['じゃんけん'],
