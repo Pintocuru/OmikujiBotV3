@@ -16,6 +16,15 @@ export function scoreDelta(current: number, target: number): number {
   return Number.isFinite(delta) ? delta : 0
 }
 
+/**
+ * 一覧にいるユーザーのうち、「記録してリセット」の対象 (得点がある、またはチーム所属) の人数
+ * サーバーの recordTargetCount は一覧にいない分も含む正確な数で、こちらはその下限。
+ * サーバーが古くて recordTargetCount を返さないときの代わりとして使う
+ */
+export function countListedRecordTargets(users: readonly UserListItemType[]): number {
+  return users.filter((user) => user.score !== 0 || user.team !== null).length
+}
+
 const byName = (a: UserListItemType, b: UserListItemType) => a.userName.localeCompare(b.userName, 'ja')
 
 /** 並び替えの既定の向き。得点・ギフト金額・新着順は、大きい順・新しい順から始める */
