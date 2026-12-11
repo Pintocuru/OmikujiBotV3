@@ -24,6 +24,7 @@ export const gameLog = {
   },
   users: {
     empty: 'No records yet.',
+    bestOrder: 'Best score by',
     columns: {
       user: 'User',
       draws: 'Plays',
