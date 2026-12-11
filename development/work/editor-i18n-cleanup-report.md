@@ -1,6 +1,6 @@
 # Editor i18n 使用状況レポート
 
-## 検証強化レポート: 2026-12-11T01:55:56.037Z
+## 検証強化レポート: 2026-12-11T02:10:31.292Z
 
 - Product サブモジュール: 取得済み
 - 本体辞書の葉キー数: 1319
@@ -10,10 +10,10 @@
 - main → 現ブランチ差: +0
 - 参照あり(静的・動的): 1648
 - 参照ゼロ候補: 0
-- Product コードから直接参照されないキー(本体コード経由の参照を含む): 90
-- 参照状況: 本体コードのみ 1386 / Product コードのみ 239 / 両方 23 / どこからも参照されない 0
+- Product コードから直接参照されないキー(本体コード経由の参照を含む): 88
+- 参照状況: 本体コードのみ 1384 / Product コードのみ 239 / 両方 25 / どこからも参照されない 0
 - 本体/Product キー衝突: 0（同値 0 / 値違い 0 / 型違い 0）
-- 動的参照でのみ到達: 475
+- 動的参照でのみ到達: 473
 - 解決できない動的参照: 0
 - 参照先なし: 0
 - 要手動確認(t(variable)): 0
@@ -90,13 +90,11 @@
 - mapText.gameOutputs.GoogolClover.googolclover_score [Product]
 - mapText.uiLayout.sesupinTest.label [Product]
 - mapText.uiLayout.sesupinTest.description [Product]
-- mapText.uiLayout.greedyChocolate.label [Product]
 - mapText.uiLayout.greedyChocolate.description [Product]
 - mapText.uiLayout.lifeHourglass.label [Product]
 - mapText.uiLayout.lifeHourglass.description [Product]
 - mapText.uiLayout.liverBingo.label [Product]
 - mapText.uiLayout.liverBingo.description [Product]
-- mapText.uiLayout.cookieCounterPetit.label [Product]
 - mapText.uiLayout.cookieCounterPetit.description [Product]
 - mapText.uiKind.deadAir.label [Product]
 - mapText.uiKind.deadAir.description [Product]
@@ -556,10 +554,8 @@
 - mapText.uiLayout.userComment.label [本体]
 - mapText.uiLayout.userBoard.label [本体]
 - mapText.uiLayout.sesupinTest.label [Product]
-- mapText.uiLayout.greedyChocolate.label [Product]
 - mapText.uiLayout.lifeHourglass.label [Product]
 - mapText.uiLayout.liverBingo.label [Product]
-- mapText.uiLayout.cookieCounterPetit.label [Product]
 - mapText.uiLayout.commentBubble.description [本体]
 - mapText.uiLayout.gameRanking.description [本体]
 - mapText.uiLayout.cookieCounter.description [本体]
