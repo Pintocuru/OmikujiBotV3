@@ -1,3 +1,4 @@
+// src/i18n/ui/en/UiComponentMessages.ts
 export const uiComponentMessages = {
   uiComponents: {
     commentBubble: {

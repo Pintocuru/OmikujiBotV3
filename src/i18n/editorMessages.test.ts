@@ -94,7 +94,10 @@ const untranslatedAllowlist: Array<{ key: string; reason: string }> = [
   { key: 'characterService.voice.readIt', reason: 'ja でも空文字（リンク前後の断片で、この位置は空）' },
   { key: 'scenarioStep.inlinePh.descPre', reason: 'ja でも空文字（説明文の前置断片で、この位置は空）' },
   { key: 'navigation.groups.ui', reason: '略語 UI は両言語で同一表記' },
-  { key: 'iconKeyChanger.mappingBeforeValue', reason: 'プレースホルダのみ（{character} / {iconKey}）で翻訳対象の文字がない' },
+  {
+    key: 'iconKeyChanger.mappingBeforeValue',
+    reason: 'プレースホルダのみ（{character} / {iconKey}）で翻訳対象の文字がない',
+  },
   { key: 'shell.issues.categoryCount', reason: 'プレースホルダのみ（{category}: {count}）で翻訳対象の文字がない' },
   { key: 'dialog.ok', reason: 'OK は両言語で同一表記' },
   { key: 'uiSettings.common.buildMismatch.types.ui', reason: 'UI: {key} は両言語で同一表記' },
@@ -120,7 +123,6 @@ describe('editor 系 i18n ja/en キー一致', () => {
     expect(untranslated, 'untranslated:\n' + untranslated.join('\n')).toEqual([])
   })
 })
-
 
 describe('mergeMessages', () => {
   it('深くマージし、入力を書き換えない', () => {

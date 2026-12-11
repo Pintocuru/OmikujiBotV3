@@ -1,3 +1,4 @@
+// src/i18n/editor/en/content/ItemEditorMessages.ts
 export const itemEditorMessages = {
   itemEditor: {
     disabledNotice: {

@@ -1,3 +1,4 @@
+// src/i18n/editor/en/apps/PackageMetaMessages.ts
 export const packageMetaMessages = {
   packageMeta: {
     system: {
@@ -12,11 +13,17 @@ export const packageMetaMessages = {
     },
     basic: {
       id: {
-        description: 'Save name in the plugin', confirmTitle: 'Change ID?',
-        confirmText: 'Changing this regenerates the package ID.', confirm: 'Change', cancel: 'Cancel',
+        description: 'Save name in the plugin',
+        confirmTitle: 'Change ID?',
+        confirmText: 'Changing this regenerates the package ID.',
+        confirm: 'Change',
+        cancel: 'Cancel',
       },
-      name: { label: 'Package name' }, description: { label: 'Package description' },
-      version: { label: 'Version' }, author: { label: 'Author' }, tags: { label: 'Tags' },
+      name: { label: 'Package name' },
+      description: { label: 'Package description' },
+      version: { label: 'Version' },
+      author: { label: 'Author' },
+      tags: { label: 'Tags' },
     },
   },
 } as const

@@ -1,3 +1,4 @@
+// src/i18n/ui/en/EditorUiMessages.ts
 export const editorUiMessages = {
   common: { none: '(none)' },
   editorUi: {

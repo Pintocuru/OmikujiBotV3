@@ -1,3 +1,4 @@
+// src/i18n/editor/en/apps/AppInfoEditor.ts
 export const appInfoEditorMessages = {
   appInfoEditor: {
     appSettings: { label: 'App settings' },
@@ -24,15 +25,21 @@ export const appInfoEditorMessages = {
         showCooldownNotice: {
           label: 'Cooldown block notice',
           description: 'Show a toast at the bottom-right of the Generator when blocked',
-          on: 'Show', off: 'Hide',
+          on: 'Show',
+          off: 'Hide',
         },
       },
       editor: {
-        title: 'Editor settings', description: 'Editor appearance, behavior, and license',
-        theme: { label: 'Editor theme', random: '🎲' }, locale: { label: 'Language' },
+        title: 'Editor settings',
+        description: 'Editor appearance, behavior, and license',
+        theme: { label: 'Editor theme', random: '🎲' },
+        locale: { label: 'Language' },
       },
       common: {
-        help: 'Open help', infoLink: 'See details', reset: 'Reset to default', warning: 'This setting needs care',
+        help: 'Open help',
+        infoLink: 'See details',
+        reset: 'Reset to default',
+        warning: 'This setting needs care',
       },
     },
   },

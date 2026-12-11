@@ -1,3 +1,4 @@
+// src/i18n/editor/en/events/CommentTriggerEditor.ts
 export const commentTriggerMessages = {
   commentTrigger: {
     information: {

@@ -1,6 +1,9 @@
 // src/ui/comment/UserComment/components/standard/register.ts
 import type { UserCommentComponentOf } from '@/types/ui/comment/UserCommentSchema'
-import { registerUserCommentComponents, type UserCommentComponentDefinition } from '@/ui/comment/UserComment/UserCommentRegistry'
+import {
+  registerUserCommentComponents,
+  type UserCommentComponentDefinition,
+} from '@/ui/comment/UserComment/UserCommentRegistry'
 
 /**
  * UserComment 標準セット

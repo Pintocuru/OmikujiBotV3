@@ -1,3 +1,4 @@
+// src/i18n/editor/en/content/ConnectionMessages.ts
 export const connectionMessages = {
   connections: {
     scenarioMissing: 'Scenario not found ({key})',
@@ -17,24 +18,33 @@ export const connectionMessages = {
     switcher: { edit: 'Edit basic settings', disabled: 'Disabled', cyclic: 'Circular reference' },
     noBoxHint: 'Select or create a mikuji box',
     chooseBox: 'Choose mikuji box',
-    linkedEvents: 'Events', linkedScenarios: 'Scenarios',
-    noEvents: 'No connected events…', noScenarios: 'No connected scenarios…',
-    sources: 'Mikuji boxes', noSources: 'No sources…',
+    linkedEvents: 'Events',
+    linkedScenarios: 'Scenarios',
+    noEvents: 'No connected events…',
+    noScenarios: 'No connected scenarios…',
+    sources: 'Mikuji boxes',
+    noSources: 'No sources…',
     connectOmikuji: 'Connect to fortune',
     eventOrder: 'Order {index} / {total}',
     eventOrderHint: 'Events fire from top to bottom in this order',
     picker: {
-      title: 'Select mikuji box', empty: 'No mikuji boxes…', edit: 'Edit',
-      eventsCount: '{count} events', scenariosCount: '{count} scenarios',
+      title: 'Select mikuji box',
+      empty: 'No mikuji boxes…',
+      edit: 'Edit',
+      eventsCount: '{count} events',
+      scenariosCount: '{count} scenarios',
     },
     summary: {
-      characters: 'Characters in use', noCharacters: 'No characters in use…',
-      undefinedCharacter: 'Undefined: {key}', noImage: 'No image',
+      characters: 'Characters in use',
+      noCharacters: 'No characters in use…',
+      undefinedCharacter: 'Undefined: {key}',
+      noImage: 'No image',
     },
     connectDialog: {
       title: 'Add to mikuji box',
       hint: 'Add this scenario as a fortune item to the selected box',
-      connect: 'Add', empty: 'No mikuji boxes to add to…',
+      connect: 'Add',
+      empty: 'No mikuji boxes to add to…',
     },
   },
 } as const

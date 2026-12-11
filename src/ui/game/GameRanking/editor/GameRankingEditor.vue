@@ -126,7 +126,9 @@
 
   // プレビュー用のダミーデータ(エディターだけで持つ。本番の配信画面には入れない)
   const PREVIEW_MAX = 50
-  const previewMessages = ref<BotMessageRankingType[]>(generateDummyMessages({ limit: ranking.value.limit }, locale.value))
+  const previewMessages = ref<BotMessageRankingType[]>(
+    generateDummyMessages({ limit: ranking.value.limit }, locale.value)
+  )
 
   watch(locale, (nextLocale) => {
     if (previewMessages.value.length > 0) {
@@ -139,7 +141,9 @@
 
   // ダミーを1件追加(timestamp が新しいので、新着順では先頭に入る)
   const addPreviewMessage = () => {
-    previewMessages.value = [...previewMessages.value, ...generateDummyMessages({ limit: 1 }, locale.value)].slice(-PREVIEW_MAX)
+    previewMessages.value = [...previewMessages.value, ...generateDummyMessages({ limit: 1 }, locale.value)].slice(
+      -PREVIEW_MAX
+    )
   }
 
   // 空にして、記録がないときの表示を確認する
