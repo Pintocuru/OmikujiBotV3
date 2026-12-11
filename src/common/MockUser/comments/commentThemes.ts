@@ -1,12 +1,12 @@
 // src/common/MockUser/comments/commentThemes.ts
 import type { LocaleType } from '@/types/OmikujiData'
 
+type LocalizedComments = Record<LocaleType, readonly string[]>
+
 export type CommentTheme = {
   label: string
-  comments: readonly string[]
+  comments: LocalizedComments
 }
-
-type LocalizedComments = Record<LocaleType, readonly string[]>
 
 export const COMMON_COMMENTS: LocalizedComments = {
   ja: ['こんにちはー！', 'お疲れさまです！', 'おはよー', 'おはようございます', 'こんばんはー', 'ナイス！', '草', 'ｗｗｗ', 'わかる〜', '初見です！', '8888888'],
@@ -49,7 +49,7 @@ export const COMMENT_THEMES = {
       en: ['Clean lines!', 'I love the colors', 'How do you draw that?', 'What brush are you using?', 'Beautiful coloring', 'Cannot wait to see the finished work', 'Using this as my work BGM', 'Curious about your layers', 'Amazing concentration', 'Are you drawing the background too?', 'I would love to see a timelapse', 'Cute character!'],
     },
   },
-} as const
+} as const satisfies Record<string, CommentTheme>
 
 export type CommentThemeKey = keyof typeof COMMENT_THEMES
 export type CommentThemeOrAll = CommentThemeKey | 'all'
