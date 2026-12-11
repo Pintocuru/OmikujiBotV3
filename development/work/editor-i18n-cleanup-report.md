@@ -1,6 +1,6 @@
 # Editor i18n 使用状況レポート
 
-## 検証強化レポート: 2026-12-11T01:40:50.342Z
+## 検証強化レポート: 2026-12-11T01:55:56.037Z
 
 - Product サブモジュール: 取得済み
 - 本体辞書の葉キー数: 1319
@@ -13,7 +13,7 @@
 - Product コードから直接参照されないキー(本体コード経由の参照を含む): 90
 - 参照状況: 本体コードのみ 1386 / Product コードのみ 239 / 両方 23 / どこからも参照されない 0
 - 本体/Product キー衝突: 0（同値 0 / 値違い 0 / 型違い 0）
-- 動的参照でのみ到達: 476
+- 動的参照でのみ到達: 475
 - 解決できない動的参照: 0
 - 参照先なし: 0
 - 要手動確認(t(variable)): 0
@@ -319,7 +319,6 @@
 - categories.appInfo.description [本体]
 - navigation.groups.events [本体]
 - navigation.groups.assets [本体]
-- navigation.groups.ui [本体]
 - navigation.groups.check [本体]
 - navigation.groups.other [本体]
 - shell.generator.background.checker [本体]
