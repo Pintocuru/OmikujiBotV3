@@ -19,7 +19,7 @@
 
       <!-- チームごとの得点 -->
       <TeamBars
-        v-if="teamsReady"
+        v-if="teamsReady && settings.columns.team"
         :totals="teamTotals"
         :teamLabel="teamLabel"
         :teamFilter="teamFilter"

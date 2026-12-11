@@ -26,8 +26,8 @@
 
     <div class="ml-auto flex items-center gap-2">
       <button
+        v-if="recordEnabled"
         class="btn btn-sm btn-primary"
-        :disabled="!recordEnabled"
         :title="recordEnabled ? undefined : t('usersConsole.scoreRecord.buttonDisabled')"
         @click="emit('record')"
       >
