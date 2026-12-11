@@ -13,7 +13,8 @@
 <script setup lang="ts">
   import { CircleAlert, Clock } from '@lucide/vue'
   import type { ConsoleStatus } from '@/console/types'
-  import { formatTime } from '@/console/common/scripts/formatters'
+  import { useConsoleFormat } from '@/console/composables/useConsoleFormat'
 
   defineProps<{ status: ConsoleStatus; lastLoadedAt: number }>()
+  const { formatTime } = useConsoleFormat()
 </script>

@@ -21,11 +21,12 @@
   import { computed, ref } from 'vue'
   import { useI18n } from 'vue-i18n'
   import type { GameStateType } from '@/types/api'
-  import { formatNumber, formatTime } from '@/console/common/scripts/formatters'
+  import { useConsoleFormat } from '@/console/composables/useConsoleFormat'
   import { buildLogRows } from '../scripts/summarizeState'
   import UserIcon from '@/console/common/components/UserIcon.vue'
 
   const { t } = useI18n()
+  const { formatNumber, formatTime } = useConsoleFormat()
   const props = defineProps<{ state: GameStateType }>()
   const rows = computed(() => buildLogRows(props.state))
 

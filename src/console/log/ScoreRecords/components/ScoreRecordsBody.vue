@@ -107,12 +107,13 @@
   import type { ScoreRecordType } from '@/types/api'
   import type { ConsoleStatus } from '@/console/types'
   import { daisyUIColor } from '@/types/core/DaisyUiTheme'
-  import { formatDateTime, formatNumber } from '@/console/common/scripts/formatters'
+  import { useConsoleFormat } from '@/console/composables/useConsoleFormat'
   import UserCell from '@/console/common/components/UserCell.vue'
   import RecordCalendar from '@/console/common/components/RecordCalendar.vue'
   import ScoreRecordList from './ScoreRecordList.vue'
 
   const { t } = useI18n()
+  const { formatDateTime, formatNumber, intlLocale } = useConsoleFormat()
 
   const props = defineProps<{
     status: ConsoleStatus
@@ -161,7 +162,7 @@
 
   const sortedUsers = computed(() =>
     [...(props.selectedRecord?.users ?? [])].sort(
-      (a, b) => b.score - a.score || a.userName.localeCompare(b.userName, 'ja')
+      (a, b) => b.score - a.score || a.userName.localeCompare(b.userName, intlLocale.value)
     )
   )
 </script>
