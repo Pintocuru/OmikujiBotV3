@@ -19,6 +19,9 @@ export function useGameLog() {
   const selectedEventKey = ref<string | null>(null)
 
   let fileRequestId = 0 // 配信の切り替えが重なったとき、古いレスポンスで画面を上書きしないため
+  const fileLoading = ref(false)
+  let visibleFileLoads = 0
+  const loadedListedAt = ref<{ streamId: string; updatedAt: number } | null>(null)
 
   // 配信の日付は streamId の日付部分 (深夜をまたいでも開始日)。日付形式でなければ updatedAt のローカル日付
   const dateOf = (stream: GameStateListItemType) => dateKeyFromStreamId(stream.streamId, stream.updatedAt)
@@ -47,12 +50,25 @@ export function useGameLog() {
     selectedEventKey.value = keys[0] ?? null
   }
 
-  const loadFile = async (streamId: string) => {
+  const loadFile = async (streamId: string, options: { listedUpdatedAt?: number; showLoading?: boolean } = {}) => {
     const id = ++fileRequestId
-    const loaded = await gameStateApi.loadGameState(streamId)
-    if (id !== fileRequestId) return
-    file.value = loaded
-    syncEventKey()
+    if (options.showLoading) {
+      visibleFileLoads++
+      fileLoading.value = true
+    }
+    try {
+      const loaded = await gameStateApi.loadGameState(streamId)
+      if (id !== fileRequestId) return
+      file.value = loaded
+      loadedListedAt.value =
+        options.listedUpdatedAt === undefined ? null : { streamId, updatedAt: options.listedUpdatedAt }
+      syncEventKey()
+    } finally {
+      if (options.showLoading) {
+        visibleFileLoads = Math.max(0, visibleFileLoads - 1)
+        fileLoading.value = visibleFileLoads > 0
+      }
+    }
   }
 
   /** 一覧と、選択中の配信を読み込む (自動更新と同じ。重なったときは新しい方だけが反映される) */
@@ -62,9 +78,11 @@ export function useGameLog() {
       const list = await gameStateApi.listGameStates()
       if (isStale()) return false
       streams.value = list
+      const previousStreamId = selectedStreamId.value
       if (selectedStreamId.value && !streams.value.some((s) => s.streamId === selectedStreamId.value)) {
         selectedStreamId.value = null
         file.value = null
+        loadedListedAt.value = null
       }
       // 選択中の日付に配信がなくなったら (削除など)、最新配信の日付へ移る
       if (!selectedDate.value || !streamDates.value.includes(selectedDate.value)) {
@@ -72,12 +90,24 @@ export function useGameLog() {
       }
       if (!selectedStreamId.value) selectedStreamId.value = visibleStreams.value[0]?.streamId ?? null
       if (selectedStreamId.value) {
-        // 一覧の更新日時が、読み込み済みのファイルと同じなら、読み直さない (自動更新のたびに全体を読むのを避ける)
-        const listed = list.find((s) => s.streamId === selectedStreamId.value)
-        const unchanged = file.value?.streamId === selectedStreamId.value && file.value.updatedAt === listed?.updatedAt
-        if (!unchanged) await loadFile(selectedStreamId.value)
+        const streamId = selectedStreamId.value
+        const listed = list.find((s) => s.streamId === streamId)
+        // ファイル内 updatedAt と一覧の mtime は別物。読み込み時点の一覧値を比較基準にする。
+        const loadedAt = loadedListedAt.value
+        const unchanged =
+          file.value?.streamId === streamId &&
+          loadedAt?.streamId === streamId &&
+          listed !== undefined &&
+          loadedAt.updatedAt === listed.updatedAt
+        if (!unchanged) {
+          await loadFile(streamId, {
+            listedUpdatedAt: listed?.updatedAt,
+            showLoading: previousStreamId !== streamId,
+          })
+        }
       } else {
         file.value = null
+        loadedListedAt.value = null
         syncEventKey()
       }
     },
@@ -89,10 +119,11 @@ export function useGameLog() {
     const date = stream ? dateOf(stream) : dateKeyFromStreamId(streamId, 0)
     if (date) selectedDate.value = date
     selectedStreamId.value = streamId
-    selectedEventKey.value = null
-    file.value = null
+    // 読み込みに失敗した場合に、直前に表示していた表を残す。
+    loadedListedAt.value = null
     try {
-      await loadFile(streamId)
+      const listed = streams.value.find((item) => item.streamId === streamId)
+      await loadFile(streamId, { listedUpdatedAt: listed?.updatedAt, showLoading: true })
       markOnline()
     } catch (error) {
       handleError(error)
@@ -127,6 +158,7 @@ export function useGameLog() {
     selectedDate,
     selectedStreamId,
     file,
+    fileLoading,
     eventKeys,
     selectedEventKey,
     currentState,

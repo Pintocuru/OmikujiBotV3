@@ -29,7 +29,7 @@
     </aside>
 
     <section class="flex min-w-0 flex-col gap-3">
-      <p v-if="status === 'loading'" class="py-8 text-center opacity-60">{{ t('gameLog.body.loading') }}</p>
+      <p v-if="fileLoading || status === 'loading'" class="py-8 text-center opacity-60">{{ t('gameLog.body.loading') }}</p>
       <p v-else-if="!selectedStreamId" class="py-8 text-center opacity-60">
         {{ t('gameLog.body.selectStream') }}
       </p>
@@ -81,6 +81,7 @@
     selectedDate: string | null
     selectedStreamId: string | null
     file: StreamGameFileType | null
+    fileLoading: boolean
     eventKeys: string[]
     selectedEventKey: string | null
     currentState: GameStateType | null
