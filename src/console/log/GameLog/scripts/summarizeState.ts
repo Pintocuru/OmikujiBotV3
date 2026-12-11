@@ -1,6 +1,6 @@
 // src/console/log/GameLog/scripts/summarizeState.ts
 // 1つの eventKey の GameState から、LiveConsole で表示する形を作る (純粋関数)
-import { parseStreamId } from '@/common/StreamId'
+import { formatStreamId as formatStreamIdWithLocale } from '@/console/common/scripts/formatters'
 import type { RankingSortOrder, RankingRow } from '@/console/types'
 import type { GameLogType, GameStateType } from '@/types/api'
 
@@ -119,7 +119,6 @@ export function buildLogRows(state: GameStateType): RankingRow[] {
 /**
  * 配信ID ('20261020-2130') を読みやすくする。形式が違えば、そのまま返す
  */
-export function formatStreamId(streamId: string): string {
-  const p = parseStreamId(streamId)
-  return p ? `${p.year}/${p.month}/${p.day} ${p.hour}:${p.minute}` : streamId
+export function formatStreamId(streamId: string, locale: string = 'ja'): string {
+  return formatStreamIdWithLocale(streamId, locale)
 }

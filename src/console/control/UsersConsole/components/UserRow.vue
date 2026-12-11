@@ -196,14 +196,15 @@
   import type { DaisyUIColorType } from '@/types/core'
   import type { UserColumnKey } from '@/console/types'
   import { dialog } from '@/common/Dialog/dialogState'
-  import { formatNumber } from '@/console/common/scripts/formatters'
+  import { useConsoleFormat } from '@/console/composables/useConsoleFormat'
   import UserIcon from '@/console/common/components/UserIcon.vue'
   import { computed, ref } from 'vue'
   import { commentCountLabel, isWinnerUser, parseScoreInput, relativeTimeOf, TEAM_STYLE } from '../scripts/usersConsole'
   import { userTagEntries } from '../scripts/userTags'
   import { Crown, Ellipsis, Eye, EyeOff, Hand, Pencil, Trash2, Trophy, Wrench } from '@lucide/vue'
 
-  const { t, locale } = useI18n()
+  const { t } = useI18n()
+  const { formatNumber, formatDateTime } = useConsoleFormat()
 
   const props = withDefaults(
     defineProps<{
@@ -275,7 +276,7 @@
       : t(`usersConsole.table.relative.${relative.kind}`, { value: relative.value })
   })
   const absoluteTime = computed(() =>
-    props.user.lastCommentAt > 0 ? new Date(props.user.lastCommentAt).toLocaleString(locale.value) : ''
+    props.user.lastCommentAt > 0 ? formatDateTime(props.user.lastCommentAt) : ''
   )
 
   const teamsOf = (user: UserListItemType): readonly DaisyUIColorType[] =>
