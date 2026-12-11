@@ -22,6 +22,7 @@ export const scenarioMapMessages = {
         life: { label: 'ライフ', description: 'ゲームのライフ (1〜99)。空欄なら 3' },
       },
       CommentBot: {
+        locale: { label: '言語', description: 'コメントと投稿者名の言語。空欄なら日本語' },
         theme: { label: 'テーマ', description: '投稿するコメントの種類' },
         name: { label: '投稿者名', description: '空欄ならランダム' },
         comments: { label: 'コメント', description: 'カンマ区切りで指定。空欄ならテーマから選びます' },
