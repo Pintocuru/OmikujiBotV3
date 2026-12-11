@@ -2,6 +2,7 @@
 // 開発サーバー用: ゲームの記録 (GameRanking が追記するログ) のテストデータを作る純粋関数
 import { generateDummyMessages } from '@/common/MockUser'
 import { GameLogSchema, type GameLogType } from '@/types/api'
+import type { LocaleType } from '@/types/OmikujiData'
 
 /** 開発用に追加するログの既定の件数 */
 export const MOCK_GAME_LOG_COUNT = 10
@@ -14,9 +15,9 @@ export const MOCK_EVENT_KEY = 'mock-ranking'
  * - ユーザーは名前で決まるので、何度か追加すると同じユーザーの記録が増える (「ユーザーごとに1件」の確認に使える)
  * - createdAt は 1秒ずつずらす (「新しい順」の確認に使える)
  */
-export function buildMockGameLogs(count = MOCK_GAME_LOG_COUNT): GameLogType[] {
+export function buildMockGameLogs(count = MOCK_GAME_LOG_COUNT, locale: LocaleType = 'ja'): GameLogType[] {
   const now = Date.now()
-  return generateDummyMessages({ limit: count, sortOrder: 'new' }).map(({ user, slots }, index) =>
+  return generateDummyMessages({ limit: count, sortOrder: 'new' }, locale).map(({ user, slots }, index) =>
     GameLogSchema.parse({
       userId: user.userId,
       userName: user.userName,
