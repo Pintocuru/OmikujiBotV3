@@ -16,16 +16,22 @@
     </ConsoleToolbar>
     <ErrorAlert v-if="mockError" class="mx-4 mt-3">{{ gameLogDevMessages.mockError(mockError) }}</ErrorAlert>
 
-    <StatusNotice :status="status" :errorMessage="errorMessage" />
+    <StatusNotice
+      v-if="lastLoadedAt === 0 || status === 'offline' || status === 'error'"
+      :status="status"
+      :errorMessage="errorMessage"
+      :compact="lastLoadedAt > 0"
+    />
 
     <GameLogBody
-      v-if="status === 'loading' || status === 'online'"
+      v-if="status === 'loading' || status === 'online' || lastLoadedAt > 0"
       :status="status"
       :streams="visibleStreams"
       :streamDates="streamDates"
       :selectedDate="selectedDate"
       :selectedStreamId="selectedStreamId"
       :file="file"
+      :fileLoading="fileLoading"
       :eventKeys="eventKeys"
       :selectedEventKey="selectedEventKey"
       :currentState="currentState"
@@ -58,6 +64,7 @@
     selectedDate,
     selectedStreamId,
     file,
+    fileLoading,
     eventKeys,
     selectedEventKey,
     currentState,
