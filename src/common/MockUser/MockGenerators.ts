@@ -4,83 +4,56 @@ import { UserStatsRecord, UserStatsRecordSchema } from '@/types/api'
 import { LocaleType } from '@/types/OmikujiData/'
 import { RANKING_POINTS_RANGE, SUFFIX_PROBABILITY, USER_STATS_RANGES } from './MockConstants'
 import { MOCK_FAMILY_NAME_JA_LIST, MOCK_USER_GIVEN_JA_LIST } from './maps/MockUserJaMaps'
+import { MOCK_FAMILY_NAME_EN_LIST, MOCK_GIVEN_NAME_EN_LIST } from './maps/MockUserEnMaps'
 import { NAME_SUFFIXES } from './maps/MockUserMaps'
 
-// ランキングプレビュー用の設定(GameRanking は ui 側で管理)
 type DummyRankingSettings = { limit?: number; sortOrder?: 'high' | 'low' | 'new' }
 
-// -------------------------------------------------------------------
-// ロケール別マップの型定義
-// -------------------------------------------------------------------
-
-// ロケール別 given-name リスト
-const GIVEN_NAME_LIST_MAP: Partial<Record<LocaleType, { label: string; avatarStyle: string }[]>> = {
+const GIVEN_NAME_LIST_MAP: Record<LocaleType, { label: string; avatarStyle: string }[]> = {
   ja: MOCK_USER_GIVEN_JA_LIST,
-  // en: MOCK_USER_GIVEN_EN_LIST,  // 追加予定
+  en: MOCK_GIVEN_NAME_EN_LIST,
 }
 
-// ロケール別 family-name リスト */
-const FAMILY_NAME_LIST_MAP: Partial<Record<LocaleType, string[]>> = {
+const FAMILY_NAME_LIST_MAP: Record<LocaleType, string[]> = {
   ja: MOCK_FAMILY_NAME_JA_LIST,
-  // en: MOCK_FAMILY_NAME_EN_LIST,  // 追加予定
+  en: MOCK_FAMILY_NAME_EN_LIST,
 }
 
-// フォールバック先ロケール */
 const FALLBACK_LOCALE: LocaleType = 'ja'
 
-// -------------------------------------------------------------------
-// ユーティリティ
-// -------------------------------------------------------------------
-
-// [min, max] の整数乱数
 const randInt = (min: number, max: number): number => Math.floor(Math.random() * (max - min + 1)) + min
-
-// 配列からランダムに 1 件取得
 const pickRandom = <T>(arr: readonly T[]): T => arr[Math.floor(Math.random() * arr.length)]
 
-// ロケールに対応した given-name エントリをランダムに 1 件取得
 const pickGivenName = (locale: LocaleType): { label: string; avatarStyle: string } => {
-  const list = GIVEN_NAME_LIST_MAP[locale] ?? GIVEN_NAME_LIST_MAP[FALLBACK_LOCALE] ?? []
+  const list = GIVEN_NAME_LIST_MAP[locale] ?? GIVEN_NAME_LIST_MAP[FALLBACK_LOCALE]
   return pickRandom(list)
 }
 
-// ロケールに対応した family-name をランダムに 1 件取得（存在しない場合は undefined）
 const pickFamilyName = (locale: LocaleType): string | undefined => {
   const list = FAMILY_NAME_LIST_MAP[locale] ?? FAMILY_NAME_LIST_MAP[FALLBACK_LOCALE]
-  if (!list || list.length === 0) return undefined
-  return pickRandom(list)
+  return list.length > 0 ? pickRandom(list) : undefined
 }
 
-/**
- * ロケールを受け取り、確率で family-name・suffix を付加したユーザー名を生成する。
- * - family-name : SUFFIX_PROBABILITY で付与（LocaleType の影響を受ける）
- * - NAME_SUFFIXES: SUFFIX_PROBABILITY で付与（LocaleType の影響を受けない）
- */
 const buildUserName = (locale: LocaleType): string => {
   const { label: baseName } = pickGivenName(locale)
-
-  // family-name を確率で先頭に付与
   const familyName = Math.random() < SUFFIX_PROBABILITY ? pickFamilyName(locale) : undefined
   const nameWithFamily = familyName ? `${familyName} ${baseName}` : baseName
 
-  // NAME_SUFFIXES を確率で末尾に付与（ロケール非依存）
   if (Math.random() < SUFFIX_PROBABILITY) {
     const suffix = pickRandom(NAME_SUFFIXES)
     return nameWithFamily + suffix
   }
-
   return nameWithFamily
 }
 
-// ロケールに対応した given-name の総数（重複なし抽選の上限として使用）
 const givenNameCount = (locale: LocaleType): number =>
-  (GIVEN_NAME_LIST_MAP[locale] ?? GIVEN_NAME_LIST_MAP[FALLBACK_LOCALE] ?? []).length
+  (GIVEN_NAME_LIST_MAP[locale] ?? GIVEN_NAME_LIST_MAP[FALLBACK_LOCALE]).length
 
-/**
- * 生成関数
- */
+const LAST_COMMENTS: Record<LocaleType, readonly string[]> = {
+  ja: ['こんにちは！', 'おつかれさまです', '888888', '初見です、よろしくお願いします', 'すごい！'],
+  en: ['Hello!', 'Thanks for the stream!', 'Nice!', 'First time here. Nice to meet you!', 'Amazing!'],
+}
 
-// プレビュー用: tc / score / giftPrice などの統計付きユーザーリストを生成
 export const generateDummyUserStats = (count: number, locale: LocaleType = 'ja'): UserStatsRecord[] => {
   const { tc, no, score, giftPrice } = USER_STATS_RANGES
   const maxCount = Math.min(count, 300)
@@ -95,20 +68,13 @@ export const generateDummyUserStats = (count: number, locale: LocaleType = 'ja')
       tc: randInt(tc.min, tc.max),
       no: randInt(no.min, no.max),
       score: randInt(score.min, score.max),
-      lastComment: pickRandom([
-        'こんにちは！',
-        'おつかれさまです',
-        '888888',
-        '初見です、よろしくお願いします',
-        'すごい！',
-      ]),
+      lastComment: pickRandom(LAST_COMMENTS[locale] ?? LAST_COMMENTS[FALLBACK_LOCALE]),
       tags: {},
       giftPrice: Math.random() < giftPrice.zeroProbability ? 0 : randInt(giftPrice.min, giftPrice.max),
     })
   })
 }
 
-// ランキング表示用のダミー BotMessage を生成
 export const generateDummyMessages = (
   settings: DummyRankingSettings,
   locale: LocaleType = 'ja'
