@@ -119,8 +119,7 @@ export function useGameLog() {
     const date = stream ? dateOf(stream) : dateKeyFromStreamId(streamId, 0)
     if (date) selectedDate.value = date
     selectedStreamId.value = streamId
-    selectedEventKey.value = null
-    file.value = null
+    // 読み込みに失敗した場合に、直前に表示していた表を残す。
     loadedListedAt.value = null
     try {
       const listed = streams.value.find((item) => item.streamId === streamId)
