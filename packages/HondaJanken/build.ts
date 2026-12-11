@@ -6,6 +6,7 @@ const PROJECT: PackageProject = {
   docsCategory: '2026-Q4',
   title: 'じゃんけん HondaJanken',
   description: '「じゃんけん」ミニゲームが楽しめるジェネレーター',
+  author: 'Pintocuru(せすじピンとしてます)',
   tags: ['じゃんけん'],
   boothId: '7383088',
   licenseLabel: '利用規約に従う',
@@ -16,7 +17,7 @@ const VARIANTS: PackageVariant[] = [
     variant: '',
     withEditor: true,
     jsonFileName: 'HondaJanken.json',
-    extraFiles: [{ from: 'packages/HondaJanken/images/honda/', to: 'images/honda/' }],
+    extraFiles: [{ from: 'assets/images/2026-Q4/HondaJanken/', to: 'images/HondaJanken/' }],
   },
 ]
 

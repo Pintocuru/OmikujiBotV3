@@ -6,6 +6,7 @@ const PROJECT: PackageProject = {
   docsCategory: 'common',
   title: 'リスナー全員名簿行き',
   description: 'コメントで自動で名簿に登録され、得点・チームを管理する、ユーザー管理セット',
+  author: 'Pintocuru(せすじピンとしてます)',
   tags: ['リスナー全員名簿行き', 'UserScore', 'ユーザー管理', '得点', 'チーム'],
   boothId: '9259437',
   licenseLabel: '利用規約に従う',
@@ -21,10 +22,7 @@ const VARIANTS: PackageVariant[] = [
     withGenerator: false,
     withConsole: true,
     jsonFileName: null,
-    extraFiles: [
-      // サムネイル
-      { from: 'packages/UserScore/UserScore.gif', to: 'thumb.gif' },
-    ],
+    extraFiles: [],
   },
 ]
 
