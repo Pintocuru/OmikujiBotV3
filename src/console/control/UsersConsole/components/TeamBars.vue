@@ -101,12 +101,13 @@
   import { useI18n } from 'vue-i18n'
   import { computed } from 'vue'
   import { ChevronDown, ChevronUp, Flag, Pencil, Trophy } from '@lucide/vue'
-  import { formatNumber } from '@/console/common/scripts/formatters'
+  import { useConsoleFormat } from '@/console/composables/useConsoleFormat'
   import type { TeamFilter, TeamTotal } from '@/console/types'
   import type { DaisyUIColorType } from '@/types/core'
   import type { WinnerType } from '@/types/api'
   import { TEAM_STYLE, isWinnerTeam } from '../scripts/usersConsole'
   const { t } = useI18n()
+  const { formatNumber } = useConsoleFormat()
 
   const props = withDefaults(
     defineProps<{
