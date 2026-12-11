@@ -24,6 +24,7 @@ export const gameLog = {
   },
   users: {
     empty: 'まだ記録がありません',
+    bestOrder: '自己ベストの基準',
     columns: {
       user: 'ユーザー',
       draws: '回数',

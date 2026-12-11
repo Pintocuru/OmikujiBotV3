@@ -8,7 +8,7 @@
           :key="key"
           class="btn btn-sm join-item"
           :class="{ 'btn-primary': sortOrder === key }"
-          @click="sortOrder = key"
+          @click="setSort(key)"
         >
           {{ name }}
         </button>
@@ -58,18 +58,28 @@
   import type { GameStateType } from '@/types/api'
   import { formatDateTime, formatNumber } from '@/console/common/scripts/formatters'
   import { buildRanking } from '../scripts/summarizeState'
+  import type { BestOrder } from '../scripts/summarizeState'
   import type { RankingSortOrder } from '@/console/types'
   import UserCell from '@/console/common/components/UserCell.vue'
 
   const { t } = useI18n()
   const props = defineProps<{ state: GameStateType }>()
 
+  // 自己ベストの基準 (高い順 / 低い順) は親 (GameLogBody) と共有する
+  const bestOrder = defineModel<BestOrder>({ default: 'high' })
+
   const sortOrders = computed<Record<RankingSortOrder, string>>(() => ({
     high: t('gameLog.ranking.sort.high'),
     low: t('gameLog.ranking.sort.low'),
     new: t('gameLog.ranking.sort.new'),
   }))
-  const sortOrder = ref<RankingSortOrder>('high')
+  // 初期の並び順は、保存されている基準に合わせる
+  const sortOrder = ref<RankingSortOrder>(bestOrder.value)
+  const setSort = (key: RankingSortOrder) => {
+    sortOrder.value = key
+    // 「新しい順」は基準を変えない
+    if (key === 'high' || key === 'low') bestOrder.value = key
+  }
   const unique = ref(true)
   const limit = ref(20)
 

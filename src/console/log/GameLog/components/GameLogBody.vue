@@ -52,8 +52,23 @@
         </div>
 
         <template v-if="currentState">
-          <RankingTable v-if="view === 'ranking'" :state="currentState" />
-          <UserStatsTable v-else-if="view === 'users'" :state="currentState" />
+          <!-- ユーザー別タブ: 自己ベストの基準の切り替え -->
+          <div v-if="view === 'users'" class="flex flex-wrap items-center gap-2">
+            <span class="text-sm opacity-60">{{ t('gameLog.users.bestOrder') }}</span>
+            <div class="join">
+              <button
+                v-for="(name, key) in bestOrders"
+                :key="key"
+                class="btn btn-sm join-item"
+                :class="{ 'btn-primary': bestOrder === key }"
+                @click="setBestOrder(key)"
+              >
+                {{ name }}
+              </button>
+            </div>
+          </div>
+          <RankingTable v-if="view === 'ranking'" v-model:best-order="bestOrder" :state="currentState" />
+          <UserStatsTable v-else-if="view === 'users'" :state="currentState" :bestOrder="bestOrder" />
           <LogList v-else :state="currentState" />
         </template>
       </template>
@@ -65,7 +80,8 @@
   import { computed, ref } from 'vue'
   import { useI18n } from 'vue-i18n'
   import type { GameStateListItemType, GameStateType, StreamGameFileType } from '@/types/api'
-  import type { ConsoleStatus } from '@/console/types'
+  import type { ConsoleStatus, RankingSortOrder } from '@/console/types'
+  import type { BestOrder } from '../scripts/summarizeState'
   import RecordCalendar from '@/console/common/components/RecordCalendar.vue'
   import StreamList from './StreamList.vue'
   import RankingTable from './RankingTable.vue'
@@ -74,7 +90,7 @@
 
   const { t } = useI18n()
 
-  defineProps<{
+  const props = defineProps<{
     status: ConsoleStatus
     streams: GameStateListItemType[] // カレンダーで選んだ日の配信
     streamDates: string[]
@@ -100,4 +116,17 @@
     logs: t('gameLog.body.views.logs'),
   }))
   const view = ref<keyof typeof views.value>('ranking')
+
+  // 自己ベストの基準 (eventKey ごとに覚える。メモリ内のみ)
+  const bestOrderByEvent = ref<Record<string, BestOrder>>({})
+  const bestOrder = computed<BestOrder>(() =>
+    (props.selectedEventKey ? bestOrderByEvent.value[props.selectedEventKey] : undefined) ?? 'high'
+  )
+  const setBestOrder = (order: BestOrder) => {
+    if (props.selectedEventKey) bestOrderByEvent.value[props.selectedEventKey] = order
+  }
+  const bestOrders = computed<Record<Exclude<RankingSortOrder, 'new'>, string>>(() => ({
+    high: t('gameLog.ranking.sort.high'),
+    low: t('gameLog.ranking.sort.low'),
+  }))
 </script>

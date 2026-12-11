@@ -4,6 +4,9 @@ import { parseStreamId } from '@/common/StreamId'
 import type { RankingSortOrder, RankingRow } from '@/console/types'
 import type { GameLogType, GameStateType } from '@/types/api'
 
+/** 自己ベストの基準 (高い順 / 低い順) */
+export type BestOrder = Exclude<RankingSortOrder, 'new'>
+
 /** ユーザー別の統計の1行 */
 export interface UserStatsRow {
   userId: string
@@ -12,6 +15,10 @@ export interface UserStatsRow {
   totalDraws: number
   totalPoints: number
   bestScore: number
+  /** 自己ベストの表示用ラベル (ログが1件もないユーザーは null。画面では '-') */
+  bestLabel: string | null
+  /** bestLabel が点数そのものでないとき、点数も併記する */
+  bestShowScore: boolean
   lastPlayedAt: number
 }
 
@@ -73,22 +80,32 @@ export function buildRanking(
 
 /**
  * ユーザー別の統計 (累計ポイントの多い順)
+ * 自己ベストは userMap.bestScore ではなく、ログから bestOrder の基準で求める
  */
-export function buildUserRows(state: GameStateType): UserStatsRow[] {
+export function buildUserRows(state: GameStateType, bestOrder: BestOrder = 'high'): UserStatsRow[] {
   const names = resolveUserNames(state.logs)
+  // 基準ごとの最良ログ (1ユーザー1件) をランキングと同じ計算から取る
+  const bestRows = new Map(
+    buildRanking(state, { sortOrder: bestOrder, unique: true }).map((row) => [row.userId, row])
+  )
   const lastPlayed = new Map<string, number>()
   for (const log of state.logs) lastPlayed.set(log.userId, Math.max(lastPlayed.get(log.userId) ?? 0, log.createdAt))
 
   return Object.values(state.userMap)
-    .map((stats) => ({
-      userId: stats.userId,
-      userName: nameOf(names, stats.userId),
-      profileImage: stats.profileImage || undefined,
-      totalDraws: stats.totalDraws,
-      totalPoints: stats.totalPoints,
-      bestScore: stats.bestScore,
-      lastPlayedAt: lastPlayed.get(stats.userId) ?? 0,
-    }))
+    .map((stats) => {
+      const best = bestRows.get(stats.userId)
+      return {
+        userId: stats.userId,
+        userName: nameOf(names, stats.userId),
+        profileImage: stats.profileImage || undefined,
+        totalDraws: stats.totalDraws,
+        totalPoints: stats.totalPoints,
+        bestScore: best ? best.score : 0,
+        bestLabel: best ? best.label : null,
+        bestShowScore: best ? best.showScore : false,
+        lastPlayedAt: lastPlayed.get(stats.userId) ?? 0,
+      }
+    })
     .sort((a, b) => b.totalPoints - a.totalPoints || b.totalDraws - a.totalDraws)
 }
 
