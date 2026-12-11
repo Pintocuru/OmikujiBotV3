@@ -3,6 +3,7 @@
 import { generateDummyUserStats } from '@/common/MockUser'
 import { TEAM_COLOR_ORDER, type TeamScoresType, type UserStatsRecord } from '@/types/api'
 import type { DaisyUIColorType } from '@/types/core'
+import type { LocaleType } from '@/types/OmikujiData'
 
 const byName = (a: UserStatsRecord, b: UserStatsRecord) => a.userName.localeCompare(b.userName, 'ja')
 
@@ -169,11 +170,11 @@ export function pickAvatarMembers(
  * 本体の MockUser で統計情報を生成し、TEAM_COLOR_ORDER の先頭 teamCount チームに均等に割り当てる
  * (teamCount はプレビュー用の数で、本番のチーム数はサーバーのチーム設定が決める。0 のときは全員チームなし)
  */
-export function buildPreviewUsers(teamCount = TEAM_COLOR_ORDER.length): UserStatsRecord[] {
+export function buildPreviewUsers(teamCount = TEAM_COLOR_ORDER.length, locale: LocaleType = 'ja'): UserStatsRecord[] {
   const count = Math.min(Math.max(Math.trunc(teamCount) || 0, 0), TEAM_COLOR_ORDER.length)
   const previewTeams = TEAM_COLOR_ORDER.slice(0, count)
   const membersPerTeam = 12
-  const users = generateDummyUserStats(Math.max(previewTeams.length, 1) * membersPerTeam)
+  const users = generateDummyUserStats(Math.max(previewTeams.length, 1) * membersPerTeam, locale)
 
   return users.map((user, index) => ({
     ...user,
