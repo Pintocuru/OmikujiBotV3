@@ -26,7 +26,7 @@ export function defaultUsersConsoleViewSettings(): UsersConsoleViewSettings {
   return {
     sortKey: 'recent',
     sortDirection: 'desc',
-    columns: { user: true, team: false, score: false, gift: true, time: true, latestComment: true },
+    columns: { user: true, team: false, score: true, gift: true, time: false, latestComment: true },
     teamBarsOpen: true,
     pinnedUserIds: [],
     hiddenUserIds: [],

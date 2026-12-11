@@ -16,7 +16,14 @@ describe('resolvePackageBuildConfigs の Docs URL', () => {
           key: 'UserBoardRanking',
           category: 'common',
           dir,
-          project: { title: 'UserBoard Ranking', description: '', author: 'test', tags: [], boothId: '', licenseLabel: '' },
+          project: {
+            title: 'UserBoard Ranking',
+            description: '',
+            author: 'test',
+            tags: [],
+            boothId: '',
+            licenseLabel: '',
+          },
           variants: [{ variant: '', jsonFileName: null, extraFiles: [] }],
         },
       ])
