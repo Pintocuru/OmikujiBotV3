@@ -108,6 +108,7 @@
   const { data } = storeToRefs(omikujiStore)
   const { updateItemSettings } = omikujiStore
   const fontFamily = computed(() => data.value.ui.fontFamily)
+  const locale = computed(() => data.value.settings.editor.locale)
 
   const ranking = computed(() => GameRankingSchema.parse(data.value.ui.settings.gameRanking ?? {}))
 
@@ -125,11 +126,11 @@
 
   // プレビュー用のダミーデータ(エディターだけで持つ。本番の配信画面には入れない)
   const PREVIEW_MAX = 50
-  const previewMessages = ref<BotMessageRankingType[]>(generateDummyMessages({ limit: ranking.value.limit }))
+  const previewMessages = ref<BotMessageRankingType[]>(generateDummyMessages({ limit: ranking.value.limit }, locale.value))
 
   // ダミーを1件追加(timestamp が新しいので、新着順では先頭に入る)
   const addPreviewMessage = () => {
-    previewMessages.value = [...previewMessages.value, ...generateDummyMessages({ limit: 1 })].slice(-PREVIEW_MAX)
+    previewMessages.value = [...previewMessages.value, ...generateDummyMessages({ limit: 1 }, locale.value)].slice(-PREVIEW_MAX)
   }
 
   // 空にして、記録がないときの表示を確認する
@@ -143,7 +144,7 @@
     (limit, prevLimit) => {
       const shortage = limit - previewMessages.value.length
       if (limit > prevLimit && previewMessages.value.length > 0 && shortage > 0) {
-        previewMessages.value = [...previewMessages.value, ...generateDummyMessages({ limit: shortage })]
+        previewMessages.value = [...previewMessages.value, ...generateDummyMessages({ limit: shortage }, locale.value)]
       }
     }
   )
