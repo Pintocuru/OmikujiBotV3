@@ -4,8 +4,8 @@ import { PackageProject, PackageVariant } from '@tools/types'
 
 const PROJECT: PackageProject = {
   docsCategory: 'common',
-  title: 'UserBoard Ranking',
-  description: 'LiveConsoleで操作したユーザーの得点ランキングを、配信画面に表示するジェネレーター',
+  title: 'リスナー全員ランキング',
+  description: '「リスナー全員名簿行き」の得点を、配信で表示するジェネレーター',
   author: 'Pintocuru(せすじピンとしてます)',
   tags: ['UserBoard', 'ランキング', '得点', 'ユーザー'],
   boothId: '9259437',
@@ -16,7 +16,10 @@ const VARIANTS: PackageVariant[] = [
   {
     variant: '',
     jsonFileName: 'UserBoardRanking.json',
-    extraFiles: [],
+    extraFiles: [
+      // サムネイル
+      { from: 'packages/UserBoardRanking/UserBoardRanking.gif', to: 'thumb.gif' },
+    ],
   },
 ]
 

@@ -19,11 +19,16 @@ const PROJECT: PackageProject = {
     '告知',
   ],
   boothId: '7733810',
-  licenseLabel: 'CC-BY 4.0',
+  licenseLabel: '利用規約に準拠',
 }
 
 // バリエーション定義
-const extraFiles = [{ from: 'assets/images/common/chocolate/', to: 'images/chocolate/' }]
+const extraFiles = [
+  // サムネイル
+  { from: 'packages/StrawberryChocolate/StrawberryChocolate.gif', to: 'thumb.gif' },
+  // キャラクター
+  { from: 'packages/StrawberryChocolate/images/chocolate/', to: 'images/chocolate/' },
+]
 
 const VARIANTS: PackageVariant[] = [
   {

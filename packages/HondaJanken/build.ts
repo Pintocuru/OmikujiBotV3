@@ -9,7 +9,7 @@ const PROJECT: PackageProject = {
   author: 'Pintocuru(せすじピンとしてます)',
   tags: ['じゃんけん'],
   boothId: '7383088',
-  licenseLabel: '利用規約に従う',
+  licenseLabel: '利用規約に準拠',
 }
 
 const VARIANTS: PackageVariant[] = [
@@ -17,7 +17,12 @@ const VARIANTS: PackageVariant[] = [
     variant: '',
     withEditor: true,
     jsonFileName: 'HondaJanken.json',
-    extraFiles: [{ from: 'assets/images/2026-Q4/HondaJanken/', to: 'images/HondaJanken/' }],
+    extraFiles: [
+      // サムネイル
+      { from: 'packages/HondaJanken/HondaJanken.gif', to: 'thumb.gif' },
+      // キャラクター
+      { from: 'assets/images/2026-Q4/HondaJanken/', to: 'images/HondaJanken/' },
+    ],
   },
 ]
 
