@@ -38,12 +38,13 @@
   import { computed } from 'vue'
   import { useI18n } from 'vue-i18n'
   import type { GameStateType } from '@/types/api'
-  import { formatDateTime, formatNumber } from '@/console/common/scripts/formatters'
+  import { useConsoleFormat } from '@/console/composables/useConsoleFormat'
   import { buildUserRows } from '../scripts/summarizeState'
   import type { BestOrder } from '../scripts/summarizeState'
   import UserCell from '@/console/common/components/UserCell.vue'
 
   const { t } = useI18n()
+  const { formatDateTime, formatNumber } = useConsoleFormat()
   const props = defineProps<{ state: GameStateType; bestOrder: BestOrder }>()
   const rows = computed(() => buildUserRows(props.state, props.bestOrder))
 </script>

@@ -35,11 +35,12 @@
   import { useI18n } from 'vue-i18n'
   import { Pencil, Trash2 } from '@lucide/vue'
   import type { ScoreRecordType } from '@/types/api'
-  import { formatDateTime } from '@/console/common/scripts/formatters'
+  import { useConsoleFormat } from '@/console/composables/useConsoleFormat'
   import RecordMenuList from '@/console/common/components/RecordMenuList.vue'
   import RowActionButton from '@/console/common/components/RowActionButton.vue'
 
   const { t } = useI18n()
+  const { formatDateTime } = useConsoleFormat()
 
   defineProps<{
     records: ScoreRecordType[]
