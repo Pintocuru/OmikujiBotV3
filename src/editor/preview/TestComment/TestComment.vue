@@ -138,8 +138,12 @@
   import { CommentPickSchema } from '@/types/subscribe'
   import { getAvatarUrl } from '@/common/DiceBear/getAvatarUrl'
   import { useI18n } from 'vue-i18n'
+  import { storeToRefs } from 'pinia'
+  import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
 
   const { t } = useI18n()
+  const { data } = storeToRefs(useOmikujiStore())
+  const locale = computed(() => data.value.settings.editor.locale)
   const isRunning = ref(false)
   const intervalSec = ref(2)
   const count = ref(0)
@@ -151,12 +155,12 @@
   const userCount = ref(50)
   const pickModes = Object.keys(MOCK_USER_PICK_MODE_LABELS) as MockUserPickMode[]
   const pickMode = ref<MockUserPickMode>('regular')
-  const pool = shallowRef(createMockUserPool(userCount.value))
+  const pool = shallowRef(createMockUserPool(userCount.value, locale.value))
 
   function rebuildPool() {
-    pool.value = createMockUserPool(userCount.value)
+    pool.value = createMockUserPool(userCount.value, locale.value)
   }
-  watch(userCount, rebuildPool)
+  watch([userCount, locale], rebuildPool)
 
   // 配信テーマ
   const selectedTheme = ref<CommentThemeKey | 'custom'>('chat')
@@ -197,8 +201,8 @@
     const user = pool.value.pick(pickMode.value)
     const comment =
       selectedTheme.value === 'custom'
-        ? pickTestComment('chat', customComments.value)
-        : pickTestComment(selectedTheme.value)
+        ? pickTestComment('chat', customComments.value, locale.value)
+        : pickTestComment(selectedTheme.value, undefined, locale.value)
 
     const serviceId = await getPostServiceId()
     if (!serviceId) {
