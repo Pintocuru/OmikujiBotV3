@@ -6,6 +6,7 @@ const PROJECT: PackageProject = {
   docsCategory: 'common',
   title: 'ストロベリーショコラ',
   description: '世話好きなお姉さん「ストロベリーショコラ」が挨拶してくれるジェネレーター',
+  author: 'Pintocuru(せすじピンとしてます)',
   tags: [
     'ショコラ',
     '初見判定',
@@ -22,7 +23,7 @@ const PROJECT: PackageProject = {
 }
 
 // バリエーション定義
-const extraFiles = [{ from: 'packages/StrawberryChocolate/images/chocolate/', to: 'images/chocolate/' }]
+const extraFiles = [{ from: 'assets/images/common/chocolate/', to: 'images/chocolate/' }]
 
 const VARIANTS: PackageVariant[] = [
   {
