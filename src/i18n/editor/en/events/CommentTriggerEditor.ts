@@ -1,0 +1,19 @@
+export const commentTriggerMessages = {
+  commentTrigger: {
+    information: {
+      descriptionBody: 'Control event firing based on gifts, chat count, and more',
+      note: 'When multiple conditions exist, all must match (AND only)',
+    },
+    setting: { label: 'Trigger conditions' },
+    noParams: { message: 'Applies to all comments' },
+    conditions: {
+      comment: { label: 'Chat words', description: 'Match by keywords in chat' },
+      syoken: { label: 'First-time check', description: 'Detect first-time users and first comment in the stream' },
+      access: { label: 'User role', description: 'Match streamer, moderator, etc.' },
+      gift: { label: 'Gift', description: 'Match by gift type or amount' },
+      count: { label: 'Chat count', description: 'Match by stream or per-user comment count' },
+      username: { label: 'Username', description: 'Match specified usernames' },
+      expression: { label: 'Expression', description: 'Match by expression result' },
+    },
+  },
+} as const
