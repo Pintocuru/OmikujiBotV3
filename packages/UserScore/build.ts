@@ -21,7 +21,10 @@ const VARIANTS: PackageVariant[] = [
     withGenerator: false,
     withConsole: true,
     jsonFileName: null,
-    extraFiles: [],
+    extraFiles: [
+      // サムネイル
+      { from: 'packages/UserScore/UserScore.gif', to: 'thumb.gif' },
+    ],
   },
 ]
 
