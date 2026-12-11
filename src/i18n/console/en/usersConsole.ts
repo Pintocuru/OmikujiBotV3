@@ -31,7 +31,6 @@ export const usersConsole = {
   },
   scoreRecord: {
     button: 'Save record & reset',
-    buttonDisabled: 'Show the score or team column to use this',
     title: 'Record scores and teams',
     description: 'Saves users who belong to a team or have a score. After saving, only user scores are reset to 0.',
     targetCount: 'Users to record: {count}',

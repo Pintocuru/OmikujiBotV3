@@ -189,30 +189,33 @@ export function useUsersConsole() {
    * チームの優勝を宣言する。現在の優勝チームと同じボタンなら解除 (トグル)。
    * 解除のときは、チーム優勝だけを消す (個人優勝があれば残る)
    */
-  const declareTeamWinner = (team: DaisyUIColorType) =>
-    mutate(
+  const declareTeamWinner = (team: DaisyUIColorType) => {
+    // 送る内容は、画面を先に変える前の優勝状態で決める (変えたあとに判定すると、宣言と解除が逆になる)
+    const request = teamWinnerRequest(winner.value, team)
+    return mutate(
       () => {
-        const next = teamWinnerRequest(winner.value, team)
         const current = winner.value ?? { team: null, userId: null, declaredAt: 0 }
-        const declaredAt = next.team === null ? current.declaredAt : Date.now()
-        const nextWinner: WinnerType = { ...current, team: next.team ?? null, declaredAt }
+        const declaredAt = request.team === null ? current.declaredAt : Date.now()
+        const nextWinner: WinnerType = { ...current, team: request.team ?? null, declaredAt }
         winner.value = nextWinner.team === null && nextWinner.userId === null ? null : nextWinner
       },
-      () => userStatsApi.declareWinner(teamWinnerRequest(winner.value, team))
+      () => userStatsApi.declareWinner(request)
     )
+  }
 
   /** ユーザーの優勝を宣言する。現在の優勝ユーザーと同じボタンなら解除 (トグル) */
-  const declareUserWinner = (userId: string) =>
-    mutate(
+  const declareUserWinner = (userId: string) => {
+    const request = userWinnerRequest(winner.value, userId)
+    return mutate(
       () => {
-        const next = userWinnerRequest(winner.value, userId)
         const current = winner.value ?? { team: null, userId: null, declaredAt: 0 }
-        const declaredAt = next.userId === null ? current.declaredAt : Date.now()
-        const nextWinner: WinnerType = { ...current, userId: next.userId ?? null, declaredAt }
+        const declaredAt = request.userId === null ? current.declaredAt : Date.now()
+        const nextWinner: WinnerType = { ...current, userId: request.userId ?? null, declaredAt }
         winner.value = nextWinner.team === null && nextWinner.userId === null ? null : nextWinner
       },
-      () => userStatsApi.declareWinner(userWinnerRequest(winner.value, userId))
+      () => userStatsApi.declareWinner(request)
     )
+  }
 
   return {
     users,

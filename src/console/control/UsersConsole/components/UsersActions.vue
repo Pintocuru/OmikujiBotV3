@@ -28,7 +28,6 @@
       <button
         v-if="recordEnabled"
         class="btn btn-sm btn-primary"
-        :title="recordEnabled ? undefined : t('usersConsole.scoreRecord.buttonDisabled')"
         @click="emit('record')"
       >
         {{ t('usersConsole.scoreRecord.button') }}

@@ -39,7 +39,7 @@
   import {
     buildUserTags,
     sameUserTags,
-    userTagDrafts,
+    userTagEntries,
     type UserTagDraft,
     type UserTagDraftError,
   } from '../scripts/userTags'
@@ -79,7 +79,7 @@
     target.value = user
     draftBadges.value = user.badges.map((badge) => ({ ...badge }))
     draftTitle.value = user.title
-    draftTags.value = userTagDrafts(user.tags)
+    draftTags.value = userTagEntries(user.tags)
     tagError.value = ''
     badgeEditor.value?.reset()
     modalDialogRef.value?.open()

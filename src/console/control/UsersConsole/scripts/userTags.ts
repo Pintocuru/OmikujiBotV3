@@ -19,10 +19,6 @@ export function userTagEntries(tags: Record<string, string>): UserTagDraft[] {
     .sort((a, b) => a.key.localeCompare(b.key))
 }
 
-export function userTagDrafts(tags: Record<string, string>): UserTagDraft[] {
-  return userTagEntries(tags)
-}
-
 /**
  * 編集欄の下書きを保存用の Record にする。
  * key の前後の空白は取り除く。value は空文字も含め、そのまま保持する。

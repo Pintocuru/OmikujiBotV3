@@ -25,7 +25,7 @@ export function countListedRecordTargets(users: readonly UserListItemType[]): nu
   return users.filter((user) => user.score !== 0 || user.team !== null).length
 }
 
-const byName = (a: UserListItemType, b: UserListItemType) => a.userName.localeCompare(b.userName, 'ja')
+const byName = (a: UserListItemType, b: UserListItemType) => a.userName.localeCompare(b.userName)
 
 /** 並び替えの既定の向き。得点・ギフト金額・新着順は、大きい順・新しい順から始める */
 export function defaultSortDirection(key: UserSortKey): UserSortDirection {
