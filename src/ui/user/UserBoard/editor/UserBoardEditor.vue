@@ -97,7 +97,7 @@
     if (previewTeamCountOverride.value !== null) return previewTeamCountOverride.value
     return teamSettingsReady.value && serverTeamCount.value > 0 ? serverTeamCount.value : 2
   })
-  const previewUsers = computed(() => buildPreviewUsers(previewTeamCount.value))
+  const previewUsers = computed(() => buildPreviewUsers(previewTeamCount.value, data.value.settings.editor.locale))
   const previewTeamScores = computed(() =>
     currentDefinition.value?.teamMode === 'fixed2' ? buildPreviewTeamScores() : {}
   )
