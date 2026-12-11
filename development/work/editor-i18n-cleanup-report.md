@@ -1,19 +1,19 @@
 # Editor i18n 使用状況レポート
 
-## 検証強化レポート: 2026-12-10T14:04:42.827Z
+## 検証強化レポート: 2026-12-11T01:40:50.342Z
 
 - Product サブモジュール: 取得済み
-- 本体辞書の葉キー数: 1317
+- 本体辞書の葉キー数: 1319
 - Product 辞書の葉キー数: 329
-- 合成後のユニーク葉キー数: 1646
-- main 葉キー数(比較元): 1317
+- 合成後のユニーク葉キー数: 1648
+- main 葉キー数(比較元): 1319
 - main → 現ブランチ差: +0
-- 参照あり(静的・動的): 1646
+- 参照あり(静的・動的): 1648
 - 参照ゼロ候補: 0
 - Product コードから直接参照されないキー(本体コード経由の参照を含む): 90
-- 参照状況: 本体コードのみ 1384 / Product コードのみ 239 / 両方 23 / どこからも参照されない 0
+- 参照状況: 本体コードのみ 1386 / Product コードのみ 239 / 両方 23 / どこからも参照されない 0
 - 本体/Product キー衝突: 0（同値 0 / 値違い 0 / 型違い 0）
-- 動的参照でのみ到達: 474
+- 動的参照でのみ到達: 476
 - 解決できない動的参照: 0
 - 参照先なし: 0
 - 要手動確認(t(variable)): 0
@@ -470,6 +470,7 @@
 - mapText.gameParams.UserTagRegister.mode.options.regex [本体]
 - mapText.gameParams.GouseiSuika.mode.label [本体]
 - mapText.gameParams.GouseiSuika.life.label [本体]
+- mapText.gameParams.CommentBot.locale.label [本体]
 - mapText.gameParams.CommentBot.theme.label [本体]
 - mapText.gameParams.CommentBot.name.label [本体]
 - mapText.gameParams.CommentBot.comments.label [本体]
@@ -490,6 +491,7 @@
 - mapText.gameParams.SnipeTimer.adjust.label [Product]
 - mapText.gameParams.GouseiSuika.mode.description [本体]
 - mapText.gameParams.GouseiSuika.life.description [本体]
+- mapText.gameParams.CommentBot.locale.description [本体]
 - mapText.gameParams.CommentBot.theme.description [本体]
 - mapText.gameParams.CommentBot.name.description [本体]
 - mapText.gameParams.CommentBot.comments.description [本体]
