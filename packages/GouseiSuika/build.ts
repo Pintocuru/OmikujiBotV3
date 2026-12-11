@@ -9,7 +9,7 @@ const PROJECT: PackageProject = {
   author: 'Pintocuru(せすじピンとしてます)',
   tags: ['スイカジェネレーター', 'カボチャジェネレーター', 'クジラジェネレーター'],
   boothId: '5813323',
-  licenseLabel: '利用規約に従う',
+  licenseLabel: '利用規約に準拠',
 }
 
 const VARIANTS: PackageVariant[] = [
@@ -18,14 +18,20 @@ const VARIANTS: PackageVariant[] = [
     withEditor: false,
     withConsole: true,
     jsonFileName: 'GouseiSuika.json',
-    extraFiles: [],
+    extraFiles: [
+      // サムネイル
+      { from: 'packages/GouseiSuika/GouseiSuika.gif', to: 'thumb.gif' },
+    ],
   },
   {
     variant: 'Adv',
     withEditor: true,
     withConsole: true,
     jsonFileName: 'GouseiSuika.json',
-    extraFiles: [],
+    extraFiles: [
+      // サムネイル（プレミアム版）
+      { from: 'packages/GouseiSuika/GouseiSuika.gif', to: 'thumb.gif' },
+    ],
   },
 ]
 
