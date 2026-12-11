@@ -8,6 +8,8 @@
 export type PackageProject = {
   title: string
   description: string
+  /** template.json の author (配布物の作者名。必須: 既定値で他人の名義にならないよう明示する) */
+  author: string
   tags: string[]
   boothId: string
   licenseLabel: string
@@ -53,6 +55,7 @@ export interface PackageDefinition {
 export interface TemplateConfig {
   name: string
   label: string
+  author: string
   boothURL: string
   readmeURL: string
   description: string
@@ -78,8 +81,6 @@ export type CopyFileItem = string | { from: string; to: string }
  */
 export interface SystemCommonData {
   alias: Record<string, string>
-  author: string
-  description: string
   generatorName: string
   generatorVersion: string
   dataVersion: number

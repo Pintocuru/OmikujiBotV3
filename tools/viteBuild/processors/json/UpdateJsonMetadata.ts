@@ -44,7 +44,7 @@ export function applyMetadata(jsonData: PackageJsonType, config: ResolvedPackage
       name: config.template.label,
       description: config.template.description,
       version: config.version,
-      author: config.system.author,
+      author: config.template.author,
       tags: config.tags,
       license: config.licenseLabel,
       url: config.template.boothURL,

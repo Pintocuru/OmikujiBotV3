@@ -5,6 +5,7 @@ import { PackageProject, PackageVariant } from '@tools/types'
 const PROJECT: PackageProject = {
   title: 'おみくじBOT',
   description: 'おみくじ付きBOTジェネレーターとエディター(アップデート用)',
+  author: 'Pintocuru(せすじピンとしてます)',
   tags: [],
   boothId: '',
   licenseLabel: 'Apache-2.0',
