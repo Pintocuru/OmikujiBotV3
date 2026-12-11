@@ -138,6 +138,21 @@ describe('userStatsHandler.saveScoreRecord', () => {
     expect(state.savedUserStats.teamScores).toEqual({}) // チーム自体の得点もリセットされる
   })
 
+  it('記録対象がなければ空の記録を作らず、リセットもしない', async () => {
+    state.userStats = {
+      revision: 4,
+      baseRevision: 0,
+      users: { u1: { rev: 4, updatedAt: 1, score: 0, team: null, tags: {}, title: '', badges: [] } },
+      teamScores: {},
+    }
+
+    const result = await saveScoreRecord({ title: '第1回', description: '' })
+
+    expect(result.code).toBe(HTTP.BAD_REQUEST)
+    expect(state.saveUserStats).not.toHaveBeenCalled()
+    expect(state.savedUserStats).toBeNull()
+  })
+
   it('記録保存に失敗した場合は UserStats を保存・リセットしない', async () => {
     state.failRecord = true
 
