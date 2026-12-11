@@ -52,7 +52,12 @@
         </div>
 
         <template v-if="currentState">
-          <RankingTable v-if="view === 'ranking'" v-model:best-order="bestOrder" :state="currentState" />
+          <RankingTable
+            v-if="view === 'ranking'"
+            :key="`${selectedStreamId}:${selectedEventKey}`"
+            v-model:best-order="bestOrder"
+            :state="currentState"
+          />
           <template v-else-if="view === 'users'">
             <div class="flex flex-wrap items-center gap-3">
               <span class="text-sm opacity-70">{{ t('gameLog.users.bestOrder') }}</span>
