@@ -22,12 +22,7 @@ const PROJECT: PackageProject = {
 }
 
 // バリエーション定義
-const extraFiles = [
-  // サムネイル
-  { from: 'packages/UserScore/UserScore.gif', to: 'thumb.gif' },
-  // キャラクターデータ
-  { from: 'assets/images/common/chocolate/', to: 'images/chocolate/' },
-]
+const extraFiles = [{ from: 'packages/StrawberryChocolate/images/chocolate/', to: 'images/chocolate/' }]
 
 const VARIANTS: PackageVariant[] = [
   {

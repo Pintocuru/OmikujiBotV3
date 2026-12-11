@@ -16,7 +16,7 @@ const VARIANTS: PackageVariant[] = [
     variant: '',
     withEditor: true,
     jsonFileName: 'HondaJanken.json',
-    extraFiles: [{ from: 'assets/images/2026-Q4/HondaJanken/', to: 'images/HondaJanken/' }],
+    extraFiles: [{ from: 'packages/HondaJanken/images/honda/', to: 'images/honda/' }],
   },
 ]
 
