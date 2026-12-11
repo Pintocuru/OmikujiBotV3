@@ -4,21 +4,24 @@ import { CommentPickSchema } from '@/types/subscribe'
 import { ScriptClass, ScriptResult } from '@/games/types'
 import { parseQueryString } from '@/games/shared/parseQueryString'
 import { createMockUserPool, MockUserPool, pickTestComment } from '@/common/MockUser'
+import type { LocaleType } from '@/types/OmikujiData'
 import { getAvatarUrl } from '@/common/DiceBear/getAvatarUrl'
 import { postComment } from '@/sdk/post/PostOneComme'
 import { isHttpUnavailable, reportHttpUnavailable } from '@/sdk/http/httpAvailability'
 import { POST_SETTINGS } from '@/sdk/PostSettings'
 import { getPostServiceId, resetPostServiceId } from '@/sdk/service/getPostServiceId'
-import { clampUserCount, DEFAULT_THEME, isCommentThemeKey } from './params'
+import { clampUserCount, DEFAULT_LOCALE, DEFAULT_THEME, isCommentThemeKey, isLocaleType } from './params'
 import { showErrorNotice } from '@/generator/scripts/Notice/showNotice'
 
 // BOT 機能: 返り値は常に空
 const EMPTY_RESULT: ScriptResult = { steps: [], rankingMessages: [] }
 
-// 頻繁に呼ばれるため、ユーザープールは人数が同じ間は使い回す
-let poolCache: { size: number; pool: MockUserPool } | null = null
-const getPool = (size: number): MockUserPool => {
-  if (poolCache?.size !== size) poolCache = { size, pool: createMockUserPool(size) }
+// 頻繁に呼ばれるため、ユーザープールは人数と言語が同じ間は使い回す
+let poolCache: { size: number; locale: LocaleType; pool: MockUserPool } | null = null
+const getPool = (size: number, locale: LocaleType): MockUserPool => {
+  if (poolCache?.size !== size || poolCache.locale !== locale) {
+    poolCache = { size, locale, pool: createMockUserPool(size, locale) }
+  }
   return poolCache.pool
 }
 
@@ -60,23 +63,24 @@ export class ExecuteScript implements ScriptClass {
   }
 
   /**
-   * クエリから投稿内容を組み立てる(name / comments / theme / users、すべて省略可)
+   * クエリから投稿内容を組み立てる(name / comments / theme / users / locale、すべて省略可)
    */
   private buildComment(queryString: string) {
     const params = parseQueryString(queryString)
 
     const theme = params.theme && isCommentThemeKey(params.theme) ? params.theme : DEFAULT_THEME
+    const locale = params.locale && isLocaleType(params.locale) ? params.locale : DEFAULT_LOCALE
     const customComments = (params.comments ?? '')
       .split(',')
       .map((v) => v.trim())
       .filter(Boolean)
 
-    const name = params.name?.trim() || getPool(clampUserCount(params.users)).pick('regular').userName
+    const name = params.name?.trim() || getPool(clampUserCount(params.users), locale).pick('regular').userName
 
     return CommentPickSchema.parse({
       userId: POST_SETTINGS.botUserId,
       name,
-      comment: pickTestComment(theme, customComments),
+      comment: pickTestComment(theme, customComments, locale),
       profileImage: getAvatarUrl(name),
     })
   }
