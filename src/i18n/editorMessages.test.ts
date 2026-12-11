@@ -81,10 +81,34 @@ describe('editor 系 i18n(editor・manager・ui)の ja/ 配下', () => {
     expect(warnings).toBeDefined()
   })
 
-  it('対応ロケールは ja のみ', () => {
-    expect(Object.keys(editorMessages)).toEqual(['ja'])
+  it('対応ロケールは ja/en', () => {
+    expect(Object.keys(editorMessages).sort()).toEqual(['en', 'ja'])
   })
 })
+
+const untranslatedAllowlist: Array<{ key: string; reason: string }> = []
+
+describe('editor 系 i18n ja/en キー一致', () => {
+  const jaLeaves = new Map(flattenLeaves(editorMessages.ja ?? {}))
+  const enLeaves = new Map(flattenLeaves(editorMessages.en ?? {}))
+  const allow = new Set(untranslatedAllowlist.map((a) => a.key))
+  it('ja の全キーが en に存在し、en にだけあるキーがない', () => {
+    const missing = [...jaLeaves.keys()].filter((k) => !enLeaves.has(k) && !allow.has(k))
+    const extra = [...enLeaves.keys()].filter((k) => !jaLeaves.has(k))
+    expect(missing, 'missing in en:\n' + missing.join('\n')).toEqual([])
+    expect(extra, 'extra in en:\n' + extra.join('\n')).toEqual([])
+  })
+  it('未翻訳（欠落 or 値が ja と同一）は allowlist のみ', () => {
+    const untranslated: string[] = []
+    for (const [key, jaVal] of jaLeaves) {
+      if (allow.has(key)) continue
+      const enVal = enLeaves.get(key)
+      if (enVal === undefined || enVal === jaVal) untranslated.push(key)
+    }
+    expect(untranslated, 'untranslated:\n' + untranslated.join('\n')).toEqual([])
+  })
+})
+
 
 describe('mergeMessages', () => {
   it('深くマージし、入力を書き換えない', () => {
