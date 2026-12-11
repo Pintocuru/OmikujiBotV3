@@ -51,12 +51,13 @@
   import ErrorAlert from '@/console/common/components/ErrorAlert.vue'
   import StatusNotice from '@/console/common/components/StatusNotice.vue'
   import GameLogBody from './components/GameLogBody.vue'
-  import { formatStreamId } from './scripts/summarizeState'
+  import { useConsoleFormat } from '@/console/composables/useConsoleFormat'
   import { useGameLog } from './composables/useGameLog'
   import { useMockGameLogs } from './composables/useMockGameLogs'
   import { gameLogDevMessages } from './maps/GameLogDevMessageMap'
 
   const { t } = useI18n()
+  const { formatStreamId } = useConsoleFormat()
 
   const {
     visibleStreams,
