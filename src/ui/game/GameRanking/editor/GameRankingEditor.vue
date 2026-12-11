@@ -128,6 +128,15 @@
   const PREVIEW_MAX = 50
   const previewMessages = ref<BotMessageRankingType[]>(generateDummyMessages({ limit: ranking.value.limit }, locale.value))
 
+  watch(locale, (nextLocale) => {
+    if (previewMessages.value.length > 0) {
+      previewMessages.value = generateDummyMessages(
+        { limit: Math.max(ranking.value.limit, previewMessages.value.length) },
+        nextLocale
+      )
+    }
+  })
+
   // ダミーを1件追加(timestamp が新しいので、新着順では先頭に入る)
   const addPreviewMessage = () => {
     previewMessages.value = [...previewMessages.value, ...generateDummyMessages({ limit: 1 }, locale.value)].slice(-PREVIEW_MAX)
