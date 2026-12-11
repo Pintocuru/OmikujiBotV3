@@ -21,11 +21,12 @@ export interface UsersConsoleViewSettings {
   hiddenUserIds: string[]
 }
 
+// 表示の初期値
 export function defaultUsersConsoleViewSettings(): UsersConsoleViewSettings {
   return {
     sortKey: 'recent',
     sortDirection: 'desc',
-    columns: { user: true, team: true, score: true, gift: true, time: true, latestComment: true },
+    columns: { user: true, team: false, score: false, gift: true, time: true, latestComment: true },
     teamBarsOpen: true,
     pinnedUserIds: [],
     hiddenUserIds: [],

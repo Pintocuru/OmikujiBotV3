@@ -12,10 +12,10 @@ export const usersConsole = {
     winnerSummary: '優勝チーム: {team}',
   },
   winner: {
-    declareTeam: '優勝チームにする',
-    undeclareTeam: '優勝チームを解除',
-    declareUser: '優勝ユーザーにする',
-    undeclareUser: '優勝ユーザーを解除',
+    declareTeam: '光らせる',
+    undeclareTeam: '光らせるのを解除',
+    declareUser: '光らせる',
+    undeclareUser: '光らせるのを解除',
   },
   teamNameDialog: {
     title: 'チーム設定',

@@ -7,19 +7,14 @@
       <input v-model="query" type="search" class="grow" :aria-label="t('usersConsole.toolbox.searchLabel')" />
     </label>
     <div class="flex items-center gap-2">
-      <span class="inline-flex items-center gap-1 text-xs opacity-60">
-        <Users class="h-3.5 w-3.5" aria-hidden="true" />
-        {{ shown }} / {{ total }}
-      </span>
-
       <!-- 表示項目 -->
       <div class="dropdown dropdown-end">
         <button
           type="button"
           tabindex="0"
-          class="btn btn-sm btn-ghost btn-square"
+          class="btn btn-sm btn-secondary btn-circle tooltip"
+          :data-tip="t('usersConsole.toolbox.columns')"
           :aria-label="t('usersConsole.toolbox.columns')"
-          :title="t('usersConsole.toolbox.columns')"
         >
           <Columns3 class="h-4 w-4" />
         </button>
@@ -39,6 +34,12 @@
           </li>
         </ul>
       </div>
+
+      <!-- 人数表示 -->
+      <span class="inline-flex items-center gap-1 text-xs opacity-60">
+        <Users class="h-3.5 w-3.5" aria-hidden="true" />
+        {{ shown }} / {{ total }}
+      </span>
     </div>
   </div>
 </template>
