@@ -31,7 +31,6 @@ export const usersConsole = {
   },
   scoreRecord: {
     button: '記録してリセット',
-    buttonDisabled: '得点列かチーム列を表示すると使えます',
     title: '得点・チームを記録',
     description:
       'チームに所属している、または得点があるユーザーを保存します。保存に成功すると、ユーザーの得点だけを 0 に戻します。',
