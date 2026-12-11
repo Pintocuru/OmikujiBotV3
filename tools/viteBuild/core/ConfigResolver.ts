@@ -68,6 +68,7 @@ function resolveVariant(def: PackageDefinition, v: PackageVariant): ResolvedPack
     template: {
       name: `おみくじBOT ${project.title} ${variantLabel}OmikujiBot ${id}`,
       label: `${project.title} ${variantLabel} ${id}`,
+      author: project.author,
       boothURL: `https://pintocuru.booth.pm/items/${project.boothId}`,
       readmeURL: `${docsBase}README.ja.md`,
       description: project.description,

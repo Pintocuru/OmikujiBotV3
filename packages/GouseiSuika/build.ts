@@ -6,6 +6,7 @@ const PROJECT: PackageProject = {
   docsCategory: '2026-Q4',
   title: 'スイカジェネレーター +カボチャ&クジラ',
   description: 'コメントでスイカゲーム風のおみくじを楽しめるジェネレーター',
+  author: 'Pintocuru(せすじピンとしてます)',
   tags: ['スイカジェネレーター', 'カボチャジェネレーター', 'クジラジェネレーター'],
   boothId: '5813323',
   licenseLabel: '利用規約に従う',

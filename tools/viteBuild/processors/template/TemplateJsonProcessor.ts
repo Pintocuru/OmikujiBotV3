@@ -12,9 +12,9 @@ export class TemplateJsonProcessor {
 
     const templateJson = {
       name: `${template.name} ${config.version}`,
-      author: config.system.author,
+      author: template.author,
       link: template.boothURL,
-      description: config.system.description,
+      description: template.description,
     }
 
     const jsonPath = path.join(distDir, 'template.json')
