@@ -25,7 +25,12 @@
     </button>
 
     <div class="ml-auto flex items-center gap-2">
-      <button class="btn btn-sm btn-primary" @click="emit('record')">
+      <button
+        class="btn btn-sm btn-primary"
+        :disabled="!recordEnabled"
+        :title="recordEnabled ? undefined : t('usersConsole.scoreRecord.buttonDisabled')"
+        @click="emit('record')"
+      >
         {{ t('usersConsole.scoreRecord.button') }}
       </button>
 
@@ -87,6 +92,8 @@
 
   defineProps<{
     addingMock: boolean
+    /** 得点列・チーム列のどちらかを表示しているときだけ「記録してリセット」を有効にする */
+    recordEnabled: boolean
   }>()
   const emit = defineEmits<{
     add: [userName: string]

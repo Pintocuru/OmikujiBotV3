@@ -294,17 +294,24 @@ export async function saveScoreRecord(body: unknown): Promise<ApiResult> {
   if (!parsed.ok) return badRequest(parsed.error)
 
   return withLock(LOCK_KEY, () =>
-    guard('Save score record', 'Failed to save score record', async () => {
+    guard<unknown>('Save score record', 'Failed to save score record', async () => {
       const state = await getState()
       const list = buildUserList(getCommentUsers(), state.users, getStreamActivity())
       const settings = await getTeamSettings()
+
+      const recordUsers = buildRecordUsers(list, state.users)
+      const recordTeamScores = buildRecordTeamScores(state.teamScores)
+      // 記録対象 (得点・チームのあるユーザーとチーム得点) がなければ、空の記録を作らない
+      if (recordUsers.length === 0 && Object.keys(recordTeamScores).length === 0) {
+        return badRequest('No score or team data to record')
+      }
 
       const saved = await scoreRecordService.appendScoreRecord({
         recordedAt: new Date().toISOString(),
         title: parsed.data.title,
         description: parsed.data.description,
-        users: buildRecordUsers(list, state.users),
-        teamScores: buildRecordTeamScores(state.teamScores),
+        users: recordUsers,
+        teamScores: recordTeamScores,
         teamNames: buildRecordTeamNames(settings.teamNames),
       })
 
@@ -339,11 +346,13 @@ export async function loadUsers(): Promise<ApiResult> {
   return withLock(LOCK_KEY, () =>
     guard('Load users', 'Failed to load users', async () => {
       const state = await getState()
+      const list = buildUserList(getCommentUsers(), state.users, getStreamActivity())
       return ok({
         revision: state.revision,
-        users: buildUserList(getCommentUsers(), state.users, getStreamActivity()),
+        users: list,
         teamScores: state.teamScores,
         winner: state.winner,
+        recordTargetCount: buildRecordUsers(list, state.users).length,
       })
     })
   )

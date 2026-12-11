@@ -12,10 +12,10 @@ export const usersConsole = {
     winnerSummary: '優勝チーム: {team}',
   },
   winner: {
-    declareTeam: '光らせる',
-    undeclareTeam: '光らせるのを解除',
-    declareUser: '光らせる',
-    undeclareUser: '光らせるのを解除',
+    declareTeam: '優勝チームにする',
+    undeclareTeam: '優勝チームを解除',
+    declareUser: '優勝ユーザーにする',
+    undeclareUser: '優勝ユーザーを解除',
   },
   teamNameDialog: {
     title: 'チーム設定',
@@ -31,9 +31,13 @@ export const usersConsole = {
   },
   scoreRecord: {
     button: '記録してリセット',
+    buttonDisabled: '得点列かチーム列を表示すると使えます',
     title: '得点・チームを記録',
     description:
       'チームに所属している、または得点があるユーザーを保存します。保存に成功すると、ユーザーの得点だけを 0 に戻します。',
+    targetCount: '記録対象: {count}人',
+    noTargets: '記録対象がいません。得点を付けるか、チームに所属させてから記録してください。',
+    giftNote: 'ギフト金額は配信ごとに自動で集計されるため、この記録には含まれません。',
     save: '記録してリセット',
   },
   reset: {

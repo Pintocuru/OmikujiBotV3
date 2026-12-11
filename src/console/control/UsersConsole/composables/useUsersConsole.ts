@@ -24,6 +24,7 @@ const REFRESH_INTERVAL_MS = 3000
 export function useUsersConsole() {
   const users = ref<UserListItemType[]>([])
   const teamScores = ref<TeamScoresType>({})
+  const recordTargetCount = ref(0) // 「記録してリセット」の対象人数 (サーバー計算。一覧にいない分も含む)
   const winner = ref<WinnerType | null>(null) // 優勝状態 (load-users の応答から反映する)
   const actionError = ref('') // 操作の失敗 (画面は残したまま、メッセージだけ出す)
   const recordError = ref('') // 「記録してリセット」の失敗 (ダイアログの中に出す。画面上部の actionError とは分ける)
@@ -40,6 +41,7 @@ export function useUsersConsole() {
       if (pending > 0 || isStale()) return false
       users.value = response.users
       teamScores.value = response.teamScores
+      recordTargetCount.value = response.recordTargetCount ?? 0
       winner.value = response.winner ?? null
     },
   })
@@ -214,6 +216,7 @@ export function useUsersConsole() {
   return {
     users,
     teamScores,
+    recordTargetCount,
     winner,
     status,
     errorMessage,
