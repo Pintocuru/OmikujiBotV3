@@ -3,6 +3,9 @@
 <template>
   <ModalDialog ref="modalDialogRef" :title="t('usersConsole.scoreRecord.title')" :busy="saving">
     <p class="py-2 text-sm opacity-70">{{ t('usersConsole.scoreRecord.description') }}</p>
+    <p class="text-sm">{{ t('usersConsole.scoreRecord.targetCount', { count: targetCount }) }}</p>
+    <p v-if="!canSave" class="py-1 text-sm text-warning">{{ t('usersConsole.scoreRecord.noTargets') }}</p>
+    <p class="py-1 text-xs opacity-60">{{ t('usersConsole.scoreRecord.giftNote') }}</p>
     <ErrorAlert v-if="error" class="my-2">{{ error }}</ErrorAlert>
 
     <ScoreRecordFields
@@ -18,7 +21,7 @@
       <button class="btn btn-ghost btn-sm" :disabled="saving" @click="close">
         {{ t('common.dialog.cancel') }}
       </button>
-      <button class="btn btn-primary btn-sm" :disabled="saving" @click="save">
+      <button class="btn btn-primary btn-sm" :disabled="saving || !canSave" @click="save">
         <span v-if="saving" class="loading loading-spinner loading-xs" />
         {{ t('usersConsole.scoreRecord.save') }}
       </button>
@@ -36,7 +39,7 @@
 
   const { t } = useI18n()
 
-  const props = defineProps<{ saving: boolean; error: string }>()
+  const props = defineProps<{ saving: boolean; error: string; targetCount: number; canSave: boolean }>()
   const emit = defineEmits<{ save: [input: { title: string; description: string }] }>()
 
   const modalDialogRef = ref<InstanceType<typeof ModalDialog>>()
@@ -55,7 +58,7 @@
   }
   const close = () => modalDialogRef.value?.close()
   const save = () => {
-    if (props.saving) return
+    if (props.saving || !props.canSave) return
     emit('save', { title: title.value.trim(), description: description.value.trim() })
   }
 
