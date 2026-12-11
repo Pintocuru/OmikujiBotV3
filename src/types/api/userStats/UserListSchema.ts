@@ -42,7 +42,7 @@ export const UserListResponseSchema = z.object({
   users: z.array(UserListItemSchema),
   teamScores: TeamScoresSchema.default({}), // チーム自体の得点
   winner: WinnerSchema.nullable().default(null), // 優勝状態 (古い応答に winner がなくても default で読める)
-  recordTargetCount: z.number().default(0), // 「記録してリセット」の対象人数 (得点・チームのあるユーザー。一覧にいない分も含む)
+  recordTargetCount: z.number().optional(), // 「記録してリセット」の対象人数 (得点・チームのあるユーザー。一覧にいない分も含む)。古いサーバー応答にはない
 })
 
 export type UserListResponseType = z.infer<typeof UserListResponseSchema>
