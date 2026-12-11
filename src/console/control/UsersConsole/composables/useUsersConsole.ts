@@ -11,7 +11,13 @@ import type {
 import type { DaisyUIColorType } from '@/types/core'
 import { applyBadgeDiff, type BadgeDiff } from '../scripts/badgeDiff'
 import { applyUserStatsReset } from '../scripts/userReset'
-import { chunkUpdates, countListedRecordTargets, scoreDelta, teamWinnerRequest, userWinnerRequest } from '../scripts/usersConsole'
+import {
+  chunkUpdates,
+  countListedRecordTargets,
+  scoreDelta,
+  teamWinnerRequest,
+  userWinnerRequest,
+} from '../scripts/usersConsole'
 import { errorMessageOf, useConsoleRefresh } from '@/console/common/composables/useConsoleRefresh'
 
 const REFRESH_INTERVAL_MS = 3000

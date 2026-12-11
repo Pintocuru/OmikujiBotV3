@@ -25,11 +25,7 @@
     </button>
 
     <div class="ml-auto flex items-center gap-2">
-      <button
-        v-if="recordEnabled"
-        class="btn btn-sm btn-primary"
-        @click="emit('record')"
-      >
+      <button v-if="recordEnabled" class="btn btn-sm btn-primary" @click="emit('record')">
         {{ t('usersConsole.scoreRecord.button') }}
       </button>
 
