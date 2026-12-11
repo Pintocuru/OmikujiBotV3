@@ -1,3 +1,4 @@
+// src/i18n/editor/en/apps/BaseSettingsEditor.ts
 export const baseSettingsMessages = {
   baseSettings: {
     key: { edit: 'Change key', description: 'Used as placeholder name and folder name' },

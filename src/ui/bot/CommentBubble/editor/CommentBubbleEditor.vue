@@ -70,7 +70,10 @@
   import { storeToRefs } from 'pinia'
   import { enterMotions, EnterMotionType } from '@/types/OmikujiData'
   import { CommentBubbleSchema, CommentBubbleType } from '@/types/ui'
-  import { getCommentBubbleComponent, getCommentBubbleComponentSets } from '@/ui/bot/CommentBubble/CommentBubbleRegistry'
+  import {
+    getCommentBubbleComponent,
+    getCommentBubbleComponentSets,
+  } from '@/ui/bot/CommentBubble/CommentBubbleRegistry'
   import DisplayStyleSelector from '@/ui/common/DisplayStyleSelector.vue'
   import CommentBubblePreview from './CommentBubblePreview.vue'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'

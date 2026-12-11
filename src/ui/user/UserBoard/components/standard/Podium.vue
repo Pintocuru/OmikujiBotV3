@@ -88,7 +88,13 @@
   import { computed } from 'vue'
   import type { UserStatsRecord, WinnerType } from '@/types/api'
   import type { UserBoardType } from '@/types/ui/user'
-  import { buildPodium, buildRanking, formatScore, PODIUM_SIZE, selectRankingRows } from '@/ui/user/UserBoard/scripts/boardData'
+  import {
+    buildPodium,
+    buildRanking,
+    formatScore,
+    PODIUM_SIZE,
+    selectRankingRows,
+  } from '@/ui/user/UserBoard/scripts/boardData'
   import {
     boardRootStyle,
     mix,

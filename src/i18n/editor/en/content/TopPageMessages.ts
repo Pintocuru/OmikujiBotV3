@@ -1,6 +1,8 @@
+// src/i18n/editor/en/content/TopPageMessages.ts
 export const topPageMessages = {
   topPage: {
-    label: 'Top page', count: '{count} items',
+    label: 'Top page',
+    count: '{count} items',
     orderHelp: {
       title: 'Trigger (evaluation) order',
       summary: 'Trigger conditions are evaluated in number order. Drag to reorder.',

@@ -1,3 +1,4 @@
+// src/i18n/editor/index.ts
 import * as maps from './ja/maps'
 import * as apps from './ja/apps'
 import * as assets from './ja/assets'
@@ -22,6 +23,25 @@ import { managerMessages } from '../manager'
 import { uiMessages } from '../ui'
 import { mergeMessageModules, mergeMessages, type LocaleMessages } from '../mergeLocaleMessages'
 export const editorMessages: LocaleMessages = {
-  ja: mergeMessages(mergeMessageModules([common, maps, apps, assets, category, content, events, helpers, preview, shell]), uiMessages.ja, managerMessages.ja),
-  en: mergeMessages(mergeMessageModules([commonEn, mapsEn, appsEn, assetsEn, categoryEn, contentEn, eventsEn, helpersEn, previewEn, shellEn]), uiMessages.en, managerMessages.en),
+  ja: mergeMessages(
+    mergeMessageModules([common, maps, apps, assets, category, content, events, helpers, preview, shell]),
+    uiMessages.ja,
+    managerMessages.ja
+  ),
+  en: mergeMessages(
+    mergeMessageModules([
+      commonEn,
+      mapsEn,
+      appsEn,
+      assetsEn,
+      categoryEn,
+      contentEn,
+      eventsEn,
+      helpersEn,
+      previewEn,
+      shellEn,
+    ]),
+    uiMessages.en,
+    managerMessages.en
+  ),
 }

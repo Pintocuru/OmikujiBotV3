@@ -1,3 +1,4 @@
+// src/i18n/ui/en/UiSettingsCoreMessages.ts
 export const uiSettingsCore = {
   uiSettings: {
     common: {

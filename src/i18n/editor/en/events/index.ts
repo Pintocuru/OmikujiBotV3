@@ -1,3 +1,4 @@
+// src/i18n/editor/en/events/index.ts
 export * from './CommentTriggerEditor'
 export * from './EventTriggers'
 export * from './PadEditor'

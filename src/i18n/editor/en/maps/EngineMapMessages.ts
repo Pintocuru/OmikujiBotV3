@@ -1,3 +1,4 @@
+// src/i18n/editor/en/maps/EngineMapMessages.ts
 export const engineMapMessages = {
   mapText: {
     defaultPlaceholder: {

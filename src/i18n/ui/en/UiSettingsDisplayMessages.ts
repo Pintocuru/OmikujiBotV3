@@ -1,8 +1,8 @@
+// src/i18n/ui/en/UiSettingsDisplayMessages.ts
 export const uiSettingsDisplay = {
   uiSettings: {
     userBoard: {
-      liveConsoleNote:
-        'Shows user scores and teams controlled in LiveConsole (console.html). Preview is dummy data.',
+      liveConsoleNote: 'Shows user scores and teams controlled in LiveConsole (console.html). Preview is dummy data.',
       color: {
         label: 'Color settings',
         description: 'Display colors (team colors are assigned in LiveConsole)',

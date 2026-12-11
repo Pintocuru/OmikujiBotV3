@@ -1,3 +1,4 @@
+// src/i18n/ui/en/UiSettingsUserCommentMessages.ts
 export const uiSettingsUserComment = {
   uiSettings: {
     userComment: {

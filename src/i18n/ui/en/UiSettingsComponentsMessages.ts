@@ -1,3 +1,4 @@
+// src/i18n/ui/en/UiSettingsComponentsMessages.ts
 export const uiSettingsComponents = {
   uiSettings: {
     kujibikiPanel: {

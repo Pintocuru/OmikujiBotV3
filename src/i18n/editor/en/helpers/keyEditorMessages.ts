@@ -1,18 +1,31 @@
+// src/i18n/editor/en/helpers/keyEditorMessages.ts
 export const keyEditorMessages = {
   keyEditor: {
-    buttonLabel: 'Edit key', title: 'Edit {category} key', currentKey: 'Current key',
-    newKey: 'New key', newKeyPlaceholder: 'New key',
+    buttonLabel: 'Edit key',
+    title: 'Edit {category} key',
+    currentKey: 'Current key',
+    newKey: 'New key',
+    newKeyPlaceholder: 'New key',
     validation: {
       required: 'Enter a key',
       format: 'Key may only contain letters, numbers, underscore (_), and hyphen (-)',
       duplicate: 'This key is already in use',
     },
-    errors: { unsupported: 'Unsupported category', failed: 'Could not update key', exception: 'Error while updating key' },
+    errors: {
+      unsupported: 'Unsupported category',
+      failed: 'Could not update key',
+      exception: 'Error while updating key',
+    },
     usage: {
-      title: 'Usage of this character', unused: 'Not used', count: '{count} places',
+      title: 'Usage of this character',
+      unused: 'Not used',
+      count: '{count} places',
       events: {
-        comments: 'Comment events', timers: 'Timer events', services: 'Stream metric events',
-        reactions: 'Reaction events', pads: 'Soundboard events',
+        comments: 'Comment events',
+        timers: 'Timer events',
+        services: 'Stream metric events',
+        reactions: 'Reaction events',
+        pads: 'Soundboard events',
       },
     },
     warning: {

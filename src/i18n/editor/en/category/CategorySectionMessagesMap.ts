@@ -1,3 +1,4 @@
+// src/i18n/editor/en/category/CategorySectionMessagesMap.ts
 export const categorySectionMessages = {
   categorySections: {
     baseSettings: { label: 'Basic settings' },

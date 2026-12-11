@@ -1,3 +1,4 @@
+// src/i18n/editor/en/category/NavigationSidebarCategoriesMessages.ts
 export const navigationSidebarCategoriesMessages = {
   categories: {
     jsonMerge: { label: 'JSON merge (Dev)', description: 'Merge JSON files at build time and output' },

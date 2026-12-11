@@ -1,3 +1,4 @@
+// src/i18n/editor/en/maps/OmikujiDataMaps.ts
 import { characterMapMessages } from './CharacterMapMessages'
 import { engineMapMessages } from './EngineMapMessages'
 import { eventMapMessages } from './EventMapMessages'

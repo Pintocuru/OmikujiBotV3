@@ -1,6 +1,9 @@
 // src/ui/counter/CookieCounter/components/standard/register.ts
 import type { CookieComponentOf } from '@/types/ui/counter/CookieCounterSchema'
-import { registerCookieCounterComponents, type CookieCounterComponent } from '@/ui/counter/CookieCounter/CookieCounterRegistry'
+import {
+  registerCookieCounterComponents,
+  type CookieCounterComponent,
+} from '@/ui/counter/CookieCounter/CookieCounterRegistry'
 
 /**
  * CookieCounter 標準セット
