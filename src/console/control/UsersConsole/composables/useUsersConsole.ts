@@ -11,7 +11,7 @@ import type {
 import type { DaisyUIColorType } from '@/types/core'
 import { applyBadgeDiff, type BadgeDiff } from '../scripts/badgeDiff'
 import { applyUserStatsReset } from '../scripts/userReset'
-import { chunkUpdates, scoreDelta, teamWinnerRequest, userWinnerRequest } from '../scripts/usersConsole'
+import { chunkUpdates, countListedRecordTargets, scoreDelta, teamWinnerRequest, userWinnerRequest } from '../scripts/usersConsole'
 import { errorMessageOf, useConsoleRefresh } from '@/console/common/composables/useConsoleRefresh'
 
 const REFRESH_INTERVAL_MS = 3000
@@ -41,7 +41,8 @@ export function useUsersConsole() {
       if (pending > 0 || isStale()) return false
       users.value = response.users
       teamScores.value = response.teamScores
-      recordTargetCount.value = response.recordTargetCount ?? 0
+      // サーバーの数は一覧にいない分も含む正確な数。古いサーバーが返さないときは一覧から数えた下限で代用する
+      recordTargetCount.value = Math.max(response.recordTargetCount ?? 0, countListedRecordTargets(response.users))
       winner.value = response.winner ?? null
     },
   })
