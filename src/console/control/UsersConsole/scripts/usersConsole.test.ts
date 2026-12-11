@@ -5,6 +5,7 @@ import {
   buildTeamTotals,
   chunkUpdates,
   commentCountLabel,
+  countListedRecordTargets,
   parseScoreInput,
   pickTeams,
   relativeTimeOf,
@@ -45,6 +46,18 @@ describe('scoreDelta', () => {
   it('有限でない差分は 0 (送らない)', () => {
     expect(scoreDelta(0, Infinity)).toBe(0)
     expect(scoreDelta(0, NaN)).toBe(0)
+  })
+})
+
+describe('countListedRecordTargets', () => {
+  it('得点がある人と、得点0でもチーム所属の人を数える', () => {
+    const users = [user('a', 'primary'), user('b', null, 10), user('c', null), user('d', 'info', 5)]
+    expect(countListedRecordTargets(users)).toBe(3)
+  })
+
+  it('対象がいなければ 0', () => {
+    expect(countListedRecordTargets([user('a', null), user('b', null)])).toBe(0)
+    expect(countListedRecordTargets([])).toBe(0)
   })
 })
 
