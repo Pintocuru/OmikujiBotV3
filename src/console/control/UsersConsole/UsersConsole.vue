@@ -19,7 +19,7 @@
 
       <!-- チームごとの得点 -->
       <TeamBars
-        v-if="teamsReady && settings.columns.team"
+        v-if="teamsReady"
         :totals="teamTotals"
         :teamLabel="teamLabel"
         :teamFilter="teamFilter"
@@ -36,6 +36,7 @@
       <!-- 操作バー (ユーザー追加・記録してリセット・その他の操作) -->
       <UsersActions
         :addingMock="addingMock"
+        :recordEnabled="settings.columns.score || settings.columns.team"
         @add="addManualUser"
         @reset="resetUserStats"
         @resetUsers="resetCommentUsers"
@@ -78,7 +79,14 @@
     <!-- チーム名の編集ダイアログ -->
     <TeamNameDialog ref="teamNameDialog" :teamCount="teamCount" :teamLabel="teamLabel" @save="saveTeamSettings" />
     <UserBadgeTitleDialog ref="userBadgeTitleDialog" @save="updateUserAwards" />
-    <ScoreRecordDialog ref="scoreRecordDialog" :saving="savingRecord" :error="recordError" @save="handleSaveRecord" />
+    <ScoreRecordDialog
+      ref="scoreRecordDialog"
+      :saving="savingRecord"
+      :error="recordError"
+      :targetCount="recordTargetCount"
+      :canSave="canSaveRecord"
+      @save="handleSaveRecord"
+    />
   </div>
 </template>
 
@@ -109,6 +117,7 @@
   const {
     users,
     teamScores,
+    recordTargetCount,
     winner,
     status,
     errorMessage,
@@ -195,4 +204,9 @@
   }
 
   const teamTotals = computed(() => buildTeamTotals(users.value, teams.value, teamScores.value))
+
+  // 記録できるのは、得点・チームのあるユーザーか、チーム得点があるときだけ (サーバーのガードと同条件)
+  const canSaveRecord = computed(
+    () => recordTargetCount.value > 0 || Object.values(teamScores.value).some((score) => score)
+  )
 </script>
