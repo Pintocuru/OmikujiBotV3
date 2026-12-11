@@ -12,6 +12,8 @@ export interface UserStatsRow {
   totalDraws: number
   totalPoints: number
   bestScore: number
+  bestLabel: string
+  bestShowScore: boolean
   lastPlayedAt: number
 }
 
@@ -74,21 +76,30 @@ export function buildRanking(
 /**
  * ユーザー別の統計 (累計ポイントの多い順)
  */
-export function buildUserRows(state: GameStateType): UserStatsRow[] {
+export function buildUserRows(state: GameStateType, bestOrder: 'high' | 'low' = 'high'): UserStatsRow[] {
   const names = resolveUserNames(state.logs)
   const lastPlayed = new Map<string, number>()
   for (const log of state.logs) lastPlayed.set(log.userId, Math.max(lastPlayed.get(log.userId) ?? 0, log.createdAt))
 
+  const bestByUser = new Map(
+    buildRanking(state, { sortOrder: bestOrder, unique: true }).map((row) => [row.userId, row])
+  )
+
   return Object.values(state.userMap)
-    .map((stats) => ({
-      userId: stats.userId,
-      userName: nameOf(names, stats.userId),
-      profileImage: stats.profileImage || undefined,
-      totalDraws: stats.totalDraws,
-      totalPoints: stats.totalPoints,
-      bestScore: stats.bestScore,
-      lastPlayedAt: lastPlayed.get(stats.userId) ?? 0,
-    }))
+    .map((stats) => {
+      const best = bestByUser.get(stats.userId)
+      return {
+        userId: stats.userId,
+        userName: nameOf(names, stats.userId),
+        profileImage: stats.profileImage || undefined,
+        totalDraws: stats.totalDraws,
+        totalPoints: stats.totalPoints,
+        bestScore: best?.score ?? 0,
+        bestLabel: best?.label ?? '-',
+        bestShowScore: best?.showScore ?? false,
+        lastPlayedAt: lastPlayed.get(stats.userId) ?? 0,
+      }
+    })
     .sort((a, b) => b.totalPoints - a.totalPoints || b.totalDraws - a.totalDraws)
 }
 

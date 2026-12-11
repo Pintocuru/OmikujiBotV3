@@ -52,8 +52,29 @@
         </div>
 
         <template v-if="currentState">
-          <RankingTable v-if="view === 'ranking'" :state="currentState" />
-          <UserStatsTable v-else-if="view === 'users'" :state="currentState" />
+          <RankingTable v-if="view === 'ranking'" v-model:best-order="bestOrder" :state="currentState" />
+          <template v-else-if="view === 'users'">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="text-sm opacity-70">{{ t('gameLog.users.bestOrder') }}</span>
+              <div class="join">
+                <button
+                  class="btn btn-sm join-item"
+                  :class="{ 'btn-primary': bestOrder === 'high' }"
+                  @click="bestOrder = 'high'"
+                >
+                  {{ t('gameLog.ranking.sort.high') }}
+                </button>
+                <button
+                  class="btn btn-sm join-item"
+                  :class="{ 'btn-primary': bestOrder === 'low' }"
+                  @click="bestOrder = 'low'"
+                >
+                  {{ t('gameLog.ranking.sort.low') }}
+                </button>
+              </div>
+            </div>
+            <UserStatsTable :state="currentState" :best-order="bestOrder" />
+          </template>
           <LogList v-else :state="currentState" />
         </template>
       </template>
@@ -74,7 +95,7 @@
 
   const { t } = useI18n()
 
-  defineProps<{
+  const props = defineProps<{
     status: ConsoleStatus
     streams: GameStateListItemType[] // カレンダーで選んだ日の配信
     streamDates: string[]
@@ -93,6 +114,14 @@
     removeStream: [streamId: string]
     selectEventKey: [eventKey: string]
   }>()
+
+  const bestOrderByEvent = ref<Record<string, 'high' | 'low'>>({})
+  const bestOrder = computed<'high' | 'low'>({
+    get: () => (props.selectedEventKey && bestOrderByEvent.value[props.selectedEventKey]) || 'high',
+    set: (order) => {
+      if (props.selectedEventKey) bestOrderByEvent.value[props.selectedEventKey] = order
+    },
+  })
 
   const views = computed(() => ({
     ranking: t('gameLog.body.views.ranking'),

@@ -23,6 +23,7 @@ export const gameLog = {
     columns: { rank: '順位', user: 'ユーザー', score: 'スコア', createdAt: '記録時刻' },
   },
   users: {
+    bestOrder: '自己ベストの基準',
     empty: 'まだ記録がありません',
     columns: {
       user: 'ユーザー',

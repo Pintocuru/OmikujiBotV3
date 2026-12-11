@@ -8,7 +8,7 @@
           :key="key"
           class="btn btn-sm join-item"
           :class="{ 'btn-primary': sortOrder === key }"
-          @click="sortOrder = key"
+          @click="setSortOrder(key)"
         >
           {{ name }}
         </button>
@@ -63,13 +63,18 @@
 
   const { t } = useI18n()
   const props = defineProps<{ state: GameStateType }>()
+  const bestOrder = defineModel<'high' | 'low'>('bestOrder', { required: true })
 
   const sortOrders = computed<Record<RankingSortOrder, string>>(() => ({
     high: t('gameLog.ranking.sort.high'),
     low: t('gameLog.ranking.sort.low'),
     new: t('gameLog.ranking.sort.new'),
   }))
-  const sortOrder = ref<RankingSortOrder>('high')
+  const sortOrder = ref<RankingSortOrder>(bestOrder.value)
+  const setSortOrder = (order: RankingSortOrder) => {
+    sortOrder.value = order
+    if (order !== 'new') bestOrder.value = order
+  }
   const unique = ref(true)
   const limit = ref(20)
 

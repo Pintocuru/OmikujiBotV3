@@ -19,7 +19,10 @@
           </td>
           <td class="text-right font-mono">{{ formatNumber(row.totalDraws) }}</td>
           <td class="text-right font-mono">{{ formatNumber(row.totalPoints) }}</td>
-          <td class="text-right font-mono">{{ formatNumber(row.bestScore) }}</td>
+          <td class="text-right font-mono">
+            {{ row.bestLabel }}
+            <span v-if="row.bestShowScore" class="ml-1 text-xs opacity-50">({{ formatNumber(row.bestScore) }})</span>
+          </td>
           <td class="text-right text-xs opacity-70">{{ formatDateTime(row.lastPlayedAt) }}</td>
         </tr>
       </tbody>
@@ -36,6 +39,6 @@
   import UserCell from '@/console/common/components/UserCell.vue'
 
   const { t } = useI18n()
-  const props = defineProps<{ state: GameStateType }>()
-  const rows = computed(() => buildUserRows(props.state))
+  const props = defineProps<{ state: GameStateType; bestOrder: 'high' | 'low' }>()
+  const rows = computed(() => buildUserRows(props.state, props.bestOrder))
 </script>

@@ -23,6 +23,7 @@ export const gameLog = {
     columns: { rank: 'Rank', user: 'User', score: 'Score', createdAt: 'Recorded at' },
   },
   users: {
+    bestOrder: 'Best score by',
     empty: 'No records yet.',
     columns: {
       user: 'User',
