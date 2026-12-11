@@ -27,12 +27,12 @@
   import { useI18n } from 'vue-i18n'
   import { X } from '@lucide/vue'
   import type { GameStateListItemType } from '@/types/api'
-  import { formatDateTime } from '@/console/common/scripts/formatters'
+  import { useConsoleFormat } from '@/console/composables/useConsoleFormat'
   import RecordMenuList from '@/console/common/components/RecordMenuList.vue'
   import RowActionButton from '@/console/common/components/RowActionButton.vue'
-  import { formatStreamId } from '../scripts/summarizeState'
 
   const { t } = useI18n()
+  const { formatDateTime, formatStreamId } = useConsoleFormat()
   defineProps<{
     streams: GameStateListItemType[]
     selectedStreamId: string | null
