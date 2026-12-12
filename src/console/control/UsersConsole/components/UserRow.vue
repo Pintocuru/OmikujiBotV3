@@ -275,9 +275,7 @@
       ? t('usersConsole.table.relative.justNow')
       : t(`usersConsole.table.relative.${relative.kind}`, { value: relative.value })
   })
-  const absoluteTime = computed(() =>
-    props.user.lastCommentAt > 0 ? formatDateTime(props.user.lastCommentAt) : ''
-  )
+  const absoluteTime = computed(() => (props.user.lastCommentAt > 0 ? formatDateTime(props.user.lastCommentAt) : ''))
 
   const teamsOf = (user: UserListItemType): readonly DaisyUIColorType[] =>
     user.team !== null && !props.teams.includes(user.team) ? [...props.teams, user.team] : props.teams

@@ -85,9 +85,7 @@ export function buildRanking(
 export function buildUserRows(state: GameStateType, bestOrder: BestOrder = 'high'): UserStatsRow[] {
   const names = resolveUserNames(state.logs)
   // 基準ごとの最良ログ (1ユーザー1件) をランキングと同じ計算から取る
-  const bestRows = new Map(
-    buildRanking(state, { sortOrder: bestOrder, unique: true }).map((row) => [row.userId, row])
-  )
+  const bestRows = new Map(buildRanking(state, { sortOrder: bestOrder, unique: true }).map((row) => [row.userId, row]))
   const lastPlayed = new Map<string, number>()
   for (const log of state.logs) lastPlayed.set(log.userId, Math.max(lastPlayed.get(log.userId) ?? 0, log.createdAt))
 

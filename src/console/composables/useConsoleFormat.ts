@@ -1,7 +1,13 @@
 // src/console/composables/useConsoleFormat.ts
 // 現在の console 言語に追従する表示用フォーマット
 import { computed } from 'vue'
-import { formatDateTime, formatNumber, formatStreamId, formatTime, toIntlLocale } from '@/console/common/scripts/formatters'
+import {
+  formatDateTime,
+  formatNumber,
+  formatStreamId,
+  formatTime,
+  toIntlLocale,
+} from '@/console/common/scripts/formatters'
 import { useConsoleLocale } from '@/console/composables/useConsoleLocale'
 
 export function useConsoleFormat() {
