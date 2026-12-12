@@ -12,10 +12,8 @@
     <!-- メイン -->
     <div class="omikuji-paper relative w-70 min-h-95 flex flex-col items-center gap-y-5 pb-6">
       <!-- 上部 -->
-      <div v-if="label" class="w-full py-2 text-center bg-linear-to-r from-[#8b1a1a] via-[#c0392b] to-[#8b1a1a]">
-        <span class="font-serif text-lg font-bold tracking-[0.5em] text-[#fdf8ef]">
-          {{ label }}
-        </span>
+      <div class="w-full py-2 text-center bg-linear-to-r from-[#8b1a1a] via-[#c0392b] to-[#8b1a1a]">
+        <span class="font-serif text-lg font-bold tracking-[0.5em] text-[#fdf8ef]">おみくじ</span>
       </div>
 
       <!-- 運勢 -->
@@ -69,7 +67,6 @@
 
   const props = defineProps<{
     messages: BotMessageBubbleType[]
-    label: string
   }>()
 
   const current = computed(() => props.messages[0])

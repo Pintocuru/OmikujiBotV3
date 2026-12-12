@@ -24,16 +24,6 @@
     </select>
   </SettingItem>
 
-  <!-- タイトル -->
-  <SettingItem labelKey="uiSettings.kujibikiPanel.title.label">
-    <input
-      type="text"
-      class="input input-bordered w-full"
-      :value="kujibikiPanel.label"
-      @input="(e) => updateField('label', (e.target as HTMLInputElement).value)"
-    />
-  </SettingItem>
-
   <!-- 表示時間 -->
   <SettingItem
     labelKey="uiSettings.kujibikiPanel.displaySeconds.label"

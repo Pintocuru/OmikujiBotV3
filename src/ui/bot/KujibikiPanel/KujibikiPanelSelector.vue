@@ -8,7 +8,7 @@
     :leave-motion="settings.animation"
     class="w-full"
   >
-    <component :is="currentComponent" :messages="messages" :label="settings.label" v-bind="visualProps" />
+    <component :is="currentComponent" :messages="messages" v-bind="visualProps" />
   </MotionWrapper>
   <div v-else-if="editorPreview && loadError" class="alert alert-error" role="alert">
     {{ $t(loadError.key, { id: loadError.id }) }}

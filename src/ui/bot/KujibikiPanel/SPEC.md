@@ -39,7 +39,8 @@ UI の種別（kind）は `kujibikiPanel`。置き場所は本体 `src/ui/bot/Ku
 - エディターは `CharacterSlotsDialog` の1枠。`iconSize` は維持。
 - Product の画像系コンポーネント（faceCutout）が使うため、character 参照と `iconSize`、エディターの isVisual ブロックは本体に残す。`character` と `iconSize` を渡すのは `isVisual: true` のコンポーネントだけ。
 - 結果の表示名は、視聴者名（`user.userName`）を使う。`bubble.name` はキャラクターの表示名で、視聴者ではない。
-- 文言の固定表記（「〜の運勢」など）を component に書かない（generator に i18n がなく、言語で困るため）。
+- 言語で表記が変わる固定文言（「〜の運勢」など）を component に書かない（generator に i18n がなく、言語で困るため）。言語が違っても同じ表記（Omikuji の「おみくじ」）は書いてよい。
+- 設定にタイトル（旧 `label`）は持たない。タイトル相当の見出しは component 側で決める（Tarot などは文字を使わず装飾にする）。
 - Product セットの配布パッケージ化はまだしない（「まだ早い」）。
 
 ## 非目標
