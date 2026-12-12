@@ -21,7 +21,7 @@ const VARIANTS: PackageVariant[] = [
       // サムネイル
       { from: 'packages/HondaJanken/HondaJanken.gif', to: 'thumb.gif' },
       // キャラクター
-      { from: 'assets/images/2026-Q4/HondaJanken/', to: 'images/HondaJanken/' },
+      { from: 'packages/HondaJanken/images/honda/', to: 'images/honda/' },
     ],
   },
 ]
