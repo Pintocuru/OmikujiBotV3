@@ -48,7 +48,8 @@ describe('buildUserRows の自己ベスト', () => {
     expect(rows.find((r) => r.userId === 'bob')?.bestScore).toBe(10)
     const ranking = new Map(buildRanking(st, { sortOrder: 'low', unique: true }).map((r) => [r.userId, r.score]))
     for (const row of rows) {
-      expect(row.bestScore).toBe(ranking.get(row.userId))
+      // ログのないユーザーはランキングに載らず、bestScore は 0
+      expect(row.bestScore).toBe(ranking.get(row.userId) ?? 0)
     }
   })
 
@@ -60,7 +61,7 @@ describe('buildUserRows の自己ベスト', () => {
     expect(high?.bestScore).toBe(3)
   })
 
-  it('ログのないユーザー: bestLabel が null (画面で '-')、bestScore は 0 を出さない表示になる', () => {
+  it('ログのないユーザー: bestLabel が null（画面で「-」）、bestScore は 0 を出さない表示になる', () => {
     const rows = buildUserRows(state(logs, users), 'high')
     const carol = rows.find((r) => r.userId === 'carol')
     expect(carol?.bestLabel).toBeNull()
