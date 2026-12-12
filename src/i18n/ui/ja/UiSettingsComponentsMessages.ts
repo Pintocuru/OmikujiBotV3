@@ -17,6 +17,17 @@ export const uiSettingsComponents = {
       iconSize: {
         label: 'アイコンサイズ',
       },
+      // エディターのプレビューに出すサンプル(result=結果の見出し、body=本文)
+      preview: {
+        samples: {
+          s1: { result: '大吉', body: '運気は上昇の一途。思い切った行動が吉と出るでしょう。' },
+          s2: { result: '中吉', body: '焦らず着実に進むことで道が開けます。' },
+          s3: { result: '小吉', body: '小さな幸せを大切に。身近なところに喜びが隠れています。' },
+          s4: { result: '吉', body: '今は種まきの時期。丁寧に取り組む姿勢が後の大きな実りへと繋がります。' },
+          s5: { result: '末吉', body: '焦りは禁物。じっくりと準備を整えれば、必ず好転の兆しが訪れます。' },
+          s6: { result: '凶', body: '今は嵐の前の静けさ。無理に動かず、内側を整える時期と捉えましょう。' },
+        },
+      },
     },
     gameRanking: {
       sortOrder: {

@@ -14,7 +14,7 @@
   <!-- フキダシアニメーション -->
   <SettingItem labelKey="uiSettings.common.bubbleMotion.label">
     <select
-      v-model="kujibikiPanel.animation"
+      :value="kujibikiPanel.animation"
       @change="updateField('animation', ($event.target as HTMLSelectElement).value)"
       class="select select-bordered w-full max-w-xs"
     >
@@ -45,7 +45,7 @@
       :value="kujibikiPanel.displaySeconds"
       min="0"
       max="60"
-      @change="(e) => updateField('displaySeconds', Number((e.target as HTMLInputElement).value))"
+      @change="(e) => updateDisplaySeconds(e.target as HTMLInputElement)"
     />
   </SettingItem>
 
@@ -121,6 +121,13 @@
   })
 
   const isVisual = computed(() => getKujibikiPanelComponent(kujibikiPanel.value.component)?.isVisual === true)
+
+  // 表示時間は 0〜60 に収める(範囲外はスキーマ側で既定値に戻り、入力欄の表示とずれるため)
+  const updateDisplaySeconds = (input: HTMLInputElement) => {
+    const value = Math.min(60, Math.max(0, Math.round(Number(input.value)) || 0))
+    input.value = String(value)
+    updateField('displaySeconds', value)
+  }
 
   // Field update
   const updateField = (field: keyof KujibikiPanelType, value: unknown) => {

@@ -1,6 +1,6 @@
 <!-- src/ui/bot/KujibikiPanel/components/standard/Omikuji.vue -->
 <template>
-  <div class="flex items-center justify-center overflow-visible">
+  <div class="relative flex items-center justify-center overflow-visible">
     <!-- 家紋風 -->
     <div aria-hidden="true" class="absolute z-10 inset-0 w-xs m-auto text-[rgba(180,130,60,0.18)]">
       <svg viewBox="0 0 100 100" fill="none" class="w-full h-full">
@@ -34,7 +34,7 @@
 
       <!-- 本文 -->
       <div class="flex-1 px-4 w-full min-h-30">
-        <p class="text-xl text-justify text-black">
+        <p class="text-xl text-justify text-black wrap-break-word">
           {{ currentSlot1 }}
         </p>
       </div>
