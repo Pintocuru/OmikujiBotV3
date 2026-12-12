@@ -56,10 +56,11 @@
 
       <!-- ユーザー名 -->
       <div v-if="currentName" class="flex items-center gap-2">
+        <span class="text-xs text-[rgba(212,175,55,0.7)]" aria-hidden="true">✦</span>
         <span class="text-lg font-semibold text-[rgba(212,175,55,1)]">
           {{ currentName }}
         </span>
-        <span class="text-[rgba(212,175,55,0.7)]">の運勢</span>
+        <span class="text-xs text-[rgba(212,175,55,0.7)]" aria-hidden="true">✦</span>
       </div>
 
       <!-- メッセージ -->
@@ -99,7 +100,7 @@
   }>()
 
   const current = computed(() => props.messages[0])
-  const currentName = computed(() => current.value?.bubble?.name ?? null)
+  const currentName = computed(() => current.value?.user?.userName ?? null)
   const currentSlot0 = computed(() => current.value?.slots?.slot0 ?? null)
   const currentSlot1 = computed(() => current.value?.slots?.slot1 ?? null)
   const currentSlot2 = computed(() => current.value?.slots?.slot2 ?? null)

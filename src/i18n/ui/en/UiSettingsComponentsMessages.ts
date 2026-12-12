@@ -12,6 +12,23 @@ export const uiSettingsComponents = {
         label: 'Character {n}',
       },
       iconSize: { label: 'Icon size' },
+      // Sample results shown in the editor preview (result = heading, body = text)
+      preview: {
+        samples: {
+          s1: { result: 'Great Luck', body: 'Your fortune is on the rise. Bold moves will pay off.' },
+          s2: { result: 'Good Luck', body: 'Steady, patient progress will open the way.' },
+          s3: { result: 'Small Luck', body: 'Treasure the little joys. Happiness is hiding close by.' },
+          s4: {
+            result: 'Fair Luck',
+            body: 'Now is the time to sow seeds. Careful effort will grow into great rewards.',
+          },
+          s5: { result: 'Future Luck', body: 'Do not rush. Prepare well and signs of improvement will surely come.' },
+          s6: {
+            result: 'Bad Luck',
+            body: 'The calm before the storm. Do not force things; focus on getting yourself in order.',
+          },
+        },
+      },
     },
     gameRanking: {
       sortOrder: {

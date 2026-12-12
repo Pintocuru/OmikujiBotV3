@@ -8,13 +8,7 @@
     :leave-motion="settings.animation"
     class="w-full"
   >
-    <component
-      :is="currentComponent"
-      :messages="messages"
-      :label="settings.label"
-      :character="character"
-      :iconSize="settings.iconSize"
-    />
+    <component :is="currentComponent" :messages="messages" :label="settings.label" v-bind="visualProps" />
   </MotionWrapper>
   <div v-else-if="editorPreview && loadError" class="alert alert-error" role="alert">
     {{ $t(loadError.key, { id: loadError.id }) }}
@@ -41,12 +35,14 @@
   )
 
   const currentComponent = shallowRef<Component | null>(null)
+  const currentIsVisual = shallowRef(false)
   const loadError = shallowRef<{ key: string; id: string } | null>(null)
 
   watch(
     () => props.settings.component,
     async (id) => {
       currentComponent.value = null
+      currentIsVisual.value = false
       loadError.value = null
 
       const definition = getKujibikiPanelComponent(id)
@@ -59,7 +55,10 @@
 
       try {
         const module = await definition.loader()
-        if (props.settings.component === id) currentComponent.value = module.default
+        if (props.settings.component === id) {
+          currentComponent.value = module.default
+          currentIsVisual.value = definition.isVisual === true
+        }
       } catch (error) {
         if (props.settings.component !== id) return
         console.error(`[KujibikiPanel] Component load failed: ${id}`, error)
@@ -70,6 +69,11 @@
       }
     },
     { immediate: true }
+  )
+
+  // キャラクター・アイコンサイズは画像系(isVisual)のコンポーネントにだけ渡す(他は props に無く、DOM の属性として漏れるため)
+  const visualProps = computed(() =>
+    currentIsVisual.value ? { character: props.character, iconSize: props.settings.iconSize } : {}
   )
 
   const hasMessage = computed(() => props.messages.some((message) => !!message.bubble?.message))
