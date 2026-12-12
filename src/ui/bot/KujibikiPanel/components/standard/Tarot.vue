@@ -33,9 +33,9 @@
       </span>
 
       <!-- ヘッダー -->
-      <div v-if="label" class="flex items-center gap-2 w-full">
+      <div class="flex items-center gap-2 w-full" aria-hidden="true">
         <div class="flex-1 h-px bg-linear-to-r from-transparent to-[rgba(212,175,55,1)]" />
-        <span class="font-serif text-lg tracking-[0.3em] whitespace-nowrap text-[rgba(212,175,55,1)]">{{ label }}</span>
+        <Moon class="text-[rgba(212,175,55,1)]" :size="18" />
         <div class="flex-1 h-px bg-linear-to-l from-transparent to-[rgba(212,175,55,1)]" />
       </div>
 
@@ -96,7 +96,6 @@
 
   const props = defineProps<{
     messages: BotMessageBubbleType[]
-    label: string
   }>()
 
   const current = computed(() => props.messages[0])

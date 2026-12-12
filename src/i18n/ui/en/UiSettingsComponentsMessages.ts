@@ -2,7 +2,6 @@
 export const uiSettingsComponents = {
   uiSettings: {
     kujibikiPanel: {
-      title: { label: 'Title' },
       displaySeconds: {
         label: 'Display time (sec)',
         description: '0 keeps it always visible',

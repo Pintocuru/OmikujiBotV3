@@ -3,9 +3,6 @@
 export const uiSettingsComponents = {
   uiSettings: {
     kujibikiPanel: {
-      title: {
-        label: 'タイトル',
-      },
       displaySeconds: {
         label: '表示時間（秒）',
         description: '0なら常時表示します',
