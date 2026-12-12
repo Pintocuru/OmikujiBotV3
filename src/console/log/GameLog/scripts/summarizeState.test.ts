@@ -14,14 +14,19 @@ const log = (id: string, userId: string, score: number, at: number, item?: strin
 const state = (logs: GameLogType[], users: string[]): GameStateType =>
   ({
     eventKey: 'test',
-    userMap: Object.fromEntries(users.map((userId, i) => [userId, {
-      userId,
-      totalDraws: 1,
-      totalPoints: logs.filter((l) => l.userId === userId).reduce((s, l) => s + l.score, 0),
-      totalWins: 0,
-      bestScore: 0,
-      ...(i === 0 ? { profileImage: 'https://example.com/a.png' } : {}),
-    }])),
+    userMap: Object.fromEntries(
+      users.map((userId, i) => [
+        userId,
+        {
+          userId,
+          totalDraws: 1,
+          totalPoints: logs.filter((l) => l.userId === userId).reduce((s, l) => s + l.score, 0),
+          totalWins: 0,
+          bestScore: 0,
+          ...(i === 0 ? { profileImage: 'https://example.com/a.png' } : {}),
+        },
+      ])
+    ),
     logs,
   }) as GameStateType
 
@@ -89,4 +94,4 @@ describe('buildUserRows の自己ベスト', () => {
     const rows = buildUserRows(st)
     expect(rows.find((r) => r.userId === 'alice')?.bestScore).toBe(300)
   })
-});
+})

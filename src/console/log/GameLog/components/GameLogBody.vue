@@ -29,7 +29,9 @@
     </aside>
 
     <section class="flex min-w-0 flex-col gap-3">
-      <p v-if="fileLoading || status === 'loading'" class="py-8 text-center opacity-60">{{ t('gameLog.body.loading') }}</p>
+      <p v-if="fileLoading || status === 'loading'" class="py-8 text-center opacity-60">
+        {{ t('gameLog.body.loading') }}
+      </p>
       <p v-else-if="!selectedStreamId" class="py-8 text-center opacity-60">
         {{ t('gameLog.body.selectStream') }}
       </p>
@@ -119,8 +121,8 @@
 
   // 自己ベストの基準 (eventKey ごとに覚える。メモリ内のみ)
   const bestOrderByEvent = ref<Record<string, BestOrder>>({})
-  const bestOrder = computed<BestOrder>(() =>
-    (props.selectedEventKey ? bestOrderByEvent.value[props.selectedEventKey] : undefined) ?? 'high'
+  const bestOrder = computed<BestOrder>(
+    () => (props.selectedEventKey ? bestOrderByEvent.value[props.selectedEventKey] : undefined) ?? 'high'
   )
   const setBestOrder = (order: BestOrder) => {
     if (props.selectedEventKey) bestOrderByEvent.value[props.selectedEventKey] = order
