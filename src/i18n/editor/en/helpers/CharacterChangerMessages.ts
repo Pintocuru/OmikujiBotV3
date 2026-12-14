@@ -4,6 +4,7 @@ export const characterChangerMessages = {
     before: 'Before',
     after: 'After',
     emptyKey: 'Blank',
+    unsetKey: 'No character selected',
     noChange: 'No change',
     undefinedKey: 'Undefined: {key}',
     usageCount: '{count} places',
@@ -24,7 +25,7 @@ export const characterChangerMessages = {
     unsetAlert: {
       title: '{count} step(s) have no character selected.',
       description:
-        'They will be shown without a character. If that is not intended, pick a character in each scenario step.',
+        'They will be shown without a character. If that is not intended, assign a character to all of them under "After" below.',
     },
     title: 'Characters in use',
     changeAll: 'Change all characters',

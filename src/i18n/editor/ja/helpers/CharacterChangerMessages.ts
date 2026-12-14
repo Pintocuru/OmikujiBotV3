@@ -4,6 +4,7 @@ export const characterChangerMessages = {
     before: '変更前',
     after: '変更後',
     emptyKey: '空欄',
+    unsetKey: 'キャラ未選択',
     noChange: '変更しない',
     undefinedKey: '未定義: {key}',
     usageCount: '{count}箇所',
@@ -29,7 +30,8 @@ export const characterChangerMessages = {
     currentListTitle: '使用中のキャラクター',
     unsetAlert: {
       title: 'キャラクターが選ばれていないステップが {count} 件あります。',
-      description: 'キャラなしで表示されます。意図しない場合は、シナリオの各ステップでキャラクターを選んでください。',
+      description:
+        'キャラなしで表示されます。意図しない場合は、下の「変更後」でまとめてキャラクターを割り当てられます。',
     },
     invalidAlert: {
       title: '存在しないキャラクターが使用されています。',

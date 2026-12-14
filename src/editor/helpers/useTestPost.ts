@@ -93,6 +93,9 @@ export function useTestPost() {
           getShortLabels()
         )
       }
+      // 通知はエディターの通知として出す(title が空なら出さない)
+      const { notice } = omikujiItem
+      if (notice.title) notify[notice.kind](notice.title, { text: notice.text || undefined })
       showOmikujiResultToast(omikujiItem)
       return
     }

@@ -96,8 +96,8 @@ let nextId = 1
 
 /**
  * 通知を追加する。
- * エラーは同じ文言が続けて起きやすいので、同じ表示先ですでに出ているものは入れ替えて(表示時間を延ばして)1 件にまとめる。
- * それ以外(cooldown を含む)は、重なるほど情報になるのでまとめない
+ * 同じ文言(title と text が同じ)が続けて起きやすいので、同じ表示先ですでに出ているものは入れ替えて(表示時間を延ばして)1 件にまとめる。
+ * kind は問わない(同じ文言なら、新しい通知の kind で表示する)
  */
 export const pushNotice = (input: NoticeInput): number => {
   const scope = resolveScope(input.scope ?? 'app')
@@ -112,11 +112,9 @@ export const pushNotice = (input: NoticeInput): number => {
     action: input.action,
   }
 
-  if (notice.kind === 'error') {
-    notices.value
-      .filter((n) => n.scope === scope && n.kind === 'error' && n.title === notice.title && n.text === notice.text)
-      .forEach((n) => removeNotice(n.id))
-  }
+  notices.value
+    .filter((n) => n.scope === scope && n.title === notice.title && n.text === notice.text)
+    .forEach((n) => removeNotice(n.id))
 
   notices.value = [...notices.value, notice]
 

@@ -62,6 +62,17 @@ export const omikujiItemMessages = {
       label: 'Eval block',
       description: 'Evaluated when this control runs',
       info: "Assign and compute variables. Display with [[varName]] in messages.\nWrite expressions as-is. Do not wrap in {'{{ }}'}.",
+      notice: {
+        label: 'On-stream notice',
+        titlePlaceholder: 'Title (empty = no notice)',
+        textPlaceholder: 'Details (optional)',
+        kind: {
+          info: 'Info',
+          warning: 'Warning',
+          error: 'Error',
+          success: 'Success',
+        },
+      },
     },
     criteria: {
       label: 'Trigger conditions',
