@@ -75,7 +75,9 @@ export function useScenarioStepCharacters() {
     const character = getCharacter(characterKey)
     if (!character) return true
 
-    const hasSelectableIcon = Object.values(character.image).some((item) => item?.src.some((path) => path && path.trim()))
+    const hasSelectableIcon = Object.values(character.image).some((item) =>
+      item?.src.some((path) => path && path.trim())
+    )
     if (!hasSelectableIcon) return false
 
     return !(iconKey in character.image)

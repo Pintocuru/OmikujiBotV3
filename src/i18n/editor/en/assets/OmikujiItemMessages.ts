@@ -61,14 +61,15 @@ export const omikujiItemMessages = {
     control: {
       label: 'Eval block',
       description: 'Evaluated when this control runs',
-      info: 'Assign and compute variables. Display with [[varName]] in messages.\nWrite expressions as-is. Do not wrap in {\'{{ }}\'}.',
+      info: "Assign and compute variables. Display with [[varName]] in messages.\nWrite expressions as-is. Do not wrap in {'{{ }}'}.",
     },
     criteria: {
       label: 'Trigger conditions',
       help: {
         conditionDescription: 'Extra trigger conditions control firing based on comment content, chat count, etc.',
         allRequired: 'When multiple conditions exist, all must match',
-        nonCommentEvents: 'For non-comment events, comment, user, and expression conditions are ignored. Only time range and server connection are applied.',
+        nonCommentEvents:
+          'For non-comment events, comment, user, and expression conditions are ignored. Only time range and server connection are applied.',
         adminCommands: 'Also useful for admin-only commands',
         empty: 'No trigger conditions set',
       },
