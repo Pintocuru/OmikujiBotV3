@@ -17,7 +17,7 @@
 </template>
 
 <script setup lang="ts">
-  import { onMounted, computed, watch } from 'vue'
+  import { onMounted, onUnmounted, computed, watch } from 'vue'
   import { storeToRefs } from 'pinia'
 
   import { isDev } from '@/common/AppEnv'
@@ -54,17 +54,29 @@
     { immediate: true }
   )
 
-  onMounted(async () => {
-    let isHealth = false
+  let healthCheckTimer: ReturnType<typeof setInterval> | undefined
+  let healthCheckInProgress = false
 
+  const checkServerConnection = async (): Promise<boolean> => {
+    if (healthCheckInProgress) return isServerConnected.value
+    healthCheckInProgress = true
     try {
-      isHealth = await generatorApi.getHealth()
-    } catch (e) {
-      console.warn('Health check failed:', e)
+      const connected = await generatorApi.getHealth()
+      isServerConnected.value = connected
+      return connected
+    } finally {
+      healthCheckInProgress = false
     }
+  }
+
+  onMounted(async () => {
+    const isHealth = await checkServerConnection()
+    // サーバー停止も検知できるよう、接続状態を定期的に更新する
+    healthCheckTimer = setInterval(() => {
+      void checkServerConnection()
+    }, 5000)
 
     if (isHealth) {
-      isServerConnected.value = true
       if (isDev) return // devならデータを読まない
       try {
         const lowData = (await generatorApi.loadGeneratorConfig()) as OmikujiDataType
@@ -87,5 +99,9 @@
       return
     }
     notify.success('読み込み完了', { text: 'omikujiData.js を読み込みました。' })
+  })
+
+  onUnmounted(() => {
+    if (healthCheckTimer) clearInterval(healthCheckTimer)
   })
 </script>
