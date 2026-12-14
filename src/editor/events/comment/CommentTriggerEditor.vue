@@ -1,15 +1,7 @@
 <!-- src/editor/events/comment/CommentTriggerEditor.vue -->
 <template>
-  <!-- 条件設定の説明 -->
-  <InformationCard>
-    <p>
-      {{ t('commentTrigger.information.descriptionBody') }}
-    </p>
-    <p>{{ t('commentTrigger.information.note') }}</p>
-  </InformationCard>
-
   <!-- 適用する発動条件 -->
-  <SettingItem icon="Filter" labelKey="commentTrigger.setting.label">
+  <SettingItem icon="Filter" labelKey="commentTrigger.setting.label" infoKey="commentTrigger.setting.info">
     <IconCheckGroup
       v-model="conditions"
       i18n-prefix="commentTrigger.conditions"
@@ -61,7 +53,6 @@
   import TriggerServer from '@/editor/events/trigger/TriggerServer.vue'
 
   import SettingItem from '@/editor/parts/SettingItem.vue'
-  import InformationCard from '@/editor/parts/InformationCard.vue'
   import NoParamsCard from '@/editor/parts/NoParamsCard.vue'
   import { triggerConditionIcons } from '@/maps/engine/trigger/TriggerConditionIcons'
   import IconCheckGroup from '@/editor/parts/IconCheckGroup.vue'

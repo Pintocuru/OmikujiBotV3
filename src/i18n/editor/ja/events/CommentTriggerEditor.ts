@@ -1,12 +1,9 @@
 // src/i18n/editor/ja/events/CommentTriggerEditor.ts
 export const commentTriggerMessages = {
   commentTrigger: {
-    information: {
-      descriptionBody: 'ギフトやチャット数などを基にイベントの発動を制御',
-      note: '複数の条件がある場合、すべて満たすと発動（ANDのみ対応）',
-    },
     setting: {
       label: '適用する発動条件',
+      info: 'ギフトやチャット数などを基にイベントの発動を制御\n複数の条件がある場合、すべて満たすと発動（ANDのみ対応）',
     },
     noParams: {
       message: 'すべてのコメントで適用されます',
