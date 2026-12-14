@@ -37,10 +37,10 @@
       </button>
     </div>
     <p v-else class="text-sm opacity-60">{{ t('connections.summary.noCharacters') }}</p>
-    <p v-if="unsetCharacterCount > 0" class="mt-1 flex items-center gap-1 text-sm text-warning">
-      <TriangleAlert class="h-4 w-4" />
+    <span v-if="unsetCharacterCount > 0" class="badge badge-sm badge-warning">
+      <TriangleAlert class="h-3.5 w-3.5" />
       {{ t('connections.summary.unsetCharacters', { count: unsetCharacterCount }) }}
-    </p>
+    </span>
 
     <div v-if="allTargets.length" class="mt-2 flex flex-wrap gap-2">
       <CharacterChanger :targets="allTargets" />
