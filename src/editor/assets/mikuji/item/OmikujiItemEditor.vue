@@ -1,41 +1,43 @@
 <!-- src/editor/assets/mikuji/item/OmikujiItemEditor.vue -->
 <template>
-  <!-- 実行するシナリオ(1 対 1) -->
-  <OmikujiItemScenario :omikujiItem="omikujiItem" @update="updateItem" />
+  <div class="space-y-4">
+    <!-- 実行内容 -->
+    <SettingItem icon="Zap" v-if="shouldShowKindSelector" labelKey="omikujiItem.editor.kind.label">
+      <div class="flex flex-wrap gap-2">
+        <span
+          v-for="key in omikujiItemKinds"
+          :key="key"
+          class="badge cursor-pointer select-none"
+          :class="omikujiItem.kind === key ? 'badge-primary' : 'badge-ghost'"
+          @click="updateKind(key)"
+        >
+          {{ t(`mapText.omikujiItemKind.${key}.label`) }}
+        </span>
+      </div>
+    </SettingItem>
 
-  <!-- 実行内容 -->
-  <SettingItem icon="Zap" v-if="shouldShowKindSelector" labelKey="omikujiItem.editor.kind.label">
-    <div class="flex flex-wrap gap-2">
-      <span
-        v-for="key in omikujiItemKinds"
-        :key="key"
-        class="badge cursor-pointer select-none"
-        :class="omikujiItem.kind === key ? 'badge-primary' : 'badge-ghost'"
-        @click="updateKind(key)"
-      >
-        {{ t(`mapText.omikujiItemKind.${key}.label`) }}
-      </span>
-    </div>
-  </SettingItem>
+    <!-- 実行するシナリオ -->
+    <OmikujiItemScenario :omikujiItem="omikujiItem" @update="updateItem" />
 
-  <!-- 制御の種類 (control のみ) -->
-  <SettingItem icon="SlidersHorizontal" v-if="isControlItem(omikujiItem)" labelKey="omikujiItem.editor.command.label">
-    <div class="flex flex-wrap gap-2">
-      <span
-        v-for="command in omikujiControlCommands"
-        :key="command"
-        class="badge cursor-pointer select-none"
-        :class="omikujiItem.command === command ? 'badge-primary' : 'badge-ghost'"
-        @click="updateCommand(command)"
-      >
-        {{ t(`mapText.omikujiControlCommand.${command}.label`) }}
-      </span>
-      <span class="text-xs opacity-70">{{ headerMeta.description }}</span>
-    </div>
-  </SettingItem>
+    <!-- 制御の種類 (control のみ) -->
+    <SettingItem icon="SlidersHorizontal" v-if="isControlItem(omikujiItem)" labelKey="omikujiItem.editor.command.label">
+      <div class="flex flex-wrap gap-2">
+        <span
+          v-for="command in omikujiControlCommands"
+          :key="command"
+          class="badge cursor-pointer select-none"
+          :class="omikujiItem.command === command ? 'badge-primary' : 'badge-ghost'"
+          @click="updateCommand(command)"
+        >
+          {{ t(`mapText.omikujiControlCommand.${command}.label`) }}
+        </span>
+        <span class="text-xs opacity-70">{{ headerMeta.description }}</span>
+      </div>
+    </SettingItem>
 
-  <!-- Control の種類 -->
-  <OmikujiItemControlSettings v-if="isControlItem(omikujiItem)" :item="omikujiItem" @update="updateItem" />
+    <!-- Control の種類 -->
+    <OmikujiItemControlSettings v-if="isControlItem(omikujiItem)" :item="omikujiItem" @update="updateItem" />
+  </div>
 </template>
 
 <script setup lang="ts">

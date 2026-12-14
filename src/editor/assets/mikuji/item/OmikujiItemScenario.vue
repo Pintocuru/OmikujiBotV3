@@ -1,5 +1,5 @@
 <!-- src/editor/assets/mikuji/item/OmikujiItemScenario.vue -->
-<!-- おみくじ 1 件が実行するシナリオ(1 対 1)。steps のときだけ接続を持ち、control は持たない -->
+<!-- おみくじ 1 件が実行するシナリオ。steps のときだけ接続を持ち、control は持たない -->
 <template>
   <!-- control: シナリオを実行しない -->
   <div
@@ -26,14 +26,6 @@
             <Zap class="w-4 h-4 shrink-0" />
             <span class="truncate">{{ scenario.name || scenarioKey }}</span>
           </button>
-
-          <!-- シナリオ編集画面へ飛ぶボタン -->
-          <IconButton action="open" variant="secondary" tip-key="omikujiItem.scenario.edit" @click="goToScenario" />
-
-          <!-- 同じシナリオを実行する、ほかのおみくじの数 -->
-          <span v-if="sharedCount > 0" class="badge badge-sm badge-outline">
-            {{ t('omikujiItem.scenario.shared', { count: sharedCount }) }}
-          </span>
         </template>
 
         <!-- 未接続 / 参照切れ -->
@@ -59,35 +51,22 @@
   import { Ban, Zap } from '@lucide/vue'
   import type { OmikujiItemType } from '@/types/OmikujiData/'
   import { useGetAssetData } from '@/editor/stores/useGetAssetData'
-  import { useNavigationStore } from '@/editor/stores/useNavigationStore'
-  import { useReferenceGraph } from '@/editor/helpers/referenceGraph/useReferenceGraph'
   import ScenarioPickerDialog from './ScenarioPickerDialog.vue'
   import SettingItem from '@/editor/parts/SettingItem.vue'
-  import IconButton from '@/editor/parts/IconButton.vue'
 
   const props = defineProps<{ omikujiItem: OmikujiItemType }>()
   const emit = defineEmits<{ update: [item: OmikujiItemType] }>()
 
   const { t } = useI18n()
   const { getAsset } = useGetAssetData()
-  const navigationStore = useNavigationStore()
-  const { scenarioItemCount } = useReferenceGraph()
 
   const pickerOpen = ref(false)
 
   const scenarioKey = computed(() => (props.omikujiItem.kind === 'scenario' ? props.omikujiItem.scenarioKey : ''))
   const scenario = computed(() => (scenarioKey.value ? (getAsset('scenarios', scenarioKey.value) ?? null) : null))
-  /** 同じシナリオを実行する、ほかのおみくじの数(自分を除く) */
-  const sharedCount = computed(() => Math.max(0, scenarioItemCount(scenarioKey.value) - 1))
 
   const onSelect = (key: string) => {
     if (props.omikujiItem.kind !== 'scenario') return
     emit('update', { ...props.omikujiItem, scenarioKey: key })
-  }
-
-  /** シナリオの中身を編集しに行く */
-  const goToScenario = () => {
-    navigationStore.selectCategory('scenarios')
-    navigationStore.selectItem(scenarioKey.value)
   }
 </script>

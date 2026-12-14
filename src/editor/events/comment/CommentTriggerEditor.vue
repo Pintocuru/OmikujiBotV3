@@ -1,7 +1,13 @@
 <!-- src/editor/events/comment/CommentTriggerEditor.vue -->
 <template>
   <!-- 適用する発動条件 -->
-  <SettingItem icon="Filter" labelKey="commentTrigger.setting.label" infoKey="commentTrigger.setting.info">
+  <!-- TODO: descriptionKey を使うように修正する -->
+  <SettingItem
+    icon="Filter"
+    labelKey="commentTrigger.setting.label"
+    description="このおみくじに適用する追加条件"
+    infoKey="commentTrigger.setting.info"
+  >
     <IconCheckGroup
       v-model="conditions"
       i18n-prefix="commentTrigger.conditions"
