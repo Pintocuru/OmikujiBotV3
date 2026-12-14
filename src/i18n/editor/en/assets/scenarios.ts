@@ -49,7 +49,7 @@ export const scenarioStepMessages = {
       slots: 'Display slots',
       noPost: 'This UI has no post message',
       messageInfo:
-        'Reserved words like <<user>>, defined placeholders, and inline random are available.\nShow variables with [[varName]]. See docs for details.',
+        'Reserved words like {'<<user>>'}, defined placeholders, and inline random are available.\nShow variables with [[varName]]. See docs for details.',
     },
     stepsEditor: { empty: 'No steps', addFirst: 'Add first step' },
     sound: {
@@ -85,7 +85,7 @@ export const scenarioStepMessages = {
       paramDesc: 'String passed to the game',
       paramPlaceholder: 'Enter parameters',
       paramRawLabel: 'Advanced (manual)',
-      paramRawDesc: 'To use [[varName]] or <<userId>>, write them here',
+      paramRawDesc: 'To use [[varName]] or {'<<userId>>'}, write them here',
       outputsLabel: 'Available variables',
       outputsDesc: 'Written by the game. Use as-is in later step messages',
       optionNone: 'None',
@@ -124,7 +124,7 @@ export const scenarioStepMessages = {
     tabs: { add: '+ Add' },
     variable: {
       label: 'Eval block content',
-      info: 'Assign and compute variables (write side). Display with [[varName]] in messages.\nWrite expressions as-is. Do not wrap in {{ }}.',
+      info: 'Assign and compute variables (write side). Display with [[varName]] in messages.\nWrite expressions as-is. Do not wrap in {'{{ }}'}.',
     },
   },
 } as const
