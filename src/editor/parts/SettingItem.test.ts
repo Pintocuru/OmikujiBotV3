@@ -8,7 +8,6 @@ import triggerExpressionSource from '@/editor/events/trigger/TriggerExpression.v
 import characterColorCardSource from '@/editor/assets/characters/color/CharacterColorCard.vue?raw'
 import commentVoiceCardSource from '@/editor/assets/characters/service/CommentVoiceCard.vue?raw'
 import baseSummarySource from '@/editor/content/summary/BaseSummary.vue?raw'
-import omikujiItemHeaderSource from '@/editor/assets/mikuji/item/OmikujiItemHeader.vue?raw'
 import { appInfoEditorMessages } from '@/i18n/editor/ja/apps/AppInfoEditor'
 import { eventTriggersMessages } from '@/i18n/editor/ja/events/EventTriggers'
 import { triggerExpressionMessages } from '@/i18n/editor/ja/events/TriggerExpression'
@@ -47,7 +46,6 @@ describe('help スロット・label-extra からの移行', () => {
     characterColorCardSource,
     commentVoiceCardSource,
     baseSummarySource,
-    omikujiItemHeaderSource,
   ]
 
   it('旧スロット・旧 props の利用が残っていない', () => {
@@ -70,8 +68,6 @@ describe('help スロット・label-extra からの移行', () => {
       expect(src).toContain('show-edit')
       expect(src).toContain('@edit')
     }
-    // CooldownHelpButton はデフォルトスロット側(入力欄の横)へ移動
-    expect(omikujiItemHeaderSource).toContain('<CooldownHelpButton />')
   })
 
   it('旧 i18n キーが削除され、新キー(改行つきの info 文言)がある', () => {

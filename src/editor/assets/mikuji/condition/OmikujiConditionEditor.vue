@@ -49,7 +49,7 @@
       </SettingItem>
 
       <!-- 発動条件 -->
-      <OmikujiItemCriteria :omikujiItem="omikujiItem" @update="emit('update', $event)" />
+      <OmikujiConditionCriteria :omikujiItem="omikujiItem" @update="emit('update', $event)" />
     </template>
   </div>
 </template>
@@ -57,7 +57,7 @@
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
   import type { OmikujiItemType } from '@/types/OmikujiData/'
-  import OmikujiItemCriteria from './OmikujiItemCriteria.vue'
+  import OmikujiConditionCriteria from './OmikujiConditionCriteria.vue'
   import SubSectionHeader from '@/editor/parts/SubSectionHeader.vue'
   import SettingItem from '@/editor/parts/SettingItem.vue'
   import { useOmikujiLottery } from '../composables/useOmikujiLottery'

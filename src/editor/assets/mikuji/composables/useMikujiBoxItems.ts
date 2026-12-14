@@ -7,7 +7,7 @@ import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
 import { useGetAssetData } from '@/editor/stores/useGetAssetData'
 import { useMikujiSelectionStore } from '@/editor/stores/useMikujiSelectionStore'
 
-export function useBoxOmikujiList(mikujiKey: Ref<string | null>) {
+export function useMikujiBoxItems(mikujiKey: Ref<string | null>) {
   const { updateAsset } = useOmikujiStore()
   const { getAsset } = useGetAssetData()
 
@@ -34,14 +34,6 @@ export function useBoxOmikujiList(mikujiKey: Ref<string | null>) {
       if (mikujiKey.value) selection.selectedIdByBox[mikujiKey.value] = id
     },
   })
-
-  const selectedIndex = computed(() => {
-    if (!selectedId.value) return null
-    const i = omikujiItem.value.findIndex((v) => v.id === selectedId.value)
-    return i === -1 ? null : i
-  })
-
-  const selectedItem = computed(() => (selectedIndex.value === null ? null : omikujiItem.value[selectedIndex.value]))
 
   // BOXが切り替わったとき、選択が無効(未選択・削除済み)なら先頭へ
   watch(
@@ -71,10 +63,6 @@ export function useBoxOmikujiList(mikujiKey: Ref<string | null>) {
     if (item) updateItem(index, { ...item, lottery: { ...item.lottery, weight } })
   }
 
-  const updateSelected = (updated: OmikujiItemType) => {
-    if (selectedIndex.value !== null) updateItem(selectedIndex.value, updated)
-  }
-
   const add = () => {
     if (!mikuji.value) return
     const created = OmikujiItemSchema.parse({})
@@ -96,16 +84,12 @@ export function useBoxOmikujiList(mikujiKey: Ref<string | null>) {
   const remove = (index: number) => commit(omikujiItem.value.filter((_, i) => i !== index))
 
   return {
-    mikuji,
     omikujiItem,
     percentages,
     selectedId,
-    selectedIndex,
-    selectedItem,
     replaceAll,
     updateItem,
     setWeight,
-    updateSelected,
     add,
     duplicate,
     remove,

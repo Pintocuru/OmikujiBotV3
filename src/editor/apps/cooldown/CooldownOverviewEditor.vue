@@ -70,7 +70,7 @@
   import NoParamsCard from '@/editor/parts/NoParamsCard.vue'
   import LinkGroup from '@/editor/helpers/referenceGraph/LinkGroup.vue'
   import type { LinkItem } from '@/editor/helpers/referenceGraph/types'
-  import CooldownHelpButton from '@/editor/assets/mikuji/cooldown/CooldownHelpButton.vue'
+  import CooldownHelpButton from '@/editor/parts/CooldownHelpButton.vue'
   import { useNavigationStore } from '@/editor/stores/useNavigationStore'
   import { useMikujiSelectionStore } from '@/editor/stores/useMikujiSelectionStore'
   import { useCategoryOpen } from '@/editor/sidebar/composables/useCategoryOpen'
