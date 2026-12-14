@@ -30,5 +30,8 @@ export const TRIGGER_CHECKER_GIFT_HELP_URL = docsUrl('core/ConfigEditor/sub/Trig
 /** 評価ブロック */
 export const VARIABLE_PLACEHOLDER_HELP_URL = docsUrl('core/ConfigEditor/sub/VariablePlaceholder.md')
 
+/** 評価ブロック チートシート */
+export const VARIABLE_PLACEHOLDER_CheatSheet_URL = docsUrl('core/ConfigEditor/sub/VariablePlaceholderCheatSheet.md')
+
 /** メッセージ本文のプレースホルダー */
 export const CONTENT_PLACEHOLDER_HELP_URL = docsUrl('core/ConfigEditor/sub/ContentPlaceholder.md')

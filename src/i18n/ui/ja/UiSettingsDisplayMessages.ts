@@ -21,7 +21,7 @@ export const uiSettingsDisplay = {
       },
       autoHide: {
         label: 'コメントを自動で消す',
-        description: 'オフにすると、次のコメントが来るまで表示し続けます(配信画面の再読み込み後に反映)',
+        description: 'ONで、コメントの長さに合わせた表示の後、非表示になります',
       },
       preview: {
         replay: '再表示',
