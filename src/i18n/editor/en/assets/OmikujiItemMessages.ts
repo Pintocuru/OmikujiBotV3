@@ -68,6 +68,7 @@ export const omikujiItemMessages = {
       help: {
         conditionDescription: 'Extra trigger conditions control firing based on comment content, chat count, etc.',
         allRequired: 'When multiple conditions exist, all must match',
+        nonCommentEvents: 'For non-comment events, comment, user, and expression conditions are ignored. Only time range and server connection are applied.',
         adminCommands: 'Also useful for admin-only commands',
         empty: 'No trigger conditions set',
       },
