@@ -54,7 +54,7 @@ export const scenarioStepMessages = {
       slots: '表示内容の項目',
       noPost: 'このUIには投稿を表示するメッセージはありません',
       messageInfo:
-        '{\'<<\'}user>> などの予約語・定義済み・インラインランダムが使えます。\n変数の表示は [[変数名]]。詳細はドキュメントへ。',
+        "{'<<'}user>> などの予約語・定義済み・インラインランダムが使えます。\n変数の表示は [[変数名]]。詳細はドキュメントへ。",
     },
     stepsEditor: {
       empty: 'ステップがありません',
@@ -93,7 +93,7 @@ export const scenarioStepMessages = {
       paramDesc: 'ゲームに渡す文字列',
       paramPlaceholder: 'パラメータを入力',
       paramRawLabel: '詳細(手入力)',
-      paramRawDesc: '[[変数名]] や {\'<<\'}userId>> を使うときは、ここに直接書きます',
+      paramRawDesc: "[[変数名]] や {'<<'}userId>> を使うときは、ここに直接書きます",
       outputsLabel: '使える変数',
       outputsDesc: 'ゲームが書き込みます。後ろのステップのメッセージに、そのまま書けます',
       optionNone: '指定なし',
@@ -141,7 +141,7 @@ export const scenarioStepMessages = {
     },
     variable: {
       label: '評価ブロック内容',
-      info: '変数の代入・計算をします（書く場所）。表示はメッセージ側の [[変数名]]。\n式はそのまま記述。{\'{{ }}\'} で囲まないでください。',
+      info: "変数の代入・計算をします（書く場所）。表示はメッセージ側の [[変数名]]。\n式はそのまま記述。{'{{ }}'} で囲まないでください。",
     },
   },
 } as const

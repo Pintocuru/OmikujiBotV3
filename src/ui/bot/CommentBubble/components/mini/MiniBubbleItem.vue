@@ -1,10 +1,7 @@
 <!-- src/ui/bot/CommentBubble/components/mini/MiniBubbleItem.vue -->
 <!-- ミニ用の小さなフキダシ。名前とメッセージ、矢印(キャラの側を指す)だけを持つ -->
 <template>
-  <div
-    class="relative transparent-bg inline-block max-w-72 min-w-24 rounded-lg px-3 pt-4 pb-2"
-    :style="bubbleStyle"
-  >
+  <div class="relative transparent-bg inline-block max-w-72 min-w-24 rounded-lg px-3 pt-4 pb-2" :style="bubbleStyle">
     <!-- 名前表示(アクセント色のドットを添える) -->
     <div v-if="botName" class="mb-0.5 flex items-center gap-1.5 text-xs font-bold" :style="{ color: color.name }">
       <span class="size-2 shrink-0 rounded-full" :style="{ backgroundColor: color.accent }" />

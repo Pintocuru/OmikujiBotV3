@@ -4,7 +4,11 @@
     <div class="flex items-center gap-2">
       <label class="flex flex-1 flex-col gap-1">
         <span class="text-xs opacity-70">{{ t('triggerTimeRange.start') }}</span>
-        <select :value="modelValue.start" class="select select-bordered select-sm w-full" @change="update('start', $event)">
+        <select
+          :value="modelValue.start"
+          class="select select-bordered select-sm w-full"
+          @change="update('start', $event)"
+        >
           <option v-for="hour in hours" :key="hour" :value="hour">{{ formatHour(hour) }}</option>
         </select>
       </label>

@@ -1,19 +1,19 @@
 # Editor i18n 使用状況レポート
 
-## 検証強化レポート: 2026-12-12T22:20:21.674Z
+## 検証強化レポート: 2026-12-14T07:05:17.146Z
 
 - Product サブモジュール: 取得済み
-- 本体辞書の葉キー数: 1330
+- 本体辞書の葉キー数: 1349
 - Product 辞書の葉キー数: 329
-- 合成後のユニーク葉キー数: 1659
-- main 葉キー数(比較元): 1330
+- 合成後のユニーク葉キー数: 1678
+- main 葉キー数(比較元): 1349
 - main → 現ブランチ差: +0
-- 参照あり(静的・動的): 1659
-- 参照ゼロ候補: 0
-- Product コードから直接参照されないキー(本体コード経由の参照を含む): 88
-- 参照状況: 本体コードのみ 1395 / Product コードのみ 239 / 両方 25 / どこからも参照されない 0
+- 参照あり(静的・動的): 1677
+- 参照ゼロ候補: 1
+- Product コードから直接参照されないキー(本体コード経由の参照を含む): 90
+- 参照状況: 本体コードのみ 1415 / Product コードのみ 239 / 両方 23 / どこからも参照されない 1
 - 本体/Product キー衝突: 0（同値 0 / 値違い 0 / 型違い 0）
-- 動的参照でのみ到達: 485
+- 動的参照でのみ到達: 489
 - 解決できない動的参照: 0
 - 参照先なし: 0
 - 要手動確認(t(variable)): 0
@@ -46,6 +46,7 @@
 - src/editor/parts/IconButton.vue
 
 ### 参照ゼロ候補
+- uiSettings.editorSections.common.description [本体]
 
 ### Product コードから直接参照されないキー(本体コード経由の参照を含む)
 - mapText.gameMeta.BomberSpin.label [Product]
@@ -90,11 +91,13 @@
 - mapText.gameOutputs.GoogolClover.googolclover_score [Product]
 - mapText.uiLayout.sesupinTest.label [Product]
 - mapText.uiLayout.sesupinTest.description [Product]
+- mapText.uiLayout.greedyChocolate.label [Product]
 - mapText.uiLayout.greedyChocolate.description [Product]
 - mapText.uiLayout.lifeHourglass.label [Product]
 - mapText.uiLayout.lifeHourglass.description [Product]
 - mapText.uiLayout.liverBingo.label [Product]
 - mapText.uiLayout.liverBingo.description [Product]
+- mapText.uiLayout.cookieCounterPetit.label [Product]
 - mapText.uiLayout.cookieCounterPetit.description [Product]
 - mapText.uiKind.deadAir.label [Product]
 - mapText.uiKind.deadAir.description [Product]
@@ -374,6 +377,8 @@
 - triggerGift.kinds.paid.label [本体]
 - triggerGift.kinds.free.label [本体]
 - triggerGift.kinds.member.label [本体]
+- triggerServer.options.connected [本体]
+- triggerServer.options.offline [本体]
 - mapText.syokenCondition.syoken.label [本体]
 - mapText.syokenCondition.again.label [本体]
 - mapText.syokenCondition.firstVisit.label [本体]
@@ -566,8 +571,10 @@
 - mapText.uiLayout.userComment.label [本体]
 - mapText.uiLayout.userBoard.label [本体]
 - mapText.uiLayout.sesupinTest.label [Product]
+- mapText.uiLayout.greedyChocolate.label [Product]
 - mapText.uiLayout.lifeHourglass.label [Product]
 - mapText.uiLayout.liverBingo.label [Product]
+- mapText.uiLayout.cookieCounterPetit.label [Product]
 - mapText.uiLayout.commentBubble.description [本体]
 - mapText.uiLayout.gameRanking.description [本体]
 - mapText.uiLayout.cookieCounter.description [本体]
