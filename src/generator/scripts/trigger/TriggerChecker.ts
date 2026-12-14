@@ -1,5 +1,6 @@
 // src/generator/scripts/trigger/TriggerChecker.ts
 import { OmikenCommentType } from '@/types/OmikenComment'
+import type { CriteriaThresholdType } from '@/types/OmikujiData'
 import {
   AccessConditionType,
   CountConditionType,
@@ -29,21 +30,18 @@ export function checkAllTriggers(
     count?: CountConditionType
     comment?: string[]
     usernames?: string[]
-    timeRange?: { start: number; end: number }
     expression?: string
   },
   isServerConnected = false
 ): boolean {
-  const checkMap: Record<TriggerConditionType, () => boolean> = {
+  const checkMap: Partial<Record<TriggerConditionType, () => boolean>> = {
     syoken: () => checkSyoken(omiken, trigger.syoken),
     access: () => checkAccess(omiken, trigger.access),
     gift: () => checkGift(omiken, trigger.gift, trigger.giftKinds),
     count: () => checkCount(omiken, trigger.count),
-    service: () => true,
     server: () => isServerConnected,
     comment: () => checkComment(omiken.comment, trigger.comment),
     username: () => checkUsername(omiken.userName, trigger.usernames),
-    timeRange: () => (trigger.timeRange ? checkTimeRange(trigger.timeRange.start, trigger.timeRange.end) : true),
     // 判定式: 評価できない場合は false
     expression: () => checkExpression(omiken, trigger.expression),
   }
@@ -54,4 +52,22 @@ export function checkAllTriggers(
     const checker = checkMap[conditionType as keyof typeof checkMap]
     return checker ? checker() : false
   })
+}
+
+/**
+ * みくじ箱の criteria 専用チェッカー。
+ * timeRange は CommentCriteriaSchema のみに適用する。
+ */
+export function checkCriteriaTriggers(
+  omiken: OmikenCommentType,
+  criteria: CriteriaThresholdType,
+  isServerConnected = false
+): boolean {
+  const { conditions } = criteria
+  const commonConditions = conditions.filter((condition) => condition !== 'timeRange')
+
+  if (!checkAllTriggers(omiken, { ...criteria, conditions: commonConditions }, isServerConnected)) return false
+  if (!conditions.includes('timeRange')) return true
+
+  return checkTimeRange(criteria.timeRange.start, criteria.timeRange.end)
 }
