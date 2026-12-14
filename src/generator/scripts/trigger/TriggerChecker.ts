@@ -71,3 +71,30 @@ export function checkCriteriaTriggers(
 
   return checkTimeRange(criteria.timeRange.start, criteria.timeRange.end)
 }
+
+
+/**
+ * コメントイベント以外のおみくじ箱 criteria 判定。
+ * コメント・ユーザー情報を持たないイベントでは、時間帯とサーバー接続だけを評価する。
+ * 既知のコメント系条件は無視し、未知の条件は安全のため不成立とする。
+ */
+export function checkNonCommentCriteriaTriggers(
+  criteria: CriteriaThresholdType,
+  isServerConnected = false
+): boolean {
+  const ignoredConditions = new Set([
+    'username',
+    'access',
+    'gift',
+    'syoken',
+    'count',
+    'comment',
+    'expression',
+  ])
+
+  return criteria.conditions.every((condition) => {
+    if (condition === 'server') return isServerConnected
+    if (condition === 'timeRange') return checkTimeRange(criteria.timeRange.start, criteria.timeRange.end)
+    return ignoredConditions.has(condition)
+  })
+}
