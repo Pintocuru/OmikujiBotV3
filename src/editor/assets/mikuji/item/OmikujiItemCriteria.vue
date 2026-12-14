@@ -1,9 +1,11 @@
 <!-- src/editor/assets/mikuji/item/OmikujiItemCriteria.vue -->
 <template>
   <!-- 条件タイプ選択 -->
+  <!-- TODO: descriptionが直接記述されているので修正する -->
   <SettingItem
     icon="Filter"
     labelKey="omikujiItem.criteria.label"
+    description="このおみくじに適用する追加条件"
     infoKey="omikujiItem.criteria.info"
     :variant="activeConditions.size === 0 ? 'warning' : undefined"
   >
