@@ -51,9 +51,7 @@
         <SaveMenu />
       </template>
       <template v-else>
-        <div>
-          <!-- TODO: 'Express' : 'Plugin' ボタンをここにも付与する -->
-        </div>
+        <ApiModeBadge />
       </template>
 
       <!-- Generator -->
@@ -88,6 +86,7 @@
   import { useNavigationStore } from '@/editor/stores/useNavigationStore'
   import { useManagerStore } from '@/manager/stores/useManagerStore'
   import ManagerView from '@/manager/ManagerView.vue'
+  import ApiModeBadge from '@/manager/components/ApiModeBadge.vue'
   import { useSidebarDrawer } from '@/editor/sidebar/composables/useSidebarDrawer'
   import IssuesBadge from './IssuesBadge.vue'
   import SaveMenu from './SaveMenu.vue'
