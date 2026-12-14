@@ -1,68 +1,116 @@
 // src/ui/comment/UserComment/scripts/userComment.test.ts
 import { describe, expect, it } from 'vitest'
 import type { BotMessageBubbleType } from '@/types/generator'
-import { ANONYMOUS_NAME, anonymousId, resolveCommentName, resolveCommentTitle } from './userCommentName'
-import { buildEntries, type UserCommentSettings, type UserCommentUser } from './userCommentEntries'
+import type { OmikenCommentType } from '@/types/OmikenComment'
+import { UserCommentSchema } from '@/types/ui/comment/UserCommentSchema'
+import { ANONYMOUS_NAME, resolveCommentName, resolveCommentTags, resolveCommentTitle } from './userCommentName'
+import { buildAllCommentEntries, buildEntries, type UserCommentUser } from './userCommentEntries'
 
-const defaults: UserCommentSettings = { maxItems: 8, nameMode: 'userName' }
-const make = (id: string, origin?: { userName: string; userId: string; comment: string }) =>
+const make = (id: string, origin?: { userName: string; userId: string; profileImage: string; comment: string }) =>
   ({ id, origin, bubble: { message: `結果${id}` } }) as unknown as BotMessageBubbleType
+const comment = (n: number) =>
+  ({
+    id: `comment-${n}`,
+    userId: `id${n}`,
+    userName: `u${n}`,
+    profileImage: `icon-${n}.png`,
+    timestamp: n,
+    comment: `コメント${n}`,
+  }) as OmikenCommentType
 
-describe('anonymousId', () => {
-  it('同じ userId なら同じ ID、違えば別の ID', () => {
-    expect(anonymousId('user-a')).toBe(anonymousId('user-a'))
-    expect(anonymousId('user-a')).not.toBe(anonymousId('user-b'))
+describe('UserCommentSchema', () => {
+  it('タグキーの初期値は空で、最大2つまで保持する', () => {
+    expect(UserCommentSchema.parse({})).toEqual({ component: 'standard', tagKeys: [] })
+    expect(UserCommentSchema.parse({ tagKeys: ['job', 'role', 'extra'] }).tagKeys).toEqual(['job', 'role'])
   })
-  it('7 文字の英数字になる(空の userId でも)', () => {
-    expect(anonymousId('user-a')).toMatch(/^[0-9a-z]{7}$/)
-    expect(anonymousId('')).toMatch(/^[0-9a-z]{7}$/)
+
+  it('旧データの maxItems / nameMode は無視する', () => {
+    expect(UserCommentSchema.parse({ maxItems: 2, nameMode: 'anonymous' })).toEqual({
+      component: 'standard',
+      tagKeys: [],
+    })
   })
 })
+
 describe('resolveCommentName', () => {
-  const user = { userName: 'たろう', userId: 'u1' }
-  it('userName: ユーザー名。空なら名無しさん', () => {
-    expect(resolveCommentName(user, 'userName')).toBe('たろう')
-    expect(resolveCommentName({ ...user, userName: '' }, 'userName')).toBe(ANONYMOUS_NAME)
-  })
-  it('anonymous: 名無しさん + ID(ユーザー名は出さない)', () => {
-    const name = resolveCommentName(user, 'anonymous')
-    expect(name).toBe(`${ANONYMOUS_NAME} ID:${anonymousId('u1')}`)
-    expect(name).not.toContain('たろう')
+  it('ユーザー名を返し、空なら名無しさんにする', () => {
+    expect(resolveCommentName({ userName: 'たろう' })).toBe('たろう')
+    expect(resolveCommentName({ userName: '  ' })).toBe(ANONYMOUS_NAME)
   })
 })
+
+describe('resolveCommentTags', () => {
+  it('設定順に値を返し、空・重複・未設定は除く', () => {
+    expect(resolveCommentTags(['job', '', 'job', 'role'], { job: ' 勇者 ', role: '隊長' })).toEqual(['勇者', '隊長'])
+    expect(resolveCommentTags(['job'], undefined)).toEqual([])
+    expect(resolveCommentTags(['job'], { job: ' ' })).toEqual([])
+  })
+})
+
 describe('buildEntries', () => {
-  const origin = (n: number) => ({ userName: `u${n}`, userId: `id${n}`, comment: `コメント${n}` })
+  const origin = (n: number) => ({
+    userName: `u${n}`,
+    userId: `id${n}`,
+    profileImage: `icon-${n}.png`,
+    comment: `コメント${n}`,
+  })
+
   it('origin のないメッセージは除く', () => {
-    const entries = buildEntries([make('1', origin(1)), make('2'), make('3', origin(3))], defaults)
+    const entries = buildEntries([make('1', origin(1)), make('2'), make('3', origin(3))])
     expect(entries.map((e) => e.id)).toEqual(['1', '3'])
   })
-  it('新しいものから maxItems 件を、古い順で返す', () => {
-    const entries = buildEntries(
-      [1, 2, 3, 4].map((n) => make(String(n), origin(n))),
-      { ...defaults, maxItems: 2 }
-    )
-    expect(entries.map((e) => e.id)).toEqual(['3', '4'])
+
+  it('直近50件を古い順で返す', () => {
+    const entries = buildEntries(Array.from({ length: 55 }, (_, i) => make(String(i + 1), origin(i + 1))))
+    expect(entries).toHaveLength(50)
+    expect(entries[0]?.id).toBe('6')
+    expect(entries.at(-1)?.id).toBe('55')
   })
-  it('コメントと結果を取り出す', () => {
-    const [entry] = buildEntries([make('1', origin(1))], defaults)
-    expect(entry).toMatchObject({ name: 'u1', comment: 'コメント1', reply: '結果1' })
+
+  it('コメント・結果・アイコン・二つ名・タグを取り出す', () => {
+    const users: Record<string, UserCommentUser> = {
+      id1: { title: '隊長', tags: { job: '勇者', role: '隊長' } },
+    }
+    const [entry] = buildEntries([make('1', origin(1))], ['job', 'role'], (id) => users[id] ?? null)
+    expect(entry).toMatchObject({
+      name: 'u1',
+      profileImage: 'icon-1.png',
+      title: '隊長',
+      tags: ['勇者', '隊長'],
+      comment: 'コメント1',
+      reply: '結果1',
+    })
   })
 })
+
+describe('buildAllCommentEntries', () => {
+  it('直近50件を新しい順で返し、二つ名は出さない', () => {
+    const users: Record<string, UserCommentUser> = {
+      id55: { title: '隊長', tags: { job: '勇者', role: '隊長' } },
+    }
+    const entries = buildAllCommentEntries(
+      Array.from({ length: 55 }, (_, i) => comment(i + 1)),
+      ['job', 'role'],
+      (id) => users[id] ?? null
+    )
+
+    expect(entries).toHaveLength(50)
+    expect(entries[0]).toMatchObject({
+      id: 'comment-55',
+      name: 'u55',
+      profileImage: 'icon-55.png',
+      title: '',
+      tags: ['勇者', '隊長'],
+      comment: 'コメント55',
+      reply: '',
+    })
+    expect(entries.at(-1)?.id).toBe('comment-6')
+  })
+})
+
 describe('resolveCommentTitle', () => {
   it('二つ名を返す。未設定は空', () => {
     expect(resolveCommentTitle(' 隊長 ')).toBe('隊長')
     expect(resolveCommentTitle(undefined)).toBe('')
-  })
-})
-describe('buildEntries: 二つ名', () => {
-  const origin = (n: number) => ({ userName: `u${n}`, userId: `id${n}`, comment: `コメント${n}` })
-  const users: Record<string, UserCommentUser> = { id1: { title: '隊長' }, id2: { title: '' } }
-  it('二つ名を取り出す。未登録のユーザー・二つ名なしは空', () => {
-    const entries = buildEntries(
-      [make('1', origin(1)), make('2', origin(2)), make('3', origin(3))],
-      defaults,
-      (id) => users[id] ?? null
-    )
-    expect(entries.map((e) => e.title)).toEqual(['隊長', '', ''])
   })
 })

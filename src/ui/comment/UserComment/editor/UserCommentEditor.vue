@@ -14,35 +14,22 @@
     @update:modelValue="(val) => update('component', val)"
   />
   <SettingItem
-    labelKey="uiSettings.userComment.nameMode.label"
-    descriptionKey="uiSettings.userComment.nameMode.description"
+    labelKey="uiSettings.userComment.tagKeys.label"
+    descriptionKey="uiSettings.userComment.tagKeys.description"
+    :showReset="true"
+    @reset="resetField('tagKeys')"
   >
     <div class="flex flex-wrap gap-2">
-      <div
-        v-for="mode in userCommentNameModes"
-        :key="mode"
-        class="badge badge-lg cursor-pointer whitespace-nowrap"
-        :class="userComment.nameMode === mode ? 'badge-primary' : 'badge-outline'"
-        @click="update('nameMode', mode)"
-      >
-        {{ t(`uiSettings.userComment.nameMode.options.${mode}`) }}
-      </div>
+      <input
+        v-for="index in USER_COMMENT_TAG_KEY_LIMIT"
+        :key="index"
+        type="text"
+        class="input input-bordered w-36"
+        :placeholder="t(`uiSettings.userComment.tagKeys.placeholder${index}`)"
+        :value="userComment.tagKeys[index - 1] ?? ''"
+        @input="(e) => updateTagKey(index - 1, (e.target as HTMLInputElement).value)"
+      />
     </div>
-  </SettingItem>
-  <SettingItem
-    labelKey="uiSettings.userComment.maxItems.label"
-    descriptionKey="uiSettings.userComment.maxItems.description"
-    :showReset="true"
-    @reset="resetField('maxItems')"
-  >
-    <input
-      type="number"
-      min="1"
-      :max="USER_COMMENT_MAX_ITEMS"
-      class="input input-bordered w-24"
-      :value="userComment.maxItems"
-      @input="(e) => update('maxItems', Number((e.target as HTMLInputElement).value))"
-    />
   </SettingItem>
 </template>
 
@@ -52,9 +39,8 @@
   import { storeToRefs } from 'pinia'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
   import {
-    USER_COMMENT_MAX_ITEMS,
+    USER_COMMENT_TAG_KEY_LIMIT,
     UserCommentSchema,
-    userCommentNameModes,
     type UserCommentType,
   } from '@/types/ui/comment/UserCommentSchema'
   import HudPreview from '@/editor/parts/HudPreview.vue'
@@ -83,28 +69,54 @@
   const update = <K extends keyof UserCommentType>(field: K, value: UserCommentType[K]) =>
     updateItemSettings('userComment', { [field]: value })
   const resetField = (field: keyof UserCommentType) => update(field, UserCommentSchema.parse({})[field])
+  const updateTagKey = (index: number, value: string) => {
+    const tagKeys = Array.from({ length: USER_COMMENT_TAG_KEY_LIMIT }, (_, i) => userComment.value.tagKeys[i] ?? '')
+    tagKeys[index] = value
+    update('tagKeys', tagKeys)
+  }
 
   const samples = [
-    { userName: 'たろう', userId: 'sample-1', title: '隊長', comment: 'おみくじ', reply: 'たろうさんの運勢は【大吉】' },
-    { userName: 'はなこ', userId: 'sample-2', title: '', comment: 'おみくじ', reply: 'はなこさんの運勢は【中吉】' },
+    {
+      userName: 'たろう',
+      title: '隊長',
+      tagValues: ['勇者', '隊長'],
+      comment: 'おみくじ',
+      reply: 'たろうさんの運勢は【大吉】',
+    },
+    {
+      userName: 'はなこ',
+      title: '',
+      tagValues: ['魔法使い'],
+      comment: 'おみくじ',
+      reply: 'はなこさんの運勢は【中吉】',
+    },
     {
       userName: 'ゆうた',
-      userId: 'sample-3',
       title: '新人',
+      tagValues: [],
       comment: '運勢おねがいします',
       reply: 'ゆうたさんの運勢は【吉】',
     },
-    { userName: 'たろう', userId: 'sample-1', title: '隊長', comment: 'もう一回', reply: 'たろうさんの運勢は【凶】' },
+    {
+      userName: 'たろう',
+      title: '隊長',
+      tagValues: ['勇者', '隊長'],
+      comment: 'もう一回',
+      reply: 'たろうさんの運勢は【凶】',
+    },
   ]
-  const previewEntries = computed(() =>
-    samples
-      .map((s, i) => ({
-        id: `preview-${i}`,
-        name: resolveCommentName(s, userComment.value.nameMode),
-        title: resolveCommentTitle(s.title),
-        comment: s.comment,
-        reply: s.reply,
-      }))
-      .slice(-userComment.value.maxItems)
-  )
+  const previewEntries = computed(() => {
+    const isAllComments = currentDefinition.value?.source === 'allComments'
+    const tagCount = userComment.value.tagKeys.filter((key) => key.trim()).length
+    const entries = samples.map((s, i) => ({
+      id: `preview-${i}`,
+      name: resolveCommentName(s),
+      profileImage: '',
+      title: isAllComments ? '' : resolveCommentTitle(s.title),
+      tags: s.tagValues.slice(0, tagCount),
+      comment: s.comment,
+      reply: isAllComments ? '' : s.reply,
+    }))
+    return isAllComments ? entries.reverse() : entries
+  })
 </script>

@@ -3,14 +3,11 @@
 export const uiSettingsUserComment = {
   uiSettings: {
     userComment: {
-      nameMode: {
-        label: '名前の表示',
-        description: 'ユーザー名をそのまま出すか、名無しさん+ID(同じユーザーは同じ ID)にするか',
-        options: { userName: 'ユーザー名', anonymous: '名無しさん+ID' },
-      },
-      maxItems: {
-        label: '表示件数',
-        description: '新しいコメントから、この件数まで表示(最大30)',
+      tagKeys: {
+        label: '表示するタグキー',
+        description: '名前の横に表示するタグを、最大2つまで指定します。空欄の場合は表示しません',
+        placeholder1: 'タグキー1(例: job)',
+        placeholder2: 'タグキー2',
       },
     },
   },
