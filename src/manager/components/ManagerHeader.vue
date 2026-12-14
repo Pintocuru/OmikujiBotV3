@@ -13,7 +13,7 @@
         ]"
         :title="isDev ? t('manager.messages.apiModeTip') : undefined"
       >
-        {{ managerStore.isExpressMode ? 'DEV' : 'Plugin' }}
+        {{ managerStore.isExpressMode ? 'Express' : 'Plugin' }}
       </button>
       <h2 class="text-lg font-bold text-primary-content">{{ t('manager.title') }}</h2>
     </div>
