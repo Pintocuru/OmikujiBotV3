@@ -6,6 +6,7 @@ import {
   CountConditionType,
   GiftConditionType,
   GiftKindType,
+  ServerConditionType,
   SyokenConditionType,
   TriggerConditionType,
 } from '@/types/engine/trigger'
@@ -31,6 +32,7 @@ export function checkAllTriggers(
     comment?: string[]
     usernames?: string[]
     expression?: string
+    server?: ServerConditionType
   },
   isServerConnected = false
 ): boolean {
@@ -39,7 +41,7 @@ export function checkAllTriggers(
     access: () => checkAccess(omiken, trigger.access),
     gift: () => checkGift(omiken, trigger.gift, trigger.giftKinds),
     count: () => checkCount(omiken, trigger.count),
-    server: () => isServerConnected,
+    server: () => (trigger.server === 'offline' ? !isServerConnected : isServerConnected),
     comment: () => checkComment(omiken.comment, trigger.comment),
     username: () => checkUsername(omiken.userName, trigger.usernames),
     // 判定式: 評価できない場合は false
@@ -93,7 +95,7 @@ export function checkNonCommentCriteriaTriggers(
   ])
 
   return criteria.conditions.every((condition) => {
-    if (condition === 'server') return isServerConnected
+    if (condition === 'server') return criteria.server === 'offline' ? !isServerConnected : isServerConnected
     if (condition === 'timeRange') return checkTimeRange(criteria.timeRange.start, criteria.timeRange.end)
     return ignoredConditions.has(condition)
   })

@@ -75,6 +75,13 @@
     @update:modelValue="updateCriteriaKey('expression', $event)"
   />
 
+  <!-- サーバー接続条件 -->
+  <TriggerServer
+    v-if="activeConditions.has('server')"
+    :modelValue="criteria.server"
+    @update:modelValue="updateCriteriaKey('server', $event)"
+  />
+
   <!-- 時間帯条件 -->
   <TriggerTimeRange
     v-if="activeConditions.has('timeRange')"
@@ -105,6 +112,7 @@
   import TriggerUsername from '@/editor/events/trigger/TriggerUsername.vue'
   import TriggerExpression from '@/editor/events/trigger/TriggerExpression.vue'
   import TriggerTimeRange from '@/editor/events/trigger/TriggerTimeRange.vue'
+  import TriggerServer from '@/editor/events/trigger/TriggerServer.vue'
 
   import SettingItem from '@/editor/parts/SettingItem.vue'
   import InformationCard from '@/editor/parts/InformationCard.vue'
