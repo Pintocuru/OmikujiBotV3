@@ -20,6 +20,7 @@ export const commentTriggerConditions = [
   'gift',
   'username',
   'expression',
+  'server',
 ] as const satisfies readonly TriggerConditionType[]
 export type CommentTriggerCondition = (typeof commentTriggerConditions)[number]
 /** 保存データの conditions(string[])から、この版で扱える条件かどうかを判定する */
