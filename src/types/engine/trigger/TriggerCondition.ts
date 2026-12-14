@@ -10,7 +10,6 @@ export const triggerConditions = [
   'access',
   'gift',
   'count',
-  'service',
   'server',
   'username',
   'timeRange',
