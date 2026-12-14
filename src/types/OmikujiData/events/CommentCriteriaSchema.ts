@@ -16,6 +16,7 @@ export const criteriaThresholdConditions = [
   'count',
   'comment', // 追加のコメント内容
   'expression', // 判定式 (例: <<lc>> > 20)
+  'server',
 ] as const satisfies readonly TriggerConditionType[]
 export type CriteriaThresholdCondition = (typeof criteriaThresholdConditions)[number]
 /** 保存データの conditions(string[])から、この版で扱える条件かどうかを判定する */
