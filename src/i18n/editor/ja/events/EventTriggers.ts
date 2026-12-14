@@ -8,7 +8,7 @@ export const eventTriggersMessages = {
   },
   triggerSyoken: {
     label: '初見判定ちゃん',
-    description: '初見ユーザー、または配信中の初回コメントを判定',
+    description: '配信中の初回コメントを判定',
     info: '初見（累計1回目）・7日以上経過・配信枠での初回の3種。\n複数選択可。違いの詳細はドキュメントを参照。',
   },
   triggerUserId: {
