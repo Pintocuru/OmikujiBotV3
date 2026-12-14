@@ -4,6 +4,7 @@ import { OmikenCommentType } from '@/types/OmikenComment'
 import { BotMessageSchema, BotMessageType } from '@/types/generator'
 
 import { useAppStore } from '@/generator/stores/useAppStore'
+import { useManagerStore } from '@/manager/stores/useManagerStore'
 import { drawOmikuji } from '@/engine/DrawOmikuji/DrawOmikuji'
 import { checkAllTriggers } from '@/generator/scripts/trigger/TriggerChecker'
 import { OmikujiControlProcessor } from '@/generator/scripts/EventProcess/OmikujiControlProcessor'
@@ -20,6 +21,7 @@ const NOT_HANDLED: RuleResult = { messages: [], handled: false }
 
 export class EventCommentProcessor {
   private readonly store = useAppStore()
+  private readonly managerStore = useManagerStore()
   private readonly control = new OmikujiControlProcessor()
 
   /**
@@ -67,7 +69,7 @@ export class EventCommentProcessor {
     const { data } = this.store
 
     // コメントイベントの条件チェック
-    if (!checkAllTriggers(omiken, event.trigger)) return NOT_HANDLED
+    if (!checkAllTriggers(omiken, event.trigger, this.managerStore.isServerConnected)) return NOT_HANDLED
 
     // criteria フィルタ適用後に抽選
     const mikujiBox = data.assets.mikuji[event.mikujiKey]
@@ -100,7 +102,7 @@ export class EventCommentProcessor {
   private lotteryWithCriteria(mikujiItems: MikujiItemsType, omiken: OmikenCommentType): MikujiItemsType[number] | null {
     const filtered = mikujiItems.filter((item) => {
       const criteria = item.lottery.criteria
-      return !criteria || checkAllTriggers(omiken, criteria)
+      return !criteria || checkAllTriggers(omiken, criteria, this.managerStore.isServerConnected)
     })
     if (!filtered.length) return null
     return drawOmikuji(filtered)
