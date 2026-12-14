@@ -16,6 +16,7 @@ import { checkExpression } from './checkers/ExpressionChecker'
 
 /**
  * 複合条件チェッカー
+ * isServerConnected は呼び出し元が保持する最新の接続状態を渡す
  */
 export function checkAllTriggers(
   omiken: OmikenCommentType,
@@ -30,7 +31,8 @@ export function checkAllTriggers(
     usernames?: string[]
     timeRange?: { start: number; end: number }
     expression?: string
-  }
+  },
+  isServerConnected = false
 ): boolean {
   const checkMap: Record<TriggerConditionType, () => boolean> = {
     syoken: () => checkSyoken(omiken, trigger.syoken),
@@ -38,6 +40,7 @@ export function checkAllTriggers(
     gift: () => checkGift(omiken, trigger.gift, trigger.giftKinds),
     count: () => checkCount(omiken, trigger.count),
     service: () => true,
+    server: () => isServerConnected,
     comment: () => checkComment(omiken.comment, trigger.comment),
     username: () => checkUsername(omiken.userName, trigger.usernames),
     timeRange: () => (trigger.timeRange ? checkTimeRange(trigger.timeRange.start, trigger.timeRange.end) : true),
