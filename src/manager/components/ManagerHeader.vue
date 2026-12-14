@@ -2,19 +2,7 @@
 <template>
   <div class="flex items-center justify-between">
     <div class="flex items-center gap-2">
-      <!-- APIモード切り替えバッジ -->
-      <button
-        @click="toggleApiMode"
-        :disabled="!isDev"
-        class="badge transition-colors"
-        :class="[
-          managerStore.isExpressMode ? 'badge-warning' : 'badge-info',
-          isDev && 'cursor-pointer hover:opacity-80',
-        ]"
-        :title="isDev ? t('manager.messages.apiModeTip') : undefined"
-      >
-        {{ managerStore.isExpressMode ? 'Express' : 'Plugin' }}
-      </button>
+      <ApiModeBadge @changed="managerStore.fetchFileList()" />
       <h2 class="text-lg font-bold text-primary-content">{{ t('manager.title') }}</h2>
     </div>
 
@@ -54,9 +42,8 @@
 
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
-  import { isDev } from '@/common/AppEnv'
+  import ApiModeBadge from './ApiModeBadge.vue'
   import { useManagerStore } from '@/manager/stores/useManagerStore'
-  import { notify } from '@/common/Notice/notify'
   import { ChevronsDown, ChevronsUp } from '@lucide/vue'
 
   // 並び替え・フォルダ開閉はプリセット一覧用なので、パッケージ一覧では隠す
@@ -70,16 +57,5 @@
   }
   const collapseAllFolders = () => {
     managerStore.openFolders = new Set()
-  }
-
-  const toggleApiMode = async () => {
-    const ok = await managerStore.toggleExpressMode()
-    if (ok) {
-      await managerStore.fetchFileList()
-    } else if (isDev) {
-      notify.error(t('manager.messages.pluginServerStoppedTitle'), {
-        text: t('manager.messages.pluginServerStoppedText'),
-      })
-    }
   }
 </script>
