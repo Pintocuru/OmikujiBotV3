@@ -18,6 +18,10 @@ export const uiSettingsDisplay = {
         description: 'Character image width',
         current: 'Current: {size}px',
       },
+      autoHide: {
+        label: 'Hide comments automatically',
+        description: 'When off, a comment stays until the next one arrives (applied after the stream view reloads)',
+      },
       preview: {
         replay: 'Replay',
         userName: 'Test user',

@@ -28,7 +28,11 @@
   const setting = computed(() => CommentBubbleSchema.parse(appStore.data.ui.settings.commentBubble ?? {}))
 
   // 全コメントを対象にする（characterKey での絞り込みなし）
-  const { messages } = useFilteredBotMessages('commentBubble')
+  // autoHide=false のときは表示秒数を無期限(0)にする。ON なら各メッセージの値(未指定なら文字数から自動)
+  // 設定は読み込み時に一度だけ反映される(変更は generator の再読み込み後)
+  const { messages } = useFilteredBotMessages('commentBubble', {
+    displaySeconds: setting.value.autoHide ? undefined : 0,
+  })
   const { displayedComments, removeComment, start, stop } = useBotDisplay(messages)
 
   // 表示中コメントのうち、画像を持つキャラの最新のもの（displayedComments は新しい順）

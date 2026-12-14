@@ -16,6 +16,7 @@ export type ShownCharacter = {
 // CommentBubble のコンポーネントセット
 export const bubbleComponentSets = {
   bubble: ['standard', 'left', 'right'],
+  mini: ['miniLeft', 'miniRight'],
 } as const
 
 export type BubbleComponentSets = typeof bubbleComponentSets
@@ -32,6 +33,7 @@ export const CommentBubbleSchema = z.object({
   persistentCharacter: z.string().catch(''), // 常時表示キャラ(空ならコメントが来るまで非表示)
   characterSize: z.number().default(128).catch(128), // キャラクターの横幅
   bubbleMotion: z.enum(enterMotions).default('slideUp').catch('slideUp'), // フキダシのアニメーション
+  autoHide: z.boolean().default(true).catch(true), // 自動非表示(false なら次のコメントで置き換わるまで表示し続ける)
 })
 export type CommentBubbleType = z.infer<typeof CommentBubbleSchema>
 

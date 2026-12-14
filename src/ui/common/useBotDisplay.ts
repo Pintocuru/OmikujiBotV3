@@ -19,6 +19,7 @@ const DISPLAY_CONFIG = {
   EXTRA_TIME_PER_CHAR: 100,
   LEAVE_ANIMATION_DELAY: 200,
   MAX_MESSAGE_LENGTH: 100,
+  MAX_DISPLAYED: 50, // 保持するコメントの上限(超えた古い分は破棄する)
 } as const
 
 export const useBotDisplay = (botMessages: Ref<BotMessageBubbleType[]>) => {
@@ -95,6 +96,11 @@ export const useBotDisplay = (botMessages: Ref<BotMessageBubbleType[]>) => {
 
         displayedComments.value.unshift(displayMessage)
         processedMessages.set(nextComment.id, buildMessageKey(nextComment))
+      })
+
+      // 上限を超えた古いコメントは、タイマーを止めて破棄する(新しい順なので末尾が古い)
+      displayedComments.value.splice(DISPLAY_CONFIG.MAX_DISPLAYED).forEach((comment) => {
+        if (comment.display.hideTimeout) clearTimeout(comment.display.hideTimeout)
       })
     }
 
