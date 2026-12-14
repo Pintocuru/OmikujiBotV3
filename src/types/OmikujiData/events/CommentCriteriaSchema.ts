@@ -32,7 +32,7 @@ export const isCriteriaThresholdCondition = (value: string): value is CriteriaTh
   (criteriaThresholdConditions as readonly string[]).includes(value)
 
 export const CriteriaThresholdSchema = z.object({
-  // 未知の条件も文字列のまま残す(判定側 checkAllTriggers が「満たさない」扱いにする)。
+  // 未知の条件も文字列のまま残す(判定側 checkCriteriaTriggers が「満たさない」扱いにする)。
   // enum にすると、1つ未知の値があるだけで配列ごと [] になり、全員に発火してしまう
   conditions: z.array(z.string()).catch([]),
   ...commentConditionFields('assets.mikuji.items.criteria'),
