@@ -1,19 +1,10 @@
 <!-- src/editor/assets/mikuji/item/OmikujiItemCriteria.vue -->
 <template>
-  <!-- 追加発動条件の説明 -->
-  <InformationCard>
-    <p>
-      {{ t('omikujiItem.criteria.help.conditionDescription') }}
-    </p>
-    <p>{{ t('omikujiItem.criteria.help.allRequired') }}</p>
-    <p>{{ t('omikujiItem.criteria.help.nonCommentEvents') }}</p>
-    <p>{{ t('omikujiItem.criteria.help.adminCommands') }}</p>
-  </InformationCard>
-
   <!-- 条件タイプ選択 -->
   <SettingItem
     icon="Filter"
     labelKey="omikujiItem.criteria.label"
+    infoKey="omikujiItem.criteria.info"
     :variant="activeConditions.size === 0 ? 'warning' : undefined"
   >
     <IconCheckGroup
@@ -115,7 +106,6 @@
   import TriggerServer from '@/editor/events/trigger/TriggerServer.vue'
 
   import SettingItem from '@/editor/parts/SettingItem.vue'
-  import InformationCard from '@/editor/parts/InformationCard.vue'
   import NoParamsCard from '@/editor/parts/NoParamsCard.vue'
   import IconCheckGroup from '@/editor/parts/IconCheckGroup.vue'
   import { triggerConditionIcons } from '@/maps/engine/trigger/TriggerConditionIcons'
