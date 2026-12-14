@@ -5,7 +5,6 @@
     icon="Filter"
     labelKey="omikujiItem.priority.criteria.label"
     descriptionKey="omikujiItem.priority.criteria.description"
-    :variant="hasCriteria ? 'secondary' : undefined"
   >
     <label class="label cursor-pointer gap-2">
       <input
