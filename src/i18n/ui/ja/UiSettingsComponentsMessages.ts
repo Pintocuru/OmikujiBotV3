@@ -128,6 +128,7 @@ export const uiSettingsComponents = {
       },
       common: {
         label: 'フォント設定',
+        description: 'UI 全体で使うフォントを設定',
       },
     },
   },
