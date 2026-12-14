@@ -6,7 +6,7 @@ import { BotMessageSchema, BotMessageType } from '@/types/generator'
 import { useAppStore } from '@/generator/stores/useAppStore'
 import { useManagerStore } from '@/manager/stores/useManagerStore'
 import { drawOmikuji } from '@/engine/DrawOmikuji/DrawOmikuji'
-import { checkAllTriggers } from '@/generator/scripts/trigger/TriggerChecker'
+import { checkAllTriggers, checkCriteriaTriggers } from '@/generator/scripts/trigger/TriggerChecker'
 import { OmikujiControlProcessor } from '@/generator/scripts/EventProcess/OmikujiControlProcessor'
 import { OmikujiProcessor } from '@/generator/scripts/EventProcess/OmikujiProcessor'
 import { describeError, showErrorNotice } from '@/generator/scripts/Notice/showNotice'
@@ -102,7 +102,7 @@ export class EventCommentProcessor {
   private lotteryWithCriteria(mikujiItems: MikujiItemsType, omiken: OmikenCommentType): MikujiItemsType[number] | null {
     const filtered = mikujiItems.filter((item) => {
       const criteria = item.lottery.criteria
-      return !criteria || checkAllTriggers(omiken, criteria, this.managerStore.isServerConnected)
+      return !criteria || checkCriteriaTriggers(omiken, criteria, this.managerStore.isServerConnected)
     })
     if (!filtered.length) return null
     return drawOmikuji(filtered)
