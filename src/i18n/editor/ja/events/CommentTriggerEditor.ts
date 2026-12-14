@@ -51,11 +51,11 @@ export const commentTriggerMessages = {
     },
   },
   triggerServer: {
-    label: 'サーバー接続条件',
-    description: 'どちらで発動するか選ぶ',
+    label: 'プラグイン稼働',
+    description: 'おみくじBOTプラグインV3が稼働しているかどうか',
     options: {
-      connected: '接続中のみ',
-      offline: '未接続のみ',
+      connected: '稼働中のみ',
+      offline: '未稼働のみ',
     },
   },
   triggerTimeRange: {
