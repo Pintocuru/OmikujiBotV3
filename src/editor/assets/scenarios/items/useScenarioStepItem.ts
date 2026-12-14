@@ -4,6 +4,7 @@ import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
 import type { ScenarioStepKind, ScenarioStepType, ScenarioStepWithIdType, UiKind } from '@/types/OmikujiData'
 import { getLayoutUis } from '@/ui/uiLayoutMap'
 import { postUiKinds } from '@/types/generator'
+import { useCharacterLookup } from '@/editor/helpers/CharacterChanger/composables/useCharacterLookup'
 import { createDefaultStep } from './createDefaultStep'
 import { stepSchemaMap } from './ScenarioStepKindMap'
 import { isUiKindChoice, stepToChoice, type StepChoice } from './stepChoice'
@@ -13,6 +14,7 @@ type Emit = (event: 'update:step', value: ScenarioStepWithIdType) => void
 
 export const useScenarioStepItem = (props: Props, emit: Emit) => {
   const omikujiStore = useOmikujiStore()
+  const { characterArray } = useCharacterLookup()
   const basicDelaySeconds = computed(() => omikujiStore.data.settings.generator.basicDelaySeconds ?? 1)
 
   // 動的コンポーネントへ渡す props (currentKey は scenarioCall だけが受け取る)
@@ -26,6 +28,9 @@ export const useScenarioStepItem = (props: Props, emit: Emit) => {
     get: () => props.step.delaySeconds,
     set: (value) => emit('update:step', { ...props.step, delaySeconds: value }),
   })
+
+  // 新規ステップの初期キャラ(先頭のキャラクター)
+  const defaultCharacterKey = computed(() => characterArray.value[0]?.key ?? '')
 
   // kind 別の生データキャッシュ (切り替えても入力内容を失わない)
   const rawStepCache = ref<Partial<Record<ScenarioStepKind, ScenarioStepType>>>({})
@@ -42,7 +47,7 @@ export const useScenarioStepItem = (props: Props, emit: Emit) => {
     const restored =
       current.kind === newKind
         ? current
-        : (rawStepCache.value[newKind] ?? createDefaultStep(newKind, current.delaySeconds))
+        : (rawStepCache.value[newKind] ?? createDefaultStep(newKind, current.delaySeconds, defaultCharacterKey.value))
     if (current.kind !== newKind) rawStepCache.value[current.kind] = { ...current }
 
     // schema は id を落とすので、id は現在のステップのものを引き継ぐ(別ステップになってしまわないように)

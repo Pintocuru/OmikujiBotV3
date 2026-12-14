@@ -37,6 +37,10 @@
       </button>
     </div>
     <p v-else class="text-sm opacity-60">{{ t('connections.summary.noCharacters') }}</p>
+    <p v-if="unsetCharacterCount > 0" class="mt-1 flex items-center gap-1 text-sm text-warning">
+      <TriangleAlert class="h-4 w-4" />
+      {{ t('connections.summary.unsetCharacters', { count: unsetCharacterCount }) }}
+    </p>
 
     <div v-if="allTargets.length" class="mt-2 flex flex-wrap gap-2">
       <CharacterChanger :targets="allTargets" />
@@ -48,7 +52,7 @@
 <script setup lang="ts">
   import { computed } from 'vue'
   import { useI18n } from 'vue-i18n'
-  import { CircleHelp, ImageOff } from '@lucide/vue'
+  import { CircleHelp, ImageOff, TriangleAlert } from '@lucide/vue'
   import { useCharacterStats } from '@/editor/helpers/CharacterChanger/composables/useCharacterStats'
   import { useCharacterLookup } from '@/editor/helpers/CharacterChanger/composables/useCharacterLookup'
   import CharacterChanger from '@/editor/helpers/CharacterChanger/CharacterChanger.vue'
@@ -62,7 +66,7 @@
   const navigationStore = useNavigationStore()
   const { getCharacter, getCharacterName, iconSrc } = useCharacterLookup()
   const { allTargets } = useCharacterTargets()
-  const { uniqueCharacterKeys } = useCharacterStats(allTargets)
+  const { uniqueCharacterKeys, unsetCharacterCount } = useCharacterStats(allTargets)
 
   const characters = computed(() =>
     uniqueCharacterKeys.value.map((key) => {

@@ -37,6 +37,7 @@ export const connectionMessages = {
     summary: {
       characters: 'Characters in use',
       noCharacters: 'No characters in use…',
+      unsetCharacters: 'Steps with no character selected: {count}',
       undefinedCharacter: 'Undefined: {key}',
       noImage: 'No image',
     },

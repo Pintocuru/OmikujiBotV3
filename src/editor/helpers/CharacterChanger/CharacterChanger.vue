@@ -3,10 +3,27 @@
   <!-- トリガーボタン -->
   <div
     class="tooltip"
-    :data-tip="t(hasInvalidCharacters ? 'characterChanger.tooltip.invalid' : 'characterChanger.tooltip.normal')"
+    :data-tip="
+      t(
+        hasInvalidCharacters
+          ? 'characterChanger.tooltip.invalid'
+          : hasUnsetCharacters
+            ? 'characterChanger.tooltip.unset'
+            : 'characterChanger.tooltip.normal'
+      )
+    "
   >
     <button
-      :class="['btn', 'btn-sm', 'gap-2', hasInvalidCharacters ? 'btn-warning animate-pulse' : 'btn-ghost']"
+      :class="[
+        'btn',
+        'btn-sm',
+        'gap-2',
+        hasInvalidCharacters
+          ? 'btn-warning animate-pulse'
+          : hasUnsetCharacters
+            ? 'btn-warning btn-outline'
+            : 'btn-ghost',
+      ]"
       @click="openModal"
     >
       <Users class="w-4 h-4" />
@@ -15,6 +32,9 @@
         ⚠️ {{ t('characterChanger.invalidCount', { count: invalidCharacterCount }) }}
       </span>
       <span v-else class="badge badge-sm badge-outline">{{ uniqueCharacterKeys.length }}</span>
+      <span v-if="hasUnsetCharacters" class="badge badge-sm badge-warning">
+        {{ t('characterChanger.unsetCount', { count: unsetCharacterCount }) }}
+      </span>
     </button>
   </div>
 
@@ -32,6 +52,17 @@
 
       <!-- エラー警告 -->
       <InvalidCharacterAlert v-if="hasInvalidCharacters" />
+
+      <!-- キャラ未設定の警告 -->
+      <div v-if="hasUnsetCharacters" class="alert alert-warning">
+        <TriangleAlert class="w-4 h-4" />
+        <div class="flex-1">
+          <span class="font-semibold">{{
+            t('characterChanger.unsetAlert.title', { count: unsetCharacterCount })
+          }}</span>
+          <p class="text-sm mt-1">{{ t('characterChanger.unsetAlert.description') }}</p>
+        </div>
+      </div>
 
       <!-- 個別変更セクション（未定義がある場合、または「変更する」を押したときだけ表示） -->
       <CharacterMappingEditor
@@ -82,7 +113,7 @@
   import { useCharacterLookup } from './composables/useCharacterLookup'
   import ModalFooterActions from '@/editor/parts/ModalFooterActions.vue'
   import BaseDialog from '@/editor/parts/BaseDialog.vue'
-  import { Users } from '@lucide/vue'
+  import { TriangleAlert, Users } from '@lucide/vue'
 
   const { t } = useI18n()
 
@@ -97,8 +128,14 @@
   const allTargets = computed(() => props.targets)
 
   // キャラクター統計
-  const { uniqueCharacterKeys, characterUsageCount, invalidCharacterCount, hasInvalidCharacters } =
-    useCharacterStats(allTargets)
+  const {
+    uniqueCharacterKeys,
+    characterUsageCount,
+    invalidCharacterCount,
+    hasInvalidCharacters,
+    unsetCharacterCount,
+    hasUnsetCharacters,
+  } = useCharacterStats(allTargets)
 
   // モーダル状態
   const {

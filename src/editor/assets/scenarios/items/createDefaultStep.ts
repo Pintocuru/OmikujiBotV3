@@ -1,7 +1,12 @@
 // src/editor/assets/scenarios/items/createDefaultStep.ts
 import type { ScenarioStepKind, ScenarioStepType } from '@/types/OmikujiData'
 
-export const createDefaultStep = (kind: ScenarioStepKind, delaySeconds: number): ScenarioStepType => {
+// characterKey: message / gameScript の初期キャラ(新規ステップ追加と同じく、先頭のキャラクターを渡す)
+export const createDefaultStep = (
+  kind: ScenarioStepKind,
+  delaySeconds: number,
+  characterKey = ''
+): ScenarioStepType => {
   switch (kind) {
     case 'message':
       return {
@@ -9,7 +14,7 @@ export const createDefaultStep = (kind: ScenarioStepKind, delaySeconds: number):
         delaySeconds,
         uiKey: 'commentBubble',
         slots: {},
-        characterKey: '',
+        characterKey,
         iconKey: 'default',
         sound: '',
         soundPath: '',
@@ -29,7 +34,7 @@ export const createDefaultStep = (kind: ScenarioStepKind, delaySeconds: number):
         kind,
         delaySeconds,
         scriptKey: '',
-        characterKey: '',
+        characterKey,
         queryString: '',
       } satisfies Extract<ScenarioStepType, { kind: 'gameScript' }>
     case 'scenarioCall':

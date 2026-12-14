@@ -13,9 +13,19 @@ export const characterChangerMessages = {
     itemChange: '"{before}" → "{after}" ({usageCount})',
   },
   characterChanger: {
-    tooltip: { invalid: 'Undefined characters are in use!', normal: 'Review characters in use' },
+    tooltip: {
+      invalid: 'Undefined characters are in use!',
+      unset: 'Some messages have no character selected',
+      normal: 'Review characters in use',
+    },
     buttonLabel: 'Characters used',
     invalidCount: '{count} undefined',
+    unsetCount: '{count} unset',
+    unsetAlert: {
+      title: '{count} step(s) have no character selected.',
+      description:
+        'They will be shown without a character. If that is not intended, pick a character in each scenario step.',
+    },
     title: 'Characters in use',
     changeAll: 'Change all characters',
     change: 'Change character',
