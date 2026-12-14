@@ -50,6 +50,11 @@
         <ManagerView />
         <SaveMenu />
       </template>
+      <template v-else>
+        <div>
+          <!-- TODO: 'Express' : 'Plugin' ボタンをここにも付与する -->
+        </div>
+      </template>
 
       <!-- Generator -->
       <div class="tooltip tooltip-bottom" :data-tip="generatorTitle">
