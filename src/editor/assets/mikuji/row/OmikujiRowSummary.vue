@@ -23,6 +23,14 @@
           class="shrink-0"
           @click.stop="emit('open', 'base')"
         />
+        <!-- 追加条件 -->
+        <button
+          class="btn btn-xs btn-secondary gap-2 tooltip"
+          :data-tip="t('omikujiItem.priority.sectionTitle')"
+          @click.stop="emit('open', 'condition')"
+        >
+          <Filter class="w-4 h-4" />
+        </button>
       </div>
       <!-- 説明 -->
       <div v-if="item.description" class="text-xs opacity-70 truncate">{{ item.description }}</div>
@@ -37,15 +45,12 @@
           {{ percentage }}%
         </span>
 
-        <!-- 追加条件 -->
-        <button class="btn btn-xs btn-secondary gap-2" @click.stop="emit('open', 'condition')">
-          <Filter class="w-4 h-4" />
-          {{ t('omikujiItem.priority.sectionTitle') }}
-        </button>
         <span v-if="item.lottery.isPriority" class="badge badge-sm badge-primary">
+          <Filter class="w-3 h-3" />
           {{ t('omikujiItem.priority.priority.badge') }}
         </span>
-        <span v-else-if="item.lottery.criteria" class="badge badge-xs badge-secondary">
+        <span v-else-if="item.lottery.criteria" class="badge badge-sm badge-secondary">
+          <Filter class="w-3 h-3" />
           {{ t('omikujiItem.summary.criteriaBadge') }}
         </span>
       </div>

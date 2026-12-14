@@ -22,7 +22,7 @@ export const omikujiItemMessages = {
     summary: {
       unnamed: 'アイテム',
       editNameDescription: '名前・説明を編集',
-      criteriaBadge: '条件',
+      criteriaBadge: '追加条件',
     },
     priority: {
       criteria: {
@@ -31,7 +31,7 @@ export const omikujiItemMessages = {
       },
       priority: {
         label: '優先度',
-        badge: '優先',
+        badge: '追加条件(優先)',
         description: '追加条件を満たすと優先的に選択',
       },
       sectionTitle: '追加条件',
