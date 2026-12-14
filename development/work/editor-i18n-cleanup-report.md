@@ -1,19 +1,19 @@
 # Editor i18n 使用状況レポート
 
-## 検証強化レポート: 2026-12-14T07:05:17.146Z
+## 検証強化レポート: 2026-12-14T10:03:40.315Z
 
 - Product サブモジュール: 取得済み
-- 本体辞書の葉キー数: 1349
+- 本体辞書の葉キー数: 1361
 - Product 辞書の葉キー数: 329
-- 合成後のユニーク葉キー数: 1678
-- main 葉キー数(比較元): 1349
-- main → 現ブランチ差: +0
-- 参照あり(静的・動的): 1677
+- 合成後のユニーク葉キー数: 1690
+- main 葉キー数(比較元): 1354
+- main → 現ブランチ差: +7
+- 参照あり(静的・動的): 1689
 - 参照ゼロ候補: 1
 - Product コードから直接参照されないキー(本体コード経由の参照を含む): 90
-- 参照状況: 本体コードのみ 1415 / Product コードのみ 239 / 両方 23 / どこからも参照されない 1
+- 参照状況: 本体コードのみ 1427 / Product コードのみ 239 / 両方 23 / どこからも参照されない 1
 - 本体/Product キー衝突: 0（同値 0 / 値違い 0 / 型違い 0）
-- 動的参照でのみ到達: 489
+- 動的参照でのみ到達: 493
 - 解決できない動的参照: 0
 - 参照先なし: 0
 - 要手動確認(t(variable)): 0
@@ -526,6 +526,10 @@
 - mapText.gameParams.SnipeTimer.adjust.description [Product]
 - mapText.omikujiControlCommand.return.label [本体]
 - mapText.omikujiControlCommand.continue.label [本体]
+- omikujiItem.control.notice.kind.info [本体]
+- omikujiItem.control.notice.kind.warning [本体]
+- omikujiItem.control.notice.kind.error [本体]
+- omikujiItem.control.notice.kind.success [本体]
 - mapText.omikujiItemKind.scenario.label [本体]
 - mapText.omikujiItemKind.control.label [本体]
 - mapText.omikujiControlCommand.return.description [本体]

@@ -7,7 +7,7 @@ import { BaseSchema } from '@/types/core'
 /**
  * omikujiItemKinds: おみくじアイテムの種別
  * - scenario: シナリオ(assets.scenarios)を scenarioKey で指定して実行する
- * - control : 処理の流れを制御する (command: return / continue)
+ * - control : 処理の流れを制御する (command: return / continue)。評価ブロックと通知も持つ
  */
 export const omikujiItemKinds = ['scenario', 'control'] as const
 export type OmikujiItemKind = (typeof omikujiItemKinds)[number]
@@ -58,10 +58,27 @@ export const omikujiControlCommands = ['return', 'continue'] as const
 const OmikujiControlCommandSchema = z.enum(omikujiControlCommands)
 export type OmikujiControlCommand = z.infer<typeof OmikujiControlCommandSchema>
 
+/**
+ * control から配信画面(NoticeWidget)に出す通知
+ * - title が空なら通知しない
+ * - 即時に表示する (delaySeconds の影響を受けない)。<<...>> / [[...]] は置換しない
+ */
+export const omikujiNoticeKinds = ['info', 'warning', 'error', 'success'] as const
+const OmikujiNoticeKindSchema = z.enum(omikujiNoticeKinds)
+export type OmikujiNoticeKind = z.infer<typeof OmikujiNoticeKindSchema>
+
+export const OmikujiNoticeSchema = z.object({
+  kind: OmikujiNoticeKindSchema.default('warning').catch('warning'),
+  title: z.string().default('').catch(''),
+  text: z.string().default('').catch(''), // タイトルの補足
+})
+export type OmikujiNoticeType = z.infer<typeof OmikujiNoticeSchema>
+
 export const OmikujiItemControlSchema = OmikujiItemBase.extend({
   kind: z.literal('control'),
   command: OmikujiControlCommandSchema.default('return').catch('return'),
   variable: z.string().default('').catch(''), // 評価ブロック(式。処理の前に評価する)
+  notice: normalizedObject(OmikujiNoticeSchema, 'assets.mikuji.items.notice'), // 配信画面への通知(評価ブロックの後、command の前に出す)
 })
 export type OmikujiItemControlType = z.infer<typeof OmikujiItemControlSchema>
 

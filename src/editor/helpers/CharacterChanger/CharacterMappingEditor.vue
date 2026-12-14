@@ -10,7 +10,13 @@
       v-for="charKey in characterKeys"
       :key="charKey"
       class="flex items-center gap-3 p-4 bg-base-100 rounded-lg border-2 transition-all"
-      :class="getCharacterName(charKey) ? 'border-base-300' : 'border-error shadow-error/20 shadow-lg'"
+      :class="
+        isUnset(charKey)
+          ? 'border-warning shadow-warning/20 shadow-lg'
+          : getCharacterName(charKey)
+            ? 'border-base-300'
+            : 'border-error shadow-error/20 shadow-lg'
+      "
     >
       <!-- 変更前 -->
       <div class="flex-1 min-w-0">
@@ -18,12 +24,13 @@
         <div
           :class="[
             'badge badge-lg w-full justify-start truncate',
-            getCharacterName(charKey) ? 'badge-outline' : 'badge-error',
+            isUnset(charKey) ? 'badge-warning' : getCharacterName(charKey) ? 'badge-outline' : 'badge-error',
           ]"
         >
-          {{
-            getCharacterName(charKey) || `⚠️ ${t('mapping.undefinedKey', { key: charKey || t('mapping.emptyKey') })}`
-          }}
+          <template v-if="isUnset(charKey)">⚠️ {{ t('mapping.unsetKey') }}</template>
+          <template v-else>
+            {{ getCharacterName(charKey) || `⚠️ ${t('mapping.undefinedKey', { key: charKey })}` }}
+          </template>
         </div>
         <p class="text-xs text-gray-400 mt-1">{{ usageInUse(usageCount[charKey]) }}</p>
       </div>
@@ -70,6 +77,9 @@
   }>()
 
   const { characterArray, getCharacterName } = useCharacterLookup()
+
+  // 空キー = キャラクター未選択のステップ
+  const isUnset = (charKey: string) => charKey === ''
 
   const usageInUse = (count: number) => t('mapping.usageInUse', { count })
 

@@ -9,7 +9,7 @@
           <span v-if="newCharId">
             {{
               t('mapping.itemChange', {
-                before: getCharacterName(oldCharKey) || oldCharKey,
+                before: oldCharKey === '' ? t('mapping.unsetKey') : getCharacterName(oldCharKey) || oldCharKey,
                 after: getCharacterName(newCharId),
                 usageCount: usageCountLabel(usageCount[oldCharKey]),
               })

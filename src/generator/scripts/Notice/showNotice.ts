@@ -3,6 +3,7 @@
 import { useAppStore } from '@/generator/stores/useAppStore'
 import { NOTICE_DISPLAY_MS } from '@/generator/GeneratorConstants'
 import { pushNotice } from '@/common/Notice/noticeState'
+import type { OmikujiNoticeType } from '@/types/OmikujiData'
 
 /**
  * クールダウンでブロックされたことを知らせる。
@@ -27,6 +28,21 @@ export function showCooldownBlockNotice(userName: string, remainingSeconds: numb
  */
 export function showErrorNotice(message: string): void {
   pushNotice({ kind: 'error', scope: 'stage', title: message, durationMs: NOTICE_DISPLAY_MS.error })
+}
+
+/**
+ * control アイテムに設定された通知を、すぐに表示する(title が空なら何も出さない)。
+ * <<...>> / [[...]] は置換しない。同じ文言はまとめて表示される(pushNotice)
+ */
+export function showControlNotice(notice: OmikujiNoticeType): void {
+  if (!notice.title) return
+  pushNotice({
+    kind: notice.kind,
+    scope: 'stage',
+    title: notice.title,
+    text: notice.text || undefined,
+    durationMs: NOTICE_DISPLAY_MS.control,
+  })
 }
 
 /**

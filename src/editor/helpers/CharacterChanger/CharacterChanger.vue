@@ -18,11 +18,7 @@
         'btn',
         'btn-sm',
         'gap-2',
-        hasInvalidCharacters
-          ? 'btn-warning animate-pulse'
-          : hasUnsetCharacters
-            ? 'btn-warning btn-outline'
-            : 'btn-ghost',
+        hasInvalidCharacters ? 'btn-warning animate-pulse' : hasUnsetCharacters ? 'btn-warning' : 'btn-ghost',
       ]"
       @click="openModal"
     >
@@ -32,7 +28,7 @@
         ⚠️ {{ t('characterChanger.invalidCount', { count: invalidCharacterCount }) }}
       </span>
       <span v-else class="badge badge-sm badge-outline">{{ uniqueCharacterKeys.length }}</span>
-      <span v-if="hasUnsetCharacters" class="badge badge-sm badge-warning">
+      <span v-if="hasUnsetCharacters" class="badge badge-sm">
         {{ t('characterChanger.unsetCount', { count: unsetCharacterCount }) }}
       </span>
     </button>
@@ -66,10 +62,10 @@
 
       <!-- 個別変更セクション（未定義がある場合、または「変更する」を押したときだけ表示） -->
       <CharacterMappingEditor
-        v-if="visibleMappingKeys.length > 0"
-        :character-keys="visibleMappingKeys"
+        v-if="mappingKeys.length > 0"
+        :character-keys="mappingKeys"
         :character-mappings="characterMappings"
-        :usage-count="characterUsageCount"
+        :usage-count="mappingUsageCount"
         :has-changes="hasChanges"
         @clear-all="clearAllMappings"
         @update-mapping="updateMapping"
@@ -78,12 +74,12 @@
       <div v-if="!isEditing && uniqueCharacterKeys.length > visibleMappingKeys.length" class="text-center">
         <!-- キャラクターを変更する -->
         <button class="btn btn-sm btn-secondary" @click="isEditing = true">
-          {{ t(visibleMappingKeys.length > 0 ? 'characterChanger.changeAll' : 'characterChanger.change') }}
+          {{ t(mappingKeys.length > 0 ? 'characterChanger.changeAll' : 'characterChanger.change') }}
         </button>
       </div>
 
       <!-- 変更内容のプレビュー -->
-      <MappingPreview v-if="hasChanges" :character-mappings="characterMappings" :usage-count="characterUsageCount" />
+      <MappingPreview v-if="hasChanges" :character-mappings="characterMappings" :usage-count="mappingUsageCount" />
     </div>
 
     <template #actions>
@@ -164,6 +160,10 @@
   const visibleMappingKeys = computed(() =>
     isEditing.value ? sortedCharacterKeys.value : uniqueCharacterKeys.value.filter(isUndefinedKey)
   )
+
+  // キャラ未選択(空キー '')のステップも「変更前」の一つとして扱い、一括でキャラを割り当てられるようにする
+  const mappingKeys = computed(() => [...(hasUnsetCharacters.value ? [''] : []), ...visibleMappingKeys.value])
+  const mappingUsageCount = computed(() => ({ ...characterUsageCount.value, '': unsetCharacterCount.value }))
 
   /**
    * モーダルを開く（未定義キャラクターは初期選択状態に）

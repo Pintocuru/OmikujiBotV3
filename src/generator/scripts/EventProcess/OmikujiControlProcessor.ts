@@ -2,9 +2,11 @@
 import { OmikujiItemControlType, OmikujiItemType } from '@/types/OmikujiData/'
 import { OmikenCommentType } from '@/types/OmikenComment'
 import { OmikujiProcessor } from '@/generator/scripts/EventProcess/OmikujiProcessor'
+import { showControlNotice } from '@/generator/scripts/Notice/showNotice'
 
 /**
  * 'scenario' 以外の kind (control: return / continue) を処理するクラス
+ * (コメント以外のイベントは OmikujiProcessor.executeOmikuji が、評価ブロックと通知を同じ順で処理する)
  * @param omiken variable 内の <<user>> 等のプレースホルダー解決に使用
  */
 export class OmikujiControlProcessor {
@@ -26,6 +28,9 @@ export class OmikujiControlProcessor {
   private processControl(item: OmikujiItemControlType, omiken?: OmikenCommentType): boolean {
     // 評価ブロック {{ }} を評価
     if (item.variable.trim()) new OmikujiProcessor().evaluateControlVariable(item.variable, omiken)
+
+    // 通知 (即時表示。title が空なら出さない)
+    showControlNotice(item.notice)
 
     switch (item.command) {
       // 処理を終了する

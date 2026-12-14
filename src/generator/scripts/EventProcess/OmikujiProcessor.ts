@@ -16,7 +16,7 @@ import { drawOmikuji } from '@/engine/DrawOmikuji/DrawOmikuji'
 import { OmikujiResultProcessor } from '@/engine/OmikujiResult/OmikujiResultProcessor'
 import { buildDefaultPlaceholders } from '@/generator/scripts/EventProcess/DefaultPlaceholderBuilder'
 import { acquireCooldown, type CooldownBlock } from '@/generator/scripts/EventProcess/CooldownGate'
-import { showCooldownBlockNotice, showErrorNotice } from '@/generator/scripts/Notice/showNotice'
+import { showControlNotice, showCooldownBlockNotice, showErrorNotice } from '@/generator/scripts/Notice/showNotice'
 
 /** runSteps の結果 */
 export interface RunStepsResult {
@@ -51,8 +51,15 @@ export class OmikujiProcessor {
     })
     const item = this.lotteryOmikujiItem(candidates)
 
-    // control (return / continue) は何もしない
-    if (!item || item.kind !== 'scenario') return []
+    if (!item) return []
+
+    // control: 評価ブロックの評価と通知だけ行う (return / continue はコメントイベントだけの意味。コメントイベントと同じ順)
+    // OmikujiControlProcessor は OmikujiProcessor を import しているため、ここでは呼ばない(循環を避ける)
+    if (item.kind === 'control') {
+      if (item.variable.trim()) this.evaluateControlVariable(item.variable, omiken)
+      showControlNotice(item.notice)
+      return []
+    }
 
     // クールダウン中は何も実行しない
     if (!this.tryAcquireCooldown(item, omiken)) return []
