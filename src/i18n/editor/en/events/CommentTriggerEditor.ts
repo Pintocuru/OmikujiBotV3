@@ -15,6 +15,7 @@ export const commentTriggerMessages = {
       count: { label: 'Chat count', description: 'Match by stream or per-user comment count' },
       username: { label: 'Username', description: 'Match specified usernames' },
       expression: { label: 'Expression', description: 'Match by expression result' },
+      server: { label: 'Server connection', description: 'Trigger only while the server is reachable' },
     },
   },
 } as const
