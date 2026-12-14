@@ -1,11 +1,10 @@
 // src/i18n/editor/en/events/CommentTriggerEditor.ts
 export const commentTriggerMessages = {
   commentTrigger: {
-    information: {
-      descriptionBody: 'Control event firing based on gifts, chat count, and more',
-      note: 'When multiple conditions exist, all must match (AND only)',
+    setting: {
+      label: 'Trigger conditions',
+      info: 'Control event firing based on gifts, chat count, and more\nWhen multiple conditions exist, all must match (AND only)',
     },
-    setting: { label: 'Trigger conditions' },
     noParams: { message: 'Applies to all comments' },
     conditions: {
       comment: { label: 'Chat words', description: 'Match by keywords in chat' },
