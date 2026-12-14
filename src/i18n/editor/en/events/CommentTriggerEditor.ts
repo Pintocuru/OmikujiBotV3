@@ -15,8 +15,16 @@ export const commentTriggerMessages = {
       count: { label: 'Chat count', description: 'Match by stream or per-user comment count' },
       username: { label: 'Username', description: 'Match specified usernames' },
       expression: { label: 'Expression', description: 'Match by expression result' },
-      server: { label: 'Server connection', description: 'Trigger only while the server is reachable' },
+      server: { label: 'Server connection', description: 'Match by server connection state' },
       timeRange: { label: 'Time range', description: 'Match comments sent during the specified hours' },
+    },
+  },
+  triggerServer: {
+    label: 'Server condition',
+    description: 'Choose which state triggers',
+    options: {
+      connected: 'Connected only',
+      offline: 'Offline only',
     },
   },
   triggerTimeRange: {
