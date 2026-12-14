@@ -6,6 +6,7 @@
       {{ t('omikujiItem.criteria.help.conditionDescription') }}
     </p>
     <p>{{ t('omikujiItem.criteria.help.allRequired') }}</p>
+    <p>{{ t('omikujiItem.criteria.help.nonCommentEvents') }}</p>
     <p>{{ t('omikujiItem.criteria.help.adminCommands') }}</p>
   </InformationCard>
 
