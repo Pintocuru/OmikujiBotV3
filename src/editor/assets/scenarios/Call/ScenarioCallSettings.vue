@@ -1,7 +1,6 @@
 <!-- src/editor/assets/scenarios/Call/ScenarioCallSettings.vue -->
 <template>
-  <!-- TODO:label が日本語直書き -->
-  <SettingItem layout="vertical" icon="ListChecks" label="シナリオ選択">
+  <SettingItem layout="vertical" icon="ListChecks" labelKey="scenarioStep.scenarioCall.selectLabel">
     <!-- 重み付きリスト表示 -->
     <div v-if="displayValues.length > 0" class="space-y-1">
       <div v-for="(value, index) in displayValues" :key="index">
