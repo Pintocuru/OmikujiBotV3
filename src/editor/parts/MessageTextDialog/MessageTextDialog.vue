@@ -82,7 +82,7 @@
     <template #footer-info>
       <a
         class="link no-underline hover:underline"
-        href="https://github.com/Pintocuru/OmikujiBotV3/blob/main/docs/core/ConfigEditor/sub/VariablePlaceholderCheatSheet.md"
+        :href="VARIABLE_PLACEHOLDER_CheatSheet_URL"
         target="_blank"
         rel="noopener noreferrer"
       >
@@ -103,6 +103,7 @@
   import MessagePreviewPanel from './MessagePreviewPanel.vue'
   import InlinePlaceholderDialog from './InlinePlaceholderDialog.vue'
   import IconButton from '@/editor/parts/IconButton.vue'
+  import { VARIABLE_PLACEHOLDER_CheatSheet_URL } from '@/editor/constants/docsUrl.ts'
 
   const { t } = useI18n()
 

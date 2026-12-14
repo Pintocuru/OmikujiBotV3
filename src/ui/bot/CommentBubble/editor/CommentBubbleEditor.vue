@@ -67,7 +67,6 @@
   <SettingItem
     labelKey="uiSettings.commentBubble.autoHide.label"
     descriptionKey="uiSettings.commentBubble.autoHide.description"
-    layout="vertical"
   >
     <input
       type="checkbox"
