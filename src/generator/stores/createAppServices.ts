@@ -5,6 +5,7 @@ import { UserStatsControlSync } from './UserStats/UserStatsControlSync'
 import { ServiceMetaStore } from './MetaState/MetaStateService'
 import { StreamStatsManager } from './StreamStats/StreamStatsManager'
 import { ReactionStatsManager } from './ReactionManager/ReactionStatsManager'
+import { RecentCommentsManager } from './RecentComments/RecentCommentsManager'
 import { ExpressionEngine } from '@/engine/VariablePlaceholder/ExpressionEngine'
 import { PlaceholderVariable } from '@/engine/types/VariablePlaceholder'
 import { GameScriptManager } from '@/engine/GameScriptPlay/GameScriptManager'
@@ -26,6 +27,7 @@ export function createAppServices() {
   const streamStats = new StreamStatsManager()
   const placeholderVariable = new PlaceholderVariable(shallowReactive(new ExpressionEngine()))
   const reactionStats = new ReactionStatsManager()
+  const recentComments = new RecentCommentsManager()
 
   // 配信単位のデータ(配信統計・ユーザー統計)をまとめてリセットする
   // 配信開始時、わんコメ側のコメントがリセットされたとき、エディターのセッションリセットで使う。
@@ -33,6 +35,7 @@ export function createAppServices() {
   const resetStreamData = () => {
     streamStats.reset()
     userStats.reset()
+    recentComments.reset()
   }
 
   // 配信開始時に各種データリセット
@@ -52,6 +55,7 @@ export function createAppServices() {
     streamStats,
     placeholderVariable,
     reactionStats,
+    recentComments,
     resetStreamData,
   }
 }
