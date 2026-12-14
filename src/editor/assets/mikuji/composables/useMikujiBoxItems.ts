@@ -1,4 +1,4 @@
-// src/editor/assets/mikuji/composables/useBoxOmikujiList.ts
+// src/editor/assets/mikuji/composables/useMikujiBoxItems.ts
 import { computed, watch, type Ref } from 'vue'
 import { OmikujiItemSchema, type MikujiBoxType, type OmikujiItemType } from '@/types/OmikujiData/'
 import { generateId } from '@/types/core'

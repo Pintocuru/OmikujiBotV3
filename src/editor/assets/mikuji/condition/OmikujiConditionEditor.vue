@@ -1,4 +1,4 @@
-<!-- src/editor/assets/mikuji/item/OmikujiItemPriority.vue -->
+<!-- src/editor/assets/mikuji/condition/OmikujiConditionEditor.vue -->
 <template>
   <div class="space-y-4">
     <!-- 追加発動条件の有効化 -->
