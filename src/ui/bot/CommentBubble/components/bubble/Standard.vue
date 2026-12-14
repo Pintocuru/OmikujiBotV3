@@ -5,7 +5,7 @@
       <!-- コメント吹き出し（キャラクターの上） -->
       <div class="absolute bottom-full -translate-y-36 left-1/2 -translate-x-1/2 min-w-[320px]">
         <CommentDisplay
-          :displayed-comments="displayedComments"
+          :displayed-comments="displayedComments.slice(0, 1)"
           :remove-comment="removeComment"
           :motion="settings.bubbleMotion"
         />
