@@ -32,6 +32,8 @@ export function useAppInitializer() {
         resetAppState(clearOmikens)
         return
       }
+      // 全コメント表示用に、履歴も含めて直近分を保持する(ここではフィルターしない)
+      appStore.recentComments.add(omikens)
       // 新規コメントを記録
       const filterOmikens = filterNewOmikens(omikens)
       const newOmikens = addOmikens(filterOmikens)
