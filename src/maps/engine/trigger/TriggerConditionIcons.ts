@@ -9,6 +9,7 @@ export const triggerConditionIcons: Record<TriggerConditionType, LucideIconName>
   gift: 'Gift',
   count: 'Hash',
   service: 'Tv',
+  server: 'Server',
   username: 'User',
   timeRange: 'Clock',
   expression: 'Code2',
