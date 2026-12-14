@@ -4,15 +4,15 @@
     <label tabindex="0" class="btn btn-ghost btn-sm">
       <Menu class="w-4 h-4" />
     </label>
-    <ul tabindex="0" class="dropdown-content z-1 menu p-2 shadow bg-base-100 rounded-box w-32">
+    <ul tabindex="0" class="dropdown-content z-1 menu p-2 shadow bg-base-100 text-base-content rounded-box w-32">
       <li>
-        <button @click="onAction('duplicate')" class="text-sm">
+        <button @click="onDuplicate" class="text-sm text-base-content">
           <Copy class="w-4 h-4" />
           {{ t('editorUi.menu.duplicate') }}
         </button>
       </li>
       <li>
-        <button @click="onAction('delete')" class="text-sm text-error" :disabled="disableDelete">
+        <button @click="onDelete" class="text-sm text-error" :disabled="disableDelete">
           <Trash2 class="w-4 h-4" />
           {{ t('editorUi.menu.delete') }}
         </button>
@@ -38,8 +38,17 @@
 
   // daisyUI の dropdown はフォーカスで開く。行の削除・複製で DOM が再利用されると
   // フォーカスが残ってポップアップが開いたままになるため、実行前に blur して閉じる
-  const onAction = (action: 'duplicate' | 'delete') => {
+  const closeDropdown = () => {
     ;(document.activeElement as HTMLElement | null)?.blur()
-    emit(action)
+  }
+
+  const onDuplicate = () => {
+    closeDropdown()
+    emit('duplicate')
+  }
+
+  const onDelete = () => {
+    closeDropdown()
+    emit('delete')
   }
 </script>

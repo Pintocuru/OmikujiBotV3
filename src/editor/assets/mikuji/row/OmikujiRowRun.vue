@@ -1,8 +1,8 @@
 <!-- src/editor/assets/mikuji/row/OmikujiRowRun.vue -->
 <!-- 行の実行内容(steps: シナリオ名 / control: command)と、シナリオ編集画面への移動ボタン -->
 <template>
-  <div class="flex min-w-0 flex-col items-start gap-1">
-    <button class="btn btn-sm btn-neutral w-full justify-start gap-2" @click="emit('open')">
+  <div class="flex flex-row items-center gap-2">
+    <button class="btn btn-sm btn-neutral flex-1 justify-start" @click="emit('open')">
       <Ban v-if="item.kind === 'control'" class="w-4 h-4 shrink-0" />
       <Zap v-else class="w-4 h-4 shrink-0" />
       <span class="truncate" :class="runState.cls">{{ runState.label }}</span>
