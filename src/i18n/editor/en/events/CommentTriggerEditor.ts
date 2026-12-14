@@ -16,6 +16,13 @@ export const commentTriggerMessages = {
       username: { label: 'Username', description: 'Match specified usernames' },
       expression: { label: 'Expression', description: 'Match by expression result' },
       server: { label: 'Server connection', description: 'Trigger only while the server is reachable' },
+      timeRange: { label: 'Time range', description: 'Match comments sent during the specified hours' },
     },
+  },
+  triggerTimeRange: {
+    label: 'Time range',
+    description: 'Start is inclusive and end is exclusive (24-hour clock)',
+    start: 'Start',
+    end: 'End',
   },
 } as const
