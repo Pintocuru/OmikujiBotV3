@@ -13,7 +13,7 @@ import { drawOmikuji } from '@/engine/DrawOmikuji/DrawOmikuji'
 import { BotMessageType } from '@/types/generator'
 import { OmikujiResultProcessor } from '@/engine/OmikujiResult/OmikujiResultProcessor'
 import { useGetAssetData } from '@/editor/stores/useGetAssetData'
-import { checkAllTriggers } from '@/generator/scripts/trigger/TriggerChecker'
+import { checkCriteriaTriggers } from '@/generator/scripts/trigger/TriggerChecker'
 import i18n from '@/i18n/editorI18n'
 
 const t = (key: string, named?: Record<string, unknown>) => (named ? i18n.global.t(key, named) : i18n.global.t(key))
@@ -76,7 +76,7 @@ export function useTestPost() {
 
     const candidates = mikujiBox.omikuji.filter((item) => {
       const criteria = item.lottery.criteria
-      return !criteria || checkAllTriggers(MOCK_COMMENT, criteria, managerStore.isServerConnected)
+      return !criteria || checkCriteriaTriggers(MOCK_COMMENT, criteria, managerStore.isServerConnected)
     })
     const omikujiItem = drawOmikuji(candidates)
 
