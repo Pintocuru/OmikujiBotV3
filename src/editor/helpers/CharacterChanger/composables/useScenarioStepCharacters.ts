@@ -66,12 +66,19 @@ export function useScenarioStepCharacters() {
   /**
    * iconKeyが不正かどうか（キャラに画像が存在しないiconKey）
    * resolveEmotionがフォールバックするということは不正
+   * ただし、キャラに画像付きの表情が1つもない場合は、付け替え先がなく
+   * 画像なしが正常な状態なので、不正扱いにしない（IconKeyChoices の選択肢と同じ基準）
    */
   const isInvalidIconKey = (characterKey: string, iconKey: string): boolean => {
     if (!characterKey) return false
 
     const character = getCharacter(characterKey)
-    return !character || !(iconKey in character.image)
+    if (!character) return true
+
+    const hasSelectableIcon = Object.values(character.image).some((item) => item?.src.some((path) => path && path.trim()))
+    if (!hasSelectableIcon) return false
+
+    return !(iconKey in character.image)
   }
 
   /**
