@@ -1,4 +1,4 @@
-<!-- src/editor/assets/mikuji/item/OmikujiItemScenario.vue -->
+<!-- src/editor/assets/mikuji/run/OmikujiRunScenario.vue -->
 <!-- おみくじ 1 件が実行するシナリオ。steps のときだけ接続を持ち、control は持たない -->
 <template>
   <!-- 実行するシナリオ -->

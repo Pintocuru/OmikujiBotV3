@@ -1,4 +1,4 @@
-<!-- src/editor/assets/mikuji/cooldown/CooldownHelpButton.vue -->
+<!-- src/editor/parts/CooldownHelpButton.vue -->
 <!-- クールダウンの仕組みの説明(はてなボタン)。入力欄・一覧の列見出し・一覧ダイアログで共有する -->
 <template>
   <HelpButton :title="t('omikujiItem.cooldownHelp.title')">

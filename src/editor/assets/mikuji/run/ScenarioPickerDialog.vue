@@ -1,4 +1,4 @@
-<!-- src/editor/assets/mikuji/item/ScenarioPickerDialog.vue -->
+<!-- src/editor/assets/mikuji/run/ScenarioPickerDialog.vue -->
 <!-- おみくじが実行するシナリオを選ぶダイアログ。誤操作を防ぐため、プルダウンではなくダイアログで切り替える -->
 <template>
   <BaseDialog

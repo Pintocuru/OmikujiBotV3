@@ -1,4 +1,4 @@
-<!-- src/editor/assets/mikuji/MikujiSettings.vue -->
+<!-- src/editor/assets/mikuji/MikujiBoxEditor.vue -->
 <!-- おみくじ一覧の設定UI(ツールバー + ヘッダー + 一覧編集) -->
 <template>
   <!-- ツールバー -->

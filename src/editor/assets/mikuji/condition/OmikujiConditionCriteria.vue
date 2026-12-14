@@ -1,4 +1,4 @@
-<!-- src/editor/assets/mikuji/item/OmikujiItemCriteria.vue -->
+<!-- src/editor/assets/mikuji/condition/OmikujiConditionCriteria.vue -->
 <template>
   <!-- 条件タイプ選択 -->
   <!-- TODO: descriptionが直接記述されているので修正する -->

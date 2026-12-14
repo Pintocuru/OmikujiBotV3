@@ -1,4 +1,4 @@
-<!-- src/editor/assets/mikuji/item/OmikujiItemControlSettings.vue -->
+<!-- src/editor/assets/mikuji/run/OmikujiRunControl.vue -->
 <template>
   <!-- 評価ブロック {{ }} -->
   <SettingItem
