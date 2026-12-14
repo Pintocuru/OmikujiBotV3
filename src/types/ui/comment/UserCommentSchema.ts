@@ -3,12 +3,12 @@ import { z } from 'zod'
 
 /**
  * ユーザーコメント UserComment
- * - おみくじ(イベント)が反応したコメントと、その結果を、レス風に縦に積んで表示する
- * - コメント本文は BotMessage の origin、結果は bubble.message から取る
- * - 二つ名(UsersConsole の title)は、あれば必ず名前の前に出す
+ * - standard: おみくじ(イベント)が反応したコメントと、その結果を、レス風に縦に積んで表示する
+ * - Product の追加セットでは、全コメントを表示するものもある
+ * - 表示件数は設定にせず、直近分だけを保持する
  */
 
-// UserComment のコンポーネントセット
+// UserComment のコンポーネントセット(本体分。Product の追加セットは Product 側で登録する)
 export const userCommentComponentSets = {
   standard: ['standard'],
 } as const
@@ -18,14 +18,19 @@ export type UserCommentComponentSet = keyof UserCommentComponentSets
 export type UserCommentComponentOf<S extends UserCommentComponentSet> = UserCommentComponentSets[S][number]
 export type UserCommentComponent = UserCommentComponentOf<UserCommentComponentSet>
 
-export const userCommentNameModes = ['userName', 'anonymous'] as const
-export type UserCommentNameMode = (typeof userCommentNameModes)[number]
+/** 保持する直近コメント数。画面を埋めるのに十分な数として固定する */
+export const USER_COMMENT_HISTORY_LIMIT = 50
 
-export const USER_COMMENT_MAX_ITEMS = 30
+/** 名前の横に表示できるタグキーの最大数 */
+export const USER_COMMENT_TAG_KEY_LIMIT = 2
 
 export const UserCommentSchema = z.object({
   component: z.string().min(1).default('standard').catch('standard'),
-  maxItems: z.number().int().min(1).max(USER_COMMENT_MAX_ITEMS).default(8).catch(8),
-  nameMode: z.enum(userCommentNameModes).default('userName').catch('userName'),
+  // 表示するタグキー(最大2つ。初期値は空)。値そのものは UsersConsole の tags から引く
+  tagKeys: z
+    .array(z.string().catch(''))
+    .default([])
+    .catch([])
+    .transform((keys) => keys.slice(0, USER_COMMENT_TAG_KEY_LIMIT)),
 })
 export type UserCommentType = z.infer<typeof UserCommentSchema>

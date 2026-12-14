@@ -1,26 +1,32 @@
 // src/ui/comment/UserComment/scripts/userCommentName.ts
-import type { UserCommentNameMode } from '@/types/ui/comment/UserCommentSchema'
 
 export const ANONYMOUS_NAME = '名無しさん'
 
-/**
- * userId から、同じユーザーなら常に同じになる短い ID を作る(FNV-1a)。
- * 2ch の「ID:xxxxxxx」のように、名前を伏せても同じ人だと分かるために使う。
- */
-export function anonymousId(userId: string): string {
-  let hash = 0x811c9dc5
-  for (let i = 0; i < userId.length; i++) {
-    hash ^= userId.charCodeAt(i)
-    hash = Math.imul(hash, 0x01000193)
-  }
-  return (hash >>> 0).toString(36).padStart(7, '0')
-}
-
-export function resolveCommentName(user: { userName: string; userId: string }, mode: UserCommentNameMode): string {
-  if (mode === 'anonymous') return `${ANONYMOUS_NAME} ID:${anonymousId(user.userId)}`
-  return user.userName || ANONYMOUS_NAME
+export function resolveCommentName(user: { userName: string }): string {
+  return user.userName.trim() || ANONYMOUS_NAME
 }
 
 export function resolveCommentTitle(title: string | undefined): string {
   return (title ?? '').trim()
+}
+
+/**
+ * 設定されたタグキーに対応する値を、設定順に返す。
+ * 空のキー・重複したキー・空の値は表示しない。
+ */
+export function resolveCommentTags(
+  tagKeys: readonly string[],
+  tags: Readonly<Record<string, string>> | undefined
+): string[] {
+  if (!tags) return []
+  const seenKeys = new Set<string>()
+  const values: string[] = []
+  for (const rawKey of tagKeys) {
+    const key = rawKey.trim()
+    if (!key || seenKeys.has(key)) continue
+    seenKeys.add(key)
+    const value = (tags[key] ?? '').trim()
+    if (value) values.push(value)
+  }
+  return values
 }
