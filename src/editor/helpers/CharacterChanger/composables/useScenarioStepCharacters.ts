@@ -53,6 +53,12 @@ export function useScenarioStepCharacters() {
   }
 
   /**
+   * キャラクター未設定(characterKey が空)の message / gameScript ステップ数
+   */
+  const countUnsetCharacterSteps = (steps: ScenarioStepType[]): number =>
+    steps.filter((step) => (step.kind === 'message' || step.kind === 'gameScript') && !step.characterKey.trim()).length
+
+  /**
    * キャラクターマッピングに基づいて ステップ配列を更新
    */
   const applyCharacterMappings = (steps: ScenarioStepType[], mappings: Record<string, string>): ScenarioStepType[] => {
@@ -135,6 +141,7 @@ export function useScenarioStepCharacters() {
     getTargetScenarios,
     extractCharacterKeys,
     countCharacterUsage,
+    countUnsetCharacterSteps,
     applyCharacterMappings,
     isInvalidIconKey,
     extractInvalidIconKeyPairs,

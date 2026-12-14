@@ -15,16 +15,22 @@ export const characterChangerMessages = {
   characterChanger: {
     tooltip: {
       invalid: '存在しないキャラクターが使用されています！',
+      unset: 'キャラクターが選ばれていないメッセージがあります',
       normal: '使用中のキャラクターを確認する',
     },
     buttonLabel: '使用キャラ',
     invalidCount: '未定義 {count}',
+    unsetCount: '未選択 {count}',
     title: '使用キャラクター',
     changeAll: 'すべてのキャラクターを変更する',
     change: 'キャラクターを変更する',
     execute: '変更を実行',
     mappingTitle: 'キャラクターの変更設定',
     currentListTitle: '使用中のキャラクター',
+    unsetAlert: {
+      title: 'キャラクターが選ばれていないステップが {count} 件あります。',
+      description: 'キャラなしで表示されます。意図しない場合は、シナリオの各ステップでキャラクターを選んでください。',
+    },
     invalidAlert: {
       title: '存在しないキャラクターが使用されています。',
       description: 'これらのキャラクターは正常に動作しません。有効なキャラクターに変更してください。',

@@ -9,7 +9,8 @@ import { useCharacterLookup } from './useCharacterLookup'
  */
 export function useCharacterStats(allTargets: ComputedRef<FlowTarget[]>) {
   const { characterArray } = useCharacterLookup()
-  const { getStepGroups, extractCharacterKeys, countCharacterUsage } = useScenarioStepCharacters()
+  const { getStepGroups, extractCharacterKeys, countCharacterUsage, countUnsetCharacterSteps } =
+    useScenarioStepCharacters()
 
   // 全ステップ配列
   const stepGroups = computed(() => allTargets.value.flatMap(getStepGroups))
@@ -49,8 +50,18 @@ export function useCharacterStats(allTargets: ComputedRef<FlowTarget[]>) {
    */
   const hasInvalidCharacters = computed(() => invalidCharacterCount.value > 0)
 
+  /**
+   * キャラクター未設定のステップ数(キーが空 = 未定義キャラとは別。選択漏れに気づけるよう数える)
+   */
+  const unsetCharacterCount = computed(() =>
+    stepGroups.value.reduce((sum, steps) => sum + countUnsetCharacterSteps(steps), 0)
+  )
+  const hasUnsetCharacters = computed(() => unsetCharacterCount.value > 0)
+
   return {
     uniqueCharacterKeys,
+    unsetCharacterCount,
+    hasUnsetCharacters,
     characterUsageCount,
     invalidCharacterCount,
     hasInvalidCharacters,
