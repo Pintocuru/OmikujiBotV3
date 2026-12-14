@@ -9,6 +9,8 @@ import {
 import { OmikenCommentType } from '@/types/OmikenComment'
 
 import { useAppStore } from '@/generator/stores/useAppStore'
+import { useManagerStore } from '@/manager/stores/useManagerStore'
+import { checkNonCommentCriteriaTriggers } from '@/generator/scripts/trigger/TriggerChecker'
 import { BotMessageType } from '@/types/generator'
 import { drawOmikuji } from '@/engine/DrawOmikuji/DrawOmikuji'
 import { OmikujiResultProcessor } from '@/engine/OmikujiResult/OmikujiResultProcessor'
@@ -42,7 +44,12 @@ export class OmikujiProcessor {
    */
   async executeOmikuji(mikujiKey: string, omiken?: OmikenCommentType): Promise<BotMessageType[]> {
     const mikujiBox = this.store.data.assets.mikuji[mikujiKey]?.omikuji ?? []
-    const item = this.lotteryOmikujiItem(mikujiBox)
+    const managerStore = useManagerStore()
+    const candidates = mikujiBox.filter((item) => {
+      const criteria = item.lottery.criteria
+      return !criteria || checkNonCommentCriteriaTriggers(criteria, managerStore.isServerConnected)
+    })
+    const item = this.lotteryOmikujiItem(candidates)
 
     // control (return / continue) は何もしない
     if (!item || item.kind !== 'scenario') return []
