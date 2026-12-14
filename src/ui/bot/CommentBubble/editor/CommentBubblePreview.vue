@@ -1,6 +1,6 @@
 <!-- src/ui/bot/CommentBubble/editor/CommentBubblePreview.vue -->
 <template>
-  <HudPreview :defaultScale="0.8">
+  <HudPreview>
     <CommentBubbleSelector
       :displayedComments="displayedComments"
       :removeComment="removeComment"
@@ -11,7 +11,17 @@
     />
 
     <template #hud>
-      <div class="flex justify-center mt-2">
+      <div class="flex justify-center gap-2 mt-2">
+        <button
+          type="button"
+          class="btn btn-ghost btn-sm"
+          aria-label="コメントを追加"
+          title="コメントを追加"
+          @click="addComment"
+        >
+          ＋
+        </button>
+
         <button type="button" class="btn btn-ghost btn-sm" @click="replay">
           {{ t('uiSettings.commentBubble.preview.replay') }}
         </button>
@@ -34,15 +44,13 @@
   const props = defineProps<{
     settings: CommentBubbleType
     fontFamily?: FontFamilyType
-    characterKey?: string // プレビューに使うキャラ(未指定ならキャラなし)
+    characterKey?: string
     character?: CharacterType | null
   }>()
 
-  // 色はキャラの色に固定(CommentDisplay 側の store 参照を上書き)
   const color = computed(() => props.character?.color ?? CharacterColorSchema.parse({}))
   provide(previewColorKey, color)
 
-  // --- キャラクター(hasCharacter な表示タイプだけ。default 画像、なければ最初に画像のある表情) ---
   const layers = computed(() => {
     const images = props.character?.image ?? {}
     const hasSrc = (src?: string[]) => (src ?? []).some((p) => p && p.trim() !== '')
@@ -56,8 +64,9 @@
     return { key: props.characterKey, layers: layers.value.src, animation: layers.value.animation }
   })
 
-  // --- サンプルコメント(displayedComments は新しい順) ---
   const { t } = useI18n()
+
+  let previewCommentId = 0
 
   const buildSamples = (): DisplayedBotMessage[] => {
     const sampleKeys = ['sample1', 'sample2'] as const
@@ -65,7 +74,7 @@
 
     return [
       withDisplay({
-        id: 'preview-0',
+        id: `preview-${previewCommentId++}`,
         timestamp: Date.now(),
         delaySeconds: 0,
         uiKey: 'commentBubble',
@@ -80,8 +89,14 @@
   }
 
   const displayedComments = ref<DisplayedBotMessage[]>([])
+
   const removeComment = (id: string) => {
     displayedComments.value = displayedComments.value.filter((m) => m.id !== id)
+  }
+
+  // サンプルコメントを追加(新しいコメントを先頭にする)
+  const addComment = () => {
+    displayedComments.value = [...buildSamples(), ...displayedComments.value]
   }
 
   // 入場アニメーションをやり直す
