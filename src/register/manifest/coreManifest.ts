@@ -28,7 +28,7 @@ export const coreManifest = defineManifest({
   ],
   games: [gouseiSuikaGame, commentBotGame, userTagRegisterGame],
   componentSets: {
-    commentBubble: ['bubble'],
+    commentBubble: ['bubble', 'mini'],
     gameRanking: ['standard'],
     cookieCounter: ['standard'],
     kujibikiPanel: ['standard'],

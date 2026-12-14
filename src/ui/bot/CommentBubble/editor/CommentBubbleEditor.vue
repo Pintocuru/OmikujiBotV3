@@ -62,6 +62,20 @@
       </option>
     </select>
   </SettingItem>
+
+  <!-- 自動非表示 -->
+  <SettingItem
+    labelKey="uiSettings.commentBubble.autoHide.label"
+    descriptionKey="uiSettings.commentBubble.autoHide.description"
+    layout="vertical"
+  >
+    <input
+      type="checkbox"
+      class="toggle toggle-primary"
+      :checked="bubble.autoHide"
+      @change="(e) => update('autoHide', (e.target as HTMLInputElement).checked)"
+    />
+  </SettingItem>
 </template>
 
 <script setup lang="ts">

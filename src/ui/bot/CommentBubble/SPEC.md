@@ -2,7 +2,7 @@
 
 コメントを吹き出しや掲示板の形で配信画面に表示する UI。
 UI の種別（kind）は `commentBubble`。置き場所は本体 `src/ui/bot/CommentBubble/`。
-kind は増やさず、内部の component セットを増やす設計。本体が bubble セットを持ち、Product が messageBoard セットを足す。
+kind は増やさず、内部の component セットを増やす設計。本体が bubble・mini セットを持ち、Product が messageBoard セットを足す。
 
 ## 表記
 
@@ -13,10 +13,10 @@ kind は増やさず、内部の component セットを増やす設計。本体�
 
 ## 構成
 
-- 本体：bubble セット（`standard` / `left` / `right`）、レイアウト、エディター、設定スキーマ。
+- 本体：bubble セット（`standard` / `left` / `right`）、mini セット（`miniLeft` / `miniRight`）、レイアウト、エディター、設定スキーマ。
 - Product：messageBoard セット（`woodBoard` / `chalkBoard` / `rpgWindow`）。本体の runtime を土台に、registerComponents を差し替える variant レイアウトで足す。
 - セットの選択はパッケージの manifest（`componentSets`）で指定する。`registerComponents` は select を受けて、選ばれたセットだけを登録する。
-- 本体配布（OmikujiBot）には bubble セットのみが入り、messageBoard は入らない。
+- 本体配布（OmikujiBot）には bubble セットのみが入り、messageBoard は入らない。mini セットは coreManifest には入れてあるが、配布パッケージの manifest にはまだ入れていない。
 
 ## モジュールの所有と import 規則
 
@@ -24,7 +24,7 @@ kind は増やさず、内部の component セットを増やす設計。本体�
 
 - 本体所有（Product からは `@/ui/bot/CommentBubble/...` で参照する）：
 - `CommentBubbleRegistry.ts`、`definition.ts`、`CommentBubble.vue`
-- `components/bubble/` 一式、`parts/ShownImage.vue`、`parts/previewColor.ts`
+- `components/bubble/` 一式、`components/mini/` 一式、`parts/ShownImage.vue`、`parts/previewColor.ts`
 - エディター一式、設定スキーマ（`CommentBubbleSchema`）
 - Product 所有（Product 内では相対パス可）：
 - `components/messageBoard/` 一式
@@ -36,6 +36,9 @@ kind は増やさず、内部の component セットを増やす設計。本体�
 - **セット移行で保存データ互換を保つ**。messageBoard を Product へ移した際も、セット名・コンポーネントID・labelKey・メタは変えていない。移行で本体配布から外れたセットは、既存保存データでは未登録通知・無表示になる（β未リリースのため許容）。
 - **専用設定が要るセットは本体側の変更が要る**。Product セット専用の設定項目は、本体の `CommentBubbleSchema` とエディターに足す必要がある。Product だけで設定は増やせない。
 - Product セットの配布パッケージ化はまだしない（「まだ早い」）。
+- **mini セット**：画面の左下・右下に置く、小さなフキダシ（キャラ付き、矢印あり）。表示は最新の 1 件だけで、新しいコメントが来たら即置き換える。
+- **自動非表示は設定（`autoHide`、既定 ON）**：全セット共通で、Product のセットにも効く。OFF のときは表示秒数を無期限にし、次のコメントで置き換わるまで表示し続ける。設定は generator 読み込み時に一度だけ反映する（変更は再読み込み後）。
+- **保持するコメントは 50 件まで**（`useBotDisplay`）。超えた古い分はタイマーを止めて破棄する。
 
 ## 非目標
 

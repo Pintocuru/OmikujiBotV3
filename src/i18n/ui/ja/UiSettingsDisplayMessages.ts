@@ -19,6 +19,10 @@ export const uiSettingsDisplay = {
         description: 'キャラクター画像の横幅',
         current: '現在値: {size}px',
       },
+      autoHide: {
+        label: 'コメントを自動で消す',
+        description: 'オフにすると、次のコメントが来るまで表示し続けます(配信画面の再読み込み後に反映)',
+      },
       preview: {
         replay: '再表示',
         userName: 'テストユーザー',

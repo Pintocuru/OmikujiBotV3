@@ -5,6 +5,8 @@ export const uiComponentMessages = {
       standard: { label: 'スタンダード' },
       left: { label: 'レフト(キャラ左・吹き出し右)' },
       right: { label: 'ライト(キャラ右・吹き出し左)' },
+      miniLeft: { label: 'ミニ・レフト(画面左下・小さな吹き出し)' },
+      miniRight: { label: 'ミニ・ライト(画面右下・小さな吹き出し)' },
     },
     gameRanking: {
       standard: { label: 'スタンダード' },

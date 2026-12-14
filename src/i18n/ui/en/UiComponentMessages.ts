@@ -5,6 +5,8 @@ export const uiComponentMessages = {
       standard: { label: 'Standard' },
       left: { label: 'Left (char left, bubble right)' },
       right: { label: 'Right (char right, bubble left)' },
+      miniLeft: { label: 'Mini left (bottom left, small bubble)' },
+      miniRight: { label: 'Mini right (bottom right, small bubble)' },
     },
     gameRanking: {
       standard: { label: 'Standard' },
