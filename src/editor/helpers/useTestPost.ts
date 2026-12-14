@@ -2,6 +2,7 @@
 import { storeToRefs } from 'pinia'
 import { OmikenCommentSchema } from '@/types/OmikenComment'
 import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
+import { useManagerStore } from '@/manager/stores/useManagerStore'
 import { GameScriptManager } from '@/engine/GameScriptPlay/GameScriptManager'
 import { PlaceholderVariable } from '@/engine/types/VariablePlaceholder'
 import { OmikujiItemType, ScenarioStepType, sortedStepsFromRecord } from '@/types/OmikujiData'
@@ -33,6 +34,7 @@ const MOCK_COMMENT = OmikenCommentSchema.parse({
 
 export function useTestPost() {
   const omikujiStore = useOmikujiStore()
+  const managerStore = useManagerStore()
   const { data } = storeToRefs(omikujiStore)
   const { getAsset } = useGetAssetData()
 
@@ -74,7 +76,7 @@ export function useTestPost() {
 
     const candidates = mikujiBox.omikuji.filter((item) => {
       const criteria = item.lottery.criteria
-      return !criteria || checkAllTriggers(MOCK_COMMENT, criteria)
+      return !criteria || checkAllTriggers(MOCK_COMMENT, criteria, managerStore.isServerConnected)
     })
     const omikujiItem = drawOmikuji(candidates)
 
