@@ -81,6 +81,7 @@ export const scenarioStepMessages = {
     scenarioCall: {
       weight: '重み ({percent}%)',
       label: 'シナリオ',
+      selectLabel: 'シナリオ選択',
       choose: '-- 選択してください --',
       circularShort: '(循環参照)',
       circular: '⚠️ 循環参照: {path}',

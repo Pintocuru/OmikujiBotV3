@@ -73,6 +73,7 @@ export const scenarioStepMessages = {
     scenarioCall: {
       weight: 'Weight ({percent}%)',
       label: 'Scenario',
+      selectLabel: 'Select scenario',
       choose: '-- Select --',
       circularShort: '(circular)',
       circular: '⚠️ Circular reference: {path}',
