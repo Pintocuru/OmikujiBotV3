@@ -44,6 +44,16 @@ export const commentTriggerMessages = {
         label: 'サーバー接続',
         description: 'サーバーと通信できる場合のみ発動',
       },
+      timeRange: {
+        label: '時間帯',
+        description: '指定した時間帯にコメントした場合のみ発動',
+      },
     },
+  },
+  triggerTimeRange: {
+    label: '時間帯',
+    description: '開始時刻を含み、終了時刻は含まない（24時間制）',
+    start: '開始',
+    end: '終了',
   },
 } as const
