@@ -6,7 +6,7 @@
 
     <div class="w-105 mb-4">
       <CommentDisplay
-        :displayed-comments="displayedComments"
+        :displayed-comments="displayedComments.slice(0, 1)"
         :remove-comment="removeComment"
         :motion="settings.bubbleMotion"
         auto-height
