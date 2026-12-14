@@ -5,10 +5,12 @@ import { CountConditionSchema, SyokenConditionValueSchema, type TriggerCondition
 import { commentConditionFields } from '@/types/OmikujiData/events/CommentTriggerSchema'
 
 /** 時間帯条件(開始時刻を含み、終了時刻を含まない) */
-export const CriteriaTimeRangeSchema = z.object({
-  start: z.number().int().min(0).max(23).catch(5),
-  end: z.number().int().min(0).max(23).catch(10),
-}).catch({ start: 5, end: 10 })
+export const CriteriaTimeRangeSchema = z
+  .object({
+    start: z.number().int().min(0).max(23).catch(5),
+    end: z.number().int().min(0).max(23).catch(10),
+  })
+  .catch({ start: 5, end: 10 })
 export type CriteriaTimeRangeType = z.infer<typeof CriteriaTimeRangeSchema>
 
 /**
@@ -23,8 +25,8 @@ export const criteriaThresholdConditions = [
   'count',
   'comment', // 追加のコメント内容
   'expression', // 判定式 (例: <<lc>> > 20)
-  'server',
   'timeRange', // 時間帯
+  'server',
 ] as const satisfies readonly TriggerConditionType[]
 export type CriteriaThresholdCondition = (typeof criteriaThresholdConditions)[number]
 /** 保存データの conditions(string[])から、この版で扱える条件かどうかを判定する */
