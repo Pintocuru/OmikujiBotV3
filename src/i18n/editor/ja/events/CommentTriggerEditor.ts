@@ -44,6 +44,10 @@ export const commentTriggerMessages = {
         label: 'サーバー接続',
         description: 'サーバーと通信できる場合のみ発動',
       },
+      serverOffline: {
+        label: 'サーバー未接続',
+        description: 'サーバーと通信できない場合のみ発動',
+      },
       timeRange: {
         label: '時間帯',
         description: '指定した時間帯にコメントした場合のみ発動',

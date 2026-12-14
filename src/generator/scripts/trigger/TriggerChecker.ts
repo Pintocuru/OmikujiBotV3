@@ -40,6 +40,7 @@ export function checkAllTriggers(
     gift: () => checkGift(omiken, trigger.gift, trigger.giftKinds),
     count: () => checkCount(omiken, trigger.count),
     server: () => isServerConnected,
+    serverOffline: () => !isServerConnected,
     comment: () => checkComment(omiken.comment, trigger.comment),
     username: () => checkUsername(omiken.userName, trigger.usernames),
     // 判定式: 評価できない場合は false
@@ -94,6 +95,7 @@ export function checkNonCommentCriteriaTriggers(
 
   return criteria.conditions.every((condition) => {
     if (condition === 'server') return isServerConnected
+    if (condition === 'serverOffline') return !isServerConnected
     if (condition === 'timeRange') return checkTimeRange(criteria.timeRange.start, criteria.timeRange.end)
     return ignoredConditions.has(condition)
   })

@@ -21,6 +21,7 @@ export const commentTriggerConditions = [
   'username',
   'expression',
   'server',
+  'serverOffline',
 ] as const satisfies readonly TriggerConditionType[]
 export type CommentTriggerCondition = (typeof commentTriggerConditions)[number]
 /** 保存データの conditions(string[])から、この版で扱える条件かどうかを判定する */

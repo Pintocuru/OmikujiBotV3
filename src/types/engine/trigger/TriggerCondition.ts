@@ -11,6 +11,7 @@ export const triggerConditions = [
   'gift',
   'count',
   'server',
+  'serverOffline',
   'username',
   'timeRange',
   'expression',

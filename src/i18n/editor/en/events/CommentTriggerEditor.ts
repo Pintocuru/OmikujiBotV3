@@ -16,6 +16,7 @@ export const commentTriggerMessages = {
       username: { label: 'Username', description: 'Match specified usernames' },
       expression: { label: 'Expression', description: 'Match by expression result' },
       server: { label: 'Server connection', description: 'Trigger only while the server is reachable' },
+      serverOffline: { label: 'Server offline', description: 'Trigger only while the server is unreachable' },
       timeRange: { label: 'Time range', description: 'Match comments sent during the specified hours' },
     },
   },

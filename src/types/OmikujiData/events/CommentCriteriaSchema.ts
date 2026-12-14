@@ -27,6 +27,7 @@ export const criteriaThresholdConditions = [
   'expression', // 判定式 (例: <<lc>> > 20)
   'timeRange', // 時間帯
   'server',
+  'serverOffline',
 ] as const satisfies readonly TriggerConditionType[]
 export type CriteriaThresholdCondition = (typeof criteriaThresholdConditions)[number]
 /** 保存データの conditions(string[])から、この版で扱える条件かどうかを判定する */

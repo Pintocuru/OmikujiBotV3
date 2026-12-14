@@ -9,6 +9,7 @@ export const triggerConditionIcons: Record<TriggerConditionType, LucideIconName>
   gift: 'Gift',
   count: 'Hash',
   server: 'Activity',
+  serverOffline: 'WifiOff',
   username: 'User',
   timeRange: 'Clock',
   expression: 'Code2',
