@@ -25,6 +25,7 @@ export function useApiCore(state: DataManagerType) {
     } catch (error) {
       const err = error as Error
       if (err instanceof ConnectionError) {
+        state.isServerConnected.value = false
         void dialog.alert({
           tone: 'error',
           title: t('manager.messages.connectionError'),
