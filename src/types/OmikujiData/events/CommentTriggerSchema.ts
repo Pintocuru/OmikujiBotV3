@@ -5,6 +5,7 @@ import {
   AccessConditionValueSchema,
   GiftConditionValueSchema,
   GiftKindValueSchema,
+  ServerConditionSchema,
   removedGiftConditions,
   type TriggerConditionType,
 } from '@/types/engine'
@@ -38,6 +39,7 @@ export const commentConditionFields = (category: string) => ({
   giftKinds: normalizedArray(GiftKindValueSchema, `${category}.giftKinds`), // ギフトの種類(空 = 種類を問わない)
   comment: normalizedArray(z.string(), `${category}.comment`), // コメント内容のパターン
   expression: z.string().catch(''),
+  server: ServerConditionSchema, // サーバー接続条件の向き(connected / offline)
 })
 
 export const CommentTriggerSchema = z.object({
