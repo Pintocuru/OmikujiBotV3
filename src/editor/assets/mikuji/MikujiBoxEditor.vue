@@ -53,9 +53,9 @@
   import IconButton from '@/editor/parts/IconButton.vue'
   import type { OmikujiItemType } from '@/types/OmikujiData/'
   import { useTestPost } from '@/editor/helpers/useTestPost'
-  import { useBoxOmikujiList } from './composables/useBoxOmikujiList'
+  import { useMikujiBoxItems } from './composables/useMikujiBoxItems'
   import OmikujiRow from './row/OmikujiRow.vue'
-  import CooldownHelpButton from './cooldown/CooldownHelpButton.vue'
+  import CooldownHelpButton from '@/editor/parts/CooldownHelpButton.vue'
 
   const { t } = useI18n()
 
@@ -66,7 +66,7 @@
   const { postTestMikuji } = useTestPost()
 
   const { omikujiItem, percentages, selectedId, replaceAll, updateItem, setWeight, add, duplicate, remove } =
-    useBoxOmikujiList(toRef(props, 'mikujiKey'))
+    useMikujiBoxItems(toRef(props, 'mikujiKey'))
 
   // ドラッグによる並べ替え
   const draggableItems = computed({

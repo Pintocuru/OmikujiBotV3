@@ -85,8 +85,8 @@ export const scenarioMapMessages = {
         description: 'シナリオを実行せず、このイベントの処理を終了',
       },
       continue: {
-        label: '次のイベントへ進む(continue)',
-        description: 'シナリオを実行せず、次のイベントへ進む',
+        label: '次のみくじ箱へ進む(continue)',
+        description: 'シナリオを実行せず、次のみくじ箱へ進む',
       },
     },
     sound: {

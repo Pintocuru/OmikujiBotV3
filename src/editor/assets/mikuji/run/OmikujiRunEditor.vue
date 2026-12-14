@@ -2,7 +2,13 @@
 <template>
   <div class="space-y-4">
     <!-- 実行内容 -->
-    <SettingItem icon="Zap" v-if="shouldShowKindSelector" labelKey="omikujiItem.editor.kind.label">
+    <!-- TODO: description の i18n を実装 -->
+    <SettingItem
+      icon="Zap"
+      v-if="shouldShowKindSelector"
+      description="おみくじ当選後の処理"
+      labelKey="omikujiItem.editor.kind.label"
+    >
       <div class="flex flex-wrap gap-2">
         <span
           v-for="key in omikujiItemKinds"
@@ -16,27 +22,35 @@
       </div>
     </SettingItem>
 
-    <!-- 実行するシナリオ -->
-    <OmikujiItemScenario :omikujiItem="omikujiItem" @update="updateItem" />
+    <!-- シナリオ選択 -->
+    <OmikujiRunScenario v-if="!isControlItem(omikujiItem)" :omikujiItem="omikujiItem" @update="updateItem" />
 
-    <!-- 制御の種類 (control のみ) -->
-    <SettingItem icon="SlidersHorizontal" v-if="isControlItem(omikujiItem)" labelKey="omikujiItem.editor.command.label">
-      <div class="flex flex-wrap gap-2">
-        <span
-          v-for="command in omikujiControlCommands"
-          :key="command"
-          class="badge cursor-pointer select-none"
-          :class="omikujiItem.command === command ? 'badge-primary' : 'badge-ghost'"
-          @click="updateCommand(command)"
-        >
-          {{ t(`mapText.omikujiControlCommand.${command}.label`) }}
-        </span>
-        <span class="text-xs opacity-70">{{ headerMeta.description }}</span>
-      </div>
-    </SettingItem>
+    <!-- 制御 -->
+    <template v-else>
+      <!-- control のコマンド選択 (control のみ) -->
+      <!-- TODO: description の i18n を実装 -->
+      <SettingItem
+        icon="SlidersHorizontal"
+        labelKey="omikujiItem.editor.command.label"
+        description="次のみくじ箱を行うか"
+      >
+        <div class="flex flex-wrap gap-2">
+          <span
+            v-for="command in omikujiControlCommands"
+            :key="command"
+            class="badge cursor-pointer select-none"
+            :class="omikujiItem.command === command ? 'badge-primary' : 'badge-ghost'"
+            @click="updateCommand(command)"
+          >
+            {{ t(`mapText.omikujiControlCommand.${command}.label`) }}
+          </span>
+          <span class="text-xs opacity-70">{{ commandDescription }}</span>
+        </div>
+      </SettingItem>
 
-    <!-- Control の種類 -->
-    <OmikujiItemControlSettings v-if="isControlItem(omikujiItem)" :item="omikujiItem" @update="updateItem" />
+      <!-- control の評価ブロック・通知設定 -->
+      <OmikujiRunControl :item="omikujiItem" @update="updateItem" />
+    </template>
   </div>
 </template>
 
@@ -53,8 +67,8 @@
   } from '@/types/OmikujiData/'
 
   import SettingItem from '@/editor/parts/SettingItem.vue'
-  import OmikujiItemScenario from './OmikujiItemScenario.vue'
-  import OmikujiItemControlSettings from './OmikujiItemControlSettings.vue'
+  import OmikujiRunScenario from './OmikujiRunScenario.vue'
+  import OmikujiRunControl from './OmikujiRunControl.vue'
 
   const { t } = useI18n()
 
@@ -69,12 +83,10 @@
   type ControlItem = Extract<OmikujiItemType, { kind: 'control' }>
   const isControlItem = (item: OmikujiItemType): item is ControlItem => item.kind === 'control'
 
-  // サブタイトルの表示内容 (control の command 行でのみ描画される)
-  const headerMeta = computed(() => ({
-    description: isControlItem(props.omikujiItem)
-      ? t(`mapText.omikujiControlCommand.${props.omikujiItem.command}.description`)
-      : '',
-  }))
+  // 選択中の command の説明 (control の command 行でのみ描画される)
+  const commandDescription = computed(() =>
+    isControlItem(props.omikujiItem) ? t(`mapText.omikujiControlCommand.${props.omikujiItem.command}.description`) : ''
+  )
 
   // アイテムのプロパティ更新
   const updateItemProperties = (properties: Record<string, unknown>) => {

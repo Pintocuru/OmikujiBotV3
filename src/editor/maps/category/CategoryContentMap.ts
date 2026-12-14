@@ -19,7 +19,7 @@ import ServiceTrigger from '@/editor/events/service/ServiceTrigger.vue'
 import ReactionTriggerEditor from '@/editor/events/reaction/ReactionTriggerEditor.vue'
 import PadTriggerEditor from '@/editor/events/pad/PadTriggerEditor.vue'
 
-import MikujiSettings from '@/editor/assets/mikuji/MikujiSettings.vue'
+import MikujiBoxEditor from '@/editor/assets/mikuji/MikujiBoxEditor.vue'
 import ScenarioStepsEditor from '@/editor/assets/scenarios/ScenarioStepsEditor.vue'
 import PlaceholderValuesEditor from '@/editor/assets/placeholders/PlaceholderValuesEditor.vue'
 import CharacterEditor from '@/editor/assets/characters/CharacterEditor.vue'
@@ -96,7 +96,7 @@ export const categoryContentMap: Record<CategoryType, CategoryContentDef> = {
   mikuji: {
     icon: categoryIconMap.mikuji,
     editor: ItemEditor,
-    item: { component: MikujiSettings, section: stepsSection, modelField: null, keyProp: 'mikujiKey' },
+    item: { component: MikujiBoxEditor, section: stepsSection, modelField: null, keyProp: 'mikujiKey' },
   },
   scenarios: {
     icon: categoryIconMap.scenarios,

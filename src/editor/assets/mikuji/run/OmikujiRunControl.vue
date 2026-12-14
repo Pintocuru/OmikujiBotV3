@@ -12,7 +12,12 @@
   </SettingItem>
 
   <!-- 配信画面への通知 (タイトルが空なら出さない) -->
-  <SettingItem icon="Bell" labelKey="omikujiItem.control.notice.label" layout="vertical">
+  <!-- TODO: description の i18n を実装 -->
+  <SettingItem
+    icon="Bell"
+    labelKey="omikujiItem.control.notice.label"
+    description="ジェネレーターの右下に表示するトースト"
+  >
     <div class="flex flex-col gap-2">
       <div class="flex flex-wrap gap-2">
         <span

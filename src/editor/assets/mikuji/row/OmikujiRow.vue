@@ -3,7 +3,7 @@
 <template>
   <!-- VueDraggable の要素は単一ルートである必要があるため、ダイアログも同じ div の中に置く -->
   <div>
-    <!-- 列幅は MikujiSettings のヘッダーと同じ(変更時は両方を揃えること) -->
+    <!-- 列幅は MikujiBoxEditor のヘッダーと同じ(変更時は両方を揃えること) -->
     <div class="grid grid-cols-[minmax(18rem,1fr)_1rem_16rem_7rem] items-center gap-2">
       <OmikujiRowSummary
         :item="item"
@@ -48,7 +48,7 @@
       size="3xl"
       @update:open="close"
     >
-      <OmikujiItemPriority :omikujiItem="item" @update="emit('update:item', $event)" />
+      <OmikujiConditionEditor :omikujiItem="item" @update="emit('update:item', $event)" />
     </BaseDialog>
 
     <BaseDialog
@@ -59,7 +59,7 @@
       size="3xl"
       @update:open="close"
     >
-      <OmikujiItemEditor :omikujiItem="item" @update="emit('update:item', $event)" />
+      <OmikujiRunEditor :omikujiItem="item" @update="emit('update:item', $event)" />
     </BaseDialog>
   </div>
 </template>
@@ -71,8 +71,8 @@
   import type { OmikujiItemType } from '@/types/OmikujiData/'
   import BaseDialog from '@/editor/parts/BaseDialog.vue'
   import BaseEditor from '@/editor/apps/BaseSettings/BaseEditor.vue'
-  import OmikujiItemEditor from '../item/OmikujiItemEditor.vue'
-  import OmikujiItemPriority from '../item/OmikujiItemPriority.vue'
+  import OmikujiRunEditor from '../run/OmikujiRunEditor.vue'
+  import OmikujiConditionEditor from '../condition/OmikujiConditionEditor.vue'
   import OmikujiRowSummary from './OmikujiRowSummary.vue'
   import OmikujiRowRun from './OmikujiRowRun.vue'
   import OmikujiRowCooldown from './OmikujiRowCooldown.vue'
