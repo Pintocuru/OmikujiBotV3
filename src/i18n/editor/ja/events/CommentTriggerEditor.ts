@@ -40,6 +40,10 @@ export const commentTriggerMessages = {
         label: '判定式',
         description: '式の評価結果で判定',
       },
+      server: {
+        label: 'サーバー接続',
+        description: 'サーバーと通信できる場合のみ発動',
+      },
     },
   },
 } as const
