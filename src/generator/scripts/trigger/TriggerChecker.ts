@@ -40,7 +40,7 @@ export function checkAllTriggers(
     access: () => checkAccess(omiken, trigger.access),
     gift: () => checkGift(omiken, trigger.gift, trigger.giftKinds),
     count: () => checkCount(omiken, trigger.count),
-    server: () => (trigger.server === false ? !isServerConnected : isServerConnected),
+    server: () => (trigger.server ? isServerConnected : !isServerConnected),
     comment: () => checkComment(omiken.comment, trigger.comment),
     username: () => checkUsername(omiken.userName, trigger.usernames),
     // 判定式: 評価できない場合は false
@@ -73,25 +73,13 @@ export function checkCriteriaTriggers(
   return checkTimeRange(criteria.timeRange.start, criteria.timeRange.end)
 }
 
-
 /**
  * コメントイベント以外のおみくじ箱 criteria 判定。
  * コメント・ユーザー情報を持たないイベントでは、時間帯とサーバー接続だけを評価する。
  * 既知のコメント系条件は無視し、未知の条件は安全のため不成立とする。
  */
-export function checkNonCommentCriteriaTriggers(
-  criteria: CriteriaThresholdType,
-  isServerConnected = false
-): boolean {
-  const ignoredConditions = new Set([
-    'username',
-    'access',
-    'gift',
-    'syoken',
-    'count',
-    'comment',
-    'expression',
-  ])
+export function checkNonCommentCriteriaTriggers(criteria: CriteriaThresholdType, isServerConnected = false): boolean {
+  const ignoredConditions = new Set(['username', 'access', 'gift', 'syoken', 'count', 'comment', 'expression'])
 
   return criteria.conditions.every((condition) => {
     if (condition === 'server') return criteria.server === false ? !isServerConnected : isServerConnected
