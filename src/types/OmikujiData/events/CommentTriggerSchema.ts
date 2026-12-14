@@ -38,6 +38,7 @@ export const commentConditionFields = (category: string) => ({
   giftKinds: normalizedArray(GiftKindValueSchema, `${category}.giftKinds`), // ギフトの種類(空 = 種類を問わない)
   comment: normalizedArray(z.string(), `${category}.comment`), // コメント内容のパターン
   expression: z.string().catch(''),
+  server: z.boolean().default(true).catch(true), // サーバー接続条件の向き(true: 接続中のみ / false: 未接続のみ)
 })
 
 export const CommentTriggerSchema = z.object({
