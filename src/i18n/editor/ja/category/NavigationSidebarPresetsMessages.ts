@@ -25,8 +25,8 @@ export const navigationSidebarPresetsMessages = {
       followerUp: { label: 'フォロー感謝', description: 'フォロワーが増えたらお礼を伝える' },
     },
     reactions: {
-      maxLevel: { label: '最大レベル達成', description: '最大レベル達成時に「盛り上がってる～」と表示' },
-      heartBurst: { label: 'ハート盛り上がり', description: 'ハートが盛り上がったらお礼を伝える' },
+      reactionSurge: { label: 'リアクション盛り上がり', description: '直近10秒で50回押されたら「盛り上がってる～」と表示' },
+      heartSurge: { label: 'ハート盛り上がり', description: 'ハートが盛り上がったらお礼を伝える' },
     },
     mikuji: {
       omikuji5: { label: 'おみくじ(5段階)', description: '大吉〜凶の5段階のおみくじ箱です' },

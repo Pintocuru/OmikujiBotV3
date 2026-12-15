@@ -28,8 +28,8 @@ export const navigationSidebarPresetsMessages = {
       followerUp: { label: 'Follow thanks', description: 'Thank new followers' },
     },
     reactions: {
-      maxLevel: { label: 'Max level', description: 'Show "It\'s heating up~" at max level' },
-      heartBurst: { label: 'Heart surge', description: 'Thank when hearts surge' },
+      reactionSurge: { label: 'Reaction surge', description: 'Show "It\'s heating up~" at 50 reactions in 10 seconds' },
+      heartSurge: { label: 'Heart surge', description: 'Thank when hearts surge' },
     },
     mikuji: {
       omikuji5: { label: 'Fortune (5 tiers)', description: 'Five-tier fortune box from great luck to bad' },

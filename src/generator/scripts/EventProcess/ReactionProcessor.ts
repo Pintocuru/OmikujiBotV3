@@ -1,9 +1,11 @@
 // src/generator/scripts/EventProcess/ReactionProcessor.ts
 import { useAppStore } from '@/generator/stores/useAppStore'
-import { evaluateReactionTrigger, getTargetTotal } from '@/generator/scripts/EventProcess/ReactionTriggerEvaluator'
+import {
+  evaluateReactionTrigger,
+  type ReactionTriggerState,
+} from '@/generator/scripts/EventProcess/ReactionTriggerEvaluator'
 import { GetReactions, unsubscribeReactions } from '@/sdk/subscribe/GetReactions'
 import { OmikujiProcessor } from '@/generator/scripts/EventProcess/OmikujiProcessor'
-import { BURST_DECAY_MS } from '@/generator/GeneratorConstants'
 import { describeError, showErrorNotice } from '@/generator/scripts/Notice/showNotice'
 
 export class EventReactionProcessor {
@@ -13,11 +15,8 @@ export class EventReactionProcessor {
   /** 購読の世代。stop / 再 start で進め、古い購読のコールバックを無効にする */
   private session = 0
 
-  /** デケイタイマーのID。null = 未起動 */
-  private decayTimer: ReturnType<typeof setTimeout> | null = null
-
-  /** 前回の評価時点での、ルールごとの対象リアクションの累計(イベントの key → 累計) */
-  private readonly lastTotals = new Map<string, number>()
+  /** ルールごとの評価状態(イベントの key → 状態) */
+  private readonly triggerStates = new Map<string, ReactionTriggerState>()
 
   /**
    * リアクション購読を開始する。
@@ -30,13 +29,10 @@ export class EventReactionProcessor {
     GetReactions((aggregated) => {
       // 停止後(または再起動後)に届いた古い購読のコールバックは無視
       if (session !== this.session) return
-      // リアクション集計を記録し、ルール評価とデケイタイマーをリセット
-      this.store.reactionStats.record(aggregated)
-      this.evaluateReactionRules().catch((error) => {
+      this.evaluateReactionRules(aggregated).catch((error) => {
         console.error('[EventReactionProcessor] リアクションイベントの処理エラー:', error)
         showErrorNotice(`リアクションイベントの処理エラー: ${describeError(error)}`)
       })
-      this._restartDecayTimer()
     })
       .then((ok) => {
         if (!ok) {
@@ -56,27 +52,44 @@ export class EventReactionProcessor {
   stopReactions(): void {
     this.session++
     unsubscribeReactions()
-    this._clearDecayTimer()
     this.store.reactionStats.reset()
-    this.lastTotals.clear()
+    this.triggerStates.clear()
   }
 
   /**
    * 有効なリアクションルールをorder順に評価し、
    * トリガー条件を満たしたルールのおみくじを実行してBotMessageをスケジュールする。
    */
-  private async evaluateReactionRules(): Promise<void> {
+  private async evaluateReactionRules(aggregated: Record<string, number>): Promise<void> {
     const enabledEvents = Object.values(this.store.data.events.reactions)
       .filter((rule) => rule.isEnabled)
       .sort((a, b) => a.order - b.order)
 
-    // 先に全ルールを判定し(判定は同期)、そのあとで順に実行する
     const stats = this.store.reactionStats
+    const now = Date.now()
+    // 記録前の直近回数を測る。閾値未満へ戻っていた windowReach ルールを再武装するため。
+    const previousWindowCounts = new Map(
+      enabledEvents.map((rule) => [
+        rule.key,
+        rule.trigger.comparison === 'windowReach'
+          ? stats.getRecentCount(rule.trigger.reactions, rule.trigger.windowSeconds * 1000, now)
+          : 0,
+      ])
+    )
+    stats.record(aggregated)
+
+    // 先に全ルールを判定し(判定は同期)、そのあとで順に実行する
     const firedEvents = enabledEvents.filter((rule) => {
-      const total = getTargetTotal(rule.trigger, stats)
-      const previousTotal = this.lastTotals.get(rule.key) ?? 0
-      this.lastTotals.set(rule.key, total)
-      return evaluateReactionTrigger(rule.trigger, stats, previousTotal)
+      const state = this.triggerStates.get(rule.key) ?? { previousTotal: 0, windowArmed: true }
+      const result = evaluateReactionTrigger(
+        rule.trigger,
+        stats,
+        state,
+        previousWindowCounts.get(rule.key) ?? 0,
+        now
+      )
+      this.triggerStates.set(rule.key, result.state)
+      return result.fired
     })
 
     for (const rule of firedEvents) {
@@ -91,33 +104,4 @@ export class EventReactionProcessor {
     }
   }
 
-  /**
-   * デケイタイマーをリセットして再起動する。
-   * バーストレベルが0の場合は起動しない。
-   * タイムアウト後にレベルを1下げ、まだ残っていれば再帰的に再起動する。
-   */
-  private _restartDecayTimer(): void {
-    this._clearDecayTimer()
-
-    if (this.store.reactionStats.getBurstState().level === 0) return
-
-    this.decayTimer = setTimeout(() => {
-      const newLevel = this.store.reactionStats.decrementBurstLevel()
-      if (newLevel > 0) {
-        this._restartDecayTimer()
-      } else {
-        this.decayTimer = null
-      }
-    }, BURST_DECAY_MS)
-  }
-
-  /**
-   * デケイタイマーが起動中であればキャンセルする。
-   */
-  private _clearDecayTimer(): void {
-    if (this.decayTimer !== null) {
-      clearTimeout(this.decayTimer)
-      this.decayTimer = null
-    }
-  }
 }
