@@ -12,6 +12,7 @@ const POPUP_MIN_SPACE = 200
 export const useIconPopup = (items: Ref<CharacterItem[]>, enabled: Ref<boolean>) => {
   const activeKey = ref<string | null>(null)
   const popupStyle = ref<Record<string, string>>({})
+  const popupTarget = ref<string | HTMLElement>('body')
   const theme = ref<string | undefined>(undefined)
   const activeItem = computed(() => items.value.find((i) => i.key === activeKey.value) ?? null)
 
@@ -58,6 +59,8 @@ export const useIconPopup = (items: Ref<CharacterItem[]>, enabled: Ref<boolean>)
     openTimer = setTimeout(
       () => {
         popupStyle.value = calcStyle(el.getBoundingClientRect())
+        // ネイティブ dialog はトップレイヤーに表示されるため、内部のポップアップも dialog 内へ Teleport する
+        popupTarget.value = el.closest('dialog[open]') ?? 'body'
         // Teleport 先では data-theme が届かないので、元の位置のテーマを引き継ぐ
         theme.value =
           el.closest('[data-theme]')?.getAttribute('data-theme') ??
@@ -85,5 +88,5 @@ export const useIconPopup = (items: Ref<CharacterItem[]>, enabled: Ref<boolean>)
     window.removeEventListener('resize', closeNow)
   })
 
-  return { activeItem, popupStyle, theme, scheduleOpen, scheduleClose, keepOpen, closeNow }
+  return { activeItem, popupStyle, popupTarget, theme, scheduleOpen, scheduleClose, keepOpen, closeNow }
 }
