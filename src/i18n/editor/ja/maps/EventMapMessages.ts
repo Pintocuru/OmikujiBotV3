@@ -6,21 +6,13 @@ export const eventMapMessages = {
         label: '増加した',
         description: '累計がnの倍数に達するたびに発火（例：100回ごと）',
       },
-      burstSustain: {
-        label: '増加した(レベル参照)',
-        description: '指定レベル以上で、n回押されるたびに発火',
-      },
       equal: {
         label: '指定値と等しい',
         description: '累計が指定値に一致したとき1回だけ発火',
       },
-      burstReach: {
-        label: 'レベルアップ時',
-        description: '指定レベルに達した瞬間に1回だけ発火',
-      },
-      burstDrop: {
-        label: 'レベルダウン時',
-        description: '指定レベル以下になった瞬間に1回だけ発火',
+      windowReach: {
+        label: '直近で盛り上がった',
+        description: '直近の秒数以内にしきい値回数以上押された瞬間に1回だけ発火',
       },
     },
     serviceCondition: {

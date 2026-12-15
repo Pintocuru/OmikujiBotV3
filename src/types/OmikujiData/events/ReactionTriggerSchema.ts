@@ -20,7 +20,7 @@ export type ReactionKeyType = YoutubeReactionType
 /**
  * 比較条件の種類(Reaction)
  */
-export const reactionConditions = ['milestone', 'burstSustain', 'equal', 'burstReach', 'burstDrop'] as const
+export const reactionConditions = ['milestone', 'equal', 'windowReach'] as const
 
 // スキーマと型の定義
 export const ReactionConditionSchema = z.enum(reactionConditions)
@@ -34,7 +34,7 @@ export const ReactionTriggerSchema = z.object({
   platform: z.enum(['youtube']).default('youtube'),
   reactions: normalizedArray(YoutubeReactionSchema, 'events.reactions.trigger.reactions'), // 押された対象(空配列は対象なし)
   comparison: ReactionConditionSchema.default('milestone').catch('milestone'), // 条件種別
-  value: z.number().int().min(0).default(1).catch(1), // 閾値（burstSustain: 0/1は毎回発火、等）
-  triggerLevel: z.number().int().min(0).max(3).default(0).catch(0), // burstReach/burstSustain で使用: このレベル以上で有効
+  value: z.number().int().min(0).default(1).catch(1), // 閾値（windowReach: 直近windowSeconds秒でこの回数以上）
+  windowSeconds: z.number().int().min(1).max(600).default(10).catch(10), // windowReach で使用する直近の秒数
 })
 export type ReactionTriggerType = z.infer<typeof ReactionTriggerSchema>

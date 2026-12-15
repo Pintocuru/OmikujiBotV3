@@ -41,8 +41,9 @@ export const eventTriggersMessages = {
     thresholdLabel: 'Threshold',
     thresholdDescription: 'Value used by the condition',
     thresholdPlaceholder: 'e.g. 10',
-    levelLabel: 'Fire by level',
-    levelDescription: 'Fire based on reaction count level',
+    windowLabel: 'Recent seconds',
+    windowDescription: 'Count reactions pressed within this many seconds',
+    windowPlaceholder: 'e.g. 10',
   },
   timerInterval: {
     modeLabel: 'Mode',
