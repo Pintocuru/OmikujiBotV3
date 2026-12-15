@@ -1,7 +1,7 @@
 <!-- src/editor/content/TopPage.vue -->
 <!-- TOPページの殻。各セクションは top/ 配下、共通の操作は composables/useTopItemActions に分けている -->
 <template>
-  <SectionCard icon="Home" labelKey="topPage.label">
+  <div class="card bg-base-200 p-4">
     <div class="space-y-4">
       <TopUiSection />
       <TopCharacterSection @edit="openEdit" />
@@ -16,7 +16,7 @@
 
     <!-- 基本設定の編集ダイアログ(対象アイテムを一時選択して開く) -->
     <ItemEditDialog v-model:open="editOpen" />
-  </SectionCard>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -25,7 +25,6 @@
   import { eventCategory, type CategoryType } from '@/types/OmikujiData'
   import { useNavigationStore } from '@/editor/stores/useNavigationStore'
   import { useGetEventData } from '@/editor/stores/useGetEventData'
-  import SectionCard from '@/editor/parts/SectionCard.vue'
   import ItemEditDialog from './summary/ItemEditDialog.vue'
   import TopUiSection from './top/TopUiSection.vue'
   import TopCharacterSection from './top/TopCharacterSection.vue'

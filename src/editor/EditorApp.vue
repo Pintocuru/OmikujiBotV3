@@ -6,13 +6,15 @@
 
     <!-- メインコンテンツ -->
     <div class="h-full overflow-y-auto p-4 pb-16 xl:pl-64">
-      <NavigationBar v-if="!isDevWorld" />
-      <!-- デブワールド(NoData) -->
-      <AppDevWorld v-if="isDevWorld" />
-      <!-- トップページ -->
-      <TopPage v-else-if="isTopPage" />
-      <!-- 各種コンテンツエリア -->
-      <ContentArea v-else />
+      <div class="mx-auto max-w-5xl">
+        <NavigationBar v-if="!isDevWorld" />
+        <!-- デブワールド(NoData) -->
+        <AppDevWorld v-if="isDevWorld" />
+        <!-- トップページ -->
+        <TopPage v-else-if="isTopPage" />
+        <!-- 各種コンテンツエリア -->
+        <ContentArea v-else />
+      </div>
     </div>
   </div>
 </template>
