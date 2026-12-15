@@ -1,5 +1,5 @@
 <!-- src/editor/parts/SubSection.vue -->
-<!-- SectionCard の中の副題つきブロック(SubSectionHeader + 中身)。sectionKey があるときは、SectionTabs で選択中のものだけ表示する -->
+<!-- コンテンツカードの中の副題つきブロック(SubSectionHeader + 中身)。sectionKey があるときは、SectionTabs で選択中のものだけ表示する -->
 <template>
   <section v-show="isActive" :id="sectionKey ? `section-${sectionKey}` : undefined" class="space-y-2">
     <SubSectionHeader :icon="icon" :title-key="titleKey" :description-key="descriptionKey" />

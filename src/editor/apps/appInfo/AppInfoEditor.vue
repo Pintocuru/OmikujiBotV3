@@ -1,6 +1,6 @@
 <!-- src/editor/apps/appInfo/AppInfoEditor.vue -->
 <template>
-  <!-- セクションのタブ。スクロールしても隠れないよう上に貼り付ける(左右は外枠 SectionCard の p-4 の分だけ広げる) -->
+  <!-- セクションのタブ。スクロールしても隠れないよう上に貼り付ける(左右は外枠カードの p-4 の分だけ広げる) -->
   <div class="flex-wrap sticky top-0 z-10 -mx-4 bg-base-200 px-4 py-2">
     <IconRadioGroup
       v-model="selectedSection"
