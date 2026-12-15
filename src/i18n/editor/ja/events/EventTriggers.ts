@@ -45,8 +45,9 @@ export const eventTriggersMessages = {
     thresholdLabel: 'しきい値',
     thresholdDescription: '条件に使用する値',
     thresholdPlaceholder: '例：10',
-    levelLabel: 'レベルでの発動',
-    levelDescription: 'リアクション数に応じて発動',
+    windowLabel: '直近の秒数',
+    windowDescription: 'この秒数以内に押された回数で判定',
+    windowPlaceholder: '例：10',
   },
   timerInterval: {
     modeLabel: 'モード',

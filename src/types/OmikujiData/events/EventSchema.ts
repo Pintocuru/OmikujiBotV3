@@ -69,11 +69,36 @@ export type ServiceEventType = z.infer<typeof ServiceEventSchema>
 /**
  * reaction スキーマ
  */
-export const ReactionEventSchema = BaseEventSchema.extend({
+const ReactionEventBaseSchema = BaseEventSchema.extend({
   // 旧データは 'reaction' (単数) だった。catch で 'reactions' に直して読む
   kind: z.literal('reactions').default('reactions').catch('reactions'),
   trigger: normalizedObject(ReactionTriggerSchema, 'events.reactions.trigger'),
 })
+
+const legacyBurstComparisons = new Set(['burstReach', 'burstSustain', 'burstDrop'])
+
+/**
+ * 旧レベル条件は意味の違う新条件へ変換せず、イベントを無効化して再設定してもらう。
+ * trigger は新条件の初期値に寄せ、配信者が秒数・回数を設定し直せる形にする。
+ */
+export const ReactionEventSchema = z.preprocess((raw) => {
+  if (!raw || typeof raw !== 'object') return raw
+  const event = raw as Record<string, unknown>
+  const trigger = event.trigger
+  if (!trigger || typeof trigger !== 'object') return raw
+  const comparison = (trigger as Record<string, unknown>).comparison
+  if (typeof comparison !== 'string' || !legacyBurstComparisons.has(comparison)) return raw
+  return {
+    ...event,
+    isEnabled: false,
+    trigger: {
+      ...(trigger as Record<string, unknown>),
+      comparison: 'windowReach',
+      value: 50,
+      windowSeconds: 10,
+    },
+  }
+}, ReactionEventBaseSchema)
 export type ReactionEventType = z.infer<typeof ReactionEventSchema>
 
 /**

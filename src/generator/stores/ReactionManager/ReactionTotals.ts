@@ -39,6 +39,18 @@ export class ReactionTotals {
     return Object.values(this.total).reduce((a, b) => a + b, 0)
   }
 
+  getRecentCount(types: YoutubeReactionType[], windowMs: number, now: number): number {
+    const target = new Set(types)
+    const from = now - windowMs
+    let count = 0
+    for (let i = this.history.length - 1; i >= 0; i--) {
+      const item = this.history[i]
+      if (item.timestamp <= from) break
+      if (target.has(item.type)) count++
+    }
+    return count
+  }
+
   getHistory() {
     return [...this.history]
   }
