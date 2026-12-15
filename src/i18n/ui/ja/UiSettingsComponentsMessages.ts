@@ -126,10 +126,6 @@ export const uiSettingsComponents = {
         label: 'レイアウト',
         description: 'ジェネレーターで使用するレイアウトを切り替え',
       },
-      common: {
-        label: 'フォント設定',
-        description: 'UI 全体で使うフォントを設定',
-      },
     },
   },
 } as const
