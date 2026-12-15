@@ -1,4 +1,4 @@
-// src/editor/assets/characters/CharacterImage/composables/useEmotionDraft.ts
+// src/editor/assets/characters/image/composables/useEmotionDraft.ts
 import { ref } from 'vue'
 import type { CharacterImageSetType, CharacterImageType, CharacterAnimationType } from '@/types/OmikujiData'
 

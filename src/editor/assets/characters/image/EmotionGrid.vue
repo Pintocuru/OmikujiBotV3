@@ -1,4 +1,4 @@
-<!-- src/editor/assets/characters/CharacterImage/EmotionGrid.vue -->
+<!-- src/editor/assets/characters/image/EmotionGrid.vue -->
 <template>
   <VueDraggable
     v-if="!readonly"

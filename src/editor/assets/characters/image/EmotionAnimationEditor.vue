@@ -1,4 +1,4 @@
-<!-- src/editor/assets/characters/CharacterImage/EmotionAnimationEditor.vue -->
+<!-- src/editor/assets/characters/image/EmotionAnimationEditor.vue -->
 <template>
   <div class="space-y-3">
     <div class="text-xs font-medium text-base-content/60 mb-1">{{ t('characterImage.animation.title') }}</div>

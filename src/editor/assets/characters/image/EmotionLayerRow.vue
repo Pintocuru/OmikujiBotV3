@@ -1,4 +1,4 @@
-<!-- src/editor/assets/characters/CharacterImage/EmotionLayerRow.vue -->
+<!-- src/editor/assets/characters/image/EmotionLayerRow.vue -->
 <!-- レイヤー1枚ぶん: パス入力・(1枚目だけ)画像を検出・並び替え・削除・読み込み状態・プレビュー -->
 <template>
   <div class="border rounded p-2 bg-base-200 space-y-1">

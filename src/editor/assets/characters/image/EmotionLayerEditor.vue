@@ -1,4 +1,4 @@
-<!-- src/editor/assets/characters/CharacterImage/EmotionLayerEditor.vue -->
+<!-- src/editor/assets/characters/image/EmotionLayerEditor.vue -->
 <template>
   <div class="space-y-2">
     <div class="flex items-center gap-1 mb-1">

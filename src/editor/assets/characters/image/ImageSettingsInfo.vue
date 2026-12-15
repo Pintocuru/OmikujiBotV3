@@ -1,4 +1,4 @@
-<!-- src/editor/assets/characters/CharacterImage/ImageSettingsInfo.vue -->
+<!-- src/editor/assets/characters/image/ImageSettingsInfo.vue -->
 <!-- 画像設定のヘルプの中身 (HelpButton のスロットに入れて使う) -->
 <template>
   <p>

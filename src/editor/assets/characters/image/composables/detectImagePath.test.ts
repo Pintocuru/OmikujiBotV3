@@ -1,4 +1,4 @@
-// src/editor/assets/characters/CharacterImage/composables/detectImagePath.test.ts
+// src/editor/assets/characters/image/composables/detectImagePath.test.ts
 import { describe, expect, it, vi } from 'vitest'
 import { detectImagePath } from './detectImagePath'
 

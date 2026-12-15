@@ -1,4 +1,4 @@
-// src/editor/assets/characters/CharacterImage/composables/emotionOperations.ts
+// src/editor/assets/characters/image/composables/emotionOperations.ts
 import type { CharacterImageSetType, CharacterImageType } from '@/types/OmikujiData'
 
 // 数字だけのキーは JS の仕様でオブジェクトの先頭に昇順で並び、ドラッグした並び順を保存できないため使わせない
