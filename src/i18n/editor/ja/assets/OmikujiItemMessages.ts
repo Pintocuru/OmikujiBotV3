@@ -50,8 +50,6 @@ export const omikujiItemMessages = {
       pick: 'シナリオを選ぶ',
       edit: 'シナリオを編集',
       create: '新しいシナリオを作成する',
-      shared: '他に {count} 件のおみくじでも使用',
-      controlNote: 'シナリオを実行せず、処理の流れを制御',
       dialog: {
         title: 'シナリオを選択',
         search: '名前・説明・Key で絞り込み',
@@ -60,13 +58,8 @@ export const omikujiItemMessages = {
       },
     },
     header: {
-      name: {
-        label: '運勢の種類',
-        description: '識別しやすい名前',
-      },
       cooldown: {
         label: 'クールダウン',
-        description: '実行後、この秒数の間、これより小さい値のおみくじをブロック',
         inputTitle: 'クールダウン(秒)',
         unit: '秒',
       },
