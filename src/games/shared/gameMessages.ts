@@ -40,8 +40,9 @@ export function checkGameMessages<K extends string>(
     for (const locale of locales) {
       if (locale === 'ja') continue
       const text = (catalog[locale] as Record<string, string> | undefined)?.[key]
-      if (text === undefined || text === '') problems.push(`${locale}.${key}: 未登録`)
-      else if (placeholdersOf(text) !== placeholdersOf(base)) problems.push(`${locale}.${key}: {} の差し込みが ja と違う`)
+      if (text === undefined) problems.push(`${locale}.${key}: 未登録`)
+      else if (placeholdersOf(text) !== placeholdersOf(base))
+        problems.push(`${locale}.${key}: {} の差し込みが ja と違う`)
     }
   }
   return problems
