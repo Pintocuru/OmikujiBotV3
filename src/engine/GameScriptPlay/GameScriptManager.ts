@@ -1,6 +1,12 @@
 // src/engine/GameScriptPlay/GameScriptManager.ts
-import { ScriptClass, ScriptResult } from '@/games/types'
-import { ScenarioStepGameScriptType, GameScriptKey, isGameScriptKey } from '@/types/OmikujiData'
+import { GameRunContext, ScriptClass, ScriptResult } from '@/games/types'
+import {
+  DEFAULT_GAME_LOCALE,
+  GameLocaleType,
+  ScenarioStepGameScriptType,
+  GameScriptKey,
+  isGameScriptKey,
+} from '@/types/OmikujiData'
 import { OmikenCommentType } from '@/types/OmikenComment'
 import { getGameScriptLoader, getRegisteredGameScriptKeys } from '@/games/gameScriptRegistry'
 import { GameStateType } from '@/types/api'
@@ -18,6 +24,15 @@ const translateBuildMismatch = (key: string, values?: Record<string, string>) =>
 
 export class GameScriptManager {
   private scriptInstances: Record<string, ScriptClass> = {}
+
+  /**
+   * @param getLocale 配信中にゲームが話す言語(設定の generator.locale)。実行のたびに呼ぶので、設定変更が次の実行から反映される
+   */
+  constructor(private readonly getLocale: () => GameLocaleType = () => DEFAULT_GAME_LOCALE) {}
+
+  private createContext(): GameRunContext {
+    return { locale: this.getLocale() }
+  }
 
   /** キャッシュ → なければ gameExecuteMap から動的 import で解決 */
   private async loadScript(scriptKey: string): Promise<ScriptClass> {
@@ -52,7 +67,7 @@ export class GameScriptManager {
     try {
       const script = await this.loadScript(scriptKey)
       // await しないと run が async の場合に例外を拾えない
-      return await script.run(queryString, characterKey, omiken)
+      return await script.run(queryString, characterKey, omiken, this.createContext())
     } catch (error) {
       // データ不一致: 画面表示 + わんコメへのシステムメッセージ(コンソールエラーの代わり)
       if (error instanceof BuildMismatchError) {
@@ -83,7 +98,7 @@ export class GameScriptManager {
     if (!script.sampleRun) return 'テストに対応していないスクリプトです'
 
     try {
-      return await script.sampleRun(queryString)
+      return await script.sampleRun(queryString, this.createContext())
     } catch (error) {
       return `スクリプト実行エラー(${scriptKey}): ${error}`
     }

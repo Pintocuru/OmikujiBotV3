@@ -10,11 +10,12 @@ import { ExpressionEngine } from '@/engine/VariablePlaceholder/ExpressionEngine'
 import { PlaceholderVariable } from '@/engine/types/VariablePlaceholder'
 import { GameScriptManager } from '@/engine/GameScriptPlay/GameScriptManager'
 import type { TeamScoresType, WinnerType } from '@/types/api'
+import type { GameLocaleType } from '@/types/OmikujiData'
 
 /**
  * 配信の数値を持つ Service を作る
  */
-export function createAppServices() {
+export function createAppServices(getGameLocale?: () => GameLocaleType) {
   const userStats = new UserStatsManager(shallowReactive(new Map()))
   const userStatsSync = new UserStatsControlSync(
     userStats,
@@ -22,7 +23,7 @@ export function createAppServices() {
     shallowReactive({ current: null as WinnerType | null }),
     shallowReactive({ current: {} as TeamScoresType })
   )
-  const scriptManager = new GameScriptManager()
+  const scriptManager = new GameScriptManager(getGameLocale)
   const serviceMetaStore = ServiceMetaStore.getInstance()
   const streamStats = new StreamStatsManager()
   const placeholderVariable = new PlaceholderVariable(shallowReactive(new ExpressionEngine()))

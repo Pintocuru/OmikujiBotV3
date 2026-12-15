@@ -41,6 +41,10 @@ export const appInfoEditorMessages = {
           description: 'コメントを受け取るアプリ（現在はわんコメのみ）',
           options: { OneComme: 'わんコメ' },
         },
+        locale: {
+          label: '配信の言語',
+          description: 'ゲームが配信中に話す言語(エディターの表示言語とは別)',
+        },
         basicDelaySeconds: {
           label: '投稿の基本遅延時間',
           description: 'BOTメッセージの表示や投稿を遅延（秒）',

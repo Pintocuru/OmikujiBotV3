@@ -1,11 +1,12 @@
 // src/games/scripts/game/GouseiSuika/gameConfigs.ts
 import { ScenarioStepWordPartyType } from '@/types/OmikujiData'
+import type { GameMode } from './params'
 
 /**
  * 型定義
  */
-// 各ゲーム（例: suika）がキー
-export type GameConfigs = Record<string, GameConfigDetails>
+// 各ゲーム(mode)がキー
+export type GameConfigs = Record<GameMode, GameConfigDetails>
 
 export type GameConfigDetails = {
   small: GameConfigItem[] // small ゲーム設定の配列
@@ -41,7 +42,7 @@ export const GAME_CONSTANTS = {
 
 export const GAME_CONFIGS: GameConfigs = {
   // スイカゲーム
-  スイカ: {
+  watermelon: {
     small: [
       { chance: 67, times: 15, points: 1, partyId: 'Strawber' }, // いちご：1点
       { chance: 50, times: 15, points: 3, partyId: 'Grape1Be' }, // ぶどう：3点
@@ -60,7 +61,7 @@ export const GAME_CONFIGS: GameConfigs = {
   },
 
   // カボチャゲーム
-  カボチャ: {
+  pumpkin: {
     small: [
       { chance: 67, times: 15, points: 1, partyId: 'Strawber' }, // いちご strawberry
       { chance: 50, times: 15, points: 3, partyId: 'Grape1Be' }, // ぶどう grape
@@ -80,7 +81,7 @@ export const GAME_CONFIGS: GameConfigs = {
   },
 
   // クジラゲーム
-  クジラ: {
+  whale: {
     small: [
       { chance: 50, times: 5, points: 11, partyId: 'Clownfis' }, // クマノミ
       { chance: 50, times: 5, points: 22, partyId: 'Jellyfis' }, // クラゲ

@@ -17,7 +17,11 @@ export const scenarioMapMessages = {
     },
     gameParams: {
       GouseiSuika: {
-        mode: { label: 'Mode', description: 'Fruit types to play with' },
+        mode: {
+          label: 'Mode',
+          description: 'Fruit types to play with',
+          options: { watermelon: 'Watermelon', pumpkin: 'Pumpkin', whale: 'Whale' },
+        },
         life: { label: 'Life', description: 'Game lives (1–99). Blank defaults to 3' },
       },
       CommentBot: {

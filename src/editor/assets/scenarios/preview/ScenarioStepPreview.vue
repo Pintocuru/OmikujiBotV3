@@ -94,14 +94,16 @@
   })
 
   // gameScript: sampleRun の返り値をプレビュー用メッセージにする
-  const scriptManager = new GameScriptManager()
+  const scriptManager = new GameScriptManager(() => data.value.settings.generator.locale)
   const gameScriptMessage = ref('')
   let gameScriptRequestId = 0
 
   watch(
     () => {
       const a = props.step
-      return a.kind === 'gameScript' ? ([a.scriptKey, a.queryString, messageKey.value] as const) : null
+      return a.kind === 'gameScript'
+        ? ([a.scriptKey, a.queryString, messageKey.value, data.value.settings.generator.locale] as const)
+        : null
     },
     async (args) => {
       if (!args) return
