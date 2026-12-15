@@ -48,6 +48,7 @@
     :selected-icon-key="iconKey"
     :icon-size="iconSize"
     :popup-style="popupStyle"
+    :teleport-target="popupTarget"
     :theme="theme"
     @select="selectIcon(activeItem, $event)"
     @enter="keepOpen"
@@ -82,10 +83,8 @@
   }>()
 
   const { items } = useCharacterItems()
-  const { activeItem, popupStyle, theme, scheduleOpen, scheduleClose, keepOpen, closeNow } = useIconPopup(
-    items,
-    toRef(props, 'isIconKey')
-  )
+  const { activeItem, popupStyle, popupTarget, theme, scheduleOpen, scheduleClose, keepOpen, closeNow } =
+    useIconPopup(items, toRef(props, 'isIconKey'))
 
   // 常時表示の画像: 選択中のキャラは選択した表情、それ以外は default
   const displayLayers = (item: CharacterItem) => {

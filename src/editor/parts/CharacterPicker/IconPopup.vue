@@ -1,6 +1,6 @@
 <!-- src/editor/parts/CharacterPicker/IconPopup.vue -->
 <template>
-  <Teleport to="body">
+  <Teleport :to="teleportTarget">
     <div
       class="fixed z-1000 rounded-box border border-base-300 bg-base-100 p-2 text-base-content shadow-xl"
       :data-theme="theme"
@@ -48,6 +48,7 @@
     selectedIconKey: string
     iconSize: number
     popupStyle: Record<string, string>
+    teleportTarget: string | HTMLElement
     theme?: string
   }>()
 
