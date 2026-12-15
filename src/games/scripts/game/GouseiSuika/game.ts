@@ -37,7 +37,7 @@ export class GachaGame {
       {
         kind: 'wordParty',
         delaySeconds: GAME_CONSTANTS.EMOJI_DELAY,
-        wordPartyId: this.params.mode === 'クジラ' ? 'Marimoj8' : 'CherrylB',
+        wordPartyId: this.params.mode === 'whale' ? 'Marimoj8' : 'CherrylB',
         repeat: 1,
       },
     ]

@@ -38,7 +38,7 @@ export function useTestPost() {
   const { data } = storeToRefs(omikujiStore)
   const { getAsset } = useGetAssetData()
 
-  const scriptManager = new GameScriptManager()
+  const scriptManager = new GameScriptManager(() => data.value.settings.generator.locale)
   const placeholderVariable = new PlaceholderVariable()
 
   // 重みは lottery を持つ種別のみ。log は 1 扱い

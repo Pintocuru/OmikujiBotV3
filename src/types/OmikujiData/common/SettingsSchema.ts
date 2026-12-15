@@ -13,11 +13,24 @@ export const locales = [
 ] as const
 export type LocaleType = (typeof locales)[number]['value']
 
+// 配信中にゲーム(GameScript)が話す言語。エディターの表示言語(locales)とは別に持つ
+export const gameLocales = [
+  { value: 'ja', label: '日本語' },
+  { value: 'en', label: 'English' },
+  { value: 'ko', label: '한국어' },
+] as const
+export type GameLocaleType = (typeof gameLocales)[number]['value']
+export const DEFAULT_GAME_LOCALE: GameLocaleType = 'ja'
+
 const GeneratorSettingsSchema = z.object({
   commentType: z.enum(commentModeTypes).default('OneComme').catch('OneComme'),
   soundEnabled: z.boolean().default(true).catch(true),
   basicDelaySeconds: z.number().min(0).max(5).default(1).catch(1),
   showCooldownNotice: z.boolean().default(true).catch(true),
+  locale: z
+    .enum(gameLocales.map((l) => l.value) as [GameLocaleType, ...GameLocaleType[]])
+    .default(DEFAULT_GAME_LOCALE)
+    .catch(DEFAULT_GAME_LOCALE),
 })
 
 const EditorSettingsSchema = z.object({

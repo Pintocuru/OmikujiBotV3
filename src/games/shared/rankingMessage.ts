@@ -19,9 +19,9 @@ interface BuildRankingMessageParams {
 /**
  * ユーザー情報を準備（omikenの有無を吸収）
  */
-export function prepareUserInfo(omiken?: OmikenCommentType): UserNameType {
+export function prepareUserInfo(omiken?: OmikenCommentType, fallbackName: string = UNKNOWN_NAME): UserNameType {
   return UserNameSchema.parse({
-    userName: UNKNOWN_NAME,
+    userName: fallbackName,
     userId: UNKNOWN_NAME,
     ...omiken,
   })

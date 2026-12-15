@@ -57,7 +57,7 @@ export const useAppStore = defineStore('app', () => {
   const botMessageActions = useBotMessageActions()
 
   // 各種Service
-  const services = createAppServices()
+  const services = createAppServices(() => data.value.settings.generator.locale)
 
   return {
     data,

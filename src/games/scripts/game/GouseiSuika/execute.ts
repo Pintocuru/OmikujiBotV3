@@ -1,7 +1,8 @@
 // src/games/scripts/game/GouseiSuika/execute.ts
 import { ScenarioStepMessageSchema, ScenarioStepType } from '@/types/OmikujiData'
 import { OmikenCommentType } from '@/types/OmikenComment'
-import { ScriptClass, ScriptResult } from '@/games/types'
+import { GameRunContext, ScriptClass, ScriptResult } from '@/games/types'
+import { DEFAULT_GAME_LOCALE } from '@/types/OmikujiData'
 
 import { GameParams, GameParamsSchema } from './params'
 import { buildBotMessageRanking, prepareUserInfo } from '@/games/shared/rankingMessage'
@@ -9,14 +10,16 @@ import { parseQueryString } from '@/games/shared/parseQueryString'
 import { buildVariableStep } from '@/games/shared/variableStep'
 import { OUTPUT_POINTS } from './meta'
 import { GachaGame } from './game'
+import { msg } from './messages'
 
 export class ExecuteScript implements ScriptClass {
-  run(queryString: string, characterKey: string, omiken?: OmikenCommentType): ScriptResult {
+  run(queryString: string, characterKey: string, omiken?: OmikenCommentType, ctx?: GameRunContext): ScriptResult {
+    const locale = ctx?.locale ?? DEFAULT_GAME_LOCALE
     const params = this.parseParams(queryString)
     const gameResult = new GachaGame(params).play()
 
-    const user = prepareUserInfo(omiken)
-    const bubbleText = `${user.userName}の得点は${gameResult.points}!`
+    const user = prepareUserInfo(omiken, msg(locale, 'botName'))
+    const bubbleText = msg(locale, 'score', { user: user.userName, points: gameResult.points })
 
     // omiken(コメント)がある場合のみランキング用メッセージを付与
     const rankingMessages = omiken
@@ -24,7 +27,7 @@ export class ExecuteScript implements ScriptClass {
           buildBotMessageRanking({
             user,
             score: gameResult.points,
-            symbol: params.mode,
+            symbol: msg(locale, `mode.${params.mode}`),
             gameKey: 'GouseiSuika',
           }),
         ]
@@ -39,10 +42,11 @@ export class ExecuteScript implements ScriptClass {
     }
   }
 
-  sampleRun(queryString: string): string {
+  sampleRun(queryString: string, ctx?: GameRunContext): string {
+    const locale = ctx?.locale ?? DEFAULT_GAME_LOCALE
     const params = this.parseParams(queryString)
     const gameResult = new GachaGame(params).play()
-    return `[ユーザー名]の得点は${gameResult.points}!`
+    return msg(locale, 'score', { user: msg(locale, 'sampleUser'), points: gameResult.points })
   }
 
   private parseParams(queryString: string): GameParams {

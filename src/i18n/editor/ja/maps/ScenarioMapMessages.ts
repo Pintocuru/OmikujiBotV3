@@ -18,7 +18,11 @@ export const scenarioMapMessages = {
     // ゲームの入力欄・出力変数の説明 (宣言は src/games/scripts/**/meta.ts)
     gameParams: {
       GouseiSuika: {
-        mode: { label: 'モード', description: '遊ぶ果物の種類' },
+        mode: {
+          label: 'モード',
+          description: '遊ぶ果物の種類',
+          options: { watermelon: 'スイカ', pumpkin: 'カボチャ', whale: 'クジラ' },
+        },
         life: { label: 'ライフ', description: 'ゲームのライフ (1〜99)。空欄なら 3' },
       },
       CommentBot: {

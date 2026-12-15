@@ -26,6 +26,25 @@
     </select>
   </SettingItem>
 
+  <!-- 配信の言語(ゲームが配信中に話す言語。エディターの表示言語とは別) -->
+  <SettingItem
+    icon="Languages"
+    labelKey="appInfoEditor.settings.generator.locale.label"
+    descriptionKey="appInfoEditor.settings.generator.locale.description"
+    :showReset="true"
+    @reset="reset('generator', 'locale')"
+  >
+    <select
+      :value="settings.generator.locale"
+      @change="(e) => update('generator', { locale: (e.target as HTMLSelectElement).value as GameLocaleType })"
+      class="select select-bordered w-full max-w-xs"
+    >
+      <option v-for="locale in gameLocales" :key="locale.value" :value="locale.value">
+        {{ locale.label }}
+      </option>
+    </select>
+  </SettingItem>
+
   <!-- 基本ディレイ時間設定 -->
   <SettingItem
     icon="Timer"
@@ -108,7 +127,13 @@
   import SubSectionHeader from '@/editor/parts/SubSectionHeader.vue'
   import { playSoundResolved } from '@/common/sounds'
   import { soundMap } from '@/maps/OmikujiData'
-  import { commentModeTypes, type CommentModeType, type SoundKeyType } from '@/types/OmikujiData'
+  import {
+    commentModeTypes,
+    gameLocales,
+    type CommentModeType,
+    type GameLocaleType,
+    type SoundKeyType,
+  } from '@/types/OmikujiData'
   import { isDev } from '@/common/AppEnv'
 
   const { t } = useI18n()

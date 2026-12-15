@@ -20,6 +20,10 @@ export const appInfoEditorMessages = {
           description: 'App that receives comments (currently OneComme only)',
           options: { OneComme: 'OneComme' },
         },
+        locale: {
+          label: 'Stream language',
+          description: 'Language the games speak during the stream (separate from the editor language)',
+        },
         basicDelaySeconds: { label: 'Base post delay', description: 'Delay for BOT message display/posting (seconds)' },
         soundEnabled: { label: 'Play sound effects', on: 'Sound on', off: 'Muted' },
         showCooldownNotice: {
