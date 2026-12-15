@@ -1,10 +1,20 @@
 // src/editor/stores/useNavigationStore.ts
-import { ref, watch, computed } from 'vue'
-import { defineStore } from 'pinia'
+import { ref, watch, computed, nextTick } from 'vue'
+import { defineStore, storeToRefs } from 'pinia'
 import { CategoryType, AssetCategoryType } from '@/types/OmikujiData/'
 import { sortByOrder } from '@/editor/helpers/sortByOrder'
 import { useGetEventData } from './useGetEventData'
 import { useGetAssetData } from './useGetAssetData'
+import { useOmikujiStore } from './useOmikujiStore'
+import {
+  backNavigationHistory,
+  canMoveNavigationHistory,
+  createNavigationHistory,
+  forwardNavigationHistory,
+  pushNavigationHistory,
+  sameNavigationLocation,
+  type NavigationLocation,
+} from './navigationHistory'
 
 // 選択用に正規化した最低限の形
 type NavigableItem = { key: string; name?: string; isEnabled?: boolean; order?: number }
@@ -12,6 +22,7 @@ type NavigableItem = { key: string; name?: string; isEnabled?: boolean; order?: 
 export const useNavigationStore = defineStore('navigation', () => {
   const { getEvents, isEventCategory } = useGetEventData()
   const { getAssets, isAssetCategory } = useGetAssetData()
+  const { data } = storeToRefs(useOmikujiStore())
 
   /**
    * 状態
@@ -49,6 +60,72 @@ export const useNavigationStore = defineStore('navigation', () => {
   const selectedItem = computed(() => {
     if (!selectedItemKey.value || !categoryArray.value) return null
     return categoryArray.value.find((item) => item.key === selectedItemKey.value) ?? null
+  })
+
+  const currentLocation = computed<NavigationLocation>(() =>
+    isTopPage.value ? { kind: 'top' } : { kind: 'category', category: selectedCategory.value, itemKey: selectedItemKey.value }
+  )
+  const history = ref(createNavigationHistory({ kind: 'top' }))
+  let applyingHistory = false
+  let resettingHistory = false
+
+  const isValidLocation = (location: NavigationLocation): boolean => {
+    if (location.kind === 'top' || !isDataCategory(location.category)) return true
+    if (location.itemKey === null) return true
+    return isEventCategory(location.category)
+      ? getEvents(location.category).some((item) => item.id === location.itemKey)
+      : location.itemKey in getAssets(location.category as AssetCategoryType)
+  }
+
+  const canGoBack = computed(() => canMoveNavigationHistory(history.value, -1, isValidLocation))
+  const canGoForward = computed(() => canMoveNavigationHistory(history.value, 1, isValidLocation))
+
+  const applyLocation = (location: NavigationLocation) => {
+    applyingHistory = true
+    if (location.kind === 'top') {
+      isTopPage.value = true
+    } else {
+      if (location.category !== selectedCategory.value) activeSection.value = null
+      isTopPage.value = false
+      selectedCategory.value = location.category
+      selectedItemKey.value = location.itemKey
+    }
+    void nextTick(() => {
+      applyingHistory = false
+    })
+  }
+
+  const goBack = () => {
+    const result = backNavigationHistory(history.value, isValidLocation)
+    history.value = result.history
+    if (result.location) applyLocation(result.location)
+  }
+
+  const goForward = () => {
+    const result = forwardNavigationHistory(history.value, isValidLocation)
+    history.value = result.history
+    if (result.location) applyLocation(result.location)
+  }
+
+  watch(currentLocation, (location) => {
+    if (applyingHistory) return
+    if (resettingHistory) {
+      history.value = createNavigationHistory(location)
+      return
+    }
+    if (!sameNavigationLocation(history.value.entries[history.value.index], location)) {
+      history.value = pushNavigationHistory(history.value, location)
+    }
+  })
+
+  // 別データを読み込んだら、前のデータの場所へ戻れないよう履歴をリセットする
+  watch(data, () => {
+    resettingHistory = true
+    history.value = createNavigationHistory(currentLocation.value)
+    void nextTick(() => {
+      resettingHistory = false
+      history.value = createNavigationHistory(currentLocation.value)
+    })
   })
 
   /**
@@ -149,5 +226,9 @@ export const useNavigationStore = defineStore('navigation', () => {
     openItem,
     clearSelection,
     selectNextItem,
+    canGoBack,
+    canGoForward,
+    goBack,
+    goForward,
   }
 })

@@ -1,6 +1,7 @@
 // src/i18n/editor/en/shell/ShellMessages.ts
 export const shellMessages = {
   shell: {
+    navigation: { label: 'Editor navigation', back: 'Back', forward: 'Forward', top: 'Go to top page' },
     contentTabs: { dev: 'Dev' },
     topBar: {
       sidebar: 'Toggle menu',
