@@ -38,8 +38,6 @@ export const omikujiItemMessages = {
       pick: 'Choose scenario',
       edit: 'Edit scenario',
       create: 'Create new scenario',
-      shared: 'Also used by {count} other fortunes',
-      controlNote: 'Control flow without running a scenario',
       dialog: {
         title: 'Select scenario',
         search: 'Filter by name, description, or key',
@@ -48,10 +46,8 @@ export const omikujiItemMessages = {
       },
     },
     header: {
-      name: { label: 'Fortune type', description: 'Easy-to-identify name' },
       cooldown: {
         label: 'Cooldown',
-        description: 'After running, block lower-value fortunes for this many seconds',
         inputTitle: 'Cooldown (sec)',
         unit: 'sec',
       },
