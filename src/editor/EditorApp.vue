@@ -6,6 +6,7 @@
 
     <!-- メインコンテンツ -->
     <div class="h-full overflow-y-auto p-4 pb-16 xl:pl-64">
+      <NavigationBar v-if="!isDevWorld" />
       <!-- デブワールド(NoData) -->
       <AppDevWorld v-if="isDevWorld" />
       <!-- トップページ -->
@@ -27,6 +28,7 @@
   import TopPage from './content/TopPage.vue'
   import ContentArea from './content/ContentArea.vue'
   import SidebarDrawer from './sidebar/SidebarDrawer.vue'
+  import NavigationBar from './shell/NavigationBar.vue'
   import { useOmikujiStore } from './stores/useOmikujiStore'
   import { useNavigationStore } from './stores/useNavigationStore'
   import i18n from '@/i18n/editorI18n'
@@ -38,7 +40,7 @@
   // stores
   const omikujiStore = useOmikujiStore()
   const managerStore = useManagerStore()
-  const { data, dataSource } = storeToRefs(omikujiStore)
+  const { data, dataSource, hasChanged } = storeToRefs(omikujiStore)
   const { isServerConnected } = storeToRefs(managerStore)
   const { isTopPage } = storeToRefs(useNavigationStore())
 
@@ -53,6 +55,13 @@
     },
     { immediate: true }
   )
+
+  // 未保存変更がある間だけ、閉じる・再読み込み・ブラウザ戻るで確認を出す
+  const confirmUnsavedChanges = (event: BeforeUnloadEvent) => {
+    if (!hasChanged.value) return
+    event.preventDefault()
+    event.returnValue = ''
+  }
 
   let healthCheckTimer: ReturnType<typeof setInterval> | undefined
   let healthCheckInProgress = false
@@ -70,6 +79,7 @@
   }
 
   onMounted(async () => {
+    window.addEventListener('beforeunload', confirmUnsavedChanges)
     const isHealth = await checkServerConnection()
     // サーバー停止も検知できるよう、接続状態を定期的に更新する
     healthCheckTimer = setInterval(() => {
@@ -102,6 +112,7 @@
   })
 
   onUnmounted(() => {
+    window.removeEventListener('beforeunload', confirmUnsavedChanges)
     if (healthCheckTimer) clearInterval(healthCheckTimer)
   })
 </script>
