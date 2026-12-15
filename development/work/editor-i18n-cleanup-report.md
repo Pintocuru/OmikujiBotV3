@@ -1,19 +1,19 @@
 # Editor i18n 使用状況レポート
 
-## 検証強化レポート: 2026-12-15T11:00:23.347Z
+## 検証強化レポート: 2026-12-15T21:44:58.815Z
 
 - Product サブモジュール: 取得済み
-- 本体辞書の葉キー数: 1356
-- Product 辞書の葉キー数: 360
-- 合成後のユニーク葉キー数: 1716
-- main 葉キー数(比較元): 1356
+- 本体辞書の葉キー数: 1355
+- Product 辞書の葉キー数: 375
+- 合成後のユニーク葉キー数: 1730
+- main 葉キー数(比較元): 1355
 - main → 現ブランチ差: +0
-- 参照あり(静的・動的): 1708
-- 参照ゼロ候補: 8
-- Product コードから直接参照されないキー(本体コード経由の参照を含む): 96
-- 参照状況: 本体コードのみ 1424 / Product コードのみ 264 / 両方 20 / どこからも参照されない 8
+- 参照あり(静的・動的): 1725
+- 参照ゼロ候補: 5
+- Product コードから直接参照されないキー(本体コード経由の参照を含む): 111
+- 参照状況: 本体コードのみ 1441 / Product コードのみ 264 / 両方 20 / どこからも参照されない 5
 - 本体/Product キー衝突: 0（同値 0 / 値違い 0 / 型違い 0）
-- 動的参照でのみ到達: 503
+- 動的参照でのみ到達: 523
 - 解決できない動的参照: 0
 - 参照先なし: 0
 - 要手動確認(t(variable)): 0
@@ -46,14 +46,11 @@
 - src/editor/parts/IconButton.vue
 
 ### 参照ゼロ候補
-- omikujiItem.scenario.shared [本体]
-- omikujiItem.scenario.controlNote [本体]
-- omikujiItem.header.name.label [本体]
-- omikujiItem.header.name.description [本体]
-- omikujiItem.header.cooldown.description [本体]
-- uiSettings.editorSections.common.description [本体]
-- uiSettings.eternalDoor.slots.hint [Product]
-- uiSettings.eternalDoor.previewHint [Product]
+- triggerUserId.label [本体]
+- triggerUserId.description [本体]
+- triggerUserId.placeholder [本体]
+- triggerUserId.normalHint [本体]
+- triggerUserId.negativeHint [本体]
 
 ### Product コードから直接参照されないキー(本体コード経由の参照を含む)
 - mapText.gameMeta.BomberSpin.label [Product]
@@ -72,14 +69,31 @@
 - mapText.gameMeta.SnipeTimer.description [Product]
 - mapText.gameParams.BomberSpin.symbol.label [Product]
 - mapText.gameParams.BomberSpin.symbol.description [Product]
+- mapText.gameParams.BomberSpin.symbol.options.cherry [Product]
+- mapText.gameParams.BomberSpin.symbol.options.orange [Product]
+- mapText.gameParams.BomberSpin.symbol.options.plum [Product]
+- mapText.gameParams.BomberSpin.symbol.options.melon [Product]
+- mapText.gameParams.BomberSpin.symbol.options.bell [Product]
+- mapText.gameParams.BomberSpin.symbol.options.hat [Product]
+- mapText.gameParams.BomberSpin.symbol.options.coin [Product]
+- mapText.gameParams.BomberSpin.symbol.options.diamond [Product]
 - mapText.gameParams.BomberSpin.spin.label [Product]
 - mapText.gameParams.BomberSpin.spin.description [Product]
 - mapText.gameParams.DwarfBomb.mode.label [Product]
 - mapText.gameParams.DwarfBomb.mode.description [Product]
+- mapText.gameParams.DwarfBomb.mode.options.pickaxe [Product]
+- mapText.gameParams.DwarfBomb.mode.options.tnt [Product]
+- mapText.gameParams.DwarfBomb.mode.options.both [Product]
 - mapText.gameParams.MultiplyBonanza.mode.label [Product]
 - mapText.gameParams.MultiplyBonanza.mode.description [Product]
+- mapText.gameParams.MultiplyBonanza.mode.options.wind [Product]
+- mapText.gameParams.MultiplyBonanza.mode.options.thunder [Product]
+- mapText.gameParams.MultiplyBonanza.mode.options.both [Product]
 - mapText.gameParams.HugEmAll.mode.label [Product]
 - mapText.gameParams.HugEmAll.mode.description [Product]
+- mapText.gameParams.HugEmAll.mode.options.lucky [Product]
+- mapText.gameParams.HugEmAll.mode.options.berserker [Product]
+- mapText.gameParams.HugEmAll.mode.options.shield [Product]
 - mapText.gameParams.FortuneRanking.projectName.label [Product]
 - mapText.gameParams.FortuneRanking.projectName.description [Product]
 - mapText.gameParams.FortuneRanking.fruits.label [Product]
@@ -150,8 +164,6 @@
 - uiSettings.slots.characterStage.clearPrevious.description [Product]
 - uiSettings.slots.characterStage.motionDuration.description [Product]
 - uiSettings.slots.characterStage.anchor.description [Product]
-- uiSettings.eternalDoor.slots.hint [Product]
-- uiSettings.eternalDoor.previewHint [Product]
 
 ### 動的参照でのみ到達できるキー
 - categories.jsonMerge.label [本体]
@@ -495,8 +507,28 @@
 - mapText.gameOutputs.MultiplyBonanza.multiplybonanza_payout [Product]
 - mapText.gameOutputs.HugEmAll.hugemall_payout [Product]
 - mapText.gameOutputs.GoogolClover.googolclover_score [Product]
+- mapText.gameParams.GouseiSuika.mode.options.watermelon [本体]
+- mapText.gameParams.GouseiSuika.mode.options.pumpkin [本体]
+- mapText.gameParams.GouseiSuika.mode.options.whale [本体]
 - mapText.gameParams.UserTagRegister.mode.options.fixed [本体]
 - mapText.gameParams.UserTagRegister.mode.options.regex [本体]
+- mapText.gameParams.BomberSpin.symbol.options.cherry [Product]
+- mapText.gameParams.BomberSpin.symbol.options.orange [Product]
+- mapText.gameParams.BomberSpin.symbol.options.plum [Product]
+- mapText.gameParams.BomberSpin.symbol.options.melon [Product]
+- mapText.gameParams.BomberSpin.symbol.options.bell [Product]
+- mapText.gameParams.BomberSpin.symbol.options.hat [Product]
+- mapText.gameParams.BomberSpin.symbol.options.coin [Product]
+- mapText.gameParams.BomberSpin.symbol.options.diamond [Product]
+- mapText.gameParams.DwarfBomb.mode.options.pickaxe [Product]
+- mapText.gameParams.DwarfBomb.mode.options.tnt [Product]
+- mapText.gameParams.DwarfBomb.mode.options.both [Product]
+- mapText.gameParams.MultiplyBonanza.mode.options.wind [Product]
+- mapText.gameParams.MultiplyBonanza.mode.options.thunder [Product]
+- mapText.gameParams.MultiplyBonanza.mode.options.both [Product]
+- mapText.gameParams.HugEmAll.mode.options.lucky [Product]
+- mapText.gameParams.HugEmAll.mode.options.berserker [Product]
+- mapText.gameParams.HugEmAll.mode.options.shield [Product]
 - mapText.gameParams.GouseiSuika.mode.label [本体]
 - mapText.gameParams.GouseiSuika.life.label [本体]
 - mapText.gameParams.CommentBot.locale.label [本体]
