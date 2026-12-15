@@ -11,13 +11,6 @@ export const eventTriggersMessages = {
     description: '配信中の初回コメントを判定',
     info: '初見（累計1回目）・7日以上経過・配信枠での初回の3種。\n複数選択可。違いの詳細はドキュメントを参照。',
   },
-  triggerUserId: {
-    label: '適用するユーザーID',
-    description: 'ユーザーIDを指定。改行で複数指定可能。先頭に!を付けると除外',
-    placeholder: '例:\nuser123456\nuser789012\n!excludeUser\n!anotherExcludeUser',
-    normalHint: '• 通常指定：そのユーザーのみ対象',
-    negativeHint: '• 除外指定（!付き）：そのユーザーを対象外にする',
-  },
   serviceTrigger: {
     conditionLabel: '適用する発動条件',
     conditions: {

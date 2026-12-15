@@ -11,13 +11,6 @@ export const eventTriggersMessages = {
     description: 'Match first-time users or first comment in the stream',
     info: 'Three kinds: first-time (lifetime 1st), after 7+ days, first in this stream.\nMultiple selectable. See docs for details.',
   },
-  triggerUserId: {
-    label: 'User IDs',
-    description: 'Specify user IDs. Multiple lines OK. Prefix with ! to exclude',
-    placeholder: 'e.g.\nuser123456\nuser789012\n!excludeUser\n!anotherExcludeUser',
-    normalHint: '• Normal: only that user',
-    negativeHint: '• Exclude (!): exclude that user',
-  },
   serviceTrigger: {
     conditionLabel: 'Trigger conditions',
     conditions: { upVote: '👍 Likes', viewer: '👀 Viewers', follower: '⭐ Subscribers' },
