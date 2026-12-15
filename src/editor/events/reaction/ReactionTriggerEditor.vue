@@ -36,7 +36,7 @@
 
   <!-- 数値指定 -->
   <SettingItem
-    v-if="comparison === 'milestone' || comparison === 'equal' || comparison === 'burstSustain'"
+    v-if="comparison === 'milestone' || comparison === 'equal' || comparison === 'windowReach'"
     icon="Sliders"
     labelKey="reactionTrigger.thresholdLabel"
     descriptionKey="reactionTrigger.thresholdDescription"
@@ -50,36 +50,21 @@
     />
   </SettingItem>
 
-  <!-- レベルでの発動 -->
+  <!-- 直近の秒数 -->
   <SettingItem
-    v-if="comparison === 'burstReach' || comparison === 'burstSustain' || comparison === 'burstDrop'"
-    icon="Zap"
-    labelKey="reactionTrigger.levelLabel"
-    descriptionKey="reactionTrigger.levelDescription"
+    v-if="comparison === 'windowReach'"
+    icon="Clock"
+    labelKey="reactionTrigger.windowLabel"
+    descriptionKey="reactionTrigger.windowDescription"
   >
-    <div class="w-full space-y-2">
-      <!-- スライダー -->
-      <input
-        type="range"
-        min="0"
-        max="3"
-        step="1"
-        class="range w-full"
-        :class="rangeClassMap[triggerLevel]"
-        v-model.number="triggerLevel"
-      />
-
-      <!-- アイコン表示 -->
-      <div class="flex justify-between items-center px-1">
-        <component
-          v-for="(Icon, i) in icons"
-          :key="i"
-          :is="Icon"
-          class="w-4 h-4"
-          :class="i === triggerLevel ? 'opacity-100 scale-110' : 'opacity-20'"
-        />
-      </div>
-    </div>
+    <input
+      type="number"
+      min="1"
+      max="600"
+      class="input input-bordered input-sm w-full"
+      v-model.number="windowSeconds"
+      :placeholder="t('reactionTrigger.windowPlaceholder')"
+    />
   </SettingItem>
 </template>
 
@@ -88,7 +73,6 @@
   import { computed } from 'vue'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
   import SettingItem from '@/editor/parts/SettingItem.vue'
-  import { VolumeX, Volume2, Dot } from '@lucide/vue'
   import { ReactionKeyType, ReactionTriggerType, reactionConditions } from '@/types/OmikujiData'
   import { reactionMap } from '@/maps/OmikujiData'
 
@@ -113,7 +97,7 @@
   const reactions = createComputed('reactions')
   const comparison = createComputed('comparison')
   const value = createComputed('value')
-  const triggerLevel = createComputed('triggerLevel')
+  const windowSeconds = createComputed('windowSeconds')
 
   // toggle
   const toggleReaction = (key: ReactionKeyType) => {
@@ -122,7 +106,4 @@
     else set.add(key)
     reactions.value = Array.from(set)
   }
-
-  const icons = [VolumeX, Dot, Dot, Volume2]
-  const rangeClassMap = ['', 'range-success', 'range-warning', 'range-error'] as const
 </script>

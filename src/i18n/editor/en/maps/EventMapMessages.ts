@@ -6,13 +6,11 @@ export const eventMapMessages = {
         label: 'Increased',
         description: 'Fires every time the total reaches a multiple of n (e.g. every 100)',
       },
-      burstSustain: {
-        label: 'Increased (level ref)',
-        description: 'Fires every n presses while at or above the specified level',
-      },
       equal: { label: 'Equals value', description: 'Fires once when the total equals the specified value' },
-      burstReach: { label: 'On level up', description: 'Fires once when reaching the specified level' },
-      burstDrop: { label: 'On level down', description: 'Fires once when dropping to or below the specified level' },
+      windowReach: {
+        label: 'Recent surge',
+        description: 'Fires once when the threshold is reached within the recent seconds',
+      },
     },
     serviceCondition: {
       changed: { label: 'Changed', description: 'True when different from the previous value' },
