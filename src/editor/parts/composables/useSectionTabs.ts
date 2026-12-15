@@ -9,7 +9,7 @@ import type { LucideIconName } from '@/common/LucideIcon/useLucideIcon'
 import type { ContentTab } from '@/editor/types/apps'
 
 export const useSectionTabs = (tabs: Ref<readonly ContentTab[]>) => {
-  // 選択中のタブ(SubSection / SectionCard の sectionKey と同じ値。TopPage などからも設定される)
+  // 選択中のタブ(SubSection の sectionKey と同じ値。TopPage などからも設定される)
   const { activeSection } = storeToRefs(useNavigationStore())
 
   // IconRadioGroup の modelValue は K | ''(未選択)なので、ストアの string | null と相互変換する

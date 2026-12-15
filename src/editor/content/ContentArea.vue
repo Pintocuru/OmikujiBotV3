@@ -1,11 +1,7 @@
 <!-- src/editor/content/ContentArea.vue -->
 <template>
-  <!-- 主題(カテゴリ)。TopPage と同じ SectionCard。中の副題は SubSection / SubSectionHeader -->
-  <SectionCard
-    :icon="currentContent.icon"
-    :label-key="`categories.${selectedCategory}.label`"
-    :description-key="`categories.${selectedCategory}.description`"
-  >
+  <!-- 主題(カテゴリ)。見出しは NavigationBar が持つ。中の副題は SubSection / SubSectionHeader -->
+  <div class="card space-y-2 bg-base-200 p-4">
     <!-- データが0件のとき（Events / Assets）：新規作成を促す -->
     <NoParamsCard
       v-if="isEmpty"
@@ -24,7 +20,7 @@
 
       <component :is="currentContent.editor" :key="selectedCategory" v-bind="editorProps" />
     </template>
-  </SectionCard>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -34,7 +30,6 @@
   import { categoryContentMap } from '@/editor/maps/category/CategoryContentMap'
   import { useNavigationStore } from '@/editor/stores/useNavigationStore'
   import NoParamsCard from '@/editor/parts/NoParamsCard.vue'
-  import SectionCard from '@/editor/parts/SectionCard.vue'
   import ContentConnections from './ContentConnections.vue'
   import ContentSummary from './ContentSummary.vue'
 
