@@ -23,7 +23,7 @@ UI の種別（kind）は `userBoard`。置き場所は本体 `src/ui/user/UserB
 
 - 本体所有（Product からは `@/ui/user/UserBoard/...` で参照する）：
 - `scripts/boardData.ts`、`scripts/battleData.ts`
-- `parts/boardStyle.ts`、`parts/UserAvatar.vue`、`parts/WinnerBadge.vue`、`parts/TeamCharacter.vue`、`parts/teamIcons.ts`
+- `parts/boardStyle.ts`、`parts/UserAvatar.vue`、`parts/WinnerBadge.vue`、`parts/TeamCharacter.vue`
 - `composables/useUserStatsList.ts`、`useWinner.ts`、`useTeamNames.ts`、`useTeamScores.ts`、`teamCharacters.ts`
 - `UserBoardRegistry.ts`、`definition.ts`、standard セット一式
 - Product 所有（Product 内では相対パス可）：
