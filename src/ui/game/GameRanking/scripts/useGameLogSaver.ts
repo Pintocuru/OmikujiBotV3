@@ -13,7 +13,6 @@ import { toGameLog } from './toGameLog'
  * - 順序を保つため、送信は1件ずつ直列で行う
  * - サーバがない場合 (プラグイン未起動) は、表示に影響させず警告だけ出す
  *
- * TODO(LiveConsole): 送信に失敗したログは再送しない。必要になったら再送キューを足す。
  */
 export const useGameLogSaver = (messages: Ref<BotMessageRankingType[]>, streamId: string = createStreamId()) => {
   const attempted = new Set<string>() // 送信を試みた id (同じメッセージを二度送らない)

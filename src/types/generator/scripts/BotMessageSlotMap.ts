@@ -1,8 +1,6 @@
 // src/types/generator/scripts/BotMessageSlotMap.ts
 import type { UiKind } from '@/types/OmikujiData'
 
-// TODO:map は maps に移動
-
 export type SlotName = `slot${0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9}`
 
 /** slotN が何を意味するか。editor の表示名・補足は i18n(uiSettings.slots.<UI名>.<キー>.title / .description) */
