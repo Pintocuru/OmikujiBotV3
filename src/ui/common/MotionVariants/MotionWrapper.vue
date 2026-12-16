@@ -9,7 +9,7 @@
     @leave="onLeave"
     @after-leave="onAfterLeave"
   >
-    <div v-if="visible" ref="motionElement" class="motion-wrapper" v-bind="$attrs" :style="animationStyle">
+    <div v-if="visible" ref="motionElement" v-bind="$attrs" :style="animationStyle">
       <slot />
     </div>
   </Transition>
@@ -71,11 +71,6 @@
 </script>
 
 <style scoped>
-  /* 退場開始で transform 用レイヤーが作り直され、1フレーム欠けるのを防ぐ */
-  .motion-wrapper {
-    will-change: transform, opacity;
-  }
-
   /* スタイルは元のままでOK。
    prefers-reduced-motion の上書き設定はアクセシビリティ上の配慮として残すべきです。 */
   @media (prefers-reduced-motion: reduce) {

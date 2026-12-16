@@ -1,9 +1,6 @@
 <!-- src/ui/bot/CommentBubble/CommentBubbleSelector.vue -->
 <template>
-  <div
-    class="relative pointer-events-none z-10"
-    :class="[editorPreview ? 'h-full' : 'h-screen', useFontFamily(fontFamily)]"
-  >
+  <div class="relative pointer-events-none" :class="[editorPreview ? 'h-full' : 'h-screen', useFontFamily(fontFamily)]">
     <component
       :is="currentComponent"
       v-if="currentComponent"
