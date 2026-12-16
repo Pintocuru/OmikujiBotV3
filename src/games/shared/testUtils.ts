@@ -1,3 +1,4 @@
+// src/games/shared/testUtils.ts
 // src/games/shared/testUtils.ts (テスト専用。本番コードからは import しない)
 import { ExpressionEngine } from '@/engine/VariablePlaceholder/ExpressionEngine'
 import { VariablePlaceholderProcessor } from '@/engine/VariablePlaceholder/VariableProcessor'
