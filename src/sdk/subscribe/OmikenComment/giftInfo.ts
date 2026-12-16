@@ -30,7 +30,6 @@ export function getGiftInfo(fields: PlatformFields): GiftInfo {
   if (giftType === 'milestonechat' || giftType === 'giftreceived') return NOT_GIFT
 
   // YouTube: subscribe(仮: ギフトとして届いた場合だけ無料ギフト)
-  // TODO: subscribe が何を指すか未確定
   if (giftType === 'subscribe') return hasGift ? { giftKind: 'free', giftPrice: 0, giftCount: 1 } : NOT_GIFT
 
   // YouTube: ジュエル。price は消費ジュエル数の合計(通貨なし)

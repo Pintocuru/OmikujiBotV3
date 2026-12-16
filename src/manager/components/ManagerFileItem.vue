@@ -16,7 +16,6 @@
       <div class="flex flex-wrap items-center pt-1 gap-1 text-xs">
         <span>{{ formatFileDate(file.modified) }}</span>
         <span v-if="status === 'ver2'" class="badge badge-warning badge-xs">Ver2</span>
-        <!-- TODO:製品版の際には名称を修正すること -->
         <span v-else-if="status === 'ver3'" class="badge badge-error text-error-content badge-xs">
           {{ t('manager.files.legacy') }}
         </span>
