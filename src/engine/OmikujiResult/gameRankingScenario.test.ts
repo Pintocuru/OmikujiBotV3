@@ -55,8 +55,8 @@ describe('プリセット GouseiSuika の gameRanking', () => {
   ])('%s: コメントありで、ランキングの値が従来と同じになる', async (key, symbol) => {
     vi.useFakeTimers()
     const { immediate, deferred } = await run(key, true)
-    // 即時分 (immediate) の gameRanking は、GameScript が直接出す従来の rankingMessages (段階4で止める)。ここでは、シナリオの step だけを見る
-    void immediate
+    // GameScript は直接ランキングを出さない。即時分に gameRanking が無ければ、二重表示にならない
+    expect(immediate.map(toRankingEntry).filter((e) => e !== null)).toHaveLength(0)
     const rankings = deferred.map(toRankingEntry).filter((e) => e !== null)
     expect(rankings).toHaveLength(1)
     const [entry] = rankings

@@ -14,7 +14,7 @@ import { clampUserCount, DEFAULT_LOCALE, DEFAULT_THEME, isCommentThemeKey, isLoc
 import { showErrorNotice } from '@/generator/scripts/Notice/showNotice'
 
 // BOT 機能: 返り値は常に空
-const EMPTY_RESULT: ScriptResult = { steps: [], rankingMessages: [] }
+const EMPTY_RESULT: ScriptResult = { steps: [] }
 
 // 頻繁に呼ばれるため、ユーザープールは人数と言語が同じ間は使い回す
 let poolCache: { size: number; locale: LocaleType; pool: MockUserPool } | null = null

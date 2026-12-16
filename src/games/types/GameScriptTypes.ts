@@ -1,5 +1,4 @@
 // src/games/types/GameScriptTypes.ts
-import { BotMessageRankingType } from '@/types/generator'
 import { BaseRecordType } from '@/types/core'
 import { OmikenCommentType } from '@/types/OmikenComment'
 import { ScenarioStepType } from '@/types/OmikujiData'
@@ -14,7 +13,6 @@ export interface ScriptPreset extends BaseRecordType {
 // ran実行時の返り値
 export interface ScriptResult {
   steps: ScenarioStepType[]
-  rankingMessages: BotMessageRankingType[]
 }
 
 // 実行時の読み取り専用コンテキスト (省略時は DEFAULT_GAME_LOCALE として扱う)

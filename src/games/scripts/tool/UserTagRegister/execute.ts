@@ -6,7 +6,7 @@ import { userStatsApi } from '@/manager/services/userStatsApi'
 import { isHttpUnavailable } from '@/sdk/http/httpAvailability'
 import { GameParamsSchema } from './params'
 
-const EMPTY_RESULT: ScriptResult = { steps: [], rankingMessages: [] }
+const EMPTY_RESULT: ScriptResult = { steps: [] }
 
 export class ExecuteScript implements ScriptClass {
   async run(queryString: string, _characterKey: string, omiken?: OmikenCommentType): Promise<ScriptResult> {

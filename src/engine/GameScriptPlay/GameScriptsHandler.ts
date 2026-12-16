@@ -3,7 +3,7 @@ import { OmikenCommentType } from '@/types/OmikenComment'
 import { ScenarioStepGameScriptType } from '@/types/OmikujiData/'
 
 import { GameScriptManager } from '@/engine/GameScriptPlay/GameScriptManager'
-import { BotMessageType, fromRankingEntry } from '@/types/generator'
+import { BotMessageType } from '@/types/generator'
 import { BotMessageGenerator } from '@/engine/OmikujiResult/BotMessageGenerator'
 
 export class GameScriptsHandler {
@@ -20,12 +20,12 @@ export class GameScriptsHandler {
     const scriptResult = await this.playScript(step, omiken)
     if (!scriptResult) return []
 
-    const { steps, rankingMessages: scriptMessages } = scriptResult
+    const { steps } = scriptResult
 
     // 2. variable ステップの評価ブロックを評価
     for (const step of steps) this.generator.evaluateVariableStep(step)
 
     // 3. わんコメへ投稿 & BotMessage を生成
-    return [...scriptMessages.map(fromRankingEntry), ...this.generator.postAndGenerate(steps, omiken)]
+    return this.generator.postAndGenerate(steps, omiken)
   }
 }

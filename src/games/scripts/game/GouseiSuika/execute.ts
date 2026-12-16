@@ -5,7 +5,7 @@ import { GameRunContext, ScriptClass, ScriptResult } from '@/games/types'
 import { DEFAULT_GAME_LOCALE } from '@/types/OmikujiData'
 
 import { GameParams, GameParamsSchema } from './params'
-import { buildBotMessageRanking, prepareUserInfo } from '@/games/shared/rankingMessage'
+import { prepareUserInfo } from '@/games/shared/userInfo'
 import { parseQueryString } from '@/games/shared/parseQueryString'
 import { buildVariableStep } from '@/games/shared/variableStep'
 import { OUTPUT_POINTS, OUTPUT_SYMBOL } from './meta'
@@ -21,18 +21,7 @@ export class ExecuteScript implements ScriptClass {
     const user = prepareUserInfo(omiken, msg(locale, 'botName'))
     const bubbleText = msg(locale, 'score', { user: user.userName, points: gameResult.points })
 
-    // omiken(コメント)がある場合のみランキング用メッセージを付与
     const symbol = msg(locale, `mode.${params.mode}`)
-    const rankingMessages = omiken
-      ? [
-          buildBotMessageRanking({
-            user,
-            score: gameResult.points,
-            symbol,
-            gameKey: 'GouseiSuika',
-          }),
-        ]
-      : []
 
     return {
       steps: [
@@ -45,7 +34,6 @@ export class ExecuteScript implements ScriptClass {
         ),
         ...this.buildSteps(gameResult.postArray, characterKey, bubbleText),
       ],
-      rankingMessages,
     }
   }
 

@@ -26,19 +26,16 @@ describe('GouseiSuika の言語対応', () => {
   it('ctx 省略時は ja', () => {
     const result = script.run('', 'chara', comment)
     expect(messageOf(result)).toMatch(/^テストの得点は\d+!$/)
-    expect(result.rankingMessages[0].slots.symbol).toBe('スイカ')
   })
 
-  it('en: メッセージとランキングの symbol が英語になる', () => {
+  it('en: メッセージが英語になる', () => {
     const result = script.run('mode=pumpkin', 'chara', comment, { locale: 'en' })
     expect(messageOf(result)).toMatch(/^テスト's score is \d+!$/)
-    expect(result.rankingMessages[0].slots.symbol).toBe('Pumpkin')
   })
 
-  it('ko: メッセージとランキングの symbol が韓国語になる', () => {
+  it('ko: メッセージが韓国語になる', () => {
     const result = script.run('mode=whale', 'chara', comment, { locale: 'ko' })
     expect(messageOf(result)).toMatch(/^テスト님의 점수는 \d+점!$/)
-    expect(result.rankingMessages[0].slots.symbol).toBe('고래')
   })
 
   it('コメントが無いときの名前は言語ごとの BOT 名', () => {
@@ -71,12 +68,10 @@ describe('GouseiSuika の出力変数(シナリオの gameRanking へ渡す値)'
     ['', 'ja', 'スイカ'],
     ['mode=カボチャ', 'en', 'Pumpkin'],
     ['mode=クジラ', 'ko', '고래'],
-  ] as const)('score と symbol が rankingMessages と一致する (%s / %s)', (query, locale, symbol) => {
+  ] as const)('points は数値、symbol は言語ごとの名前で出る (%s / %s)', (query, locale, symbol) => {
     const result = new ExecuteScript().run(query, 'char1', omiken, { locale })
     const vars = evaluateGameVariables(result.steps)
-    const slots = result.rankingMessages[0].slots
-    expect(vars.gouseisuika_points_u9).toBe(slots.score)
-    expect(vars.gouseisuika_symbol_u9).toBe(slots.symbol)
+    expect(typeof vars.gouseisuika_points_u9).toBe('number')
     expect(vars.gouseisuika_symbol_u9).toBe(symbol)
   })
 
