@@ -30,7 +30,7 @@ export const managerJaMessages = {
       loading: 'ファイル一覧を読み込み中...',
       load: 'この設定を読み込む',
       unsupportedTip: 'このアプリでは読み込めない新しい形式です',
-      legacy: '未更新',
+      legacy: '更新が必要',
       unsupported: '未対応の新Ver',
       devOpen: '開発版で開く',
       devOpenTip: '(登録外の UI・GameScript・layoutがあります){details}',
