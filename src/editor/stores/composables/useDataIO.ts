@@ -12,6 +12,8 @@ import {
   validateAgainstBuild,
 } from '@/common/buildValidation/validateAgainstBuild'
 import { notify } from '@/common/Notice/notify'
+import { isDev } from '@/common/AppEnv'
+import { formatBuildMismatchMessage } from '@/common/buildValidation/validateAgainstBuild'
 import i18n from '@/i18n/editorI18n'
 
 const t = (key: string) => i18n.global.t(key)
@@ -32,10 +34,10 @@ export function useDataIO(
   const loadData = (rawData: unknown): boolean => {
     try {
       const { data: normalized, issues } = normalizeData(rawData)
-      const repairedLayout = repairUnsupportedLayout(normalized)
+      const repairedLayout = isDev ? repairUnsupportedLayout(normalized) : undefined
 
       const unsupported = validateAgainstBuild(normalized)
-      if (unsupported.length > 0) {
+      if (unsupported.length > 0 && !isDev) {
         reportDataMismatch(unsupported, { translate: translateBuildMismatch })
         return false
       }
@@ -55,6 +57,11 @@ export function useDataIO(
           text: String(
             i18n.global.t('uiSettings.common.buildMismatch.layoutRepaired', repairedLayout)
           ),
+        })
+      }
+      if (unsupported.length > 0) {
+        notify.warning(t('uiSettings.common.buildMismatch.devOpenTitle'), {
+          text: formatBuildMismatchMessage(unsupported, translateBuildMismatch),
         })
       }
       loadIssues.value = issues

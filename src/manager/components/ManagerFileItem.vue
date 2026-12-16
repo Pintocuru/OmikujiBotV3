@@ -38,7 +38,7 @@
           class="badge badge-warning badge-xs tooltip tooltip-top"
           :data-tip="layoutRepairTip"
         >
-          {{ t('manager.files.layoutRepair') }}
+          {{ t('manager.files.devOpen') }}
         </span>
       </div>
     </div>
@@ -111,21 +111,22 @@
   // meta が無いファイルは状態なし(従来どおり読み込める)
   const status = computed(() => (props.file.meta ? getDataVersionStatus(props.file.meta.dataVersion) : null))
 
-  // UI / gameScript が未登録なら読み込みを拒否する。レイアウトだけなら既定へ寄せて開ける
+  // 製品版では未登録機能を含むデータを拒否する。開発版だけ整理のため開ける
   // (判定できないものは従来どおり押せる。読み込み時の validateAgainstBuild が最終的に弾く)
   const unsupported = computed(() =>
     props.file.requirements ? findUnsupported(props.file.requirements) : []
   )
 
   const buildMismatchTip = computed(() => {
-    const blocking = unsupported.value.filter((item) => item.type !== 'layout')
-    if (blocking.length === 0) return undefined
-    return formatBuildMismatchMessage(blocking, (key, values) => t(key, values ?? {}))
+    if (isDev || unsupported.value.length === 0) return undefined
+    return formatBuildMismatchMessage(unsupported.value, (key, values) => t(key, values ?? {}))
   })
 
-  // レイアウトだけ未対応なら、既定レイアウトへ寄せて開ける
+  // 開発版だけ、未対応データも整理のため開ける(レイアウトは既定へ寄せる)
   const layoutRepairTip = computed(() => {
-    const layout = unsupported.value.find((item) => item.type === 'layout')
-    return layout ? t('manager.files.layoutRepairTip', { key: layout.key }) : undefined
+    if (!isDev || unsupported.value.length === 0) return undefined
+    return t('manager.files.devOpenTip', {
+      details: formatBuildMismatchMessage(unsupported.value, (key, values) => t(key, values ?? {})),
+    })
   })
 </script>
