@@ -6,6 +6,7 @@ import { kujibikiPanelRuntime } from '@/ui/bot/KujibikiPanel/definition'
 
 export const kujibikiPanelLayout = defineLayout({
   key: 'kujibikiPanel',
+  category: 'main',
   loader: () => import('@/layout/KujibikiPanel.vue'),
   uis: [kujibikiPanelRuntime, characterStageRuntime],
 })
