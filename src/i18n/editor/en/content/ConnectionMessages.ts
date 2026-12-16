@@ -35,13 +35,6 @@ export const connectionMessages = {
       eventsCount: '{count} events',
       scenariosCount: '{count} scenarios',
     },
-    summary: {
-      characters: 'Characters in use',
-      noCharacters: 'No characters in use…',
-      unsetCharacters: 'Steps with no character selected: {count}',
-      undefinedCharacter: 'Undefined: {key}',
-      noImage: 'No image',
-    },
     connectDialog: {
       title: 'Add to mikuji box',
       hint: 'Add this scenario as a fortune item to the selected box',

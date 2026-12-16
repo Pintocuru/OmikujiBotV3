@@ -2,7 +2,7 @@
 <!-- 選択中アイテムに関係するシナリオで使われているキャラクター。クリックでキャラクター管理へ移動し、一括変更もできる -->
 <template>
   <!-- タイトル & キー名 -->
-  <SettingItem layout="vertical" icon="Users" labelKey="connections.summary.characters">
+  <SettingItem layout="vertical" icon="Users" labelKey="characterSummary.characters">
     <div v-if="characters.length" class="flex gap-3 overflow-x-auto pb-2">
       <button
         v-for="character in characters"
@@ -15,7 +15,7 @@
             : 'cursor-default border-transparent'
         "
         :disabled="!character.exists"
-        :title="character.exists ? character.name : t('connections.summary.undefinedCharacter', { key: character.key })"
+        :title="character.exists ? character.name : t('characterSummary.undefinedCharacter', { key: character.key })"
         @click="goToCharacter(character)"
       >
         <div class="relative h-12 w-12 overflow-hidden rounded-lg bg-base-300">
@@ -29,17 +29,17 @@
 
         <span class="w-full truncate text-center text-xs font-medium">{{ character.name }}</span>
         <span v-if="!character.exists" class="w-full truncate text-center text-[0.65rem] text-warning">
-          {{ t('connections.summary.undefinedCharacter', { key: character.key }) }}
+          {{ t('characterSummary.undefinedCharacter', { key: character.key }) }}
         </span>
         <span v-else-if="!character.images.length" class="w-full truncate text-center text-[0.65rem] opacity-60">
-          {{ t('connections.summary.noImage') }}
+          {{ t('characterSummary.noImage') }}
         </span>
       </button>
     </div>
-    <p v-else class="text-sm opacity-60">{{ t('connections.summary.noCharacters') }}</p>
+    <p v-else class="text-sm opacity-60">{{ t('characterSummary.noCharacters') }}</p>
     <span v-if="unsetCharacterCount > 0" class="badge badge-sm badge-warning">
       <TriangleAlert class="h-3.5 w-3.5" />
-      {{ t('connections.summary.unsetCharacters', { count: unsetCharacterCount }) }}
+      {{ t('characterSummary.unsetCharacters', { count: unsetCharacterCount }) }}
     </span>
 
     <div v-if="allTargets.length" class="mt-2 flex flex-wrap gap-2">
