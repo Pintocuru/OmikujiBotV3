@@ -89,7 +89,7 @@ export function useMotionAnimation(options: UseMotionAnimationOptions) {
       return
     }
 
-    executeAnimation(htmlEl, leaveConfig.value.leave, done)
+    executeAnimation(htmlEl, leaveConfig.value.leave, done, true)
   }
 
   const onAfterLeave = () => {
@@ -97,15 +97,19 @@ export function useMotionAnimation(options: UseMotionAnimationOptions) {
   }
 
   // アニメーション実行の共通処理
-  const executeAnimation = (el: HTMLElement, animationClass: string, done: () => void) => {
+  const executeAnimation = (el: HTMLElement, animationClass: string, done: () => void, isLeave = false) => {
     const onAnimationEnd = (e: AnimationEvent) => {
       if (e.target !== el) return
       el.removeEventListener('animationend', onAnimationEnd)
       // アニメーションクラスをクリーンアップ
       el.classList.remove('animate__animated', ...animationClass.split(' '))
+      if (isLeave) el.style.removeProperty('opacity')
       done()
     }
 
+    // flipOutY 等は開始キーフレームに opacity がなく、要素の素の opacity から補間される。
+    // 素の opacity が 0 のままだと退場開始で一度消えてから戻るため、退場時は 1 に固定する
+    if (isLeave) el.style.opacity = '1'
     el.addEventListener('animationend', onAnimationEnd)
     el.classList.add('animate__animated', ...animationClass.split(' '))
   }
