@@ -1,20 +1,54 @@
 <!-- src/editor/content/ContentSummary.vue -->
-<!-- Events / Assets 用の概要。基本設定(BaseSummary)と、使うキャラクター(CharacterSummary)を並べる -->
+<!-- Events / Assets 用の概要。基本設定(名前・説明・タグ。編集はダイアログ)と、使うキャラクター(CharacterSummary)を並べる -->
 <template>
   <div class="grid w-full grid-cols-1 gap-2 md:grid-cols-2">
-    <BaseSummary />
+    <!-- タイトル & キー名 -->
+    <SettingItem
+      layout="vertical"
+      icon="DraftingCompass"
+      :label="selectedRecord?.name ?? '—'"
+      :description="
+        selectedCategory === 'placeholders' || selectedCategory === 'characters' ? `key: ${selectedRecord?.key}` : ''
+      "
+      show-edit
+      @edit="editOpen = true"
+    >
+      <section v-if="selectedRecord" class="rounded-box p-2 space-y-2">
+        <div v-if="selectedRecord.description" class="wrap-break-word">
+          {{ selectedRecord.description }}
+        </div>
+
+        <!-- タグ -->
+        <div v-if="selectedRecord.tags?.length" class="flex gap-1">
+          <span v-for="tag in selectedRecord.tags" :key="tag" class="badge badge-sm badge-outline">{{ tag }}</span>
+        </div>
+      </section>
+    </SettingItem>
+
+    <!-- 編集ダイアログ -->
+    <ItemEditDialog v-model:open="editOpen" />
     <CharacterSummary v-if="hasCharacters" />
   </div>
 </template>
 
 <script setup lang="ts">
-  import { computed } from 'vue'
+  import { computed, ref, watch } from 'vue'
   import { storeToRefs } from 'pinia'
   import { useNavigationStore } from '@/editor/stores/useNavigationStore'
-  import BaseSummary from './BaseSummary.vue'
+  import ItemEditDialog from './ItemEditDialog.vue'
   import CharacterSummary from './CharacterSummary.vue'
+  import SettingItem from '@/editor/parts/SettingItem.vue'
+  import { useSelectedRecord } from '../composables/useSelectedRecord'
 
-  const { selectedCategory } = storeToRefs(useNavigationStore())
+  const { selectedCategory, selectedItemKey } = storeToRefs(useNavigationStore())
+  const { selectedRecord } = useSelectedRecord()
+
+  const editOpen = ref(false)
+
+  // 別のアイテムへ移ったとき、開きっぱなしの編集ダイアログを閉じる
+  watch(selectedItemKey, () => {
+    editOpen.value = false
+  })
 
   // キャラクター自身は、キャラクターを「使う側」ではないので、使用キャラクターを出さない
   const hasCharacters = computed(() => selectedCategory.value !== 'characters')

@@ -1,8 +1,7 @@
 <!-- src/editor/helpers/CharacterChanger/CurrentCharacterList.vue -->
 <template>
-  <div class="bg-base-200 p-4 rounded-lg">
+  <div class="rounded-lg">
     <!-- 現在使用されているキャラクター -->
-    <p class="text-sm font-semibold text-gray-600 mb-3">{{ t('characterChanger.currentListTitle') }}</p>
     <div class="flex flex-wrap gap-2">
       <span
         v-for="charKey in characterKeys"
