@@ -79,7 +79,6 @@
 
   const contentStyle = computed(() => {
     const size = `${100 / Math.min(scale.value, 1)}%`
-    // transform: scale() だと、内側のアニメーション開始時に再ラスタライズでちらつくため zoom で縮小する
-    return { zoom: scale.value, width: size, height: size }
+    return { transform: `scale(${scale.value})`, width: size, height: size }
   })
 </script>
