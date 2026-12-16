@@ -32,6 +32,10 @@ export const connectionMessages = {
     eventOrderMoveUp: '発動順を1つ上げる',
     eventOrderMoveDown: '発動順を1つ下げる',
     unreachableOmikuji: '到達できないおみくじがあります',
+    unreachableOmikujiBlocksLater:
+      'このイベントは条件なしで、追加条件のないおみくじがあるため、すべてのコメントで適用されます。後ろのコメントイベントには到達しません。',
+    unreachableOmikujiBlockedByEarlier:
+      '前のイベント「{name}」は条件なしで、追加条件のないおみくじがあるため、すべてのコメントで適用されます。このイベントには到達しません。',
     eventOrderHint: 'イベントは上からこの順に発動します',
     picker: {
       title: 'みくじ箱を選択',

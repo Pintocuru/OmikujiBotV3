@@ -19,22 +19,27 @@ export const isUnconditionalCommentEvent = (
  * - 自分が後ろを塞いでいる
  * - 前のイベントに塞がれている
  */
-export const hasUnreachableCommentEvent = (
+export type UnreachableCommentEventWarning =
+  | { kind: 'blocksLater' }
+  | { kind: 'blockedByEarlier'; blockerName: string }
+
+export const findUnreachableCommentEventWarning = (
   current: CommentEventType,
   events: readonly CommentEventType[],
   getItems: (event: CommentEventType) => MikujiItemsType | undefined
-): boolean => {
-  if (!current.isEnabled) return false
+): UnreachableCommentEventWarning | undefined => {
+  if (!current.isEnabled) return undefined
 
   const index = events.findIndex((event) => event.id === current.id)
-  if (index < 0) return false
+  if (index < 0) return undefined
+
+  const blocker = events
+    .slice(0, index)
+    .find((event) => isUnconditionalCommentEvent(event, getItems(event)))
+  if (blocker) return { kind: 'blockedByEarlier', blockerName: blocker.name || blocker.id }
 
   const blocksLater =
     isUnconditionalCommentEvent(current, getItems(current)) &&
     events.slice(index + 1).some((event) => event.isEnabled)
-  const blockedByEarlier = events
-    .slice(0, index)
-    .some((event) => isUnconditionalCommentEvent(event, getItems(event)))
-
-  return blocksLater || blockedByEarlier
+  return blocksLater ? { kind: 'blocksLater' } : undefined
 }
