@@ -35,10 +35,10 @@
         </span>
         <span
           v-else-if="layoutRepairTip"
-          class="badge badge-warning badge-xs tooltip tooltip-top"
-          :data-tip="layoutRepairTip"
+          class="badge badge-error badge-xs tooltip tooltip-top"
+          :data-tip="buildMismatchTip"
         >
-          {{ t('manager.files.devOpen') }}
+          {{ t('manager.files.buildUnsupported') }}
         </span>
       </div>
     </div>
@@ -113,9 +113,7 @@
 
   // 製品版では未登録機能を含むデータを拒否する。開発版だけ整理のため開ける
   // (判定できないものは従来どおり押せる。読み込み時の validateAgainstBuild が最終的に弾く)
-  const unsupported = computed(() =>
-    props.file.requirements ? findUnsupported(props.file.requirements) : []
-  )
+  const unsupported = computed(() => (props.file.requirements ? findUnsupported(props.file.requirements) : []))
 
   const buildMismatchTip = computed(() => {
     if (isDev || unsupported.value.length === 0) return undefined
