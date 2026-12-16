@@ -7,6 +7,7 @@ import { commentBubbleRuntime } from '@/ui/bot/CommentBubble/definition'
 
 export const commentBubbleLayout = defineLayout({
   key: 'commentBubble',
+  category: 'main',
   loader: () => import('@/layout/CommentBubble.vue'),
   uis: [commentBubbleRuntime, characterStageRuntime],
 })
