@@ -16,6 +16,7 @@ import {
   HttpUnavailableError,
   reportHttpUnavailable,
   resetHttpUnavailableReports,
+  setHttpAttemptOverride,
   setHttpUnavailableReporter,
 } from './httpAvailability'
 
@@ -26,6 +27,7 @@ describe('HTTP が使えない環境(file://)', () => {
     env.isFileProtocol = true
     reporter.mockReset()
     resetHttpUnavailableReports()
+    setHttpAttemptOverride(false)
     setHttpUnavailableReporter(reporter)
     vi.restoreAllMocks()
   })
@@ -68,6 +70,14 @@ describe('HTTP が使えない環境(file://)', () => {
     await executeWordParty({ wordPartyId: 'x', repeat: 3 })
     expect(post).not.toHaveBeenCalled()
     expect(reporter).toHaveBeenCalledWith('WordParty')
+  })
+
+  it('GeneratorView 経由の上書きが有効なら、file:// でも実際に POST を試みる', async () => {
+    setHttpAttemptOverride(true)
+    const post = vi.spyOn(api, 'post').mockResolvedValue({ data: {} })
+    await postSystemMessage('a', { username: 'error' })
+    expect(post).toHaveBeenCalledTimes(1)
+    expect(reporter).not.toHaveBeenCalled()
   })
 
   it('通常の環境(file:// ではない)では、何も変わらず通知もしない', async () => {

@@ -30,7 +30,7 @@
 
 <script setup lang="ts">
   // ! ジェネレーターに依存する部分(OneSDK を含む)はこのファイルに集約し、editor/App.vue から遅延読み込みする
-  import { ref } from 'vue'
+  import { onUnmounted, ref } from 'vue'
   import { useI18n } from 'vue-i18n'
   import GeneratorApp from '@/generator/App.vue'
   import { useAppStore } from '@/generator/stores/useAppStore'
@@ -38,8 +38,12 @@
   import TestComment from '@/editor/preview/TestComment/TestComment.vue'
   import VirtualStreamPanel from '@/editor/preview/VirtualStreamPanel/VirtualStreamPanel.vue'
   import EvaluationBlock from '@/editor/preview/EvaluationBlock/EvaluationBlock.vue'
+  import { setHttpAttemptOverride } from '@/sdk/http/httpAvailability'
 
   const { t } = useI18n()
+  // エディターは file:// で開くが、Chrome からはわんコメの HTTP に届くため、この画面経由では実際に試す
+  setHttpAttemptOverride(true)
+  onUnmounted(() => setHttpAttemptOverride(false))
   const appStore = useAppStore()
   const showTools = ref(true)
 
