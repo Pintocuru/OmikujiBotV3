@@ -1,7 +1,7 @@
 <!-- src/editor/content/connections/EventLane.vue -->
 <!-- イベント: 発動順(upstream スロットに出す) → 自分 → みくじ箱(子)。孫にあたるシナリオは出さない(親・自分・子の3点で見る) -->
 <template>
-  <LaneLayout :downstreamLabel="t('categories.mikuji.label')">
+  <LaneLayout :upstreamLabel="t('connections.eventOrderLabel')" :downstreamLabel="t('categories.mikuji.label')">
     <template #upstream>
       <!-- 発動順(カテゴリ内の並び順) -->
       <EventOrderControl />
