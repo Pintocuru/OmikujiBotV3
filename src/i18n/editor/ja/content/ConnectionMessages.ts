@@ -38,13 +38,6 @@ export const connectionMessages = {
       eventsCount: 'イベント {count}件',
       scenariosCount: 'シナリオ {count}件',
     },
-    summary: {
-      characters: '使用キャラクター',
-      noCharacters: '使用中のキャラクターはありません…',
-      unsetCharacters: 'キャラクター未選択のステップ: {count}件',
-      undefinedCharacter: '未定義: {key}',
-      noImage: '画像なし',
-    },
     connectDialog: {
       title: 'おみくじ箱に追加',
       hint: '選択した箱に、このシナリオをおみくじアイテムとして追加',
