@@ -7,13 +7,42 @@ import { UiKind, UiLayoutType } from '@/types/OmikujiData'
  */
 export type UiLoader = () => Promise<{ default: Component }>
 type LayoutKey = NonNullable<UiLayoutType>
-const layouts: Partial<Record<LayoutKey, UiLoader>> = {}
+
+type LayoutRegistration = {
+  loader: UiLoader
+  category: string
+}
+
+const layouts: Partial<Record<LayoutKey, LayoutRegistration>> = {}
+const layoutCategoryOrder = ['main', 'common', '2026-Q4']
 
 // レジストリ操作
-export const registerLayout = (map: Partial<Record<LayoutKey, UiLoader>>) => Object.assign(layouts, map)
-export const getLayoutLoader = (key: LayoutKey) => layouts[key]
+export const registerLayout = (map: Partial<Record<LayoutKey, LayoutRegistration>>) => Object.assign(layouts, map)
+export const getLayoutLoader = (key: LayoutKey) => layouts[key]?.loader
 /** 登録済みのレイアウトのキー (Product 側で追加されたものも含む。登録順) */
 export const getRegisteredLayoutKeys = (): LayoutKey[] => Object.keys(layouts)
+
+/** カテゴリ順にまとめた登録済みレイアウト。カテゴリ内は登録順を維持する */
+export const getRegisteredLayoutGroups = (): { category: string; keys: LayoutKey[] }[] => {
+  const groups = new Map<string, LayoutKey[]>()
+  for (const key of getRegisteredLayoutKeys()) {
+    const category = layouts[key]?.category ?? 'main'
+    const keys = groups.get(category) ?? []
+    keys.push(key)
+    groups.set(category, keys)
+  }
+
+  return [...groups.entries()]
+    .sort(([a], [b]) => {
+      const aIndex = layoutCategoryOrder.indexOf(a)
+      const bIndex = layoutCategoryOrder.indexOf(b)
+      if (aIndex !== -1 && bIndex !== -1) return aIndex - bIndex
+      if (aIndex !== -1) return -1
+      if (bIndex !== -1) return 1
+      return a.localeCompare(b)
+    })
+    .map(([category, keys]) => ({ category, keys }))
+}
 
 // UIコンポーネントのレジストリ
 const loaders: Partial<Record<UiKind, UiLoader>> = {}
