@@ -60,7 +60,7 @@ const registerRuntime = (manifest: Manifest) => {
   registerUiRuntimes(uis, manifest.componentSets)
   registerLayout(Object.fromEntries(layouts.map((layout) => [
     layout.key,
-    { loader: layout.loader, category: layout.category ?? 'main' },
+    { loader: layout.loader, category: layout.category },
   ])))
   for (const layout of layouts) {
     registerLayoutUis(
