@@ -58,7 +58,10 @@ const registerRuntime = (manifest: Manifest) => {
   const uis = collectManifestUis(manifest)
   // manifest.componentSets で、UI 内コンポーネントの登録セットを明示的に選ぶ
   registerUiRuntimes(uis, manifest.componentSets)
-  registerLayout(Object.fromEntries(layouts.map((l) => [l.key, l.loader])))
+  registerLayout(Object.fromEntries(layouts.map((layout) => [
+    layout.key,
+    { loader: layout.loader, category: layout.category ?? 'main' },
+  ])))
   for (const layout of layouts) {
     registerLayoutUis(
       layout.key,
