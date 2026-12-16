@@ -47,7 +47,7 @@ export const scenarioMapMessages = {
       },
     },
     gameOutputs: {
-      GouseiSuika: { gouseisuika_points: '得点' },
+      GouseiSuika: { gouseisuika_points: '得点', gouseisuika_symbol: 'モード名(ランキングの記号)' },
     },
     scenarioStepKind: {
       message: {
