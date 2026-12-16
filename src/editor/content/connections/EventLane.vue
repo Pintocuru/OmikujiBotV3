@@ -5,6 +5,10 @@
     <template #upstream>
       <!-- 発動順(カテゴリ内の並び順) -->
       <EventOrderControl />
+      <div v-if="showUnreachableWarning" class="alert alert-warning w-auto px-3 py-2 text-sm">
+        <TriangleAlert class="h-4 w-4 shrink-0" />
+        <span>{{ t('connections.unreachableOmikuji') }}</span>
+      </div>
     </template>
 
     <template #downstream>
@@ -40,8 +44,8 @@
   import { computed, ref } from 'vue'
   import { storeToRefs } from 'pinia'
   import { useI18n } from 'vue-i18n'
-  import { ArrowLeftRight } from '@lucide/vue'
-  import type { EventCategoryType } from '@/types/OmikujiData'
+  import { ArrowLeftRight, TriangleAlert } from '@lucide/vue'
+  import type { CommentEventType, EventCategoryType } from '@/types/OmikujiData'
   import { useNavigationStore } from '@/editor/stores/useNavigationStore'
   import { useGetEventData } from '@/editor/stores/useGetEventData'
   import { useGetAssetData } from '@/editor/stores/useGetAssetData'
@@ -51,11 +55,12 @@
   import LaneNotice from './LaneNotice.vue'
   import EventOrderControl from './EventOrderControl.vue'
   import LinkGroup from '@/editor/helpers/referenceGraph/LinkGroup.vue'
+  import { hasUnreachableCommentEvent } from './unreachableCommentEvent'
   import type { LinkItem } from '@/editor/helpers/referenceGraph/types'
 
   const { t } = useI18n()
   const { selectedCategory, selectedItemKey } = storeToRefs(useNavigationStore())
-  const { getEvent } = useGetEventData()
+  const { getEvent, getEvents } = useGetEventData()
   const { getAsset } = useGetAssetData()
   const { updateEvent, addAsset } = useOmikujiStore()
 
@@ -71,6 +76,17 @@
   const boxItems = computed<LinkItem[]>(() =>
     box.value ? [{ category: 'mikuji', key: box.value.key, name: box.value.name || box.value.key }] : []
   )
+
+  const showUnreachableWarning = computed(() => {
+    if (selectedCategory.value !== 'comments' || !event.value) return false
+    const current = event.value as CommentEventType
+    const events = getEvents('comments') as CommentEventType[]
+    return hasUnreachableCommentEvent(
+      current,
+      events,
+      (item) => getAsset('mikuji', item.mikujiKey)?.omikuji
+    )
+  })
 
   /** イベントのみくじ箱を切り替える('' で接続解除) */
   const onSelectBox = (key: string) => {
