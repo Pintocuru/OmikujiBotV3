@@ -28,6 +28,7 @@ export const connectionMessages = {
     eventOrder: 'Order {index} / {total}',
     eventOrderMoveUp: 'Move up in firing order',
     eventOrderMoveDown: 'Move down in firing order',
+    unreachableOmikuji: 'Some fortunes can never be reached',
     eventOrderHint: 'Events fire from top to bottom in this order',
     picker: {
       title: 'Select mikuji box',
