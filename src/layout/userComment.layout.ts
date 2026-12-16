@@ -5,6 +5,7 @@ import { userCommentRuntime } from '@/ui/comment/UserComment/definition'
 
 export const userCommentLayout = defineLayout({
   key: 'userComment',
+  category: 'main',
   loader: () => import('@/layout/UserComment.vue'),
   uis: [userCommentRuntime],
 })
