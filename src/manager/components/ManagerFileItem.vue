@@ -33,6 +33,13 @@
         >
           {{ t('manager.files.buildUnsupported') }}
         </span>
+        <span
+          v-else-if="layoutRepairTip"
+          class="badge badge-warning badge-xs tooltip tooltip-top"
+          :data-tip="layoutRepairTip"
+        >
+          {{ t('manager.files.devOpen') }}
+        </span>
       </div>
     </div>
 
@@ -45,7 +52,9 @@
         "
         class="btn btn-xs btn-primary tooltip tooltip-top"
         :data-tip="
-          buildMismatchTip ?? (status === 'unsupported' ? t('manager.files.unsupportedTip') : t('manager.files.load'))
+          buildMismatchTip ??
+          layoutRepairTip ??
+          (status === 'unsupported' ? t('manager.files.unsupportedTip') : t('manager.files.load'))
         "
       >
         <Download class="w-3 h-3" />
@@ -102,12 +111,22 @@
   // meta が無いファイルは状態なし(従来どおり読み込める)
   const status = computed(() => (props.file.meta ? getDataVersionStatus(props.file.meta.dataVersion) : null))
 
-  // このビルドで未登録の機能を使っていれば、読み込みを拒否する理由の文言。問題なし・判定できない(requirements なし)ときは undefined
+  // 製品版では未登録機能を含むデータを拒否する。開発版だけ整理のため開ける
   // (判定できないものは従来どおり押せる。読み込み時の validateAgainstBuild が最終的に弾く)
+  const unsupported = computed(() =>
+    props.file.requirements ? findUnsupported(props.file.requirements) : []
+  )
+
   const buildMismatchTip = computed(() => {
-    if (!props.file.requirements) return undefined
-    const unsupported = findUnsupported(props.file.requirements)
-    if (unsupported.length === 0) return undefined
-    return formatBuildMismatchMessage(unsupported, (key, values) => t(key, values ?? {}))
+    if (isDev || unsupported.value.length === 0) return undefined
+    return formatBuildMismatchMessage(unsupported.value, (key, values) => t(key, values ?? {}))
+  })
+
+  // 開発版だけ、未対応データも整理のため開ける(レイアウトは既定へ寄せる)
+  const layoutRepairTip = computed(() => {
+    if (!isDev || unsupported.value.length === 0) return undefined
+    return t('manager.files.devOpenTip', {
+      details: formatBuildMismatchMessage(unsupported.value, (key, values) => t(key, values ?? {})),
+    })
   })
 </script>

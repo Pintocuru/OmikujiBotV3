@@ -32,7 +32,6 @@ export const useOpenLocal = () => {
 
     // 読み込み元がファイルではなくなったので、上書き保存の対象を外す
     managerStore.setSaveFileName()
-    omikujiStore.resetChangeState()
     navigationStore.showTopPage()
     notify.success(t('manager.messages.localLoaded'), { text: t('manager.messages.localLoadedText') })
     return true

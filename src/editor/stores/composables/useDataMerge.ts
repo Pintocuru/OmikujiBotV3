@@ -12,8 +12,13 @@ import { ImportPreview } from '@/editor/types'
 import { normalizeData } from '@/common/migrations/index'
 import { dialog } from '@/common/Dialog/dialogState'
 import { notify } from '@/common/Notice/notify'
-import { reportDataMismatch, validateAgainstBuild } from '@/common/buildValidation/validateAgainstBuild'
+import {
+  repairUnsupportedLayout,
+  reportDataMismatch,
+  validateAgainstBuild,
+} from '@/common/buildValidation/validateAgainstBuild'
 import i18n from '@/i18n/editorI18n'
+import { isDev } from '@/common/AppEnv'
 
 const t = (key: string) => i18n.global.t(key)
 const translateBuildMismatch = (key: string, values?: Record<string, string>) =>
@@ -58,9 +63,11 @@ export function useDataMerge(data: Ref<OmikujiDataType>, hasChanged: Ref<boolean
 
       const result = processPartialMerge(importedData, preview)
 
+      if (isDev) repairUnsupportedLayout(result)
+
       // loadData と同様、このビルドで未対応のキー(gameScript など)を含むデータは取り込まない
       const unsupported = validateAgainstBuild(result)
-      if (unsupported.length > 0) {
+      if (unsupported.length > 0 && !isDev) {
         reportDataMismatch(unsupported, { translate: translateBuildMismatch })
         return false
       }

@@ -6,7 +6,14 @@ import { isOmikujiDataLike, normalizeData } from '@/common/migrations/index'
 import { dialog } from '@/common/Dialog/dialogState'
 import type { ParseIssue } from '@/types/core/ParseIssues'
 import { logParseIssues } from '@/common/ParseIssues/logParseIssues'
-import { reportDataMismatch, validateAgainstBuild } from '@/common/buildValidation/validateAgainstBuild'
+import {
+  repairUnsupportedLayout,
+  reportDataMismatch,
+  validateAgainstBuild,
+} from '@/common/buildValidation/validateAgainstBuild'
+import { notify } from '@/common/Notice/notify'
+import { isDev } from '@/common/AppEnv'
+import { formatBuildMismatchMessage } from '@/common/buildValidation/validateAgainstBuild'
 import i18n from '@/i18n/editorI18n'
 
 const t = (key: string) => i18n.global.t(key)
@@ -16,20 +23,47 @@ const translateBuildMismatch = (key: string, values?: Record<string, string>) =>
 /**
  * データの入出力（読み込み・保存・エクスポート）を提供
  */
-export function useDataIO(data: Ref<OmikujiDataType>, dataSource: Ref<DataSource>, loadIssues: Ref<ParseIssue[]>) {
+export function useDataIO(
+  data: Ref<OmikujiDataType>,
+  dataSource: Ref<DataSource>,
+  loadIssues: Ref<ParseIssue[]>,
+  hasChanged: Ref<boolean>
+) {
   // データを読み込み、マイグレーションとバリデーションを行う
   // このビルドで未対応のキーを含むデータは、ストアに入れず拒否する(読み込みはここ1か所)
   const loadData = (rawData: unknown): boolean => {
     try {
       const { data: normalized, issues } = normalizeData(rawData)
+      const repairedLayout = isDev ? repairUnsupportedLayout(normalized) : undefined
 
       const unsupported = validateAgainstBuild(normalized)
-      if (unsupported.length > 0) {
+      if (unsupported.length > 0 && !isDev) {
         reportDataMismatch(unsupported, { translate: translateBuildMismatch })
         return false
       }
 
       data.value = normalized
+      hasChanged.value = Boolean(repairedLayout)
+      if (repairedLayout) {
+        issues.push({
+          category: 'ui',
+          key: 'layout',
+          path: [],
+          action: 'defaulted',
+          reason: `未登録レイアウト ${repairedLayout.from} を ${repairedLayout.to} へ置き換え`,
+          raw: repairedLayout.from,
+        })
+        notify.warning(t('uiSettings.common.buildMismatch.layoutRepairedTitle'), {
+          text: String(
+            i18n.global.t('uiSettings.common.buildMismatch.layoutRepaired', repairedLayout)
+          ),
+        })
+      }
+      if (unsupported.length > 0) {
+        notify.warning(t('uiSettings.common.buildMismatch.devOpenTitle'), {
+          text: formatBuildMismatchMessage(unsupported, translateBuildMismatch),
+        })
+      }
       loadIssues.value = issues
       logParseIssues('editor', issues)
       dataSource.value = 'api'

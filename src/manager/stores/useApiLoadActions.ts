@@ -41,7 +41,6 @@ export function useLoadActions(state: DataManagerType, handleAsyncAction: AsyncA
       state.saveFileName.value = fileName
       state.saveScope.value = scope
 
-      omikujiStore.resetChangeState()
       if (scope === 'data') state.isServerConnected.value = true
 
       return configData
