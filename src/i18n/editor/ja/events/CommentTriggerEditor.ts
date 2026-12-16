@@ -3,6 +3,7 @@ export const commentTriggerMessages = {
   commentTrigger: {
     setting: {
       label: '適用する発動条件',
+      description: 'このコメントイベントに適用する追加条件',
       info: 'ギフトやチャット数などを基にイベントの発動を制御\n複数の条件がある場合、すべて満たすと発動（ANDのみ対応）',
     },
     noParams: {
