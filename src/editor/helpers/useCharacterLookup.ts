@@ -1,4 +1,4 @@
-// src/editor/helpers/CharacterChanger/composables/useCharacterLookup.ts
+// src/editor/helpers/useCharacterLookup.ts
 import { storeToRefs } from 'pinia'
 import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
 import { useCharacters } from '@/common/characters/useCharacters'

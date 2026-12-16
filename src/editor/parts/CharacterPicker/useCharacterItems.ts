@@ -1,6 +1,6 @@
 // src/editor/parts/CharacterPicker/useCharacterItems.ts
 import { computed } from 'vue'
-import { useCharacterLookup } from '@/editor/helpers/CharacterChanger/composables/useCharacterLookup'
+import { useCharacterLookup } from '@/editor/helpers/useCharacterLookup'
 import type { CharacterItem, IconItem } from './types'
 
 const hasSrc = (src?: string[]) => (src ?? []).some((p) => p && p.trim() !== '')

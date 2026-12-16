@@ -32,7 +32,7 @@
   import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
   import type { BotMessageSlotsType } from '@/types/generator'
   import HudPreview from '@/editor/parts/HudPreview.vue'
-  import { useCharacterLookup } from '@/editor/helpers/CharacterChanger/composables/useCharacterLookup'
+  import { useCharacterLookup } from '@/editor/helpers/useCharacterLookup'
   import CharacterStageLayer from '@/ui/bot/CharacterStage/CharacterStageLayer.vue'
   import { buildStageItem } from '@/ui/bot/CharacterStage/buildStageItem'
   import { resolveStageSlots, STAGE_DEFAULTS } from '@/ui/bot/CharacterStage/resolveStageSlots'

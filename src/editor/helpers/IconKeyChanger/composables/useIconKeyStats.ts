@@ -1,27 +1,29 @@
 // src/editor/helpers/IconKeyChanger/composables/useIconKeyStats.ts
 import { computed, ComputedRef } from 'vue'
-import { FlowTarget } from '@/editor/helpers/CharacterChanger/types'
-import { useScenarioStepCharacters } from '@/editor/helpers/CharacterChanger/composables/useScenarioStepCharacters'
+import type { ScenarioType } from '@/types/OmikujiData'
+import { getScenarioSteps } from '@/editor/helpers/shared/scenarioSteps'
+import { toCompositeKey } from '../compositeKey'
+import { useScenarioStepIconKeys, type IconKeyPair } from './useScenarioStepIconKeys'
 
 /**
  * iconKey使用状況の統計情報を提供
  */
-export function useIconKeyStats(allTargets: ComputedRef<FlowTarget[]>) {
-  const { getStepGroups, extractInvalidIconKeyPairs, countIconKeyUsage } = useScenarioStepCharacters()
+export function useIconKeyStats(scenarios: ComputedRef<ScenarioType[]>) {
+  const { extractInvalidIconKeyPairs, countIconKeyUsage } = useScenarioStepIconKeys()
 
-  // 全ステップ配列
-  const stepGroups = computed(() => allTargets.value.flatMap(getStepGroups))
+  // シナリオごとのステップ配列
+  const stepGroups = computed(() => scenarios.value.map(getScenarioSteps))
 
   /**
    * 不正な { characterKey, iconKey } ペアの一覧（重複なし）
    */
   const invalidIconKeyPairs = computed(() => {
     const seen = new Set<string>()
-    const pairs: { characterKey: string; iconKey: string }[] = []
+    const pairs: IconKeyPair[] = []
 
     stepGroups.value.forEach((steps) => {
       extractInvalidIconKeyPairs(steps).forEach((pair) => {
-        const key = `${pair.characterKey}:${pair.iconKey}`
+        const key = toCompositeKey(pair.characterKey, pair.iconKey)
         if (!seen.has(key)) {
           seen.add(key)
           pairs.push(pair)
@@ -33,7 +35,7 @@ export function useIconKeyStats(allTargets: ComputedRef<FlowTarget[]>) {
   })
 
   /**
-   * 各 "characterKey:iconKey" の使用箇所数
+   * 各 (characterKey, iconKey) の使用箇所数(キーは toCompositeKey の複合キー)
    */
   const iconKeyUsageCount = computed(() => {
     const counts: Record<string, number> = {}

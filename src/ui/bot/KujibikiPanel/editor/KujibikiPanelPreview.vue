@@ -20,7 +20,7 @@
   import HudPreview from '@/editor/parts/HudPreview.vue'
   import IconButton from '@/editor/parts/IconButton.vue'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
-  import { useCharacterLookup } from '@/editor/helpers/CharacterChanger/composables/useCharacterLookup'
+  import { useCharacterLookup } from '@/editor/helpers/useCharacterLookup'
   import { generateDummyUserStats } from '@/common/MockUser/MockGenerators'
   import { resolveKujibikiCharacter } from '@/ui/bot/KujibikiPanel/composables/resolveKujibikiCharacter'
 

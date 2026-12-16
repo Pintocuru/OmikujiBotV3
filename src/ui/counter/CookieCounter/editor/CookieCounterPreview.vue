@@ -30,7 +30,7 @@
   import HudPreview from '@/editor/parts/HudPreview.vue'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
   import { usePreviewCounters } from './usePreviewCounters'
-  import { useCharacterLookup } from '@/editor/helpers/CharacterChanger/composables/useCharacterLookup'
+  import { useCharacterLookup } from '@/editor/helpers/useCharacterLookup'
   import { resolveCookieCharacters } from '@/ui/counter/CookieCounter/composables/resolveCookieCharacters'
 
   const props = defineProps<{

@@ -1,95 +1,91 @@
 <!-- src/editor/helpers/IconKeyChanger/IconKeyChanger.vue -->
 <template>
-  <div
-    class="tooltip"
-    :data-tip="t(hasInvalidIconKeys ? 'iconKeyChanger.tooltip.invalid' : 'iconKeyChanger.tooltip.normal')"
+  <!-- トリガーボタン -->
+  <MappingChangerTrigger
+    :icon="ImageIcon"
+    :label="t('iconKeyChanger.buttonLabel')"
+    :tooltip="t(hasInvalidIconKeys ? 'iconKeyChanger.tooltip.invalid' : 'iconKeyChanger.tooltip.normal')"
+    :status="hasInvalidIconKeys ? 'invalid' : 'ok'"
+    :compact="compact"
+    @click="openModal"
   >
-    <button
-      :class="['btn', 'btn-sm', compact && !hasInvalidIconKeys ? 'gap-1' : 'gap-2', hasInvalidIconKeys ? 'btn-warning animate-pulse' : 'btn-ghost']"
-      @click="openModal"
-    >
-      <ImageIcon class="w-4 h-4" />
-      <span v-if="!compact || hasInvalidIconKeys">{{ t('iconKeyChanger.buttonLabel') }}</span>
-      <span v-if="hasInvalidIconKeys" class="badge badge-sm">
-        ⚠️ {{ t('iconKeyChanger.invalidCount', { count: invalidIconKeyCount }) }}
-      </span>
-      <span v-else class="badge badge-sm badge-outline">{{ usedIconCount }}</span>
-    </button>
-  </div>
+    <span v-if="hasInvalidIconKeys" class="badge badge-sm gap-1">
+      <TriangleAlert class="w-3 h-3" />
+      {{ invalidIconKeyCount }}
+    </span>
+    <span v-else class="badge badge-sm badge-outline">{{ usedIconCount }}</span>
+  </MappingChangerTrigger>
 
   <!-- モーダル -->
-  <BaseDialog
+  <MappingChangerDialog
     :open="isModalOpen"
-    :title="t('iconKeyChanger.title')"
+    :title="t('iconKeyChanger.buttonLabel')"
     icon="Image"
-    size="3xl"
-    @update:open="onUpdateOpen"
+    :can-execute="hasChanges"
+    @close="closeModal"
+    @execute="execute"
   >
-    <div class="space-y-4">
-      <CurrentIconList :groups="usedIconGroups" />
+    <CurrentIconList :groups="usedIconGroups" />
 
-      <IconKeyStatus :invalid-count="invalidIconKeyCount" />
+    <InvalidIconKeyAlert v-if="hasInvalidIconKeys" />
 
-      <!-- 変更エディター（不正キーがある場合のみ表示） -->
-      <IconKeyMappingEditor
-        v-if="hasInvalidIconKeys"
-        :invalid-pairs="invalidIconKeyPairs"
-        :icon-key-mappings="iconKeyMappings"
-        :usage-count="iconKeyUsageCount"
-        :has-changes="hasChanges"
-        @clear-all="clearAllMappings"
-        @update-mapping="updateMapping"
-      />
+    <!-- 変更エディター（不正キーがある場合、または「変更する」を押したときだけ表示） -->
+    <IconKeyMappingEditor
+      v-if="visiblePairs.length > 0"
+      :pairs="visiblePairs"
+      :icon-key-mappings="iconKeyMappings"
+      :has-changes="hasChanges"
+      @clear-all="clearAllMappings"
+      @update-mapping="updateMapping"
+    />
 
-      <IconKeyMappingPreview v-if="hasChanges" :icon-key-mappings="iconKeyMappings" :usage-count="iconKeyUsageCount" />
+    <div v-if="!isEditing && changeableIconPairs.length > visiblePairs.length" class="text-center">
+      <button class="btn btn-sm btn-secondary" @click="isEditing = true">
+        {{ t('iconKeyChanger.changeAll') }}
+      </button>
     </div>
 
-    <template #actions>
-      <ModalFooterActions
-        class="w-full"
-        :on-cancel="closeModal"
-        :on-save="executeIconKeyChange"
-        :save-name="t('iconKeyChanger.execute')"
-        :disabled="!hasChanges"
-      />
-    </template>
-  </BaseDialog>
+    <IconKeyMappingPreview v-if="hasChanges" :icon-key-mappings="iconKeyMappings" :usage-count="iconKeyUsageCount" />
+  </MappingChangerDialog>
 </template>
 
 <script setup lang="ts">
-  import { computed } from 'vue'
+  import { computed, ref } from 'vue'
   import { useI18n } from 'vue-i18n'
-  import { ImageIcon } from '@lucide/vue'
+  import { ImageIcon, TriangleAlert } from '@lucide/vue'
+  import type { ScenarioType } from '@/types/OmikujiData'
   import CurrentIconList from './CurrentIconList.vue'
-  import IconKeyStatus from './IconKeyStatus.vue'
+  import InvalidIconKeyAlert from './InvalidIconKeyAlert.vue'
   import IconKeyMappingEditor from './IconKeyMappingEditor.vue'
   import IconKeyMappingPreview from './IconKeyMappingPreview.vue'
-  import ModalFooterActions from '@/editor/parts/ModalFooterActions.vue'
-  import BaseDialog from '@/editor/parts/BaseDialog.vue'
-  import type { FlowTarget } from '../CharacterChanger/types'
   import { useIconKeyStats } from './composables/useIconKeyStats'
   import { useUsedIconGroups } from './composables/useUsedIconGroups'
+  import { useScenarioStepIconKeys } from './composables/useScenarioStepIconKeys'
   import { toCompositeKey } from './compositeKey'
-  import { useMappingModalState } from '@/editor/helpers/shared/useMappingModalState'
-  import { useMappingUpdater } from '@/editor/helpers/shared/useMappingUpdater'
-  import { useScenarioStepCharacters } from '@/editor/helpers/CharacterChanger/composables/useScenarioStepCharacters'
+  import { useMappingChanger } from '@/editor/helpers/shared/useMappingChanger'
+  import MappingChangerTrigger from '@/editor/helpers/shared/MappingChangerTrigger.vue'
+  import MappingChangerDialog from '@/editor/helpers/shared/MappingChangerDialog.vue'
 
   const { t } = useI18n()
 
   // 変更対象のシナリオ(選択中のアイテムに関係するシナリオ。呼び出し側が解決して渡す)
   const props = defineProps<{
-    targets: FlowTarget[]
+    scenarios: ScenarioType[]
     // 問題がないときはラベルを省き、アイコンと件数だけにする
     compact?: boolean
   }>()
 
-  const allTargets = computed(() => props.targets)
+  const scenarios = computed(() => props.scenarios)
 
-  const { invalidIconKeyPairs, iconKeyUsageCount, hasInvalidIconKeys, invalidIconKeyCount } =
-    useIconKeyStats(allTargets)
+  const { invalidIconKeyPairs, iconKeyUsageCount, hasInvalidIconKeys, invalidIconKeyCount } = useIconKeyStats(scenarios)
 
-  const { usedIconGroups, usedIconCount } = useUsedIconGroups(iconKeyUsageCount, invalidIconKeyPairs)
+  const { usedIconGroups, usedIconCount, changeableIconPairs } = useUsedIconGroups(
+    iconKeyUsageCount,
+    invalidIconKeyPairs
+  )
 
+  // モーダル状態と変更の実行
+  const { applyIconKeyMapping } = useScenarioStepIconKeys()
   const {
     isModalOpen,
     mappings: iconKeyMappings,
@@ -98,33 +94,24 @@
     closeModal,
     clearAllMappings,
     hasChanges,
-  } = useMappingModalState()
+    execute,
+  } = useMappingChanger(scenarios, applyIconKeyMapping)
 
-  const { applyIconKeyMappings } = useScenarioStepCharacters()
-  const { applyMappingsToAllItems } = useMappingUpdater(allTargets, applyIconKeyMappings)
+  // 「変更する」を押したときだけ、有効なアイコンも変更対象に表示する
+  const isEditing = ref(false)
+  const visiblePairs = computed(() =>
+    isEditing.value ? changeableIconPairs.value : changeableIconPairs.value.filter((pair) => pair.invalid)
+  )
 
   /**
    * モーダルを開く（不正キーを初期選択状態に）
    */
   const openModal = () => {
+    isEditing.value = false
     const initialMappings: Record<string, string> = {}
     invalidIconKeyPairs.value.forEach(({ characterKey, iconKey }) => {
       initialMappings[toCompositeKey(characterKey, iconKey)] = ''
     })
     openModalBase(initialMappings)
-  }
-
-  // ×・Esc・バックドロップで閉じたときも、編集中のマッピングを破棄する
-  const onUpdateOpen = (open: boolean) => {
-    if (!open) closeModal()
-  }
-
-  /**
-   * iconKey変更を実行
-   */
-  const executeIconKeyChange = () => {
-    if (!hasChanges.value) return
-    applyMappingsToAllItems(iconKeyMappings.value)
-    closeModal()
   }
 </script>

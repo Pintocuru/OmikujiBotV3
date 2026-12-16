@@ -1,7 +1,7 @@
 <!-- src/editor/content/ContentArea.vue -->
 <template>
   <!-- 主題(カテゴリ)。見出しは NavigationBar が持つ。中の副題は SubSection / SubSectionHeader -->
-  <div class="card space-y-2 bg-base-200 p-4">
+  <div class="card space-y-2">
     <!-- データが0件のとき（Events / Assets）：新規作成を促す -->
     <NoParamsCard
       v-if="isEmpty"

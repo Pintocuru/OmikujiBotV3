@@ -1,5 +1,5 @@
 <!-- src/editor/helpers/IconKeyChanger/IconKeyChoices.vue -->
-<!-- 指定キャラクターの「画像のある表情」をサムネイルで選ばせる。'' は「変更しない」 -->
+<!-- 指定キャラクターの「画像のある表情」をサムネイルで選ばせる。'' は「変更しない」。currentKey(いま使っているキー)は選択肢に出さない -->
 <template>
   <p v-if="!character" class="text-sm text-warning">{{ t('iconKeyChanger.characterUndefinedHint') }}</p>
   <p v-else-if="choices.length === 0" class="text-sm opacity-60">{{ t('iconKeyChanger.noSelectableIcon') }}</p>
@@ -39,12 +39,14 @@
   import { useI18n } from 'vue-i18n'
   import CharacterThumb from '@/editor/parts/CharacterPicker/CharacterThumb.vue'
   import type { CharacterType } from '@/types/OmikujiData'
+  import { getSelectableIconKeys } from './selectableIcons'
 
   const { t } = useI18n()
 
   const props = defineProps<{
     character: CharacterType | null // 未定義なら null
     modelValue: string // 選択中の iconKey(''=変更しない)
+    currentKey?: string // いま使っている iconKey(選択肢から除く)
   }>()
 
   const emit = defineEmits<{
@@ -52,9 +54,5 @@
   }>()
 
   // 画像(src)のある表情だけを選択肢にする
-  const choices = computed(() =>
-    Object.entries(props.character?.image ?? {})
-      .filter(([, item]) => item?.src.some((path) => path && path.trim()))
-      .map(([key, item]) => ({ key, label: item.label || key }))
-  )
+  const choices = computed(() => getSelectableIconKeys(props.character).filter((choice) => choice.key !== props.currentKey))
 </script>

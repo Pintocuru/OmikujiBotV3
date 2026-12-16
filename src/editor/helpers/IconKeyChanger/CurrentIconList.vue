@@ -25,8 +25,9 @@
             :unknown="icon.invalid"
             :size="28"
           />
-          {{ icon.invalid ? '⚠️ ' : '' }}{{ icon.iconKey || t('mapping.emptyKey') }}
-          <span class="ml-1 text-xs opacity-70">({{ usageCountLabel(icon.count) }})</span>
+          <TriangleAlert v-if="icon.invalid" class="w-4 h-4 shrink-0" />
+          {{ icon.iconKey || t('mapping.emptyKey') }}
+          <UsageBadge :count="icon.count" />
         </span>
       </div>
     </div>
@@ -35,8 +36,10 @@
 
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
+  import { TriangleAlert } from '@lucide/vue'
   import CharacterThumb from '@/editor/parts/CharacterPicker/CharacterThumb.vue'
-  import { useCharacterLookup } from '../CharacterChanger/composables/useCharacterLookup'
+  import UsageBadge from '@/editor/helpers/shared/UsageBadge.vue'
+  import { useCharacterLookup } from '@/editor/helpers/useCharacterLookup'
   import type { UsedIconGroup } from './composables/useUsedIconGroups'
 
   const { t } = useI18n()
@@ -46,8 +49,6 @@
   }>()
 
   const { getCharacter, getCharacterName } = useCharacterLookup()
-
-  const usageCountLabel = (count: number) => t('mapping.usageCount', { count })
 </script>
 
 <style scoped src="@/editor/helpers/shared/softPulse.css"></style>

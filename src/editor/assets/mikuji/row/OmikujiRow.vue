@@ -4,7 +4,7 @@
   <!-- VueDraggable の要素は単一ルートである必要があるため、ダイアログも同じ div の中に置く -->
   <div>
     <!-- 列幅は MikujiBoxEditor のヘッダーと同じ(変更時は両方を揃えること) -->
-    <div class="grid grid-cols-[minmax(18rem,1fr)_1rem_16rem_7rem] items-center gap-2">
+    <div class="grid grid-cols-[minmax(18rem,1fr)_16rem_8rem] items-center gap-2">
       <OmikujiRowSummary
         :item="item"
         :percentage="percentage"
@@ -14,8 +14,6 @@
         @duplicate="emit('duplicate')"
         @delete="emit('delete')"
       />
-
-      <span class="text-center">→</span>
 
       <OmikujiRowRun :item="item" @open="open('run')" />
 
