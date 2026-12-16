@@ -1,13 +1,11 @@
 <!-- src/editor/helpers/IconKeyChanger/CurrentIconList.vue -->
 <template>
-  <div class="bg-base-200 p-4 rounded-lg space-y-3">
-    <p class="text-sm font-semibold text-gray-600">{{ t('iconKeyChanger.currentListTitle') }}</p>
+  <div class="rounded-lg space-y-4">
     <p v-if="groups.length === 0" class="text-sm text-gray-500">
       {{ t('iconKeyChanger.emptyList') }}
     </p>
     <div v-for="group in groups" :key="group.characterKey">
       <div class="mb-1 flex items-center gap-2">
-        <CharacterThumb :character="getCharacter(group.characterKey)" :size="24" />
         <span class="text-xs text-gray-500">
           {{ getCharacterName(group.characterKey) || group.characterKey || t('mapping.emptyKey') }}
         </span>

@@ -5,11 +5,11 @@
     :data-tip="t(hasInvalidIconKeys ? 'iconKeyChanger.tooltip.invalid' : 'iconKeyChanger.tooltip.normal')"
   >
     <button
-      :class="['btn', 'btn-sm', 'gap-2', hasInvalidIconKeys ? 'btn-warning animate-pulse' : 'btn-ghost']"
+      :class="['btn', 'btn-sm', compact && !hasInvalidIconKeys ? 'gap-1' : 'gap-2', hasInvalidIconKeys ? 'btn-warning animate-pulse' : 'btn-ghost']"
       @click="openModal"
     >
       <ImageIcon class="w-4 h-4" />
-      {{ t('iconKeyChanger.buttonLabel') }}
+      <span v-if="!compact || hasInvalidIconKeys">{{ t('iconKeyChanger.buttonLabel') }}</span>
       <span v-if="hasInvalidIconKeys" class="badge badge-sm">
         ⚠️ {{ t('iconKeyChanger.invalidCount', { count: invalidIconKeyCount }) }}
       </span>
@@ -79,6 +79,8 @@
   // 変更対象のシナリオ(選択中のアイテムに関係するシナリオ。呼び出し側が解決して渡す)
   const props = defineProps<{
     targets: FlowTarget[]
+    // 問題がないときはラベルを省き、アイコンと件数だけにする
+    compact?: boolean
   }>()
 
   const allTargets = computed(() => props.targets)

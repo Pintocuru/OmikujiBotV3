@@ -17,13 +17,13 @@
       :class="[
         'btn',
         'btn-sm',
-        'gap-2',
+        compact && !hasInvalidCharacters && !hasUnsetCharacters ? 'gap-1' : 'gap-2',
         hasInvalidCharacters ? 'btn-warning animate-pulse' : hasUnsetCharacters ? 'btn-warning' : 'btn-ghost',
       ]"
       @click="openModal"
     >
       <Users class="w-4 h-4" />
-      {{ t('characterChanger.buttonLabel') }}
+      <span v-if="!compact || hasInvalidCharacters || hasUnsetCharacters">{{ t('characterChanger.buttonLabel') }}</span>
       <span v-if="hasInvalidCharacters" class="badge badge-sm">
         ⚠️ {{ t('characterChanger.invalidCount', { count: invalidCharacterCount }) }}
       </span>
@@ -116,6 +116,8 @@
   // 変更対象のシナリオ(選択中のアイテムに関係するシナリオ。呼び出し側が解決して渡す)
   const props = defineProps<{
     targets: FlowTarget[]
+    // 問題がないときはラベルを省き、アイコンと件数だけにする
+    compact?: boolean
   }>()
 
   // キャラクターデータ

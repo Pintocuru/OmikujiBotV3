@@ -3,48 +3,55 @@
 <template>
   <!-- タイトル & キー名 -->
   <SettingItem layout="vertical" icon="Users" labelKey="characterSummary.characters">
-    <div v-if="characters.length" class="flex gap-3 overflow-x-auto pb-2">
-      <button
-        v-for="character in characters"
-        :key="character.key"
-        type="button"
-        class="flex w-20 shrink-0 flex-col items-center gap-1 rounded-lg border-2 p-1 transition"
-        :class="
-          character.exists
-            ? 'cursor-pointer border-base-300 hover:border-primary focus-visible:border-primary'
-            : 'cursor-default border-transparent'
-        "
-        :disabled="!character.exists"
-        :title="character.exists ? character.name : t('characterSummary.undefinedCharacter', { key: character.key })"
-        @click="goToCharacter(character)"
-      >
-        <div class="relative h-12 w-12 overflow-hidden rounded-lg bg-base-300">
-          <LayerImage v-if="character.images.length" :layers="character.images" />
-          <!-- キーが見つからない場合はハテナアイコン -->
-          <div v-else class="flex h-full w-full items-center justify-center text-base-content/60">
-            <ImageOff v-if="character.exists" class="h-6 w-6" />
-            <CircleHelp v-else class="h-7 w-7 text-warning" />
-          </div>
-        </div>
+    <!-- キャラクター(左)と一括変更ボタン(右)を1行に。狭いときだけ折り返す -->
+    <div class="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
+      <div class="flex min-w-0 flex-1 flex-wrap items-start gap-2">
+        <template v-if="characters.length">
+          <button
+            v-for="character in characters"
+            :key="character.key"
+            type="button"
+            class="flex w-20 shrink-0 flex-col items-center gap-1 rounded-lg border-2 p-1 transition"
+            :class="
+              character.exists
+                ? 'cursor-pointer border-base-300 hover:border-primary focus-visible:border-primary'
+                : 'cursor-default border-transparent'
+            "
+            :disabled="!character.exists"
+            :title="character.exists ? character.name : t('characterSummary.undefinedCharacter', { key: character.key })"
+            @click="goToCharacter(character)"
+          >
+            <div class="relative h-12 w-12 overflow-hidden rounded-lg bg-base-300">
+              <LayerImage v-if="character.images.length" :layers="character.images" />
+              <!-- キーが見つからない場合はハテナアイコン -->
+              <div v-else class="flex h-full w-full items-center justify-center text-base-content/60">
+                <ImageOff v-if="character.exists" class="h-6 w-6" />
+                <CircleHelp v-else class="h-7 w-7 text-warning" />
+              </div>
+            </div>
 
-        <span class="w-full truncate text-center text-xs font-medium">{{ character.name }}</span>
-        <span v-if="!character.exists" class="w-full truncate text-center text-[0.65rem] text-warning">
-          {{ t('characterSummary.undefinedCharacter', { key: character.key }) }}
-        </span>
-        <span v-else-if="!character.images.length" class="w-full truncate text-center text-[0.65rem] opacity-60">
-          {{ t('characterSummary.noImage') }}
-        </span>
-      </button>
-    </div>
-    <p v-else class="text-sm opacity-60">{{ t('characterSummary.noCharacters') }}</p>
-    <span v-if="unsetCharacterCount > 0" class="badge badge-sm badge-warning">
-      <TriangleAlert class="h-3.5 w-3.5" />
-      {{ t('characterSummary.unsetCharacters', { count: unsetCharacterCount }) }}
-    </span>
+            <span class="w-full truncate text-center text-xs font-medium">{{ character.name }}</span>
+            <span v-if="!character.exists" class="w-full truncate text-center text-[0.65rem] text-warning">
+              {{ t('characterSummary.undefinedCharacter', { key: character.key }) }}
+            </span>
+            <span v-else-if="!character.images.length" class="w-full truncate text-center text-[0.65rem] opacity-60">
+              {{ t('characterSummary.noImage') }}
+            </span>
+          </button>
+        </template>
+        <p v-else class="text-sm opacity-60">{{ t('characterSummary.noCharacters') }}</p>
 
-    <div v-if="allTargets.length" class="mt-2 flex flex-wrap gap-2">
-      <CharacterChanger :targets="allTargets" />
-      <IconKeyChanger :targets="allTargets" />
+        <span v-if="unsetCharacterCount > 0" class="badge badge-sm badge-warning self-center">
+          <TriangleAlert class="h-3.5 w-3.5" />
+          {{ t('characterSummary.unsetCharacters', { count: unsetCharacterCount }) }}
+        </span>
+      </div>
+
+      <!-- 一括変更。問題がなければアイコン+件数だけ、問題があれば点滅してラベルも出る -->
+      <div v-if="allTargets.length" class="flex shrink-0 gap-1">
+        <CharacterChanger :targets="allTargets" compact />
+        <IconKeyChanger :targets="allTargets" compact />
+      </div>
     </div>
   </SettingItem>
 </template>
