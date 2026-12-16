@@ -62,10 +62,7 @@ describe('UserTagRegister', () => {
 
   it('通信失敗を外へ出さない', async () => {
     mocks.updateUserStats.mockRejectedValueOnce(new Error('offline'))
-    await expect(script.run('key=role&value=member', '', comment('x'))).resolves.toEqual({
-      steps: [],
-      rankingMessages: [],
-    })
+    await expect(script.run('key=role&value=member', '', comment('x'))).resolves.toEqual({ steps: [] })
   })
 
   it('sampleRun で設定内容を確認できる', () => {

@@ -67,16 +67,3 @@ export const toRankingEntry = (msg: BotMessageType): BotMessageRankingType | nul
   })
   return result.success ? result.data : null
 }
-
-/**
- * ranking → BotMessage (games が作った ranking を、汎用の slots に戻す)
- */
-export const fromRankingEntry = (entry: BotMessageRankingType): BotMessageType => {
-  const { slots, ...rest } = entry
-  const out: BotMessageSlotsType = {}
-  for (const key of Object.keys(RankingSlotMap) as RankingSlotKey[]) {
-    const value = slots[key]
-    if (value !== undefined) out[RankingSlotMap[key].slot] = value
-  }
-  return { ...rest, slots: out }
-}
