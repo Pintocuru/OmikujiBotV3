@@ -97,22 +97,22 @@ export const useSaveActions = () => {
       if (saveFileName.value) {
         return {
           id: 'overwrite',
-          label: t('navigation.saveFile', {
-            name: (saveScope.value === 'product' ? 'Product: ' : '') + saveFileName.value.replace('.json', ''),
-          }),
+          label: t('common.actions.save'),
           run: () => managerStore.overwriteConfig(saveFileName.value, saveScope.value),
           class: 'btn-warning',
-          tip: t('navigation.saveFileTip'),
+          tip: t('navigation.saveFile', {
+            name: (saveScope.value === 'product' ? 'Product: ' : '') + saveFileName.value.replace('.json', ''),
+          }),
           disabled: !hasChanged.value || isBusy.value,
           large: false,
         }
       }
       return {
         id: 'preset',
-        label: t('shell.save.preset'),
+        label: t('common.actions.save'),
         run: saveAsPreset,
         class: 'btn-success',
-        tip: t('shell.save.presetTip'),
+        tip: `${t('shell.save.preset')}: ${t('shell.save.presetTip')}`,
         disabled: isBusy.value,
         large: false,
       }
@@ -121,10 +121,10 @@ export const useSaveActions = () => {
     // 製品版(プラグインサーバー)
     return {
       id: 'generator',
-      label: t('common.actions.saveForGenerator'),
+      label: t('common.actions.save'),
       run: () => managerStore.saveToGenerator(),
       class: 'btn-primary',
-      tip: t('common.actions.saveForGeneratorTip'),
+      tip: `${t('common.actions.saveForGenerator')}: ${t('common.actions.saveForGeneratorTip')}`,
       disabled: isBusy.value,
       large: false,
     }
