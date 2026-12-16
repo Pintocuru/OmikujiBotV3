@@ -1,13 +1,10 @@
 <!-- src/editor/assets/mikuji/row/OmikujiRowSummary.vue -->
 <!-- 行の左側: ドラッグハンドル・名前・確率・追加条件・重み入力・メニュー -->
 <template>
-  <div
-    class="flex min-w-0 items-center gap-2 text-sm p-2 bg-base-100 rounded shadow-sm hover:shadow-md transition-all"
-    @click="emit('select')"
-  >
+  <div class="flex min-w-0 items-center gap-2 text-sm" @click="emit('select')">
     <!-- ドラッグハンドル -->
     <div class="legend-drag-handle cursor-move shrink-0">
-      <GripVertical class="w-4 h-4 text-base-content/60 hover:text-base-content" />
+      <GripVertical class="w-4 h-4 text-base-content/60" />
     </div>
 
     <!-- 情報 -->
