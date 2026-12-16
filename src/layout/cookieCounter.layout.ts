@@ -4,6 +4,7 @@ import { cookieCounterRuntime } from '@/ui/counter/CookieCounter/definition'
 
 export const cookieCounterLayout = defineLayout({
   key: 'cookieCounter',
+  category: 'main',
   loader: () => import('@/layout/CookieCounter.vue'),
   uis: [cookieCounterRuntime],
 })
