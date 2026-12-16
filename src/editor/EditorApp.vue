@@ -5,7 +5,7 @@
     <SidebarDrawer />
 
     <!-- メインコンテンツ -->
-    <div class="h-full overflow-y-auto p-4 pb-16 xl:pl-64">
+    <div class="h-full overflow-x-hidden p-4 pb-16 xl:pl-64">
       <div class="mx-auto max-w-5xl">
         <NavigationBar v-if="!isDevWorld" />
         <!-- デブワールド(NoData) -->

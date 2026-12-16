@@ -1,7 +1,7 @@
 <!-- src/editor/shell/NavigationBar.vue -->
 <template>
   <nav
-    class="sticky top-0 z-30 mb-4 flex items-center gap-2 rounded-box border border-base-300 bg-base-100/90 px-2 py-1.5 shadow-sm backdrop-blur"
+    class="sticky top-0 z-10 mb-4 flex items-center gap-2 rounded-box border border-base-300 bg-base-100/90 px-2 py-1.5 shadow-sm backdrop-blur"
     :aria-label="t('shell.navigation.label')"
   >
     <template v-if="!isTopPage">
