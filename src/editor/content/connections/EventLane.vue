@@ -5,9 +5,12 @@
     <template #upstream>
       <!-- 発動順(カテゴリ内の並び順) -->
       <EventOrderControl />
-      <div v-if="showUnreachableWarning" class="alert alert-warning w-auto px-3 py-2 text-sm">
+      <div v-if="unreachableWarning" class="alert alert-warning w-auto px-3 py-2 text-sm">
         <TriangleAlert class="h-4 w-4 shrink-0" />
-        <span>{{ t('connections.unreachableOmikuji') }}</span>
+        <span>
+          <span class="font-bold">{{ t('connections.unreachableOmikuji') }}</span>
+          <span class="block text-xs">{{ unreachableWarningReason }}</span>
+        </span>
       </div>
     </template>
 
@@ -55,7 +58,7 @@
   import LaneNotice from './LaneNotice.vue'
   import EventOrderControl from './EventOrderControl.vue'
   import LinkGroup from '@/editor/helpers/referenceGraph/LinkGroup.vue'
-  import { hasUnreachableCommentEvent } from './unreachableCommentEvent'
+  import { findUnreachableCommentEventWarning } from './unreachableCommentEvent'
   import type { LinkItem } from '@/editor/helpers/referenceGraph/types'
 
   const { t } = useI18n()
@@ -77,15 +80,23 @@
     box.value ? [{ category: 'mikuji', key: box.value.key, name: box.value.name || box.value.key }] : []
   )
 
-  const showUnreachableWarning = computed(() => {
-    if (selectedCategory.value !== 'comments' || !event.value) return false
+  const unreachableWarning = computed(() => {
+    if (selectedCategory.value !== 'comments' || !event.value) return undefined
     const current = event.value as CommentEventType
     const events = getEvents('comments') as CommentEventType[]
-    return hasUnreachableCommentEvent(
+    return findUnreachableCommentEventWarning(
       current,
       events,
       (item) => getAsset('mikuji', item.mikujiKey)?.omikuji
     )
+  })
+
+  const unreachableWarningReason = computed(() => {
+    const warning = unreachableWarning.value
+    if (!warning) return ''
+    return warning.kind === 'blocksLater'
+      ? t('connections.unreachableOmikujiBlocksLater')
+      : t('connections.unreachableOmikujiBlockedByEarlier', { name: warning.blockerName })
   })
 
   /** イベントのみくじ箱を切り替える('' で接続解除) */
