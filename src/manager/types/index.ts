@@ -57,6 +57,6 @@ export type FileBlock =
   { type: 'files'; key: string; files: FileItem[] } | { type: 'folder'; key: string; folder: string; files: FileItem[] }
 
 /**
- * dataVersion の状態: current=対応 / legacy=旧(マイグレーション対象) / unsupported=未対応の新形式
+ * dataVersion の状態: current=対応 / ver3=旧Ver3(マイグレーション対象) / ver2=旧Ver2(マイグレーション対象) / unsupported=未対応の新形式
  */
-export type DataVersionStatus = 'current' | 'legacy' | 'unsupported'
+export type DataVersionStatus = 'current' | 'ver3' | 'ver2' | 'unsupported'
