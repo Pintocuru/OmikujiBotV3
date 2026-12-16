@@ -26,6 +26,8 @@ export const connectionMessages = {
     noSources: 'No sources…',
     connectOmikuji: 'Connect to fortune',
     eventOrder: 'Order {index} / {total}',
+    eventOrderMoveUp: 'Move up in firing order',
+    eventOrderMoveDown: 'Move down in firing order',
     eventOrderHint: 'Events fire from top to bottom in this order',
     picker: {
       title: 'Select mikuji box',
