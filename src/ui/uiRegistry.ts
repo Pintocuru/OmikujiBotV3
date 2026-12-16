@@ -26,7 +26,7 @@ export const getRegisteredLayoutKeys = (): LayoutKey[] => Object.keys(layouts)
 export const getRegisteredLayoutGroups = (): { category: string; keys: LayoutKey[] }[] => {
   const groups = new Map<string, LayoutKey[]>()
   for (const key of getRegisteredLayoutKeys()) {
-    const category = layouts[key]?.category ?? 'main'
+    const category = layouts[key]!.category
     const keys = groups.get(category) ?? []
     keys.push(key)
     groups.set(category, keys)
