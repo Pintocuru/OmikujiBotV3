@@ -6,6 +6,7 @@ import GouseiSuika from './GouseiSuika/build'
 import HondaJanken from './HondaJanken/build'
 import UserBoardRanking from './UserBoardRanking/build'
 import UserScore from './UserScore/build'
+import ShoshunOmikuji from './ShoshunOmikuji/build'
 
 export default [
   // StrawberryChocolate, // コアプロジェクト
@@ -13,4 +14,5 @@ export default [
   UserScore,
   // GouseiSuika,
   // HondaJanken,
+  // ShoshunOmikuji,
 ]
