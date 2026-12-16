@@ -5,6 +5,7 @@ import { gameRankingRuntime } from '@/ui/game/GameRanking/definition'
 
 export const gameRankingLayout = defineLayout({
   key: 'gameRanking',
+  category: 'main',
   loader: () => import('@/layout/GameRanking.vue'),
   uis: [gameRankingRuntime],
 })
