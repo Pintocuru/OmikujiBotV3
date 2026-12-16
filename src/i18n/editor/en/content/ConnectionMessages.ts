@@ -24,6 +24,7 @@ export const connectionMessages = {
     sources: 'Mikuji boxes',
     noSources: 'No sources…',
     connectOmikuji: 'Connect to fortune',
+    eventOrderLabel: 'Firing order',
     eventOrder: 'Order {index} / {total}',
     eventOrderMoveUp: 'Move up in firing order',
     eventOrderMoveDown: 'Move down in firing order',
