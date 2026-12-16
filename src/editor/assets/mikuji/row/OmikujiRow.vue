@@ -2,7 +2,7 @@
 <!-- おみくじ 1 行分(おみくじ本体 → 実行内容 → クールダウン)と、そこから開く 3 つのダイアログ -->
 <template>
   <tr>
-    <td class="p-1">
+    <td>
       <OmikujiRowSummary
         :item="item"
         :percentage="percentage"

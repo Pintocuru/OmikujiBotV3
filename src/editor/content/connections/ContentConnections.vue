@@ -2,15 +2,13 @@
 <!-- Events / Assets 用の接続表示。現在のアイテムと、その前後の接続(親 → 自分 → 子)を表示する -->
 <template>
   <!-- 現在のアイテムと関係 -->
-  <div class="sticky top-0 z-10 -mx-4 bg-base-200 px-5 py-2">
-    <div class="rounded-box border border-base-300 bg-base-200/60 p-3 space-y-3">
-      <component :is="lane" v-if="lane" />
+  <div class="rounded-box border border-base-300 p-4 space-y-2">
+    <component :is="lane" v-if="lane" />
 
-      <!-- 循環参照(シナリオの呼び出し / プレースホルダーの入れ子) -->
-      <div v-if="cyclePath" class="alert alert-error alert-soft w-full py-2 text-sm">
-        <TriangleAlert class="w-4 h-4 shrink-0" />
-        <span>{{ t('connections.cycle', { path: cyclePath.join(' → ') }) }}</span>
-      </div>
+    <!-- 循環参照(シナリオの呼び出し / プレースホルダーの入れ子) -->
+    <div v-if="cyclePath" class="alert alert-error alert-soft w-full py-2 text-sm">
+      <TriangleAlert class="w-4 h-4 shrink-0" />
+      <span>{{ t('connections.cycle', { path: cyclePath.join(' → ') }) }}</span>
     </div>
   </div>
 </template>

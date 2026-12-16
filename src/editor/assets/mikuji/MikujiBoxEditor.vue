@@ -25,8 +25,8 @@
   </div>
 
   <!-- おみくじ一覧 -->
-  <div v-if="omikujiItem.length > 0" class="w-full overflow-x-auto">
-    <table class="table table-sm w-full min-w-[42rem] table-fixed">
+  <div v-if="omikujiItem.length > 0" class="overflow-x-hidden">
+    <table class="table table-sm w-full min-w-xl table-fixed">
       <colgroup>
         <col />
         <col class="w-64" />
