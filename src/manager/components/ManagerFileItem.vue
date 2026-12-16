@@ -33,6 +33,13 @@
         >
           {{ t('manager.files.buildUnsupported') }}
         </span>
+        <span
+          v-else-if="layoutRepairTip"
+          class="badge badge-warning badge-xs tooltip tooltip-top"
+          :data-tip="layoutRepairTip"
+        >
+          {{ t('manager.files.layoutRepair') }}
+        </span>
       </div>
     </div>
 
@@ -45,7 +52,9 @@
         "
         class="btn btn-xs btn-primary tooltip tooltip-top"
         :data-tip="
-          buildMismatchTip ?? (status === 'unsupported' ? t('manager.files.unsupportedTip') : t('manager.files.load'))
+          buildMismatchTip ??
+          layoutRepairTip ??
+          (status === 'unsupported' ? t('manager.files.unsupportedTip') : t('manager.files.load'))
         "
       >
         <Download class="w-3 h-3" />
@@ -102,12 +111,21 @@
   // meta が無いファイルは状態なし(従来どおり読み込める)
   const status = computed(() => (props.file.meta ? getDataVersionStatus(props.file.meta.dataVersion) : null))
 
-  // このビルドで未登録の機能を使っていれば、読み込みを拒否する理由の文言。問題なし・判定できない(requirements なし)ときは undefined
+  // UI / gameScript が未登録なら読み込みを拒否する。レイアウトだけなら既定へ寄せて開ける
   // (判定できないものは従来どおり押せる。読み込み時の validateAgainstBuild が最終的に弾く)
+  const unsupported = computed(() =>
+    props.file.requirements ? findUnsupported(props.file.requirements) : []
+  )
+
   const buildMismatchTip = computed(() => {
-    if (!props.file.requirements) return undefined
-    const unsupported = findUnsupported(props.file.requirements)
-    if (unsupported.length === 0) return undefined
-    return formatBuildMismatchMessage(unsupported, (key, values) => t(key, values ?? {}))
+    const blocking = unsupported.value.filter((item) => item.type !== 'layout')
+    if (blocking.length === 0) return undefined
+    return formatBuildMismatchMessage(blocking, (key, values) => t(key, values ?? {}))
+  })
+
+  // レイアウトだけ未対応なら、既定レイアウトへ寄せて開ける
+  const layoutRepairTip = computed(() => {
+    const layout = unsupported.value.find((item) => item.type === 'layout')
+    return layout ? t('manager.files.layoutRepairTip', { key: layout.key }) : undefined
   })
 </script>

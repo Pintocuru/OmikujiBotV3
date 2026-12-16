@@ -24,6 +24,8 @@ export const uiSettingsCore = {
           gameScript: 'Game script: {key}',
         },
         separator: ', ',
+        layoutRepairedTitle: 'Layout reset to default',
+        layoutRepaired: 'Opened with "{to}" instead of unsupported layout "{from}". Choose a layout and save',
       },
     },
     userBoard: {

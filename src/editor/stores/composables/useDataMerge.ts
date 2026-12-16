@@ -12,7 +12,11 @@ import { ImportPreview } from '@/editor/types'
 import { normalizeData } from '@/common/migrations/index'
 import { dialog } from '@/common/Dialog/dialogState'
 import { notify } from '@/common/Notice/notify'
-import { reportDataMismatch, validateAgainstBuild } from '@/common/buildValidation/validateAgainstBuild'
+import {
+  repairUnsupportedLayout,
+  reportDataMismatch,
+  validateAgainstBuild,
+} from '@/common/buildValidation/validateAgainstBuild'
 import i18n from '@/i18n/editorI18n'
 
 const t = (key: string) => i18n.global.t(key)
@@ -57,6 +61,8 @@ export function useDataMerge(data: Ref<OmikujiDataType>, hasChanged: Ref<boolean
       if (issues.length > 0) console.warn(`[merge] ${issues.length}件の不正な要素を除外しました`, issues)
 
       const result = processPartialMerge(importedData, preview)
+
+      repairUnsupportedLayout(result)
 
       // loadData と同様、このビルドで未対応のキー(gameScript など)を含むデータは取り込まない
       const unsupported = validateAgainstBuild(result)

@@ -34,7 +34,7 @@ export const useOmikujiStore = defineStore('omikuji', () => {
   const dataSource = ref<DataSource>('unknown')
 
   // データIO・マージ
-  const dataIO = useDataIO(data, dataSource, loadIssues)
+  const dataIO = useDataIO(data, dataSource, loadIssues, hasChanged)
   const dataMerge = useDataMerge(data, hasChanged)
 
   // Assets操作
