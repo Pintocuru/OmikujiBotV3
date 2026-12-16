@@ -46,7 +46,8 @@ export const useNavigationStore = defineStore('navigation', () => {
     const category = selectedCategory.value
 
     if (isEventCategory(category)) {
-      return sortByOrder([...getEvents(category)].map((item) => ({ ...item, key: item.id })))
+      // events の発動順は配列の並びが正(order プロパティでは並べ直さない)
+      return [...getEvents(category)].map((item) => ({ ...item, key: item.id }))
     }
 
     if (isAssetCategory(category)) {
