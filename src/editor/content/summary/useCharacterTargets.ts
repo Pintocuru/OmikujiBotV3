@@ -1,7 +1,7 @@
 // src/editor/content/composables/useCharacterTargets.ts
 import { computed } from 'vue'
 import { storeToRefs } from 'pinia'
-import type { FlowTarget } from '@/editor/helpers/CharacterChanger/types'
+import type { ScenarioType } from '@/types/OmikujiData'
 import { useNavigationStore } from '@/editor/stores/useNavigationStore'
 import { useGetAssetData } from '@/editor/stores/useGetAssetData'
 import { useGetEventData } from '@/editor/stores/useGetEventData'
@@ -17,11 +17,11 @@ export const useCharacterTargets = () => {
   const { getEvent, isEventCategory } = useGetEventData()
   const { scenariosOfBox, scenariosOfPlaceholder, ancestorPlaceholderKeys, calledScenarios } = useReferenceGraph()
 
-  /** シナリオの key 群を FlowTarget に変換する(重複と、存在しない key は除く) */
-  const toScenarioTargets = (keys: Iterable<string>): FlowTarget[] =>
+  /** シナリオの key 群をシナリオに変換する(重複と、存在しない key は除く) */
+  const toScenarios = (keys: Iterable<string>): ScenarioType[] =>
     [...new Set(keys)].flatMap((scenarioKey) => {
       const scenario = getAsset('scenarios', scenarioKey)
-      return scenario ? [{ category: 'scenarios' as const, item: scenario }] : []
+      return scenario ? [scenario] : []
     })
 
   /** シナリオと、その呼び出し先のシナリオの key */
@@ -37,20 +37,20 @@ export const useCharacterTargets = () => {
       scenariosOfPlaceholder(key).flatMap((scenario) => withCalledKeys(scenario.key))
     )
 
-  const allTargets = computed<FlowTarget[]>(() => {
+  const allScenarios = computed<ScenarioType[]>(() => {
     const category = selectedCategory.value
     const key = selectedItemKey.value
     if (!key) return []
 
     if (isEventCategory(category)) {
       const mikujiKey = getEvent(category, key)?.mikujiKey
-      return mikujiKey ? toScenarioTargets(scenarioKeysFromBox(mikujiKey)) : []
+      return mikujiKey ? toScenarios(scenarioKeysFromBox(mikujiKey)) : []
     }
-    if (category === 'mikuji') return toScenarioTargets(scenarioKeysFromBox(key))
-    if (category === 'scenarios') return toScenarioTargets(withCalledKeys(key))
-    if (category === 'placeholders') return toScenarioTargets(scenarioKeysFromPlaceholder(key))
+    if (category === 'mikuji') return toScenarios(scenarioKeysFromBox(key))
+    if (category === 'scenarios') return toScenarios(withCalledKeys(key))
+    if (category === 'placeholders') return toScenarios(scenarioKeysFromPlaceholder(key))
     return []
   })
 
-  return { allTargets }
+  return { allScenarios }
 }

@@ -23,16 +23,21 @@
         <p class="text-xs text-gray-500 mb-1">{{ t('mapping.before') }}</p>
         <div
           :class="[
-            'badge badge-lg w-full justify-start truncate',
+            'badge badge-lg w-full justify-start gap-1 truncate',
             isUnset(charKey) ? 'badge-warning' : getCharacterName(charKey) ? 'badge-outline' : 'badge-error',
           ]"
         >
-          <template v-if="isUnset(charKey)">⚠️ {{ t('mapping.unsetKey') }}</template>
+          <template v-if="isUnset(charKey)">
+            <TriangleAlert class="w-4 h-4 shrink-0" />
+            {{ t('mapping.unsetKey') }}
+          </template>
+          <template v-else-if="getCharacterName(charKey)">{{ getCharacterName(charKey) }}</template>
           <template v-else>
-            {{ getCharacterName(charKey) || `⚠️ ${t('mapping.undefinedKey', { key: charKey })}` }}
+            <TriangleAlert class="w-4 h-4 shrink-0" />
+            {{ t('mapping.undefinedKey', { key: charKey }) }}
           </template>
         </div>
-        <p class="text-xs text-gray-400 mt-1">{{ usageInUse(usageCount[charKey]) }}</p>
+        <p class="mt-1"><UsageBadge :count="usageCount[charKey] ?? 0" /></p>
       </div>
 
       <!-- 矢印 -->
@@ -49,7 +54,7 @@
         >
           <option value="">{{ t('mapping.noChange') }}</option>
           <option v-for="character in characterArray" :key="character.key" :value="character.key">
-            {{ character.name || character.key }}
+            {{ getCharacterName(character.key) }}
           </option>
         </select>
       </div>
@@ -59,8 +64,10 @@
 
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
-  import { useCharacterLookup } from './composables/useCharacterLookup'
+  import { useCharacterLookup } from '@/editor/helpers/useCharacterLookup'
+  import { TriangleAlert } from '@lucide/vue'
   import IconButton from '@/editor/parts/IconButton.vue'
+  import UsageBadge from '@/editor/helpers/shared/UsageBadge.vue'
 
   const { t } = useI18n()
 
@@ -80,8 +87,6 @@
 
   // 空キー = キャラクター未選択のステップ
   const isUnset = (charKey: string) => charKey === ''
-
-  const usageInUse = (count: number) => t('mapping.usageInUse', { count })
 
   // マッピング値を取得
   const getMappingValue = (charKey: string) => props.characterMappings[charKey] || ''

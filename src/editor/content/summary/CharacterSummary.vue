@@ -18,7 +18,9 @@
                 : 'cursor-default border-transparent'
             "
             :disabled="!character.exists"
-            :title="character.exists ? character.name : t('characterSummary.undefinedCharacter', { key: character.key })"
+            :title="
+              character.exists ? character.name : t('characterSummary.undefinedCharacter', { key: character.key })
+            "
             @click="goToCharacter(character)"
           >
             <div class="relative h-12 w-12 overflow-hidden rounded-lg bg-base-300">
@@ -31,10 +33,10 @@
             </div>
 
             <span class="w-full truncate text-center text-xs font-medium">{{ character.name }}</span>
-            <span v-if="!character.exists" class="w-full truncate text-center text-[0.65rem] text-warning">
+            <span v-if="!character.exists" class="w-full truncate text-center text-xs text-warning">
               {{ t('characterSummary.undefinedCharacter', { key: character.key }) }}
             </span>
-            <span v-else-if="!character.images.length" class="w-full truncate text-center text-[0.65rem] opacity-60">
+            <span v-else-if="!character.images.length" class="w-full truncate text-center text-xs opacity-60">
               {{ t('characterSummary.noImage') }}
             </span>
           </button>
@@ -48,9 +50,9 @@
       </div>
 
       <!-- 一括変更。問題がなければアイコン+件数だけ、問題があれば点滅してラベルも出る -->
-      <div v-if="allTargets.length" class="flex shrink-0 gap-1">
-        <CharacterChanger :targets="allTargets" compact />
-        <IconKeyChanger :targets="allTargets" compact />
+      <div v-if="allScenarios.length" class="flex shrink-0 gap-1">
+        <CharacterChanger :scenarios="allScenarios" compact />
+        <IconKeyChanger :scenarios="allScenarios" compact />
       </div>
     </div>
   </SettingItem>
@@ -61,7 +63,7 @@
   import { useI18n } from 'vue-i18n'
   import { CircleHelp, ImageOff, TriangleAlert } from '@lucide/vue'
   import { useCharacterStats } from '@/editor/helpers/CharacterChanger/composables/useCharacterStats'
-  import { useCharacterLookup } from '@/editor/helpers/CharacterChanger/composables/useCharacterLookup'
+  import { useCharacterLookup } from '@/editor/helpers/useCharacterLookup'
   import CharacterChanger from '@/editor/helpers/CharacterChanger/CharacterChanger.vue'
   import IconKeyChanger from '@/editor/helpers/IconKeyChanger/IconKeyChanger.vue'
   import { useNavigationStore } from '@/editor/stores/useNavigationStore'
@@ -72,8 +74,8 @@
   const { t } = useI18n()
   const navigationStore = useNavigationStore()
   const { getCharacter, getCharacterName, iconSrc } = useCharacterLookup()
-  const { allTargets } = useCharacterTargets()
-  const { uniqueCharacterKeys, unsetCharacterCount } = useCharacterStats(allTargets)
+  const { allScenarios } = useCharacterTargets()
+  const { uniqueCharacterKeys, unsetCharacterCount } = useCharacterStats(allScenarios)
 
   const characters = computed(() =>
     uniqueCharacterKeys.value.map((key) => {

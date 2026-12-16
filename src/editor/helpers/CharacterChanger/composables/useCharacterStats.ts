@@ -1,19 +1,19 @@
 // src/editor/helpers/CharacterChanger/composables/useCharacterStats.ts
 import { computed, ComputedRef } from 'vue'
-import { FlowTarget } from '../types'
+import type { ScenarioType } from '@/types/OmikujiData'
+import { getScenarioSteps } from '@/editor/helpers/shared/scenarioSteps'
 import { useScenarioStepCharacters } from './useScenarioStepCharacters'
-import { useCharacterLookup } from './useCharacterLookup'
+import { useCharacterLookup } from '@/editor/helpers/useCharacterLookup'
 
 /**
  * キャラクター使用状況の統計情報を提供
  */
-export function useCharacterStats(allTargets: ComputedRef<FlowTarget[]>) {
+export function useCharacterStats(scenarios: ComputedRef<ScenarioType[]>) {
   const { characterArray } = useCharacterLookup()
-  const { getStepGroups, extractCharacterKeys, countCharacterUsage, countUnsetCharacterSteps } =
-    useScenarioStepCharacters()
+  const { extractCharacterKeys, countCharacterUsage, countUnsetCharacterSteps } = useScenarioStepCharacters()
 
-  // 全ステップ配列
-  const stepGroups = computed(() => allTargets.value.flatMap(getStepGroups))
+  // シナリオごとのステップ配列
+  const stepGroups = computed(() => scenarios.value.map(getScenarioSteps))
 
   /**
    * 使用されている全キャラクターキー

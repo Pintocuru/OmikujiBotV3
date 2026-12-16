@@ -1,10 +1,14 @@
 // src/editor/helpers/IconKeyChanger/compositeKey.ts
-// iconKey のマッピング・使用回数で使う "characterKey:iconKey" 複合キー(先頭の ':' で分ける。iconKey 側は ':' を含んでよい)
+// iconKey のマッピング・使用回数で使う (characterKey, iconKey) の複合キー。
+// 区切り文字を使うと characterKey / iconKey に含まれる ':' などで曖昧になるため、JSON 配列で表す。
 
-export const toCompositeKey = (characterKey: string, iconKey: string): string => `${characterKey}:${iconKey}`
+export const toCompositeKey = (characterKey: string, iconKey: string): string => JSON.stringify([characterKey, iconKey])
 
 export const parseCompositeKey = (compositeKey: string): { characterKey: string; iconKey: string } => {
-  const i = compositeKey.indexOf(':')
-  if (i < 0) return { characterKey: compositeKey, iconKey: '' }
-  return { characterKey: compositeKey.slice(0, i), iconKey: compositeKey.slice(i + 1) }
+  try {
+    const [characterKey, iconKey] = JSON.parse(compositeKey) as [string, string]
+    return { characterKey: String(characterKey), iconKey: String(iconKey) }
+  } catch {
+    return { characterKey: compositeKey, iconKey: '' }
+  }
 }

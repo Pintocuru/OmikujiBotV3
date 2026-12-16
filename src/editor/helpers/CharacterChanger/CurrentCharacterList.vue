@@ -12,8 +12,12 @@
         ]"
       >
         <CharacterThumb :character="getCharacter(charKey)" :size="28" />
-        {{ getCharacterName(charKey) || `⚠️ ${t('mapping.undefinedKey', { key: charKey || t('mapping.emptyKey') })}` }}
-        <span class="ml-1 text-xs opacity-70">({{ usageCountLabel(usageCount[charKey]) }})</span>
+        <template v-if="getCharacterName(charKey)">{{ getCharacterName(charKey) }}</template>
+        <template v-else>
+          <TriangleAlert class="w-4 h-4 shrink-0" />
+          {{ t('mapping.undefinedKey', { key: charKey || t('mapping.emptyKey') }) }}
+        </template>
+        <UsageBadge :count="usageCount[charKey] ?? 0" />
       </span>
     </div>
   </div>
@@ -21,8 +25,10 @@
 
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
+  import { TriangleAlert } from '@lucide/vue'
   import CharacterThumb from '@/editor/parts/CharacterPicker/CharacterThumb.vue'
-  import { useCharacterLookup } from './composables/useCharacterLookup'
+  import UsageBadge from '@/editor/helpers/shared/UsageBadge.vue'
+  import { useCharacterLookup } from '@/editor/helpers/useCharacterLookup'
 
   const { t } = useI18n()
 
@@ -32,8 +38,6 @@
   }>()
 
   const { getCharacter, getCharacterName } = useCharacterLookup()
-
-  const usageCountLabel = (count: number) => t('mapping.usageCount', { count })
 </script>
 
 <style scoped src="@/editor/helpers/shared/softPulse.css"></style>

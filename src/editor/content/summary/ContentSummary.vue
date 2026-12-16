@@ -13,8 +13,8 @@
       show-edit
       @edit="editOpen = true"
     >
-      <section v-if="selectedRecord" class="rounded-box p-2 space-y-2">
-        <div v-if="selectedRecord.description" class="wrap-break-word">
+      <section v-if="selectedRecord" class="space-y-2">
+        <div v-if="selectedRecord.description" class="text-sm text-base-content/60">
           {{ selectedRecord.description }}
         </div>
 

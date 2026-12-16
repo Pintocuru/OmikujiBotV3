@@ -70,7 +70,7 @@
   import ColorPicker from '@/editor/parts/ColorPicker/ColorPicker.vue'
   import CharacterSlotsDialog from '@/ui/common/CharacterSlotsDialog.vue'
   import type { SelectPayload } from '@/editor/parts/CharacterPicker/types'
-  import { useCharacterLookup } from '@/editor/helpers/CharacterChanger/composables/useCharacterLookup'
+  import { useCharacterLookup } from '@/editor/helpers/useCharacterLookup'
   import DisplayStyleSelector from '@/ui/common/DisplayStyleSelector.vue'
   import UserBoardSelector from '@/ui/user/UserBoard/UserBoardSelector.vue'
   import { buildPreviewUsers } from '@/ui/user/UserBoard/scripts/boardData'

@@ -15,7 +15,7 @@
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
   import HudPreview from '@/editor/parts/HudPreview.vue'
   import KujibikiPanelSelector from '@/ui/bot/KujibikiPanel/KujibikiPanelSelector.vue'
-  import { useCharacterLookup } from '@/editor/helpers/CharacterChanger/composables/useCharacterLookup'
+  import { useCharacterLookup } from '@/editor/helpers/useCharacterLookup'
   import { generateDummyUserStats } from '@/common/MockUser/MockGenerators'
   import { resolveKujibikiCharacter } from '@/ui/bot/KujibikiPanel/composables/resolveKujibikiCharacter'
 

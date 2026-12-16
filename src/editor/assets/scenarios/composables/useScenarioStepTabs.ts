@@ -8,7 +8,7 @@ import {
   sortedStepsFromRecord,
 } from '@/types/OmikujiData/'
 import { generateId } from '@/types/core'
-import { useCharacterLookup } from '@/editor/helpers/CharacterChanger/composables/useCharacterLookup'
+import { useCharacterLookup } from '@/editor/helpers/useCharacterLookup'
 
 export function useScenarioStepTabs(
   steps: Ref<ScenarioStepRecordType>,
