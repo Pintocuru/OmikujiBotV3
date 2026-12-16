@@ -67,13 +67,17 @@ export const omikujiItemMessages = {
       },
     },
     dialogs: { baseTitle: 'Name & description' },
-    editor: { kind: { label: 'Action' }, command: { label: 'Control type' } },
+    editor: {
+      kind: { label: 'Action', description: 'What happens when a fortune is drawn' },
+      command: { label: 'Control type', description: 'Choose whether to run the next fortune box' },
+    },
     control: {
       label: 'Eval block',
       description: 'Evaluated when this control runs',
       info: "Assign and compute variables. Display with [[varName]] in messages.\nWrite expressions as-is. Do not wrap in {'{{ }}'}.",
       notice: {
         label: 'On-stream notice',
+        description: 'Show a toast in the lower-right corner of the generator',
         titlePlaceholder: 'Title (empty = no notice)',
         textPlaceholder: 'Details (optional)',
         kind: {
@@ -86,6 +90,7 @@ export const omikujiItemMessages = {
     },
     criteria: {
       label: 'Trigger conditions',
+      description: 'Extra conditions applied to this fortune',
       info: 'Extra trigger conditions control firing based on comment content, chat count, etc.\nWhen multiple conditions exist, all must match\nFor non-comment events, comment, user, and expression conditions are ignored. Only time range and server connection are applied.\nAlso useful for admin-only commands',
       help: {
         empty: 'No trigger conditions set',
