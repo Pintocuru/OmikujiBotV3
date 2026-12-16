@@ -1,6 +1,15 @@
 // src/i18n/editor/en/assets/OmikujiItemMessages.ts
 export const omikujiItemMessages = {
   omikujiItem: {
+    lotteryHelp: {
+      title: 'About fortune selection',
+      summary: 'The candidate list is filtered by extra conditions, then one item is selected using priority and weight.',
+      candidates: 'A fortune without extra conditions is always a candidate. If conditions are configured, all of them must match for the fortune to become a candidate.',
+      priority: 'A fortune with “Priority” enabled takes precedence over regular fortunes when its conditions match. If multiple priority fortunes match, the first one in the list is selected.',
+      weight: 'If no priority fortune matches, a regular candidate is selected by weighted random draw. Weight is not used for priority fortunes.',
+      cooldown: 'If the selected fortune is blocked by cooldown, no other fortune is drawn as a replacement.',
+      order: 'Drag items to change their order. The order affects which priority fortune is selected when multiple ones match.',
+    },
     cooldownHelp: {
       title: 'About cooldown (seconds)',
       summary:
@@ -57,7 +66,7 @@ export const omikujiItemMessages = {
     control: {
       label: 'Eval block',
       description: 'Evaluated when this control runs',
-      info: "Assign and compute variables. Display with [[varName]] in messages.\nWrite expressions as-is. Do not wrap in {'{{ }}'}.",
+      info: "Assign and compute variables. Display with [[varName]] in messages.\\nWrite expressions as-is. Do not wrap in {'{{ }}'}.",
       notice: {
         label: 'On-stream notice',
         titlePlaceholder: 'Title (empty = no notice)',
@@ -72,7 +81,7 @@ export const omikujiItemMessages = {
     },
     criteria: {
       label: 'Trigger conditions',
-      info: 'Extra trigger conditions control firing based on comment content, chat count, etc.\nWhen multiple conditions exist, all must match\nFor non-comment events, comment, user, and expression conditions are ignored. Only time range and server connection are applied.\nAlso useful for admin-only commands',
+      info: 'Extra trigger conditions control firing based on comment content, chat count, etc.\\nWhen multiple conditions exist, all must match\\nFor non-comment events, comment, user, and expression conditions are ignored. Only time range and server connection are applied.\\nAlso useful for admin-only commands',
       help: {
         empty: 'No trigger conditions set',
       },
