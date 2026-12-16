@@ -89,6 +89,10 @@ describe('GouseiSuika の出力変数(シナリオの gameRanking へ渡す値)'
 
   it('コメントなしは userId = test の変数名になる', () => {
     const vars = evaluateGameVariables(new ExecuteScript().run('', 'char1').steps)
-    expect(Object.keys(vars).sort()).toEqual(['gouseisuika_message_test', 'gouseisuika_points_test', 'gouseisuika_symbol_test'])
+    expect(Object.keys(vars).sort()).toEqual([
+      'gouseisuika_message_test',
+      'gouseisuika_points_test',
+      'gouseisuika_symbol_test',
+    ])
   })
 })

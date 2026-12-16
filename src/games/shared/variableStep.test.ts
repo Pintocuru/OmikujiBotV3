@@ -53,10 +53,13 @@ describe('buildVariableStep', () => {
 
   it('特殊文字の文字列が、ほかの変数の代入を巻き込まない', () => {
     const engine = evaluate(
-      buildVariableStep([
-        { variable: STR, value: "';evil = 1;'" },
-        { variable: NUM, value: 7 },
-      ], 'u1').message
+      buildVariableStep(
+        [
+          { variable: STR, value: "';evil = 1;'" },
+          { variable: NUM, value: 7 },
+        ],
+        'u1'
+      ).message
     )
     expect(engine.has('evil')).toBe(false)
     expect(engine.get('g_points_u1')).toBe(7)

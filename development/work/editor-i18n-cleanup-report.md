@@ -1,19 +1,19 @@
 # Editor i18n 使用状況レポート
 
-## 検証強化レポート: 2026-12-16T05:49:35.576Z
+## 検証強化レポート: 2026-12-16T14:55:56.561Z
 
 - Product サブモジュール: 取得済み
-- 本体辞書の葉キー数: 1360
-- Product 辞書の葉キー数: 375
-- 合成後のユニーク葉キー数: 1735
-- main 葉キー数(比較元): 1360
+- 本体辞書の葉キー数: 1362
+- Product 辞書の葉キー数: 385
+- 合成後のユニーク葉キー数: 1747
+- main 葉キー数(比較元): 1362
 - main → 現ブランチ差: +0
-- 参照あり(静的・動的): 1734
+- 参照あり(静的・動的): 1746
 - 参照ゼロ候補: 1
-- Product コードから直接参照されないキー(本体コード経由の参照を含む): 111
-- 参照状況: 本体コードのみ 1450 / Product コードのみ 264 / 両方 20 / どこからも参照されない 1
+- Product コードから直接参照されないキー(本体コード経由の参照を含む): 121
+- 参照状況: 本体コードのみ 1462 / Product コードのみ 264 / 両方 20 / どこからも参照されない 1
 - 本体/Product キー衝突: 0（同値 0 / 値違い 0 / 型違い 0）
-- 動的参照でのみ到達: 522
+- 動的参照でのみ到達: 534
 - 解決できない動的参照: 0
 - 参照先なし: 0
 - 要手動確認(t(variable)): 0
@@ -101,11 +101,21 @@
 - mapText.gameParams.SnipeTimer.adjust.label [Product]
 - mapText.gameParams.SnipeTimer.adjust.description [Product]
 - mapText.gameOutputs.BomberSpin.bomberspin_payout [Product]
+- mapText.gameOutputs.BomberSpin.bomberspin_symbol [Product]
+- mapText.gameOutputs.BomberSpin.bomberspin_message [Product]
 - mapText.gameOutputs.DwarfBomb.dwarfbomb_payout [Product]
 - mapText.gameOutputs.DwarfBomb.dwarfbomb_day [Product]
+- mapText.gameOutputs.DwarfBomb.dwarfbomb_message [Product]
 - mapText.gameOutputs.MultiplyBonanza.multiplybonanza_payout [Product]
+- mapText.gameOutputs.MultiplyBonanza.multiplybonanza_symbol [Product]
+- mapText.gameOutputs.MultiplyBonanza.multiplybonanza_message [Product]
 - mapText.gameOutputs.HugEmAll.hugemall_payout [Product]
+- mapText.gameOutputs.HugEmAll.hugemall_message [Product]
 - mapText.gameOutputs.GoogolClover.googolclover_score [Product]
+- mapText.gameOutputs.GoogolClover.googolclover_symbol [Product]
+- mapText.gameOutputs.GoogolClover.googolclover_scoreText [Product]
+- mapText.gameOutputs.GoogolClover.googolclover_rankingScore [Product]
+- mapText.gameOutputs.GoogolClover.googolclover_message [Product]
 - mapText.uiLayout.eternalDoor.label [Product]
 - mapText.uiLayout.eternalDoor.description [Product]
 - mapText.uiLayout.sesupinTest.label [Product]
@@ -496,12 +506,24 @@
 - uiSettings.slots.characterStage.motionDuration.description [Product]
 - uiSettings.slots.characterStage.anchor.description [Product]
 - mapText.gameOutputs.GouseiSuika.gouseisuika_points [本体]
+- mapText.gameOutputs.GouseiSuika.gouseisuika_symbol [本体]
+- mapText.gameOutputs.GouseiSuika.gouseisuika_message [本体]
 - mapText.gameOutputs.BomberSpin.bomberspin_payout [Product]
+- mapText.gameOutputs.BomberSpin.bomberspin_symbol [Product]
+- mapText.gameOutputs.BomberSpin.bomberspin_message [Product]
 - mapText.gameOutputs.DwarfBomb.dwarfbomb_payout [Product]
 - mapText.gameOutputs.DwarfBomb.dwarfbomb_day [Product]
+- mapText.gameOutputs.DwarfBomb.dwarfbomb_message [Product]
 - mapText.gameOutputs.MultiplyBonanza.multiplybonanza_payout [Product]
+- mapText.gameOutputs.MultiplyBonanza.multiplybonanza_symbol [Product]
+- mapText.gameOutputs.MultiplyBonanza.multiplybonanza_message [Product]
 - mapText.gameOutputs.HugEmAll.hugemall_payout [Product]
+- mapText.gameOutputs.HugEmAll.hugemall_message [Product]
 - mapText.gameOutputs.GoogolClover.googolclover_score [Product]
+- mapText.gameOutputs.GoogolClover.googolclover_symbol [Product]
+- mapText.gameOutputs.GoogolClover.googolclover_scoreText [Product]
+- mapText.gameOutputs.GoogolClover.googolclover_rankingScore [Product]
+- mapText.gameOutputs.GoogolClover.googolclover_message [Product]
 - mapText.gameParams.GouseiSuika.mode.options.watermelon [本体]
 - mapText.gameParams.GouseiSuika.mode.options.pumpkin [本体]
 - mapText.gameParams.GouseiSuika.mode.options.whale [本体]
