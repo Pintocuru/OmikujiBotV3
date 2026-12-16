@@ -169,7 +169,8 @@ export function toFileItem(raw: {
  */
 export function getDataVersionStatus(dataVersion: number): DataVersionStatus {
   if (dataVersion > DATA_VERSION) return 'unsupported'
-  return dataVersion < DATA_VERSION ? 'legacy' : 'current'
+  if (dataVersion === DATA_VERSION) return 'current'
+  return dataVersion < 3 ? 'ver2' : 'ver3'
 }
 
 /**
