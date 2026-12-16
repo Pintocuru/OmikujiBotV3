@@ -3,6 +3,7 @@ export const commentTriggerMessages = {
   commentTrigger: {
     setting: {
       label: 'Trigger conditions',
+      description: 'Extra conditions applied to this comment event',
       info: 'Control event firing based on gifts, chat count, and more\nWhen multiple conditions exist, all must match (AND only)',
     },
     noParams: { message: 'Applies to all comments' },
