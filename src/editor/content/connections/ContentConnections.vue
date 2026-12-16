@@ -2,7 +2,7 @@
 <!-- Events / Assets 用の接続表示。現在のアイテムと、その前後の接続(親 → 自分 → 子)を表示する -->
 <template>
   <!-- 現在のアイテムと関係 -->
-  <div class="rounded-box border border-base-300 p-4 space-y-2">
+  <div class="p-4 space-y-2">
     <component :is="lane" v-if="lane" />
 
     <!-- 循環参照(シナリオの呼び出し / プレースホルダーの入れ子) -->
