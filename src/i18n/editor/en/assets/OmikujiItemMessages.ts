@@ -66,7 +66,7 @@ export const omikujiItemMessages = {
     control: {
       label: 'Eval block',
       description: 'Evaluated when this control runs',
-      info: "Assign and compute variables. Display with [[varName]] in messages.\\nWrite expressions as-is. Do not wrap in {'{{ }}'}.",
+      info: "Assign and compute variables. Display with [[varName]] in messages.\nWrite expressions as-is. Do not wrap in {'{{ }}'}.",
       notice: {
         label: 'On-stream notice',
         titlePlaceholder: 'Title (empty = no notice)',
@@ -81,7 +81,7 @@ export const omikujiItemMessages = {
     },
     criteria: {
       label: 'Trigger conditions',
-      info: 'Extra trigger conditions control firing based on comment content, chat count, etc.\\nWhen multiple conditions exist, all must match\\nFor non-comment events, comment, user, and expression conditions are ignored. Only time range and server connection are applied.\\nAlso useful for admin-only commands',
+      info: 'Extra trigger conditions control firing based on comment content, chat count, etc.\nWhen multiple conditions exist, all must match\nFor non-comment events, comment, user, and expression conditions are ignored. Only time range and server connection are applied.\nAlso useful for admin-only commands',
       help: {
         empty: 'No trigger conditions set',
       },
