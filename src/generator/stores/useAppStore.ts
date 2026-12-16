@@ -8,6 +8,8 @@ import { createAppServices } from './createAppServices'
 import { isOmikujiDataLike, normalizeData } from '@/common/migrations/index'
 import { logParseIssues } from '@/common/ParseIssues/logParseIssues'
 import type { ParseIssue } from '@/types/core/ParseIssues'
+import { repairUnsupportedLayout } from '@/common/buildValidation/validateAgainstBuild'
+import { isDev } from '@/common/AppEnv'
 
 // グローバルデータの初期化
 // omikujiData.js が無い・読めない場合は初期データで起動し、hasData=false のまま画面でエラーを伝える
@@ -19,6 +21,7 @@ let initialIssues: ParseIssue[] = []
 try {
   const result = normalizeData(rawOmikujiData)
   omikujiData = result.data
+  if (isDev) repairUnsupportedLayout(omikujiData)
   initialIssues = result.issues
   logParseIssues('omikujiData.js', initialIssues)
 } catch (error) {
@@ -43,6 +46,7 @@ export const useAppStore = defineStore('app', () => {
   const loadData = (newData: OmikujiDataType) => {
     console.log('📥 loadData: データを更新します')
     const result = normalizeData(newData)
+    if (isDev) repairUnsupportedLayout(result.data)
     data.value = result.data
     dataIssues.value = result.issues
     logParseIssues('プラグイン', result.issues)
