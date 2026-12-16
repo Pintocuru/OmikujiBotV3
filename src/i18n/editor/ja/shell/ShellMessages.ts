@@ -4,6 +4,7 @@ export const shellMessages = {
     navigation: { label: 'エディター内ナビゲーション', back: '戻る', forward: '進む', top: 'TOPページへ戻る' },
     contentTabs: { dev: '開発' },
     topBar: {
+      language: '言語(Language)',
       sidebar: 'メニューを開閉',
       themeLight: 'ライトモードに切り替え',
       themeDark: 'ダークモードに切り替え',

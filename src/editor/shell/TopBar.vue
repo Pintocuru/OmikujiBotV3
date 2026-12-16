@@ -67,6 +67,19 @@
         </button>
       </div>
 
+      <!-- 言語切替(console と同じく、押すたびに切り替える) -->
+      <div v-if="!showGenerator" class="tooltip tooltip-bottom" :data-tip="t('shell.topBar.language')">
+        <button
+          type="button"
+          class="btn btn-sm gap-1"
+          :aria-label="t('shell.topBar.language')"
+          @click="toggleLocale"
+        >
+          <Languages class="w-4 h-4" />
+          {{ currentLocaleLabel }}
+        </button>
+      </div>
+
       <!-- テーマ変更 -->
       <div class="tooltip tooltip-left" :data-tip="themeTitle">
         <button class="btn btn-sm btn-square" :aria-label="themeTitle" @click="toggleDaisyUiTheme">
@@ -81,7 +94,7 @@
   import { computed } from 'vue'
   import { storeToRefs } from 'pinia'
   import { useI18n } from 'vue-i18n'
-  import { Cpu, Menu, Moon, Settings, Sun } from '@lucide/vue'
+  import { Cpu, Languages, Menu, Moon, Settings, Sun } from '@lucide/vue'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
   import { useNavigationStore } from '@/editor/stores/useNavigationStore'
   import { useManagerStore } from '@/manager/stores/useManagerStore'
@@ -91,6 +104,7 @@
   import IssuesBadge from './IssuesBadge.vue'
   import SaveMenu from './SaveMenu.vue'
   import type { GeneratorState } from './shellTypes'
+  import { locales } from '@/types/OmikujiData'
 
   const props = defineProps<{ showGenerator: boolean; generatorState: GeneratorState }>()
   const emit = defineEmits<{ 'update:showGenerator': [value: boolean]; recheck: [] }>()
@@ -100,7 +114,7 @@
   const omikujiStore = useOmikujiStore()
   const navigationStore = useNavigationStore()
   const { data, dataSource } = storeToRefs(omikujiStore)
-  const { toggleDaisyUiTheme } = omikujiStore
+  const { toggleDaisyUiTheme, updateSettingsSection } = omikujiStore
   const { saveFileName, saveScope } = storeToRefs(useManagerStore())
   const { toggle: toggleSidebar } = useSidebarDrawer()
 
@@ -113,6 +127,16 @@
 
   // バージョン
   const currentVersion = computed(() => data.value.meta.generatorVersion)
+
+  // エディター表示言語
+  const currentLocaleLabel = computed(
+    () => locales.find((locale) => locale.value === data.value.settings.editor.locale)?.label ?? ''
+  )
+  const toggleLocale = () => {
+    const currentIndex = locales.findIndex((locale) => locale.value === data.value.settings.editor.locale)
+    const next = locales[(currentIndex + 1) % locales.length]
+    updateSettingsSection('editor', { locale: next.value })
+  }
 
   // テーマ
   const isDark = computed(() => data.value.settings.developer.daisyUiTheme === 'dark')
