@@ -1,7 +1,6 @@
 // src/i18n/editor/en/category/NavigationSidebarNavigationMessages.ts
 export const navigationSidebarNavigationMessages = {
   navigation: {
-    saveFileTip: 'Save file',
     saveFile: 'Save {name}',
     hasChanged: 'Unsaved changes',
     exportConfig: 'Export config (js)',
