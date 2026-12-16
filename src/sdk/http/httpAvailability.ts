@@ -2,6 +2,7 @@
 //
 // わんコメの HTTP API(投稿・枠の操作・プラグイン同期など)が使えない環境の扱いを、ここに集める。
 // - file:// で開いたときは HTTP に届かない(WebSocket の受信は使える)ので、HTTP を使う機能は試さずに利用不可として扱う
+// - ただしエディター内の GeneratorView 経由では、Chrome から HTTP に届くため例外的に試す
 // - 利用者への通知は、機能ごとに1回だけ(繰り返し警告を出し続けない)。通知の出し方は画面側が reporter で決める
 //   (sdk は画面を知らない)
 import { isFileProtocol } from '@/common/AppEnv'
@@ -14,9 +15,16 @@ export class HttpUnavailableError extends Error {
   }
 }
 
+let httpAttemptOverride = false
+
+/** エディター内の GeneratorView のように、file:// でも HTTP を試してよい画面から有効化する */
+export function setHttpAttemptOverride(enabled: boolean): void {
+  httpAttemptOverride = enabled
+}
+
 /** わんコメの HTTP API が使えない環境か */
 export function isHttpUnavailable(): boolean {
-  return isFileProtocol
+  return isFileProtocol && !httpAttemptOverride
 }
 
 type HttpUnavailableReporter = (feature: string) => void

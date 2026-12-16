@@ -5,7 +5,8 @@ import { generatorApi } from '@/manager/services/generatorApi'
 import { postSystemMessage } from '@/sdk/post/PostOneComme'
 import { PingOneSDK } from '@/sdk/connection/PingOneSDK'
 import { retryUntilSuccess } from '@/sdk/connection/retryUntilSuccess'
-import { isDev, isFileProtocol } from '@/common/AppEnv'
+import { isDev } from '@/common/AppEnv'
+import { isHttpUnavailable } from '@/sdk/http/httpAvailability'
 import { POST_SETTINGS } from '@/sdk/PostSettings'
 import { GetOmikenComments } from '@/sdk/subscribe/OmikenComment/GetOmikenComments'
 import { OmikenCommentType } from '@/types/OmikenComment'
@@ -56,7 +57,7 @@ export function useAppInitializer() {
 
   // HTTP が使えるかを調べる(表示には影響しない。結果は appStore.httpStatus に入り、インジケーターに出る)
   const checkHttp = async () => {
-    if (isFileProtocol) return // file:// では届かないので、試さない(initialize の最初で 'unavailable' にしている)
+    if (isHttpUnavailable()) return // HTTP に届かない環境では試さない(initialize の最初で 'unavailable' にしている)
     appStore.setHttpStatus((await PingOneSDK()) ? 'available' : 'unavailable')
   }
 
@@ -83,14 +84,14 @@ export function useAppInitializer() {
     setStatus('initializing')
     // HTTP を使う機能が「使えない」ことを、右下の通知で(機能ごとに1回だけ)伝える
     setHttpUnavailableReporter(showHttpUnavailableNotice)
-    if (isFileProtocol) setHttpStatus('unavailable')
+    if (isHttpUnavailable()) setHttpStatus('unavailable')
 
     try {
       // 1. データ読み込み (受信とは独立。file:// ではプラグインに届かないので、omikujiData.js のデータで進める)
       if (isDev) {
         // 開発版では server/data/omikujiData.js を正とし、Generator 用 JSON で上書きしない
         console.info('[Generator] 開発版のため omikujiData.js を使用します')
-      } else if (isFileProtocol) {
+      } else if (isHttpUnavailable()) {
         console.info('[HTTP] プラグインとの同期は、この環境(file://)では行いません')
       } else {
         await syncWithServer()
