@@ -14,11 +14,7 @@ export const connectionMessages = {
     noPlaceholders: 'なし',
     placeholderUsers: '使われている場所',
     noPlaceholderUsers: 'どこからも使われていません…',
-    itemMenu: {
-      open: 'アイテムメニューを開く',
-    },
     switcher: {
-      edit: '基本設定を編集',
       disabled: '無効',
       cyclic: '循環参照があります',
     },

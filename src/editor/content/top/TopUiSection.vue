@@ -36,7 +36,7 @@
   import { resolveLucideIcon } from '@/common/LucideIcon/useLucideIcon'
   import { useNavigationStore } from '@/editor/stores/useNavigationStore'
   import { useVisibleUiKinds } from '@/editor/ui/useVisibleUiKinds'
-  import TopCategoryHeader from './TopCategoryHeader.vue'
+  import TopCategoryHeader from '@/editor/parts/TopCategoryHeader.vue'
 
   const { t } = useI18n()
   const navigationStore = useNavigationStore()

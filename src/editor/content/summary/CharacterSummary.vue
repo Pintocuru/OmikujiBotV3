@@ -59,7 +59,7 @@
   import IconKeyChanger from '@/editor/helpers/IconKeyChanger/IconKeyChanger.vue'
   import { useNavigationStore } from '@/editor/stores/useNavigationStore'
   import LayerImage from '@/common/LayerImage/LayerImage.vue'
-  import { useCharacterTargets } from '../composables/useCharacterTargets'
+  import { useCharacterTargets } from './useCharacterTargets'
   import SettingItem from '@/editor/parts/SettingItem.vue'
 
   const { t } = useI18n()

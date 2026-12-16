@@ -1,5 +1,5 @@
 // src/editor/content/composables/useTopItemActions.ts
-// TOPページのアイテム操作(移動・複製・削除)。characters / events の重複処理をここにまとめる
+// アイテムの操作(移動・複製・削除)。TOPページと孤立アイテム一覧で共通。characters / events の重複処理をここにまとめる
 import { storeToRefs } from 'pinia'
 import { useI18n } from 'vue-i18n'
 import type { AssetCategoryType, CategoryType, EventCategoryType } from '@/types/OmikujiData'
@@ -8,7 +8,7 @@ import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
 import { dialog } from '@/common/Dialog/dialogState'
 import { notify } from '@/common/Notice/notify'
 
-export function useTopItemActions() {
+export function useItemActions() {
   const { t } = useI18n()
   const navigationStore = useNavigationStore()
   const { selectedItemKey } = storeToRefs(navigationStore)

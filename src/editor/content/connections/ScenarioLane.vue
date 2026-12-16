@@ -5,12 +5,12 @@
     <template #upstream>
       <LinkGroup v-if="sourceItems.length > 0" :items="sourceItems" />
       <!-- どこからも参照されていないとき -->
-      <div v-else class="flex flex-wrap items-center gap-2 rounded-lg bg-neutral text-neutral-content px-3 py-2">
+      <LaneNotice v-else>
         <span class="text-sm">{{ t('connections.noSources') }}</span>
         <button class="btn btn-sm btn-neutral" @click="connectOpen = true">
           {{ t('connections.connectOmikuji') }}
         </button>
-      </div>
+      </LaneNotice>
     </template>
     <template #downstream>
       <LinkGroup :items="calledItems" />
@@ -30,9 +30,10 @@
   import { useI18n } from 'vue-i18n'
   import { useNavigationStore } from '@/editor/stores/useNavigationStore'
   import { useReferenceGraph } from '@/editor/helpers/referenceGraph/useReferenceGraph'
-  import { useLaneItems } from '../composables/useLaneItems'
+  import { useLaneItems } from './useLaneItems'
   import ScenarioConnectDialog from './ScenarioConnectDialog.vue'
   import LaneLayout from './LaneLayout.vue'
+  import LaneNotice from './LaneNotice.vue'
   import LinkGroup from '@/editor/helpers/referenceGraph/LinkGroup.vue'
 
   const { t } = useI18n()

@@ -6,8 +6,8 @@
       tabindex="0"
       type="button"
       class="btn btn-sm btn-ghost btn-square tooltip tooltip-top opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity"
-      :data-tip="t('connections.itemMenu.open')"
-      :aria-label="t('connections.itemMenu.open')"
+      :data-tip="t('topPage.itemMenu.open')"
+      :aria-label="t('topPage.itemMenu.open')"
     >
       <Menu class="w-4 h-4" />
     </button>
@@ -20,7 +20,7 @@
       <li>
         <button class="flex items-center gap-2 text-xs" @click="emit('edit')">
           <Pencil class="w-4 h-4" />
-          {{ t('connections.switcher.edit') }}
+          {{ t('topPage.itemMenu.edit') }}
         </button>
       </li>
 

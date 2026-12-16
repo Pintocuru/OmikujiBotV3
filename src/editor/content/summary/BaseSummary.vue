@@ -17,11 +17,9 @@
         {{ selectedRecord.description }}
       </div>
 
+      <!-- タグ -->
       <div v-if="selectedRecord.tags?.length" class="flex gap-1">
-        <!-- タグ -->
-        <template v-if="selectedRecord.tags?.length">
-          <span v-for="tag in selectedRecord.tags" :key="tag" class="badge badge-sm badge-outline">{{ tag }}</span>
-        </template>
+        <span v-for="tag in selectedRecord.tags" :key="tag" class="badge badge-sm badge-outline">{{ tag }}</span>
       </div>
     </section>
   </SettingItem>

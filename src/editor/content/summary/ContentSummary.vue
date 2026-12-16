@@ -11,8 +11,8 @@
   import { computed } from 'vue'
   import { storeToRefs } from 'pinia'
   import { useNavigationStore } from '@/editor/stores/useNavigationStore'
-  import BaseSummary from './summary/BaseSummary.vue'
-  import CharacterSummary from './summary/CharacterSummary.vue'
+  import BaseSummary from './BaseSummary.vue'
+  import CharacterSummary from './CharacterSummary.vue'
 
   const { selectedCategory } = storeToRefs(useNavigationStore())
 

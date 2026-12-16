@@ -30,8 +30,8 @@
   import { categoryContentMap } from '@/editor/maps/category/CategoryContentMap'
   import { useNavigationStore } from '@/editor/stores/useNavigationStore'
   import NoParamsCard from '@/editor/parts/NoParamsCard.vue'
-  import ContentConnections from './ContentConnections.vue'
-  import ContentSummary from './ContentSummary.vue'
+  import ContentConnections from './connections/ContentConnections.vue'
+  import ContentSummary from './summary/ContentSummary.vue'
 
   const { t } = useI18n()
   const navigationStore = useNavigationStore()
