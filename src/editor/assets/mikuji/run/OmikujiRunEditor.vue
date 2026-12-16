@@ -2,11 +2,10 @@
 <template>
   <div class="space-y-4">
     <!-- 実行内容 -->
-    <!-- TODO: description の i18n を実装 -->
     <SettingItem
       icon="Zap"
       v-if="shouldShowKindSelector"
-      description="おみくじ当選後の処理"
+      descriptionKey="omikujiItem.editor.kind.description"
       labelKey="omikujiItem.editor.kind.label"
     >
       <div class="flex flex-wrap gap-2">
@@ -28,11 +27,10 @@
     <!-- 制御 -->
     <template v-else>
       <!-- control のコマンド選択 (control のみ) -->
-      <!-- TODO: description の i18n を実装 -->
       <SettingItem
         icon="SlidersHorizontal"
         labelKey="omikujiItem.editor.command.label"
-        description="次のみくじ箱を行うか"
+        descriptionKey="omikujiItem.editor.command.description"
       >
         <div class="flex flex-wrap gap-2">
           <span
