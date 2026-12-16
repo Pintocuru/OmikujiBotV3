@@ -10,8 +10,8 @@ import type { UiRuntimeDefinition } from '@/register/define/defineUi'
 export type LayoutDefinition<K extends string = string> = {
   /** レイアウトキー(データの ui.layout に入る値) */
   key: K
-  /** エディターでの分類。未指定は本体レイアウトとして扱う */
-  category?: string
+  /** エディターでの分類 */
+  category: string
   /** レイアウトの Vue コンポーネント(lazy loader) */
   loader: UiLoader
   /** このレイアウトで使う UI の配信画面側定義。エディターの定義は含めない */
