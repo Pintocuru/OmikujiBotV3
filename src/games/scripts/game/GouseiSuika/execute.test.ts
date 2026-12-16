@@ -11,16 +11,28 @@ import { GameParamsSchema } from './params'
 const locales = gameLocales.map((l) => l.value)
 const comment = { userId: 'user-1', userName: 'テスト', comment: 'スイカ' } as OmikenCommentType
 
-const messageOf = (result: ReturnType<ExecuteScript['run']>) => {
-  const step = result.steps.find((s) => s.kind === 'message')
-  return step && 'message' in step ? step.message : undefined
-}
+// 本文は message step ではなく、出力変数 gouseisuika_message_<userId> で渡す(userId が英数字以外 / コメントなしは test)
+const messageOf = (result: ReturnType<ExecuteScript['run']>, userId = 'test') =>
+  evaluateGameVariables(result.steps)[`gouseisuika_message_${userId}`]
 
 describe('GouseiSuika の言語対応', () => {
   const script = new ExecuteScript()
 
   it('辞書が全言語そろっていて、差し込みも一致する', () => {
     expect(checkGameMessages(gouseiSuikaMessages, locales)).toEqual([])
+  })
+
+  it('message step は返さず、本文は出力変数で渡す', () => {
+    const result = script.run('', 'chara', comment)
+    expect(result.steps.some((s) => s.kind === 'message')).toBe(false)
+    expect(typeof messageOf(result)).toBe('string')
+  })
+
+  it('特殊文字・絵文字・式に見える名前でも、本文がそのまま変数の値になる', () => {
+    const name = `a'b\\c;d\ne😀<<user>>[[x]]`
+    const result = script.run('', 'chara', { userId: 'u1', userName: name, comment: '' } as OmikenCommentType)
+    expect(messageOf(result, 'u1')).toMatch(/^.*得点は\d+!$/s)
+    expect(messageOf(result, 'u1')).toContain(name)
   })
 
   it('ctx 省略時は ja', () => {
@@ -77,6 +89,6 @@ describe('GouseiSuika の出力変数(シナリオの gameRanking へ渡す値)'
 
   it('コメントなしは userId = test の変数名になる', () => {
     const vars = evaluateGameVariables(new ExecuteScript().run('', 'char1').steps)
-    expect(Object.keys(vars).sort()).toEqual(['gouseisuika_points_test', 'gouseisuika_symbol_test'])
+    expect(Object.keys(vars).sort()).toEqual(['gouseisuika_message_test', 'gouseisuika_points_test', 'gouseisuika_symbol_test'])
   })
 })

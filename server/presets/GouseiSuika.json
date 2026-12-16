@@ -285,6 +285,18 @@
             "message": "",
             "id": "04wnPWeWKvGLOl0gv3FM0"
           },
+          "DiC_IZQADfv-LglnQkTqy": {
+            "delaySeconds": 3.5,
+            "kind": "message",
+            "uiKey": "commentBubble",
+            "slots": {},
+            "characterKey": "omiken",
+            "iconKey": "default",
+            "sound": "decision",
+            "soundPath": "",
+            "message": "[[gouseisuika_message_<<userId>>]]",
+            "id": "DiC_IZQADfv-LglnQkTqy"
+          },
           "761895d3-7417-419c-aec2-52b5abb5ce3d": {
             "delaySeconds": 0.1,
             "kind": "variable",
@@ -356,6 +368,18 @@
             "soundPath": "",
             "message": "",
             "id": "2QTAJY48WOtpxjQhPgYu3"
+          },
+          "Sa2VQ5cXSRQ_KOuPPsXkH": {
+            "delaySeconds": 3.5,
+            "kind": "message",
+            "uiKey": "commentBubble",
+            "slots": {},
+            "characterKey": "omiken",
+            "iconKey": "default",
+            "sound": "decision",
+            "soundPath": "",
+            "message": "[[gouseisuika_message_<<userId>>]]",
+            "id": "Sa2VQ5cXSRQ_KOuPPsXkH"
           }
         }
       },
@@ -396,6 +420,18 @@
             "soundPath": "",
             "message": "",
             "id": "iNB0yn_N0giZP22GZPX7_"
+          },
+          "dMNrkP-5ggEiGp6e7oeUb": {
+            "delaySeconds": 3.5,
+            "kind": "message",
+            "uiKey": "commentBubble",
+            "slots": {},
+            "characterKey": "omiken",
+            "iconKey": "default",
+            "sound": "decision",
+            "soundPath": "",
+            "message": "[[gouseisuika_message_<<userId>>]]",
+            "id": "dMNrkP-5ggEiGp6e7oeUb"
           }
         }
       }

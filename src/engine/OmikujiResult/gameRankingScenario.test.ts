@@ -29,7 +29,7 @@ import gouseiSuika from '@/games/scripts/game/GouseiSuika/execute'
 const preset = OmikujiDataSchema.parse(JSON.parse(readFileSync('server/presets/GouseiSuika.json', 'utf-8')))
 const omiken = { userId: 'u9', userName: 'テスト', comment: 'スイカ' } as OmikenCommentType
 
-const run = async (scenarioKey: string, withComment: boolean) => {
+const run = async (scenarioKey: string, withComment: boolean, defaults: Record<string, string> = {}) => {
   const processor = new OmikujiResultProcessor(
     preset,
     async (step, o) => gouseiSuika.run(step.queryString, step.characterKey, o, { locale: 'ja' }),
@@ -37,7 +37,7 @@ const run = async (scenarioKey: string, withComment: boolean) => {
   )
   const steps = Object.values(preset.assets.scenarios[scenarioKey].steps)
   const deferred: BotMessageType[] = []
-  const placeholders = withComment ? { user: 'テスト', userId: 'u9' } : {}
+  const placeholders = withComment ? { user: 'テスト', userId: 'u9' } : defaults
   const first = await processor.processTimeline(steps, placeholders, withComment ? omiken : undefined, (m) =>
     deferred.push(...m)
   )
@@ -69,10 +69,43 @@ describe('プリセット GouseiSuika の gameRanking', () => {
     expect(entry.user.userName).toBe('テスト')
     // 従来は 3.5 秒 (generator.basicDelaySeconds は、この delaySeconds に足される)
     // step は (3.5 - basicDelaySeconds) 秒後に実行され、出力の遅れは basicDelaySeconds なので、合計で 3.5 秒
-    const step = Object.values(preset.assets.scenarios[key].steps).find((st) => st.kind === 'message')
+    const step = Object.values(preset.assets.scenarios[key].steps).find(
+      (st) => st.kind === 'message' && st.uiKey === 'gameRanking'
+    )
     expect(step?.delaySeconds).toBe(3.5 - preset.settings.generator.basicDelaySeconds)
     const delayed = deferred.find((m) => m.uiKey === 'gameRanking')
     expect(delayed?.delaySeconds).toBe(preset.settings.generator.basicDelaySeconds)
+  })
+
+  it.each([
+    ['GouseiSuika_aa1ece5f-6985-4900-a2a4-e6b92f66a41f', 'スイカ'],
+    ['GouseiSuikaPumpkin_aa1ece5f-6985-4900-a2a4-e6b92f66a41f', 'カボチャ'],
+    ['GouseiSuikaWhale_aa1ece5f-6985-4900-a2a4-e6b92f66a41f', 'クジラ'],
+  ])('%s: 本文はシナリオの commentBubble 宛て message step で、従来と同じ内容・キャラ・遅延で出る', async (key) => {
+    vi.useFakeTimers()
+    const { immediate, deferred } = await run(key, true)
+    // GameScript は message を返さない。即時分に本文が無ければ、二重表示にならない
+    expect(immediate.filter((m) => m.uiKey === 'commentBubble')).toHaveLength(0)
+    const bubbles = deferred.filter((m) => m.uiKey === 'commentBubble')
+    expect(bubbles).toHaveLength(1)
+    expect(bubbles[0].bubble?.message).toMatch(/^テストの得点は\d+!$/)
+    expect(bubbles[0].bubble?.characterKey).toBe('omiken')
+    // 従来は GameScript の delaySeconds 3.5 (+ basicDelaySeconds)。シナリオ側は step の 3.5 秒後に、basicDelaySeconds の遅れで出る
+    const step = Object.values(preset.assets.scenarios[key].steps).find(
+      (st) => st.kind === 'message' && st.uiKey === 'commentBubble'
+    )
+    expect(step?.delaySeconds).toBe(3.5)
+    expect(step && 'sound' in step ? step.sound : '').toBe('decision')
+    expect(bubbles[0].delaySeconds).toBe(preset.settings.generator.basicDelaySeconds)
+  })
+
+  it('コメントなし: 既定のプレースホルダー(userId = test)で、ボット名の本文が出る(従来どおり)', async () => {
+    vi.useFakeTimers()
+    const key = 'GouseiSuika_aa1ece5f-6985-4900-a2a4-e6b92f66a41f'
+    const { deferred } = await run(key, false, { userId: 'test', user: 'テスト' })
+    const bubbles = deferred.filter((m) => m.uiKey === 'commentBubble')
+    expect(bubbles).toHaveLength(1)
+    expect(bubbles[0].bubble?.message).toMatch(/^おみくじBOTの得点は\d+!$/)
   })
 
   it('コメントなし(omiken なし)では、ランキングに出ない', async () => {
