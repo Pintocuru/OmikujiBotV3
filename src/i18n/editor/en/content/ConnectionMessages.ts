@@ -29,6 +29,10 @@ export const connectionMessages = {
     eventOrderMoveUp: 'Move up in firing order',
     eventOrderMoveDown: 'Move down in firing order',
     unreachableOmikuji: 'Some fortunes can never be reached',
+    unreachableOmikujiBlocksLater:
+      'This event has no conditions and its box has a fortune with no extra conditions, so it applies to every comment. Later comment events are never reached.',
+    unreachableOmikujiBlockedByEarlier:
+      'The earlier event "{name}" has no conditions and its box has a fortune with no extra conditions, so it applies to every comment. This event is never reached.',
     eventOrderHint: 'Events fire from top to bottom in this order',
     picker: {
       title: 'Select mikuji box',
