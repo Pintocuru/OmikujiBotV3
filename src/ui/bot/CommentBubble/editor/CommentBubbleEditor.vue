@@ -103,11 +103,10 @@
   const fontFamily = computed(() => data.value.ui.fontFamily)
   const { characterMap } = useCharacterLookup()
 
-  // プレビュー用: 選択中のキャラクター。未選択・不明なら先頭
-  const previewCharacterKey = computed(() => {
-    const keys = Object.keys(characterMap.value)
-    return characterMap.value[bubble.value.persistentCharacter] ? bubble.value.persistentCharacter : (keys[0] ?? null)
-  })
+  // プレビュー用: 常時表示キャラクター。未選択・不明なら表示しない(生成物と同じ)
+  const previewCharacterKey = computed(() =>
+    characterMap.value[bubble.value.persistentCharacter] ? bubble.value.persistentCharacter : undefined
+  )
   const persistentCharacter = computed(() =>
     previewCharacterKey.value ? (characterMap.value[previewCharacterKey.value] ?? null) : null
   )
