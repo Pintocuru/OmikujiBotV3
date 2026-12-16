@@ -84,11 +84,7 @@
     if (selectedCategory.value !== 'comments' || !event.value) return undefined
     const current = event.value as CommentEventType
     const events = getEvents('comments') as CommentEventType[]
-    return findUnreachableCommentEventWarning(
-      current,
-      events,
-      (item) => getAsset('mikuji', item.mikujiKey)?.omikuji
-    )
+    return findUnreachableCommentEventWarning(current, events, (item) => getAsset('mikuji', item.mikujiKey)?.omikuji)
   })
 
   const unreachableWarningReason = computed(() => {

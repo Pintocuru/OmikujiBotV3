@@ -81,13 +81,7 @@ export class EventReactionProcessor {
     // 先に全ルールを判定し(判定は同期)、そのあとで順に実行する
     const firedEvents = enabledEvents.filter((rule) => {
       const state = this.triggerStates.get(rule.key) ?? { previousTotal: 0, windowArmed: true }
-      const result = evaluateReactionTrigger(
-        rule.trigger,
-        stats,
-        state,
-        previousWindowCounts.get(rule.key) ?? 0,
-        now
-      )
+      const result = evaluateReactionTrigger(rule.trigger, stats, state, previousWindowCounts.get(rule.key) ?? 0, now)
       this.triggerStates.set(rule.key, result.state)
       return result.fired
     })
@@ -103,5 +97,4 @@ export class EventReactionProcessor {
       }
     }
   }
-
 }

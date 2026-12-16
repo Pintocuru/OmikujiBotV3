@@ -1,3 +1,4 @@
+// src/editor/content/connections/unreachableCommentEvent.test.ts
 import { describe, expect, it } from 'vitest'
 import { findUnreachableCommentEventWarning } from './unreachableCommentEvent'
 import type { CommentEventType, MikujiItemsType } from '@/types/OmikujiData'
@@ -6,9 +7,7 @@ const event = (id: string, conditions: string[] = [], isEnabled = true) =>
   ({ id, name: id, isEnabled, mikujiKey: id, trigger: { conditions } }) as unknown as CommentEventType
 
 const unconditionalItems = [{ lottery: { criteria: null } }] as unknown as MikujiItemsType
-const conditionalItems = [
-  { lottery: { criteria: { conditions: ['comment'] } } },
-] as unknown as MikujiItemsType
+const conditionalItems = [{ lottery: { criteria: { conditions: ['comment'] } } }] as unknown as MikujiItemsType
 
 describe('findUnreachableCommentEventWarning', () => {
   it('無条件イベントと、その後ろのイベントの両方で警告する', () => {
@@ -36,8 +35,6 @@ describe('findUnreachableCommentEventWarning', () => {
     const first = event('first')
     const second = event('second', ['comment'])
 
-    expect(
-      findUnreachableCommentEventWarning(first, [first, second], () => conditionalItems)
-    ).toBeUndefined()
+    expect(findUnreachableCommentEventWarning(first, [first, second], () => conditionalItems)).toBeUndefined()
   })
 })

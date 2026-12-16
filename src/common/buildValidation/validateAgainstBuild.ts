@@ -77,9 +77,7 @@ export const validateAgainstBuild = (data: OmikujiDataType): UnsupportedKey[] =>
  * - UI / gameScript の未対応は従来どおり validateAgainstBuild で弾く
  * @returns 置き換えた場合だけ、元のキーと置き換え先
  */
-export const repairUnsupportedLayout = (
-  data: OmikujiDataType
-): { from: string; to: string } | undefined => {
+export const repairUnsupportedLayout = (data: OmikujiDataType): { from: string; to: string } | undefined => {
   const layout = data.ui.layout
   if (!layout || getLayoutLoader(layout)) return undefined
 

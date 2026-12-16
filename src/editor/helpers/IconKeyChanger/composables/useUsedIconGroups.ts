@@ -43,10 +43,13 @@ export function useUsedIconGroups(
    * (画像付きの表情がないキャラは、画像なしが通常の状態なので対象外)
    */
   const changeableIconPairs = computed<UsedIconPair[]>(() => {
-    const pairs = usedIconGroups.value.flatMap((group) => group.icons.map((icon) => ({ characterKey: group.characterKey, ...icon })))
+    const pairs = usedIconGroups.value.flatMap((group) =>
+      group.icons.map((icon) => ({ characterKey: group.characterKey, ...icon }))
+    )
     const changeable = pairs.filter(
       (pair) =>
-        pair.invalid || getSelectableIconKeys(getCharacter(pair.characterKey)).some((choice) => choice.key !== pair.iconKey)
+        pair.invalid ||
+        getSelectableIconKeys(getCharacter(pair.characterKey)).some((choice) => choice.key !== pair.iconKey)
     )
     return [...changeable.filter((v) => v.invalid), ...changeable.filter((v) => !v.invalid)]
   })

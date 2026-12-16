@@ -1,7 +1,9 @@
 <!-- src/editor/content/connections/LaneLayout.vue -->
 <!-- 親(参照元) → 自分(現在のアイテム) → 子(参照先)。左右の列は上揃えにし、ラベルの位置を統一する。 -->
 <template>
-  <div class="grid grid-cols-1 gap-y-2 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:items-start md:gap-x-3 md:gap-y-0">
+  <div
+    class="grid grid-cols-1 gap-y-2 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:items-start md:gap-x-3 md:gap-y-0"
+  >
     <!-- 親 -->
     <div v-if="$slots.upstream" class="order-1 flex min-w-0 flex-col gap-1 md:col-start-1 md:items-end">
       <span class="min-h-5 text-xs font-bold opacity-70 md:text-right">{{ upstreamLabel }}</span>

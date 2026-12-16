@@ -126,7 +126,6 @@ export const uiSettingsComponents = {
         description: 'Switch the layout used in the Generator',
       },
       common: { label: 'Font settings' },
-
     },
   },
 } as const

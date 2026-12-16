@@ -44,7 +44,9 @@
   const { reorderEvents } = useOmikujiStore()
 
   const category = computed(() => selectedCategory.value as EventCategoryType)
-  const event = computed(() => (selectedItemKey.value ? (getEvent(category.value, selectedItemKey.value) ?? null) : null))
+  const event = computed(() =>
+    selectedItemKey.value ? (getEvent(category.value, selectedItemKey.value) ?? null) : null
+  )
 
   /** カテゴリ内の発動順(1始まり)。イベントが取れないときは null */
   const eventOrder = computed(() => {

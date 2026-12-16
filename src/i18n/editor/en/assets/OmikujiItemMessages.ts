@@ -3,12 +3,17 @@ export const omikujiItemMessages = {
   omikujiItem: {
     lotteryHelp: {
       title: 'About fortune selection',
-      summary: 'The candidate list is filtered by extra conditions, then one item is selected using priority and weight.',
-      candidates: 'A fortune without extra conditions is always a candidate. If conditions are configured, all of them must match for the fortune to become a candidate.',
-      priority: 'A fortune with “Priority” enabled takes precedence over regular fortunes when its conditions match. If multiple priority fortunes match, the first one in the list is selected.',
-      weight: 'If no priority fortune matches, a regular candidate is selected by weighted random draw. Weight is not used for priority fortunes.',
+      summary:
+        'The candidate list is filtered by extra conditions, then one item is selected using priority and weight.',
+      candidates:
+        'A fortune without extra conditions is always a candidate. If conditions are configured, all of them must match for the fortune to become a candidate.',
+      priority:
+        'A fortune with “Priority” enabled takes precedence over regular fortunes when its conditions match. If multiple priority fortunes match, the first one in the list is selected.',
+      weight:
+        'If no priority fortune matches, a regular candidate is selected by weighted random draw. Weight is not used for priority fortunes.',
       cooldown: 'If the selected fortune is blocked by cooldown, no other fortune is drawn as a replacement.',
-      order: 'Drag items to change their order. The order affects which priority fortune is selected when multiple ones match.',
+      order:
+        'Drag items to change their order. The order affects which priority fortune is selected when multiple ones match.',
     },
     cooldownHelp: {
       title: 'About cooldown (seconds)',

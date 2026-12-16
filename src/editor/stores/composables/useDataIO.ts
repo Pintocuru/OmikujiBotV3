@@ -54,9 +54,7 @@ export function useDataIO(
           raw: repairedLayout.from,
         })
         notify.warning(t('uiSettings.common.buildMismatch.layoutRepairedTitle'), {
-          text: String(
-            i18n.global.t('uiSettings.common.buildMismatch.layoutRepaired', repairedLayout)
-          ),
+          text: String(i18n.global.t('uiSettings.common.buildMismatch.layoutRepaired', repairedLayout)),
         })
       }
       if (unsupported.length > 0) {

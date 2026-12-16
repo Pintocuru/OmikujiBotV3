@@ -1,4 +1,4 @@
-<!-- src/editor/content/ContentConnections.vue -->
+<!-- src/editor/content/connections/ContentConnections.vue -->
 <!-- Events / Assets 用の接続表示。現在のアイテムと、その前後の接続(親 → 自分 → 子)を表示する -->
 <template>
   <!-- 現在のアイテムと関係 -->
