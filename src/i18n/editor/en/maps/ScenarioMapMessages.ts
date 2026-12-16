@@ -45,7 +45,7 @@ export const scenarioMapMessages = {
         },
       },
     },
-    gameOutputs: { GouseiSuika: { gouseisuika_points: 'Score' } },
+    gameOutputs: { GouseiSuika: { gouseisuika_points: 'Score', gouseisuika_symbol: 'Mode name (ranking symbol)' } },
     scenarioStepKind: {
       message: { label: 'Message', description: 'Text shown by OmikujiBot' },
       sound: { label: 'Sound', description: 'Sound effect played when the scenario runs' },

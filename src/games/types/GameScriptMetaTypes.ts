@@ -15,6 +15,7 @@ export type GameInputField =
 export interface GameOutputVariable {
   name: string // 変数名(ユーザー別のときは末尾に _<userId> が付く)
   perUser: boolean
+  valueType?: 'number' | 'string' // 省略時は 'number'(既存の数値出力はそのまま)
   label?: string // 入力値で変わる変数など、i18n に書けないときの説明
 }
 

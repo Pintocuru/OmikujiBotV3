@@ -8,7 +8,7 @@ import { GameParams, GameParamsSchema } from './params'
 import { buildBotMessageRanking, prepareUserInfo } from '@/games/shared/rankingMessage'
 import { parseQueryString } from '@/games/shared/parseQueryString'
 import { buildVariableStep } from '@/games/shared/variableStep'
-import { OUTPUT_POINTS } from './meta'
+import { OUTPUT_POINTS, OUTPUT_SYMBOL } from './meta'
 import { GachaGame } from './game'
 import { msg } from './messages'
 
@@ -22,12 +22,13 @@ export class ExecuteScript implements ScriptClass {
     const bubbleText = msg(locale, 'score', { user: user.userName, points: gameResult.points })
 
     // omiken(コメント)がある場合のみランキング用メッセージを付与
+    const symbol = msg(locale, `mode.${params.mode}`)
     const rankingMessages = omiken
       ? [
           buildBotMessageRanking({
             user,
             score: gameResult.points,
-            symbol: msg(locale, `mode.${params.mode}`),
+            symbol,
             gameKey: 'GouseiSuika',
           }),
         ]
@@ -35,7 +36,13 @@ export class ExecuteScript implements ScriptClass {
 
     return {
       steps: [
-        buildVariableStep([{ variable: OUTPUT_POINTS, value: gameResult.points }], omiken?.userId),
+        buildVariableStep(
+          [
+            { variable: OUTPUT_POINTS, value: gameResult.points },
+            { variable: OUTPUT_SYMBOL, value: symbol },
+          ],
+          omiken?.userId
+        ),
         ...this.buildSteps(gameResult.postArray, characterKey, bubbleText),
       ],
       rankingMessages,

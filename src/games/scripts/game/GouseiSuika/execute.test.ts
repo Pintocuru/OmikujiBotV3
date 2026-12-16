@@ -1,5 +1,6 @@
 // src/games/scripts/game/GouseiSuika/execute.test.ts
 import { describe, expect, it } from 'vitest'
+import { evaluateGameVariables } from '@/games/shared/testUtils'
 import { gameLocales } from '@/types/OmikujiData'
 import type { OmikenCommentType } from '@/types/OmikenComment'
 import { checkGameMessages } from '@/games/shared/gameMessages'
@@ -60,5 +61,27 @@ describe('GouseiSuika の mode', () => {
   it('旧形式(日本語)の値も読み替える', () => {
     expect(GameParamsSchema.parse({ mode: 'カボチャ' }).mode).toBe('pumpkin')
     expect(GameParamsSchema.parse({ mode: 'クジラ' }).mode).toBe('whale')
+  })
+})
+
+describe('GouseiSuika の出力変数(シナリオの gameRanking へ渡す値)', () => {
+  const omiken = { userId: 'u9', userName: 'テスト' } as never
+
+  it.each([
+    ['', 'ja', 'スイカ'],
+    ['mode=カボチャ', 'en', 'Pumpkin'],
+    ['mode=クジラ', 'ko', '고래'],
+  ] as const)('score と symbol が rankingMessages と一致する (%s / %s)', (query, locale, symbol) => {
+    const result = new ExecuteScript().run(query, 'char1', omiken, { locale })
+    const vars = evaluateGameVariables(result.steps)
+    const slots = result.rankingMessages[0].slots
+    expect(vars.gouseisuika_points_u9).toBe(slots.score)
+    expect(vars.gouseisuika_symbol_u9).toBe(slots.symbol)
+    expect(vars.gouseisuika_symbol_u9).toBe(symbol)
+  })
+
+  it('コメントなしは userId = test の変数名になる', () => {
+    const vars = evaluateGameVariables(new ExecuteScript().run('', 'char1').steps)
+    expect(Object.keys(vars).sort()).toEqual(['gouseisuika_points_test', 'gouseisuika_symbol_test'])
   })
 })

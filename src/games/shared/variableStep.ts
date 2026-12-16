@@ -19,15 +19,35 @@ const toNumber = (value: number): number => {
 }
 
 /**
+ * 文字列を評価ブロックの文字列リテラル('...')にする
+ * 式エンジンは ; を文字列の中でも区切りとして扱うため、; は \u003b に置き換える
+ * (パーサは \u003b を ; に戻す。改行・引用符・バックスラッシュ・絵文字もそのまま値になる)
+ */
+export const toStringLiteral = (value: string): string => {
+  const escaped = value
+    .replace(/\\/g, '\\\\')
+    .replace(/'/g, "\\'")
+    .replace(/;/g, '\\u003b')
+    .replace(/\n/g, '\\n')
+    .replace(/\r/g, '\\r')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029')
+  return `'${escaped}'`
+}
+
+const toValueLiteral = (value: number | string): string =>
+  typeof value === 'string' ? toStringLiteral(value) : String(toNumber(value))
+
+/**
  * ゲームの結果を、評価ブロック(variable ステップ)として返す
  * GameScriptsHandler がスクリプト実行の直後に評価するので、後続のステップの [[変数名]] で読める
  */
 export function buildVariableStep(
-  entries: { variable: GameOutputVariable; value: number }[],
+  entries: { variable: GameOutputVariable; value: number | string }[],
   userId?: string
 ): ScenarioStepVariableType {
   const message = entries
-    .map(({ variable, value }) => `${outputVariableName(variable, userId)} = ${toNumber(value)}`)
+    .map(({ variable, value }) => `${outputVariableName(variable, userId)} = ${toValueLiteral(value)}`)
     .join('; ')
   return { kind: 'variable', delaySeconds: 0, message }
 }
