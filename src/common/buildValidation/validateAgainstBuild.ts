@@ -1,7 +1,7 @@
 // src/common/buildValidation/validateAgainstBuild.ts
 import { isGameScriptKey, OmikujiDataType, UiKind } from '@/types/OmikujiData'
 import { collectRequirements, type PresetRequirements } from './collectRequirements'
-import { getLayoutLoader, getUiLoader } from '@/ui/uiRegistry'
+import { getLayoutLoader, getRegisteredLayoutKeys, getUiLoader } from '@/ui/uiRegistry'
 import { getGameScriptLoader } from '@/games/gameScriptRegistry'
 import { dialog } from '@/common/Dialog/dialogState'
 import { notify } from '@/common/Notice/notify'
@@ -70,6 +70,25 @@ export const findUnsupported = ({ ui, layouts, gameScripts }: PresetRequirements
  */
 export const validateAgainstBuild = (data: OmikujiDataType): UnsupportedKey[] =>
   findUnsupported(collectRequirements(data))
+
+/**
+ * 未登録レイアウトを既定レイアウトへ寄せる
+ * - レイアウトは表示の器なので、イベントやアセットを捨てずに開いて選び直せるようにする
+ * - UI / gameScript の未対応は従来どおり validateAgainstBuild で弾く
+ * @returns 置き換えた場合だけ、元のキーと置き換え先
+ */
+export const repairUnsupportedLayout = (
+  data: OmikujiDataType
+): { from: string; to: string } | undefined => {
+  const layout = data.ui.layout
+  if (!layout || getLayoutLoader(layout)) return undefined
+
+  const fallback = getLayoutLoader('commentBubble') ? 'commentBubble' : getRegisteredLayoutKeys()[0]
+  if (!fallback) return undefined
+
+  data.ui.layout = fallback
+  return { from: layout, to: fallback }
+}
 
 /**
  * 「データ不一致」エラー

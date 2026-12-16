@@ -27,6 +27,8 @@ export const managerEnMessages = {
       unsupportedTip: 'Newer format not supported by this app',
       legacy: 'Outdated',
       unsupported: 'Unsupported new version',
+      layoutRepair: 'Layout repair',
+      layoutRepairTip: 'Open with the default layout instead of unsupported layout "{key}"',
       buildUnsupported: 'Not supported in this build',
       partialLoad: 'Partial load',
       rename: 'Rename',

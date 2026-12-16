@@ -31,6 +31,8 @@ export const uiSettingsCore = {
           gameScript: 'ゲームスクリプト: {key}',
         },
         separator: '、',
+        layoutRepairedTitle: 'レイアウトを既定に戻しました',
+        layoutRepaired: '未対応レイアウト「{from}」を「{to}」へ置き換えて開きました。レイアウトを選び直して保存してください',
       },
     },
     userBoard: {

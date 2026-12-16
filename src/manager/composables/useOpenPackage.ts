@@ -40,7 +40,6 @@ export const useOpenPackage = () => {
       // パッケージはプリセットのファイルではないので、上書き保存の対象を外す
       managerStore.setSaveFileName()
       navigationStore.showTopPage()
-      omikujiStore.resetChangeState()
 
       notify.success(t('manager.messages.packageLoaded'))
       return true
