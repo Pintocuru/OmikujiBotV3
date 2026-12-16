@@ -82,9 +82,11 @@ export const omikujiItemMessages = {
     editor: {
       kind: {
         label: 'シナリオ/制御',
+        description: 'おみくじ当選後の処理',
       },
       command: {
         label: '制御の種類',
+        description: '次のみくじ箱を行うかを選択',
       },
     },
     control: {
@@ -93,6 +95,7 @@ export const omikujiItemMessages = {
       info: "変数の代入・計算をします。表示はメッセージ側の [[変数名]]。\n式はそのまま記述。{'{{ }}'} で囲まないでください。",
       notice: {
         label: '配信画面の通知',
+        description: 'ジェネレーターの右下にトーストを表示',
         titlePlaceholder: 'タイトル(空なら通知しない)',
         textPlaceholder: '補足(省略可)',
         kind: {
@@ -105,6 +108,7 @@ export const omikujiItemMessages = {
     },
     criteria: {
       label: '適用する発動条件',
+      description: 'このおみくじに適用する追加条件',
       info: '【追加発動条件】は、コメント内容やチャット数などを基に、イベントの発動を制御\n複数の条件がある場合、すべて満たすと発動\nコメントイベント以外では、コメント・ユーザー・判定式に関する条件は無視され、時間帯とサーバー接続のみ適用されます。\n管理者限定コマンドなどにも応用可能',
       help: {
         empty: '発動条件が指定されていません',
