@@ -32,6 +32,8 @@ export const connectionMessages = {
     noSources: '参照元がありません…',
     connectOmikuji: 'おみくじと接続する',
     eventOrder: '発動順 {index} / {total}',
+    eventOrderMoveUp: '発動順を1つ上げる',
+    eventOrderMoveDown: '発動順を1つ下げる',
     eventOrderHint: 'イベントは上からこの順に発動します',
     picker: {
       title: 'みくじ箱を選択',
