@@ -34,8 +34,8 @@ const runtimeB = defineUiRuntime({ kind: 'manifestTestB', loader })
 const editorA = withUiEditor(runtimeA, loader)
 const editorB = withUiEditor(runtimeB, loader)
 
-const layoutAB = defineLayout({ key: 'manifestTestAB', loader, uis: [runtimeA, runtimeB] })
-const layoutA = defineLayout({ key: 'manifestTestOnlyA', loader, uis: [runtimeA] })
+const layoutAB = defineLayout({ key: 'manifestTestAB', category: 'test', loader, uis: [runtimeA, runtimeB] })
+const layoutA = defineLayout({ key: 'manifestTestOnlyA', category: 'test', loader, uis: [runtimeA] })
 const manifest = defineManifest({ layouts: [layoutAB, layoutA], componentSets: {} })
 
 describe('マニフェストの登録', () => {
@@ -46,7 +46,7 @@ describe('マニフェストの登録', () => {
   it('同じ kind を別の定義オブジェクトで書くと例外になる', () => {
     const another = defineUiRuntime({ kind: 'manifestTestA', loader })
     const bad = defineManifest({
-      layouts: [layoutAB, defineLayout({ key: 'manifestTestBad', loader, uis: [another] })],
+      layouts: [layoutAB, defineLayout({ key: 'manifestTestBad', category: 'test', loader, uis: [another] })],
       componentSets: {},
     })
     expect(() => collectManifestUis(bad)).toThrow('manifestTestA')
@@ -102,7 +102,7 @@ describe('componentSets(UI 内コンポーネントのセット選択)', () => {
       registerUiComponents('manifestTestC', { bubble: { standard: componentDef('standard') } }, select)
     },
   })
-  const layoutC = defineLayout({ key: 'manifestTestC', loader, uis: [runtimeC] })
+  const layoutC = defineLayout({ key: 'manifestTestC', category: 'test', loader, uis: [runtimeC] })
 
   it('セットを持つ UI の選択を省略すると例外になる', () => {
     expect(() => registerForGenerator(defineManifest({ layouts: [layoutC], componentSets: {} }))).toThrow(
@@ -151,6 +151,7 @@ describe('componentSets(UI 内コンポーネントのセット選択)', () => {
   it('resolveManifestEditors は、manifest のレイアウトからエディターを導出する', () => {
     const editorLayout = defineLayout({
       key: 'manifestTestEditorLayout',
+      category: 'test',
       loader,
       uis: [commentBubbleRuntime, kujibikiPanelRuntime],
     })
