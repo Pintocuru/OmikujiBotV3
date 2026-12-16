@@ -4,6 +4,7 @@ export const shellMessages = {
     navigation: { label: 'Editor navigation', back: 'Back', forward: 'Forward', top: 'Go to top page' },
     contentTabs: { dev: 'Dev' },
     topBar: {
+      language: 'Language',
       sidebar: 'Toggle menu',
       themeLight: 'Switch to light mode',
       themeDark: 'Switch to dark mode',
