@@ -1,4 +1,4 @@
-// src/editor/content/composables/useTopItemActions.ts
+// src/editor/helpers/useItemActions.ts
 // アイテムの操作(移動・複製・削除)。TOPページと孤立アイテム一覧で共通。characters / events の重複処理をここにまとめる
 import { storeToRefs } from 'pinia'
 import { useI18n } from 'vue-i18n'

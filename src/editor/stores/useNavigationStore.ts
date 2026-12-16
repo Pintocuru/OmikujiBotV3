@@ -64,7 +64,9 @@ export const useNavigationStore = defineStore('navigation', () => {
   })
 
   const currentLocation = computed<NavigationLocation>(() =>
-    isTopPage.value ? { kind: 'top' } : { kind: 'category', category: selectedCategory.value, itemKey: selectedItemKey.value }
+    isTopPage.value
+      ? { kind: 'top' }
+      : { kind: 'category', category: selectedCategory.value, itemKey: selectedItemKey.value }
   )
   const history = ref(createNavigationHistory({ kind: 'top' }))
   let applyingHistory = false

@@ -54,5 +54,7 @@
   }>()
 
   // 画像(src)のある表情だけを選択肢にする
-  const choices = computed(() => getSelectableIconKeys(props.character).filter((choice) => choice.key !== props.currentKey))
+  const choices = computed(() =>
+    getSelectableIconKeys(props.character).filter((choice) => choice.key !== props.currentKey)
+  )
 </script>

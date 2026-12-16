@@ -69,12 +69,7 @@
 
       <!-- 言語切替(console と同じく、押すたびに切り替える) -->
       <div v-if="!showGenerator" class="tooltip tooltip-bottom" :data-tip="t('shell.topBar.language')">
-        <button
-          type="button"
-          class="btn btn-sm gap-1"
-          :aria-label="t('shell.topBar.language')"
-          @click="toggleLocale"
-        >
+        <button type="button" class="btn btn-sm gap-1" :aria-label="t('shell.topBar.language')" @click="toggleLocale">
           <Languages class="w-4 h-4" />
           {{ currentLocaleLabel }}
         </button>

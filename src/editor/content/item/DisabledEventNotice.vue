@@ -1,4 +1,4 @@
-<!-- src/editor/content/DisabledEventNotice.vue -->
+<!-- src/editor/content/item/DisabledEventNotice.vue -->
 <template>
   <InformationCard variant="error" class="mt-4 p-4">
     {{ t('itemEditor.disabledNotice.title') }}<br />

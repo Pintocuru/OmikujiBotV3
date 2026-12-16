@@ -1,4 +1,4 @@
-<!-- src/editor/content/ItemEditor.vue -->
+<!-- src/editor/content/item/ItemEditor.vue -->
 <!-- Events / Assets の 1 セクションのカテゴリ共通のエディター。中身は categoryContentMap の item で決まる -->
 <template>
   <template v-if="selectedRecord">

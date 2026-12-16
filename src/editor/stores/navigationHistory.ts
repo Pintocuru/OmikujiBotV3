@@ -1,9 +1,7 @@
 // src/editor/stores/navigationHistory.ts
 import type { CategoryType } from '@/types/OmikujiData'
 
-export type NavigationLocation =
-  | { kind: 'top' }
-  | { kind: 'category'; category: CategoryType; itemKey: string | null }
+export type NavigationLocation = { kind: 'top' } | { kind: 'category'; category: CategoryType; itemKey: string | null }
 
 export const sameNavigationLocation = (a: NavigationLocation, b: NavigationLocation): boolean =>
   a.kind === b.kind &&
@@ -42,10 +40,8 @@ const moveNavigationHistory = (
   return { history: { entries, index: Math.min(history.index, entries.length - 1) }, location: null }
 }
 
-export const backNavigationHistory = (
-  history: NavigationHistory,
-  isValid: (location: NavigationLocation) => boolean
-) => moveNavigationHistory(history, -1, isValid)
+export const backNavigationHistory = (history: NavigationHistory, isValid: (location: NavigationLocation) => boolean) =>
+  moveNavigationHistory(history, -1, isValid)
 
 export const forwardNavigationHistory = (
   history: NavigationHistory,

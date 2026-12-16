@@ -1,4 +1,4 @@
-<!-- src/editor/content/top/TopCategoryHeader.vue -->
+<!-- src/editor/parts/TopCategoryHeader.vue -->
 <!-- TOPページ各セクションの見出し(アイコン + タイトル + [はてな] + 説明 + 件数) -->
 <template>
   <div class="rounded-lg -mx-1 px-1">

@@ -25,7 +25,10 @@ export const navigationSidebarPresetsMessages = {
       followerUp: { label: 'フォロー感謝', description: 'フォロワーが増えたらお礼を伝える' },
     },
     reactions: {
-      reactionSurge: { label: 'リアクション盛り上がり', description: '直近10秒で50回押されたら「盛り上がってる～」と表示' },
+      reactionSurge: {
+        label: 'リアクション盛り上がり',
+        description: '直近10秒で50回押されたら「盛り上がってる～」と表示',
+      },
       heartSurge: { label: 'ハート盛り上がり', description: 'ハートが盛り上がったらお礼を伝える' },
     },
     mikuji: {

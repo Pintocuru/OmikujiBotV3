@@ -1,19 +1,19 @@
 # Editor i18n 使用状況レポート
 
-## 検証強化レポート: 2026-12-15T21:44:58.815Z
+## 検証強化レポート: 2026-12-16T05:49:35.576Z
 
 - Product サブモジュール: 取得済み
-- 本体辞書の葉キー数: 1355
+- 本体辞書の葉キー数: 1360
 - Product 辞書の葉キー数: 375
-- 合成後のユニーク葉キー数: 1730
-- main 葉キー数(比較元): 1355
+- 合成後のユニーク葉キー数: 1735
+- main 葉キー数(比較元): 1360
 - main → 現ブランチ差: +0
-- 参照あり(静的・動的): 1725
-- 参照ゼロ候補: 5
+- 参照あり(静的・動的): 1734
+- 参照ゼロ候補: 1
 - Product コードから直接参照されないキー(本体コード経由の参照を含む): 111
-- 参照状況: 本体コードのみ 1441 / Product コードのみ 264 / 両方 20 / どこからも参照されない 5
+- 参照状況: 本体コードのみ 1450 / Product コードのみ 264 / 両方 20 / どこからも参照されない 1
 - 本体/Product キー衝突: 0（同値 0 / 値違い 0 / 型違い 0）
-- 動的参照でのみ到達: 523
+- 動的参照でのみ到達: 522
 - 解決できない動的参照: 0
 - 参照先なし: 0
 - 要手動確認(t(variable)): 0
@@ -46,11 +46,7 @@
 - src/editor/parts/IconButton.vue
 
 ### 参照ゼロ候補
-- triggerUserId.label [本体]
-- triggerUserId.description [本体]
-- triggerUserId.placeholder [本体]
-- triggerUserId.normalHint [本体]
-- triggerUserId.negativeHint [本体]
+- manager.files.devOpen [本体]
 
 ### Product コードから直接参照されないキー(本体コード経由の参照を含む)
 - mapText.gameMeta.BomberSpin.label [Product]
@@ -188,8 +184,8 @@
 - presets.services.upVotePeak.label [本体]
 - presets.services.viewerEvery10.label [本体]
 - presets.services.followerUp.label [本体]
-- presets.reactions.maxLevel.label [本体]
-- presets.reactions.heartBurst.label [本体]
+- presets.reactions.reactionSurge.label [本体]
+- presets.reactions.heartSurge.label [本体]
 - presets.mikuji.omikuji5.label [本体]
 - presets.mikuji.fortune.label [本体]
 - presets.mikuji.coinToss.label [本体]
@@ -212,8 +208,8 @@
 - presets.services.upVotePeak.description [本体]
 - presets.services.viewerEvery10.description [本体]
 - presets.services.followerUp.description [本体]
-- presets.reactions.maxLevel.description [本体]
-- presets.reactions.heartBurst.description [本体]
+- presets.reactions.reactionSurge.description [本体]
+- presets.reactions.heartSurge.description [本体]
 - presets.mikuji.omikuji5.description [本体]
 - presets.mikuji.fortune.description [本体]
 - presets.mikuji.coinToss.description [本体]
@@ -390,6 +386,9 @@
 - keyEditor.warning.notes.scenarios [本体]
 - keyEditor.warning.notes.placeholders [本体]
 - keyEditor.warning.notes.characters [本体]
+- characterChanger.tooltip.invalid [本体]
+- characterChanger.tooltip.unset [本体]
+- characterChanger.tooltip.normal [本体]
 - triggerAccess.conditions.basic.label [本体]
 - triggerAccess.conditions.member.label [本体]
 - triggerAccess.conditions.moderator.label [本体]
@@ -429,15 +428,11 @@
 - mapText.serviceCondition.equal.description [本体]
 - mapText.serviceCondition.loop.description [本体]
 - mapText.reactionCondition.milestone.label [本体]
-- mapText.reactionCondition.burstSustain.label [本体]
 - mapText.reactionCondition.equal.label [本体]
-- mapText.reactionCondition.burstReach.label [本体]
-- mapText.reactionCondition.burstDrop.label [本体]
+- mapText.reactionCondition.windowReach.label [本体]
 - mapText.reactionCondition.milestone.description [本体]
-- mapText.reactionCondition.burstSustain.description [本体]
 - mapText.reactionCondition.equal.description [本体]
-- mapText.reactionCondition.burstReach.description [本体]
-- mapText.reactionCondition.burstDrop.description [本体]
+- mapText.reactionCondition.windowReach.description [本体]
 - scenarioStep.wordParty.none [本体]
 - scenarioStep.wordParty.fixed [本体]
 - scenarioStep.wordParty.viewer [本体]

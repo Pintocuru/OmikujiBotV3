@@ -26,7 +26,6 @@ describe('formatBuildMismatchMessage', () => {
   })
 })
 
-
 describe('repairUnsupportedLayout', () => {
   it('未登録レイアウトを既定レイアウトへ寄せる', () => {
     registerLayout({
