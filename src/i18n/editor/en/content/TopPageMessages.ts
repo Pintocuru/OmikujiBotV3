@@ -3,6 +3,10 @@ export const topPageMessages = {
   topPage: {
     label: 'Top page',
     count: '{count} items',
+    itemMenu: {
+      open: 'Open item menu',
+      edit: 'Edit basic settings',
+    },
     orderHelp: {
       title: 'Trigger (evaluation) order',
       summary: 'Trigger conditions are evaluated in number order. Drag to reorder.',

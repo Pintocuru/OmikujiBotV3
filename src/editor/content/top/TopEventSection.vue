@@ -63,9 +63,9 @@
   import { categoryContentMap } from '@/editor/maps/category/CategoryContentMap'
   import { useGetEventData } from '@/editor/stores/useGetEventData'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
-  import { useTopItemActions } from '../composables/useTopItemActions'
+  import { useItemActions } from '@/editor/helpers/useItemActions'
   import ItemMenu from './ItemMenu.vue'
-  import TopCategoryHeader from './TopCategoryHeader.vue'
+  import TopCategoryHeader from '@/editor/parts/TopCategoryHeader.vue'
   import TopEventOrderHelp from './TopEventOrderHelp.vue'
 
   const props = defineProps<{
@@ -79,7 +79,7 @@
   const { t } = useI18n()
   const omikujiStore = useOmikujiStore()
   const { getEvents } = useGetEventData()
-  const { goToItem, duplicateEventItem, removeEventItem } = useTopItemActions()
+  const { goToItem, duplicateEventItem, removeEventItem } = useItemActions()
 
   // events は「配列の並び」が正(サイドバーと同じ)。order プロパティでは並び替えない
   // (order で並べ直すと、reorderEvents の結果が打ち消されてドラッグが元に戻る)

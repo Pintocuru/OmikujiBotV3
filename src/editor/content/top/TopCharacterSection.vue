@@ -47,9 +47,9 @@
   import LayerImage from '@/common/LayerImage/LayerImage.vue'
   import { sortByOrder } from '@/editor/helpers/sortByOrder'
   import { useGetAssetData } from '@/editor/stores/useGetAssetData'
-  import { useTopItemActions } from '../composables/useTopItemActions'
+  import { useItemActions } from '@/editor/helpers/useItemActions'
   import ItemMenu from './ItemMenu.vue'
-  import TopCategoryHeader from './TopCategoryHeader.vue'
+  import TopCategoryHeader from '@/editor/parts/TopCategoryHeader.vue'
 
   const emit = defineEmits<{
     edit: [category: CategoryType, key: string]
@@ -57,7 +57,7 @@
 
   const { t } = useI18n()
   const { getAssets } = useGetAssetData()
-  const { goToItem, duplicateCharacter, removeCharacter } = useTopItemActions()
+  const { goToItem, duplicateCharacter, removeCharacter } = useItemActions()
 
   // キャラクター画像: image の先頭エントリのレイヤーを使う
   const characterImage = (character: CharacterType): string[] => {

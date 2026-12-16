@@ -1,5 +1,5 @@
 <!-- src/editor/content/TopPage.vue -->
-<!-- TOPページの殻。各セクションは top/ 配下、共通の操作は composables/useTopItemActions に分けている -->
+<!-- TOPページの殻。各セクションは top/ 配下、共通の操作は helpers/useItemActions に分けている -->
 <template>
   <div class="card bg-base-200 p-4">
     <div class="space-y-4">

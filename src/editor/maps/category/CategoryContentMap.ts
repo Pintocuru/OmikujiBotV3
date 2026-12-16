@@ -11,7 +11,7 @@ import OrphanItemsEditor from '@/editor/apps/orphans/OrphanItemsEditor.vue'
 import CooldownOverviewEditor from '@/editor/apps/cooldown/CooldownOverviewEditor.vue'
 import UiEditor from '@/editor/ui/UiEditor.vue'
 
-import ItemEditor from '@/editor/content/ItemEditor.vue'
+import ItemEditor from '@/editor/content/item/ItemEditor.vue'
 
 import CommentTriggerEditor from '@/editor/events/comment/CommentTriggerEditor.vue'
 import TimerIntervalEditor from '@/editor/events/timer/TimerIntervalEditor.vue'

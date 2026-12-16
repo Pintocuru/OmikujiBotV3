@@ -36,6 +36,7 @@
   import { OmikujiItemSchema, type MikujiBoxType } from '@/types/OmikujiData/'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
   import { useGetAssetData } from '@/editor/stores/useGetAssetData'
+  import { sortByOrder } from '@/editor/helpers/sortByOrder'
 
   const { t } = useI18n()
 
@@ -46,13 +47,12 @@
 
   const emit = defineEmits<{
     'update:open': [open: boolean]
-    connected: [mikujiKey: string]
   }>()
 
   const { updateAsset } = useOmikujiStore()
   const { getAssets } = useGetAssetData()
 
-  const boxList = computed(() => Object.values(getAssets('mikuji')).sort((a, b) => (a.order ?? 0) - (b.order ?? 0)))
+  const boxList = computed(() => sortByOrder(Object.values(getAssets('mikuji'))))
 
   const close = () => emit('update:open', false)
 
@@ -61,7 +61,6 @@
     if (!props.scenarioKey) return
     const item = OmikujiItemSchema.parse({ kind: 'scenario', scenarioKey: props.scenarioKey })
     updateAsset('mikuji', box.key, { ...box, omikuji: [...(box.omikuji ?? []), item] })
-    emit('connected', box.key)
     close()
   }
 </script>

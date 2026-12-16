@@ -22,11 +22,11 @@
   import { storeToRefs } from 'pinia'
   import { useNavigationStore } from '@/editor/stores/useNavigationStore'
   import { useGetEventData } from '@/editor/stores/useGetEventData'
-  import EventLane from './connections/EventLane.vue'
-  import MikujiLane from './connections/MikujiLane.vue'
-  import ScenarioLane from './connections/ScenarioLane.vue'
-  import PlaceholderLane from './connections/PlaceholderLane.vue'
-  import CharacterLane from './connections/CharacterLane.vue'
+  import EventLane from './EventLane.vue'
+  import MikujiLane from './MikujiLane.vue'
+  import ScenarioLane from './ScenarioLane.vue'
+  import PlaceholderLane from './PlaceholderLane.vue'
+  import CharacterLane from './CharacterLane.vue'
   import { useReferenceGraph } from '@/editor/helpers/referenceGraph/useReferenceGraph'
 
   const { t } = useI18n()

@@ -49,14 +49,14 @@
   import { useGetEventData } from '@/editor/stores/useGetEventData'
   import NoParamsCard from '@/editor/parts/NoParamsCard.vue'
   import InformationCard from '@/editor/parts/InformationCard.vue'
-  import TopCategoryHeader from '@/editor/content/top/TopCategoryHeader.vue'
+  import TopCategoryHeader from '@/editor/parts/TopCategoryHeader.vue'
   import { useOrphanItems, type OrphanItem } from './useOrphanItems'
-  import { useTopItemActions } from '@/editor/content/composables/useTopItemActions'
+  import { useItemActions } from '@/editor/helpers/useItemActions'
 
   const { t } = useI18n()
   const { isEventCategory } = useGetEventData()
   const { orphanGroups, isSearching } = useOrphanItems()
-  const { goToItem, removeEventItem, removeAssetItem } = useTopItemActions()
+  const { goToItem, removeEventItem, removeAssetItem } = useItemActions()
 
   // 削除は 1 件ずつ(確認ダイアログは removeWith 側)
   const removeOrphan = (orphan: OrphanItem) => {

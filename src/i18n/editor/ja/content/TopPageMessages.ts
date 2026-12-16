@@ -3,6 +3,10 @@ export const topPageMessages = {
   topPage: {
     label: 'TOPページ',
     count: '{count}件',
+    itemMenu: {
+      open: 'アイテムメニューを開く',
+      edit: '基本設定を編集',
+    },
     orderHelp: {
       title: 'トリガー（判定）の順番',
       summary: '番号順にトリガーの条件を判定します。ドラッグで並び替え可能',
