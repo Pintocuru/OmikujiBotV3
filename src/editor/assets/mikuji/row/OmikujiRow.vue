@@ -1,10 +1,8 @@
 <!-- src/editor/assets/mikuji/row/OmikujiRow.vue -->
 <!-- おみくじ 1 行分(おみくじ本体 → 実行内容 → クールダウン)と、そこから開く 3 つのダイアログ -->
 <template>
-  <!-- VueDraggable の要素は単一ルートである必要があるため、ダイアログも同じ div の中に置く -->
-  <div>
-    <!-- 列幅は MikujiBoxEditor のヘッダーと同じ(変更時は両方を揃えること) -->
-    <div class="grid grid-cols-[minmax(18rem,1fr)_16rem_8rem] items-center gap-2">
+  <tr>
+    <td class="p-1">
       <OmikujiRowSummary
         :item="item"
         :percentage="percentage"
@@ -15,51 +13,55 @@
         @delete="emit('delete')"
       />
 
+      <!-- ダイアログは table のセル内に置く。BaseDialog 自体は dialog 要素として top layer に表示される -->
+      <BaseDialog
+        v-if="opened === 'base'"
+        open
+        icon="Pencil"
+        :title="t('omikujiItem.dialogs.baseTitle')"
+        size="xl"
+        @update:open="close"
+      >
+        <BaseEditor
+          :modelValue="baseModel"
+          :category="null"
+          :showEnabledToggle="false"
+          :showTags="false"
+          @update:modelValue="updateBase"
+        />
+      </BaseDialog>
+
+      <BaseDialog
+        v-if="opened === 'condition'"
+        open
+        icon="Filter"
+        :title="t('omikujiItem.priority.sectionTitle')"
+        size="3xl"
+        @update:open="close"
+      >
+        <OmikujiConditionEditor :omikujiItem="item" @update="emit('update:item', $event)" />
+      </BaseDialog>
+
+      <BaseDialog
+        v-if="opened === 'run'"
+        open
+        icon="Zap"
+        :title="t('omikujiItem.editor.kind.label')"
+        size="3xl"
+        @update:open="close"
+      >
+        <OmikujiRunEditor :omikujiItem="item" @update="emit('update:item', $event)" />
+      </BaseDialog>
+    </td>
+
+    <td class="p-1">
       <OmikujiRowRun :item="item" @open="open('run')" />
+    </td>
 
+    <td class="p-1">
       <OmikujiRowCooldown :item="item" @update:item="emit('update:item', $event)" />
-    </div>
-
-    <!-- ダイアログ(開いているものだけ作る) -->
-    <BaseDialog
-      v-if="opened === 'base'"
-      open
-      icon="Pencil"
-      :title="t('omikujiItem.dialogs.baseTitle')"
-      size="xl"
-      @update:open="close"
-    >
-      <BaseEditor
-        :modelValue="baseModel"
-        :category="null"
-        :showEnabledToggle="false"
-        :showTags="false"
-        @update:modelValue="updateBase"
-      />
-    </BaseDialog>
-
-    <BaseDialog
-      v-if="opened === 'condition'"
-      open
-      icon="Filter"
-      :title="t('omikujiItem.priority.sectionTitle')"
-      size="3xl"
-      @update:open="close"
-    >
-      <OmikujiConditionEditor :omikujiItem="item" @update="emit('update:item', $event)" />
-    </BaseDialog>
-
-    <BaseDialog
-      v-if="opened === 'run'"
-      open
-      icon="Zap"
-      :title="t('omikujiItem.editor.kind.label')"
-      size="3xl"
-      @update:open="close"
-    >
-      <OmikujiRunEditor :omikujiItem="item" @update="emit('update:item', $event)" />
-    </BaseDialog>
-  </div>
+    </td>
+  </tr>
 </template>
 
 <script setup lang="ts">
