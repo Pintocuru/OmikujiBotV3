@@ -1,43 +1,42 @@
 <!-- src/editor/content/connections/LaneLayout.vue -->
-<!-- 親(参照元) → 自分(現在のアイテム) → 子(参照先)。片側が空でも現在のアイテムは中央に固定される。
-     親・子のラベルは各 Lane から受け取り、自分のラベルは現在のカテゴリ名を出す。狭い幅では縦に並び、矢印は ↓ になる -->
+<!-- 親(参照元) → 自分(現在のアイテム) → 子(参照先)。左右の列は上揃えにし、ラベルの位置を統一する。 -->
 <template>
-  <div class="grid items-end gap-x-3 gap-y-1 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+  <div class="grid grid-cols-1 gap-y-2 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:items-start md:gap-x-3 md:gap-y-0">
     <!-- 親 -->
-    <div class="flex min-w-0 flex-col gap-1 md:items-end">
-      <template v-if="$slots.upstream">
-        <span class="text-xs font-bold opacity-70 md:text-right">{{ upstreamLabel }}</span>
-        <div class="flex flex-wrap items-end gap-x-2 gap-y-3 md:justify-end">
-          <slot name="upstream" />
-        </div>
-      </template>
-    </div>
-    <span v-if="$slots.upstream" class="text-center text-xl md:hidden">↓</span>
-
-    <!-- 自分 -->
-    <div class="flex flex-col items-start gap-1 md:items-center">
-      <span class="text-xs font-bold opacity-70">{{ selfLabel }}</span>
-      <div class="flex items-center gap-2 text-xl">
-        <span v-if="$slots.upstream" class="hidden md:inline">→</span>
-        <ItemSwitcher />
-        <span v-if="$slots.downstream" class="hidden md:inline">→</span>
+    <div v-if="$slots.upstream" class="order-1 flex min-w-0 flex-col gap-1 md:col-start-1 md:items-end">
+      <span class="min-h-5 text-xs font-bold opacity-70 md:text-right">{{ upstreamLabel }}</span>
+      <div class="flex min-w-0 flex-wrap items-start gap-x-2 gap-y-2 md:justify-end">
+        <slot name="upstream" />
       </div>
     </div>
-    <span v-if="$slots.downstream" class="text-center text-xl md:hidden">↓</span>
 
-    <!-- 子 -->
-    <div class="flex min-w-0 flex-col gap-1">
-      <template v-if="$slots.downstream">
-        <span class="text-xs font-bold opacity-70">{{ downstreamLabel }}</span>
-        <div class="flex flex-wrap items-end gap-x-2 gap-y-3">
-          <slot name="downstream" />
-        </div>
-      </template>
+    <!-- モバイル用: 親から自分への流れ -->
+    <div v-if="$slots.upstream" class="order-2 text-center text-xl leading-none md:hidden" aria-hidden="true">↓</div>
+
+    <!-- 自分 -->
+    <div class="order-3 flex min-w-0 flex-col items-center gap-1 md:col-start-2 md:row-start-1">
+      <span class="min-h-5 text-xs font-bold opacity-70">{{ selfLabel }}</span>
+      <div class="flex min-w-0 items-center gap-2 text-xl">
+        <span v-if="$slots.upstream" class="hidden md:inline" aria-hidden="true">→</span>
+        <ItemSwitcher />
+        <span v-if="$slots.downstream" class="hidden md:inline" aria-hidden="true">→</span>
+      </div>
     </div>
 
-    <!-- ダイアログなど、レイアウトに載らないもの -->
-    <slot />
+    <!-- モバイル用: 自分から子への流れ -->
+    <div v-if="$slots.downstream" class="order-4 text-center text-xl leading-none md:hidden" aria-hidden="true">↓</div>
+
+    <!-- 子 -->
+    <div v-if="$slots.downstream" class="order-5 flex min-w-0 flex-col gap-1 md:col-start-3 md:row-start-1">
+      <span class="min-h-5 text-xs font-bold opacity-70">{{ downstreamLabel }}</span>
+      <div class="flex min-w-0 flex-wrap items-start gap-x-2 gap-y-2">
+        <slot name="downstream" />
+      </div>
+    </div>
   </div>
+
+  <!-- ダイアログなど、レイアウトに載らないもの -->
+  <slot />
 </template>
 
 <script setup lang="ts">
