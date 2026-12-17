@@ -1,13 +1,8 @@
 <!-- src/ui/counter/CookieCounter/components/standard/PuniBadge.vue -->
 <template>
   <!-- 並べ方: 横並び(折り返しあり) -->
-  <div class="flex flex-wrap justify-center gap-3 py-2">
-    <div
-      v-for="(key, index) in keys"
-      :key="key"
-      class="puni-badge"
-      :style="{ animationDelay: `${index * 0.08}s` }"
-    >
+  <div class="flex flex-wrap gap-3">
+    <div v-for="(key, index) in keys" :key="key" class="puni-badge" :style="{ animationDelay: `${index * 0.08}s` }">
       <!-- 増加時に key を変えてバウンスを再生し直す -->
       <div
         :key="`${key}-${bounceTicks[key] ?? 0}`"
@@ -59,9 +54,9 @@
   // 桁数に応じて数値サイズを下げ、円からはみ出さないようにする
   const valueSizeClass = (v: number) => {
     const len = formatCounterValue(v).length
-    if (len <= 3) return 'text-2xl'
-    if (len <= 5) return 'text-xl'
-    return 'text-base'
+    if (len <= 3) return 'text-3xl'
+    if (len <= 5) return 'text-2xl'
+    return 'text-lg'
   }
 
   // 増加したカウンターだけバウンス(初回表示・減少では動かさない)

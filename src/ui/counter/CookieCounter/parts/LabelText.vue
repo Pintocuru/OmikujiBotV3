@@ -1,10 +1,10 @@
 <!-- src/ui/counter/CookieCounter/parts/LabelText.vue -->
 <template>
   <!-- アイコン -->
-  <component :is="label" v-if="isComponent" class="w-8 h-8" />
+  <component :is="label" v-if="isComponent" class="w-6 h-6" />
 
   <!-- ラベル（string のとき） -->
-  <div v-else :class="[isEmoji ? 'text-3xl emoji-wiggle' : 'text-xl font-bold truncate']">
+  <div v-else :class="[isEmoji ? 'text-2xl emoji-wiggle' : 'text-lg font-bold truncate']">
     {{ label }}
   </div>
 </template>
