@@ -2,10 +2,7 @@
 <template>
   <div class="flex items-center justify-between bg-base-300 rounded p-2 text-sm">
     <div class="flex-1 min-w-0">
-      <div
-        class="flex items-center"
-        :title="metaTip"
-      >
+      <div class="flex items-center" :title="metaTip">
         <!-- ファイル名 -->
         <span class="font-medium">{{ file.displayName }}</span>
         <span v-if="file.meta" class="ml-2 text-xs opacity-60 truncate">{{ file.meta.version }}</span>

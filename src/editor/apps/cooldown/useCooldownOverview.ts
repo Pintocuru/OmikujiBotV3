@@ -81,14 +81,10 @@ export function useCooldownOverview() {
       .map((x) => ({
         ...x,
         blockedBy: x.isActive
-          ? active
-              .filter((y) => !isSame(y, x) && canCooldownBlock(y.cooldownSeconds, x.cooldownSeconds))
-              .map(toPeer)
+          ? active.filter((y) => !isSame(y, x) && canCooldownBlock(y.cooldownSeconds, x.cooldownSeconds)).map(toPeer)
           : [],
         blocks: x.isActive
-          ? active
-              .filter((y) => !isSame(y, x) && canCooldownBlock(x.cooldownSeconds, y.cooldownSeconds))
-              .map(toPeer)
+          ? active.filter((y) => !isSame(y, x) && canCooldownBlock(x.cooldownSeconds, y.cooldownSeconds)).map(toPeer)
           : [],
       }))
       .sort((a, b) => b.cooldownSeconds - a.cooldownSeconds || a.boxName.localeCompare(b.boxName))

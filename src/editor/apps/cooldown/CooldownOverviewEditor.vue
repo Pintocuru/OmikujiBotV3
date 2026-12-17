@@ -29,7 +29,12 @@
           </tr>
         </thead>
         <tbody>
-          <tr v-for="row in rows" :key="`${row.boxKey}:${row.itemId}`" class="hover:bg-base-200" :class="{ 'opacity-50': !row.isActive }">
+          <tr
+            v-for="row in rows"
+            :key="`${row.boxKey}:${row.itemId}`"
+            class="hover:bg-base-200"
+            :class="{ 'opacity-50': !row.isActive }"
+          >
             <td class="align-top">
               <button type="button" class="link link-hover text-left" @click="goTo(row)">
                 {{ row.itemName || t('omikujiItem.summary.unnamed') }}
