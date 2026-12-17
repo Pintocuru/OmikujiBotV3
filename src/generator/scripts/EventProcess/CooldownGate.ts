@@ -28,7 +28,7 @@ export type CooldownResult = { allowed: true } | ({ allowed: false } & CooldownB
  * 実行可否を判定し、通過なら今回の cooldownSeconds・名前・時刻を記録する。
  * ブロックされた場合は記録を更新しない。
  * ブロック条件: 経過秒 < 期間 かつ N < S (S: 直前の値 / N: 今回の値。undefined は 0 扱い)。
- * 期間は |S|。ただし S が 0 のときは |N| (0 は負数より優先されるが、自身の期間を持たないため)
+ * 期間は |S| と |N| の大きいほう (直前1・今回-8なら、-8は8秒経つまで出てこない)
  * 戻り値が boolean でないのは、呼び出し側が「なぜ止まったか」を通知・ログに使うため。
  */
 export function acquireCooldown(
@@ -39,7 +39,7 @@ export function acquireCooldown(
   const n = cooldownSeconds ?? 0
   if (last) {
     const elapsed = (now - last.at) / 1000
-    const duration = last.seconds !== 0 ? Math.abs(last.seconds) : Math.abs(n)
+    const duration = Math.max(Math.abs(last.seconds), Math.abs(n))
     if (elapsed < duration && canCooldownBlock(last.seconds, n)) {
       return {
         allowed: false,
