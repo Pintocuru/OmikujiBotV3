@@ -1,18 +1,16 @@
 <!-- src/ui/bot/CommentBubble/components/mini/MiniRight.vue -->
-<!-- ミニ・ライト: キャラを右、小さなフキダシを左に並べる(画面右下) -->
+<!-- ミニ・ライト: キャラの上に吹き出しを表示する(画面右下) -->
 <template>
-  <div class="absolute bottom-0 right-0 flex flex-row-reverse items-end gap-4 p-6">
+  <div class="absolute bottom-0 right-0 flex flex-col items-end p-6">
+    <MiniDisplay
+      :displayed-comments="displayedComments"
+      :remove-comment="removeComment"
+      :motion="settings.bubbleMotion"
+      :arrow-offset="settings.characterSize / 2"
+      align="end"
+      arrow="right"
+    />
     <ShownImage :shown="shown" :size="settings.characterSize" />
-
-    <div class="mb-2">
-      <MiniDisplay
-        :displayed-comments="displayedComments"
-        :remove-comment="removeComment"
-        :motion="settings.bubbleMotion"
-        align="end"
-        arrow="right"
-      />
-    </div>
   </div>
 </template>
 
