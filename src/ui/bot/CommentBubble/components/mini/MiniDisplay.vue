@@ -10,10 +10,10 @@
       @after-leave="() => removeComment(item.id)"
     >
       <MiniBubbleItem
-        :botName="item.bubble.name ?? ''"
         :message="item.bubble.message"
         :color="previewColor ?? getCharacterColor(item.bubble.characterKey) ?? undefined"
         :arrow-direction="arrow"
+        :arrow-offset="arrowOffset"
       />
     </MotionWrapper>
   </div>
@@ -32,21 +32,21 @@
     defineProps<{
       displayedComments: DisplayedBotMessage[]
       removeComment: (id: string) => void
-      motion?: EnterMotionType // 登場・退場のアニメーション
-      align?: 'start' | 'end' // フキダシの横位置
-      arrow?: 'left' | 'right' // 矢印の向き
+      motion?: EnterMotionType
+      align?: 'start' | 'end'
+      arrow?: 'left' | 'right'
+      arrowOffset?: number
     }>(),
     {
       removeComment: () => undefined,
       motion: 'slideUp',
       align: 'start',
       arrow: 'left',
+      arrowOffset: 64,
     }
   )
 
   const ALIGN_CLASS = { start: 'justify-start', end: 'justify-end' } as const
-
-  // displayedComments は新しい順
   const latest = computed(() => props.displayedComments.slice(0, 1))
 
   const { getCharacterColor } = useAppCharacters()

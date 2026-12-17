@@ -1,18 +1,17 @@
 <!-- src/ui/bot/CommentBubble/components/mini/MiniBubbleItem.vue -->
-<!-- ミニ用の小さなフキダシ。名前とメッセージ、矢印(キャラの側を指す)だけを持つ -->
+<!-- ミニ用の吹き出し。本文のみを表示し、下向きの三角でキャラを指す -->
 <template>
-  <div class="relative transparent-bg inline-block max-w-72 min-w-24 rounded-lg px-3 pt-4 pb-2" :style="bubbleStyle">
-    <!-- 名前表示(アクセント色のドットを添える) -->
-    <div v-if="botName" class="mb-0.5 flex items-center gap-1.5 text-xs font-bold" :style="{ color: color.name }">
-      <span class="size-2 shrink-0 rounded-full" :style="{ backgroundColor: color.accent }" />
-      {{ botName }}
-    </div>
-
+  <div class="relative inline-block min-w-24 max-w-xs rounded-xl border border-base-content/30 px-3 py-2 shadow-md"
+    :style="bubbleStyle"
+  >
     <!-- コメント内容（HTML を描画） -->
-    <div class="wrap-break-word text-base leading-snug" :style="{ color: color.text }" v-html="message" />
+    <div class="line-clamp-2 wrap-break-word text-xl font-bold leading-snug" :style="{ color: color.text }" v-html="message" />
 
-    <!-- 吹き出しの矢印 -->
-    <div :class="arrow.class" :style="arrow.style" />
+    <!-- キャラクターの中央を指す矢印 -->
+    <div class="absolute bottom-[-12px] h-0 w-0 border-x-[10px] border-t-[12px] border-x-transparent"
+      :class="arrow.class"
+      :style="arrow.style"
+    />
   </div>
 </template>
 
@@ -22,38 +21,28 @@
 
   const props = withDefaults(
     defineProps<{
-      botName: string | null
       message: string
       color?: CharacterColorType
-      arrowDirection?: 'left' | 'right' // 矢印の向き(left=フキダシの左側に出て左を指す)
+      arrowDirection?: 'left' | 'right'
+      arrowOffset?: number
     }>(),
     {
       color: () => CharacterColorSchema.parse({}),
       arrowDirection: 'left',
+      arrowOffset: 64,
     }
   )
 
-  // 背景色と、上辺のアクセント帯(矢印は左右にしか出ないので、上辺なら干渉しない)
   const bubbleStyle = computed(() => ({
     backgroundColor: props.color.background,
-    '--bubble-bg': props.color.background,
-    boxShadow: `inset 0 4px 0 0 ${props.color.accent}`,
   }))
 
-  // 矢印(向きごとのクラスと、フキダシの色を付ける border の辺(矢印の向きと逆側))
-  const ARROWS = {
-    left: {
-      class: '-left-3 top-1/2 -translate-y-1/2 border-y-[10px] border-r-[12px] border-y-transparent',
-      colorProp: 'borderRightColor',
+  const arrow = computed(() => ({
+    class: props.arrowDirection === 'left' ? 'left-0' : 'right-0',
+    style: {
+      [props.arrowDirection]: `${props.arrowOffset}px`,
+      borderTopColor: props.color.background,
+      transform: props.arrowDirection === 'left' ? 'translateX(-50%)' : 'translateX(50%)',
     },
-    right: {
-      class: '-right-3 top-1/2 -translate-y-1/2 border-y-[10px] border-l-[12px] border-y-transparent',
-      colorProp: 'borderLeftColor',
-    },
-  } as const
-
-  const arrow = computed(() => {
-    const { class: classes, colorProp } = ARROWS[props.arrowDirection]
-    return { class: `absolute w-0 h-0 ${classes}`, style: { [colorProp]: 'var(--bubble-bg)' } }
-  })
+  }))
 </script>
