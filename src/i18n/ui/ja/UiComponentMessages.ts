@@ -14,6 +14,7 @@ export const uiComponentMessages = {
     },
     cookieCounter: {
       pixelBadge: { label: 'ピクセルバッジ' },
+      puniBadge: { label: 'ぷにバッジ' },
       sakura: { label: 'さくらツイン🌸' },
     },
     kujibikiPanel: {
