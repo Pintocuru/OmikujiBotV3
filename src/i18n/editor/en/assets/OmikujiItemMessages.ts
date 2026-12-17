@@ -20,7 +20,7 @@ export const omikujiItemMessages = {
       summary:
         'After running, blocks fortunes with a lower value for the specified seconds. Same or higher values are not blocked.',
       basis: 'Only the most recently run item is used for the check.',
-      zero: '0 / unset does not block others, but can itself be blocked.',
+      zero: '0 / unset blocks negative values, and is blocked by positive values.',
       negative: 'Negative values allowed. -3 blocks fortunes <= -4 for 3 seconds.',
       blocked: 'Blocked runs do not post and are not retried.',
       examplesTitle: 'Examples',
