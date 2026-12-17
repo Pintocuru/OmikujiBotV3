@@ -24,8 +24,15 @@
     />
   </div>
 
+  <!-- おみくじが1つもないとき -->
+  <NoParamsCard v-if="omikujiItem.length === 0" :message="t('omikujiItem.list.empty')">
+    <button type="button" class="btn btn-secondary btn-sm" @click="add">
+      {{ t('omikujiItem.list.add') }}
+    </button>
+  </NoParamsCard>
+
   <!-- おみくじ一覧 -->
-  <div v-if="omikujiItem.length > 0" class="overflow-x-hidden">
+  <div v-else class="overflow-x-hidden">
     <table class="table table-sm w-full min-w-xl table-fixed">
       <colgroup>
         <col />
@@ -78,6 +85,7 @@
   import { useI18n } from 'vue-i18n'
   import { VueDraggable } from 'vue-draggable-plus'
   import IconButton from '@/editor/parts/IconButton.vue'
+  import NoParamsCard from '@/editor/parts/NoParamsCard.vue'
   import CooldownHelpButton from '@/editor/parts/CooldownHelpButton.vue'
   import OmikujiLotteryHelpButton from '@/editor/parts/OmikujiLotteryHelpButton.vue'
   import type { OmikujiItemType } from '@/types/OmikujiData/'

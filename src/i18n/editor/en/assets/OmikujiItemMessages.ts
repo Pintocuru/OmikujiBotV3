@@ -27,7 +27,7 @@ export const omikujiItemMessages = {
       example1: 'Set first-timer greeting to 5 → not overwritten by 0 periodic notices for 5s',
       example2: 'Set rare fortune to 10 → normal fortunes cannot interrupt for 10s (protect effect time)',
     },
-    list: { testTooltip: 'Check posts while OneComme is running', add: 'Add fortune', headerOmikuji: 'Fortune' },
+    list: { testTooltip: 'Check posts while OneComme is running', add: 'Add fortune', empty: 'No fortunes yet', headerOmikuji: 'Fortune' },
     summary: { unnamed: 'Item', editNameDescription: 'Edit name and description', criteriaBadge: 'Conditions' },
     priority: {
       criteria: { label: 'Extra trigger conditions', description: 'Priority when conditions match' },
