@@ -10,7 +10,7 @@ import { CharacterColorSchema, CharacterReferenceSchema } from '@/types/OmikujiD
 
 // CookieCounter のコンポーネントセット
 export const cookieComponentSets = {
-  standard: ['pixelBadge', 'sakura'],
+  standard: ['pixelBadge', 'puniBadge', 'sakura'],
 } as const
 
 export type CookieComponentSets = typeof cookieComponentSets

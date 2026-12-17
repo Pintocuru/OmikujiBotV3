@@ -57,7 +57,7 @@ describe('coreManifest(本体の全部入り)', () => {
   it('CookieCounter は standard セットのみを登録する', () => {
     const sets = getUiComponentSets('cookieCounter')
     expect(Object.keys(sets)).toEqual(['standard'])
-    expect(Object.keys(sets.standard ?? {}).sort()).toEqual(['pixelBadge', 'sakura'])
+    expect(Object.keys(sets.standard ?? {}).sort()).toEqual(['pixelBadge', 'puniBadge', 'sakura'])
   })
 
   it('KujibikiPanel は standard セットのみを登録する', () => {

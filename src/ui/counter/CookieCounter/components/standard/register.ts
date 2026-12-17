@@ -16,6 +16,13 @@ const standardComponents: Record<CookieComponentOf<'standard'>, CookieCounterCom
     maxCharacters: 0,
     loader: () => import('./PixelBadge.vue'),
   },
+  puniBadge: {
+    labelKey: 'uiComponents.cookieCounter.puniBadge.label',
+    maxCounters: 8,
+    isColor: true,
+    maxCharacters: 0,
+    loader: () => import('./PuniBadge.vue'),
+  },
   sakura: {
     labelKey: 'uiComponents.cookieCounter.sakura.label',
     maxCounters: 2,
