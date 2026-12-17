@@ -30,11 +30,24 @@ export const UserStatsSchema = z.object({
 export type UserStatsType = z.infer<typeof UserStatsSchema>
 
 /**
+ * 画面に出す名前と見出し (記録する側が渡す。記録のたびに渡され、最新のもので上書きされる)
+ * - 渡されていない項目は、画面が eventKey と既定の見出しにフォールバックする
+ */
+export const GameDisplaySchema = z.object({
+  label: z.string().max(100).optional(), // eventKey の表示名 (例: 'おみくじ')
+  scoreLabel: z.string().max(100).optional(), // score の見出し (例: 'スコア'、'ポイント')
+  itemLabel: z.string().max(100).optional(), // item の見出し (例: '運勢')
+  flagLabel: z.string().max(100).optional(), // flag の見出し (例: '当たり')
+})
+export type GameDisplayType = z.infer<typeof GameDisplaySchema>
+
+/**
  * ゲーム全体のステート
  */
 export const GameStateSchema = z.object({
   eventKey: z.string().default(''), // 使用中のイベントID
   userMap: z.record(z.string(), UserStatsSchema).default({}), // ユーザー累計統計（Map）
   logs: z.array(GameLogSchema).default([]), // 全実行履歴（配列）
+  display: GameDisplaySchema.optional(), // 表示名・見出し (過去の保存データにはない)
 })
 export type GameStateType = z.infer<typeof GameStateSchema>

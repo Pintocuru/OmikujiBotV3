@@ -6,9 +6,11 @@ import { parseWith } from '@server/core/utils/schema'
 import { withLock } from '@server/core/utils/mutex'
 import { DIR_NAME, HTTP } from '@server/core/constants'
 import { isSafeRecordKey } from '@server/core/utils/validation'
+import { resolveGameLogStreamId } from '@server/core/services/streamActivityService'
 import {
   GameLogAppendRequestSchema,
   GameLogsAppendRequestSchema,
+  GameDisplayType,
   GameLogType,
   GameStateSchema,
   GameStateType,
@@ -72,6 +74,7 @@ export async function loadGameState(streamId: string | undefined, eventKey?: str
  * - 同じ log.id が保存済み (または、リクエスト内で重複) なら、そのログは保存しない
  * - userMap の統計 (回数・累計ポイント・自己ベスト) とアイコンも更新する
  * - profileImage は HTTP / HTTPS の URL のみ保存する
+ * - display (表示名・見出し) が渡されたら、保存済みのものを丸ごと上書きする (渡されなければ、保存済みのまま)
  * - totalWins は、ランキングでは勝敗を使わないため更新しない
  * - 保存するログが 1 件もないときは、ファイルを書き換えない
  */
@@ -79,7 +82,8 @@ async function appendLogs(
   streamId: string,
   eventKey: string,
   logs: GameLogType[],
-  profileImage?: string
+  profileImage?: string,
+  display?: GameDisplayType
 ): Promise<{ updatedAt: number; appendedCount: number; skippedCount: number }> {
   const fileName = toFileName(streamId)
   const now = Date.now()
@@ -126,6 +130,7 @@ async function appendLogs(
     ...state,
     logs: [...state.logs, ...newLogs],
     userMap,
+    ...(display ? { display } : {}),
   }
 
   const next: StreamGameFileType = {
@@ -147,20 +152,23 @@ async function appendLogs(
 
 /**
  * ログを1件追記する
+ * 記録先の配信ID はサーバーが決める (配信中は現在の枠、配信外はその日の 'YYYYMMDD-off')。リクエストに streamId があっても使わない
  */
 export async function appendGameLog(body: unknown): Promise<ApiResult> {
   const parsed = parseWith(GameLogAppendRequestSchema, body)
   if (!parsed.ok) return badRequest(parsed.error)
 
-  const { streamId, eventKey, log } = parsed.data
+  const { eventKey, log } = parsed.data
   const profileImage = toStorableProfileImage(parsed.data.profileImage)
 
   if (!isSafeRecordKey(eventKey)) return badRequest('Invalid eventKey')
   if (!isSafeRecordKey(log.userId)) return badRequest('Invalid userId')
 
+  // 配信ID は記録する側が決めない。サーバーが振り分ける (ロックは、決めた ID で取る)
+  const streamId = await resolveGameLogStreamId()
   return withLock(`game-state:${streamId}`, () =>
     guard('Append game log', 'Failed to append game log', async () => {
-      const result = await appendLogs(streamId, eventKey, [log], profileImage)
+      const result = await appendLogs(streamId, eventKey, [log], profileImage, parsed.data.display)
 
       // append-game-logs と同じ項目 (appendedCount / skippedCount) も返す
       return ok({
@@ -177,20 +185,22 @@ export async function appendGameLog(body: unknown): Promise<ApiResult> {
 
 /**
  * ログを複数件まとめて追記する (1回の書き込み。全件保存されるか、1件も保存されないか)
+ * 記録先の配信ID は appendGameLog と同じく、サーバーが決める
  */
 export async function appendGameLogs(body: unknown): Promise<ApiResult> {
   const parsed = parseWith(GameLogsAppendRequestSchema, body)
   if (!parsed.ok) return badRequest(parsed.error)
 
-  const { streamId, eventKey, logs } = parsed.data
+  const { eventKey, logs } = parsed.data
   const profileImage = toStorableProfileImage(parsed.data.profileImage)
 
   if (!isSafeRecordKey(eventKey)) return badRequest('Invalid eventKey')
   if (logs.some((log) => !isSafeRecordKey(log.userId))) return badRequest('Invalid userId')
 
+  const streamId = await resolveGameLogStreamId()
   return withLock(`game-state:${streamId}`, () =>
     guard('Append game logs', 'Failed to append game logs', async () => {
-      const result = await appendLogs(streamId, eventKey, logs, profileImage)
+      const result = await appendLogs(streamId, eventKey, logs, profileImage, parsed.data.display)
       // append-game-log と同じ項目 (appended) も返す
       return ok({ streamId, eventKey, ...result, appended: result.appendedCount > 0 })
     })

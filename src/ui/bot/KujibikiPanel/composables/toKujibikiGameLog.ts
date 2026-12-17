@@ -1,6 +1,6 @@
 // src/ui/bot/KujibikiPanel/composables/toKujibikiGameLog.ts
 import { BotMessageType } from '@/types/generator'
-import { GameLogSchema, GameLogType } from '@/types/api'
+import { GameDisplayType, GameLogSchema, GameLogType } from '@/types/api'
 
 const slotText = (value: unknown): string => (typeof value === 'string' ? value : '')
 
@@ -38,3 +38,6 @@ export const toKujibikiGameLog = (message: BotMessageType): GameLogType | null =
     createdAt: message.timestamp,
   })
 }
+
+/** console の GameLog に渡す表示名・見出し (eventKey の 'kujibikiPanel' をそのまま出さない) */
+export const KUJIBIKI_GAME_LOG_DISPLAY: GameDisplayType = { label: 'おみくじ', scoreLabel: 'スコア', itemLabel: '結果' }

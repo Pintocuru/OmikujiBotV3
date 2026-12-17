@@ -92,7 +92,7 @@
   // 開発サーバー専用: テスト用の記録を追加して、追加した配信・イベントを開く
   const { adding, mockError, addMockGameLogs } = useMockGameLogs()
   const addMockLogs = async () => {
-    const added = await addMockGameLogs(selectedStreamId.value, selectedEventKey.value)
+    const added = await addMockGameLogs(selectedEventKey.value)
     if (!added) return
     await refresh()
     await selectStream(added.streamId)

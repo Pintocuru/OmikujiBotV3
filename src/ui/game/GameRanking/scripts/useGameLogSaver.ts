@@ -3,18 +3,15 @@ import { Ref, watch } from 'vue'
 import { BotMessageRankingType } from '@/types/generator'
 import { gameStateApi } from '@/manager/services/gameStateApi'
 import { ConnectionError } from '@/manager/services/baseApiClient'
-import { createStreamId } from '@/common/StreamId'
-import { toGameLog } from './toGameLog'
+import { GAME_RANKING_DISPLAY, toGameLog } from './toGameLog'
 
-// 配信ID (ファイル名になる) は起動した日時。OBS のリロードで別の配信ID(=別ファイル)になるが、頻繁には起こらないため許容している。
 /**
  * ランキングに関係するメッセージを受け取るたびに、API でログを1件追記する。
- * - 1配信 = 1ファイル (streamId は起動時に決める)
+ * - 記録先の配信 (1配信 = 1ファイル) はサーバーが決める。ここでは決めない (OBS をリロードしても配信は増えない)
  * - 順序を保つため、送信は1件ずつ直列で行う
  * - サーバがない場合 (プラグイン未起動) は、表示に影響させず警告だけ出す
- *
  */
-export const useGameLogSaver = (messages: Ref<BotMessageRankingType[]>, streamId: string = createStreamId()) => {
+export const useGameLogSaver = (messages: Ref<BotMessageRankingType[]>) => {
   const attempted = new Set<string>() // 送信を試みた id (同じメッセージを二度送らない)
   let queue: Promise<void> = Promise.resolve()
   let warnedConnection = false
@@ -24,7 +21,7 @@ export const useGameLogSaver = (messages: Ref<BotMessageRankingType[]>, streamId
     if (!gameKey) return // どのゲームの記録かわからないものは保存しない
 
     try {
-      await gameStateApi.appendGameLog(streamId, gameKey, toGameLog(ranking), ranking.user.profileImage)
+      await gameStateApi.appendGameLog(gameKey, toGameLog(ranking), ranking.user.profileImage, GAME_RANKING_DISPLAY)
     } catch (error) {
       if (error instanceof ConnectionError) {
         if (!warnedConnection) console.warn('[GameRanking] サーバに接続できないため、ゲームログを保存できません')
@@ -47,5 +44,4 @@ export const useGameLogSaver = (messages: Ref<BotMessageRankingType[]>, streamId
     { immediate: true, deep: false }
   )
 
-  return { streamId }
 }

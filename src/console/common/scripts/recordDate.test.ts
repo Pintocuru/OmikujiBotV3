@@ -65,3 +65,9 @@ describe('dateKeyFromStreamId', () => {
     expect(dateKeyFromStreamId('mock_stream', 0)).toBeNull()
   })
 })
+
+describe('dateKeyFromStreamId (配信外)', () => {
+  it('配信外の ID は、その日付の日になる', () => {
+    expect(dateKeyFromStreamId('20261020-off', 0)).toBe('2026-10-20')
+  })
+})

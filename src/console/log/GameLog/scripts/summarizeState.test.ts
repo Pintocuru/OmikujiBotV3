@@ -1,7 +1,7 @@
 // src/console/log/GameLog/scripts/summarizeState.test.ts
 import { describe, expect, it } from 'vitest'
 import type { GameStateType, GameLogType } from '@/types/api'
-import { buildRanking, buildUserRows } from './summarizeState'
+import { buildRanking, buildUserRows, eventLabelOf } from './summarizeState'
 
 const log = (id: string, userId: string, score: number, at: number, item?: string): GameLogType => ({
   id,
@@ -93,5 +93,14 @@ describe('buildUserRows の自己ベスト', () => {
     const st = state(logs, users)
     const rows = buildUserRows(st)
     expect(rows.find((r) => r.userId === 'alice')?.bestScore).toBe(300)
+  })
+})
+
+describe('eventLabelOf', () => {
+  it('記録側が渡した表示名を使い、なければ eventKey のまま (古い記録)', () => {
+    expect(eventLabelOf(state([], []), 'kujibikiPanel')).toBe('kujibikiPanel')
+    expect(eventLabelOf({ ...state([], []), display: { label: 'おみくじ' } }, 'kujibikiPanel')).toBe('おみくじ')
+    expect(eventLabelOf({ ...state([], []), display: { scoreLabel: 'スコア' } }, 'kujibikiPanel')).toBe('kujibikiPanel')
+    expect(eventLabelOf(undefined, 'kujibikiPanel')).toBe('kujibikiPanel')
   })
 })

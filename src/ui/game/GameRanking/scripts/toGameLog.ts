@@ -1,6 +1,6 @@
 // src/ui/game/GameRanking/scripts/toGameLog.ts
 import { BotMessageRankingType } from '@/types/generator'
-import { GameLogSchema, GameLogType } from '@/types/api'
+import { GameDisplayType, GameLogSchema, GameLogType } from '@/types/api'
 
 /**
  * BotMessageRankingType → GameLogType (API で保存する形)
@@ -18,3 +18,9 @@ export const toGameLog = (message: BotMessageRankingType): GameLogType => {
     createdAt: message.timestamp,
   })
 }
+
+/**
+ * console の GameLog に渡す表示名・見出し
+ * ゲームの名前は GameRanking からは分からないので、label は渡さない (console は eventKey で表示する)
+ */
+export const GAME_RANKING_DISPLAY: GameDisplayType = { scoreLabel: 'スコア', itemLabel: '得点' }

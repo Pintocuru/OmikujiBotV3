@@ -12,6 +12,7 @@ import {
   type StreamActivity,
   type StreamMeta,
 } from '@server/core/services/streamActivityTracker'
+import { createOffAirStreamId } from '@/common/StreamId'
 import { streamActivityFileStore } from '@server/core/services/streamActivityFileStore'
 
 // ---------------------------------------------------------------------------
@@ -34,6 +35,17 @@ export const seedStreamActivity = (users: Iterable<SeedActivity>): void => track
 
 /** 現在の枠の ID (閲覧 API の削除で、進行中の枠を守るために使う。枠がまだ決まっていなければ null) */
 export const getCurrentStreamActivityId = (): string | null => tracker.getCurrentStreamId()
+
+/**
+ * GameLog を記録する配信ID を決める (記録する側は決めない)
+ * - 配信中: 現在の枠の ID (全 UI 共通で同じファイルに入る)
+ * - 配信外 (meta が来ていない環境を含む): その日の日付で1ファイル ('YYYYMMDD-off')
+ * meta の処理中 (起動直後の復元など) は、終わるのを待ってから決める
+ */
+export async function resolveGameLogStreamId(now: Date = new Date()): Promise<string> {
+  await tracker.settled()
+  return tracker.getLiveStreamId() ?? createOffAirStreamId(now)
+}
 
 /**
  * プラグインの subscribe('meta', ...) の引数を、枠管理の入力に変換する (引数の解釈はここだけ)
