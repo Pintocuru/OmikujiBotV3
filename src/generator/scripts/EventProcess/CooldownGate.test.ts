@@ -8,8 +8,8 @@ describe('canCooldownBlock', () => {
     expect(canCooldownBlock(5, 0)).toBe(true)
   })
 
-  it('0秒は他を止めない', () => {
-    expect(canCooldownBlock(0, -1)).toBe(false)
+  it('0秒は負数を止める', () => {
+    expect(canCooldownBlock(0, -1)).toBe(true)
     expect(canCooldownBlock(0, 0)).toBe(false)
     expect(canCooldownBlock(0, 1)).toBe(false)
   })
@@ -28,5 +28,12 @@ describe('acquireCooldown', () => {
     expect(blocked.allowed).toBe(false)
     if (!blocked.allowed) expect(blocked.remainingSeconds).toBe(4)
     expect(acquireCooldown(0, 'b', t0 + 5000).allowed).toBe(true)
+  })
+
+  it('直前が0秒なら、負数はその絶対値の秒数ブロックされる', () => {
+    const t0 = 2_000_000
+    expect(acquireCooldown(0, 'a', t0).allowed).toBe(true)
+    expect(acquireCooldown(-4, 'b', t0 + 1000).allowed).toBe(false)
+    expect(acquireCooldown(-4, 'b', t0 + 4000).allowed).toBe(true)
   })
 })
