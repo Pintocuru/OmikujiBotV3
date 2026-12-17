@@ -1,78 +1,50 @@
 // src/types/generator/scripts/BotMessageSlotMap.ts
 import type { UiKind } from '@/types/OmikujiData'
 
-export type SlotName = `slot${0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9}`
-
-/** slotN が何を意味するか。editor の表示名・補足は i18n(uiSettings.slots.<UI名>.<キー>.title / .description) */
-export type SlotMeta = {
-  slot: SlotName
-}
-
 /**
- * 注意: スロット番号は保存データ・評価ブロックに残るため、並べ替え・詰め直しは禁止。
- * 追加は空き番号に、廃止は欠番のままにする。
+ * slots のキー名(UI ごと)。意味・表示名は i18n(uiSettings.slots.<UI名>.<キー>.title / .description)
+ * 注意: キー名は保存データ・評価ブロックに残るため、改名には保存データの変換が要る。
+ * 追加は新しいキー名で、廃止はキーを外すだけ(データ側の未知キーは editor が知らせる)。
  */
 
 /** gameRanking */
-export const RankingSlotMap = {
-  gameKey: { slot: 'slot0' },
-  listName: { slot: 'slot1' },
-  symbol: { slot: 'slot2' },
-  scoreText: { slot: 'slot3' },
-  score: { slot: 'slot4' },
-} as const satisfies Record<string, SlotMeta>
-export type RankingSlotKey = keyof typeof RankingSlotMap
+export const RankingSlotKeys = ['gameKey', 'listName', 'symbol', 'scoreText', 'score'] as const
+export type RankingSlotKey = (typeof RankingSlotKeys)[number]
 
-/** kujibikiPanel */
-export const KujibikiSlotMap = {
-  result: { slot: 'slot0' },
-  detail: { slot: 'slot1' },
-  subResult: { slot: 'slot2' },
-  subDetail: { slot: 'slot3' },
-} as const satisfies Record<string, SlotMeta>
+/** kujibikiPanel (score: 運勢などの比較用の数値文字列。GameLog の score になる。未設定・不正値は 0) */
+export const KujibikiSlotKeys = ['result', 'detail', 'subResult', 'subDetail', 'score'] as const
+export type KujibikiSlotKey = (typeof KujibikiSlotKeys)[number]
 
 /**
  * characterStage(キャラ画像だけを表示する演出用 UI)
  * - 値は文字列で届く(editor・評価ブロック経由)ことがあるため、UI 側で number / boolean に変換する
  * - 空の slot は、既定値(resolveStageSlots の STAGE_DEFAULTS)にフォールバックする
- * - 位置は % (X は左端が 0、Y は上端が 0)。キャラ画像のどの点をその位置に置くかは anchor(slot9)で決める
- * - TODO: SlotMeta に型・範囲の情報がないため、editor では全 slot が文字列の入力欄になる(数値・boolean 用の入力欄は未対応)。
- *   不正値は UI 側(resolveStageSlots)で既定値に落としている。必要なら SlotMeta を拡張する
+ * - 位置は % (X は左端が 0、Y は上端が 0)。キャラ画像のどの点をその位置に置くかは anchor で決める
  */
-export const CharacterStageSlotMap = {
-  seconds: { slot: 'slot0' },
-  xMin: {
-    slot: 'slot1',
-  },
-  xMax: { slot: 'slot2' },
-  yMin: { slot: 'slot3' },
-  yMax: { slot: 'slot4' },
-  scale: { slot: 'slot5' },
-  motion: {
-    slot: 'slot6',
-  },
-  clearPrevious: {
-    slot: 'slot7',
-  },
-  motionDuration: {
-    slot: 'slot8',
-  },
-  anchor: {
-    slot: 'slot9',
-  },
-} as const satisfies Record<string, SlotMeta>
-export type CharacterStageSlotKey = keyof typeof CharacterStageSlotMap
+export const CharacterStageSlotKeys = [
+  'seconds',
+  'xMin',
+  'xMax',
+  'yMin',
+  'yMax',
+  'scale',
+  'motion',
+  'clearPrevious',
+  'motionDuration',
+  'anchor',
+] as const
+export type CharacterStageSlotKey = (typeof CharacterStageSlotKeys)[number]
 
 /**
  * UI ごとの「投稿メッセージの仕様」
  */
-export type UiMessageSpec = { bubble: 'comment' | 'character' | false; slots: Record<string, SlotMeta> }
+export type UiMessageSpec = { bubble: 'comment' | 'character' | false; slots: readonly string[] }
 
 export const UiMessageSpecs: Partial<Record<UiKind, UiMessageSpec>> = {
-  characterStage: { bubble: 'character', slots: CharacterStageSlotMap },
-  commentBubble: { bubble: 'comment', slots: {} },
-  kujibikiPanel: { bubble: 'comment', slots: KujibikiSlotMap },
-  gameRanking: { bubble: false, slots: RankingSlotMap },
+  characterStage: { bubble: 'character', slots: CharacterStageSlotKeys },
+  commentBubble: { bubble: 'comment', slots: [] },
+  kujibikiPanel: { bubble: 'comment', slots: KujibikiSlotKeys },
+  gameRanking: { bubble: false, slots: RankingSlotKeys },
 }
 
 export const getUiMessageSpec = (kind: UiKind): UiMessageSpec | undefined => UiMessageSpecs[kind]
@@ -80,7 +52,7 @@ export const getUiMessageSpec = (kind: UiKind): UiMessageSpec | undefined => UiM
 /** 投稿を受け取れる UI か (editor の UI 選択に出すか) */
 export const acceptsPost = (kind: UiKind): boolean => {
   const spec = getUiMessageSpec(kind)
-  return !!spec?.bubble || Object.keys(spec?.slots ?? {}).length > 0
+  return !!spec?.bubble || (spec?.slots.length ?? 0) > 0
 }
 
 export const postUiKinds: UiKind[] = []

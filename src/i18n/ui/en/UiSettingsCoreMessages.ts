@@ -91,6 +91,10 @@ export const uiSettingsCore = {
         detail: { title: 'Detail', description: 'Explanation of the result' },
         subResult: { title: 'Sub heading', description: 'e.g. Romance (blank hides the whole sub block)' },
         subDetail: { title: 'Sub detail', description: 'e.g. Love deepens with a divine push' },
+        score: {
+          title: 'Score',
+          description: 'Number saved to the game log (e.g. 8). Higher is better. Blank or non-numeric counts as 0',
+        },
       },
       characterStage: {
         seconds: { title: 'Display seconds' },

@@ -2,7 +2,7 @@
   "name": "omikuji-bot",
   "version": "3.0.0-beta17",
   "change_counter": 3.0000002017001,
-  "data_version": 3.000002,
+  "data_version": 3.000003,
   "api_version": 3.000005,
   "description": "わんコメ向け配信BOTエンジン(Generator・Editor・Console・Plugin)",
   "scripts": {
@@ -12,6 +12,7 @@
     "tsc": "tsx tools/runCheck.ts vue-tsc",
     "depcruise": "tsx tools/runCheck.ts depcruise",
     "i18n:usage": "tsx tools/i18n-usage.ts",
+    "migrate:slots": "tsx tools/migrateSlotsToNamed.ts",
     "test": "vitest run",
     "test:product": "tsx tools/runProductTest.ts",
     "build": "tsx packages/build.ts",

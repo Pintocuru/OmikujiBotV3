@@ -19,7 +19,7 @@ export type StageSpec = {
 
 /** slots が空のときの既定値(UI 設定はないので、ここで決める) */
 export const STAGE_DEFAULTS = {
-  characterSize: 256, // 標準の横幅(px)。slot5 のサイズ倍率がかかる
+  characterSize: 256, // 標準の横幅(px)。scale のサイズ倍率がかかる
   seconds: 10, // 0 は無期限
   xMin: 20,
   xMax: 80,
@@ -38,7 +38,7 @@ export const STAGE_DEFAULTS = {
   anchor: StageAnchorType
 }
 
-type SlotValue = BotMessageSlotsType[keyof BotMessageSlotsType]
+type SlotValue = BotMessageSlotsType[string] | undefined
 
 // slots の値は string / number / boolean のどれでも届く(editor・評価ブロックは文字列)。変換できなければ undefined
 const toNumber = (v: SlotValue): number | undefined => {
@@ -75,19 +75,19 @@ export const resolveStageSlots = (slots: BotMessageSlotsType | undefined): Stage
   const defaults = STAGE_DEFAULTS
 
   // 秒数
-  const seconds = toNumber(s.slot0)
+  const seconds = toNumber(s.seconds)
   const [xMin, xMax] = toRange(
-    clampPercent(toNumber(s.slot1) ?? defaults.xMin),
-    clampPercent(toNumber(s.slot2) ?? defaults.xMax)
+    clampPercent(toNumber(s.xMin) ?? defaults.xMin),
+    clampPercent(toNumber(s.xMax) ?? defaults.xMax)
   )
   const [yMin, yMax] = toRange(
-    clampPercent(toNumber(s.slot3) ?? defaults.yMin),
-    clampPercent(toNumber(s.slot4) ?? defaults.yMax)
+    clampPercent(toNumber(s.yMin) ?? defaults.yMin),
+    clampPercent(toNumber(s.yMax) ?? defaults.yMax)
   )
-  const scale = toNumber(s.slot5)
-  const anchorKey = typeof s.slot9 === 'string' ? s.slot9.trim() : ''
-  const motionKey = typeof s.slot6 === 'string' ? s.slot6.trim() : ''
-  const motionDuration = toNumber(s.slot8)
+  const scale = toNumber(s.scale)
+  const anchorKey = typeof s.anchor === 'string' ? s.anchor.trim() : ''
+  const motionKey = typeof s.motion === 'string' ? s.motion.trim() : ''
+  const motionDuration = toNumber(s.motionDuration)
 
   return {
     seconds: seconds !== undefined && seconds >= 0 ? seconds : defaults.seconds,
@@ -98,7 +98,7 @@ export const resolveStageSlots = (slots: BotMessageSlotsType | undefined): Stage
     anchor: (stageAnchors as readonly string[]).includes(anchorKey) ? (anchorKey as StageAnchorType) : defaults.anchor,
     scale: scale !== undefined && scale > 0 ? scale : 1,
     motion: (enterMotions as readonly string[]).includes(motionKey) ? (motionKey as EnterMotionType) : defaults.motion,
-    clearPrevious: toBoolean(s.slot7),
+    clearPrevious: toBoolean(s.clearPrevious),
     motionDuration: motionDuration !== undefined ? clampDuration(motionDuration) : DEFAULT_MOTION_DURATION,
   }
 }

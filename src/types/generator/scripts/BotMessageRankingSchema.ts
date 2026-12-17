@@ -3,11 +3,10 @@ import { UserNameSchema } from '@/types/OmikenComment'
 import { z } from 'zod'
 import { BotMessageSchema } from '@/types/generator/scripts/BotMessageSchema'
 import type { BotMessageSlotsType, BotMessageType } from '@/types/generator/scripts/BotMessageSchema'
-import { RankingSlotMap } from '@/types/generator/scripts/BotMessageSlotMap'
 import type { RankingSlotKey } from '@/types/generator/scripts/BotMessageSlotMap'
 
 /**
- * ranking の値 (BotMessage.slots を RankingSlotMap でコンバートしたもの)
+ * ranking の値 (BotMessage.slots を 名前でコンバートしたもの)
  * - 表示するかどうか(上限・ユーザーごとの重複など)は、メッセージでは決めず UI 側で決める。
  */
 export const RankingSlotsSchema = z.object({
@@ -30,7 +29,7 @@ export const BotMessageRankingSchema = BotMessageSchema.extend({
 })
 export type BotMessageRankingType = z.infer<typeof BotMessageRankingSchema>
 
-const pick = (s: BotMessageSlotsType, k: RankingSlotKey) => s[RankingSlotMap[k].slot]
+const pick = (s: BotMessageSlotsType, k: RankingSlotKey) => s[k]
 
 const parseScore = (value: unknown): number | null => {
   if (typeof value === 'number') {

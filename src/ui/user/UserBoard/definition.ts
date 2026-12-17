@@ -6,6 +6,6 @@ export const userBoardRuntime = defineUiRuntime({
   kind: 'userBoard',
   icon: 'Users',
   loader: () => import('@/ui/user/UserBoard/UserBoard.vue'),
-  messageSpec: { bubble: false, slots: {} },
+  messageSpec: { bubble: false, slots: [] },
   registerComponents: (select) => registerStandardBoardComponents(select),
 })

@@ -27,30 +27,35 @@
     <!-- UI ごとの slots (UiMessageSpecs の map から入力欄を作る) -->
     <component v-if="slotsEditor" :is="slotsEditor" :slots="step.slots" @update:slots="updateStep({ slots: $event })" />
     <SettingItem
-      v-else-if="slotMetas.length > 0"
+      v-else-if="slotKeys.length > 0"
       icon="MessageSquare"
       layout="vertical"
       labelKey="scenarioStep.messageSettings.slots"
     >
-      <div v-for="meta in slotMetas" :key="meta.slot" class="mb-2">
+      <div v-for="key in slotKeys" :key="key" class="mb-2">
         <p class="mb-1 text-sm font-medium">
-          {{ t(`uiSettings.slots.${step.uiKey}.${meta.key}.title`) }}
+          {{ t(`uiSettings.slots.${step.uiKey}.${key}.title`) }}
           <span class="ml-2 text-xs opacity-60">
-            {{ t(`uiSettings.slots.${step.uiKey}.${meta.key}.description`) }}
+            {{ t(`uiSettings.slots.${step.uiKey}.${key}.description`) }}
           </span>
         </p>
 
         <input
           type="text"
           class="input input-bordered input-sm w-full"
-          :value="step.slots[meta.slot] ?? ''"
-          @input="updateSlot(meta.slot, ($event.target as HTMLInputElement).value)"
+          :value="step.slots[key] ?? ''"
+          @input="updateSlot(key, ($event.target as HTMLInputElement).value)"
         />
       </div>
     </SettingItem>
 
+    <!-- この UI にない項目名(typo・旧形式の slotN・他の UI 用の項目) -->
+    <div v-if="unknownSlotKeys.length > 0" role="alert" class="alert alert-warning mb-4 text-sm">
+      {{ t('scenarioStep.messageSettings.unknownSlots', { keys: unknownSlotKeys.join(', ') }) }}
+    </div>
+
     <!-- 投稿を受け取らない UI (データ不整合の保険) -->
-    <p v-if="!spec?.bubble && slotMetas.length === 0" class="text-sm opacity-60">
+    <p v-if="!spec?.bubble && slotKeys.length === 0" class="text-sm opacity-60">
       {{ t('scenarioStep.messageSettings.noPost') }}
     </p>
   </template>
@@ -94,9 +99,9 @@
   const slotsEditor = computed(() => getUiSlotsEditor(props.step.uiKey))
   // 表示先の UI
   const spec = computed(() => getUiMessageSpec(props.step.uiKey))
-  const slotMetas = computed(() =>
-    spec.value ? Object.entries(spec.value.slots).map(([key, meta]) => ({ key, slot: meta.slot })) : []
-  )
+  const slotKeys = computed<readonly string[]>(() => spec.value?.slots ?? [])
+  // step.slots にあるが、この UI の項目名にないキー(専用エディターの UI でも出す)
+  const unknownSlotKeys = computed(() => Object.keys(props.step.slots).filter((k) => !slotKeys.value.includes(k)))
 
   const updateStep = (updates: Partial<ScenarioStepMessageType>) => {
     emit('update:step', { ...props.step, ...updates })
@@ -107,7 +112,7 @@
     set: (value) => updateStep({ message: value }),
   })
 
-  const updateSlot = (slot: string, value: string) => {
-    updateStep({ slots: { ...props.step.slots, [slot]: value } })
+  const updateSlot = (key: string, value: string) => {
+    updateStep({ slots: { ...props.step.slots, [key]: value } })
   }
 </script>
