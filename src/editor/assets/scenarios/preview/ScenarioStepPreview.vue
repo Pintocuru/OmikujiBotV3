@@ -93,6 +93,18 @@
     return transformIconPlaceholdersPreview(processed.text)
   })
 
+  // slots も本文と同じくプレースホルダーを解決してプレビューに渡す
+  const processedSlots = computed(() => {
+    const _ = messageKey.value
+    if (props.step.kind !== 'message') return {}
+    return Object.fromEntries(
+      Object.entries(props.step.slots).map(([key, value]) => [
+        key,
+        processTestPlaceholder(value, data.value.assets.placeholders).text,
+      ])
+    )
+  })
+
   // gameScript: sampleRun の返り値をプレビュー用メッセージにする
   const scriptManager = new GameScriptManager(() => data.value.settings.generator.locale)
   const gameScriptMessage = ref('')
@@ -128,7 +140,7 @@
       if (!getUiLoader(a.uiKey)) {
         return { uiKey: a.uiKey }
       }
-      return { message: processedMessage.value, slots: a.slots, characterKey: a.characterKey, iconKey: a.iconKey }
+      return { message: processedMessage.value, slots: processedSlots.value, characterKey: a.characterKey, iconKey: a.iconKey }
     }
     if (a.kind === 'gameScript') {
       return { message: gameScriptMessage.value, characterKey: a.characterKey, iconKey: 'default' }
