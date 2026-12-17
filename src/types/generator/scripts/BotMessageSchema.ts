@@ -6,22 +6,11 @@ import { BotMessageBaseSchema } from '@/types/generator/scripts/BotMessageBaseSc
 
 /**
  * BotMessageSlotsSchema
- * 汎用スロット。slotN が何を意味するかは uiKey ごとの map (BotMessageSlotMap.ts) で決める。
+ * 汎用スロット(名前付き)。使えるキー名は uiKey ごとの一覧 (BotMessageSlotMap.ts) で決める。
  * UI が受け取る時に、用途別の型 (BotMessageRankingSchema など) へコンバートする。
  */
 const SlotValueSchema = z.union([z.string(), z.number(), z.boolean()])
-export const BotMessageSlotsSchema = z.object({
-  slot0: SlotValueSchema.optional(),
-  slot1: SlotValueSchema.optional(),
-  slot2: SlotValueSchema.optional(),
-  slot3: SlotValueSchema.optional(),
-  slot4: SlotValueSchema.optional(),
-  slot5: SlotValueSchema.optional(),
-  slot6: SlotValueSchema.optional(),
-  slot7: SlotValueSchema.optional(),
-  slot8: SlotValueSchema.optional(),
-  slot9: SlotValueSchema.optional(),
-})
+export const BotMessageSlotsSchema = z.record(z.string(), SlotValueSchema)
 export type BotMessageSlotsType = z.infer<typeof BotMessageSlotsSchema>
 
 /**

@@ -164,14 +164,13 @@
   import { enterMotions } from '@/types/OmikujiData'
   import { stageAnchors } from '@/types/ui'
   import { useI18n } from 'vue-i18n'
-  import { CharacterStageSlotMap, type CharacterStageSlotKey } from '@/types/generator'
+  import type { CharacterStageSlotKey } from '@/types/generator'
 
   const { t } = useI18n()
 
   const props = defineProps<{ slots: Record<string, string> }>()
   const emit = defineEmits<{ 'update:slots': [slots: Record<string, string>] }>()
 
-  const meta = CharacterStageSlotMap
   // 既定値(placeholder 表示用)
   const defaults = STAGE_DEFAULTS
 
@@ -180,15 +179,14 @@
     { key: 'axisY', min: 'yMin', max: 'yMax' },
   ] as const
 
-  const getRaw = (key: CharacterStageSlotKey): string => props.slots[meta[key].slot] ?? ''
+  const getRaw = (key: CharacterStageSlotKey): string => props.slots[key] ?? ''
 
-  // 空文字は slot ごと削除して保存する(空 = 既定値)
+  // 空文字はキーごと削除して保存する(空 = 既定値)
   const patch = (entries: Partial<Record<CharacterStageSlotKey, string>>) => {
     const next = { ...props.slots }
     for (const [key, value] of Object.entries(entries) as [CharacterStageSlotKey, string][]) {
-      const slot = meta[key].slot
-      if (value === '') delete next[slot]
-      else next[slot] = value
+      if (value === '') delete next[key]
+      else next[key] = value
     }
     emit('update:slots', next)
   }

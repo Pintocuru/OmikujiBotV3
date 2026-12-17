@@ -2,32 +2,26 @@
 import { BotMessageType } from '@/types/generator'
 import { GameLogSchema, GameLogType } from '@/types/api'
 
-/** 運勢 → score (ランキング判定用の数値。大きいほど良い運勢) */
-const FORTUNE_SCORE: Record<string, number> = {
-  大吉: 8,
-  吉: 7,
-  中吉: 6,
-  小吉: 5,
-  末吉: 4,
-  凶: 3,
-  大凶: 2,
-  残念賞: 1,
-}
-
 const slotText = (value: unknown): string => (typeof value === 'string' ? value : '')
+
+/** slots.score (数値文字列) → 数値。未設定・不正値は 0 */
+const toScore = (value: unknown): number => {
+  const num = typeof value === 'number' ? value : typeof value === 'string' && value.trim() !== '' ? Number(value) : NaN
+  return Number.isFinite(num) ? num : 0
+}
 
 /**
  * KujibikiPanel の表示メッセージ → GameLogType (API で保存する形)
- * - score: 運勢 (slot0) の数値化。未知の運勢は 0
+ * - score: slots.score の数値化 (運勢ごとの数値はシナリオの message step で設定する)。未設定・不正値は 0
  * - item: 【運勢】メイン文（カテゴリ：サブ文）形式の表示文
  * - user がいないメッセージは記録しない (null)
  */
 export const toKujibikiGameLog = (message: BotMessageType): GameLogType | null => {
   if (!message.user) return null
-  const fortune = slotText(message.slots?.slot0)
-  const main = slotText(message.slots?.slot1)
-  const category = slotText(message.slots?.slot2)
-  const sub = slotText(message.slots?.slot3)
+  const fortune = slotText(message.slots?.result)
+  const main = slotText(message.slots?.detail)
+  const category = slotText(message.slots?.subResult)
+  const sub = slotText(message.slots?.subDetail)
   const item = [
     fortune ? `【${fortune}】` : '',
     main,
@@ -39,7 +33,7 @@ export const toKujibikiGameLog = (message: BotMessageType): GameLogType | null =
     id: message.id,
     userId: message.user.userId,
     userName: message.user.userName,
-    score: FORTUNE_SCORE[fortune] ?? 0,
+    score: toScore(message.slots?.score),
     ...(item ? { item } : {}),
     createdAt: message.timestamp,
   })

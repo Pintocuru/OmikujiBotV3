@@ -126,6 +126,10 @@ export const uiSettingsCore = {
           title: 'サブ解説',
           description: '例: 神様の後押しで愛が深まる',
         },
+        score: {
+          title: '得点',
+          description: 'ゲームログに記録する数値(例: 8)。大きいほど良い運勢。空・数値以外は 0',
+        },
       },
       characterStage: {
         seconds: {

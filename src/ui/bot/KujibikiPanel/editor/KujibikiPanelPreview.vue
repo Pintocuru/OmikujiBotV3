@@ -65,8 +65,8 @@
           displaySeconds: props.settings.displaySeconds,
         },
         slots: {
-          slot0: t(`${key}.result`),
-          slot1: t(`${key}.body`),
+          result: t(`${key}.result`),
+          detail: t(`${key}.body`),
         },
         display: { visible: true },
       },

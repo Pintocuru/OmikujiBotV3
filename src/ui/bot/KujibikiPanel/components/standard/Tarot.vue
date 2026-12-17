@@ -40,7 +40,7 @@
       </div>
 
       <!-- カードタイトル: スロット0 -->
-      <div v-if="currentSlot0" class="relative flex items-center justify-center px-6 py-2">
+      <div v-if="currentResult" class="relative flex items-center justify-center px-6 py-2">
         <div class="absolute inset-0 rounded border border-[rgba(212,175,55,0.35)] bg-[rgba(212,175,55,0.06)]" />
         <span
           class="relative font-serif text-3xl font-bold tracking-wide text-[#d4af37]"
@@ -50,7 +50,7 @@
               0 0 20px rgba(212, 175, 55, 0.2);
           "
         >
-          {{ currentSlot0 }}
+          {{ currentResult }}
         </span>
       </div>
 
@@ -66,23 +66,23 @@
       <!-- メッセージ -->
       <div class="w-full bg-[rgba(255,255,255,0.04)] border border-[rgba(212,175,55,0.12)] rounded-lg p-2">
         <p class="font-serif text-xl text-center tracking-wide wrap-break-word text-[rgba(255,255,255,0.9)]">
-          {{ currentSlot1 }}
+          {{ currentDetail }}
         </p>
       </div>
 
-      <!-- サブ(slot2: 見出し / slot3: 本文) -->
+      <!-- サブ(subResult: 見出し / subDetail: 本文) -->
       <div
-        v-if="currentSlot2 || currentSlot3"
+        v-if="currentSubResult || currentSubDetail"
         class="relative flex w-full flex-col items-center gap-1 border-t border-[rgba(212,175,55,0.3)] pt-3"
       >
-        <span v-if="currentSlot2" class="font-serif text-lg tracking-[0.2em] text-[rgba(212,175,55,1)]">
-          {{ currentSlot2 }}
+        <span v-if="currentSubResult" class="font-serif text-lg tracking-[0.2em] text-[rgba(212,175,55,1)]">
+          {{ currentSubResult }}
         </span>
         <p
-          v-if="currentSlot3"
+          v-if="currentSubDetail"
           class="font-serif text-base text-center tracking-wide wrap-break-word text-[rgba(255,255,255,0.8)]"
         >
-          {{ currentSlot3 }}
+          {{ currentSubDetail }}
         </p>
       </div>
     </div>
@@ -100,10 +100,10 @@
 
   const current = computed(() => props.messages[0])
   const currentName = computed(() => current.value?.user?.userName ?? null)
-  const currentSlot0 = computed(() => current.value?.slots?.slot0 ?? null)
-  const currentSlot1 = computed(() => current.value?.slots?.slot1 ?? null)
-  const currentSlot2 = computed(() => current.value?.slots?.slot2 ?? null)
-  const currentSlot3 = computed(() => current.value?.slots?.slot3 ?? null)
+  const currentResult = computed(() => current.value?.slots?.result ?? null)
+  const currentDetail = computed(() => current.value?.slots?.detail ?? null)
+  const currentSubResult = computed(() => current.value?.slots?.subResult ?? null)
+  const currentSubDetail = computed(() => current.value?.slots?.subDetail ?? null)
 </script>
 
 <style scoped>
