@@ -29,6 +29,7 @@ export const omikujiItemMessages = {
     list: {
       testTooltip: 'わんコメ起動中に投稿を確認',
       add: 'おみくじを追加',
+      empty: 'おみくじが1つもありません',
       headerOmikuji: 'おみくじ',
     },
     summary: {

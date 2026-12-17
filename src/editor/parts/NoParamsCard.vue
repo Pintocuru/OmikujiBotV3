@@ -8,6 +8,7 @@
     <div v-if="sub" class="text-sm text-base-content/60 text-center">
       {{ sub }}
     </div>
+    <slot />
   </div>
 </template>
 
