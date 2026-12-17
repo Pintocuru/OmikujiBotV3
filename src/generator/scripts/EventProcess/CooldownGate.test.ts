@@ -30,8 +30,15 @@ describe('acquireCooldown', () => {
     expect(acquireCooldown(0, 'b', t0 + 5000).allowed).toBe(true)
   })
 
+  it('直前が1秒でも、-8は8秒経つまでブロックされる', () => {
+    const t0 = 3_000_000
+    expect(acquireCooldown(1, 'a', t0).allowed).toBe(true)
+    expect(acquireCooldown(-8, 'b', t0 + 2000).allowed).toBe(false)
+    expect(acquireCooldown(-8, 'b', t0 + 8000).allowed).toBe(true)
+  })
+
   it('直前が0秒なら、負数はその絶対値の秒数ブロックされる', () => {
-    const t0 = 2_000_000
+    const t0 = 4_000_000
     expect(acquireCooldown(0, 'a', t0).allowed).toBe(true)
     expect(acquireCooldown(-4, 'b', t0 + 1000).allowed).toBe(false)
     expect(acquireCooldown(-4, 'b', t0 + 4000).allowed).toBe(true)
