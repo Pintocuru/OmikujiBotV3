@@ -42,8 +42,7 @@
     style: {
       [props.arrowDirection]: `${props.arrowOffset}px`,
       borderTopColor: props.color.background,
-      transform: 'translateX(50%)',
-      ...(props.arrowDirection === 'right' ? { transform: 'translateX(-50%)' } : {}),
+      transform: props.arrowDirection === 'left' ? 'translateX(-50%)' : 'translateX(50%)',
     },
   }))
 </script>
