@@ -1,7 +1,7 @@
 // src/editor/stores/useNavigationStore.ts
 import { ref, watch, computed, nextTick } from 'vue'
 import { defineStore, storeToRefs } from 'pinia'
-import { CategoryType, AssetCategoryType } from '@/types/OmikujiData/'
+import { CategoryType, AssetCategoryType, eventCategory } from '@/types/OmikujiData/'
 import { sortByOrder } from '@/editor/helpers/sortByOrder'
 import { useGetEventData } from './useGetEventData'
 import { useGetAssetData } from './useGetAssetData'
@@ -24,11 +24,17 @@ export const useNavigationStore = defineStore('navigation', () => {
   const { getAssets, isAssetCategory } = useGetAssetData()
   const { data } = storeToRefs(useOmikujiStore())
 
+  // イベントが1つもないデータ(UI設定だけの商品など)は、最初の表示をUI設定にする
+  const initialLocation = (): NavigationLocation =>
+    eventCategory.some((category) => data.value.events[category].length > 0)
+      ? { kind: 'top' }
+      : { kind: 'category', category: 'ui', itemKey: null }
+
   /**
    * 状態
    */
-  const isTopPage = ref(true)
-  const selectedCategory = ref<CategoryType>('comments')
+  const isTopPage = ref(initialLocation().kind === 'top')
+  const selectedCategory = ref<CategoryType>(initialLocation().kind === 'top' ? 'comments' : 'ui')
   const selectedItemKey = ref<string | null>(null)
   const activeSection = ref<string | null>(null)
 
@@ -68,7 +74,7 @@ export const useNavigationStore = defineStore('navigation', () => {
       ? { kind: 'top' }
       : { kind: 'category', category: selectedCategory.value, itemKey: selectedItemKey.value }
   )
-  const history = ref(createNavigationHistory({ kind: 'top' }))
+  const history = ref(createNavigationHistory(initialLocation()))
   let applyingHistory = false
   let resettingHistory = false
 
@@ -121,10 +127,21 @@ export const useNavigationStore = defineStore('navigation', () => {
     }
   })
 
-  // 別データを読み込んだら、前のデータの場所へ戻れないよう履歴をリセットする
+  // 別データを読み込んだら、最初の表示に戻し、前のデータの場所へ戻れないよう履歴をリセットする
   watch(data, () => {
     resettingHistory = true
-    history.value = createNavigationHistory(currentLocation.value)
+    const location = initialLocation()
+    if (location.kind === 'top') {
+      isTopPage.value = true
+      selectedCategory.value = 'comments'
+      selectedItemKey.value = null
+    } else {
+      isTopPage.value = false
+      selectedCategory.value = location.category
+      selectedItemKey.value = null
+    }
+    activeSection.value = null
+    history.value = createNavigationHistory(location)
     void nextTick(() => {
       resettingHistory = false
       history.value = createNavigationHistory(currentLocation.value)
