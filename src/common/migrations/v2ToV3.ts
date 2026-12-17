@@ -1,4 +1,4 @@
-// src/common/migrations/v2/v2ToV3.ts
+// src/common/migrations/v2ToV3.ts
 //
 // v2 (dataVersion < 3) -> v3 のデータ変換。
 // 出力は現行(最新)のプロパティ名・構造。v3 内の旧形式からの変換は持たない(v2 のみ対応)。

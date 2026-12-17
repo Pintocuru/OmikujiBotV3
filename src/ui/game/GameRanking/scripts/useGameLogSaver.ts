@@ -43,5 +43,4 @@ export const useGameLogSaver = (messages: Ref<BotMessageRankingType[]>) => {
     },
     { immediate: true, deep: false }
   )
-
 }

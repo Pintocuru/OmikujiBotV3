@@ -70,7 +70,11 @@ class GameStateApiService extends BaseApiClient {
     logs: GameLogType[],
     display?: GameDisplayType
   ): Promise<GameLogsAppendResponseType> {
-    const response = await this.post(API_ACTION.appendGameLogs.action, { eventKey, logs, ...(display ? { display } : {}) })
+    const response = await this.post(API_ACTION.appendGameLogs.action, {
+      eventKey,
+      logs,
+      ...(display ? { display } : {}),
+    })
     this.validateResponse(response, 'ゲームログの追記に失敗しました')
 
     return GameLogsAppendResponseSchema.parse(response.data)

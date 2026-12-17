@@ -1,19 +1,19 @@
 # Editor i18n 使用状況レポート
 
-## 検証強化レポート: 2026-12-16T15:17:41.825Z
+## 検証強化レポート: 2026-12-17T08:03:58.842Z
 
 - Product サブモジュール: 取得済み
-- 本体辞書の葉キー数: 1367
-- Product 辞書の葉キー数: 383
-- 合成後のユニーク葉キー数: 1750
-- main 葉キー数(比較元): 1367
+- 本体辞書の葉キー数: 1372
+- Product 辞書の葉キー数: 385
+- 合成後のユニーク葉キー数: 1757
+- main 葉キー数(比較元): 1372
 - main → 現ブランチ差: +0
-- 参照あり(静的・動的): 1749
+- 参照あり(静的・動的): 1756
 - 参照ゼロ候補: 1
-- Product コードから直接参照されないキー(本体コード経由の参照を含む): 119
-- 参照状況: 本体コードのみ 1465 / Product コードのみ 264 / 両方 20 / どこからも参照されない 1
+- Product コードから直接参照されないキー(本体コード経由の参照を含む): 121
+- 参照状況: 本体コードのみ 1472 / Product コードのみ 264 / 両方 20 / どこからも参照されない 1
 - 本体/Product キー衝突: 0（同値 0 / 値違い 0 / 型違い 0）
-- 動的参照でのみ到達: 532
+- 動的参照でのみ到達: 536
 - 解決できない動的参照: 0
 - 参照先なし: 0
 - 要手動確認(t(variable)): 0
@@ -118,6 +118,8 @@
 - mapText.gameOutputs.GoogolClover.googolclover_message [Product]
 - mapText.uiLayout.eternalDoor.label [Product]
 - mapText.uiLayout.eternalDoor.description [Product]
+- mapText.uiLayout.sesupinSpiki.label [Product]
+- mapText.uiLayout.sesupinSpiki.description [Product]
 - mapText.uiLayout.sesupinTest.label [Product]
 - mapText.uiLayout.sesupinTest.description [Product]
 - mapText.uiLayout.greedyChocolate.label [Product]
@@ -474,6 +476,7 @@
 - uiSettings.slots.kujibikiPanel.detail.title [本体]
 - uiSettings.slots.kujibikiPanel.subResult.title [本体]
 - uiSettings.slots.kujibikiPanel.subDetail.title [本体]
+- uiSettings.slots.kujibikiPanel.score.title [本体]
 - uiSettings.slots.liveClock.message.title [Product]
 - uiSettings.slots.flashBanner.defaultMessage.title [Product]
 - uiSettings.slots.snipeTimer.targetAt.title [Product]
@@ -490,6 +493,7 @@
 - uiSettings.slots.kujibikiPanel.detail.description [本体]
 - uiSettings.slots.kujibikiPanel.subResult.description [本体]
 - uiSettings.slots.kujibikiPanel.subDetail.description [本体]
+- uiSettings.slots.kujibikiPanel.score.description [本体]
 - uiSettings.slots.liveClock.message.description [Product]
 - uiSettings.slots.flashBanner.defaultMessage.description [Product]
 - uiSettings.slots.snipeTimer.targetAt.description [Product]
@@ -637,6 +641,7 @@
 - mapText.uiLayout.userComment.label [本体]
 - mapText.uiLayout.userBoard.label [本体]
 - mapText.uiLayout.eternalDoor.label [Product]
+- mapText.uiLayout.sesupinSpiki.label [Product]
 - mapText.uiLayout.sesupinTest.label [Product]
 - mapText.uiLayout.greedyChocolate.label [Product]
 - mapText.uiLayout.lifeHourglass.label [Product]
@@ -648,6 +653,7 @@
 - mapText.uiLayout.userComment.description [本体]
 - mapText.uiLayout.userBoard.description [本体]
 - mapText.uiLayout.eternalDoor.description [Product]
+- mapText.uiLayout.sesupinSpiki.description [Product]
 - mapText.uiLayout.sesupinTest.description [Product]
 - mapText.uiLayout.greedyChocolate.description [Product]
 - mapText.uiLayout.lifeHourglass.description [Product]

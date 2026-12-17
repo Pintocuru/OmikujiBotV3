@@ -1,12 +1,6 @@
 // src/common/StreamId.test.ts
 import { describe, expect, it } from 'vitest'
-import {
-  createOffAirStreamId,
-  createStreamId,
-  isOffAirStreamId,
-  parseOffAirStreamId,
-  parseStreamId,
-} from './StreamId'
+import { createOffAirStreamId, createStreamId, isOffAirStreamId, parseOffAirStreamId, parseStreamId } from './StreamId'
 
 describe('createStreamId', () => {
   it('ローカル日時から YYYYMMDD-HHmm を作る (ゼロ埋め)', () => {

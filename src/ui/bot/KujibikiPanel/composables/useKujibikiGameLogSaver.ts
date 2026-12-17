@@ -23,7 +23,12 @@ export const useKujibikiGameLogSaver = (messages: Ref<BotMessageType[]>) => {
     const log = toKujibikiGameLog(message)
     if (!log) return
     try {
-      await gameStateApi.appendGameLog(KUJIBIKI_GAME_LOG_EVENT_KEY, log, message.user?.profileImage, KUJIBIKI_GAME_LOG_DISPLAY)
+      await gameStateApi.appendGameLog(
+        KUJIBIKI_GAME_LOG_EVENT_KEY,
+        log,
+        message.user?.profileImage,
+        KUJIBIKI_GAME_LOG_DISPLAY
+      )
     } catch (error) {
       if (error instanceof ConnectionError) {
         if (!warnedConnection) console.warn('[KujibikiPanel] サーバに接続できないため、ゲームログを保存できません')
@@ -45,5 +50,4 @@ export const useKujibikiGameLogSaver = (messages: Ref<BotMessageType[]>) => {
     },
     { immediate: true, deep: false }
   )
-
 }
