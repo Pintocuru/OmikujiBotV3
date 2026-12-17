@@ -8,6 +8,7 @@ export const gameLog = {
     event: 'イベント',
     views: { ranking: 'ランキング', users: 'ユーザー別', logs: 'ログ' },
   },
+  toolbar: { searchLabel: '検索 (ユーザー名・内容)', columns: '表示項目' },
   streams: {
     title: '配信 ({count})',
     empty: '保存された配信はまだありません',
@@ -33,5 +34,9 @@ export const gameLog = {
       lastPlayedAt: '最後に遊んだ時刻',
     },
   },
-  logs: { empty: 'まだ記録がありません', more: 'さらに表示 (残り {count} 件)' },
+  logs: {
+    empty: 'まだ記録がありません',
+    more: 'さらに表示 (残り {count} 件)',
+    columns: { time: '時刻', icon: 'アイコン', user: '名前', item: '内容', score: 'スコア', flag: 'フラグ' },
+  },
 }

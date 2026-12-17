@@ -5,7 +5,6 @@ import { ref } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
 import { gameStateApi } from '@/manager/services/gameStateApi'
-import { createStreamId } from '@/common/StreamId'
 import { errorMessageOf } from '@/console/common/composables/useConsoleRefresh'
 
 export function useMockGameLogs() {
@@ -15,23 +14,24 @@ export function useMockGameLogs() {
 
   /**
    * テストデータを追加し、追加した配信の ID と eventKey を返す (失敗したら null)
-   * - streamId / eventKey を選んでいればそこへ、なければ新しい配信 (日時のID) に追加する
+   * - 記録先の配信はサーバーが決める (開発サーバーは meta が来ないので、その日の配信外ファイルになる)
+   * - eventKey を選んでいればそこへ、なければテスト用の eventKey に追加する
    * - 同じ配信ファイルへの追記は、サーバーが順番に処理するため、1件ずつ送る
    */
-  const addMockGameLogs = async (streamId: string | null, eventKey: string | null) => {
+  const addMockGameLogs = async (eventKey: string | null) => {
     if (adding.value) return null
     adding.value = true
     mockError.value = ''
 
-    const targetStreamId = streamId ?? createStreamId()
     try {
       // テストデータの作成は開発サーバーでしか使わないので、本番のビルドに含めないよう、使うときに読み込む
       const { buildMockGameLogs, MOCK_EVENT_KEY, MOCK_GAME_LOG_COUNT } = await import('../scripts/mockGameLog')
       const targetEventKey = eventKey ?? MOCK_EVENT_KEY
+      let streamId: string | null = null
       for (const log of buildMockGameLogs(MOCK_GAME_LOG_COUNT, data.value.settings.editor.locale)) {
-        await gameStateApi.appendGameLog(targetStreamId, targetEventKey, log)
+        streamId = (await gameStateApi.appendGameLog(targetEventKey, log)).streamId
       }
-      return { streamId: targetStreamId, eventKey: targetEventKey }
+      return streamId ? { streamId, eventKey: targetEventKey } : null
     } catch (error) {
       mockError.value = errorMessageOf(error)
       return null

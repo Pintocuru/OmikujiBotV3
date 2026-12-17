@@ -1,6 +1,7 @@
 // src/manager/services/gameStateApi.ts
 import { API_ACTION } from '@server/api/actions'
 import {
+  GameDisplayType,
   GameLogAppendResponseSchema,
   GameLogAppendResponseType,
   GameLogsAppendResponseSchema,
@@ -40,20 +41,21 @@ class GameStateApiService extends BaseApiClient {
   }
 
   /**
-   * ログを1件追記 (統計はサーバ側で更新。同じ log.id は無視され、appended が false になる)
+   * ログを1件追記 (記録先の配信ID はサーバが決める。統計はサーバ側で更新。同じ log.id は無視され、appended が false になる)
    * profileImage は、ユーザーのアイコンとして保存される (http(s) の URL のみ。それ以外はサーバが無視)
+   * display (eventKey の表示名・見出し) を渡すと、保存済みのものを上書きする
    */
   async appendGameLog(
-    streamId: string,
     eventKey: string,
     log: GameLogType,
-    profileImage?: string
+    profileImage?: string,
+    display?: GameDisplayType
   ): Promise<GameLogAppendResponseType> {
     const response = await this.post(API_ACTION.appendGameLog.action, {
-      streamId,
       eventKey,
       log,
       ...(profileImage ? { profileImage } : {}),
+      ...(display ? { display } : {}),
     })
     this.validateResponse(response, 'ゲームログの追記に失敗しました')
 
@@ -63,8 +65,12 @@ class GameStateApiService extends BaseApiClient {
   /**
    * 同じ eventKey のログを、まとめて追記 (1回の書き込み。同じ log.id は無視するので、失敗したら同じ内容で再送してよい)
    */
-  async appendGameLogs(streamId: string, eventKey: string, logs: GameLogType[]): Promise<GameLogsAppendResponseType> {
-    const response = await this.post(API_ACTION.appendGameLogs.action, { streamId, eventKey, logs })
+  async appendGameLogs(
+    eventKey: string,
+    logs: GameLogType[],
+    display?: GameDisplayType
+  ): Promise<GameLogsAppendResponseType> {
+    const response = await this.post(API_ACTION.appendGameLogs.action, { eventKey, logs, ...(display ? { display } : {}) })
     this.validateResponse(response, 'ゲームログの追記に失敗しました')
 
     return GameLogsAppendResponseSchema.parse(response.data)

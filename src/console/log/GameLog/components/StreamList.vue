@@ -10,7 +10,16 @@
     @select="emit('select', $event.streamId)"
   >
     <template #item="{ item }">
-      <span class="font-medium">{{ formatStreamId(item.streamId) }}</span>
+      <span class="font-medium">
+        {{ formatStreamId(item.streamId) }}
+        <!-- 配信外の記録は、その日の分が1ファイルにまとまる -->
+        <span
+          v-if="isOffAirStreamId(item.streamId)"
+          class="badge badge-ghost badge-sm ml-1 whitespace-nowrap opacity-70"
+        >
+          {{ t('common.toolbar.offAir') }}
+        </span>
+      </span>
       <span class="text-xs opacity-60">
         {{ t('common.toolbar.updatedAt', { time: formatDateTime(item.updatedAt) }) }}
       </span>
@@ -27,6 +36,7 @@
   import { useI18n } from 'vue-i18n'
   import { X } from '@lucide/vue'
   import type { GameStateListItemType } from '@/types/api'
+  import { isOffAirStreamId } from '@/common/StreamId'
   import { useConsoleFormat } from '@/console/composables/useConsoleFormat'
   import RecordMenuList from '@/console/common/components/RecordMenuList.vue'
   import RowActionButton from '@/console/common/components/RowActionButton.vue'

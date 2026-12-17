@@ -81,3 +81,13 @@ describe('formatStreamId', () => {
     expect(formatStreamId('20260230-2130', 'ja')).toBe('20260230-2130')
   })
 })
+
+describe('formatStreamId (配信外)', () => {
+  it('配信外の ID は日付だけにする', () => {
+    expect(formatStreamId('20261020-off', 'ja')).toBe('2026/10/20')
+  })
+
+  it('存在しない日付はそのまま返す', () => {
+    expect(formatStreamId('20261340-off', 'ja')).toBe('20261340-off')
+  })
+})

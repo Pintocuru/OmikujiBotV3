@@ -30,6 +30,8 @@ export interface RankingRow {
   score: number
   label: string
   showScore: boolean // label が点数そのものでないとき、点数も併記する
+  item?: string // ログの item (検索の対象)
+  flag?: boolean // ログの flag
   createdAt: number
 }
 

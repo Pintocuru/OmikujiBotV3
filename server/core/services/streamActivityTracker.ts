@@ -147,6 +147,20 @@ export class StreamActivityTracker {
     return this.frame?.id ?? null
   }
 
+  /**
+   * 配信中の枠の ID (配信中でなければ null)。GameLog の記録の振り分けに使う
+   * getCurrentStreamId は配信終了後も枠を保持するので、配信中かどうかはこちらで見る (live なサービスが1つ以上あるときだけ返す)。
+   * meta が来ない環境 (開発サーバー) の単一枠も、配信中ではないので null
+   */
+  getLiveStreamId(): string | null {
+    return this.phase === 'ready' && this.liveServices.size > 0 ? this.frame!.id : null
+  }
+
+  /** いま受け付けている meta の処理 (復元・保存を含む) がすべて終わったら解決する。起動直後の取りこぼしを避けるために、振り分けの前に待つ */
+  settled(): Promise<void> {
+    return this.queue
+  }
+
   /** 現在の活動マップ (最初の meta が届くまでは、保留中のコメントとダミー値から作る) */
   getActivity(): ReadonlyMap<string, StreamActivity> {
     if (this.phase !== 'awaiting') return this.frame!.users

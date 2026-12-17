@@ -8,6 +8,7 @@ export const gameLog = {
     event: 'Event',
     views: { ranking: 'Ranking', users: 'By User', logs: 'Logs' },
   },
+  toolbar: { searchLabel: 'Search (user name / content)', columns: 'Columns' },
   streams: {
     title: 'Streams ({count})',
     empty: 'No saved streams yet.',
@@ -33,5 +34,9 @@ export const gameLog = {
       lastPlayedAt: 'Last played',
     },
   },
-  logs: { empty: 'No records yet.', more: 'Show more ({count} left)' },
+  logs: {
+    empty: 'No records yet.',
+    more: 'Show more ({count} left)',
+    columns: { time: 'Time', icon: 'Icon', user: 'User', item: 'Content', score: 'Score', flag: 'Flag' },
+  },
 }

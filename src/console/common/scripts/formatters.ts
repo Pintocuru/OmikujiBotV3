@@ -1,6 +1,8 @@
 // src/console/common/scripts/formatters.ts
 // LiveConsole の各画面 (pads / users / games) で共通の、日時・数値の表示用の整形 (純粋関数)
 
+import { parseOffAirStreamId } from '@/common/StreamId'
+
 /** console の言語コード → Intl 用タグ。未知は ja-JP */
 const LOCALE_TAGS: Record<string, string> = {
   ja: 'ja-JP',
@@ -109,10 +111,12 @@ export function formatNumber(value: number, locale: string = 'ja'): string {
 }
 
 /**
- * 配信ID ('20261020-2130') を読みやすくする。形式が違えばそのまま返す。
+ * 配信ID ('20261020-2130') を読みやすくする。配信外の ID ('20261020-off') は日付だけにする (「配信外」の表示は呼び出し側)。形式が違えばそのまま返す。
  * 存在しない日付でも例外にせずそのまま返す。
  */
 export function formatStreamId(streamId: string, locale: string = 'ja'): string {
+  const off = parseOffAirStreamId(streamId)
+  if (off) return formatOffAirDate(off, locale) ?? streamId
   const m = /^(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})$/.exec(streamId)
   if (!m) return streamId
   const year = Number(m[1])
@@ -132,4 +136,15 @@ export function formatStreamId(streamId: string, locale: string = 'ja'): string 
   }
   const parts = getStreamIdFormatter(toIntlLocale(locale)).formatToParts(d)
   return joinStreamId(parts)
+}
+
+/** 配信外の ID の日付を 'YYYY/MM/DD' にする。存在しない日付なら null */
+function formatOffAirDate(parts: { year: string; month: string; day: string }, locale: string): string | null {
+  const year = Number(parts.year)
+  const month = Number(parts.month)
+  const day = Number(parts.day)
+  const d = new Date(year, month - 1, day)
+  if (d.getFullYear() !== year || d.getMonth() + 1 !== month || d.getDate() !== day) return null
+  const joined = joinStreamId(getStreamIdFormatter(toIntlLocale(locale)).formatToParts(d))
+  return joined.slice(0, joined.lastIndexOf(' '))
 }

@@ -74,6 +74,8 @@ export function buildRanking(
     score: log.score,
     label: log.item || String(log.score),
     showScore: Boolean(log.item) && log.item !== String(log.score),
+    ...(log.item ? { item: log.item } : {}),
+    ...(log.flag !== undefined ? { flag: log.flag } : {}),
     createdAt: log.createdAt,
   }))
 }
@@ -106,6 +108,12 @@ export function buildUserRows(state: GameStateType, bestOrder: BestOrder = 'high
     })
     .sort((a, b) => b.totalPoints - a.totalPoints || b.totalDraws - a.totalDraws)
 }
+
+/**
+ * eventKey の表示名 (記録側が渡した display.label。古い記録など、なければ eventKey のまま)
+ */
+export const eventLabelOf = (state: GameStateType | undefined, eventKey: string): string =>
+  state?.display?.label || eventKey
 
 /**
  * ログ一覧 (新しい順)

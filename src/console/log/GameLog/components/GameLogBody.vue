@@ -21,7 +21,7 @@
             :class="key === selectedEventKey ? 'btn-primary' : 'btn-outline'"
             @click="emit('selectEventKey', key)"
           >
-            {{ key }}
+            {{ eventLabelOf(file?.states[key], key) }}
             <span class="badge badge-sm">{{ file?.states[key]?.logs.length ?? 0 }}</span>
           </button>
         </div>
@@ -47,13 +47,22 @@
             role="tab"
             class="tab"
             :class="{ 'tab-active': view === key }"
-            @click="view = key"
+            @click="setTab(key)"
           >
             {{ name }}
           </button>
         </div>
 
         <template v-if="currentState">
+          <!-- 3つのタブ共通のツールバー (検索語はタブを切り替えても残る。件数・表示項目はタブごと) -->
+          <GameLogToolbar
+            v-model:query="query"
+            :shown="counts.shown"
+            :total="counts.total"
+            :columns="settings.columns[view]"
+            :columnOptions="columnOptions"
+            @setColumn="(key, visible) => setColumn(view, key, visible)"
+          />
           <!-- ユーザー別タブ: 自己ベストの基準の切り替え -->
           <div v-if="view === 'users'" class="flex flex-wrap items-center gap-2">
             <span class="text-sm opacity-60">{{ t('gameLog.users.bestOrder') }}</span>
@@ -69,9 +78,32 @@
               </button>
             </div>
           </div>
-          <RankingTable v-if="view === 'ranking'" v-model:best-order="bestOrder" :state="currentState" />
-          <UserStatsTable v-else-if="view === 'users'" :state="currentState" :bestOrder="bestOrder" />
-          <LogList v-else :state="currentState" />
+          <RankingTable
+            v-if="view === 'ranking'"
+            v-model:best-order="bestOrder"
+            :state="currentState"
+            :query="query"
+            :columns="settings.columns.ranking"
+            @counts="counts = $event"
+          />
+          <UserStatsTable
+            v-else-if="view === 'users'"
+            :state="currentState"
+            :bestOrder="bestOrder"
+            :query="query"
+            :columns="settings.columns.users"
+            @counts="counts = $event"
+          />
+          <LogList
+            v-else
+            :state="currentState"
+            :query="query"
+            :columns="settings.columns.logs"
+            :sortKey="settings.logSortKey"
+            :sortDirection="settings.logSortDirection"
+            @counts="counts = $event"
+            @sort="sortLogs"
+          />
         </template>
       </template>
     </section>
@@ -83,12 +115,16 @@
   import { useI18n } from 'vue-i18n'
   import type { GameStateListItemType, GameStateType, StreamGameFileType } from '@/types/api'
   import type { ConsoleStatus, RankingSortOrder } from '@/console/types'
-  import type { BestOrder } from '../scripts/summarizeState'
+  import { eventLabelOf, type BestOrder } from '../scripts/summarizeState'
   import RecordCalendar from '@/console/common/components/RecordCalendar.vue'
   import StreamList from './StreamList.vue'
   import RankingTable from './RankingTable.vue'
   import UserStatsTable from './UserStatsTable.vue'
   import LogList from './LogList.vue'
+  import GameLogToolbar from './GameLogToolbar.vue'
+  import { useGameLogView } from '../composables/useGameLogView'
+  import { useGameLogColumnLabels } from '../composables/useGameLogColumnLabels'
+  import { GAME_LOG_COLUMN_KEYS, type GameLogTab } from '../scripts/gameLogView'
 
   const { t } = useI18n()
 
@@ -112,12 +148,24 @@
     selectEventKey: [eventKey: string]
   }>()
 
-  const views = computed(() => ({
+  const views = computed<Record<GameLogTab, string>>(() => ({
     ranking: t('gameLog.body.views.ranking'),
     users: t('gameLog.body.views.users'),
     logs: t('gameLog.body.views.logs'),
   }))
-  const view = ref<keyof typeof views.value>('ranking')
+
+  // 見え方 (最後に見たタブ・タブごとの表示項目は localStorage に覚える。検索語は3つのタブで共通)
+  const { query, settings, setTab, setColumn, sortLogs } = useGameLogView()
+  const view = computed(() => settings.value.tab)
+  const { columnLabel } = useGameLogColumnLabels()
+  const columnOptions = computed(() =>
+    GAME_LOG_COLUMN_KEYS[view.value].map((key) => ({
+      key,
+      label: columnLabel(view.value, key, props.currentState),
+    }))
+  )
+  // 表示中のタブの件数 (絞り込み後 / 全件。表示中のタブが知らせてくる)
+  const counts = ref({ shown: 0, total: 0 })
 
   // 自己ベストの基準 (eventKey ごとに覚える。メモリ内のみ)
   const bestOrderByEvent = ref<Record<string, BestOrder>>({})

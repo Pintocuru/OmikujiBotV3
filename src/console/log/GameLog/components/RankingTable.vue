@@ -28,23 +28,23 @@
       <table class="table table-zebra table-sm">
         <thead>
           <tr>
-            <th class="w-16">{{ t('gameLog.ranking.columns.rank') }}</th>
-            <th>{{ t('gameLog.ranking.columns.user') }}</th>
-            <th class="text-right">{{ t('gameLog.ranking.columns.score') }}</th>
-            <th class="text-right">{{ t('gameLog.ranking.columns.createdAt') }}</th>
+            <th v-if="columns.rank" class="w-16">{{ columnLabel('ranking', 'rank', state) }}</th>
+            <th>{{ columnLabel('ranking', 'user', state) }}</th>
+            <th v-if="columns.score" class="text-right">{{ columnLabel('ranking', 'score', state) }}</th>
+            <th v-if="columns.createdAt" class="text-right">{{ columnLabel('ranking', 'createdAt', state) }}</th>
           </tr>
         </thead>
         <tbody>
           <tr v-for="row in rows" :key="row.logId">
-            <td class="font-mono">{{ rankLabel(row.rank) }}</td>
+            <td v-if="columns.rank" class="font-mono">{{ rankLabel(row.rank) }}</td>
             <td>
               <UserCell :src="row.profileImage" :name="row.userName" />
             </td>
-            <td class="text-right font-mono">
+            <td v-if="columns.score" class="text-right font-mono">
               {{ row.label }}
               <span v-if="row.showScore" class="ml-1 text-xs opacity-50">({{ formatNumber(row.score) }})</span>
             </td>
-            <td class="text-right text-xs opacity-70">{{ formatDateTime(row.createdAt) }}</td>
+            <td v-if="columns.createdAt" class="text-right text-xs opacity-70">{{ formatDateTime(row.createdAt) }}</td>
           </tr>
         </tbody>
       </table>
@@ -53,18 +53,28 @@
 </template>
 
 <script setup lang="ts">
-  import { computed, ref } from 'vue'
+  import { computed, ref, watch } from 'vue'
   import { useI18n } from 'vue-i18n'
   import type { GameStateType } from '@/types/api'
   import { useConsoleFormat } from '@/console/composables/useConsoleFormat'
   import { buildRanking } from '../scripts/summarizeState'
+  import { filterRankingRows } from '../scripts/gameLogFilter'
+  import { useGameLogColumnLabels } from '../composables/useGameLogColumnLabels'
+  import type { GameLogColumnKey } from '../scripts/gameLogView'
   import type { BestOrder } from '../scripts/summarizeState'
   import type { RankingSortOrder } from '@/console/types'
   import UserCell from '@/console/common/components/UserCell.vue'
 
   const { t } = useI18n()
   const { formatDateTime, formatNumber } = useConsoleFormat()
-  const props = defineProps<{ state: GameStateType }>()
+  const { columnLabel } = useGameLogColumnLabels()
+  const props = defineProps<{
+    state: GameStateType
+    query: string // 検索語 (ユーザー名・item)
+    columns: Record<GameLogColumnKey<'ranking'>, boolean>
+  }>()
+  // 件数 (絞り込み後 / 全件)。全件は、ユーザーごとに1件などの設定を反映した、検索前の件数
+  const emit = defineEmits<{ counts: [counts: { shown: number; total: number }] }>()
 
   // 自己ベストの基準 (高い順 / 低い順) は親 (GameLogBody) と共有する
   const bestOrder = defineModel<BestOrder>({ default: 'high' })
@@ -84,13 +94,14 @@
   const unique = ref(true)
   const limit = ref(20)
 
+  const allRows = computed(() => buildRanking(props.state, { sortOrder: sortOrder.value, unique: unique.value }))
+  // 検索で絞り込んでから、表示件数で切る (順位は絞り込む前のまま)
   const rows = computed(() =>
-    buildRanking(props.state, {
-      sortOrder: sortOrder.value,
-      unique: unique.value,
-      limit: Math.min(Math.max(Number(limit.value) || 1, 1), 200),
-    })
+    filterRankingRows(allRows.value, props.query).slice(0, Math.min(Math.max(Number(limit.value) || 1, 1), 200))
   )
+  watch([rows, allRows], () => emit('counts', { shown: rows.value.length, total: allRows.value.length }), {
+    immediate: true,
+  })
 
   // 「新しい順」は順位ではないので、メダルは付けない
   const MEDALS = ['🥇', '🥈', '🥉']

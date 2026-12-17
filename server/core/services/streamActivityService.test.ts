@@ -276,6 +276,53 @@ describe('StreamActivityTracker', () => {
     })
   })
 
+  describe('GameLog の振り分け用 (配信中の枠 ID)', () => {
+    it('meta が来る前と、枠が決まっても配信中でなければ null', async () => {
+      expect(tracker.getLiveStreamId()).toBeNull()
+      await tracker.handleMeta({ serviceId: 'a', isLive: false })
+      expect(tracker.getLiveStreamId()).toBeNull()
+    })
+
+    it('配信中は枠の ID、配信が終わったら (枠は保持されるが) null', async () => {
+      await tracker.handleMeta({ serviceId: 'a', isLive: true, startTime: T1 })
+      expect(tracker.getLiveStreamId()).toBe(ID1)
+
+      await tracker.handleMeta({ serviceId: 'a', isLive: false })
+      expect(tracker.getCurrentStreamId()).toBe(ID1)
+      expect(tracker.getLiveStreamId()).toBeNull()
+    })
+
+    it('複数サービスの同時配信は、全部終わるまで配信中', async () => {
+      await tracker.handleMeta({ serviceId: 'a', isLive: true, startTime: T1 })
+      await tracker.handleMeta({ serviceId: 'b', isLive: true, startTime: T2 })
+      await tracker.handleMeta({ serviceId: 'a', isLive: false })
+      expect(tracker.getLiveStreamId()).toBe(ID1)
+      await tracker.handleMeta({ serviceId: 'b', isLive: false })
+      expect(tracker.getLiveStreamId()).toBeNull()
+    })
+
+    it('開発サーバーの単一枠は、配信中ではない', () => {
+      tracker.startSingleFrame()
+      expect(tracker.getLiveStreamId()).toBeNull()
+    })
+
+    it('settled は、処理中の meta (復元) が終わるまで待つ', async () => {
+      let release: () => void = () => undefined
+      vi.spyOn(store, 'loadLatest').mockImplementation(() => new Promise((resolve) => (release = () => resolve(null))))
+      void tracker.handleMeta({ serviceId: 'a', isLive: true, startTime: T1 })
+
+      let done = false
+      const waiting = tracker.settled().then(() => (done = true))
+      await Promise.resolve()
+      expect(done).toBe(false)
+      expect(tracker.getLiveStreamId()).toBeNull()
+
+      release()
+      await waiting
+      expect(tracker.getLiveStreamId()).toBe(ID1)
+    })
+  })
+
   describe('開発サーバー (meta が来ない)', () => {
     it('単一枠にすぐ確定し、meta 前のコメントも枠に入る', () => {
       tracker.recordComment(comment('u1', 1, 1, 10))
