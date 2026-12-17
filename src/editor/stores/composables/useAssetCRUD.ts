@@ -1,5 +1,6 @@
 // src/editor/stores/composables/useAssetCRUD.ts
 import type { Ref } from 'vue'
+import { generateId } from '@/types/core'
 import { AssetCategorySchemaMap, AssetCategoryType, AssetCategoryDataMap, OmikujiDataType } from '@/types/OmikujiData'
 
 /**
@@ -83,6 +84,15 @@ export function useAssetCRUD(data: Ref<OmikujiDataType>, hasChanged: Ref<boolean
 
     const duplicatedItem = {
       ...item,
+      // みくじ箱の複製では、中のおみくじの ID も振り直す (箱をまたいだ ID 重複を防ぐ)
+      ...(category === 'mikuji' && 'omikuji' in item
+        ? {
+            omikuji: (item as { omikuji: { id: string; key?: string }[] }).omikuji.map((fortune) => {
+              const id = generateId()
+              return { ...fortune, id, key: id }
+            }),
+          }
+        : {}),
       id: undefined,
       key: `${key.replace(/_copy_\d+$/, '')}_copy_${Date.now()}`,
       name: `${item.name}(コピー)`,

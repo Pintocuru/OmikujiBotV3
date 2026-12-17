@@ -9,11 +9,11 @@ let last: { seconds: number; at: number; label: string } | null = null
 
 /**
  * 実行済み(previous)のシナリオが、後続(next)のシナリオをブロックしうるか。
- * next が previous より小さく、next の絶対値が 0 より大きい場合にブロック可能。
+ * next が previous より小さい場合にブロック可能 (next が 0 でも対象になる)。
  * 経過時間は考慮しないため、エディターの一覧表示でも共通して使用する。
  */
 export function canCooldownBlock(previous: number, next: number): boolean {
-  return next !== 0 && next < previous
+  return previous !== 0 && next < previous
 }
 
 /**
@@ -27,7 +27,7 @@ export type CooldownResult = { allowed: true } | ({ allowed: false } & CooldownB
 /**
  * 実行可否を判定し、通過なら今回の cooldownSeconds・名前・時刻を記録する。
  * ブロックされた場合は記録を更新しない。
- * ブロック条件: 経過秒 < |N| かつ N < S (S: 直前の値 / N: 今回の値。undefined は 0 扱い)
+ * ブロック条件: 経過秒 < |S| かつ N < S (S: 直前の値 / N: 今回の値。undefined は 0 扱い)
  * 戻り値が boolean でないのは、呼び出し側が「なぜ止まったか」を通知・ログに使うため。
  */
 export function acquireCooldown(
@@ -38,10 +38,10 @@ export function acquireCooldown(
   const n = cooldownSeconds ?? 0
   if (last) {
     const elapsed = (now - last.at) / 1000
-    if (elapsed < Math.abs(n) && canCooldownBlock(last.seconds, n)) {
+    if (elapsed < Math.abs(last.seconds) && canCooldownBlock(last.seconds, n)) {
       return {
         allowed: false,
-        remainingSeconds: Math.abs(n) - elapsed,
+        remainingSeconds: Math.abs(last.seconds) - elapsed,
         blockedBy: { label: last.label, seconds: last.seconds },
       }
     }

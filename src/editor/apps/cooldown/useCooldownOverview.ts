@@ -74,17 +74,20 @@ export function useCooldownOverview() {
       cooldownSeconds,
     })
 
+    // itemId は箱をまたいで重複しうる (箱の複製など) ため、同一判定は箱キーと合わせる
+    const isSame = (a: CooldownPeer, b: CooldownPeer) => a.boxKey === b.boxKey && a.itemId === b.itemId
+
     return items
       .map((x) => ({
         ...x,
         blockedBy: x.isActive
           ? active
-              .filter((y) => y.itemId !== x.itemId && canCooldownBlock(y.cooldownSeconds, x.cooldownSeconds))
+              .filter((y) => !isSame(y, x) && canCooldownBlock(y.cooldownSeconds, x.cooldownSeconds))
               .map(toPeer)
           : [],
         blocks: x.isActive
           ? active
-              .filter((y) => y.itemId !== x.itemId && canCooldownBlock(x.cooldownSeconds, y.cooldownSeconds))
+              .filter((y) => !isSame(y, x) && canCooldownBlock(x.cooldownSeconds, y.cooldownSeconds))
               .map(toPeer)
           : [],
       }))
