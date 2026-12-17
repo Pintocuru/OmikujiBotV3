@@ -35,7 +35,7 @@
 
       <!-- ファイル情報 -->
       <div class="flex items-center gap-2 min-w-0">
-        <span v-if="fileLabel" class="badge badge-sm truncate" :title="fileLabel">
+        <span v-if="fileLabel" class="badge badge-sm truncate" :title="metaTip">
           {{ fileLabel }}
         </span>
 
@@ -119,6 +119,11 @@
     if (!saveFileName.value) return data.value.meta.name
     return (saveScope.value === 'product' ? 'Product: ' : '') + saveFileName.value.replace('.json', '')
   })
+
+  // マウスオーバーでパッケージ名・バージョン・説明を表示する(タグ・作者は出さない)
+  const metaTip = computed(() =>
+    [data.value.meta.name, data.value.meta.version, data.value.meta.description].filter(Boolean).join('\n')
+  )
 
   // バージョン
   const currentVersion = computed(() => data.value.meta.generatorVersion)
