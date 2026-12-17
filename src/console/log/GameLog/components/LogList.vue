@@ -5,8 +5,8 @@
     <li v-for="row in shownRows" :key="row.logId" class="flex items-baseline gap-3 py-1.5 text-sm">
       <span class="w-20 shrink-0 font-mono text-xs opacity-60">{{ formatTime(row.createdAt) }}</span>
       <UserIcon :src="row.profileImage" :userName="row.userName" class="self-center" />
-      <span class="grow truncate">{{ row.userName }}</span>
-      <span class="font-mono">{{ row.label }}</span>
+      <span class="shrink-0">{{ row.userName }}</span>
+      <span class="grow break-words">{{ row.label }}</span>
       <span v-if="row.showScore" class="font-mono text-xs opacity-50">({{ formatNumber(row.score) }})</span>
     </li>
     <li v-if="rows.length > shownRows.length" class="py-2 text-center">
