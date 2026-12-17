@@ -3,8 +3,8 @@
   <div class="flex items-center justify-between bg-base-300 rounded p-2 text-sm">
     <div class="flex-1 min-w-0">
       <div
-        class="flex items-center tooltip tooltip-top"
-        :data-tip="file.meta ? `${file.meta.name} ${file.meta.version}` : undefined"
+        class="flex items-center"
+        :title="metaTip"
       >
         <!-- ファイル名 -->
         <span class="font-medium">{{ file.displayName }}</span>
@@ -97,6 +97,13 @@
   )
 
   const emit = defineEmits<{ opened: [] }>()
+
+  // マウスオーバーでパッケージ名・バージョン・説明を表示する(タグ・作者は出さない)
+  const metaTip = computed(() =>
+    props.file.meta
+      ? [props.file.meta.name, props.file.meta.version, props.file.meta.description].filter(Boolean).join('\n')
+      : undefined
+  )
 
   const { t } = useI18n()
   const managerStore = useManagerStore()
