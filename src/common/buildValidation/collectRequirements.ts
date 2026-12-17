@@ -1,7 +1,6 @@
 // src/common/buildValidation/collectRequirements.ts
 import { UiSchema } from '@/types/OmikujiData/ui/UiSchema'
 import { DATA_VERSION } from '@/version'
-import { DATA_VERSION_3_0000001007 } from '@/common/migrations/v3/renameProperties1007'
 
 /**
  * データが使っている機能(UI / レイアウト / gameScript)の抽出
@@ -61,14 +60,17 @@ export const collectRequirements = (data: unknown): PresetRequirements => {
   }
 }
 
+/** 生データのまま scriptKey などのプロパティ名で読める最初の dataVersion(これより前は旧プロパティ名) */
+const MIN_RAW_READABLE_DATA_VERSION = 3.0000001007
+
 /**
  * JSON の生データから使用機能を判定できる dataVersion か
- * - 3.0000001007 より前は、読み込み時の変換(V2→V3、steps の Record 化、scriptId→scriptKey など)で形が変わる。
- *   生データのままでは正しく拾えないので判定しない
+ * - 3.0000001007 より前は、旧プロパティ名(scriptId など)や steps の配列形式のデータで、
+ *   生データのままでは正しく拾えないので判定しない。V2 も、読み込み時の変換で形が変わるので判定しない
  * - 現行より新しいデータは読み込めないので、判定しない
  */
 export const canCollectRequirements = (dataVersion: number): boolean =>
-  dataVersion >= DATA_VERSION_3_0000001007 && dataVersion <= DATA_VERSION
+  dataVersion >= MIN_RAW_READABLE_DATA_VERSION && dataVersion <= DATA_VERSION
 
 /**
  * JSON の生データから使用機能を集める。判定できないときは undefined

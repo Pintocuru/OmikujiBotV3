@@ -1,6 +1,7 @@
 // src/common/migrations/v2/v2ToV3.ts
 //
 // v2 (dataVersion < 3) -> v3 のデータ変換。
+// 出力は現行(最新)のプロパティ名・構造。v3 内の旧形式からの変換は持たない(v2 のみ対応)。
 // v2 のデータ構造を元にしているが、実行時には v2 のスキーマを使わない。
 // 「素のJSON」を読んで v3 の形に組み替えるだけにして、最終的な検証・補完は v3 の OmikujiDataSchema に任せる。
 // ※ zod の配列は要素が1つでも不正だと配列ごと catch されるため、v3 の enum に収まらない値はここで取り除く。
@@ -13,6 +14,13 @@ const arr = (v: unknown): any[] => (Array.isArray(v) ? v : [])
 const str = (v: unknown, fallback = ''): string => (typeof v === 'string' ? v : fallback)
 const only = <T extends string>(list: readonly T[], values: unknown): T[] =>
   arr(values).filter((x): x is T => (list as readonly unknown[]).includes(x))
+
+/** from のキーを to に移す。to が既にあれば to を優先し、from は捨てる */
+function renameKey(o: Obj, from: string, to: string): Obj {
+  if (!(from in o)) return o
+  const { [from]: value, ...rest } = o
+  return to in rest ? rest : { ...rest, [to]: value }
+}
 
 /** Record を order 昇順（同値は元の順）の配列にする */
 function sortedEntries(record: unknown): [string, Obj][] {
@@ -54,7 +62,7 @@ function migrateStep(old: unknown): Obj | null {
       return {
         ...base,
         kind: 'message',
-        characterKey: f.characterKey,
+        characterKey: f.characterKey ?? '',
         iconKey: f.iconKey,
         sound: f.sound,
         soundPath: f.soundPath,
@@ -85,11 +93,21 @@ function migrateGameScript(gs: unknown): Obj[] {
     {
       kind: 'gameScript',
       delaySeconds: g.delaySeconds,
-      scriptId: g.scriptId,
+      scriptKey: g.scriptId, // scriptId -> scriptKey
       characterKey: g.characterKey ?? '',
       queryString: g.queryString ?? '',
     },
   ]
+}
+
+/** ステップ配列 -> Record(id キー)。各ステップに id(UUID)を付与する。表示順は読み込み側で delaySeconds 昇順にする */
+function stepsToRecord(steps: Obj[]): Record<string, Obj> {
+  return Object.fromEntries(
+    steps.map((step, index) => {
+      const id = globalThis.crypto?.randomUUID?.() ?? `step_${Date.now()}_${index}`
+      return [id, { ...step, id }]
+    })
+  )
 }
 
 function migrateSteps(old: Obj): Obj[] {
@@ -111,7 +129,7 @@ function migrateSteps(old: Obj): Obj[] {
 
 function migrateCriteria(c: unknown): Obj {
   const o = obj(c)
-  return { ...o, conditions: only(criteriaThresholdConditions, o.conditions) }
+  return { ...renameKey(o, 'userName', 'usernames'), conditions: only(criteriaThresholdConditions, o.conditions) }
 }
 
 function migrateLottery(old: Obj): Obj {
@@ -130,9 +148,9 @@ function specialType(old: Obj): string {
 }
 
 /**
- * おみくじアイテムのインライン steps を assets.scenarios へ切り出す(stepKey 方式)。
+ * おみくじアイテムのインライン steps を assets.scenarios へ切り出す(scenarioKey 方式)。
  * 中身が同一の steps は1つのシナリオにまとめる(まとめる対象は、ここで生成したシナリオ同士)。
- * 戻り値は stepKey。
+ * 戻り値は scenarioKey。
  */
 type ScenarioExtractor = (steps: Obj[], preferredKey: string, old: Obj) => string
 
@@ -150,7 +168,7 @@ function createScenarioExtractor(scenarios: Obj): ScenarioExtractor {
     let key = preferredKey
     while (has(key)) key += '_'
 
-    scenarios[key] = { ...baseRecord(old), id: undefined, key, order: seq++, steps }
+    scenarios[key] = { ...baseRecord(old), id: undefined, key, order: seq++, steps: stepsToRecord(steps) }
     bySignature.set(signature, key)
     return key
   }
@@ -181,8 +199,8 @@ function migrateOmikujiItem(oldItem: unknown, scenarioKey: string, extractScenar
 
   return {
     ...base,
-    kind: 'steps',
-    stepKey: extractScenario(migrateSteps(old), scenarioKey, old),
+    kind: 'scenario',
+    scenarioKey: extractScenario(migrateSteps(old), scenarioKey, old),
     cooldownSeconds: typeof old.actionCooldownSeconds === 'number' ? old.actionCooldownSeconds : undefined,
   }
 }
@@ -204,7 +222,7 @@ function migrateTrigger(from: string, trigger: unknown): Obj | undefined {
   switch (from) {
     case 'comments':
       // v3 から syoken / count 条件は廃止
-      return { ...t, conditions: only(commentTriggerConditions, t.conditions) }
+      return { ...renameKey(t, 'userName', 'usernames'), conditions: only(commentTriggerConditions, t.conditions) }
     case 'reactions':
       return { ...t, reactions: only(reactionKeys, t.reactions) }
     case 'metas':
@@ -238,7 +256,7 @@ function migrateEvents(old: Obj, mikuji: Obj, scenarios: Obj): Obj {
       }
 
       const trigger = migrateTrigger(from, ev.trigger)
-      const event: Obj = { ...baseRecord(ev), kind, omikujiKey: boxKey }
+      const event: Obj = { ...baseRecord(ev), kind, mikujiKey: boxKey }
       if (trigger) event.trigger = trigger
       if (from === 'timers') {
         event.mode = ev.mode
@@ -275,7 +293,9 @@ function migrateImages(image: unknown): Obj {
       result[key] = {
         label: img.label,
         src: img.src,
-        ...(img.animation && typeof img.animation === 'object' ? { animation: img.animation } : {}),
+        ...(img.animation && typeof img.animation === 'object'
+          ? { animation: renameKey(img.animation as Obj, 'duration', 'durationSeconds') }
+          : {}),
       }
     }
   }
@@ -361,11 +381,11 @@ function migrateSettings(settings: unknown): Obj {
 export function migrateV2ToV3(data: unknown): Obj {
   const old = obj(data)
   const mikuji: Obj = {}
-  // actionSets 由来のシナリオを先に作り、おみくじアイテムのインライン steps はそこへ追加する(stepKey 方式)
+  // actionSets 由来のシナリオを先に作り、おみくじアイテムのインライン steps はそこへ追加する(scenarioKey 方式)
   const scenarios = migrateRecord(old.actionSets, (key, a) => ({
     ...baseRecord(a),
     key,
-    steps: migrateSteps(a),
+    steps: stepsToRecord(migrateSteps(a)),
   }))
   const events = migrateEvents(old, mikuji, scenarios)
 

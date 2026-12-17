@@ -3,10 +3,8 @@ import { OmikujiDataSchema, OmikujiDataType } from '@/types/OmikujiData'
 import { collectParseIssues, ParseIssue } from '@/types/core/ParseIssues'
 import { notify } from '@/common/Notice/notify'
 import { APP_VERSION, DATA_VERSION } from '@/version'
-import { ensureSampleCharacters } from './v3/sampleCharacter'
-import { migrateV2ToV3 } from './v2/v2ToV3'
-import { DATA_VERSION_3_0000001005, migrateStepsArrayToRecord } from './v3/stepsArrayToRecord'
-import { DATA_VERSION_3_0000001007, migrateRenameProperties1007 } from './v3/renameProperties1007'
+import { ensureSampleCharacters } from './ensureSampleCharacters'
+import { migrateV2ToV3 } from './v2ToV3'
 
 /** これ未満の dataVersion は旧形式（v2 以前）。v3 の形式へ変換が必要 */
 const LEGACY_DATA_VERSION_LIMIT = 3
@@ -67,6 +65,7 @@ export function normalizeData(data: unknown): NormalizeResult {
   /**
    * マイグレーション実行
    * v2 -> v3 : events/assets/ui へのネスト、キー名の変更、廃止項目の削除
+   * (出力は現行の形式。v3 のデータはここでは変換しない)
    */
   if (incomingVersion < LEGACY_DATA_VERSION_LIMIT) {
     console.log(`Migrating data from v${incomingVersion} to v${LEGACY_DATA_VERSION_LIMIT}...`)
@@ -74,22 +73,6 @@ export function normalizeData(data: unknown): NormalizeResult {
     notify.warning('古いバージョンのデータを変換しました', {
       text: `v${incomingVersion} → v${LEGACY_DATA_VERSION_LIMIT} 形式に変換し、廃止された項目は破棄しました。`,
     })
-  }
-
-  /**
-   * v3.0000001004 以前(v2 変換後を含む) -> 3.0000001005 : scenarios の steps を 配列 -> Record(id キー) へ
-   * 変換しないと、配列の steps は検証で全て除外される
-   */
-  if (incomingVersion < DATA_VERSION_3_0000001005) {
-    updatedData = migrateStepsArrayToRecord(updatedData)
-  }
-
-  /**
-   * v3.0000001006 以前(v2 変換後を含む) -> 3.0000001007 : プロパティ名の変更
-   * stepKey -> scenarioKey / scriptId -> scriptKey / userName -> usernames / duration -> durationSeconds / characterKey の null -> ''
-   */
-  if (incomingVersion < DATA_VERSION_3_0000001007) {
-    updatedData = migrateRenameProperties1007(updatedData)
   }
 
   // スキーマで保証
