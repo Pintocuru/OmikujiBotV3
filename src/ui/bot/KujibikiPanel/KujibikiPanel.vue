@@ -13,6 +13,7 @@
   import { useAppCharacters } from '@/ui/common/useAppCharacters'
   import { useAppStore } from '@/generator/stores/useAppStore'
   import { resolveKujibikiCharacter } from './composables/resolveKujibikiCharacter'
+  import { useKujibikiGameLogSaver } from './composables/useKujibikiGameLogSaver'
 
   const appStore = useAppStore()
   const settings = computed(() => KujibikiPanelSchema.parse(appStore.data.ui?.settings?.kujibikiPanel ?? {}))
@@ -25,6 +26,9 @@
     displaySeconds: settings.value.displaySeconds,
     userIconSize: 12,
   })
+
+  // 表示内容を console の GameLog に記録する
+  useKujibikiGameLogSaver(messages)
 
   // displaySeconds === 0 → 常時表示（常に最新メッセージ1件を直接参照）
   // displaySeconds !== 0 → useBotDisplay 経由でタイムアウト管理（display.visible で Leave アニメーション）
