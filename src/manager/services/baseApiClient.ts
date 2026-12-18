@@ -1,7 +1,7 @@
 // src/manager/services/baseApiClient.ts
 import { ref } from 'vue'
 import axios, { AxiosInstance, AxiosError } from 'axios'
-import { getErrorMessage, normalizeApiResponse, NormalizedResponse } from './apiServiceUtils'
+import { getErrorMessage, normalizeApiResponse, NormalizedResponse, resolveErrorMessage } from './apiServiceUtils'
 import { SERVER_EXPRESS_URL, SERVER_PLUGIN_URL, isDev } from '@/common/AppEnv'
 import { API_ACTION, ExtensionActionName, GetActionName, PostActionName } from '@server/api/actions'
 
@@ -16,7 +16,7 @@ export class ConnectionError extends Error {
  * サーバが code 200 以外を返したときのエラー
  * (HTTP 自体は 200 で、レスポンス body の code に入ってくる)
  */
-class ApiError extends Error {
+export class ApiError extends Error {
   constructor(
     message: string,
     readonly code: number,
@@ -118,10 +118,15 @@ export abstract class BaseApiClient {
 
   /**
    * レスポンスコードをチェック
+   * 第2引数は呼び出したアクション名 (メッセージは apiServiceUtils の ERROR_MESSAGES に一本化)。アクション名以外なら、そのままメッセージに使う
    */
-  protected validateResponse(response: NormalizedResponse<any>, errorMessage: string): void {
+  protected validateResponse(response: NormalizedResponse<any>, actionOrMessage: string): void {
     if (response.code !== 200) {
-      throw new ApiError(`${errorMessage} (code: ${response.code})`, response.code, response.data?.error)
+      throw new ApiError(
+        `${resolveErrorMessage(actionOrMessage)} (code: ${response.code})`,
+        response.code,
+        response.data?.error
+      )
     }
   }
 

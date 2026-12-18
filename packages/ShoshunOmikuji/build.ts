@@ -3,10 +3,10 @@ import { definePackage } from '@tools/viteBuild'
 import { PackageProject, PackageVariant } from '@tools/types'
 
 const PROJECT: PackageProject = {
-  title: '初春おみくじ2027',
-  description: '巫女さん手製の、真面目なおみくじ。大凶の代わりに「残念賞」が入ってるよ。',
+  title: '初春おみくじ',
+  description: '文語調の、ちょっと本格的なおみくじ。願事・待人・失物など、伝統の9カテゴリから一言添えます。',
   author: 'Pintocuru(せすじピンとしてます)',
-  tags: ['おみくじ', '初春おみくじ', '占い'],
+  tags: ['おみくじ', '初春おみくじ', '初詣'],
   boothId: '',
   licenseLabel: '利用規約に準拠',
 }

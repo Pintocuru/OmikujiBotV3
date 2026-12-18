@@ -17,7 +17,7 @@ class GameConfigApiService extends BaseApiClient {
   async loadConfig(gameKey: string): Promise<GameConfigValueType | null> {
     const response = await this.get(API_ACTION.loadGameConfig.action, { gameKey })
     if (response.code === 404) return null
-    this.validateResponse(response, 'ゲームの設定の読み込みに失敗しました')
+    this.validateResponse(response, API_ACTION.loadGameConfig.action)
 
     return LoadGameConfigResponseSchema.parse(response.data).config
   }
@@ -25,7 +25,7 @@ class GameConfigApiService extends BaseApiClient {
   /** 設定を保存 (同じ gameKey なら上書き) */
   async saveConfig(gameKey: string, config: GameConfigValueType): Promise<SaveGameConfigResponseType> {
     const response = await this.post(API_ACTION.saveGameConfig.action, { gameKey, config })
-    this.validateResponse(response, 'ゲームの設定の保存に失敗しました')
+    this.validateResponse(response, API_ACTION.saveGameConfig.action)
 
     return SaveGameConfigResponseSchema.parse(response.data)
   }

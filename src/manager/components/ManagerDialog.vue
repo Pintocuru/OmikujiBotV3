@@ -42,6 +42,7 @@
             <ManagerProductSection v-if="showProductPresets" @opened="open = false" />
           </template>
           <ManagerPackageList v-else-if="tab === 'packages' && open" :key="packageListKey" @open="onOpenPackage" />
+          <div v-else class="text-xs opacity-70 text-center py-4">{{ t('manager.messages.connectionCheck') }}</div>
         </div>
       </div>
 

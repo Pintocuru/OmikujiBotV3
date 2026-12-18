@@ -29,8 +29,8 @@
         </span>
         <span
           v-else-if="layoutRepairTip"
-          class="badge badge-error badge-xs tooltip tooltip-top"
-          :data-tip="buildMismatchTip"
+          class="badge badge-warning badge-xs tooltip tooltip-top"
+          :data-tip="layoutRepairTip"
         >
           {{ t('manager.files.buildUnsupported') }}
         </span>
@@ -41,9 +41,7 @@
       <!-- 設定を読み込む -->
       <button
         @click="onApply"
-        :disabled="
-          managerStore.isLoading || managerStore.isAnyLoading || status === 'unsupported' || !!buildMismatchTip
-        "
+        :disabled="managerStore.isAnyLoading || status === 'unsupported' || !!buildMismatchTip"
         class="btn btn-xs btn-primary tooltip tooltip-top"
         :data-tip="
           buildMismatchTip ??
@@ -59,13 +57,13 @@
         :folders="availableFolders"
         :current-folder="file.folder"
         :show-move="isDev"
-        :scope="scope"
         :disable-delete="managerStore.isDeletingFile(file.name, scope) || managerStore.isAnyLoading"
         :disabled="managerStore.isAnyLoading"
         @move="(folder) => managerStore.moveFile(file.name, folder, scope)"
         @duplicate="managerStore.duplicateFile(file.name, scope)"
         @delete="managerStore.deleteFile(file.name, scope)"
         @rename="(name) => managerStore.renameFile(file.name, name, scope)"
+        @partial-load="emit('partialLoad')"
       />
     </div>
   </div>
@@ -79,21 +77,20 @@
   import { isDev } from '@/common/AppEnv'
   import FileMenuDropdown from './FileMenuDropdown.vue'
   import { useManagerStore } from '@/manager/stores/useManagerStore'
-  import { getDataVersionStatus } from '@/manager/services/apiServiceUtils'
+  import { formatFileDate, getDataVersionStatus } from '@/manager/services/apiServiceUtils'
   import { findUnsupported, formatBuildMismatchMessage } from '@/common/buildValidation/validateAgainstBuild'
   import { Download } from '@lucide/vue'
 
   const props = withDefaults(
     defineProps<{
       file: FileItem
-      formatFileDate: (date: string) => string
       availableFolders: string[]
       scope?: PresetScope
     }>(),
     { scope: 'data' }
   )
 
-  const emit = defineEmits<{ opened: [] }>()
+  const emit = defineEmits<{ opened: []; partialLoad: [] }>()
 
   // マウスオーバーでパッケージ名・バージョン・説明を表示する(タグ・作者は出さない)
   const metaTip = computed(() =>

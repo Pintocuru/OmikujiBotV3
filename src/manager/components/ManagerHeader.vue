@@ -2,7 +2,7 @@
 <template>
   <div class="flex items-center justify-between">
     <div class="flex items-center gap-2">
-      <ApiModeBadge @changed="managerStore.fetchFileList()" />
+      <ApiModeBadge @changed="onModeChanged" />
       <h2 class="text-lg font-bold text-primary-content">{{ t('manager.title') }}</h2>
     </div>
 
@@ -44,6 +44,7 @@
   import { useI18n } from 'vue-i18n'
   import ApiModeBadge from './ApiModeBadge.vue'
   import { useManagerStore } from '@/manager/stores/useManagerStore'
+  import { showProductPresets } from '@/common/AppEnv'
   import { ChevronsDown, ChevronsUp } from '@lucide/vue'
 
   // 並び替え・フォルダ開閉はプリセット一覧用なので、パッケージ一覧では隠す
@@ -51,6 +52,12 @@
 
   const { t } = useI18n()
   const managerStore = useManagerStore()
+
+  // サーバーを切り替えたら、一覧を取り直す (Product は Express のときだけ)
+  const onModeChanged = () => {
+    void managerStore.fetchFileList()
+    if (showProductPresets && managerStore.isExpressMode) void managerStore.fetchFileList('product')
+  }
 
   const expandAllFolders = () => {
     managerStore.openFolders = new Set(managerStore.folderKeys)

@@ -1,6 +1,6 @@
 // src/manager/stores/useApiFileActions.ts
 import { DataManagerType } from '@/manager/types'
-import { AsyncActionHandler } from './useApiCore'
+import { AsyncActionHandler, reportApiError } from './useApiCore'
 import { configApi } from '@/manager/services/configApi'
 import {
   ensureJsonExtension,
@@ -18,6 +18,11 @@ import i18n from '@/i18n/editorI18n'
 const t = (key: string, named?: Record<string, unknown>) => (named ? i18n.global.t(key, named) : i18n.global.t(key))
 
 export function useFileActions(state: DataManagerType, handleAsyncAction: AsyncActionHandler) {
+  // 接続できたことを記録する (Product は、本家の接続状態に影響させない)
+  const markConnected = (scope: PresetScope) => {
+    if (scope === 'data') state.isServerConnected.value = true
+  }
+
   // ファイル一覧取得 (Product は、本家の接続状態・ローディング表示に影響させない)
   const fetchFileList = async (scope: PresetScope = 'data') => {
     if (scope === 'product') return await refreshProductFiles(state)
@@ -32,23 +37,27 @@ export function useFileActions(state: DataManagerType, handleAsyncAction: AsyncA
 
   // ファイル複製
   const duplicateFile = async (fileName: string, scope: PresetScope = 'data') => {
-    return await handleAsyncAction(async () => {
-      const configData = await configApi.loadConfig(fileName, scope)
-      // 既存のファイルを上書きしないよう、重ならない名前にする
-      const duplicateName = generateCopyName(
-        fileName,
-        filesOf(state, scope).value.map((f) => f.name)
-      )
+    return await handleAsyncAction(
+      async () => {
+        const configData = await configApi.loadConfig(fileName, scope)
+        // 既存のファイルを上書きしないよう、重ならない名前にする
+        const duplicateName = generateCopyName(
+          fileName,
+          filesOf(state, scope).value.map((f) => f.name)
+        )
 
-      await configApi.saveConfig(duplicateName, JSON.stringify(configData), scope)
-      await fetchFileList(scope)
+        await configApi.saveConfig(duplicateName, JSON.stringify(configData), scope)
+        await fetchFileList(scope)
 
-      // 成功トースト
-      const displayName = fileName.split('/').pop()!.replace('.json', '')
-      notify.success(t('manager.messages.fileDuplicated', { name: displayName }))
-      state.isServerConnected.value = true
-      return null
-    }, 'isSaving')
+        // 成功トースト
+        const displayName = fileName.split('/').pop()!.replace('.json', '')
+        notify.success(t('manager.messages.fileDuplicated', { name: displayName }))
+        markConnected(scope)
+        return null
+      },
+      'isSaving',
+      scope
+    )
   }
 
   // ファイルを別フォルダへ移動
@@ -58,14 +67,18 @@ export function useFileActions(state: DataManagerType, handleAsyncAction: AsyncA
 
     if (fromName === toName) return
 
-    return await handleAsyncAction(async () => {
-      await configApi.moveConfig(fromName, toName, scope)
-      await fetchFileList(scope)
+    return await handleAsyncAction(
+      async () => {
+        await configApi.moveConfig(fromName, toName, scope)
+        await fetchFileList(scope)
 
-      // 成功トースト
-      const destination = toFolder ? `"${toFolder}"` : 'ルート'
-      notify.success(t('manager.messages.fileMoved', { name: fromName.replace('.json', ''), destination }))
-    }, 'isLoading')
+        // 成功トースト
+        const destination = toFolder ? `"${toFolder}"` : t('manager.folders.root')
+        notify.success(t('manager.messages.fileMoved', { name: fromName.replace('.json', ''), destination }))
+      },
+      'isLoading',
+      scope
+    )
   }
 
   // ファイル名変更
@@ -91,18 +104,22 @@ export function useFileActions(state: DataManagerType, handleAsyncAction: AsyncA
       return null
     }
 
-    return await handleAsyncAction(async () => {
-      // データ読み込み → 新しい名前で保存 → 古いファイルを削除
-      const configData = await configApi.loadConfig(oldFileName, scope)
-      await configApi.saveConfig(finalName, JSON.stringify(configData), scope)
-      await configApi.deleteConfig(oldFileName, scope)
-      await fetchFileList(scope)
+    return await handleAsyncAction(
+      async () => {
+        // データ読み込み → 新しい名前で保存 → 古いファイルを削除
+        const configData = await configApi.loadConfig(oldFileName, scope)
+        await configApi.saveConfig(finalName, JSON.stringify(configData), scope)
+        await configApi.deleteConfig(oldFileName, scope)
+        await fetchFileList(scope)
 
-      notify.success(t('manager.messages.fileRenamed', { oldName: oldFileName.replace('.json', ''), newName }))
+        notify.success(t('manager.messages.fileRenamed', { oldName: oldFileName.replace('.json', ''), newName }))
 
-      state.isServerConnected.value = true
-      return null
-    }, 'isSaving')
+        markConnected(scope)
+        return null
+      },
+      'isSaving',
+      scope
+    )
   }
 
   // ファイル削除（確認ダイアログ）
@@ -122,18 +139,14 @@ export function useFileActions(state: DataManagerType, handleAsyncAction: AsyncA
       await configApi.deleteConfig(fileName, scope)
 
       const files = filesOf(state, scope).value
-      const index = files.findIndex((f: any) => f.name === fileName)
+      const index = files.findIndex((f) => f.name === fileName)
       if (index >= 0) files.splice(index, 1)
 
       notify.success(t('manager.messages.fileDeleted', { name: displayName }))
-      state.isServerConnected.value = true
+      markConnected(scope)
     } catch (error) {
       console.error('API Error:', error)
-      state.isServerConnected.value = false
-
-      // エラーダイアログ
-      const message = `${(error as Error).message}\n${t('manager.messages.connectionCheck')}`
-      void dialog.alert({ tone: 'error', title: '接続エラー', text: message })
+      reportApiError(state, error, scope)
     } finally {
       state.isDeletingFileMap.delete(deletingKey)
     }

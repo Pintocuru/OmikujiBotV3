@@ -12,18 +12,19 @@ import { toFileItem } from './apiServiceUtils'
 class GeneratorApiService extends BaseApiClient {
   /**
    * Generatorファイルを読み込み（存在しない場合は null を返す）
+   * 接続できないときも null を返す。区別したい呼び出し側は rethrowConnectionError で ConnectionError を受け取る
    */
-  async loadGeneratorConfig(id?: string): Promise<any | null> {
+  async loadGeneratorConfig(id?: string, options: { rethrowConnectionError?: boolean } = {}): Promise<any | null> {
     try {
       const fileName = this.getGeneratorFileName(id)
       const response = await this.get(API_ACTION.loadGenerator.action, { fileName })
 
       if (response.code === 404) return null
-      this.validateResponse(response, 'ジェネレーター設定の読み込みに失敗しました')
+      this.validateResponse(response, API_ACTION.loadGenerator.action)
 
       return response.data
     } catch (err) {
-      if (err instanceof ConnectionError) return null
+      if (err instanceof ConnectionError && !options.rethrowConnectionError) return null
       throw err
     }
   }
@@ -33,7 +34,7 @@ class GeneratorApiService extends BaseApiClient {
    */
   async listPackages(): Promise<FileItem[]> {
     const response = await this.get<{ name: string; modified: string }[]>(API_ACTION.listPackages.action)
-    this.validateResponse(response, 'パッケージ一覧の取得に失敗しました')
+    this.validateResponse(response, API_ACTION.listPackages.action)
 
     return response.data.map(toFileItem)
   }
@@ -43,7 +44,7 @@ class GeneratorApiService extends BaseApiClient {
    */
   async deletePackage(fileName: string): Promise<void> {
     const response = await this.post(API_ACTION.deletePackage.action, { fileName })
-    this.validateResponse(response, 'パッケージの削除に失敗しました')
+    this.validateResponse(response, API_ACTION.deletePackage.action)
   }
 
   /**
@@ -53,7 +54,7 @@ class GeneratorApiService extends BaseApiClient {
     const fileName = this.getGeneratorFileName()
 
     const response = await this.post(API_ACTION.saveGenerator.action, { data, fileName })
-    this.validateResponse(response, 'ジェネレーター設定の保存に失敗しました')
+    this.validateResponse(response, API_ACTION.saveGenerator.action)
     return response.data
   }
 

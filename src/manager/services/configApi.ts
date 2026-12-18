@@ -27,7 +27,7 @@ class ConfigApiService extends BaseApiClient {
     const response = await this.get<
       { name: string; modified: string; meta?: MetaDataType; requirements?: PresetRequirements }[]
     >(API_ACTION.listPresetFiles.action, scopeParams(scope))
-    this.validateResponse(response, 'ファイル一覧の取得に失敗しました')
+    this.validateResponse(response, API_ACTION.listPresetFiles.action)
 
     return response.data.map(toFileItem)
   }
@@ -45,7 +45,7 @@ class ConfigApiService extends BaseApiClient {
     if (response.code === 404) {
       throw new Error('設定ファイルが見つかりませんでした (404)')
     }
-    this.validateResponse(response, '設定の読み込みに失敗しました')
+    this.validateResponse(response, API_ACTION.loadPresetFile.action)
 
     return response.data
   }
@@ -55,7 +55,7 @@ class ConfigApiService extends BaseApiClient {
    */
   async moveConfig(fromName: string, toName: string, scope: PresetScope = 'data'): Promise<void> {
     const response = await this.post(API_ACTION.movePresetFile.action, { fromName, toName, ...scopeParams(scope) })
-    this.validateResponse(response, '設定ファイルの移動に失敗しました')
+    this.validateResponse(response, API_ACTION.movePresetFile.action)
   }
 
   /**
@@ -70,7 +70,7 @@ class ConfigApiService extends BaseApiClient {
       ...scopeParams(scope),
     })
 
-    this.validateResponse(response, '設定の保存に失敗しました')
+    this.validateResponse(response, API_ACTION.savePresetFile.action)
 
     return finalFileName
   }
@@ -83,7 +83,7 @@ class ConfigApiService extends BaseApiClient {
       fileName: ensureJsonExtension(fileName),
       ...scopeParams(scope),
     })
-    this.validateResponse(response, '設定ファイルの削除に失敗しました')
+    this.validateResponse(response, API_ACTION.deletePresetFile.action)
   }
 }
 

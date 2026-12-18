@@ -12,10 +12,10 @@
             v-for="file in block.files"
             :key="file.name"
             :file="file"
-            :format-file-date="formatFileDate"
             :available-folders="folders"
             :scope="scope"
             @opened="emit('opened')"
+            @partial-load="onPartialLoad(file)"
           />
         </div>
 
@@ -36,10 +36,10 @@
               v-for="file in block.files"
               :key="file.name"
               :file="file"
-              :format-file-date="formatFileDate"
               :available-folders="folders"
               :scope="scope"
               @opened="emit('opened')"
+              @partial-load="onPartialLoad(file)"
             />
           </div>
         </div>
@@ -54,6 +54,9 @@
       <span class="loading loading-spinner loading-xs mr-2"></span>
       {{ t('manager.files.loading') }}
     </div>
+
+    <!-- 部分読み込みのプレビュー (一覧で1つだけ持つ) -->
+    <ConfigImportModal v-if="importManager.showPreviewModal.value" :import-manager="importManager" />
   </div>
 </template>
 
@@ -62,8 +65,12 @@
   import { useI18n } from 'vue-i18n'
   import { useManagerStore } from '@/manager/stores/useManagerStore'
   import ManagerFileItem from './ManagerFileItem.vue'
-  import { formatFileDate, scopedKey } from '@/manager/services/apiServiceUtils'
+  import { scopedKey } from '@/manager/services/apiServiceUtils'
+  import type { FileItem } from '@/manager/types'
   import type { PresetScope } from '@server/api/actions'
+  import { useImportManager } from '@/editor/helpers/presetsImport/composables/useImportManager'
+  import ConfigImportModal from '@/editor/helpers/presetsImport/ConfigImportModal.vue'
+  import { dialog } from '@/common/Dialog/dialogState'
   import { Folder, ChevronDown, ChevronRight } from '@lucide/vue'
 
   // scope: 本家の一覧 (data) か、Product の一覧 (product。開発用)
@@ -72,6 +79,7 @@
 
   const { t } = useI18n()
   const managerStore = useManagerStore()
+  const importManager = useImportManager()
 
   const isProduct = computed(() => props.scope === 'product')
   const files = computed(() => (isProduct.value ? managerStore.productFiles : managerStore.availableFiles))
@@ -83,6 +91,44 @@
   // 検索中は該当ファイルを見逃さないよう、全フォルダを開いて表示する
   const isOpen = (folder: string) =>
     managerStore.searchQuery.trim() !== '' || managerStore.openFolders.has(scopedKey(folder, props.scope))
+
+  // 部分読み込み
+  const onPartialLoad = async (file: FileItem) => {
+    if (importManager.isLoading.value) return
+
+    try {
+      const fileData = await managerStore.fetchFileData(file.name, props.scope)
+      const result = await importManager.loadFromJsonData(fileData)
+
+      if (!result.success) {
+        if (result.error === 'invalid-metadata') {
+          await dialog.alert({
+            tone: 'error',
+            title: t('manager.messages.invalidFile'),
+            text: t('manager.messages.notOmikujiData'),
+          })
+        } else {
+          await dialog.alert({
+            tone: 'error',
+            title: t('manager.messages.loadError'),
+            text: result.error || t('manager.messages.unknownError'),
+          })
+        }
+        return
+      }
+
+      importManager.generatePreview()
+      importManager.openPreviewModal()
+    } catch (error) {
+      console.error('Partial load error:', error)
+
+      await dialog.alert({
+        tone: 'error',
+        title: t('manager.messages.loadFailed'),
+        text: t('manager.messages.checkConsole'),
+      })
+    }
+  }
 
   const toggleFolder = (folder: string) => {
     const key = scopedKey(folder, props.scope)

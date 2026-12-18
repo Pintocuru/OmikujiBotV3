@@ -18,7 +18,7 @@ class PadApiService extends BaseApiClient {
   /** ボタンが押されたことをサーバーに伝える */
   async trigger(padId: PadIdType): Promise<PadTriggerResponseType> {
     const response = await this.post(API_ACTION.triggerPad.action, { padId })
-    this.validateResponse(response, 'ポン出しの発火に失敗しました')
+    this.validateResponse(response, API_ACTION.triggerPad.action)
 
     return PadTriggerResponseSchema.parse(response.data)
   }
@@ -29,7 +29,7 @@ class PadApiService extends BaseApiClient {
    */
   async loadStatus(since?: number): Promise<PadStatusResponseType> {
     const response = await this.get(API_ACTION.loadPadStatus.action, { since })
-    this.validateResponse(response, 'ポン出しの状態の取得に失敗しました')
+    this.validateResponse(response, API_ACTION.loadPadStatus.action)
 
     return PadStatusResponseSchema.parse(response.data)
   }
