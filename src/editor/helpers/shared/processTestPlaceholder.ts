@@ -16,8 +16,8 @@ export const processTestPlaceholder = (
   placeholders: Record<string, PlaceholderType>
 ): { text: string; hasError: boolean } => {
   try {
-    // プレースホルダー
-    const contentPlaceholder = new ContentPlaceholder(placeholders)
+    // プレースホルダー (評価ブロックの変数が無いので、値の condition は無視してすべての値から抽選する)
+    const contentPlaceholder = new ContentPlaceholder(placeholders, { ignoreConditions: true })
     const context = new PlaceholderContext()
     context.updateValues(getDefaultPlaceholdersShortLabels((key) => i18n.global.t(key)))
     contentPlaceholder.updateResolvedValues(Object.fromEntries(context))

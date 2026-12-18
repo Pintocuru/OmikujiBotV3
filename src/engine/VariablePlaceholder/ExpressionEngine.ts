@@ -239,6 +239,39 @@ export class ExpressionEngine extends Map<string, string | number> {
   }
 
   /**
+   * 条件式を評価して真偽を返す(変数は更新しない。代入式を書いても、保存されない)
+   * - 空の式は true。未定義の変数は 0 として扱う(evaluateExpression と同じ)
+   * - 書き間違い(構文エラー)は例外を投げる
+   */
+  evaluateCondition(expression: string): boolean {
+    const text = normalizeExpressionText(joinExpressionLines(stripExpressionComments(expression))).trim()
+    if (!text) return true
+
+    const context = this.buildContext()
+    const expr = this.parser.parse(text)
+    for (const varName of expr.variables()) {
+      if (!(varName in context)) context[varName] = 0
+    }
+
+    const result = expr.evaluate(context)
+    return typeof result === 'string' ? result !== '' : Boolean(result)
+  }
+
+  /**
+   * 条件式の構文だけを確認する(評価はしない)。問題がなければ null、あればエラーメッセージを返す
+   */
+  checkSyntax(expression: string): string | null {
+    const text = normalizeExpressionText(joinExpressionLines(stripExpressionComments(expression))).trim()
+    if (!text) return null
+    try {
+      this.parser.parse(text)
+      return null
+    } catch (error) {
+      return error instanceof Error ? error.message : String(error)
+    }
+  }
+
+  /**
    * 複合代入を通常の代入に書き換える: `x += a * 2` → `x = x + (a * 2)`
    * (右辺を括弧で囲むので、`x -= 1 + 1` も `x = x - (1 + 1)` として計算される)
    */
@@ -275,4 +308,15 @@ export class ExpressionEngine extends Map<string, string | number> {
     }
     return context
   }
+}
+
+// 構文チェック専用の共有インスタンス(エディターの入力中に何度も呼ばれるので、Parser を使い回す)
+let syntaxChecker: ExpressionEngine | undefined
+
+/**
+ * 条件式の構文を確認する。問題がなければ null、あればエラーメッセージを返す
+ */
+export function checkConditionSyntax(expression: string): string | null {
+  syntaxChecker ??= new ExpressionEngine()
+  return syntaxChecker.checkSyntax(expression)
 }

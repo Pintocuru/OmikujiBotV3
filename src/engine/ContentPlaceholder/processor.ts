@@ -9,6 +9,7 @@ import {
 import { findMatchingClosingBracket, isInlineRandomSyntax, parseInlineValues, selectRandomValue } from './parser'
 import { drawByWeight } from '@/engine/DrawOmikuji/DrawOmikuji'
 import { replaceDisplayVariables } from '@/engine/DisplayVariable/DisplayVariableResolver'
+import { ExpressionEngine } from '@/engine/VariablePlaceholder/ExpressionEngine'
 
 /**
  * プレースホルダー処理のメインクラス
@@ -18,6 +19,11 @@ import { replaceDisplayVariables } from '@/engine/DisplayVariable/DisplayVariabl
  * - <<placeholderId>> : 定義済みプレースホルダーからランダム選択
  * - <<'value1','value2','value3'>> : インラインでランダム選択
  * - <<id_[[変数名]]>> : ID 内の [[変数名]] を現在の変数値に置き換えてから解決 (未定義なら未解決のまま残す)
+ *
+ * 値に condition (評価ブロックの式) があるときは、現在の変数値で評価して、合う値だけを抽選の対象にする:
+ * - 条件に合う値が1つ以上ある → その中だけで抽選 (条件なしの値は混ぜない)
+ * - 1つも合わない → 条件なしの値だけで抽選 (条件なしの値も無ければ、未解決のまま残す)
+ * - 条件の式にエラーがある値は、合わないものとして扱う
  */
 export class ContentPlaceholder {
   private readonly placeholderMap: Map<string, PlaceholderType> = new Map()
@@ -26,8 +32,17 @@ export class ContentPlaceholder {
   private static readonly PLACEHOLDER_PATTERN = /<<([\s\S]+?)>>/g
   private static readonly MAX_RECURSION_DEPTH = 10
   private static readonly MAX_REPLACEMENTS = 20
+  // 条件の評価に使う式エンジン(条件付きの値があるときだけ作る)
+  private conditionEngine?: ExpressionEngine
 
-  constructor(placeholderSources: Record<string, PlaceholderType>) {
+  /**
+   * @param options.ignoreConditions true のとき、値の condition を無視してすべての値から抽選する
+   *   (エディターのテスト投稿のように、評価ブロックの変数が無い場面で使う)
+   */
+  constructor(
+    placeholderSources: Record<string, PlaceholderType>,
+    private readonly options: { ignoreConditions?: boolean } = {}
+  ) {
     for (const placeholder of Object.values(placeholderSources)) {
       this.placeholderMap.set(placeholder.key, placeholder)
     }
@@ -173,11 +188,50 @@ export class ContentPlaceholder {
       return originalMatch
     }
 
-    // ランダム抽選で値を選択
-    const selectedValue = selectValue(placeholder.values)
+    // ランダム抽選で値を選択 (条件に合う値が無ければ、未解決のまま残す)
+    const selectedValue = this.selectValue(placeholderId, placeholder.values)
+    if (selectedValue === null) return originalMatch
 
     // コンテンツの処理（再帰的にプレースホルダーを解決）
     return this.replaceInText(selectedValue, depth + 1)
+  }
+
+  /**
+   * 重み抽選で値を選ぶ。条件(condition)があれば、現在の変数値で評価して候補を絞る
+   * 候補が1つも無いときは null
+   */
+  private selectValue(placeholderId: string, values: WeightValuesArrayType): string | null {
+    const items = handleNormalizedValues(values)
+    if (items.length === 0) return ''
+
+    const hasCondition = !this.options.ignoreConditions && items.some((item) => item.condition?.trim())
+    if (!hasCondition) {
+      const drawnValue = drawByWeight(items)
+      return drawnValue?.content || items[0].content || ''
+    }
+
+    const engine = (this.conditionEngine ??= new ExpressionEngine())
+    engine.clear()
+    for (const [name, value] of Object.entries(this.variables)) engine.set(name, value)
+
+    const matches = (condition: string): boolean => {
+      try {
+        return engine.evaluateCondition(condition)
+      } catch (error) {
+        console.warn(`プレースホルダーの条件を評価できません: ${placeholderId} (${condition})`, error)
+        return false
+      }
+    }
+
+    const conditioned = items.filter((item) => item.condition?.trim() && matches(item.condition))
+    const candidates = conditioned.length > 0 ? conditioned : items.filter((item) => !item.condition?.trim())
+    if (candidates.length === 0) {
+      console.warn(`条件に合う値がありません: ${placeholderId}`)
+      return null
+    }
+
+    const drawnValue = drawByWeight(candidates)
+    return drawnValue?.content || candidates[0].content || ''
   }
 
   /**
@@ -209,13 +263,4 @@ export class ContentPlaceholder {
       return this.resolvePlaceholder(match, placeholderId.trim(), depth)
     })
   }
-}
-
-// PlaceholderValueType から ランダム抽選で値を選択
-function selectValue(values: WeightValuesArrayType): string {
-  const normalizedValues = handleNormalizedValues(values)
-  if (normalizedValues.length === 0) return ''
-
-  const drawnValue = drawByWeight(normalizedValues)
-  return drawnValue?.content || normalizedValues[0].content || ''
 }
