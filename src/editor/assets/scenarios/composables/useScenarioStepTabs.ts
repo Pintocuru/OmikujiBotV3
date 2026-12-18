@@ -1,7 +1,6 @@
 // src/editor/assets/scenarios/composables/useScenarioStepTabs.ts
 import { computed, Ref, ref, watch } from 'vue'
 import {
-  ScenarioStepMessageSchema,
   ScenarioStepRecordType,
   ScenarioStepType,
   ScenarioStepWithIdType,
@@ -9,12 +8,15 @@ import {
 } from '@/types/OmikujiData/'
 import { generateId } from '@/types/core'
 import { useCharacterLookup } from '@/editor/helpers/useCharacterLookup'
+import { createDefaultStep } from '../items/createDefaultStep'
+import { useLayoutUiKinds } from './useLayoutUiKinds'
 
 export function useScenarioStepTabs(
   steps: Ref<ScenarioStepRecordType>,
-  emit: (event: 'update:steps', steps: ScenarioStepRecordType) => void
+  onUpdate: (steps: ScenarioStepRecordType) => void
 ) {
   const { characterArray } = useCharacterLookup()
+  const { defaultUiKind } = useLayoutUiKinds()
 
   // 表示順(delaySeconds 昇順)。保存順には依存しない
   const sortedSteps = computed(() => sortedStepsFromRecord(steps.value))
@@ -32,20 +34,22 @@ export function useScenarioStepTabs(
     if (id in steps.value) activeTab.value = id
   }
 
+  // 指定した id のステップを差し替える(id は引数のものを正とする。子コンポーネントが id を落としても保たれる)
+  const replaceStep = (id: string, step: ScenarioStepType) => {
+    if (!(id in steps.value)) return
+    onUpdate({ ...steps.value, [id]: { ...step, id } })
+  }
+
   const updateCurrentStep = (updatedStep: ScenarioStepType) => {
-    const id = activeTab.value
-    if (id === null || !(id in steps.value)) return
-    // id は編集中のタブのものを正とする(子コンポーネントが id を落としても保たれる)
-    emit('update:steps', { ...steps.value, [id]: { ...updatedStep, id } })
+    if (activeTab.value !== null) replaceStep(activeTab.value, updatedStep)
   }
 
   const addNewStep = () => {
     const id = generateId()
-    const newStep: ScenarioStepType = ScenarioStepMessageSchema.parse({
-      characterKey: characterArray.value[0]?.key ?? '',
-      delaySeconds: sortedSteps.value.length > 0 ? Math.max(...sortedSteps.value.map((a) => a.delaySeconds)) + 1 : 0,
-    })
-    emit('update:steps', { ...steps.value, [id]: { ...newStep, id } })
+    const delaySeconds =
+      sortedSteps.value.length > 0 ? Math.max(...sortedSteps.value.map((step) => step.delaySeconds)) + 1 : 0
+    const newStep = createDefaultStep('message', delaySeconds, characterArray.value[0]?.key ?? '', defaultUiKind.value)
+    onUpdate({ ...steps.value, [id]: { ...newStep, id } })
     activeTab.value = id
   }
 
@@ -53,7 +57,7 @@ export function useScenarioStepTabs(
     const source = steps.value[id]
     if (!source) return
     const newId = generateId()
-    emit('update:steps', { ...steps.value, [newId]: { ...source, id: newId, delaySeconds: source.delaySeconds + 0.5 } })
+    onUpdate({ ...steps.value, [newId]: { ...source, id: newId, delaySeconds: source.delaySeconds + 0.5 } })
     activeTab.value = newId
   }
 
@@ -63,7 +67,7 @@ export function useScenarioStepTabs(
     const index = before.findIndex((step) => step.id === id)
     const next = { ...steps.value }
     delete next[id]
-    emit('update:steps', next)
+    onUpdate(next)
 
     if (activeTab.value !== id) return
     // 削除したタブを選択していた → 表示順で同じ位置 or 末尾に寄せる
@@ -85,6 +89,7 @@ export function useScenarioStepTabs(
     activeTab,
     currentStep,
     setActiveTab,
+    replaceStep,
     updateCurrentStep,
     addNewStep,
     duplicateStep,

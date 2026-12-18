@@ -5,7 +5,7 @@ export const editorUiMessages = {
     dialog: { close: 'Close' },
     help: { open: 'Show help' },
     editDialog: { cancel: 'Cancel', saveClose: 'Save and close' },
-    menu: { duplicate: 'Duplicate', delete: 'Delete' },
+    menu: { duplicate: 'Duplicate', copyJson: 'Copy JSON', pasteJson: 'Paste JSON', delete: 'Delete' },
     characterPicker: { noImage: 'No image' },
     externalLink: { open: 'Open site' },
     colorPicker: {

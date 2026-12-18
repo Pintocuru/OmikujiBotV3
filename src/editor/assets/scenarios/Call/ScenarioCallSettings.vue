@@ -22,35 +22,33 @@
           <!-- シナリオ選択 -->
           <div class="flex-1">
             <label class="text-xs text-gray-500 mb-1 block">{{ t('scenarioStep.scenarioCall.label') }}</label>
-            <div class="">
-              <div class="flex items-center gap-2">
-                <select
-                  :value="value.content"
-                  @change="updateContent(index, $event, handleUpdate)"
-                  class="select select-bordered select-sm w-full"
-                  :class="{ 'select-error': isCircular(value.content) }"
+            <div class="flex items-center gap-2">
+              <select
+                :value="value.content"
+                @change="updateContent(index, $event, handleUpdate)"
+                class="select select-bordered select-sm w-full"
+                :class="{ 'select-error': isCircular(value.content) }"
+              >
+                <option value="">{{ t('scenarioStep.scenarioCall.choose') }}</option>
+
+                <option
+                  v-for="option in availableScenarios"
+                  :key="option.key"
+                  :value="option.key"
+                  :disabled="option.disabled"
                 >
-                  <option value="">{{ t('scenarioStep.scenarioCall.choose') }}</option>
+                  {{ option.name }} {{ option.disabled ? t('scenarioStep.scenarioCall.circularShort') : '' }}
+                </option>
+              </select>
 
-                  <option
-                    v-for="option in availableScenarios"
-                    :key="option.key"
-                    :value="option.key"
-                    :disabled="option.disabled"
-                  >
-                    {{ option.name }} {{ option.disabled ? t('scenarioStep.scenarioCall.circularShort') : '' }}
-                  </option>
-                </select>
-
-                <!-- 該当シナリオへ移動 -->
-                <IconButton
-                  v-if="value.content && !isCircular(value.content)"
-                  action="open"
-                  variant="secondary"
-                  tip-key="omikujiItem.scenario.edit"
-                  @click="goToItem('scenarios', value.content)"
-                />
-              </div>
+              <!-- 該当シナリオへ移動 -->
+              <IconButton
+                v-if="value.content && !isCircular(value.content)"
+                action="open"
+                variant="secondary"
+                tip-key="omikujiItem.scenario.edit"
+                @click="goToItem('scenarios', value.content)"
+              />
             </div>
 
             <!-- 循環参照警告 -->

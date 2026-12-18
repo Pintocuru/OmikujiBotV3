@@ -1,46 +1,38 @@
 <!-- src/editor/assets/scenarios/tooltab/ScenarioStepToolbar.vue -->
 <template>
-  <div class="form-control">
-    <div class="flex justify-between items-center mb-1">
-      <label class="label">
-        <span class="label-text font-medium"> </span>
-      </label>
+  <div class="mb-1 flex items-center justify-end gap-2">
+    <!-- delaySeconds調整コンポーネント -->
+    <DelaySecondsAdjuster :model-value="modelValue" @update:model-value="emit('update:modelValue', $event)" />
 
-      <div class="flex gap-2">
-        <!-- delaySeconds調整コンポーネント -->
-        <DelaySecondsAdjuster :model-value="modelValue" @update:model-value="emit('update:modelValue', $event)" />
+    <!-- テスト投稿ボタン -->
+    <button
+      @click="() => postTestOmikujiItem(sortedStepsFromRecord(modelValue))"
+      class="btn btn-sm btn-neutral tooltip tooltip-top gap-2"
+      :data-tip="t('scenarioStep.toolbar.testTip')"
+      :disabled="isEmpty"
+    >
+      <Send class="w-4 h-4" />
+      {{ t('scenarioStep.toolbar.test') }}
+    </button>
 
-        <!-- テスト投稿ボタン -->
-        <button
-          @click="() => postTestOmikujiItem(sortedStepsFromRecord(modelValue))"
-          class="btn btn-sm btn-neutral tooltip tooltip-top gap-2"
-          :data-tip="t('scenarioStep.toolbar.testTip')"
-          :disabled="isEmpty"
-        >
-          <Send class="w-4 h-4" />
-          {{ t('scenarioStep.toolbar.test') }}
-        </button>
+    <!-- JSONコピー -->
+    <IconButton
+      action="copyJson"
+      size="sm"
+      tip-key="scenarioStep.toolbar.copyTip"
+      :disabled="clipboard.isCopying.value"
+      @click="handleCopy"
+    />
 
-        <!-- JSONコピー -->
-        <IconButton
-          action="copyJson"
-          size="sm"
-          tip-key="scenarioStep.toolbar.copyTip"
-          :disabled="clipboard.isCopying.value"
-          @click="handleCopy"
-        />
-
-        <!-- JSONペースト -->
-        <IconButton
-          action="pasteJson"
-          size="sm"
-          variant="secondary"
-          tip-key="scenarioStep.toolbar.pasteTip"
-          :disabled="clipboard.isPasting.value"
-          @click="handlePaste"
-        />
-      </div>
-    </div>
+    <!-- JSONペースト -->
+    <IconButton
+      action="pasteJson"
+      size="sm"
+      variant="secondary"
+      tip-key="scenarioStep.toolbar.pasteTip"
+      :disabled="clipboard.isPasting.value"
+      @click="handlePaste"
+    />
   </div>
 </template>
 

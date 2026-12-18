@@ -65,7 +65,9 @@
     'update:step': [step: ScenarioStepWordPartyType]
   }>()
 
-  const REPEAT_MODES = ['none', 'fixed', 'viewer', 'upVote'] as const
+  // 「なし」はない(1回は固定値 1 と同じ)
+  const REPEAT_MODES = ['fixed', 'viewer', 'upVote'] as const
+  type RepeatMode = (typeof REPEAT_MODES)[number]
 
   // 共通のupdateStep関数
   const updateStep = (updates: Partial<ScenarioStepWordPartyType>) => {
@@ -80,23 +82,8 @@
 
   // Repeat モードの判定
   const repeatMode = computed({
-    get: (): 'none' | 'fixed' | 'viewer' | 'upVote' => {
-      const repeat = props.step.repeat
-      if (repeat === undefined) return 'none'
-      if (typeof repeat === 'number') return 'fixed'
-      if (repeat === 'viewer') return 'viewer'
-      if (repeat === 'upVote') return 'upVote'
-      return 'none'
-    },
-    set: (mode: 'none' | 'fixed' | 'viewer' | 'upVote') => {
-      const repeatValues = {
-        none: undefined,
-        fixed: 1,
-        viewer: 'viewer' as const,
-        upVote: 'upVote' as const,
-      }
-      updateStep({ repeat: repeatValues[mode] })
-    },
+    get: (): RepeatMode => (typeof props.step.repeat === 'number' ? 'fixed' : props.step.repeat),
+    set: (mode: RepeatMode) => updateStep({ repeat: mode === 'fixed' ? 1 : mode }),
   })
 
   // 固定値の数値

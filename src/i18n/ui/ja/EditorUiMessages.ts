@@ -5,7 +5,7 @@ export const editorUiMessages = {
     dialog: { close: '閉じる' },
     help: { open: 'ヘルプを表示' },
     editDialog: { cancel: 'キャンセル', saveClose: '保存して閉じる' },
-    menu: { duplicate: '複製', delete: '削除' },
+    menu: { duplicate: '複製', copyJson: 'JSONコピー', pasteJson: 'JSON貼り付け', delete: '削除' },
     characterPicker: { noImage: '画像なし' },
     externalLink: { open: 'サイトを開く' },
     colorPicker: {

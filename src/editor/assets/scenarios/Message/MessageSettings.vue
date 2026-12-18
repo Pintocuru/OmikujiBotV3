@@ -34,9 +34,9 @@
     >
       <div v-for="key in slotKeys" :key="key" class="mb-2">
         <p class="mb-1 text-sm font-medium">
-          {{ t(`uiSettings.slots.${step.uiKey}.${key}.title`) }}
+          {{ slotText(key, 'title') }}
           <span class="ml-2 text-xs opacity-60">
-            {{ t(`uiSettings.slots.${step.uiKey}.${key}.description`) }}
+            {{ slotText(key, 'description') }}
           </span>
         </p>
 
@@ -83,7 +83,7 @@
   import UnregisteredUiNotice from '../preview/UnregisteredUiNotice.vue'
   import { CONTENT_PLACEHOLDER_HELP_URL } from '@/editor/constants/docsUrl'
 
-  const { t } = useI18n()
+  const { t, te } = useI18n()
 
   const props = defineProps<{
     step: ScenarioStepMessageType
@@ -111,6 +111,13 @@
     get: () => props.step.message ?? '',
     set: (value) => updateStep({ message: value }),
   })
+
+  // 項目の表示名・説明(i18n にないときは、項目名をそのまま表示する)
+  const slotText = (key: string, field: 'title' | 'description'): string => {
+    const i18nKey = `uiSettings.slots.${props.step.uiKey}.${key}.${field}`
+    if (te(i18nKey)) return t(i18nKey)
+    return field === 'title' ? key : ''
+  }
 
   const updateSlot = (key: string, value: string) => {
     updateStep({ slots: { ...props.step.slots, [key]: value } })

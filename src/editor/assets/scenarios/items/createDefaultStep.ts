@@ -2,17 +2,19 @@
 import type { ScenarioStepKind, ScenarioStepType } from '@/types/OmikujiData'
 
 // characterKey: message / gameScript の初期キャラ(新規ステップ追加と同じく、先頭のキャラクターを渡す)
+// uiKey: message の表示先 UI(レイアウトで使える UI の既定を渡す。useLayoutUiKinds の defaultUiKind)
 export const createDefaultStep = (
   kind: ScenarioStepKind,
   delaySeconds: number,
-  characterKey = ''
+  characterKey = '',
+  uiKey = 'commentBubble'
 ): ScenarioStepType => {
   switch (kind) {
     case 'message':
       return {
         kind,
         delaySeconds,
-        uiKey: 'commentBubble',
+        uiKey,
         slots: {},
         characterKey,
         iconKey: 'default',

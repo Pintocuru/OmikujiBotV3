@@ -64,7 +64,6 @@ export const scenarioStepMessages = {
       idDesc: 'WordParty ID',
       repeatLabel: 'Repeat count',
       repeatDesc: 'Times to run WordParty (max 20)',
-      none: 'None (once)',
       fixed: 'Fixed',
       viewer: 'Viewers',
       upVote: 'Likes',
@@ -95,6 +94,10 @@ export const scenarioStepMessages = {
       typeLabel: 'Step type',
       delayLabel: 'Delay (sec)',
       delayDesc: 'Run the steps below after this many seconds',
+      dropSlotsTitle: 'Switch the display target?',
+      dropSlotsText:
+        'Values of the following items are not used by the new target and will be deleted. This cannot be undone.',
+      dropSlotsConfirm: 'Switch',
     },
     stepPreview: {
       sound: 'Sound',
@@ -122,7 +125,13 @@ export const scenarioStepMessages = {
       pasteOverwriteButton: 'Overwrite',
       pasteMergeButton: 'Merge',
     },
-    tabs: { add: '+ Add' },
+    tabs: {
+      add: '+ Add',
+      pasteConfirmTitle: 'Overwrite this step?',
+      pasteConfirmText:
+        'This step will be replaced with the clipboard content. The delay stays the same. This cannot be undone.',
+      pasteConfirmButton: 'Overwrite',
+    },
     variable: {
       label: 'Eval block content',
       info: "Assign and compute variables (write side). Display with [[varName]] in messages.\nWrite expressions as-is. Do not wrap in {'{{ }}'}.",

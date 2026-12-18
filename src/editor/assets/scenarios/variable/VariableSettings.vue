@@ -7,7 +7,7 @@
     infoKey="scenarioStep.variable.info"
     :infoUrl="VARIABLE_PLACEHOLDER_HELP_URL"
   >
-    <MessageTextDialog v-model="bubbleText" />
+    <MessageTextDialog v-model="expression" />
   </SettingItem>
 </template>
 
@@ -31,7 +31,7 @@
     emit('update:step', { ...props.step, ...updates })
   }
 
-  const bubbleText = computed<string>({
+  const expression = computed<string>({
     get: () => props.step.message ?? '',
     set: (value) => updateStep({ message: value }),
   })

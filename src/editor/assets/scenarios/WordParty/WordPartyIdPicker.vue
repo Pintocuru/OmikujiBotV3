@@ -6,8 +6,8 @@
         config.js を開く
         <input type="file" accept=".js" class="hidden" @change="onPick" />
       </label>
-      <span v-if="folderName" class="truncate text-xs text-gray-500">
-        {{ folderName }}
+      <span v-if="fileName" class="truncate text-xs text-gray-500">
+        {{ fileName }}
       </span>
     </div>
 
@@ -46,7 +46,7 @@
   const emit = defineEmits<{ select: [id: string] }>()
 
   const items = ref<SetupItem[]>([])
-  const folderName = ref('')
+  const fileName = ref('')
   const error = ref('')
   const copiedId = ref('')
   const search = ref('')
@@ -84,7 +84,7 @@
       }
 
       items.value = data.items
-      folderName.value = 'folderName' in data && typeof data.folderName === 'string' ? data.folderName : ''
+      fileName.value = 'fileName' in data && typeof data.fileName === 'string' ? data.fileName : ''
     } catch {
       // sessionStorage が利用できない場合は、通常どおりファイル選択で読み込む
     }
@@ -126,7 +126,7 @@
       return
     }
 
-    folderName.value = file.name
+    fileName.value = file.name
 
     try {
       const parsedItems = parseSetup(await file.text()).filter((i) => i?.id)
@@ -136,7 +136,7 @@
         error.value = 'setup が空でした'
       } else {
         try {
-          sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ items: items.value, folderName: folderName.value }))
+          sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ items: items.value, fileName: fileName.value }))
         } catch {
           // 保存できなくても、現在のページでは読み込んだデータを利用できる
         }
@@ -149,7 +149,11 @@
   }
 
   const copy = async (id: string) => {
-    await navigator.clipboard.writeText(id)
+    try {
+      await navigator.clipboard.writeText(id)
+    } catch {
+      return // クリップボードが使えないときは、コピー済の表示を出さない
+    }
     copiedId.value = id
     setTimeout(() => (copiedId.value = ''), 1200)
   }
