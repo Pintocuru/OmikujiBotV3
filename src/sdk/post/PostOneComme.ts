@@ -85,10 +85,8 @@ function delayPost(endpoint: string, data: unknown, delaySeconds: number, errorM
   let timer: ReturnType<typeof setTimeout>
   let settled = false
   let resolvePromise!: () => void
-  let rejectPromise!: (reason: unknown) => void
   const promise = new Promise<void>((resolve, reject) => {
     resolvePromise = resolve
-    rejectPromise = reject
     timer = setTimeout(async () => {
       try {
         await api.post(endpoint, data)
