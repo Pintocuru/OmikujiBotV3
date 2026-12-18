@@ -25,6 +25,7 @@ export const placeholderMessages = {
     conditionHint: `To add a condition, append " {'|'} condition" to the line (e.g. Wishes {'|'} index == 1). Press ? at the top right for details.`,
     conditionRule:
       'A value with a condition is drawn only when the evaluation block variables match it. If any conditional value matches, values without a condition are not drawn; they are used only when nothing matches (if there are none, the placeholder is left as is).',
+    conditionTooltip: 'Condition for entering the draw',
     conditionLabel: 'Condition',
     addCondition: 'Add condition',
     conditionPlaceholder: 'e.g. index == 1',
