@@ -32,7 +32,6 @@ export const managerJaMessages = {
       unsupportedTip: 'このアプリでは読み込めない新しい形式です',
       legacy: '更新が必要',
       unsupported: '未対応の新Ver',
-      devOpen: '開発版で開く',
       devOpenTip: '(登録外の UI・GameScript・layoutがあります){details}',
       buildUnsupported: 'このビルド未対応',
       partialLoad: '部分読み込み',
