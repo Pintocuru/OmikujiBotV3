@@ -10,7 +10,6 @@ export const placeholderMessages = {
     hasErrorBody: '{count}行にエラーがあります。修正してから保存',
     textMode: 'テキストモード',
     weightLabel: '重み',
-    weightTooltip: '重み(大きいほど選ばれやすい)',
     percentTooltip: '出現確率',
     errorLines: '対象: {lines}行目',
     contentLabel: '内容',

@@ -10,7 +10,6 @@ export const placeholderMessages = {
     hasErrorBody: '{count} lines have errors. Fix them before saving',
     textMode: 'Text mode',
     weightLabel: 'Weight',
-    weightTooltip: 'Weight (higher is more likely)',
     percentTooltip: 'Chance',
     errorLines: 'Lines: {lines}',
     contentLabel: 'Content',
