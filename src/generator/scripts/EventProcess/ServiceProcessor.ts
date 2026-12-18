@@ -13,9 +13,6 @@ export class EventServiceProcessor {
   private store = useAppStore()
   private readonly omikujiProcessor = new OmikujiProcessor()
   private unsubscribe: (() => void) | null = null
-  // 購読開始時点の値を記録（初回イベントのpreviousとして使用）
-  private lastUpVote: number | null = null
-  private lastViewer: number | null = null
   // 「今その状態か」で判定するイベントの、前回の判定結果(イベントの key → 満たしていたか)
   // 初回の判定は基準として記録するだけで発火しない(配信中にジェネレーターを開き直したとき、すぐ発火しないため)
   private readonly lastMatched = new Map<string, boolean>()
@@ -25,11 +22,6 @@ export class EventServiceProcessor {
    */
   startServices(): void {
     this.stopServices()
-
-    // 購読開始時点の値をスナップショットとして保存
-    const snapshot = this.store.serviceMetaStore.getCurrent()
-    this.lastUpVote = snapshot?.upVote ?? null
-    this.lastViewer = snapshot?.viewer ?? null
     this.lastMatched.clear()
 
     // 購読の開始
@@ -49,8 +41,6 @@ export class EventServiceProcessor {
       this.unsubscribe()
       this.unsubscribe = null
     }
-    this.lastUpVote = null
-    this.lastViewer = null
     this.lastMatched.clear()
   }
 
@@ -58,26 +48,16 @@ export class EventServiceProcessor {
    * メタデータ更新時の処理
    */
   private async processMetaRules(event: MetaUpdateEvent): Promise<void> {
-    const resolvedEvent: MetaUpdateEvent =
-      event.previous === null && (this.lastUpVote !== null || this.lastViewer !== null)
-        ? {
-            ...event,
-            previous: {
-              isLive: event.current.isLive,
-              upVote: this.lastUpVote ?? event.current.upVote,
-              viewer: this.lastViewer ?? event.current.viewer,
-              follower: event.current.follower,
-              startTime: event.current.startTime,
-            },
-          }
-        : event
-
     const enabledEvents = Object.values(this.store.data.events.services)
       .filter((rule) => rule.isEnabled)
       .sort((a, b) => a.order - b.order)
 
     // 先に全イベントを判定し(判定は同期)、そのあとで順に実行する
-    const firedEvents = enabledEvents.filter((rule) => this.shouldFire(rule.key, rule.trigger, resolvedEvent))
+    const firedEvents = enabledEvents.filter((rule) => this.shouldFire(rule.key, rule.trigger, event))
+
+    // 最初の観測 (previous が null): 比べる前の値がないので、状態の基準を記録するだけで発火しない
+    // (配信中にジェネレーターを開き直したとき、増加・倍数・ピーク更新などが一斉に発火しないため)
+    if (event.previous === null) return
 
     for (const rule of firedEvents) {
       // 1 件の失敗で、残りのイベントを止めない

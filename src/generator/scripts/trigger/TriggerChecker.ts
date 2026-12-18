@@ -16,6 +16,27 @@ import { checkTimeRange } from './checkers/CheckTimeRange'
 import { checkExpression } from './checkers/ExpressionChecker'
 
 /**
+ * コメント・ユーザー情報が要る条件 (コメントイベント以外では評価できないので無視する)。
+ * 条件の種類を足したとき、ここに入れ忘れるとコンパイルエラーになる。
+ */
+const COMMENT_ONLY_CONDITIONS: Record<Exclude<TriggerConditionType, 'server' | 'timeRange'>, true> = {
+  comment: true,
+  syoken: true,
+  access: true,
+  gift: true,
+  count: true,
+  username: true,
+  expression: true,
+}
+
+/**
+ * サーバー接続条件。server は条件の向き (true: 接続中のみ / false: 未接続のみ。既定は true)
+ */
+function checkServer(server: boolean | undefined, isServerConnected: boolean): boolean {
+  return server === false ? !isServerConnected : isServerConnected
+}
+
+/**
  * 複合条件チェッカー
  * isServerConnected は呼び出し元が保持する最新の接続状態を渡す
  */
@@ -40,7 +61,7 @@ export function checkAllTriggers(
     access: () => checkAccess(omiken, trigger.access),
     gift: () => checkGift(omiken, trigger.gift, trigger.giftKinds),
     count: () => checkCount(omiken, trigger.count),
-    server: () => (trigger.server ? isServerConnected : !isServerConnected),
+    server: () => checkServer(trigger.server, isServerConnected),
     comment: () => checkComment(omiken.comment, trigger.comment),
     username: () => checkUsername(omiken.userName, trigger.usernames),
     // 判定式: 評価できない場合は false
@@ -79,11 +100,9 @@ export function checkCriteriaTriggers(
  * 既知のコメント系条件は無視し、未知の条件は安全のため不成立とする。
  */
 export function checkNonCommentCriteriaTriggers(criteria: CriteriaThresholdType, isServerConnected = false): boolean {
-  const ignoredConditions = new Set(['username', 'access', 'gift', 'syoken', 'count', 'comment', 'expression'])
-
   return criteria.conditions.every((condition) => {
-    if (condition === 'server') return criteria.server === false ? !isServerConnected : isServerConnected
+    if (condition === 'server') return checkServer(criteria.server, isServerConnected)
     if (condition === 'timeRange') return checkTimeRange(criteria.timeRange.start, criteria.timeRange.end)
-    return ignoredConditions.has(condition)
+    return Object.hasOwn(COMMENT_ONLY_CONDITIONS, condition)
   })
 }

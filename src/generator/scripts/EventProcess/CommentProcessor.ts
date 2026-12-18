@@ -7,7 +7,6 @@ import { useAppStore } from '@/generator/stores/useAppStore'
 import { useManagerStore } from '@/manager/stores/useManagerStore'
 import { drawOmikuji } from '@/engine/DrawOmikuji/DrawOmikuji'
 import { checkAllTriggers, checkCriteriaTriggers } from '@/generator/scripts/trigger/TriggerChecker'
-import { OmikujiControlProcessor } from '@/generator/scripts/EventProcess/OmikujiControlProcessor'
 import { OmikujiProcessor } from '@/generator/scripts/EventProcess/OmikujiProcessor'
 import { describeError, showErrorNotice } from '@/generator/scripts/Notice/showNotice'
 
@@ -19,10 +18,15 @@ interface RuleResult {
 
 const NOT_HANDLED: RuleResult = { messages: [], handled: false }
 
+/** 空のメッセージを返して、以降のルールを評価しない */
+const stopFollowingRules = (): RuleResult => ({
+  messages: [BotMessageSchema.parse({ uiKey: 'commentBubble' })],
+  handled: true,
+})
+
 export class EventCommentProcessor {
   private readonly store = useAppStore()
   private readonly managerStore = useManagerStore()
-  private readonly control = new OmikujiControlProcessor()
 
   /**
    * メイン処理: コメントを処理して拡張コメントを作成
@@ -78,21 +82,17 @@ export class EventCommentProcessor {
     const selectedItem = this.lotteryWithCriteria(mikujiBox.omikuji, omiken)
     if (!selectedItem) return NOT_HANDLED
 
-    // control 処理 (return / continue)
-    const handled = this.control.process(selectedItem, omiken)
-    if (handled !== null) {
-      // return: 空メッセージで以降のイベントを止める / continue: 次のイベントへ
-      return handled ? { messages: [BotMessageSchema.parse({ uiKey: 'commentBubble' })], handled: true } : NOT_HANDLED
-    }
-
-    // 通常ステップ (kind が 'scenario' のみ到達)
-    if (selectedItem.kind !== 'scenario') return NOT_HANDLED
     const omikujiProcessor = new OmikujiProcessor()
 
-    // クールダウン中: control の return と同様に、空メッセージで以降のイベントを止める
-    if (!omikujiProcessor.tryAcquireCooldown(selectedItem, omiken)) {
-      return { messages: [BotMessageSchema.parse({ uiKey: 'commentBubble' })], handled: true }
+    // control 処理 (return / continue)
+    if (selectedItem.kind === 'control') {
+      // return: 空メッセージで以降のイベントを止める / continue: 次のイベントへ
+      return omikujiProcessor.handleControl(selectedItem, omiken) === 'return' ? stopFollowingRules() : NOT_HANDLED
     }
+
+    // 通常ステップ
+    // クールダウン中: control の return と同様に、空メッセージで以降のイベントを止める
+    if (!omikujiProcessor.tryAcquireCooldown(selectedItem, omiken)) return stopFollowingRules()
     return omikujiProcessor.runSteps(selectedItem, omiken)
   }
 

@@ -5,7 +5,7 @@ import { ServiceConditionType, ServiceTriggerType } from '@/types/OmikujiData/'
 /**
  * 「今その状態か」で判定するトリガーか
  * lowerBound / upperBound / equal は、条件を満たしている間ずっと true になる。
- * サービスメタは 0.5 秒ごとに届くため、そのまま発火すると 0.5 秒ごとに実行されてしまう。
+ * サービスメタは更新のたびに (WebSocket で何度も) 届くため、そのまま発火すると届くたびに実行されてしまう。
  * 呼び出し側で「条件を満たしていない → 満たした」の瞬間だけ発火させること。
  */
 export function isStateTrigger(trigger: ServiceTriggerType): boolean {
