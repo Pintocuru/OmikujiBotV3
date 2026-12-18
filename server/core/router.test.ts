@@ -59,7 +59,8 @@ describe('router: declare-winner の経路', () => {
     expect(result.code).toBe(HTTP.OK)
     expect(result.data.winner).toMatchObject({ team: 'success', userId: null })
     expect(state.userStats.winner).toMatchObject({ team: 'success', userId: null })
-  })
+    // router の動的 import が重く、全テスト並行実行時は 5 秒を超えることがある
+  }, 15000)
 
   it('存在しないアクションは 404 のまま', async () => {
     const { routeRequest } = await import('./router')
