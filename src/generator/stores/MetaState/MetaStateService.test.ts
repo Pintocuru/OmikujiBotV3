@@ -36,3 +36,16 @@ describe('ServiceMetaStore: peak', () => {
     expect(events.at(-1)?.peakChanged.viewer).toBe(true) // 前の配信のピーク (100) を超えなくても、新しい配信のピークとして扱う
   })
 })
+
+describe('ServiceMetaStore: start / dispose', () => {
+  it('start は何度呼んでも1回だけ、dispose で idle に戻り、もう一度 start できる', () => {
+    const store = ServiceMetaStore.getInstance()
+    store.dispose()
+    expect(store.getStatus()).toBe('idle')
+    store.start()
+    store.start()
+    expect(store.getStatus()).toBe('ready') // 開発モードはダミーデータですぐ ready
+    store.dispose()
+    expect(store.getStatus()).toBe('idle')
+  })
+})

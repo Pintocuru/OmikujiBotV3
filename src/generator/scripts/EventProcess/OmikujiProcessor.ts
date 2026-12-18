@@ -27,6 +27,12 @@ export interface RunStepsResult {
   handled: boolean
 }
 
+/**
+ * おみくじの実行。
+ * 前提: おみくじのデータ (store.data) は、起動時に1回読み込んだものを使い続ける。
+ * (OBS で表示するだけのジェネレーターなので、動作中にデータを差し替える機能は持たない。差し替えたいときはリロードする)
+ * タイマー・配信数値・リアクション・パッドの各 Processor は、このインスタンスを使い回す。
+ */
 export class OmikujiProcessor {
   private readonly store = useAppStore()
   private readonly omikujiResult: OmikujiResultProcessor

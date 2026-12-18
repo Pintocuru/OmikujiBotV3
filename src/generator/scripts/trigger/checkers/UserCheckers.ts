@@ -14,7 +14,7 @@ export function checkUsername(name: string, patterns: string[] = []): boolean {
 
   // 不正な正規表現のとき whenInvalid を返す
   const matches = (pattern: string, whenInvalid: boolean): boolean => {
-    const regex = compilePattern(pattern)
+    const regex = compilePattern(pattern, 'i')
     return regex ? regex.test(name) : whenInvalid
   }
 

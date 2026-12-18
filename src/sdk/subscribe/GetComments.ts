@@ -44,9 +44,14 @@ export async function GetComments(
   return ok
 }
 
+/**
+ * コメントの購読を解除する (画面を閉じるときなど)
+ */
+export function unsubscribeComments(): void {
+  removeListener?.()
+  removeListener = null
+}
+
 if (import.meta.hot) {
-  import.meta.hot.dispose(() => {
-    removeListener?.()
-    removeListener = null
-  })
+  import.meta.hot.dispose(unsubscribeComments)
 }

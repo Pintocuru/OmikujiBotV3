@@ -24,7 +24,7 @@ export function createAppServices(getGameLocale?: () => GameLocaleType) {
     shallowReactive({ current: {} as TeamScoresType })
   )
   const scriptManager = new GameScriptManager(getGameLocale)
-  const serviceMetaStore = ServiceMetaStore.getInstance()
+  const serviceMetaStore = ServiceMetaStore.connect()
   const streamStats = new StreamStatsManager()
   const placeholderVariable = new PlaceholderVariable(shallowReactive(new ExpressionEngine()))
   const reactionStats = new ReactionStatsManager()

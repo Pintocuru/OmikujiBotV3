@@ -1,6 +1,6 @@
 // src/sdk/subscribe/OmikenComment/GetOmikenComments.ts
 import type { OmikenCommentType } from '@/types/OmikenComment'
-import { GetComments } from '../GetComments'
+import { GetComments, unsubscribeComments } from '../GetComments'
 import { processOmikenComments } from './OmikenCommentProcessor'
 
 /**
@@ -30,3 +30,8 @@ export async function GetOmikenComments(
 
   return GetComments(handleComments, { initialLoad: true })
 }
+
+/**
+ * オミクジ用コメントの購読を解除する
+ */
+export const unsubscribeOmikenComments = unsubscribeComments
