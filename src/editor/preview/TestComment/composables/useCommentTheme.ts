@@ -1,3 +1,4 @@
+// src/editor/preview/TestComment/composables/useCommentTheme.ts
 import { ref, computed, type Ref } from 'vue'
 import { COMMENT_THEME_KEYS, pickTestComment, type CommentThemeKey } from '@/common/MockUser'
 import { LocaleType } from '@/types/OmikujiData'

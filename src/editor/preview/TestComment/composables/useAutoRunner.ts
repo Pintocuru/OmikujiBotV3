@@ -1,3 +1,4 @@
+// src/editor/preview/TestComment/composables/useAutoRunner.ts
 import { ref, onUnmounted } from 'vue'
 
 export function useAutoRunner(task: () => Promise<void>, intervalSec = ref(2)) {
