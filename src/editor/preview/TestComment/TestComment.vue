@@ -38,7 +38,7 @@
               min="1"
               :max="MOCK_USER_POOL_MAX"
               v-model.number="userCount"
-              class="input input-bordered input-xs join-item w-16 text-center"
+              class="input input-xs join-item w-16 text-center"
             />
             <button
               class="btn btn-xs btn-secondary join-item tooltip tooltip-top"
@@ -64,7 +64,7 @@
         <!-- 配信テーマ -->
         <div class="flex flex-col gap-1">
           <span class="text-xs opacity-60">{{ t('editorPreview.testComment.theme') }}</span>
-          <select v-model="selectedTheme" class="select select-bordered select-xs w-full">
+          <select v-model="selectedTheme" class="select select-xs w-full">
             <option v-for="key in COMMENT_THEME_KEYS" :key="key" :value="key">
               {{ t(`editorPreview.testComment.themes.${key}`) }}
             </option>
@@ -82,16 +82,10 @@
         <!-- Interval -->
         <div class="join">
           <label class="label pr-2">
-            <span class="label-text text-xs opacity-60">{{ t('editorPreview.testComment.interval') }}</span>
+            <span class="text-xs opacity-60">{{ t('editorPreview.testComment.interval') }}</span>
           </label>
 
-          <input
-            type="number"
-            step="0.1"
-            min="0.1"
-            v-model.number="intervalSec"
-            class="input input-bordered input-xs"
-          />
+          <input type="number" step="0.1" min="0.1" v-model.number="intervalSec" class="input input-xs" />
         </div>
 
         <!-- Buttons -->

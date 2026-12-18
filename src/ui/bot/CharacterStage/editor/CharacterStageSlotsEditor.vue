@@ -11,7 +11,7 @@
           type="number"
           min="0"
           step="1"
-          class="input input-bordered input-sm w-28"
+          class="input input-sm w-28"
           :placeholder="String(defaults.seconds)"
           :value="getRaw('seconds')"
           @change="setNumber('seconds', $event, { min: 0 })"
@@ -34,7 +34,7 @@
           type="number"
           min="0"
           max="100"
-          class="input input-bordered input-sm w-24"
+          class="input input-sm w-24"
           :placeholder="String(defaults[axis.min])"
           :value="getRaw(axis.min)"
           @change="setRange(axis.min, axis.max, 'min', $event)"
@@ -44,7 +44,7 @@
           type="number"
           min="0"
           max="100"
-          class="input input-bordered input-sm w-24"
+          class="input input-sm w-24"
           :placeholder="String(defaults[axis.max])"
           :value="getRaw(axis.max)"
           @change="setRange(axis.min, axis.max, 'max', $event)"
@@ -67,7 +67,7 @@
         <span class="ml-2 text-xs opacity-60">{{ t('uiSettings.characterStage.slots.anchorHint') }}</span>
       </p>
       <select
-        class="select select-bordered select-sm w-full max-w-xs"
+        class="select select-sm w-full max-w-xs"
         :value="getRaw('anchor')"
         @change="setRaw('anchor', ($event.target as HTMLSelectElement).value)"
       >
@@ -93,7 +93,7 @@
           min="0.1"
           max="10"
           step="0.1"
-          class="input input-bordered input-sm w-28"
+          class="input input-sm w-28"
           placeholder="1"
           :value="getRaw('scale')"
           @change="setNumber('scale', $event, { min: 0.1 })"
@@ -109,7 +109,7 @@
     <div class="mb-3">
       <p class="mb-1 text-sm font-medium">{{ t('uiSettings.slots.characterStage.motion.title') }}</p>
       <select
-        class="select select-bordered select-sm w-full max-w-xs"
+        class="select select-sm w-full max-w-xs"
         :value="getRaw('motion')"
         @change="setRaw('motion', ($event.target as HTMLSelectElement).value)"
       >
@@ -129,7 +129,7 @@
           min="0.4"
           max="5"
           step="0.2"
-          class="input input-bordered input-sm w-28"
+          class="input input-sm w-28"
           placeholder="1"
           :value="getRaw('motionDuration')"
           @change="setNumber('motionDuration', $event, { min: 0.4, max: 5 })"
@@ -145,7 +145,7 @@
     <div class="mb-3">
       <p class="mb-1 text-sm font-medium">{{ t('uiSettings.slots.characterStage.clearPrevious.title') }}</p>
       <select
-        class="select select-bordered select-sm w-full max-w-xs"
+        class="select select-sm w-full max-w-xs"
         :value="getRaw('clearPrevious')"
         @change="setRaw('clearPrevious', ($event.target as HTMLSelectElement).value)"
       >

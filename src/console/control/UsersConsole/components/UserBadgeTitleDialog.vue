@@ -4,12 +4,12 @@
 <template>
   <ModalDialog ref="modalDialogRef" :title="t('usersConsole.editor.title', { userName: target?.userName ?? '' })">
     <section class="mt-4">
-      <label class="form-control">
-        <span class="label-text mb-1 text-sm font-semibold">{{ t('usersConsole.editor.titleLabel') }}</span>
+      <label>
+        <span class="mb-1 text-sm font-semibold">{{ t('usersConsole.editor.titleLabel') }}</span>
         <input
           v-model="draftTitle"
           type="text"
-          class="input input-bordered input-sm w-full"
+          class="input input-sm w-full"
           :maxlength="USER_TITLE_MAX_LENGTH"
           :placeholder="t('usersConsole.editor.titlePlaceholder')"
           @keydown.enter="onEnter($event, save)"

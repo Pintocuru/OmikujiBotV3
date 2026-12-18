@@ -29,7 +29,7 @@
             <input
               v-model="items[idx]"
               type="text"
-              class="input input-bordered input-sm flex-1 font-mono text-sm"
+              class="input input-sm flex-1 font-mono text-sm"
               :placeholder="t('scenarioStep.inlinePh.candidatePlaceholder', { n: idx + 1, ph: '<<user>>' })"
               :autofocus="idx === 0"
               @keydown.enter="idx === items.length - 1 ? addItem() : undefined"

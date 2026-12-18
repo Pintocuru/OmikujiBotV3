@@ -6,7 +6,7 @@
       <select
         :value="modelValue?.comparison"
         @change="updateField('comparison', ($event.target as HTMLSelectElement).value)"
-        class="select select-bordered select-sm flex-1"
+        class="select select-sm flex-1"
       >
         <option v-for="key in comparisonOptions" :key="key" :value="key">
           {{ t(`mapText.serviceCondition.${key}.label`) }}
@@ -21,7 +21,7 @@
         :value="modelValue && 'value' in modelValue ? modelValue.value : undefined"
         @input="updateField('value', Number(($event.target as HTMLInputElement).value))"
         min="0"
-        class="input input-bordered input-sm flex-1"
+        class="input input-sm flex-1"
         :placeholder="valuePlaceholder"
       />
     </div>

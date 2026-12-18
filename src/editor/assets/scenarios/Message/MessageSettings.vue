@@ -42,7 +42,7 @@
 
         <input
           type="text"
-          class="input input-bordered input-sm w-full"
+          class="input input-sm w-full"
           :value="step.slots[key] ?? ''"
           @input="updateSlot(key, ($event.target as HTMLInputElement).value)"
         />

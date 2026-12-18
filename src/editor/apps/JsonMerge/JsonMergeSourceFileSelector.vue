@@ -4,7 +4,7 @@
     <!-- マージ元ファイル -->
     <SettingItem icon="FileText" label="マージ元ファイル">
       <div class="flex items-center gap-2">
-        <select :value="sourceFile" class="select select-bordered w-full" @change="onSourceChange">
+        <select :value="sourceFile" class="select w-full" @change="onSourceChange">
           <option disabled value="">ファイルを選択</option>
           <!-- 一覧にない名前が保存されているとき、空白に見えないよう残す -->
           <option v-if="sourceFile && !isListed" :value="sourceFile">{{ sourceFile }}</option>
@@ -55,7 +55,7 @@
       <input
         type="text"
         :value="keySuffix"
-        class="input input-bordered w-full"
+        class="input w-full"
         placeholder="例: Janken"
         @input="emit('update', { keySuffix: ($event.target as HTMLInputElement).value })"
       />

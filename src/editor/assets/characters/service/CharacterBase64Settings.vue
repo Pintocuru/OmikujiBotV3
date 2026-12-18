@@ -5,13 +5,13 @@
     icon="Image"
     labelKey="characterService.base64.label"
     :description="t('characterService.base64.desc', { size: imageSize })"
-    containerClass="form-control flex-row items-center gap-2 mt-2"
+    containerClass=" flex-row items-center gap-2 mt-2"
   >
     <div class="flex flex-col sm:flex-row gap-4 items-start">
       <input
         ref="fileInput"
         type="file"
-        class="file-input file-input-bordered file-input-primary w-full"
+        class="file-input file- file-input-primary w-full"
         accept="image/*"
         @change="handleImageSelect"
       />

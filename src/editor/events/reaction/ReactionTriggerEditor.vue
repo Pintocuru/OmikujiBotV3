@@ -22,7 +22,7 @@
     labelKey="reactionTrigger.conditionLabel"
     descriptionKey="reactionTrigger.conditionDescription"
   >
-    <select class="select select-bordered select-sm w-full" v-model="comparison">
+    <select class="select select-sm w-full" v-model="comparison">
       <option v-for="key in reactionConditions" :key="key" :value="key">
         {{ t(`mapText.reactionCondition.${key}.label`) }}
       </option>
@@ -44,7 +44,7 @@
     <input
       type="number"
       min="0"
-      class="input input-bordered input-sm w-full"
+      class="input input-sm w-full"
       v-model.number="value"
       :placeholder="t('reactionTrigger.thresholdPlaceholder')"
     />
@@ -61,7 +61,7 @@
       type="number"
       min="1"
       max="600"
-      class="input input-bordered input-sm w-full"
+      class="input input-sm w-full"
       v-model.number="windowSeconds"
       :placeholder="t('reactionTrigger.windowPlaceholder')"
     />

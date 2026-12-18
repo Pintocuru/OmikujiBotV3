@@ -2,13 +2,13 @@
 <!-- 記録のタイトル・概要の入力欄。「記録してリセット」(UsersConsole) と「記録を修正」(ScoreRecords) で共有する -->
 <template>
   <div class="flex flex-col gap-3">
-    <label class="form-control w-full gap-1">
-      <span class="label-text">{{ t('common.scoreRecordFields.titleLabel') }}</span>
+    <label class="w-full gap-1">
+      <span>{{ t('common.scoreRecordFields.titleLabel') }}</span>
       <input
         ref="titleInput"
         v-model="title"
         type="text"
-        class="input input-bordered input-sm w-full"
+        class="input input-sm w-full"
         :maxlength="SCORE_RECORD_TITLE_MAX"
         :placeholder="t('common.scoreRecordFields.titlePlaceholder')"
         :list="suggestions.length > 0 ? listId : undefined"
@@ -21,8 +21,8 @@
       </datalist>
     </label>
 
-    <label class="form-control w-full gap-1">
-      <span class="label-text">{{ t('common.scoreRecordFields.descriptionLabel') }}</span>
+    <label class="w-full gap-1">
+      <span>{{ t('common.scoreRecordFields.descriptionLabel') }}</span>
       <textarea
         v-model="description"
         class="textarea textarea-bordered w-full"

@@ -2,7 +2,7 @@
 <!-- 3つのタブ共通のツールバー: 検索・件数 (絞り込み後 / 全件)・表示項目 (UsersConsole の UserSearchBar と同じ作り) -->
 <template>
   <div class="flex flex-wrap items-center justify-between gap-2">
-    <label class="input input-sm input-bordered flex w-56 items-center gap-2">
+    <label class="input input-sm flex w-56 items-center gap-2">
       <Search class="h-4 w-4 shrink-0 opacity-60" aria-hidden="true" />
       <input v-model="query" type="search" class="grow" :aria-label="t('gameLog.toolbar.searchLabel')" />
     </label>

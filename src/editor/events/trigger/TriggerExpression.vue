@@ -7,7 +7,7 @@
     infoKey="triggerExpression.info"
     :infoUrl="TRIGGER_EXPRESSION_HELP_URL"
   >
-    <input type="text" v-model="text" :placeholder="'<<lc>> > 20'" class="input input-bordered w-full font-mono" />
+    <input type="text" v-model="text" :placeholder="'<<lc>> > 20'" class="input w-full font-mono" />
   </SettingItem>
 </template>
 

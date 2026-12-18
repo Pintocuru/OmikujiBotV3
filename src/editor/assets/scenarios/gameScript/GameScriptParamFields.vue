@@ -10,7 +10,7 @@
   >
     <select
       v-if="input.type === 'enum'"
-      class="select select-bordered select-sm w-full"
+      class="select select-sm w-full"
       :value="parsed.values[input.key] ?? input.default"
       @change="setValue(input.key, ($event.target as HTMLSelectElement).value)"
     >
@@ -21,7 +21,7 @@
     <input
       v-else-if="input.type === 'number'"
       type="number"
-      class="input input-bordered input-sm w-full"
+      class="input input-sm w-full"
       :min="input.min"
       :max="input.max"
       :placeholder="input.default === undefined ? '' : String(input.default)"
@@ -31,7 +31,7 @@
     <input
       v-else
       type="text"
-      class="input input-bordered input-sm w-full"
+      class="input input-sm w-full"
       :placeholder="input.default ?? ''"
       :value="parsed.values[input.key] ?? ''"
       @input="setValue(input.key, ($event.target as HTMLInputElement).value)"
@@ -47,7 +47,7 @@
     <input
       :value="queryString"
       type="text"
-      class="input input-bordered input-sm w-full"
+      class="input input-sm w-full"
       :placeholder="t('scenarioStep.gameScript.paramPlaceholder')"
       @input="emit('update:queryString', ($event.target as HTMLInputElement).value)"
     />

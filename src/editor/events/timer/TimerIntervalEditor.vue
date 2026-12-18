@@ -38,7 +38,7 @@
       <select
         :value="modelValue.intervalSeconds"
         @change="updateField('intervalSeconds', Number(($event.target as HTMLSelectElement).value))"
-        class="select select-bordered w-full"
+        class="select w-full"
       >
         <option v-for="preset in intervalPresets" :key="preset.value" :value="preset.value">
           {{ preset.label }}
@@ -55,7 +55,7 @@
           :checked="modelValue.isBaseZero"
           @change="updateField('isBaseZero', ($event.target as HTMLInputElement).checked)"
         />
-        <span class="label-text">
+        <span>
           {{ modelValue.isBaseZero ? t('timerInterval.baseZeroOn') : t('timerInterval.baseZeroOff') }}
         </span>
       </label>
@@ -71,10 +71,10 @@
   >
     <div class="flex flex-wrap items-center gap-2">
       <label class="flex items-center gap-2">
-        <span class="label-text">{{ t('timerInterval.rangeMin') }}</span>
+        <span>{{ t('timerInterval.rangeMin') }}</span>
         <input
           type="number"
-          class="input input-bordered w-24"
+          class="input w-24"
           :min="RANGE_MIN"
           :max="RANGE_MAX"
           :step="RANGE_STEP"
@@ -84,10 +84,10 @@
       </label>
       <span>～</span>
       <label class="flex items-center gap-2">
-        <span class="label-text">{{ t('timerInterval.rangeMax') }}</span>
+        <span>{{ t('timerInterval.rangeMax') }}</span>
         <input
           type="number"
-          class="input input-bordered w-24"
+          class="input w-24"
           :min="RANGE_MIN"
           :max="RANGE_MAX"
           :step="RANGE_STEP"
@@ -112,7 +112,7 @@
       :value="modelValue.expression ?? ''"
       @input="updateField('expression', ($event.target as HTMLInputElement).value)"
       :placeholder="exampleExpression"
-      class="input input-bordered w-full font-mono"
+      class="input w-full font-mono"
     />
   </SettingItem>
 </template>

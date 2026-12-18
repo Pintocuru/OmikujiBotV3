@@ -2,7 +2,7 @@
 <template>
   <SettingItem icon="Volume2" labelKey="scenarioStep.sound.label" descriptionKey="scenarioStep.sound.desc">
     <!-- プリセット選択 -->
-    <select v-model="sound" class="select select-bordered select-sm w-full">
+    <select v-model="sound" class="select select-sm w-full">
       <option value="">{{ t('scenarioStep.common.none') }}</option>
       <option v-for="(_, key) in soundMap" :key="key" :value="key">{{ t(`mapText.sound.${key}`) }} ({{ key }})</option>
     </select>
@@ -13,7 +13,7 @@
     <input
       v-model="soundPath"
       type="text"
-      class="input input-bordered input-sm w-full"
+      class="input input-sm w-full"
       :placeholder="t('scenarioStep.sound.customPlaceholder')"
     />
   </SettingItem>

@@ -8,7 +8,7 @@
         <input
           v-model="tag.key"
           type="text"
-          class="input input-bordered input-sm min-w-0 grow"
+          class="input input-sm min-w-0 grow"
           :maxlength="USER_TAG_KEY_MAX_LENGTH"
           :placeholder="t('usersConsole.editor.tagKey')"
           :aria-label="t('usersConsole.editor.tagKey')"
@@ -16,7 +16,7 @@
         <input
           v-model="tag.value"
           type="text"
-          class="input input-bordered input-sm min-w-0 grow"
+          class="input input-sm min-w-0 grow"
           :maxlength="USER_TAG_VALUE_MAX_LENGTH"
           :placeholder="t('usersConsole.editor.tagValue')"
           :aria-label="t('usersConsole.editor.tagValue')"

@@ -15,7 +15,7 @@
         <input
           v-model="newTag"
           type="text"
-          class="input input-bordered input-sm flex-1"
+          class="input input-sm flex-1"
           :placeholder="t('baseSettings.tags.placeholder')"
           @keydown.enter="onEnter"
         />

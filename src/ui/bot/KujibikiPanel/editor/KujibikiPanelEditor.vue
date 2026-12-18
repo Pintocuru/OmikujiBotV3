@@ -16,7 +16,7 @@
     <select
       :value="kujibikiPanel.animation"
       @change="updateField('animation', ($event.target as HTMLSelectElement).value)"
-      class="select select-bordered w-full max-w-xs"
+      class="select w-full max-w-xs"
     >
       <option v-for="key in enterMotions" :key="key" :value="key">
         {{ t(`mapText.enterMotion.${key}.label`) }}
@@ -31,7 +31,7 @@
   >
     <input
       type="number"
-      class="input input-bordered w-24"
+      class="input w-24"
       :value="kujibikiPanel.displaySeconds"
       min="0"
       max="60"

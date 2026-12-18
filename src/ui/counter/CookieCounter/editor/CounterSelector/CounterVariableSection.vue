@@ -7,26 +7,26 @@
     <div class="flex flex-col gap-3">
       <!-- 追加フォーム -->
       <div class="flex flex-wrap gap-2 items-end">
-        <div class="form-control">
+        <div>
           <label class="label"
-            ><span class="label-text-alt">{{ $t('uiSettings.counterSelector.form.variableName') }}</span></label
+            ><span>{{ $t('uiSettings.counterSelector.form.variableName') }}</span></label
           >
           <input
             v-model="variableInput.target"
             type="text"
             :placeholder="$t('uiSettings.counterSelector.form.variablePlaceholder')"
-            class="input input-bordered input-sm w-32"
+            class="input input-sm w-32"
           />
         </div>
-        <div class="form-control">
+        <div>
           <label class="label"
-            ><span class="label-text-alt">{{ $t('uiSettings.counterSelector.form.displayName') }}</span></label
+            ><span>{{ $t('uiSettings.counterSelector.form.displayName') }}</span></label
           >
           <input
             v-model="variableInput.label"
             type="text"
             :placeholder="$t('uiSettings.counterSelector.form.displayPlaceholder')"
-            class="input input-bordered input-sm w-32"
+            class="input input-sm w-32"
           />
         </div>
         <button
@@ -43,26 +43,26 @@
         <template v-for="c in variableItems" :key="c.id">
           <!-- 編集モード -->
           <div v-if="editingId === c.id" class="flex flex-wrap gap-2 items-end">
-            <div class="form-control">
+            <div>
               <label class="label"
-                ><span class="label-text-alt">{{ $t('uiSettings.counterSelector.form.variableName') }}</span></label
+                ><span>{{ $t('uiSettings.counterSelector.form.variableName') }}</span></label
               >
               <input
                 v-model="editingInput.target"
                 type="text"
-                class="input input-bordered input-sm w-32"
+                class="input input-sm w-32"
                 @keyup.enter="commitEdit"
                 @keyup.esc="cancelEdit"
               />
             </div>
-            <div class="form-control">
+            <div>
               <label class="label"
-                ><span class="label-text-alt">{{ $t('uiSettings.counterSelector.form.displayName') }}</span></label
+                ><span>{{ $t('uiSettings.counterSelector.form.displayName') }}</span></label
               >
               <input
                 v-model="editingInput.label"
                 type="text"
-                class="input input-bordered input-sm w-32"
+                class="input input-sm w-32"
                 @keyup.enter="commitEdit"
                 @keyup.esc="cancelEdit"
               />

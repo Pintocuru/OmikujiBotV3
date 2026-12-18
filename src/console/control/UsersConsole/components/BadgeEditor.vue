@@ -23,13 +23,13 @@
     <p v-else class="mb-3 text-xs opacity-60">{{ t('usersConsole.editor.noBadges') }}</p>
 
     <div class="flex flex-col gap-2 rounded-box border border-base-300 p-3">
-      <label class="form-control w-full">
-        <span class="label-text mb-1 text-xs">{{ t('usersConsole.editor.image') }}</span>
+      <label class="w-full">
+        <span class="mb-1 text-xs">{{ t('usersConsole.editor.image') }}</span>
         <input
           ref="fileInput"
           type="file"
           :accept="BADGE_IMAGE_ACCEPT"
-          class="file-input file-input-bordered file-input-sm w-full"
+          class="file-input file- file-input-sm w-full"
           @change="onImageSelected"
         />
       </label>
@@ -39,7 +39,7 @@
         <input
           v-model="badgeLabel"
           type="text"
-          class="input input-bordered input-sm min-w-0 grow"
+          class="input input-sm min-w-0 grow"
           :placeholder="t('usersConsole.editor.badgeLabel')"
           @keydown.enter="onEnter($event, addBadge)"
         />

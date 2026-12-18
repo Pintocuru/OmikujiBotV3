@@ -18,7 +18,7 @@
     <select
       :value="settings.generator.commentType"
       @change="(e) => update('generator', { commentType: (e.target as HTMLSelectElement).value as CommentModeType })"
-      class="select select-bordered w-full max-w-xs"
+      class="select w-full max-w-xs"
     >
       <option v-for="type in commentModeTypes" :key="type" :value="type">
         {{ t(`appInfoEditor.settings.generator.commentType.options.${type}`) }}
@@ -37,7 +37,7 @@
     <select
       :value="settings.generator.locale"
       @change="(e) => update('generator', { locale: (e.target as HTMLSelectElement).value as GameLocaleType })"
-      class="select select-bordered w-full max-w-xs"
+      class="select w-full max-w-xs"
     >
       <option v-for="locale in gameLocales" :key="locale.value" :value="locale.value">
         {{ locale.label }}

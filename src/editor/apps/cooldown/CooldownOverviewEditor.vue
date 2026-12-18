@@ -45,7 +45,7 @@
               <LinkGroup :items="eventLinks(row)" :limit="3" :loading="false" />
             </td>
             <td class="align-top">
-              <label class="input input-sm input-bordered flex w-32 items-center gap-1">
+              <label class="input input-sm flex w-32 items-center gap-1">
                 <input
                   type="number"
                   class="min-w-0 grow"

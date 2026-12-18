@@ -54,7 +54,7 @@
     </div>
 
     <!-- 重み編集(優先アイテムは抽選外なので「-」) -->
-    <label v-if="!item.lottery.isPriority" class="input input-xs input-bordered flex w-20 shrink-0 items-center gap-1">
+    <label v-if="!item.lottery.isPriority" class="input input-xs flex w-20 shrink-0 items-center gap-1">
       <Scale class="w-3.5 h-3.5 shrink-0 opacity-60" />
       <input
         type="number"

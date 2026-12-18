@@ -8,7 +8,7 @@
           type="number"
           min="100"
           :value="logicalWidth"
-          class="input input-bordered input-xs join-item w-15 text-center"
+          class="input input-xs join-item w-15 text-center"
           :title="t('shell.generator.width')"
           @change="onSizeInput('w', $event)"
         />
@@ -17,7 +17,7 @@
           type="number"
           min="100"
           :value="logicalHeight"
-          class="input input-bordered input-xs join-item w-15 text-center"
+          class="input input-xs join-item w-15 text-center"
           :title="t('shell.generator.height')"
           @change="onSizeInput('h', $event)"
         />

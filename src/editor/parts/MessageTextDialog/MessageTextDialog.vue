@@ -7,7 +7,7 @@
       v-if="singleLine"
       type="text"
       v-model="displayValue"
-      class="input input-bordered input-sm w-full"
+      class="input input-sm w-full"
       :placeholder="t('scenarioStep.messageDialog.inlinePlaceholder', { ph: '<<userName>>' })"
     />
     <!-- textarea -->

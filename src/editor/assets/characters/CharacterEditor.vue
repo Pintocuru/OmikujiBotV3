@@ -16,7 +16,7 @@
       >
         <input
           id="character-display-name"
-          class="input input-bordered input-sm w-full"
+          class="input input-sm w-full"
           :value="selectedItem.displayName"
           @input="
             (event) =>
