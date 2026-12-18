@@ -29,6 +29,8 @@
               <p>{{ t('placeholder.lineFormat') }}</p>
               <p>{{ t('placeholder.weightFormat') }}</p>
               <p>{{ t('placeholder.weightNote') }}</p>
+              <p>{{ t('placeholder.conditionFormat') }}</p>
+              <p>{{ t('placeholder.conditionRule') }}</p>
             </HelpButton>
           </div>
         </div>
@@ -39,6 +41,8 @@
           :placeholder="t('placeholder.textareaPlaceholder')"
           @keydown.ctrl.enter="handleCtrlEnter"
         />
+        <!-- 条件の書き方(ヘルプを開かなくても見えるようにする) -->
+        <p class="text-xs text-gray-500 mt-1 shrink-0">{{ t('placeholder.conditionHint') }}</p>
       </div>
 
       <!-- エラーサマリー -->
