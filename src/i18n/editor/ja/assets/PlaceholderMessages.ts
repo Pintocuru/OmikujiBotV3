@@ -6,6 +6,8 @@ export const placeholderMessages = {
     weightNote: '重みには1以上の整数を指定してください。',
     textInputLabel: 'テキスト入力',
     lineCount: '{count}行',
+    dataCount: '{count}件',
+    textModeHint: '1行につき1項目を入力します。',
     hasErrorTitle: '入力エラーがあります',
     hasErrorBody: '{count}行にエラーがあります。修正してから保存',
     textMode: 'テキストモード',
