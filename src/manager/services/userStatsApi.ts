@@ -38,7 +38,7 @@ class UserStatsApiService extends BaseApiClient {
    */
   async loadUserStats(since?: number): Promise<UserStatsLoadResponseType> {
     const response = await this.get(API_ACTION.loadUserStats.action, { since })
-    this.validateResponse(response, 'ユーザー統計の取得に失敗しました')
+    this.validateResponse(response, API_ACTION.loadUserStats.action)
 
     return UserStatsLoadResponseSchema.parse(response.data)
   }
@@ -48,7 +48,7 @@ class UserStatsApiService extends BaseApiClient {
    */
   async loadUsers(): Promise<UserListResponseType> {
     const response = await this.get(API_ACTION.loadUsers.action)
-    this.validateResponse(response, 'ユーザーリストの取得に失敗しました')
+    this.validateResponse(response, API_ACTION.loadUsers.action)
 
     return UserListResponseSchema.parse(response.data)
   }
@@ -60,7 +60,7 @@ class UserStatsApiService extends BaseApiClient {
    */
   async declareWinner(request: DeclareWinnerRequestType): Promise<DeclareWinnerResponseType> {
     const response = await this.post(API_ACTION.declareWinner.action, request)
-    this.validateResponse(response, '優勝宣言の送信に失敗しました')
+    this.validateResponse(response, API_ACTION.declareWinner.action)
 
     return DeclareWinnerResponseSchema.parse(response.data)
   }
@@ -70,7 +70,7 @@ class UserStatsApiService extends BaseApiClient {
    */
   async addManualUser(userName: string): Promise<AddManualUserResponseType> {
     const response = await this.post(API_ACTION.addManualUser.action, { userName })
-    this.validateResponse(response, 'ユーザーの追加に失敗しました')
+    this.validateResponse(response, API_ACTION.addManualUser.action)
 
     return AddManualUserResponseSchema.parse(response.data)
   }
@@ -80,7 +80,7 @@ class UserStatsApiService extends BaseApiClient {
    */
   async removeManualUser(userId: string): Promise<void> {
     const response = await this.post(API_ACTION.removeManualUser.action, { userId })
-    this.validateResponse(response, 'ユーザーの削除に失敗しました')
+    this.validateResponse(response, API_ACTION.removeManualUser.action)
   }
 
   /**
@@ -88,7 +88,7 @@ class UserStatsApiService extends BaseApiClient {
    */
   async resetUsers(): Promise<void> {
     const response = await this.post(API_ACTION.resetUsers.action, {})
-    this.validateResponse(response, 'ユーザーリストのリセットに失敗しました')
+    this.validateResponse(response, API_ACTION.resetUsers.action)
   }
 
   /**
@@ -96,7 +96,7 @@ class UserStatsApiService extends BaseApiClient {
    */
   async seedMockUsers(users: UserStatsRecord[]): Promise<SeedMockUsersResponseType> {
     const response = await this.post(API_ACTION.seedMockUsers.action, { users })
-    this.validateResponse(response, 'テスト用ユーザーの追加に失敗しました')
+    this.validateResponse(response, API_ACTION.seedMockUsers.action)
 
     return SeedMockUsersResponseSchema.parse(response.data)
   }
@@ -108,7 +108,7 @@ class UserStatsApiService extends BaseApiClient {
    */
   async updateUserStats(updates: UserStatsUpdateType[]): Promise<UserStatsUpdateResponseType> {
     const response = await this.post(API_ACTION.updateUserStats.action, { updates })
-    this.validateResponse(response, 'ユーザー統計の更新に失敗しました')
+    this.validateResponse(response, API_ACTION.updateUserStats.action)
 
     return UserStatsUpdateResponseSchema.parse(response.data)
   }
@@ -118,7 +118,7 @@ class UserStatsApiService extends BaseApiClient {
    */
   async updateTeamScores(updates: TeamScoreUpdateType[]): Promise<TeamScoresUpdateResponseType> {
     const response = await this.post(API_ACTION.updateTeamScores.action, { updates })
-    this.validateResponse(response, 'チームの得点の更新に失敗しました')
+    this.validateResponse(response, API_ACTION.updateTeamScores.action)
 
     return TeamScoresUpdateResponseSchema.parse(response.data)
   }
@@ -126,7 +126,7 @@ class UserStatsApiService extends BaseApiClient {
   /** 記録を保存し、成功した場合に得点だけをリセットする */
   async saveScoreRecord(input: SaveScoreRecordRequestType): Promise<SaveScoreRecordResponseType> {
     const response = await this.post(API_ACTION.saveScoreRecord.action, input)
-    this.validateResponse(response, '得点・チームの記録に失敗しました')
+    this.validateResponse(response, API_ACTION.saveScoreRecord.action)
     return SaveScoreRecordResponseSchema.parse(response.data)
   }
 
@@ -135,7 +135,7 @@ class UserStatsApiService extends BaseApiClient {
    */
   async resetUserStats(targets: UserStatsResetTargetType[]): Promise<void> {
     const response = await this.post(API_ACTION.resetUserStats.action, { targets })
-    this.validateResponse(response, 'ユーザー統計のリセットに失敗しました')
+    this.validateResponse(response, API_ACTION.resetUserStats.action)
   }
 }
 

@@ -8,6 +8,7 @@ export const managerJaMessages = {
     openGenerator: 'ジェネレーター用を読み込み',
     openGeneratorTip: '「ジェネレーター用に保存」した現在のIDのデータを開く',
     tabPresets: 'プリセット',
+    productPresets: 'Product プリセット（開発用）',
     tabPackages: 'パッケージ(ジェネレーター用)',
     title: 'パッケージ管理',
     searchPlaceholder: '名前・説明で検索',
@@ -100,7 +101,6 @@ export const managerJaMessages = {
       overwrite: '上書き',
       fileOverwritten: '設定ファイル「{name}」を上書きしました',
       omikujiOverwritten: '設定ファイル「omikujiData.js」を上書きしました',
-      saveFailed: '設定の保存に失敗しました',
     },
   },
 } as const

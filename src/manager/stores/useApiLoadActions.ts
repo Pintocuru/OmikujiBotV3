@@ -29,22 +29,26 @@ export function useLoadActions(state: DataManagerType, handleAsyncAction: AsyncA
       return null
     }
 
-    // 変更があるなら確認ダイアログ
-    if (!(await confirmDiscardChanges(omikujiStore.hasChanged))) return null
-
     // 実処理は handleAsyncAction に任せる
-    return await handleAsyncAction(async () => {
-      const configData = await configApi.loadConfig(fileName, scope)
+    return await handleAsyncAction(
+      async () => {
+        const configData = await configApi.loadConfig(fileName, scope)
 
-      if (!omikujiStore.loadData(configData)) return null // 読み込み拒否(エラー表示済み)
-      navigationStore.showTopPage()
-      state.saveFileName.value = fileName
-      state.saveScope.value = scope
+        // 読み込めると分かってから、変更があるなら確認する (読めないのに破棄の確認をしない)
+        if (!(await confirmDiscardChanges(omikujiStore.hasChanged))) return null
 
-      if (scope === 'data') state.isServerConnected.value = true
+        if (!omikujiStore.loadData(configData)) return null // 読み込み拒否(エラー表示済み)
+        navigationStore.showTopPage()
+        state.saveFileName.value = fileName
+        state.saveScope.value = scope
 
-      return configData
-    }, 'isLoading')
+        if (scope === 'data') state.isServerConnected.value = true
+
+        return configData
+      },
+      'isLoading',
+      scope
+    )
   }
 
   // ファイルデータのみ取得

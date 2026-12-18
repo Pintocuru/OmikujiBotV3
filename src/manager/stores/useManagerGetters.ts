@@ -70,7 +70,6 @@ export function useManagerGetters(state: DataManagerType) {
   }
 
   // 本家の一覧
-  const filteredFiles = computed(() => filterFiles(state.availableFiles.value))
   const folderNames = computed(() => collectFolderNames(state.availableFiles.value))
   const fileBlocks = computed(() => buildFileBlocks(state.availableFiles.value))
 
@@ -95,7 +94,6 @@ export function useManagerGetters(state: DataManagerType) {
   })
 
   return {
-    filteredFiles,
     folderNames,
     fileBlocks,
     productFolderNames,

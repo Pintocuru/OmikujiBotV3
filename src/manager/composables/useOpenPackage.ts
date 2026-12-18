@@ -4,6 +4,7 @@ import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
 import { useNavigationStore } from '@/editor/stores/useNavigationStore'
 import { useManagerStore } from '@/manager/stores/useManagerStore'
 import { generatorApi } from '@/manager/services/generatorApi'
+import { ConnectionError } from '@/manager/services/baseApiClient'
 import { notify } from '@/common/Notice/notify'
 import { confirmDiscardChanges } from '@/editor/helpers/confirmDiscardChanges'
 import { FILE_NAME } from '@server/core/constants'
@@ -24,10 +25,8 @@ export const useOpenPackage = () => {
 
   const openPackage = async (id: string | undefined = window.omikujiData?.meta.id): Promise<boolean> => {
     try {
-      // 変更があるなら確認ダイアログ
-      if (!(await confirmDiscardChanges(hasChanged.value))) return false
-
-      const data = await generatorApi.loadGeneratorConfig(id)
+      // 接続できないことと、パッケージが無いことを区別する
+      const data = await generatorApi.loadGeneratorConfig(id, { rethrowConnectionError: true })
       if (!data) {
         const fileName = id ? `packages/${id}.json` : FILE_NAME.generator
         notify.warning(t('manager.messages.packageNotFound'), {
@@ -35,6 +34,9 @@ export const useOpenPackage = () => {
         })
         return false
       }
+
+      // 読み込めると分かってから、変更があるなら確認する
+      if (!(await confirmDiscardChanges(hasChanged.value))) return false
 
       if (!omikujiStore.loadData(data)) return false // 読み込み拒否(エラー表示済み)
       // パッケージはプリセットのファイルではないので、上書き保存の対象を外す
@@ -44,6 +46,10 @@ export const useOpenPackage = () => {
       notify.success(t('manager.messages.packageLoaded'))
       return true
     } catch (error) {
+      if (error instanceof ConnectionError) {
+        notify.error(t('manager.messages.connectionError'), { text: t('manager.messages.connectionCheck') })
+        return false
+      }
       notify.error(t('manager.messages.openFailed'), { text: String(error) })
       return false
     }

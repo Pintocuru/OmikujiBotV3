@@ -8,6 +8,7 @@ export const managerEnMessages = {
     openGenerator: 'Load Generator data',
     openGeneratorTip: 'Open data saved for Generator under the current ID',
     tabPresets: 'Presets',
+    productPresets: 'Product presets (dev)',
     tabPackages: 'Packages (Generator)',
     title: 'Package manager',
     searchPlaceholder: 'Search by name or description',
@@ -95,7 +96,6 @@ export const managerEnMessages = {
       overwrite: 'Overwrite',
       fileOverwritten: 'Overwrote config "{name}"',
       omikujiOverwritten: 'Overwrote omikujiData.js',
-      saveFailed: 'Failed to save config',
     },
   },
 } as const

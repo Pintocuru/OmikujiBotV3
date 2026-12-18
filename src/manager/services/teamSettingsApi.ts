@@ -6,13 +6,13 @@ import { BaseApiClient } from './baseApiClient'
 class TeamSettingsApiService extends BaseApiClient {
   async loadTeamSettings(): Promise<TeamSettingsResponseType> {
     const response = await this.get(API_ACTION.loadTeamSettings.action)
-    this.validateResponse(response, 'チーム設定の取得に失敗しました')
+    this.validateResponse(response, API_ACTION.loadTeamSettings.action)
     return TeamSettingsResponseSchema.parse(response.data)
   }
 
   async saveTeamSettings(settings: TeamSettingsType): Promise<void> {
     const response = await this.post(API_ACTION.saveTeamSettings.action, settings)
-    this.validateResponse(response, 'チーム設定の保存に失敗しました')
+    this.validateResponse(response, API_ACTION.saveTeamSettings.action)
   }
 }
 

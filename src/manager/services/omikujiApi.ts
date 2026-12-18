@@ -12,7 +12,7 @@ class OmikujiApiService extends BaseApiClient {
    */
   async saveOmikujiData(configData: string): Promise<any> {
     const response = await this.post(API_ACTION.saveOmikuji.action, { configData })
-    this.validateResponse(response, 'おみくじデータの保存に失敗しました')
+    this.validateResponse(response, API_ACTION.saveOmikuji.action)
     return response.data
   }
 }

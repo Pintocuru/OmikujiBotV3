@@ -23,7 +23,7 @@ class GameStateApiService extends BaseApiClient {
    */
   async listGameStates(): Promise<GameStateListItemType[]> {
     const response = await this.get<unknown[]>(API_ACTION.listGameStates.action)
-    this.validateResponse(response, 'ゲームステート一覧の取得に失敗しました')
+    this.validateResponse(response, API_ACTION.listGameStates.action)
 
     return response.data.map((item) => GameStateListItemSchema.parse(item))
   }
@@ -35,7 +35,7 @@ class GameStateApiService extends BaseApiClient {
   async loadGameState(streamId: string, eventKey?: string): Promise<StreamGameFileType | null> {
     const response = await this.get(API_ACTION.loadGameState.action, { streamId, eventKey })
     if (response.code === 404) return null
-    this.validateResponse(response, 'ゲームステートの読み込みに失敗しました')
+    this.validateResponse(response, API_ACTION.loadGameState.action)
 
     return StreamGameFileSchema.parse(response.data)
   }
@@ -57,7 +57,7 @@ class GameStateApiService extends BaseApiClient {
       ...(profileImage ? { profileImage } : {}),
       ...(display ? { display } : {}),
     })
-    this.validateResponse(response, 'ゲームログの追記に失敗しました')
+    this.validateResponse(response, API_ACTION.appendGameLog.action)
 
     return GameLogAppendResponseSchema.parse(response.data)
   }
@@ -75,7 +75,7 @@ class GameStateApiService extends BaseApiClient {
       logs,
       ...(display ? { display } : {}),
     })
-    this.validateResponse(response, 'ゲームログの追記に失敗しました')
+    this.validateResponse(response, API_ACTION.appendGameLogs.action)
 
     return GameLogsAppendResponseSchema.parse(response.data)
   }
@@ -85,7 +85,7 @@ class GameStateApiService extends BaseApiClient {
    */
   async deleteGameState(streamId: string): Promise<void> {
     const response = await this.post(API_ACTION.deleteGameState.action, { streamId })
-    this.validateResponse(response, 'ゲームステートの削除に失敗しました')
+    this.validateResponse(response, API_ACTION.deleteGameState.action)
   }
 }
 

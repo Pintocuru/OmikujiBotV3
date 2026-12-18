@@ -11,7 +11,7 @@ import type { PresetScope } from '@server/api/actions'
 export function useManagerActions(state: DataManagerType) {
   const { handleAsyncAction } = useApiCore(state)
   const fileActions = useFileActions(state, handleAsyncAction)
-  const saveActions = useSaveActions(state, handleAsyncAction)
+  const saveActions = useSaveActions(state, handleAsyncAction, fileActions.fetchFileList)
   const loadActions = useLoadActions(state, handleAsyncAction)
 
   const setSaveFileName = (name: string = '', scope: PresetScope = 'data') => {
@@ -29,6 +29,10 @@ export function useManagerActions(state: DataManagerType) {
       configApi.toggleApiMode()
       return false
     }
+
+    // 別のサーバーになったので、読み込み中のファイル (上書き保存の対象) と Product の一覧は引き継がない
+    setSaveFileName()
+    state.productFiles.value = []
 
     return true
   }

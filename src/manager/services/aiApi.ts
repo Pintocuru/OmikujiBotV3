@@ -24,14 +24,14 @@ class AiApiService extends BaseApiClient {
   /** 保存されている接続先を取得 (キーは含まない) */
   async loadSettings(): Promise<LoadAiSettingsResponseType> {
     const response = await this.get(API_ACTION.loadAiSettings.action)
-    this.validateResponse(response, 'AI の設定の読み込みに失敗しました')
+    this.validateResponse(response, API_ACTION.loadAiSettings.action)
     return LoadAiSettingsResponseSchema.parse(response.data)
   }
 
   /** 接続先を保存 (apiKey が空なら、保存済みのキーを使う) */
   async saveSettings(settings: SaveAiSettingsRequestType): Promise<LoadAiSettingsResponseType> {
     const response = await this.post(API_ACTION.saveAiSettings.action, settings)
-    this.validateResponse(response, 'AI の設定の保存に失敗しました')
+    this.validateResponse(response, API_ACTION.saveAiSettings.action)
     return LoadAiSettingsResponseSchema.parse(response.data)
   }
 
@@ -39,7 +39,7 @@ class AiApiService extends BaseApiClient {
   async ask(prompt: string): Promise<AskAiResponseType> {
     const response = await this.post(API_ACTION.askAi.action, { prompt })
     if (response.code === 429) throw new AiRateLimitedError()
-    this.validateResponse(response, 'AI の呼び出しに失敗しました')
+    this.validateResponse(response, API_ACTION.askAi.action)
     return AskAiResponseSchema.parse(response.data)
   }
 }

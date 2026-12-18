@@ -8,7 +8,7 @@
     <ul tabindex="0" class="dropdown-content z-1 menu p-2 shadow bg-base-100 rounded-box w-52">
       <!-- 部分読み込み -->
       <li>
-        <button class="text-sm" :disabled="disabled || importManager.isLoading.value" @click="handlePartialLoad">
+        <button class="text-sm" :disabled="disabled" @click="emit('partialLoad')">
           <FileText class="w-4 h-4" />
           {{ t('manager.files.partialLoad') }}
         </button>
@@ -33,7 +33,7 @@
               />
             </li>
             <li>
-              <button class="text-sm" @click="confirmRename">
+              <button class="text-sm" :disabled="disabled" @click="confirmRename">
                 <Check class="w-4 h-4" />
                 {{ t('manager.files.confirm') }}
               </button>
@@ -51,14 +51,19 @@
           </summary>
           <ul>
             <li v-if="currentFolder !== null">
-              <button class="text-sm" @click="$emit('move', '')">
+              <button class="text-sm" :disabled="disabled" @click="$emit('move', '')">
                 <Folder class="w-4 h-4" />
                 {{ t('manager.folders.root') }}
               </button>
             </li>
 
             <li v-for="folder in folders" :key="folder">
-              <button v-if="folder !== currentFolder" class="text-sm" @click="$emit('move', folder)">
+              <button
+                v-if="folder !== currentFolder"
+                class="text-sm"
+                :disabled="disabled"
+                @click="$emit('move', folder)"
+              >
                 <Folder class="w-4 h-4" />
                 {{ folder }}
               </button>
@@ -78,7 +83,7 @@
                   @keydown.enter="confirmNewFolder"
                   @keydown.escape="cancelNewFolder"
                 />
-                <button class="btn btn-xs btn-success" @click="confirmNewFolder">
+                <button class="btn btn-xs btn-success" :disabled="disabled" @click="confirmNewFolder">
                   <Check class="w-3 h-3" />
                 </button>
               </div>
@@ -88,7 +93,7 @@
       </li>
 
       <li>
-        <button class="text-sm" @click="$emit('duplicate')">
+        <button class="text-sm" :disabled="disabled" @click="$emit('duplicate')">
           <Copy class="w-4 h-4" />
           {{ t('manager.files.duplicate') }}
         </button>
@@ -101,8 +106,6 @@
         </button>
       </li>
     </ul>
-
-    <ConfigImportModal v-if="importManager.showPreviewModal.value" :import-manager="importManager" />
   </div>
 </template>
 
@@ -110,38 +113,28 @@
   import { ref, nextTick, watch } from 'vue'
   import { useI18n } from 'vue-i18n'
   import type { FileItem } from '@/manager/types'
-  import type { PresetScope } from '@server/api/actions'
-  import { useManagerStore } from '@/manager/stores/useManagerStore'
-  import { useImportManager } from '@/editor/helpers/presetsImport/composables/useImportManager'
-  import ConfigImportModal from '@/editor/helpers/presetsImport/ConfigImportModal.vue'
-  import { dialog } from '@/common/Dialog/dialogState'
   import { notify } from '@/common/Notice/notify'
   import { isValidPresetName } from '@/manager/services/apiServiceUtils'
   import { Menu, Copy, Trash2, Folder, FolderInput, FolderPlus, Check, FileText, Edit } from '@lucide/vue'
 
-  const props = withDefaults(
-    defineProps<{
-      file: FileItem
-      folders: string[]
-      currentFolder: string | null
-      showMove?: boolean
-      disableDelete?: boolean
-      disabled?: boolean
-      scope?: PresetScope
-    }>(),
-    { scope: 'data' }
-  )
+  const props = defineProps<{
+    file: FileItem
+    folders: string[]
+    currentFolder: string | null
+    showMove?: boolean
+    disableDelete?: boolean
+    disabled?: boolean
+  }>()
 
   const emit = defineEmits<{
     move: [folder: string]
     duplicate: []
     delete: []
     rename: [name: string]
+    partialLoad: []
   }>()
 
   const { t } = useI18n()
-  const managerStore = useManagerStore()
-  const importManager = useImportManager()
 
   // フォルダ作成
   const isCreatingFolder = ref(false)
@@ -153,6 +146,7 @@
   })
 
   const confirmNewFolder = () => {
+    if (props.disabled) return
     const name = newFolderName.value.trim()
 
     if (name && name !== props.currentFolder) {
@@ -176,6 +170,7 @@
   const editingName = ref(props.file.displayName)
 
   const confirmRename = () => {
+    if (props.disabled) return
     const name = editingName.value.trim()
 
     if (name && name !== props.file.displayName) {
@@ -187,41 +182,5 @@
 
   const cancelRename = () => {
     editingName.value = props.file.displayName
-  }
-
-  // 部分読み込み
-  const handlePartialLoad = async () => {
-    try {
-      const fileData = await managerStore.fetchFileData(props.file.name, props.scope)
-      const result = await importManager.loadFromJsonData(fileData)
-
-      if (!result.success) {
-        if (result.error === 'invalid-metadata') {
-          await dialog.alert({
-            tone: 'error',
-            title: t('manager.messages.invalidFile'),
-            text: t('manager.messages.notOmikujiData'),
-          })
-        } else {
-          await dialog.alert({
-            tone: 'error',
-            title: t('manager.messages.loadError'),
-            text: result.error || t('manager.messages.unknownError'),
-          })
-        }
-        return
-      }
-
-      importManager.generatePreview()
-      importManager.openPreviewModal()
-    } catch (error) {
-      console.error('Partial load error:', error)
-
-      await dialog.alert({
-        tone: 'error',
-        title: t('manager.messages.loadFailed'),
-        text: t('manager.messages.checkConsole'),
-      })
-    }
   }
 </script>

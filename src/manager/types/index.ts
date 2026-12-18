@@ -1,5 +1,5 @@
 // src/manager/types/index.ts
-import { Ref } from 'vue'
+import type { Ref } from 'vue'
 import type { MetaDataType } from '@/types/core/MetaDataSchema'
 import type { PresetRequirements } from '@/common/buildValidation/collectRequirements'
 import type { PresetScope } from '@server/api/actions'

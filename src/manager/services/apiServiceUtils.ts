@@ -11,6 +11,7 @@ import type { ApiActionName, PresetScope } from '@server/api/actions'
 export const formatFileDate = (dateString: string): string => {
   try {
     const date = new Date(dateString)
+    if (Number.isNaN(date.getTime())) return dateString
     return date.toLocaleString('ja-JP', {
       year: 'numeric',
       month: '2-digit',
@@ -85,7 +86,7 @@ const ERROR_MESSAGES: Record<ApiActionName, string> = {
   health: 'サーバーの接続確認に失敗しました',
   'list-preset-files': 'ファイル一覧の取得に失敗しました',
   'load-preset-file': '設定の読み込みに失敗しました',
-  'load-generator': '設定の読み込みに失敗しました',
+  'load-generator': 'ジェネレーター設定の読み込みに失敗しました',
   'list-packages': 'パッケージ一覧の取得に失敗しました',
   'delete-package': 'パッケージの削除に失敗しました',
   'move-preset-file': '設定ファイルの移動に失敗しました',
@@ -130,6 +131,17 @@ const EXTENSION_ERROR_MESSAGES: Record<string, string> = {}
 
 export function registerActionErrorMessages(messages: Record<string, string>): void {
   Object.assign(EXTENSION_ERROR_MESSAGES, messages)
+}
+
+/**
+ * アクション名から失敗時のメッセージを引く (アクション名でなければ、渡された文字列をそのまま使う)
+ */
+export function resolveErrorMessage(actionOrMessage: string): string {
+  return (
+    (ERROR_MESSAGES as Record<string, string>)[actionOrMessage] ??
+    EXTENSION_ERROR_MESSAGES[actionOrMessage] ??
+    actionOrMessage
+  )
 }
 
 /**
@@ -194,5 +206,3 @@ export function isValidPresetName(name: string): boolean {
   const trimmed = name.trim()
   return /^[\w\-. ]+$/.test(trimmed) && !trimmed.includes('..')
 }
-
-export const PRESET_NAME_RULE = '半角英数字・「_」「-」「.」・空白だけが使えます'
