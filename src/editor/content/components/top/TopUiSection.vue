@@ -1,4 +1,4 @@
-<!-- src/editor/content/top/TopUiSection.vue -->
+<!-- src/editor/content/components/top/TopUiSection.vue -->
 <!-- TOPページ: 選択中レイアウトで使われる UI の一覧(並び替え不可) -->
 <template>
   <section v-if="uiItems.length > 0" class="space-y-1.5">

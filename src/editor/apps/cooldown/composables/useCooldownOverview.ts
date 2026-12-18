@@ -1,4 +1,4 @@
-// src/editor/apps/cooldown/useCooldownOverview.ts
+// src/editor/apps/cooldown/composables/useCooldownOverview.ts
 import { computed } from 'vue'
 import { eventCategory } from '@/types/OmikujiData'
 import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'

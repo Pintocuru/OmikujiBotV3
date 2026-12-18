@@ -1,4 +1,4 @@
-<!-- src/editor/assets/scenarios/tooltab/ScenarioStepRow.vue -->
+<!-- src/editor/assets/scenarios/components/tooltab/ScenarioStepRow.vue -->
 <template>
   <div class="flex min-w-0 items-center gap-2 p-1">
     <!-- 遅延秒数 -->

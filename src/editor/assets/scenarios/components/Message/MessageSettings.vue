@@ -1,4 +1,4 @@
-<!-- src/editor/assets/scenarios/Message/MessageSettings.vue -->
+<!-- src/editor/assets/scenarios/components/Message/MessageSettings.vue -->
 <template>
   <!-- 未登録 UI -->
   <UnregisteredUiNotice v-if="!isRegistered" :uiKey="step.uiKey" class="mb-4" />

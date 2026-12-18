@@ -1,4 +1,4 @@
-<!-- src/ui/bot/CommentBubble/parts/ShownImage.vue -->
+<!-- src/ui/bot/CommentBubble/components/ShownImage.vue -->
 <!-- 表示中のキャラクター画像。画像がなければ何も描画しない(class は外側の div に渡る) -->
 <template>
   <!-- キーが変わったら再マウントしてアニメを頭出し -->

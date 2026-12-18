@@ -1,4 +1,4 @@
-// src/editor/assets/scenarios/items/createDefaultStep.ts
+// src/editor/assets/scenarios/components/items/createDefaultStep.ts
 import type { ScenarioStepKind, ScenarioStepType } from '@/types/OmikujiData'
 
 // characterKey: message / gameScript の初期キャラ(新規ステップ追加と同じく、先頭のキャラクターを渡す)

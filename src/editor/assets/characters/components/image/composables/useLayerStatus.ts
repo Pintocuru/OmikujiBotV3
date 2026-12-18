@@ -1,4 +1,4 @@
-// src/editor/assets/characters/image/composables/useLayerStatus.ts
+// src/editor/assets/characters/components/image/composables/useLayerStatus.ts
 import { onBeforeUnmount, ref, watch } from 'vue'
 import { getImagePath } from '@/common/AppEnv'
 import { probeMedia } from './probeMedia'

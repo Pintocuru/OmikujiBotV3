@@ -1,4 +1,4 @@
-<!-- src/editor/content/summary/ItemEditDialog.vue -->
+<!-- src/editor/content/components/summary/ItemEditDialog.vue -->
 <!-- 選択中アイテムの基本設定 -->
 <template>
   <BaseDialog

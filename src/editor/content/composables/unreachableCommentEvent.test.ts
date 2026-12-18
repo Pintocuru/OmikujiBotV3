@@ -1,4 +1,4 @@
-// src/editor/content/connections/unreachableCommentEvent.test.ts
+// src/editor/content/composables/unreachableCommentEvent.test.ts
 import { describe, expect, it } from 'vitest'
 import { findUnreachableCommentEventWarning } from './unreachableCommentEvent'
 import type { CommentEventType, MikujiItemsType } from '@/types/OmikujiData'

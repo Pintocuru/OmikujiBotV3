@@ -1,4 +1,4 @@
-<!-- src/editor/content/connections/PlaceholderLane.vue -->
+<!-- src/editor/content/components/connections/PlaceholderLane.vue -->
 <!-- プレースホルダー: 使っているシナリオ・上位のプレースホルダー(親) → 現在(自分) → 中で使っているプレースホルダー(子) -->
 <template>
   <LaneLayout :upstreamLabel="t('connections.placeholderUsers')" :downstreamLabel="t('connections.childPlaceholders')">

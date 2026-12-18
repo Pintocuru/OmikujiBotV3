@@ -1,4 +1,4 @@
-// src/editor/apps/JsonMerge/useJsonMergeSources.ts
+// src/editor/apps/JsonMerge/composables/useJsonMergeSources.ts
 import { computed, onMounted, ref } from 'vue'
 import type { PresetScope } from '@server/api/actions'
 import type { OmikujiDataType } from '@/types/OmikujiData'

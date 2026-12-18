@@ -1,4 +1,4 @@
-<!-- src/editor/content/top/TopCharacterSection.vue -->
+<!-- src/editor/content/components/top/TopCharacterSection.vue -->
 <!-- TOPページ: キャラクター一覧(画像つき。並び替え不可) -->
 <template>
   <section v-if="characterCards.length > 0" class="space-y-1.5">

@@ -1,4 +1,4 @@
-<!-- src/editor/assets/scenarios/preview/ScenarioStepPreview.vue -->
+<!-- src/editor/assets/scenarios/components/preview/ScenarioStepPreview.vue -->
 <template>
   <div class="h-full flex flex-col items-center justify-center space-y-4">
     <!-- message / gameScript: UI ごとのプレビュー(uiEditorRegistry に登録。無ければ CommentBubbleMessagePreview) -->
@@ -140,7 +140,12 @@
       if (!getUiLoader(a.uiKey)) {
         return { uiKey: a.uiKey }
       }
-      return { message: processedMessage.value, slots: processedSlots.value, characterKey: a.characterKey, iconKey: a.iconKey }
+      return {
+        message: processedMessage.value,
+        slots: processedSlots.value,
+        characterKey: a.characterKey,
+        iconKey: a.iconKey,
+      }
     }
     if (a.kind === 'gameScript') {
       return { message: gameScriptMessage.value, characterKey: a.characterKey, iconKey: 'default' }

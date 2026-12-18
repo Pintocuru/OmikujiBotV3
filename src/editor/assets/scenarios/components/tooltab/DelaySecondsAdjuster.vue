@@ -1,4 +1,4 @@
-<!-- src/editor/assets/scenarios/tooltab/DelaySecondsAdjuster.vue -->
+<!-- src/editor/assets/scenarios/components/tooltab/DelaySecondsAdjuster.vue -->
 <template>
   <div class="flex gap-1 items-center pr-2">
     <button

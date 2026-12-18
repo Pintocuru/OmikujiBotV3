@@ -1,4 +1,4 @@
-<!-- src/editor/assets/scenarios/tooltab/ScenarioStepToolbar.vue -->
+<!-- src/editor/assets/scenarios/components/tooltab/ScenarioStepToolbar.vue -->
 <template>
   <div class="mb-1 flex items-center justify-end gap-2">
     <!-- delaySeconds調整コンポーネント -->

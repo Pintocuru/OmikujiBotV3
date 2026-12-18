@@ -29,7 +29,8 @@ export const placeholderMessages = {
     conditionLabel: 'Condition',
     addCondition: 'Add condition',
     conditionPlaceholder: 'e.g. index == 1',
-    conditionSyntaxError: 'The expression has an error. Use == for comparison and and / or for logic (=== and && are not supported).',
+    conditionSyntaxError:
+      'The expression has an error. Use == for comparison and and / or for logic (=== and && are not supported).',
     textareaPlaceholder: '3,Great luck\n1,Small luck\nBad luck',
   },
 } as const

@@ -1,4 +1,4 @@
-<!-- src/editor/assets/characters/service/CommentVoiceSettings.vue -->
+<!-- src/editor/assets/characters/components/service/CommentVoiceSettings.vue -->
 <template>
   <!-- BOTコメント表現方法  -->
   <SettingItem icon="Megaphone" labelKey="characterService.voice.come" descriptionKey="characterService.voice.desc">

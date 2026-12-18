@@ -1,4 +1,4 @@
-<!-- src/editor/content/top/TopEventSection.vue -->
+<!-- src/editor/content/components/top/TopEventSection.vue -->
 <!-- TOPページ: events の1カテゴリ分。番号=判定の順番。ドラッグハンドルで並び替え可能 -->
 <template>
   <section class="space-y-2">

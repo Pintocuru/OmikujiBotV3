@@ -1,4 +1,4 @@
-<!-- src/editor/content/connections/EventOrderControl.vue -->
+<!-- src/editor/content/components/connections/EventOrderControl.vue -->
 <!-- イベントの発動順(カテゴリ内の並び順)の表示と、1つ前後へ動かすボタン。全体の並び替えはTOPページ・サイドバー -->
 <template>
   <div v-if="eventOrder" class="flex items-center gap-1">

@@ -1,4 +1,4 @@
-<!-- src/editor/content/connections/LaneLayout.vue -->
+<!-- src/editor/content/components/connections/LaneLayout.vue -->
 <!-- 親(参照元) → 自分(現在のアイテム) → 子(参照先)。左右の列は上揃えにし、ラベルの位置を統一する。 -->
 <template>
   <div

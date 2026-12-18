@@ -1,4 +1,4 @@
-<!-- src/editor/assets/scenarios/WordParty/WordPartySettings.vue -->
+<!-- src/editor/assets/scenarios/components/WordParty/WordPartySettings.vue -->
 <template>
   <div class="space-y-2">
     <!-- WordParty ID -->

@@ -1,4 +1,4 @@
-// src/editor/content/connections/unreachableCommentEvent.ts
+// src/editor/content/composables/unreachableCommentEvent.ts
 import type { CommentEventType, MikujiItemsType } from '@/types/OmikujiData'
 
 /**

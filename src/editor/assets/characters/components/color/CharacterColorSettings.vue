@@ -1,4 +1,4 @@
-<!-- src/editor/assets/characters/color/CharacterColorSettings.vue -->
+<!-- src/editor/assets/characters/components/color/CharacterColorSettings.vue -->
 <template>
   <!-- プレビュー -->
   <div class="flex justify-center pb-4">

@@ -1,4 +1,4 @@
-// src/editor/assets/characters/image/composables/probeMedia.ts
+// src/editor/assets/characters/components/image/composables/probeMedia.ts
 import { isVideoPath } from '@/maps/common/ImageExtensionMap'
 
 /** 読み込みを待つ上限。存在しない URL は普通すぐ失敗するので、これは応答が止まったときの保険 */

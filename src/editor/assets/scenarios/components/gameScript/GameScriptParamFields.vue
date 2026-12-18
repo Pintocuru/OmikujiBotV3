@@ -1,4 +1,4 @@
-<!-- src/editor/assets/scenarios/gameScript/GameScriptParamFields.vue -->
+<!-- src/editor/assets/scenarios/components/gameScript/GameScriptParamFields.vue -->
 <template>
   <!-- 宣言された項目ごとの入力欄 -->
   <SettingItem

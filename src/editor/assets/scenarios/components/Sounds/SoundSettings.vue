@@ -1,4 +1,4 @@
-<!-- src/editor/assets/scenarios/Sounds/SoundSettings.vue -->
+<!-- src/editor/assets/scenarios/components/Sounds/SoundSettings.vue -->
 <template>
   <SettingItem icon="Volume2" labelKey="scenarioStep.sound.label" descriptionKey="scenarioStep.sound.desc">
     <!-- プリセット選択 -->

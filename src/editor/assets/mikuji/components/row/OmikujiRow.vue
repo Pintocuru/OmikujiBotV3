@@ -1,4 +1,4 @@
-<!-- src/editor/assets/mikuji/row/OmikujiRow.vue -->
+<!-- src/editor/assets/mikuji/components/row/OmikujiRow.vue -->
 <!-- おみくじ 1 行分(おみくじ本体 → 実行内容 → クールダウン)と、そこから開く 3 つのダイアログ -->
 <template>
   <tr>

@@ -1,4 +1,4 @@
-<!-- src/editor/content/summary/ContentSummary.vue -->
+<!-- src/editor/content/components/summary/ContentSummary.vue -->
 <!-- Events / Assets 用の概要。基本設定(名前・説明・タグ。編集はダイアログ)と、使うキャラクター(CharacterSummary)を並べる -->
 <template>
   <div class="grid w-full grid-cols-1 gap-2 md:grid-cols-2">

@@ -1,4 +1,4 @@
-<!-- src/editor/assets/characters/image/EmotionEditModal.vue -->
+<!-- src/editor/assets/characters/components/image/EmotionEditModal.vue -->
 <template>
   <BaseEditDialog ref="baseDialog" :title="t('characterImage.editModal.title')" icon="Info" @save="handleSave">
     <div v-if="draftKey && draftItem" class="space-y-2">

@@ -1,4 +1,4 @@
-// src/editor/assets/characters/image/composables/detectImagePath.ts
+// src/editor/assets/characters/components/image/composables/detectImagePath.ts
 import { getImagePath } from '@/common/AppEnv'
 import { imageExtensions } from '@/maps/common/ImageExtensionMap'
 import { probeMedia } from './probeMedia'

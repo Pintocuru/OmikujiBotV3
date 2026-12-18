@@ -49,16 +49,12 @@
       <!-- 反映直後の「元に戻す」 -->
       <div v-if="backup" class="alert alert-info alert-soft text-xs py-2">
         <span>{{ t('navigation.jsonEdit.appliedNotice') }}</span>
-        <button class="btn btn-xs" @click="undo">
-          <Undo2 :size="14" />{{ t('navigation.jsonEdit.undo') }}
-        </button>
+        <button class="btn btn-xs" @click="undo"><Undo2 :size="14" />{{ t('navigation.jsonEdit.undo') }}</button>
       </div>
     </div>
 
     <template #actions>
-      <button class="btn btn-ghost btn-sm" @click="copy">
-        <Copy :size="16" />{{ t('navigation.jsonEdit.copy') }}
-      </button>
+      <button class="btn btn-ghost btn-sm" @click="copy"><Copy :size="16" />{{ t('navigation.jsonEdit.copy') }}</button>
       <button class="btn btn-ghost btn-sm" :disabled="!isJson" @click="reformat">
         <AlignLeft :size="16" />{{ t('navigation.jsonEdit.format') }}
       </button>
@@ -97,9 +93,7 @@
 
   const open = computed(() => target.value !== null)
   const title = computed(() =>
-    lastCategory.value
-      ? t('navigation.jsonEdit.title', { category: t(`categories.${lastCategory.value}.label`) })
-      : ''
+    lastCategory.value ? t('navigation.jsonEdit.title', { category: t(`categories.${lastCategory.value}.label`) }) : ''
   )
   // 編集中(isEdited)は外側クリック・Esc では閉じない。×で閉じるときは確認する
   const onUpdateOpen = async (value: boolean) => {

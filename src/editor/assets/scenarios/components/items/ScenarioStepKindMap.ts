@@ -1,4 +1,4 @@
-// src/editor/assets/scenarios/items/ScenarioStepKindMap.ts
+// src/editor/assets/scenarios/components/items/ScenarioStepKindMap.ts
 import type { Component } from 'vue'
 import {
   ScenarioStepCallSchema,

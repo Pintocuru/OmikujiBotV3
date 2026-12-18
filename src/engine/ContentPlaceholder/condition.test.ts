@@ -72,7 +72,10 @@ describe('値の condition (条件付きプレースホルダー)', () => {
 
   it('式にエラーがある値は、合わないものとして扱う', () => {
     vi.spyOn(console, 'warn').mockImplementation(() => {})
-    const cp = create([{ content: '壊れた', condition: 'index ===' }, { content: '正常', condition: 'index == 1' }])
+    const cp = create([
+      { content: '壊れた', condition: 'index ===' },
+      { content: '正常', condition: 'index == 1' },
+    ])
     cp.updateVariables({ index: 1 })
     expect(cp.processText('<<Title>>')).toBe('正常')
   })
