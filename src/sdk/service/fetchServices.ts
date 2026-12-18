@@ -61,3 +61,11 @@ export function invalidateServicesCache(): void {
   cache = null
   pushedStale = true
 }
+
+
+if (import.meta.hot) {
+  import.meta.hot.dispose(() => {
+    unsubscribe?.()
+    unsubscribe = null
+  })
+}
