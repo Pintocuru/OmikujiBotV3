@@ -156,9 +156,34 @@
   }
   watch([userCount, locale], rebuildPool)
 
-  // 配信テーマ
-  const selectedTheme = ref<CommentThemeKey | 'custom'>('chat')
-  const customText = ref('')
+  // 配信テーマ: 送信時に localStorage へ覚えて、次回開いたときに復元する
+  const THEME_STORAGE_KEY = 'omikujibot:testCommentTheme'
+  const savedTheme = (() => {
+    try {
+      const raw = localStorage.getItem(THEME_STORAGE_KEY)
+      if (!raw) return null
+      const parsed = JSON.parse(raw) as { theme?: string; customText?: string }
+      const theme =
+        parsed.theme === 'custom' || (COMMENT_THEME_KEYS as readonly string[]).includes(parsed.theme ?? '')
+          ? (parsed.theme as CommentThemeKey | 'custom')
+          : 'chat'
+      return { theme, customText: typeof parsed.customText === 'string' ? parsed.customText : '' }
+    } catch {
+      return null
+    }
+  })()
+  const selectedTheme = ref<CommentThemeKey | 'custom'>(savedTheme?.theme ?? 'chat')
+  const customText = ref(savedTheme?.customText ?? '')
+  function saveTheme() {
+    try {
+      localStorage.setItem(
+        THEME_STORAGE_KEY,
+        JSON.stringify({ theme: selectedTheme.value, customText: customText.value })
+      )
+    } catch {
+      // 保存できなくても送信は続ける
+    }
+  }
   const customComments = computed(() =>
     customText.value
       .split('\n')
@@ -192,6 +217,7 @@
   }
 
   async function sendComment() {
+    saveTheme()
     const user = pool.value.pick(pickMode.value)
     const comment =
       selectedTheme.value === 'custom'
