@@ -89,12 +89,11 @@ function deliverPendingComments(): void {
 }
 
 function handleMeta(payload: MetaPayload): void {
-  pendingMeta = [...(pendingMeta ?? []), payload].slice(-META_PENDING_LIMIT)
-  for (const listener of [...metaListeners]) {
-    if (deliveredMetaListeners.has(listener)) continue
-    deliveredMetaListeners.add(listener)
-    for (const item of pendingMeta) notify([listener], item)
+  if (metaListeners.size === 0) {
+    pendingMeta = [...(pendingMeta ?? []), payload].slice(-META_PENDING_LIMIT)
+    return
   }
+  notify(metaListeners, payload)
 }
 
 function handleMetaClear(serviceId: string | null): void {
