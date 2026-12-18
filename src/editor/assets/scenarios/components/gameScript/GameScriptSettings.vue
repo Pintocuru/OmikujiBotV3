@@ -1,4 +1,4 @@
-<!-- src/editor/assets/scenarios/gameScript/GameScriptSettings.vue -->
+<!-- src/editor/assets/scenarios/components/gameScript/GameScriptSettings.vue -->
 <template>
   <!-- 実行するゲームスクリプト -->
   <SettingItem layout="vertical" icon="Gamepad2" labelKey="scenarioStep.gameScript.gameLabel">

@@ -29,7 +29,8 @@ export const placeholderMessages = {
     conditionLabel: '条件',
     addCondition: '条件を付ける',
     conditionPlaceholder: '例：index == 1',
-    conditionSyntaxError: '式に誤りがあります。比較は ==、「かつ」「または」は and / or を使います（=== や && は使えません）。',
+    conditionSyntaxError:
+      '式に誤りがあります。比較は ==、「かつ」「または」は and / or を使います（=== や && は使えません）。',
     textareaPlaceholder: '3,大吉\n1,小吉\n凶',
   },
 } as const

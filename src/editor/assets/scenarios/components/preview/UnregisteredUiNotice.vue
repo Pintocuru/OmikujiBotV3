@@ -1,4 +1,4 @@
-<!-- src/editor/assets/scenarios/preview/UnregisteredUiNotice.vue -->
+<!-- src/editor/assets/scenarios/components/preview/UnregisteredUiNotice.vue -->
 <template>
   <div class="card bg-base-200 border-2 border-error/50 max-w-md mx-auto p-4 shadow">
     <div class="flex items-start gap-3">

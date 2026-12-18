@@ -1,4 +1,4 @@
-<!-- src/editor/assets/characters/image/EmotionCard.vue -->
+<!-- src/editor/assets/characters/components/image/EmotionCard.vue -->
 <template>
   <div class="text-center p-2">
     <div class="w-24 mx-auto relative">

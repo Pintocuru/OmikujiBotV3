@@ -1,4 +1,4 @@
-<!-- src/editor/content/summary/CharacterSummary.vue -->
+<!-- src/editor/content/components/summary/CharacterSummary.vue -->
 <!-- 選択中アイテムに関係するシナリオで使われているキャラクター。クリックでキャラクター管理へ移動し、一括変更もできる -->
 <template>
   <!-- タイトル & キー名 -->

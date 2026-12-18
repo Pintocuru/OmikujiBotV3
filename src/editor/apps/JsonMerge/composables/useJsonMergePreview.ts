@@ -1,4 +1,4 @@
-// src/editor/apps/JsonMerge/useJsonMergePreview.ts
+// src/editor/apps/JsonMerge/composables/useJsonMergePreview.ts
 import { onBeforeUnmount, ref, watch } from 'vue'
 import { storeToRefs } from 'pinia'
 import { countAssets, countEvents, createEmptyReport, processMerge, type MergeReport } from '@/common/JsonMerge'

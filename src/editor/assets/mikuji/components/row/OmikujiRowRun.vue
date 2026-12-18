@@ -1,4 +1,4 @@
-<!-- src/editor/assets/mikuji/row/OmikujiRowRun.vue -->
+<!-- src/editor/assets/mikuji/components/row/OmikujiRowRun.vue -->
 <!-- 行の実行内容(steps: シナリオ名 / control: command)と、シナリオ編集画面への移動ボタン -->
 <template>
   <div class="flex flex-row items-center gap-2">

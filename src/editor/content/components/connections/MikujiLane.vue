@@ -1,4 +1,4 @@
-<!-- src/editor/content/connections/MikujiLane.vue -->
+<!-- src/editor/content/components/connections/MikujiLane.vue -->
 <!-- みくじ箱: 接続されたイベント(親) → 現在のみくじ箱(自分) → 接続されたシナリオ(子) -->
 <template>
   <LaneLayout :upstreamLabel="t('connections.linkedEvents')" :downstreamLabel="t('connections.linkedScenarios')">

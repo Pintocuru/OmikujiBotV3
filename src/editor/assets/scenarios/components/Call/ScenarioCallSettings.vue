@@ -1,4 +1,4 @@
-<!-- src/editor/assets/scenarios/Call/ScenarioCallSettings.vue -->
+<!-- src/editor/assets/scenarios/components/Call/ScenarioCallSettings.vue -->
 <template>
   <SettingItem layout="vertical" icon="ListChecks" labelKey="scenarioStep.scenarioCall.selectLabel">
     <!-- 重み付きリスト表示 -->

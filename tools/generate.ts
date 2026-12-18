@@ -1,4 +1,4 @@
-// generate.ts
+// tools/generate.ts
 // jsonデータ作成用(あとで消すかも)
 // 実行: npx tsx tools/generate.ts
 import { writeFileSync } from 'node:fs'

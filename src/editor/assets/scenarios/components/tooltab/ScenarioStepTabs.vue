@@ -1,4 +1,4 @@
-<!-- src/editor/assets/scenarios/tooltab/ScenarioStepTabs.vue -->
+<!-- src/editor/assets/scenarios/components/tooltab/ScenarioStepTabs.vue -->
 <template>
   <!-- タブヘッダー -->
   <div class="tabs tabs-box" role="tablist">

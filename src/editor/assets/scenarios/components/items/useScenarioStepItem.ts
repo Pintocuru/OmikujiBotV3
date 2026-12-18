@@ -1,4 +1,4 @@
-// src/editor/assets/scenarios/items/useScenarioStepItem.ts
+// src/editor/assets/scenarios/components/items/useScenarioStepItem.ts
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import type { ScenarioStepKind, ScenarioStepType, ScenarioStepWithIdType, UiKind } from '@/types/OmikujiData'

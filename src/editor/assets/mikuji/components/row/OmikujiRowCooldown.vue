@@ -1,4 +1,4 @@
-<!-- src/editor/assets/mikuji/row/OmikujiRowCooldown.vue -->
+<!-- src/editor/assets/mikuji/components/row/OmikujiRowCooldown.vue -->
 <!-- クールダウン(秒)の入力。steps のみ編集でき、control は「-」を表示する -->
 <template>
   <label

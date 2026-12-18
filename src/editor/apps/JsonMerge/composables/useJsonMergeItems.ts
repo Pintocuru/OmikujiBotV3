@@ -1,4 +1,4 @@
-// src/editor/apps/JsonMerge/useJsonMergeItems.ts
+// src/editor/apps/JsonMerge/composables/useJsonMergeItems.ts
 import { computed, ref, watch } from 'vue'
 import { storeToRefs } from 'pinia'
 import { JsonMergeItemSchema, type JsonMergeItemType } from '@/types/OmikujiData'

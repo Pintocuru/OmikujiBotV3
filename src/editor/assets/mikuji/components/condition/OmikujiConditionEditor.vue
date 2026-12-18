@@ -1,4 +1,4 @@
-<!-- src/editor/assets/mikuji/condition/OmikujiConditionEditor.vue -->
+<!-- src/editor/assets/mikuji/components/condition/OmikujiConditionEditor.vue -->
 <template>
   <div class="space-y-4">
     <!-- 追加発動条件の有効化 -->

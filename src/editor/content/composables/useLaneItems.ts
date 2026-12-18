@@ -1,4 +1,4 @@
-// src/editor/content/connections/useLaneItems.ts
+// src/editor/content/composables/useLaneItems.ts
 import { computed } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useNavigationStore } from '@/editor/stores/useNavigationStore'

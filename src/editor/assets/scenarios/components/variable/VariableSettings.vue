@@ -1,4 +1,4 @@
-<!-- src/editor/assets/scenarios/variable/VariableSettings.vue -->
+<!-- src/editor/assets/scenarios/components/variable/VariableSettings.vue -->
 <template>
   <SettingItem
     icon="Code2"

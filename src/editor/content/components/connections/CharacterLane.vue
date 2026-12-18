@@ -1,4 +1,4 @@
-<!-- src/editor/content/connections/CharacterLane.vue -->
+<!-- src/editor/content/components/connections/CharacterLane.vue -->
 <!-- キャラクター: このキャラクターが使われるイベント(親) → 現在のキャラクター(自分)。子はなし -->
 <template>
   <LaneLayout :upstreamLabel="t('connections.characterEvents')">

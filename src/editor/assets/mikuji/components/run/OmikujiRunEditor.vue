@@ -1,4 +1,4 @@
-<!-- src/editor/assets/mikuji/run/OmikujiRunEditor.vue -->
+<!-- src/editor/assets/mikuji/components/run/OmikujiRunEditor.vue -->
 <template>
   <div class="space-y-4">
     <!-- 実行内容 -->

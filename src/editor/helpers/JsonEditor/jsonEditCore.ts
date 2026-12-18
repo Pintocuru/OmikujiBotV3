@@ -30,15 +30,15 @@ export type JsonEditSummary = {
 export type JsonEditValue = unknown[] | Record<string, unknown>
 
 export type JsonEditResult =
-  | { ok: true; value: JsonEditValue; summary: JsonEditSummary }
-  | { ok: false; issues: JsonEditIssue[] }
+  { ok: true; value: JsonEditValue; summary: JsonEditSummary } | { ok: false; issues: JsonEditIssue[] }
 
 const isEventCategory = (category: DataCategoryType): boolean => (eventCategory as readonly string[]).includes(category)
 
 export const isAssetJsonCategory = (category: DataCategoryType): boolean =>
   (assetCategory as readonly string[]).includes(category)
 
-const isPlainObject = (v: unknown): v is Record<string, unknown> => v !== null && typeof v === 'object' && !Array.isArray(v)
+const isPlainObject = (v: unknown): v is Record<string, unknown> =>
+  v !== null && typeof v === 'object' && !Array.isArray(v)
 
 /** 現在のカテゴリのデータ(Events は配列、Assets は Record) */
 export const getCategoryValue = (data: OmikujiDataType, category: DataCategoryType): JsonEditValue =>
@@ -174,5 +174,7 @@ export const validateCategoryJson = (
  */
 export const reissueIds = (value: JsonEditValue): JsonEditValue => {
   if (Array.isArray(value)) return value.map((item) => ({ ...(item as object), id: generateId() }))
-  return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, { ...(item as object), id: generateId() }]))
+  return Object.fromEntries(
+    Object.entries(value).map(([key, item]) => [key, { ...(item as object), id: generateId() }])
+  )
 }

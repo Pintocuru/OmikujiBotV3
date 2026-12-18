@@ -1,4 +1,4 @@
-<!-- src/editor/assets/mikuji/condition/OmikujiConditionCriteria.vue -->
+<!-- src/editor/assets/mikuji/components/condition/OmikujiConditionCriteria.vue -->
 <template>
   <!-- 条件タイプ選択 -->
   <SettingItem

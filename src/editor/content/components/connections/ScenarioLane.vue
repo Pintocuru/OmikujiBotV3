@@ -1,4 +1,4 @@
-<!-- src/editor/content/connections/ScenarioLane.vue -->
+<!-- src/editor/content/components/connections/ScenarioLane.vue -->
 <!-- シナリオ: 参照元(みくじ箱 / 他のシナリオ。親) → 現在のシナリオ(自分) → 呼び出し先のシナリオ / 使用しているプレースホルダー(子) -->
 <template>
   <LaneLayout :upstreamLabel="t('connections.sources')" :downstreamLabel="t('connections.scenarioChildren')">

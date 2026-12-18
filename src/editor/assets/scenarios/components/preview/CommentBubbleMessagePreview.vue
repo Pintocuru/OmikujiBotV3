@@ -1,4 +1,4 @@
-<!-- src/editor/assets/scenarios/preview/CommentBubbleMessagePreview.vue -->
+<!-- src/editor/assets/scenarios/components/preview/CommentBubbleMessagePreview.vue -->
 <template>
   <div class="w-full space-y-8 flex flex-col items-center">
     <CommentBubbleItem

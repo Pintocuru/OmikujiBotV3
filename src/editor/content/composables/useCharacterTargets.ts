@@ -1,4 +1,4 @@
-// src/editor/content/summary/useCharacterTargets.ts
+// src/editor/content/composables/useCharacterTargets.ts
 import { computed } from 'vue'
 import { storeToRefs } from 'pinia'
 import type { ScenarioType } from '@/types/OmikujiData'

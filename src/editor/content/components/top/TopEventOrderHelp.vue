@@ -1,4 +1,4 @@
-<!-- src/editor/content/top/TopEventOrderHelp.vue -->
+<!-- src/editor/content/components/top/TopEventOrderHelp.vue -->
 <!-- TOPページ: events の「判定の順番」の説明(はてなボタン) -->
 <template>
   <HelpButton :title="t('topPage.orderHelp.title')">

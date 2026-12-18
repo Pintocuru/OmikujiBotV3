@@ -1,4 +1,4 @@
-// src/editor/assets/scenarios/items/stepChoice.ts
+// src/editor/assets/scenarios/components/items/stepChoice.ts
 import { scenarioStepKinds, type ScenarioStepKind, type UiKind } from '@/types/OmikujiData'
 import { scenarioStepKindIcons, uiKindIcons } from '@/maps/OmikujiData'
 import type { LucideIconName } from '@/common/LucideIcon/useLucideIcon'

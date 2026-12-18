@@ -1,4 +1,4 @@
-<!-- src/editor/assets/mikuji/row/OmikujiRowSummary.vue -->
+<!-- src/editor/assets/mikuji/components/row/OmikujiRowSummary.vue -->
 <!-- 行の左側: ドラッグハンドル・名前・確率・追加条件・重み入力・メニュー -->
 <template>
   <div class="flex min-w-0 items-center gap-2 text-sm" @click="emit('select')">

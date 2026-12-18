@@ -1,4 +1,4 @@
-<!-- src/editor/assets/scenarios/preview/SoundTestButton.vue -->
+<!-- src/editor/assets/scenarios/components/preview/SoundTestButton.vue -->
 <template>
   <!-- サウンドのテスト実行 -->
   <button @click="handleClick" :disabled="!sound && !soundPath" class="btn btn-sm btn-neutral">
