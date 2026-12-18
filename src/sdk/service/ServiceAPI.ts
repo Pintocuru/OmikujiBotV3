@@ -162,6 +162,9 @@ export class ServiceAPI {
       this.onFetchCallback = callback
     }
 
+    // file:// では HTTP ポーリングを開始しない(WebSocket の services push は別経路で利用できる)
+    if (isHttpUnavailable()) return this
+
     // 初回実行
     void this.getServices()
 
@@ -182,4 +185,15 @@ export class ServiceAPI {
     }
     return this
   }
+
+  /** HMR 時にポーリングとシングルトン状態を破棄する */
+  static disposeForHmr(): void {
+    ServiceAPI.instance?.stopPolling()
+    ServiceAPI.instance = null
+    ServiceAPI.creationLock.clear()
+  }
+}
+
+if (import.meta.hot) {
+  import.meta.hot.dispose(() => ServiceAPI.disposeForHmr())
 }
