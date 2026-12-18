@@ -25,6 +25,7 @@ export const placeholderMessages = {
     conditionHint: `条件付きの値は、行末に「 {'|'} 条件式」を付けます（例：願事 {'|'} index == 1）。詳しくは右上の ? を押してください。`,
     conditionRule:
       '条件のある値は、評価ブロックの変数が条件に合うときだけ抽選されます。合う値があるときは条件なしの値は抽選されず、1つも合わないときだけ条件なしの値が使われます（条件なしの値も無ければ、プレースホルダーはそのまま残ります）。',
+    conditionTooltip: '抽選に入る条件',
     conditionLabel: '条件',
     addCondition: '条件を付ける',
     conditionPlaceholder: '例：index == 1',
