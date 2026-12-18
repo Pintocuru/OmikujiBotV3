@@ -34,7 +34,6 @@
           <FileText class="w-3 h-3" />
         </div>
 
-        <!-- TODO:テキスト箇所とボタンは分離したほうがいいと思う… -->
         <div class="min-w-0 flex-1" role="group" :aria-label="t('placeholder.contentLabel')">
           <MessageTextDialog
             :model-value="value.content"
