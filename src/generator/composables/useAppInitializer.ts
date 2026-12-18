@@ -8,7 +8,7 @@ import { retryUntilSuccess } from '@/sdk/connection/retryUntilSuccess'
 import { isDev } from '@/common/AppEnv'
 import { isHttpUnavailable } from '@/sdk/http/httpAvailability'
 import { POST_SETTINGS } from '@/sdk/PostSettings'
-import { GetOmikenComments } from '@/sdk/subscribe/OmikenComment/GetOmikenComments'
+import { GetOmikenComments, unsubscribeOmikenComments } from '@/sdk/subscribe/OmikenComment/GetOmikenComments'
 import { OmikenCommentType } from '@/types/OmikenComment'
 import { startUserStatsPolling } from '@/generator/stores/UserStats/startUserStatsPolling'
 import { formatParseIssuesSummary } from '@/types/core/ParseIssues'
@@ -139,6 +139,7 @@ export function useAppInitializer() {
     stopPolling = null
     cancelReceiveRetry?.()
     cancelReceiveRetry = null
+    unsubscribeOmikenComments()
     setHttpUnavailableReporter(null)
   }
 

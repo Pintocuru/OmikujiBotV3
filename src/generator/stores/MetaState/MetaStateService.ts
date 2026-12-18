@@ -45,8 +45,11 @@ export class ServiceMetaStore implements ServiceMetaStoreType {
   private offlineTimer: ReturnType<typeof setTimeout> | null = null // 配信中→非配信を反映するまでの猶予タイマー
   private pendingOffline: ServiceMeta | null = null // 猶予のあいだに届いた、最新の「配信していない」メタ
 
+  private started = false
+  private cancelRetry: (() => void) | null = null // OneSDK への最初の接続の再試行をやめる関数
+
   /**
-   * メタステートサービスのインスタンスを取得する
+   * メタステートサービスのインスタンスを取得する (接続はしない。値の読み取り・購読だけ)
    */
   static getInstance() {
     if (!this.instance) this.instance = new ServiceMetaStore()
@@ -54,10 +57,40 @@ export class ServiceMetaStore implements ServiceMetaStoreType {
   }
 
   /**
-   * メタステートサービスのコンストラクタ
+   * インスタンスを取得し、メタの受信を始める (すでに始めていれば何もしない)
+   */
+  static connect() {
+    const store = this.getInstance()
+    store.start()
+    return store
+  }
+
+  /**
+   * メタステートサービスのコンストラクタ (副作用なし)
    */
   private constructor() {
+    // 接続は start() で行う
+  }
+
+  /**
+   * メタの受信を始める。何度呼んでも、始めるのは1回だけ
+   */
+  start(): void {
+    if (this.started) return
+    this.started = true
     this.initialize().catch((e) => this.notifyError(e))
+  }
+
+  /**
+   * メタの受信を止める (再試行・猶予タイマーも止める)。もう一度 start() すれば再開できる
+   */
+  dispose(): void {
+    this.started = false
+    this.cancelRetry?.()
+    this.cancelRetry = null
+    this.clearOfflineTimer()
+    if (!isDev) ServiceMetaWatcher.getInstance().stop()
+    this.setStatus('idle')
   }
 
   /**
@@ -95,7 +128,7 @@ export class ServiceMetaStore implements ServiceMetaStoreType {
       // OneSDK に接続できない(わんコメ未起動など)。状態は 'loading'(取得できていない)のまま、つながるまで裏で再試行する。
       // 通知はしない(HTTP が使えない環境でも失敗が連鎖しないよう、受信の状態は画面のインジケーターで伝える)
       console.warn('[MetaStateService] OneSDK に接続できません。つながるまで再試行します')
-      retryUntilSuccess(async () => (await service.fetchMeta(onMeta)).ok)
+      this.cancelRetry = retryUntilSuccess(async () => (await service.fetchMeta(onMeta)).ok)
     }
   }
 
@@ -295,4 +328,8 @@ export class ServiceMetaStore implements ServiceMetaStoreType {
   _devReleaseMeta() {
     this.isVirtual = false
   }
+}
+
+if (import.meta.hot) {
+  import.meta.hot.dispose(() => ServiceMetaStore.getInstance().dispose())
 }

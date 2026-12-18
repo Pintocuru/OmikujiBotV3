@@ -76,3 +76,21 @@ describe('checkTimeRange', () => {
     expect(checkTimeRange(23, 7)).toBe(false)
   })
 })
+
+describe('checkTimeRange: 開始と終了が同じ', () => {
+  it('終日とみなす', () => {
+    expect(checkTimeRange(0, 0)).toBe(true)
+    expect(checkTimeRange(9, 9)).toBe(true)
+  })
+})
+
+describe('checkUsername', () => {
+  it('大文字小文字を区別しない (コメントと同じ)', () => {
+    expect(checkAllTriggers(omiken({ userName: 'Alice' }), { conditions: ['username'], usernames: ['alice'] })).toBe(
+      true
+    )
+    expect(checkAllTriggers(omiken({ userName: 'Alice' }), { conditions: ['username'], usernames: ['!ALICE'] })).toBe(
+      false
+    )
+  })
+})

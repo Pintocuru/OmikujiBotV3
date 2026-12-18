@@ -20,7 +20,7 @@ const MAX_REPEAT_COUNT = 30
  */
 export class PostOmikujiService {
   private readonly serviceAPI = ServiceAPI.getInstance()
-  private readonly serviceMetaStore = ServiceMetaStore.getInstance()
+  private readonly serviceMetaStore = ServiceMetaStore.connect()
   private readonly characterResolver: CharacterResolver
   private readonly basicDelaySeconds: number
   private services: Service[] = []

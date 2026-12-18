@@ -15,7 +15,7 @@ vi.mock('@/sdk/service/ServiceAPI', () => ({
   ServiceAPI: { getInstance: () => ({ getServices: mocks.getServices, createService: mocks.createService }) },
 }))
 vi.mock('@/generator/stores/MetaState/MetaStateService', () => ({
-  ServiceMetaStore: { getInstance: () => ({ getCurrent: () => null }) },
+  ServiceMetaStore: { connect: () => ({ getCurrent: () => null }) },
 }))
 vi.mock('@/sdk/post/PostOneComme', () => ({ postComment: mocks.postComment, postSpeech: mocks.postSpeech }))
 vi.mock('@/sdk/post/PostWordParty', () => ({ executeWordParty: vi.fn() }))

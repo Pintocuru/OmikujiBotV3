@@ -70,7 +70,7 @@
   import { NormalizedMeta } from '@/types/generator'
 
   const { t } = useI18n()
-  const store = ServiceMetaStore.getInstance()
+  const store = ServiceMetaStore.connect()
 
   // 配信中(isLive=true)は実データを優先するため、このパネルは使えない
   const isLive = ref(store.getCurrent()?.isLive ?? false)
