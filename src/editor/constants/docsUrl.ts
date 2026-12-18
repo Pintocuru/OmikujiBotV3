@@ -35,3 +35,6 @@ export const VARIABLE_PLACEHOLDER_CheatSheet_URL = docsUrl('core/ConfigEditor/su
 
 /** メッセージ本文のプレースホルダー */
 export const CONTENT_PLACEHOLDER_HELP_URL = docsUrl('core/ConfigEditor/sub/ContentPlaceholder.md')
+
+/** JSON直接編集(隠しモード)の説明ページ */
+export const JSON_EDIT_HELP_URL = docsUrl('core/ConfigEditor/sub/JsonEdit.md')

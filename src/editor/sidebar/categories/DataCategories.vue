@@ -17,7 +17,8 @@
           :icon="visibleCategories[key].icon"
           :count="getCategoryItemCount(key)"
           :isSelected="selectedCategory === key"
-          @click="navigateCategory(key)"
+          @click="onCategoryClick(key, $event)"
+          @secondary="openJsonEdit(key)"
         />
 
         <!-- レコード一覧（開いているときのみ。表示中のカテゴリとは独立して開閉する） -->
@@ -52,12 +53,20 @@
   import { useCategoryOpen } from '../composables/useCategoryOpen'
   import { useSidebarDrag } from '../composables/useSidebarDrag'
   import CategoryButton from './CategoryButton.vue'
+  import { useJsonEditEntry } from '@/editor/helpers/JsonEditor/useJsonEditEntry'
   import RecordList from '../records/RecordList.vue'
 
   const { t } = useI18n()
 
   const { getCategoryItemCount, visibleCategories, dataCategoryGroups } = useCategoryUtils()
   const { selectedCategory, isOpenCategory, navigateCategory } = useCategoryOpen()
+
+  // 隠しモード: 右クリック / Shift+クリックで、そのカテゴリのJSON直接編集を開く
+  const { openJsonEdit } = useJsonEditEntry()
+  const onCategoryClick = (key: DataCategoryType, event: MouseEvent) => {
+    if (event.shiftKey) openJsonEdit(key)
+    else navigateCategory(key)
+  }
 
   // ドラッグ(常時有効)
   const { draggableItems, onDragEnd } = useSidebarDrag()

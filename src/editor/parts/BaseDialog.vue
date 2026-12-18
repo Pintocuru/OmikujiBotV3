@@ -1,7 +1,7 @@
 <!-- src/editor/parts/BaseDialog.vue -->
 <!-- タイトル + ×ボタン + 本文 + (任意の)アクションだけを持つ薄いダイアログ。保存/キャンセルが要るときは BaseEditDialog を使う -->
 <template>
-  <dialog ref="dialogRef" class="modal modal-bottom sm:modal-middle" @close="close">
+  <dialog ref="dialogRef" class="modal modal-bottom sm:modal-middle" @close="close" @cancel="onCancel">
     <template v-if="rendered">
       <div class="modal-box max-h-[90vh] overflow-y-auto text-base-content" :class="sizeClass[size]">
         <div class="flex items-center justify-between pb-2">
@@ -26,7 +26,7 @@
       </div>
 
       <form method="dialog" class="modal-backdrop">
-        <button :aria-label="t('editorUi.dialog.close')" @click="close">{{ t('editorUi.dialog.close') }}</button>
+        <button :aria-label="t('editorUi.dialog.close')" @click="onBackdropClick">{{ t('editorUi.dialog.close') }}</button>
       </form>
     </template>
   </dialog>
@@ -46,8 +46,10 @@
       title: string
       icon?: LucideIconName
       size?: 'xl' | '2xl' | '3xl' | '4xl' | '5xl' | '6xl'
+      /** true の間は、外側のクリックと Esc で閉じない(×ボタンでは閉じる)。編集中の内容を守りたいときに使う */
+      persistent?: boolean
     }>(),
-    { icon: undefined, size: '2xl' }
+    { icon: undefined, size: '2xl', persistent: false }
   )
 
   const emit = defineEmits<{ 'update:open': [open: boolean] }>()
@@ -92,6 +94,15 @@
       }
     }
   )
+
+  // 外側のクリック(form method=dialog の送信)を止めれば、ネイティブの close も起きない
+  const onBackdropClick = (event: MouseEvent) => {
+    if (props.persistent) event.preventDefault()
+    else close()
+  }
+  const onCancel = (event: Event) => {
+    if (props.persistent) event.preventDefault()
+  }
 
   // Esc・×・バックドロップ・dialog.close() のどれでもここに来る。すでに閉じていれば何もしない
   const close = () => {
