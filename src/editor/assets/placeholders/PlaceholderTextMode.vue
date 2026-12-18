@@ -1,6 +1,5 @@
 <!-- src/editor/assets/placeholders/PlaceholderTextMode.vue -->
 <template>
-  <!-- テキストモード(ダイアログ)を開くボタン -->
   <button @click="open" class="btn btn-sm btn-secondary">
     <Text class="w-4 h-4" />
     {{ t('placeholder.textMode') }}
@@ -15,25 +14,24 @@
     @save="handleSave"
   >
     <div class="flex flex-col h-full p-3 gap-3">
-      <!-- テキストエリア -->
       <div class="form-control flex-1 flex flex-col min-h-0">
         <div class="label shrink-0">
           <span class="label-text font-medium">{{ t('placeholder.textInputLabel') }}</span>
           <div class="flex items-center gap-2">
-            <span class="label-text-alt">
-              {{ t('placeholder.lineCount', { count: lineCount }) }}
-            </span>
-
-            <!-- ヘルプボタン -->
-            <HelpButton :title="t('placeholder.inputFormat')">
-              <p>{{ t('placeholder.lineFormat') }}</p>
-              <p>{{ t('placeholder.weightFormat') }}</p>
-              <p>{{ t('placeholder.weightNote') }}</p>
-              <p>{{ t('placeholder.conditionFormat') }}</p>
-              <p>{{ t('placeholder.conditionRule') }}</p>
-            </HelpButton>
+            <span class="label-text-alt">{{ t('placeholder.lineCount', { count: lineCount }) }}</span>
+            <a
+              href="https://github.com/Pintocuru/OmikujiBot-Docs/blob/main/core/ConfigEditor/sub/Placeholder.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-ghost btn-xs btn-square"
+              :aria-label="t('placeholder.inputFormat')"
+              :title="t('placeholder.inputFormat')"
+            >
+              <CircleHelp class="w-4 h-4" />
+            </a>
           </div>
         </div>
+        <p class="text-xs text-base-content/60 shrink-0">{{ t('placeholder.textModeHint') }}</p>
         <textarea
           v-model="textContent"
           autofocus
@@ -41,11 +39,7 @@
           :placeholder="t('placeholder.textareaPlaceholder')"
           @keydown.ctrl.enter="handleCtrlEnter"
         />
-        <!-- 条件の書き方(ヘルプを開かなくても見えるようにする) -->
-        <p class="text-xs text-gray-500 mt-1 shrink-0">{{ t('placeholder.conditionHint') }}</p>
       </div>
-
-      <!-- エラーサマリー -->
       <div v-if="hasErrors" class="alert alert-error shrink-0">
         <span class="text-lg">⚠️</span>
         <div>
@@ -60,41 +54,27 @@
 <script setup lang="ts">
   import { ref, toRef } from 'vue'
   import { useI18n } from 'vue-i18n'
-  import { Text } from '@lucide/vue'
-
+  import { Text, CircleHelp } from '@lucide/vue'
   import type { WeightValuesArrayType } from '@/types/OmikujiData'
   import BaseEditDialog from '@/editor/parts/BaseEditDialog.vue'
-  import HelpButton from '@/editor/parts/HelpButton.vue'
   import { usePlaceholderTextMode } from './composables/usePlaceholderTextMode'
 
   const { t } = useI18n()
-
-  const props = defineProps<{
-    initialValues: WeightValuesArrayType
-  }>()
-
-  const emit = defineEmits<{
-    save: [values: WeightValuesArrayType]
-  }>()
-
+  const props = defineProps<{ initialValues: WeightValuesArrayType }>()
+  const emit = defineEmits<{ save: [values: WeightValuesArrayType] }>()
   const baseDialog = ref<InstanceType<typeof BaseEditDialog> | null>(null)
   const { textContent, lineCount, hasErrors, validItemsCount, errorCount, initializeText, convertTextToValues } =
     usePlaceholderTextMode(toRef(props, 'initialValues'))
 
-  // BaseEditDialog の保存ボタン(閉じる処理は BaseEditDialog 側)
   const handleSave = () => {
     if (hasErrors.value || validItemsCount.value === 0) return
     emit('save', convertTextToValues())
   }
-
-  // Ctrl+Enter 保存(閉じる処理はこちらで行う)
   const handleCtrlEnter = () => {
     if (hasErrors.value || validItemsCount.value === 0) return
     handleSave()
     baseDialog.value?.close()
   }
-
-  // 開くたびに最新の値でテキストを作り直す(キャンセル時の入力は破棄)
   const open = () => {
     initializeText()
     baseDialog.value?.showModal()
