@@ -24,6 +24,10 @@ export async function GetComments(
   // 履歴をすでに他のリスナーへ配り終えた接続に後から参加しても、履歴は届かない。その場合は接続を張り直す
   const needsRestart = options.initialLoad === true && isHistoryConsumed()
 
+  // restart はリスナー登録より先に開始する。restart が古い pending 履歴を破棄するため、
+  // 登録を先にすると古い履歴と新しい履歴を二重に受け取る可能性がある。
+  const connectionPromise = needsRestart ? restartOneSDK() : null
+
   let isFirstDelivery = true
   const remove = addCommentListener((comments) => {
     const list = isFirstDelivery && !options.initialLoad ? comments.slice(-COMMENT_LIMIT_NORMAL) : comments
@@ -32,7 +36,7 @@ export async function GetComments(
   })
   removeListener = remove
 
-  const ok = await (needsRestart ? restartOneSDK() : startOneSDK())
+  const ok = await (connectionPromise ?? startOneSDK())
   if (!ok) {
     remove()
     if (removeListener === remove) removeListener = null
