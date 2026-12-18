@@ -10,14 +10,14 @@
     </div>
 
     <!-- メイン -->
-    <div class="omikuji-paper relative w-70 min-h-95 flex flex-col items-center gap-y-5 pb-6">
+    <div class="omikuji-paper relative w-65 min-h-90 flex flex-col items-center gap-y-2 pb-2">
       <!-- 上部 -->
-      <div class="w-full py-2 text-center bg-linear-to-r from-[#8b1a1a] via-[#c0392b] to-[#8b1a1a]">
+      <div class="w-full py-1 text-center bg-linear-to-r from-[#8b1a1a] via-[#c0392b] to-[#8b1a1a]">
         <span class="font-serif text-lg font-bold tracking-[0.5em] text-[#fdf8ef]">おみくじ</span>
       </div>
 
       <!-- 運勢 -->
-      <div v-if="currentResult" class="flex flex-col items-center">
+      <div v-if="currentResult" class="flex flex-col items-center pt-2">
         <span
           class="font-serif text-5xl font-black leading-none tracking-wider text-[#c0392b]"
           style="
@@ -31,15 +31,15 @@
       </div>
 
       <!-- 本文 -->
-      <div class="flex-1 px-4 w-full min-h-30">
+      <div class="flex-1 px-2">
         <p class="text-xl text-justify text-black wrap-break-word">
           {{ currentDetail }}
         </p>
       </div>
 
       <!-- サブ(subResult: 見出し / subDetail: 本文) -->
-      <div v-if="currentSubResult || currentSubDetail" class="w-full px-4">
-        <div class="flex flex-col items-center gap-1 border-t border-dashed border-[#c0392b]/40 pt-3">
+      <div v-if="currentSubResult || currentSubDetail" class="px-2">
+        <div class="flex flex-col items-center gap-1 border-t border-dashed border-[#c0392b]/40 pt-2">
           <span v-if="currentSubResult" class="font-serif text-xl font-bold tracking-[0.3em] text-[#c0392b]">
             {{ currentSubResult }}
           </span>
@@ -50,12 +50,12 @@
       </div>
 
       <!-- ユーザー -->
-      <div v-if="currentName" class="flex items-center gap-1.5 px-5">
-        <span class="text-xl opacity-70">⛩</span>
-        <span class="text-xl font-semibold text-black">
+      <div v-if="currentName" class="flex max-w-full items-center gap-1 px-2 text-lg">
+        <span class="shrink-0 opacity-70">⛩</span>
+        <span class="min-w-0 font-semibold text-black wrap-break-word text-center">
           {{ currentName }}
         </span>
-        <span class="text-xl opacity-70">⛩</span>
+        <span class="shrink-0 opacity-70">⛩</span>
       </div>
     </div>
   </div>

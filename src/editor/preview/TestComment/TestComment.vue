@@ -1,4 +1,3 @@
-<!-- src/editor/preview/TestComment/TestComment.vue -->
 <template>
   <div class="card bg-base-200 border border-base-300 w-full">
     <div class="card-body gap-2 p-2">
@@ -94,15 +93,11 @@
             {{ t('editorPreview.testComment.send') }}
           </button>
 
-          <button
-            @click="toggleRunning"
-            class="btn btn-xs join-item flex-1"
-            :class="isRunning ? 'btn-ghost' : 'btn-primary'"
-          >
+          <button @click="toggle" class="btn btn-xs join-item flex-1" :class="isRunning ? 'btn-ghost' : 'btn-primary'">
             {{ isRunning ? t('common.actions.stop') : t('common.actions.auto') }}
           </button>
 
-          <button @click="burstSend" class="btn btn-xs btn-warning join-item flex-1">×100</button>
+          <button @click="burstSend()" class="btn btn-xs btn-warning join-item flex-1">×100</button>
         </div>
 
         <!-- 直近の送信 -->
@@ -116,146 +111,30 @@
 </template>
 
 <script setup lang="ts">
-  import { ref, shallowRef, computed, watch, onUnmounted } from 'vue'
-  import {
-    COMMENT_THEME_KEYS,
-    CommentThemeKey,
-    createMockUserPool,
-    MockUserPickMode,
-    MOCK_USER_PICK_MODE_LABELS,
-    MOCK_USER_POOL_MAX,
-    MOCK_USER_POOL_PRESETS,
-    pickTestComment,
-  } from '@/common/MockUser'
-  import { postComment } from '@/sdk/post/PostOneComme'
-  import { getPostServiceId, resetPostServiceId } from '@/sdk/service/getPostServiceId'
-  import { CommentPickSchema } from '@/types/subscribe'
-  import { getAvatarUrl } from '@/common/DiceBear/getAvatarUrl'
+  import { ref, computed } from 'vue'
   import { useI18n } from 'vue-i18n'
   import { storeToRefs } from 'pinia'
+  import { COMMENT_THEME_KEYS, MOCK_USER_POOL_MAX, MOCK_USER_POOL_PRESETS } from '@/common/MockUser'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
+  import { useMockUserPool } from './composables/useMockUserPool'
+  import { useCommentTheme } from './composables/useCommentTheme'
+  import { useCommentSender } from './composables/useCommentSender'
+  import { useAutoRunner } from './composables/useAutoRunner'
 
   const { t } = useI18n()
   const { data } = storeToRefs(useOmikujiStore())
   const locale = computed(() => data.value.settings.editor.locale)
-  const isRunning = ref(false)
-  const intervalSec = ref(2)
-  const count = ref(0)
-  const lastComment = ref('')
-  const lastCommentDisplay = computed(() => lastComment.value || t('editorPreview.testComment.initialComment'))
   const collapsed = ref(false)
 
-  // 想定ユーザー数: 変更するとユーザープールを作り直す
-  const userCount = ref(50)
-  const pickModes = Object.keys(MOCK_USER_PICK_MODE_LABELS) as MockUserPickMode[]
-  const pickMode = ref<MockUserPickMode>('regular')
-  const pool = shallowRef(createMockUserPool(userCount.value, locale.value))
+  const { userCount, pickMode, pickModes, rebuildPool, pickUser } = useMockUserPool(locale)
+  const { selectedTheme, customText, saveTheme, pickComment } = useCommentTheme(locale)
 
-  function rebuildPool() {
-    pool.value = createMockUserPool(userCount.value, locale.value)
-  }
-  watch([userCount, locale], rebuildPool)
-
-  // 配信テーマ: 送信時に localStorage へ覚えて、次回開いたときに復元する
-  const THEME_STORAGE_KEY = 'omikujibot:testCommentTheme'
-  const savedTheme = (() => {
-    try {
-      const raw = localStorage.getItem(THEME_STORAGE_KEY)
-      if (!raw) return null
-      const parsed = JSON.parse(raw) as { theme?: string; customText?: string }
-      const theme =
-        parsed.theme === 'custom' || (COMMENT_THEME_KEYS as readonly string[]).includes(parsed.theme ?? '')
-          ? (parsed.theme as CommentThemeKey | 'custom')
-          : 'chat'
-      return { theme, customText: typeof parsed.customText === 'string' ? parsed.customText : '' }
-    } catch {
-      return null
-    }
-  })()
-  const selectedTheme = ref<CommentThemeKey | 'custom'>(savedTheme?.theme ?? 'chat')
-  const customText = ref(savedTheme?.customText ?? '')
-  function saveTheme() {
-    try {
-      localStorage.setItem(
-        THEME_STORAGE_KEY,
-        JSON.stringify({ theme: selectedTheme.value, customText: customText.value })
-      )
-    } catch {
-      // 保存できなくても送信は続ける
-    }
-  }
-  const customComments = computed(() =>
-    customText.value
-      .split('\n')
-      .map((line) => line.trim())
-      .filter(Boolean)
-  )
-
-  let timer: ReturnType<typeof setTimeout> | null = null
-
-  function toggleRunning() {
-    isRunning.value = !isRunning.value
-    if (isRunning.value) loop()
-    else clearTimer()
-  }
-
-  function clearTimer() {
-    if (timer) clearTimeout(timer)
-    timer = null
-  }
-
-  function loop() {
-    if (!isRunning.value) return
-
-    timer = setTimeout(
-      async () => {
-        await sendComment()
-        loop()
-      },
-      Math.max(100, intervalSec.value * 1000)
-    )
-  }
-
-  async function sendComment() {
-    saveTheme()
-    const user = pool.value.pick(pickMode.value)
-    const comment =
-      selectedTheme.value === 'custom'
-        ? pickTestComment('chat', customComments.value, locale.value)
-        : pickTestComment(selectedTheme.value, undefined, locale.value)
-
-    const serviceId = await getPostServiceId()
-    if (!serviceId) {
-      resetPostServiceId() // 次回また取得し直す
-      lastComment.value = t('editorPreview.testComment.unavailableService')
-      if (isRunning.value) toggleRunning()
-      return
-    }
-
-    try {
-      await postComment(
-        {
-          service: { id: serviceId },
-          comment: CommentPickSchema.parse({
-            userId: user.userId,
-            name: user.userName,
-            comment,
-            profileImage: getAvatarUrl(user.userName),
-          }),
-        },
-        -5
-      )
-
-      count.value++
-      lastComment.value = `${user.userName}: ${comment}`
-    } catch (e) {
-      console.error(e)
-    }
-  }
-
-  function burstSend() {
-    for (let i = 0; i < 100; i++) setTimeout(sendComment, i * 5)
-  }
-
-  onUnmounted(clearTimer)
+  const intervalSec = ref(2)
+  const { count, lastCommentDisplay, sendComment, burstSend } = useCommentSender({
+    pickUser,
+    pickComment,
+    beforeSend: saveTheme,
+    onUnavailable: () => stop(),
+  })
+  const { isRunning, toggle, stop } = useAutoRunner(sendComment, intervalSec)
 </script>
