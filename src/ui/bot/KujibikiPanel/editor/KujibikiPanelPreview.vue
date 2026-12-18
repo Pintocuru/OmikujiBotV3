@@ -1,6 +1,6 @@
 <!-- src/ui/bot/KujibikiPanel/editor/KujibikiPanelPreview.vue -->
 <template>
-  <HudPreview maxHeightClass="h-[440px]">
+  <HudPreview maxHeightClass="h-[380px]">
     <KujibikiPanelSelector :settings="settings" :character="character" :messages="activeMessages" editorPreview />
 
     <template #hud>
@@ -64,9 +64,12 @@
           iconKey: 'default',
           displaySeconds: props.settings.displaySeconds,
         },
+        // TODO:subResult なども入れておく
         slots: {
           result: t(`${key}.result`),
           detail: t(`${key}.body`),
+          subResult: 'test',
+          subDetail: 'あまりにも風が強いのでおでんを買う',
         },
         display: { visible: true },
       },

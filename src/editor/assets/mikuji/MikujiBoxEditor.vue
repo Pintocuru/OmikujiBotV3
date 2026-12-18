@@ -32,7 +32,7 @@
   </NoParamsCard>
 
   <!-- おみくじ一覧 -->
-  <div v-else class="overflow-x-hidden">
+  <template v-else>
     <table class="table table-sm w-full min-w-xl table-fixed">
       <colgroup>
         <col />
@@ -77,7 +77,7 @@
         />
       </VueDraggable>
     </table>
-  </div>
+  </template>
 </template>
 
 <script setup lang="ts">
