@@ -6,7 +6,9 @@ type ReactionMap = Record<string, number>
 
 // emoji → label の逆引きマップをキャッシュ
 const reverseMap: ReadonlyMap<string, string> = new Map(
-  Object.entries((reactionMap['youtube'] ?? {}) as Record<string, string>).map(([label, emoji]) => [emoji, label])
+  Object.values(reactionMap).flatMap((platformMap) =>
+    Object.entries(platformMap as Record<string, string>).map(([label, emoji]) => [emoji, label] as const)
+  )
 )
 
 let removeListener: (() => void) | null = null

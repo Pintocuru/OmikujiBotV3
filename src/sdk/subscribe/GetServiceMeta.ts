@@ -8,7 +8,6 @@ import type { Service, ServiceMeta } from '@onecomme.com/onesdk/types/Service'
 
 export class ServiceMetaWatcher {
   private metaByService = new Map<string, ServiceMeta>() // 枠ごとの最新のメタ
-  private hasSnapshot = false // 枠一覧かメタを1回でも受け取ったか(まだなら「取得できていない」。callback は呼ばない)
   private callback: ((meta: ServiceMeta[]) => void) | null = null
   private unsubscribers: Array<() => void> = []
   private metaCache: ServiceMeta[] = []
@@ -59,7 +58,6 @@ export class ServiceMetaWatcher {
     this.callback = null
     this.metaByService.clear()
     this.metaCache = []
-    this.hasSnapshot = false
   }
 
   /**
@@ -97,7 +95,6 @@ export class ServiceMetaWatcher {
   }
 
   private emit() {
-    this.hasSnapshot = true
     const all = [...this.metaByService.values()]
     // 配信中を先頭に(同順位は受け取った順のまま)
     this.metaCache = [...all.filter((meta) => meta.isLive), ...all.filter((meta) => !meta.isLive)]
