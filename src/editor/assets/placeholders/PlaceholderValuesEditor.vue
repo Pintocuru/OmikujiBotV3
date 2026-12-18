@@ -6,10 +6,13 @@
         <List class="w-3.5 h-3.5" />
         {{ t('placeholder.dataCount', { count: modelValue.values.length }) }}
       </span>
+      <!-- 便利ツール -->
       <IconButton action="addValue" size="sm" variant="neutral" @click="handleAddValue" />
       <PlaceholderPreview v-if="modelValue.values.length > 0" :values="modelValue.values" />
       <PlaceholderTextMode :initialValues="modelValue.values" @save="updateValues" />
     </div>
+
+    <!-- 入力モード -->
     <PlaceholderInputMode :values="modelValue.values" @update="updateValues" />
   </div>
 </template>

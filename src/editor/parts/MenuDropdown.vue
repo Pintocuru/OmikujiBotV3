@@ -1,7 +1,7 @@
 <!-- src/editor/parts/MenuDropdown.vue -->
 <template>
   <div class="dropdown dropdown-end">
-    <label tabindex="0" class="btn btn-ghost btn-sm">
+    <label tabindex="0" class="btn btn-ghost btn-sm btn-square">
       <Menu class="w-4 h-4" />
     </label>
     <ul tabindex="0" class="dropdown-content z-1 menu p-2 shadow bg-base-100 text-base-content rounded-box w-32">
