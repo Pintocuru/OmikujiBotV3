@@ -22,7 +22,7 @@ export async function GetComments(
   removeListener = null
 
   // 履歴をすでに他のリスナーへ配り終えた接続に後から参加しても、履歴は届かない。その場合は接続を張り直す
-  const needsRestart = isHistoryConsumed()
+  const needsRestart = options.initialLoad === true && isHistoryConsumed()
 
   let isFirstDelivery = true
   const remove = addCommentListener((comments) => {
