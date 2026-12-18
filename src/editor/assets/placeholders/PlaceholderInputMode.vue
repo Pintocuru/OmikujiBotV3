@@ -30,8 +30,10 @@
         </div>
 
         <!-- テキスト -->
-        <!-- TODO:日本語直書きになっている -->
-        <div class="tooltip flex items-center gap-1 text-xs text-base-content/60 tabular-nums pl-2" data-tip="内容">
+        <div
+          class="tooltip flex items-center gap-1 text-xs text-base-content/60 tabular-nums pl-2"
+          :data-tip="t('placeholder.contentLabel')"
+        >
           <FileText class="w-3 h-3" />
         </div>
 
@@ -66,10 +68,10 @@
 
       <!-- 条件 -->
       <div v-if="isConditionVisible(index, value)" class="flex items-center gap-2 mt-1 mb-4">
-        <!-- TODO:tooltip が出ていない、日本語直書きになっている -->
         <label
           class="w-12 tooltip tooltip-right flex items-center gap-1 text-xs text-base-content/60 tabular-nums"
-          aria-label="抽選に入る条件"
+          :data-tip="t('placeholder.conditionTooltip')"
+          :aria-label="t('placeholder.conditionTooltip')"
           :for="`placeholder-condition-${index}`"
         >
           <ListFilter class="w-3.5 h-3.5" />
