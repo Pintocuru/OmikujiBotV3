@@ -7,6 +7,7 @@ import { useDataMerge } from './composables/useDataMerge'
 import { useAssetCRUD } from './composables/useAssetCRUD'
 import { useEventCRUD } from './composables/useEventCRUD'
 import { useSettingsOperations } from './composables/useSettingsOperations'
+import { useCategoryReplace } from './composables/useCategoryReplace'
 import { DataSource } from '@/editor/types'
 import { useEventProperties } from './composables/useEventProperties'
 import { useAssetProperties } from './composables/useAssetProperties'
@@ -51,6 +52,9 @@ export const useOmikujiStore = defineStore('omikuji', () => {
   // 設定操作
   const settingsOps = useSettingsOperations(data, hasChanged)
 
+  // カテゴリ単位の置き換え(JSON直接編集)
+  const categoryReplace = useCategoryReplace(data, hasChanged)
+
   return {
     // コアデータ
     data,
@@ -75,5 +79,6 @@ export const useOmikujiStore = defineStore('omikuji', () => {
     ...eventSort,
     ...assetSort,
     ...settingsOps,
+    ...categoryReplace,
   }
 })

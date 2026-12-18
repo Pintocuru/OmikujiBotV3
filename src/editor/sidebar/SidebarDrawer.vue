@@ -21,12 +21,16 @@
       <SettingsCategories />
     </div>
   </aside>
+
+  <!-- 隠しモード: カテゴリ単位のJSON直接編集(入口は DataCategories) -->
+  <JsonEditDialog />
 </template>
 
 <script setup lang="ts">
   import { onBeforeUnmount, onMounted } from 'vue'
   import DataCategories from './categories/DataCategories.vue'
   import SettingsCategories from './categories/SettingsCategories.vue'
+  import JsonEditDialog from '@/editor/helpers/JsonEditor/JsonEditDialog.vue'
   import { useSidebarDrawer } from './composables/useSidebarDrawer'
 
   const { isOpen, open, close } = useSidebarDrawer()
