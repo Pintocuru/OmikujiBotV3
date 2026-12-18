@@ -65,9 +65,9 @@
     RANKING_PLAIN_LIMIT,
     selectRankingRows,
   } from '@/ui/user/UserBoard/scripts/boardData'
-  import { boardPlainRootStyle, RANK_ROW_ALPHA, teamColor, winnerRowStyle } from '@/ui/user/UserBoard/parts/boardStyle'
-  import UserAvatar from '@/ui/user/UserBoard/parts/UserAvatar.vue'
-  import WinnerBadge from '@/ui/user/UserBoard/parts/WinnerBadge.vue'
+  import { boardPlainRootStyle, RANK_ROW_ALPHA, teamColor, winnerRowStyle } from '@/ui/user/UserBoard/boardStyle'
+  import UserAvatar from '@/ui/user/UserBoard/components/UserAvatar.vue'
+  import WinnerBadge from '@/ui/user/UserBoard/components/WinnerBadge.vue'
 
   const props = withDefaults(
     defineProps<{

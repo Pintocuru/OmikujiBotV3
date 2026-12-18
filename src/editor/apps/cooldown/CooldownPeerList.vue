@@ -6,7 +6,7 @@
 </template>
 
 <script setup lang="ts">
-  import type { CooldownPeer } from './useCooldownOverview'
+  import type { CooldownPeer } from './composables/useCooldownOverview'
 
   defineProps<{ peers: CooldownPeer[] }>()
 </script>

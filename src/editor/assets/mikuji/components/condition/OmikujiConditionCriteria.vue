@@ -94,7 +94,7 @@
     CriteriaThresholdCondition,
     OmikujiItemType,
   } from '@/types/OmikujiData'
-  import { useOmikujiLottery } from '../composables/useOmikujiLottery'
+  import { useOmikujiLottery } from '../../composables/useOmikujiLottery'
 
   import TriggerComment from '@/editor/events/trigger/TriggerComment.vue'
   import TriggerAccess from '@/editor/events/trigger/TriggerAccess.vue'

@@ -25,10 +25,10 @@
   import { eventCategory, type CategoryType } from '@/types/OmikujiData'
   import { useNavigationStore } from '@/editor/stores/useNavigationStore'
   import { useGetEventData } from '@/editor/stores/useGetEventData'
-  import ItemEditDialog from './summary/ItemEditDialog.vue'
-  import TopUiSection from './top/TopUiSection.vue'
-  import TopCharacterSection from './top/TopCharacterSection.vue'
-  import TopEventSection from './top/TopEventSection.vue'
+  import ItemEditDialog from './components/summary/ItemEditDialog.vue'
+  import TopUiSection from './components/top/TopUiSection.vue'
+  import TopCharacterSection from './components/top/TopCharacterSection.vue'
+  import TopEventSection from './components/top/TopEventSection.vue'
 
   const { selectedCategory, selectedItemKey } = storeToRefs(useNavigationStore())
   const { getEventCount } = useGetEventData()

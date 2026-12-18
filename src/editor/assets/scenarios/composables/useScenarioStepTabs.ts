@@ -8,7 +8,7 @@ import {
 } from '@/types/OmikujiData/'
 import { generateId } from '@/types/core'
 import { useCharacterLookup } from '@/editor/helpers/useCharacterLookup'
-import { createDefaultStep } from '../items/createDefaultStep'
+import { createDefaultStep } from '../components/items/createDefaultStep'
 import { useLayoutUiKinds } from './useLayoutUiKinds'
 
 export function useScenarioStepTabs(

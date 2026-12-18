@@ -50,7 +50,7 @@
   import NoParamsCard from '@/editor/parts/NoParamsCard.vue'
   import InformationCard from '@/editor/parts/InformationCard.vue'
   import TopCategoryHeader from '@/editor/parts/TopCategoryHeader.vue'
-  import { useOrphanItems, type OrphanItem } from './useOrphanItems'
+  import { useOrphanItems, type OrphanItem } from './composables/useOrphanItems'
   import { useItemActions } from '@/editor/helpers/useItemActions'
 
   const { t } = useI18n()

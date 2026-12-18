@@ -60,7 +60,7 @@
   import OmikujiConditionCriteria from './OmikujiConditionCriteria.vue'
   import SubSectionHeader from '@/editor/parts/SubSectionHeader.vue'
   import SettingItem from '@/editor/parts/SettingItem.vue'
-  import { useOmikujiLottery } from '../composables/useOmikujiLottery'
+  import { useOmikujiLottery } from '../../composables/useOmikujiLottery'
 
   const props = defineProps<{ omikujiItem: OmikujiItemType }>()
   const emit = defineEmits<{ update: [item: OmikujiItemType] }>()

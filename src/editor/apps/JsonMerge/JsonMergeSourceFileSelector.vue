@@ -69,7 +69,7 @@
   import type { PresetScope } from '@server/api/actions'
   import SettingItem from '@/editor/parts/SettingItem.vue'
   import type { JsonMergeItemType } from '@/types/OmikujiData'
-  import type { JsonMergeSources } from './useJsonMergeSources'
+  import type { JsonMergeSources } from './composables/useJsonMergeSources'
 
   const props = defineProps<{
     sourceFile: string

@@ -38,7 +38,7 @@
   import ItemEditDialog from './ItemEditDialog.vue'
   import CharacterSummary from './CharacterSummary.vue'
   import SettingItem from '@/editor/parts/SettingItem.vue'
-  import { useSelectedRecord } from '../composables/useSelectedRecord'
+  import { useSelectedRecord } from '../../composables/useSelectedRecord'
 
   const { selectedCategory, selectedItemKey } = storeToRefs(useNavigationStore())
   const { selectedRecord } = useSelectedRecord()

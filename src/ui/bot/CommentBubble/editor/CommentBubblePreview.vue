@@ -38,7 +38,7 @@
   import { withDisplay, type DisplayedBotMessage } from '@/ui/common/useBotDisplay'
   import { getCommentBubbleComponent } from '@/ui/bot/CommentBubble/CommentBubbleRegistry'
   import CommentBubbleSelector from '@/ui/bot/CommentBubble/CommentBubbleSelector.vue'
-  import { previewColorKey } from '@/ui/bot/CommentBubble/parts/previewColor'
+  import { previewColorKey } from '@/ui/bot/CommentBubble/previewColor'
   import HudPreview from '@/editor/parts/HudPreview.vue'
 
   const props = defineProps<{

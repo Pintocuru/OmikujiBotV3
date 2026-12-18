@@ -126,9 +126,9 @@
   import JsonMergeCharacterRemap from './JsonMergeCharacterRemap.vue'
   import JsonMergeIconRemap from './JsonMergeIconRemap.vue'
   import JsonMergePreview from './JsonMergePreview.vue'
-  import { useJsonMergeItems } from './useJsonMergeItems'
-  import { useJsonMergeSources } from './useJsonMergeSources'
-  import { useJsonMergePreview } from './useJsonMergePreview'
+  import { useJsonMergeItems } from './composables/useJsonMergeItems'
+  import { useJsonMergeSources } from './composables/useJsonMergeSources'
+  import { useJsonMergePreview } from './composables/useJsonMergePreview'
 
   const { data } = storeToRefs(useOmikujiStore())
 

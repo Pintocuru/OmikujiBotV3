@@ -24,7 +24,7 @@
   import BaseDialog from '@/editor/parts/BaseDialog.vue'
   import { useNavigationStore } from '@/editor/stores/useNavigationStore'
   import { useGetAssetData } from '@/editor/stores/useGetAssetData'
-  import { useSelectedRecord } from '../composables/useSelectedRecord'
+  import { useSelectedRecord } from '../../composables/useSelectedRecord'
 
   defineProps<{ open: boolean }>()
   const emit = defineEmits<{ 'update:open': [open: boolean] }>()
