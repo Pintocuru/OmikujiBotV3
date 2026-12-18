@@ -3,24 +3,26 @@ import { api } from '@/sdk/client'
 import { HttpUnavailableError, isHttpUnavailable, reportHttpUnavailable } from '@/sdk/http/httpAvailability'
 import { SendCommentType, SendTestCommentSchema, SendTestCommentType } from '@/types/subscribe'
 
+export type CancellablePost = Promise<void> & { cancel: () => void }
+
 /**
  * わんコメにコメントを投稿
  */
-export async function postComment(request: SendCommentType, delaySeconds: number = 0): Promise<void> {
+export function postComment(request: SendCommentType, delaySeconds: number = 0): CancellablePost {
   return delayPost('/comments', request, delaySeconds, 'わんコメへのコメント投稿に失敗しました')
 }
 
 /**
  * WordPartyのIDを指定してリアクションを投稿
  */
-export async function postWordPartyId(id: string, delaySeconds: number = 0): Promise<void> {
+export function postWordPartyId(id: string, delaySeconds: number = 0): CancellablePost {
   return delayPost(`/wordparty/${id}`, undefined, delaySeconds, 'WordPartyリアクションの投稿に失敗しました')
 }
 
 /**
  * 音声合成（Speech）にテキストを投稿
  */
-export async function postSpeech(content: string, delaySeconds: number = 0): Promise<void> {
+export function postSpeech(content: string, delaySeconds: number = 0): CancellablePost {
   return delayPost('/speech', { text: content }, delaySeconds, 'スピーチの投稿に失敗しました')
 }
 
@@ -72,19 +74,38 @@ export async function postSystemMessage(
 /**
  * 遅延付き POST
  */
-function delayPost(endpoint: string, data: unknown, delaySeconds: number, errorMessage: string): Promise<void> {
+function delayPost(endpoint: string, data: unknown, delaySeconds: number, errorMessage: string): CancellablePost {
   // HTTP が使えない環境では、待たずに失敗させる(呼び出し側が HttpUnavailableError で見分けられる。ログも出さない)
-  if (isHttpUnavailable()) return Promise.reject(new HttpUnavailableError())
+  if (isHttpUnavailable()) {
+    const promise = Promise.reject<void>(new HttpUnavailableError()) as CancellablePost
+    promise.cancel = () => undefined
+    return promise
+  }
 
-  return new Promise((resolve, reject) => {
-    setTimeout(async () => {
+  let timer: ReturnType<typeof setTimeout>
+  let settled = false
+  let resolvePromise!: () => void
+  const promise = new Promise<void>((resolve, reject) => {
+    resolvePromise = resolve
+    timer = setTimeout(async () => {
       try {
         await api.post(endpoint, data)
+        settled = true
         resolve()
       } catch (error) {
+        settled = true
         console.error(errorMessage, error)
         reject(error)
       }
-    }, delaySeconds * 1000)
-  })
+    }, Math.max(0, delaySeconds) * 1000)
+  }) as CancellablePost
+
+  promise.cancel = () => {
+    if (settled) return
+    settled = true
+    clearTimeout(timer)
+    // 取消しは正常終了として扱い、待機中の呼び出し元を解放する。
+    resolvePromise()
+  }
+  return promise
 }

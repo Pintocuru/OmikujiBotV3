@@ -23,7 +23,7 @@ type ServicesListener = (services: Service[]) => void
 type MetaClearListener = (serviceId: string | null) => void
 
 // 接続直後に履歴として受け取るコメント数の上限
-const COMMENT_LIMIT_INITIAL = 99999
+const COMMENT_LIMIT_INITIAL = 500
 // meta のリスナーが付く前に届いた分を預かる上限
 const META_PENDING_LIMIT = 100
 // 履歴を受け取ったあとの通常の保持数
@@ -38,8 +38,10 @@ const metaClearListeners = new Set<MetaClearListener>()
 let startPromise: Promise<boolean> | null = null
 let subscriberIds: number[] = []
 let historyReceived = false // 最初のコメント受信(履歴。空でも1回と数える)を済ませたか
-let pendingComments: Comment[] | null = null // コメントのリスナーが付く前に届いた分
+let pendingComments: Comment[] | null = null // 現在の接続で受け取った履歴
+const deliveredCommentListeners = new Set<CommentListener>()
 let pendingMeta: MetaPayload[] | null = null // meta のリスナーが付く前に届いた分
+const deliveredMetaListeners = new Set<MetaListener>()
 let latestServices: Service[] | null = null // 最新の枠一覧(connected / services で更新。後から付くリスナーにも渡す)
 
 function buildConfig(commentLimit: number): Partial<OneSDKConfig> {
@@ -69,17 +71,21 @@ function notify<T>(listeners: Iterable<(value: T) => void>, value: T): void {
 function handleComments(comments: Comment[]): void {
   if (!historyReceived) {
     historyReceived = true
-    // 履歴を受け取り終えたので、保持数を通常に戻す(権限は同じ設定のまま)
-    OneSDK.setup(buildConfig(COMMENT_LIMIT_NORMAL)).catch((error) => {
-      console.error('[OneSDKHub] OneSDK の再設定に失敗:', error)
-    })
-  }
-
-  if (commentListeners.size === 0) {
-    pendingComments = [...(pendingComments ?? []), ...comments].slice(-COMMENT_LIMIT_INITIAL)
+    pendingComments = comments.slice(-COMMENT_LIMIT_INITIAL)
+    // 初回履歴は接続ごとに一度だけ各リスナーへ配布する。
+    deliverPendingComments()
     return
   }
   notify(commentListeners, comments)
+}
+
+function deliverPendingComments(): void {
+  if (!pendingComments) return
+  for (const listener of [...commentListeners]) {
+    if (deliveredCommentListeners.has(listener)) continue
+    deliveredCommentListeners.add(listener)
+    notify([listener], pendingComments)
+  }
 }
 
 function handleMeta(payload: MetaPayload): void {
@@ -118,6 +124,12 @@ async function connect(): Promise<boolean> {
       OneSDK.subscribe({
         action: 'connected',
         callback: (payload: { services?: Service[] }) => {
+          // OneSDK 自身の再接続も新しい履歴サイクルとして扱う。
+          historyReceived = false
+          pendingComments = null
+          deliveredCommentListeners.clear()
+          pendingMeta = null
+          deliveredMetaListeners.clear()
           if (payload?.services) handleServices(payload.services)
         },
       }),
@@ -138,7 +150,9 @@ function release(): void {
   startPromise = null
   historyReceived = false
   pendingComments = null
+  deliveredCommentListeners.clear()
   pendingMeta = null
+  deliveredMetaListeners.clear()
   latestServices = null
 }
 
@@ -161,17 +175,13 @@ export function restartOneSDK(): Promise<boolean> {
 
 /** 履歴がすでにリスナーへ渡し終わっていて、新しいリスナーには届かない状態か */
 export function isHistoryConsumed(): boolean {
-  return historyReceived && pendingComments === null
+  return historyReceived && [...commentListeners].every((listener) => deliveredCommentListeners.has(listener))
 }
 
 /** コメントのリスナーを追加する。預かっている履歴があれば、すぐに渡す。戻り値は解除関数 */
 export function addCommentListener(listener: CommentListener): () => void {
   commentListeners.add(listener)
-  if (pendingComments) {
-    const pending = pendingComments
-    pendingComments = null
-    notify([listener], pending)
-  }
+  deliverPendingComments()
   return () => {
     commentListeners.delete(listener)
   }
@@ -188,10 +198,9 @@ export function addReactionListener(listener: ReactionListener): () => void {
 /** meta のリスナーを追加する。預かっている分があれば、すぐに渡す。戻り値は解除関数 */
 export function addMetaListener(listener: MetaListener): () => void {
   metaListeners.add(listener)
-  if (pendingMeta) {
-    const pending = pendingMeta
-    pendingMeta = null
-    for (const payload of pending) notify([listener], payload)
+  if (pendingMeta && !deliveredMetaListeners.has(listener)) {
+    deliveredMetaListeners.add(listener)
+    for (const payload of pendingMeta) notify([listener], payload)
   }
   return () => {
     metaListeners.delete(listener)
@@ -219,6 +228,8 @@ if (import.meta.hot) {
   import.meta.hot.dispose(() => {
     release()
     commentListeners.clear()
+    deliveredCommentListeners.clear()
+    deliveredMetaListeners.clear()
     reactionListeners.clear()
     metaListeners.clear()
     servicesListeners.clear()
