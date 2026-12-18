@@ -4,7 +4,6 @@
     action="drawTest"
     size="sm"
     outline
-    tooltip-position="bottom"
     tip-key="placeholder.previewTooltip"
     :disabled="!values.length"
     @click="handleDraw"
@@ -15,7 +14,7 @@
   import { computed } from 'vue'
   import { useI18n } from 'vue-i18n'
 
-  import { handleNormalizedValues, WeightValueType, WeightValuesArrayType } from '@/types/OmikujiData'
+  import { handleNormalizedValues, type WeightValueType, type WeightValuesArrayType } from '@/types/OmikujiData'
   import { processTestPlaceholder } from '@/editor/helpers/shared/processTestPlaceholder'
 
   import { notify } from '@/common/Notice/notify'
@@ -33,7 +32,7 @@
   const { getAssets } = useGetAssetData()
   const placeholdersMap = computed(() => getAssets('placeholders'))
 
-  // 抽選実行
+  // 抽選実行(条件は無視して全値から抽選するので、確率は条件を考えない目安)
   const draw = () => {
     const items = handleNormalizedValues(props.values)
     const drawn = drawByWeight(items)

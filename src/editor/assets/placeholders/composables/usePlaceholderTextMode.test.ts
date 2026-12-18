@@ -46,4 +46,27 @@ describe('テキストモード: 行末の「 | 条件式」', () => {
     expect(m.hasErrors.value).toBe(false)
     expect(m.convertTextToValues()).toEqual(initial)
   })
+
+  it('内容が「数字,」で始まる値も、往復で壊れない', () => {
+    const initial: WeightValuesArrayType = ['1,2', { weight: 3, content: '3,foo' }, '通常']
+    const m = setup(initial)
+    m.initializeText()
+    expect(m.textContent.value).toBe('1,1,2\n3,3,foo\n通常')
+    expect(m.convertTextToValues()).toEqual(initial)
+  })
+
+  it('重みは半角数字の整数だけ。「2.5,」や「3a,」は内容の一部になる', () => {
+    const m = setup()
+    m.textContent.value = '2.5,foo\n3a,bar\n4,baz'
+    expect(m.hasErrors.value).toBe(false)
+    expect(m.convertTextToValues()).toEqual(['2.5,foo', '3a,bar', { weight: 4, content: 'baz' }])
+  })
+
+  it('エラー行は、空行も数えたテキスト上の行番号で返す', () => {
+    const m = setup()
+    m.textContent.value = '願事\n\n待人 | index === 1\n通常'
+    expect(m.errorLineNumbers.value).toEqual([3])
+    expect(m.lineCount.value).toBe(3)
+    expect(m.canSave.value).toBe(false)
+  })
 })

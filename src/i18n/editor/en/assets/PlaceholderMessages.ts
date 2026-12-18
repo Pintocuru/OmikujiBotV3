@@ -2,8 +2,6 @@
 export const placeholderMessages = {
   placeholder: {
     inputFormat: 'Input format',
-    lineFormat: 'Enter one item per line.',
-    weightNote: 'Weight must be an integer >= 1.',
     textInputLabel: 'Text input',
     lineCount: '{count} lines',
     dataCount: '{count} items',
@@ -12,12 +10,15 @@ export const placeholderMessages = {
     hasErrorBody: '{count} lines have errors. Fix them before saving',
     textMode: 'Text mode',
     weightLabel: 'Weight',
+    weightTooltip: 'Weight (higher is more likely)',
+    percentTooltip: 'Chance',
+    errorLines: 'Lines: {lines}',
     contentLabel: 'Content',
     emptyValues: 'Content is empty',
     drawResultTitle: 'Draw result',
     drawResultText: 'Content:\n{content}\nWeight: {weight}\nChance: {percent}%',
     drawFailed: 'Could not draw',
-    previewTooltip: 'Test draw with current content',
+    previewTooltip: 'Test draw with current content (conditions ignored)',
     weightFormat: 'To set weight use "weight,content" (e.g. 3,Great luck). Default weight is 1.',
     // Note: in vue-i18n " | " separates plural forms, so write {'|'}
     conditionFormat: `To add a condition, append " {'|'} condition" to the end of the line (e.g. 3,Wishes {'|'} index == 1). The condition is an evaluation block expression; only values whose condition matches are drawn. Use "and" / "or" in expressions.`,
