@@ -17,8 +17,8 @@ const VARIANTS: PackageVariant[] = [
     withEditor: true,
     jsonFileName: 'ShoshunOmikuji.json',
     extraFiles: [
-      { from: 'packages/ShoshunOmikuji/images/omikuji/', to: 'images/omikuji/' },
-      { from: 'packages/ShoshunOmikuji/sounds/ShoshunOmikuji/', to: 'sounds/ShoshunOmikuji/' },
+      // サムネイル
+      { from: 'packages/StrawberryChocolate/StrawberryChocolate.gif', to: 'thumb.gif' },
     ],
   },
 ]
