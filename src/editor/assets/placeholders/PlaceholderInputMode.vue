@@ -30,6 +30,7 @@
         </div>
 
         <!-- テキスト -->
+        <!-- TODO:日本語直書きになっている -->
         <div class="tooltip flex items-center gap-1 text-xs text-base-content/60 tabular-nums pl-2" data-tip="内容">
           <FileText class="w-3 h-3" />
         </div>
@@ -90,6 +91,8 @@
       </div>
     </div>
   </div>
+
+  <!-- プレースホルダーが空のとき -->
   <div v-else>
     <NoParamsCard :message="t('placeholder.emptyValues')" />
   </div>
