@@ -58,7 +58,7 @@
   import LaneNotice from './LaneNotice.vue'
   import EventOrderControl from './EventOrderControl.vue'
   import LinkGroup from '@/editor/helpers/referenceGraph/LinkGroup.vue'
-  import { findUnreachableCommentEventWarning } from './unreachableCommentEvent'
+  import { findUnreachableCommentEventWarning } from '../../composables/unreachableCommentEvent'
   import type { LinkItem } from '@/editor/helpers/referenceGraph/types'
 
   const { t } = useI18n()

@@ -104,9 +104,9 @@
     teamColor,
     winnerRingStyle,
     winnerRowStyle,
-  } from '@/ui/user/UserBoard/parts/boardStyle'
-  import UserAvatar from '@/ui/user/UserBoard/parts/UserAvatar.vue'
-  import WinnerBadge from '@/ui/user/UserBoard/parts/WinnerBadge.vue'
+  } from '@/ui/user/UserBoard/boardStyle'
+  import UserAvatar from '@/ui/user/UserBoard/components/UserAvatar.vue'
+  import WinnerBadge from '@/ui/user/UserBoard/components/WinnerBadge.vue'
 
   // 表彰台は3名固定で、表示件数の設定は使わない
   const props = withDefaults(

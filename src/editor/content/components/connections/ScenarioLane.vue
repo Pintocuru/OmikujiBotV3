@@ -30,7 +30,7 @@
   import { useI18n } from 'vue-i18n'
   import { useNavigationStore } from '@/editor/stores/useNavigationStore'
   import { useReferenceGraph } from '@/editor/helpers/referenceGraph/useReferenceGraph'
-  import { useLaneItems } from './useLaneItems'
+  import { useLaneItems } from '../../composables/useLaneItems'
   import ScenarioConnectDialog from './ScenarioConnectDialog.vue'
   import LaneLayout from './LaneLayout.vue'
   import LaneNotice from './LaneNotice.vue'

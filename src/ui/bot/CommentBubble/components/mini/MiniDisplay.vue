@@ -25,7 +25,7 @@
   import type { DisplayedBotMessage } from '@/ui/common/useBotDisplay'
   import { useAppCharacters } from '@/ui/common/useAppCharacters'
   import MotionWrapper from '@/ui/common/MotionVariants/MotionWrapper.vue'
-  import { previewColorKey } from '@/ui/bot/CommentBubble/parts/previewColor'
+  import { previewColorKey } from '@/ui/bot/CommentBubble/previewColor'
   import MiniBubbleItem from './MiniBubbleItem.vue'
 
   const props = withDefaults(

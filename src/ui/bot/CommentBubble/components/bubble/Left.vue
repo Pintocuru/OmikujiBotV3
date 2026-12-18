@@ -20,7 +20,7 @@
 <script setup lang="ts">
   import type { CommentBubbleComponentProps } from '@/ui/bot/CommentBubble/CommentBubbleRegistry'
   import CommentDisplay from './CommentDisplay.vue'
-  import ShownImage from '@/ui/bot/CommentBubble/parts/ShownImage.vue'
+  import ShownImage from '@/ui/bot/CommentBubble/components/ShownImage.vue'
 
   defineProps<CommentBubbleComponentProps>()
 </script>

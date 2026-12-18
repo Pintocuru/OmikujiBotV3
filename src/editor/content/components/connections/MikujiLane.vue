@@ -14,7 +14,7 @@
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
   import { useReferenceGraph } from '@/editor/helpers/referenceGraph/useReferenceGraph'
-  import { useLaneItems } from './useLaneItems'
+  import { useLaneItems } from '../../composables/useLaneItems'
   import LaneLayout from './LaneLayout.vue'
   import LinkGroup from '@/editor/helpers/referenceGraph/LinkGroup.vue'
 

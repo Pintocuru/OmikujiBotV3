@@ -5,7 +5,7 @@ import type { ScenarioStepKind, ScenarioStepType, ScenarioStepWithIdType, UiKind
 import { getUiMessageSpec } from '@/types/generator'
 import { dialog } from '@/common/Dialog/dialogState'
 import { useCharacterLookup } from '@/editor/helpers/useCharacterLookup'
-import { useLayoutUiKinds } from '../composables/useLayoutUiKinds'
+import { useLayoutUiKinds } from '../../composables/useLayoutUiKinds'
 import { createDefaultStep } from './createDefaultStep'
 import { stepSchemaMap } from './ScenarioStepKindMap'
 import { isUiKindChoice, stepToChoice, type StepChoice } from './stepChoice'

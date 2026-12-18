@@ -57,9 +57,9 @@
 <script setup lang="ts">
   import { computed } from 'vue'
   import { storeToRefs } from 'pinia'
-  import CharacterImageSettings from './image/CharacterImageSettings.vue'
-  import CharacterColorCard from './color/CharacterColorCard.vue'
-  import CommentVoiceCard from './service/CommentVoiceCard.vue'
+  import CharacterImageSettings from './components/image/CharacterImageSettings.vue'
+  import CharacterColorCard from './components/color/CharacterColorCard.vue'
+  import CommentVoiceCard from './components/service/CommentVoiceCard.vue'
   import { useNavigationStore } from '@/editor/stores/useNavigationStore'
   import { useGetAssetData } from '@/editor/stores/useGetAssetData'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'

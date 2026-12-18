@@ -37,7 +37,7 @@
 <script setup lang="ts">
   import { reactive, ref, toRef, watch } from 'vue'
   import type { CharacterColorType } from '@/types/OmikujiData/'
-  import LabelText from '@/ui/counter/CookieCounter/parts/LabelText.vue'
+  import LabelText from '@/ui/counter/CookieCounter/components/LabelText.vue'
   import { formatCounterValue, pickCounterColor } from '@/ui/counter/CookieCounter/composables/useStreamCounterDisplay'
   import { useLabelResolver } from '@/ui/counter/CookieCounter/composables/useLiverLabelResolver'
 

@@ -80,7 +80,7 @@
   import { useMikujiSelectionStore } from '@/editor/stores/useMikujiSelectionStore'
   import { useCategoryOpen } from '@/editor/sidebar/composables/useCategoryOpen'
   import CooldownPeerList from './CooldownPeerList.vue'
-  import { useCooldownOverview, type CooldownOverviewRow, type CooldownPeer } from './useCooldownOverview'
+  import { useCooldownOverview, type CooldownOverviewRow, type CooldownPeer } from './composables/useCooldownOverview'
 
   const { t } = useI18n()
   const { rows, updateCooldown } = useCooldownOverview()

@@ -26,7 +26,7 @@
   import LayerImage from '@/common/LayerImage/LayerImage.vue'
   import type { DaisyUIColorType } from '@/types/core'
   import { teamCharactersKey } from '@/ui/user/UserBoard/composables/teamCharacters'
-  import { teamColor } from './boardStyle'
+  import { teamColor } from '../boardStyle'
 
   const props = withDefaults(defineProps<{ team: DaisyUIColorType; size?: number }>(), { size: 28 })
 

@@ -81,8 +81,8 @@
   import { computed } from 'vue'
   import { Flag, RefreshCw } from '@lucide/vue'
   import type { JsonMergeItemType } from '@/types/OmikujiData'
-  import type { JsonMergeSources } from './useJsonMergeSources'
-  import type { JsonMergePreviewState } from './useJsonMergePreview'
+  import type { JsonMergeSources } from './composables/useJsonMergeSources'
+  import type { JsonMergePreviewState } from './composables/useJsonMergePreview'
 
   const props = defineProps<{
     state: JsonMergePreviewState

@@ -91,7 +91,7 @@
   import type { OmikujiItemType } from '@/types/OmikujiData/'
   import { useTestPost } from '@/editor/helpers/useTestPost'
   import { useMikujiBoxItems } from './composables/useMikujiBoxItems'
-  import OmikujiRow from './row/OmikujiRow.vue'
+  import OmikujiRow from './components/row/OmikujiRow.vue'
 
   const { t } = useI18n()
 
