@@ -87,17 +87,20 @@ function delayPost(endpoint: string, data: unknown, delaySeconds: number, errorM
   let resolvePromise!: () => void
   const promise = new Promise<void>((resolve, reject) => {
     resolvePromise = resolve
-    timer = setTimeout(async () => {
-      try {
-        await api.post(endpoint, data)
-        settled = true
-        resolve()
-      } catch (error) {
-        settled = true
-        console.error(errorMessage, error)
-        reject(error)
-      }
-    }, Math.max(0, delaySeconds) * 1000)
+    timer = setTimeout(
+      async () => {
+        try {
+          await api.post(endpoint, data)
+          settled = true
+          resolve()
+        } catch (error) {
+          settled = true
+          console.error(errorMessage, error)
+          reject(error)
+        }
+      },
+      Math.max(0, delaySeconds) * 1000
+    )
   }) as CancellablePost
 
   promise.cancel = () => {
