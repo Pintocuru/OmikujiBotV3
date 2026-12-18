@@ -43,7 +43,7 @@
   // プリセット選択時は soundPath をクリア
   const sound = computed({
     get: () => props.step.sound || '',
-    set: (value) => updateStep({ sound: value || undefined, soundPath: '' }),
+    set: (value) => updateStep({ sound: value || '', soundPath: '' }),
   })
 
   // カスタムパス入力時は sound をクリア

@@ -21,6 +21,7 @@
 
 - [naming.md](./naming.md): 命名とドメイン用語
 - [japanese-ui-writing.md](./japanese-ui-writing.md): 日本語 UI 文言
+- [editor-i18n.md](./editor-i18n.md): エディター表示の多言語化（`isDev` 限定は対象外）
 - [editor-ui-style.md](./editor-ui-style.md): UI 表現の基本方針
 - [ui-component-registry.md](./ui-component-registry.md): UI 内コンポーネント登録の設計
 - [root-readme.md](./root-readme.md): README・構成ドキュメント

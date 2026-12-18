@@ -2,7 +2,7 @@
 <template>
   <div class="space-y-2">
     <!-- ツールバー -->
-    <ScenarioStepToolbar :modelValue="modelValue" @update:modelValue="updateSteps" />
+    <ScenarioStepToolbar :modelValue="modelValue" @update:modelValue="emit('update:modelValue', $event)" />
 
     <!-- ステップタブエディター -->
     <ScenarioStepTabs
@@ -11,10 +11,11 @@
       @select-tab="setActiveTab"
       @add="addNewStep"
       @duplicate="duplicateStep"
+      @copy-json="copyStep"
+      @paste-json="pasteStep"
       @remove="removeStep"
     />
 
-    <!-- タブコンテンツ -->
     <!-- ステップタブの内容 -->
     <template v-if="currentStep">
       <ScenarioStepItem
@@ -42,6 +43,7 @@
   import ScenarioStepItem from './items/ScenarioStepItem.vue'
   import NoParamsCard from '@/editor/parts/NoParamsCard.vue'
   import { useScenarioStepTabs } from './composables/useScenarioStepTabs'
+  import { useScenarioStepClipboard } from './composables/useScenarioStepClipboard'
 
   const { t } = useI18n()
 
@@ -55,13 +57,18 @@
   }>()
 
   // タブロジックをコンポーザブルから取得
-  const { activeTab, currentStep, setActiveTab, updateCurrentStep, addNewStep, duplicateStep, removeStep } =
-    useScenarioStepTabs(
-      computed(() => props?.modelValue),
-      (_event, steps) => emit('update:modelValue', steps)
-    )
+  const steps = computed(() => props.modelValue)
+  const {
+    activeTab,
+    currentStep,
+    setActiveTab,
+    replaceStep,
+    updateCurrentStep,
+    addNewStep,
+    duplicateStep,
+    removeStep,
+  } = useScenarioStepTabs(steps, (newSteps) => emit('update:modelValue', newSteps))
 
-  const updateSteps = (newSteps: ScenarioStepRecordType) => {
-    emit('update:modelValue', newSteps)
-  }
+  // ステップ1件の JSON コピー・貼り付け
+  const { copyStep, pasteStep } = useScenarioStepClipboard(steps, replaceStep)
 </script>

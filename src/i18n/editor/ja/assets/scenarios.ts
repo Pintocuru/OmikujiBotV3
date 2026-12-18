@@ -72,7 +72,6 @@ export const scenarioStepMessages = {
       idDesc: 'WordPartyのID',
       repeatLabel: '繰り返し回数',
       repeatDesc: 'WordPartyの実行回数（最大20回）',
-      none: 'なし（1回）',
       fixed: '固定値',
       viewer: '視聴者数',
       upVote: '高評価数',
@@ -103,6 +102,9 @@ export const scenarioStepMessages = {
       typeLabel: 'ステップタイプ',
       delayLabel: '遅延秒数',
       delayDesc: '指定秒数後に下のステップを実行',
+      dropSlotsTitle: 'この表示先に切り替えますか？',
+      dropSlotsText: '切り替え先の表示先にない次の項目の値は削除されます。元には戻せません。',
+      dropSlotsConfirm: '切り替える',
     },
     stepPreview: {
       sound: 'サウンド',
@@ -139,6 +141,10 @@ export const scenarioStepMessages = {
     },
     tabs: {
       add: '＋ 追加',
+      pasteConfirmTitle: 'このステップを上書きしますか？',
+      pasteConfirmText:
+        'クリップボードの内容で、このステップを置き換えます。遅延秒数は変わりません。元には戻せません。',
+      pasteConfirmButton: '上書き',
     },
     variable: {
       label: '評価ブロック内容',

@@ -70,12 +70,21 @@
     emit('update:step', { ...props.step, ...updates })
   }
 
-  const gameKeys = getRegisteredGameScriptKeys()
+  const registeredKeys = getRegisteredGameScriptKeys()
 
   const scriptKey = computed<GameScriptKey | ''>({
     get: () => (isGameScriptKey(props.step.scriptKey) ? props.step.scriptKey : ''),
-    set: (value) => updateStep({ scriptKey: value }),
+    set: (value) => {
+      if (value === scriptKey.value) return
+      // パラメータはゲームごとに違うので、切り替えるときに前のゲームの値は持ち越さない
+      updateStep({ scriptKey: value, queryString: '' })
+    },
   })
+
+  // 現在のゲームがこのビルドで未登録でも、選択状態を見せるため選択肢に残す
+  const gameKeys = computed<GameScriptKey[]>(() =>
+    scriptKey.value && !registeredKeys.includes(scriptKey.value) ? [...registeredKeys, scriptKey.value] : registeredKeys
+  )
 
   // 選択中のゲームの入出力宣言 (宣言のないゲームは undefined)
   const meta = computed(() => (scriptKey.value ? getGameScriptMeta(scriptKey.value) : undefined))

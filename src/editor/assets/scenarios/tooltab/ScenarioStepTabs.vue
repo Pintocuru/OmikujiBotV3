@@ -23,7 +23,13 @@
 
       <!-- 右側：メニュー -->
       <div @click.stop>
-        <MenuDropdown @duplicate="emit('duplicate', step.id)" @delete="emit('remove', step.id)" />
+        <MenuDropdown
+          show-json
+          @duplicate="emit('duplicate', step.id)"
+          @copy-json="emit('copy-json', step.id)"
+          @paste-json="emit('paste-json', step.id)"
+          @delete="emit('remove', step.id)"
+        />
       </div>
     </div>
 
@@ -50,6 +56,8 @@
     'select-tab': [id: string]
     add: []
     duplicate: [id: string]
+    'copy-json': [id: string]
+    'paste-json': [id: string]
     remove: [id: string]
   }>()
 

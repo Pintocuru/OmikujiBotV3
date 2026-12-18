@@ -29,11 +29,12 @@
       >
         <input
           type="number"
-          v-model.number="delaySeconds"
-          :min="basicDelaySeconds * -1"
+          :value="step.delaySeconds"
+          min="0"
           step="0.1"
           class="input input-bordered input-sm w-32"
           placeholder="0"
+          @change="commitDelaySeconds($event.target as HTMLInputElement)"
         />
       </SettingItem>
 
@@ -74,14 +75,19 @@
   // 現在表示する設定コンポーネント
   const currentComponent = computed(() => settingsComponentMap[props.step.kind])
 
-  const { basicDelaySeconds, componentProps, delaySeconds, stepChoice, selectableUiKinds, handleStepUpdate } =
-    useScenarioStepItem(props, emit)
+  const { componentProps, commitDelaySeconds, stepChoice, selectableUiKinds, handleStepUpdate } = useScenarioStepItem(
+    props,
+    emit
+  )
 
   // 選択肢: 表示先の UI(message はここから選ぶ) + message 以外の kind
-  // scenarioStepKinds から項目が0 のものを除外する
-  const otherStepKinds = scenarioStepKinds.filter(
-    (kind): kind is Exclude<ScenarioStepKind, 'message'> =>
-      kind !== 'message' && (kind !== 'gameScript' || getRegisteredGameScriptKeys().length > 0)
+  // 登録済みのゲームが0 のときは gameScript を除外する(ただし、現在のステップが gameScript なら選択状態を見せるため残す)
+  const hasGameScripts = getRegisteredGameScriptKeys().length > 0
+  const otherStepKinds = computed(() =>
+    scenarioStepKinds.filter(
+      (kind): kind is Exclude<ScenarioStepKind, 'message'> =>
+        kind !== 'message' && (kind !== 'gameScript' || hasGameScripts || props.step.kind === 'gameScript')
+    )
   )
-  const stepChoiceKeys = computed<StepChoice[]>(() => [...selectableUiKinds.value, ...otherStepKinds])
+  const stepChoiceKeys = computed<StepChoice[]>(() => [...selectableUiKinds.value, ...otherStepKinds.value])
 </script>
