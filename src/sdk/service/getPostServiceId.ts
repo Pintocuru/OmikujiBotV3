@@ -3,7 +3,7 @@ import { fetchServices } from './fetchServices'
 
 /**
  * 投稿先サービス(枠): わんコメのサービス一覧の先頭の id を使う(仕様。README 参照)
- * - 成功した id は使い回す(毎回 /services を叩かない)
+ * - 成功した id は使い回す(毎回 /services を叩かない)。枠の削除・変更や投稿失敗時は、呼び出し側が resetPostServiceId() を呼ぶこと
  * - 失敗(取得不可・枠なし)は一定時間やり直さず null を返す(頻繁に呼ばれても通信しない)
  */
 const RETRY_COOLDOWN_MS = 3000
