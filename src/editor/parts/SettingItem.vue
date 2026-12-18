@@ -8,7 +8,7 @@
       class="flex flex-col gap-1 rounded-md p-1 min-w-0"
       :class="[!isVertical && 'w-1/3 sm:w-1/4 shrink-0', variantClass]"
     >
-      <div class="label-text font-bold flex items-center gap-2">
+      <div class="font-bold flex items-center gap-2">
         <component :is="IconComponent" v-if="IconComponent" class="w-5 h-5" />
 
         <span>{{ label }}</span>

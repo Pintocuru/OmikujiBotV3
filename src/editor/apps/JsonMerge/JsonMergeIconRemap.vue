@@ -12,7 +12,7 @@
       <div v-for="(remap, index) in iconRemaps" :key="index" class="space-y-1">
         <div class="flex items-center gap-2">
           <select
-            class="select select-sm select-bordered w-full"
+            class="select select-sm w-full"
             :value="remap.fromKey"
             @change="setKey(index, 'fromKey', ($event.target as HTMLSelectElement).value)"
           >
@@ -23,7 +23,7 @@
           </select>
           <ArrowRight class="w-4 h-4 shrink-0 text-base-content/60" />
           <select
-            class="select select-sm select-bordered w-full"
+            class="select select-sm w-full"
             :value="remap.toKey"
             @change="setKey(index, 'toKey', ($event.target as HTMLSelectElement).value)"
           >

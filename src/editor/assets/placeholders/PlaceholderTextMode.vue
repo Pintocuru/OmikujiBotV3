@@ -14,11 +14,11 @@
     @save="handleSave"
   >
     <div class="flex flex-col h-full p-3 gap-3">
-      <div class="form-control flex-1 flex flex-col min-h-0">
+      <div class="flex-1 flex flex-col min-h-0">
         <div class="label shrink-0">
-          <span class="label-text font-medium">{{ t('placeholder.textInputLabel') }}</span>
+          <span class="font-medium">{{ t('placeholder.textInputLabel') }}</span>
           <div class="flex items-center gap-2">
-            <span class="label-text-alt inline-flex items-center gap-1 tabular-nums">
+            <span class="inline-flex items-center gap-1 tabular-nums">
               <ListOrdered class="w-3.5 h-3.5" />
               {{ t('placeholder.lineCount', { count: lineCount }) }}
             </span>

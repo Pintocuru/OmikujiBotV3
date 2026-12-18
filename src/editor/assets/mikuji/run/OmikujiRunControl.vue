@@ -31,14 +31,14 @@
       </div>
       <input
         type="text"
-        class="input input-bordered input-sm w-full"
+        class="input input-sm w-full"
         :value="item.notice.title"
         :placeholder="t('omikujiItem.control.notice.titlePlaceholder')"
         @input="updateNotice({ title: ($event.target as HTMLInputElement).value })"
       />
       <input
         type="text"
-        class="input input-bordered input-sm w-full"
+        class="input input-sm w-full"
         :value="item.notice.text"
         :placeholder="t('omikujiItem.control.notice.textPlaceholder')"
         @input="updateNotice({ text: ($event.target as HTMLInputElement).value })"

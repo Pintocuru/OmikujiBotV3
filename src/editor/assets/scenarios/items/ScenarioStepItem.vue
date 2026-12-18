@@ -32,7 +32,7 @@
           :value="step.delaySeconds"
           min="0"
           step="0.1"
-          class="input input-bordered input-sm w-32"
+          class="input input-sm w-32"
           placeholder="0"
           @change="commitDelaySeconds($event.target as HTMLInputElement)"
         />

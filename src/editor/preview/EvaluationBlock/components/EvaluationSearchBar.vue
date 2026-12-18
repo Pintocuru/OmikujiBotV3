@@ -5,7 +5,7 @@
       v-model="query"
       type="search"
       :placeholder="t('editorPreview.evaluationBlock.search')"
-      class="input input-bordered input-xs join-item flex-1"
+      class="input input-xs join-item flex-1"
     />
     <button
       class="btn btn-xs join-item tooltip tooltip-top"

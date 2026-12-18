@@ -24,7 +24,7 @@
           <template v-for="key in numberKeys" :key="key">
             <div class="join">
               <label class="label pr-2">
-                <span class="label-text text-xs opacity-60 uppercase flex items-center gap-1">
+                <span class="text-xs opacity-60 uppercase flex items-center gap-1">
                   {{ key }}
                   <span v-if="isRunning" class="w-1.5 h-1.5 bg-primary rounded-full animate-pulse" />
                 </span>
@@ -33,7 +33,7 @@
               <input
                 type="number"
                 min="0"
-                class="input input-bordered input-xs join-item flex-1 text-center"
+                class="input input-xs join-item flex-1 text-center"
                 v-model.number="fields[key]"
               />
               <button class="btn btn-xs join-item" @click="increment(key, 1)">+1</button>

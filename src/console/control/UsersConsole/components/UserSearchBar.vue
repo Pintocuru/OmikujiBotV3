@@ -2,7 +2,7 @@
 <!-- 検索・件数・表示項目 (テーブルの列の表示切替) -->
 <template>
   <div class="flex flex-wrap items-center justify-between gap-2">
-    <label class="input input-sm input-bordered flex w-48 items-center gap-2">
+    <label class="input input-sm flex w-48 items-center gap-2">
       <Search class="h-4 w-4 shrink-0 opacity-60" aria-hidden="true" />
       <input v-model="query" type="search" class="grow" :aria-label="t('usersConsole.toolbox.searchLabel')" />
     </label>

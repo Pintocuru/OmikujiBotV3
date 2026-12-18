@@ -30,7 +30,7 @@
         <input
           v-model="draft[team]"
           type="text"
-          class="input input-sm input-bordered grow"
+          class="input input-sm grow"
           :maxlength="TEAM_NAME_MAX"
           :placeholder="defaultTeamName(team)"
           @keydown.enter="onEnter($event, save)"

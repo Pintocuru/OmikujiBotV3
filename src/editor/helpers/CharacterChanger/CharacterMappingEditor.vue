@@ -49,7 +49,7 @@
         <select
           :value="getMappingValue(charKey)"
           @input="updateMapping(charKey, ($event.target as HTMLSelectElement).value)"
-          class="select select-bordered w-full"
+          class="select w-full"
           :class="getMappingValue(charKey) ? 'select-primary' : ''"
         >
           <option value="">{{ t('mapping.noChange') }}</option>

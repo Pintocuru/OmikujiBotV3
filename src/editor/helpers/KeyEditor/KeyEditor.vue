@@ -9,21 +9,21 @@
   <BaseDialog :open="isDialogOpen" :title="dialogTitle" icon="Key" size="2xl" @update:open="handleDialogOpenChange">
     <div class="py-4 space-y-4">
       <SettingItem icon="Key" labelKey="keyEditor.currentKey">
-        <div class="input input-bordered bg-neutral text-neutral-content select-all">
+        <div class="input bg-neutral text-neutral-content select-all">
           {{ dialogKey }}
         </div>
       </SettingItem>
 
-      <SettingItem icon="Key" labelKey="keyEditor.newKey" class="form-control">
+      <SettingItem icon="Key" labelKey="keyEditor.newKey">
         <input
           v-model="newKey"
           type="text"
           :placeholder="$t('keyEditor.newKeyPlaceholder')"
-          class="input input-bordered focus:input-primary"
+          class="input focus:input-primary"
           :class="{ 'input-error': hasError }"
         />
         <label v-if="hasError" class="label">
-          <span class="label-text-alt text-error font-bold">{{ errorMessage }}</span>
+          <span class="text-error font-bold">{{ errorMessage }}</span>
         </label>
       </SettingItem>
 

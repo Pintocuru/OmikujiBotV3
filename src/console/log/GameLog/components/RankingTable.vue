@@ -19,7 +19,7 @@
       </label>
       <label class="label gap-2 text-sm">
         {{ t('gameLog.ranking.limit') }}
-        <input v-model.number.lazy="limit" type="number" min="1" max="200" class="input input-sm input-bordered w-20" />
+        <input v-model.number.lazy="limit" type="number" min="1" max="200" class="input input-sm w-20" />
       </label>
     </div>
 

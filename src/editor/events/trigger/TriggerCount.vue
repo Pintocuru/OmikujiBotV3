@@ -25,7 +25,7 @@
       <select
         :value="modelValue?.comparison"
         @change="updateField('comparison', ($event.target as HTMLSelectElement).value)"
-        class="select select-bordered select-sm flex-1"
+        class="select select-sm flex-1"
       >
         <option v-for="value in countComparisonConditions" :key="value" :value="value">
           {{ t(`mapText.countComparison.${value}.label`) }}
@@ -38,7 +38,7 @@
         :value="modelValue?.value"
         @input="updateField('value', ($event.target as HTMLInputElement).value)"
         min="0"
-        class="input input-bordered input-sm flex-1"
+        class="input input-sm flex-1"
         :placeholder="t('triggerCount.placeholder')"
       />
     </div>

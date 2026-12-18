@@ -6,14 +6,14 @@
         v-model="keyText"
         type="text"
         :placeholder="t('editorPreview.evaluationBlock.keyPlaceholder')"
-        class="input input-bordered input-xs join-item flex-1 font-mono"
+        class="input input-xs join-item flex-1 font-mono"
         @keydown.enter="emit('submit')"
       />
       <input
         v-model="valueText"
         type="text"
         :placeholder="t('editorPreview.evaluationBlock.valuePlaceholder')"
-        class="input input-bordered input-xs join-item w-28"
+        class="input input-xs join-item w-28"
         @keydown.enter="emit('submit')"
       />
       <button class="btn btn-xs btn-primary join-item" @click="emit('submit')">

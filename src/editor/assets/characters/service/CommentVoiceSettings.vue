@@ -5,7 +5,7 @@
     <select
       :value="currentDisplayOption.mode"
       @change="updateDisplayField('mode', ($event.target as HTMLSelectElement).value)"
-      class="select select-bordered w-full max-w-xs"
+      class="select w-full max-w-xs"
     >
       <option v-for="key in displayModes" :key="key" :value="key">
         {{ t(`mapText.displayMode.${key}.label`) }}

@@ -55,7 +55,7 @@
     <select
       :value="bubble.bubbleMotion"
       @change="(e) => update('bubbleMotion', (e.target as HTMLSelectElement).value as EnterMotionType)"
-      class="select select-bordered w-full max-w-xs"
+      class="select w-full max-w-xs"
     >
       <option v-for="key in enterMotions" :key="key" :value="key">
         {{ t(`mapText.enterMotion.${key}.label`) }}

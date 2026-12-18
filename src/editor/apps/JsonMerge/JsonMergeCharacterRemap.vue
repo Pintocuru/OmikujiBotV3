@@ -11,7 +11,7 @@
         <code class="w-24 shrink-0 text-sm">{{ sourceKey }}</code>
         <ArrowRight class="w-4 h-4 shrink-0 text-base-content/60" />
         <select
-          class="select select-sm select-bordered w-full"
+          class="select select-sm w-full"
           :value="characterMap[sourceKey] ?? ''"
           @change="setTarget(sourceKey, ($event.target as HTMLSelectElement).value)"
         >

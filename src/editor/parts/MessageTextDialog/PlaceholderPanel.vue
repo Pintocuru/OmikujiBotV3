@@ -95,7 +95,7 @@
               <span class="badge badge-xs badge-ghost font-mono shrink-0">{{ val.weight }}</span>
               <input
                 type="text"
-                class="input input-xs input-bordered flex-1 font-mono text-xs"
+                class="input input-xs flex-1 font-mono text-xs"
                 :value="val.content"
                 @change="updatePlaceholderValue(ph.key, idx, $event)"
               />
@@ -120,7 +120,7 @@
           <input
             v-model="newPlaceholderKey"
             type="text"
-            class="input input-bordered input-xs flex-1 font-mono"
+            class="input input-xs flex-1 font-mono"
             :placeholder="t('scenarioStep.placeholderPanel.keyPlaceholder')"
             @keydown.enter="createNewPlaceholder"
           />

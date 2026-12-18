@@ -14,7 +14,7 @@
           :checked="hasCriteria"
           @change="setCriteriaEnabled(($event.target as HTMLInputElement).checked)"
         />
-        <span class="label-text">{{ t('omikujiItem.priority.enable') }}</span>
+        <span>{{ t('omikujiItem.priority.enable') }}</span>
       </label>
     </SettingItem>
 
@@ -38,7 +38,7 @@
             :checked="isPriority"
             @change="setPriority(($event.target as HTMLInputElement).checked)"
           />
-          <span class="label-text">
+          <span>
             {{
               isPriority
                 ? t('omikujiItem.priority.priorityEnabledMessage')

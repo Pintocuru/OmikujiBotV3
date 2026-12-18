@@ -11,7 +11,7 @@
       v-if="scenarioList.length > 6"
       v-model="query"
       type="search"
-      class="input input-bordered input-sm w-full mb-2"
+      class="input input-sm w-full mb-2"
       :placeholder="t('omikujiItem.scenario.dialog.search')"
     />
 

@@ -15,7 +15,7 @@
               :value="value.weight"
               @input="updateWeight(index, $event, handleUpdate)"
               min="0"
-              class="input input-bordered input-sm w-full"
+              class="input input-sm w-full"
             />
           </div>
 
@@ -26,7 +26,7 @@
               <select
                 :value="value.content"
                 @change="updateContent(index, $event, handleUpdate)"
-                class="select select-bordered select-sm w-full"
+                class="select select-sm w-full"
                 :class="{ 'select-error': isCircular(value.content) }"
               >
                 <option value="">{{ t('scenarioStep.scenarioCall.choose') }}</option>

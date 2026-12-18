@@ -25,7 +25,7 @@
         id="recorded-at"
         v-model="recordedAtLocal"
         type="datetime-local"
-        class="input input-bordered input-sm w-fit"
+        class="input input-sm w-fit"
         :disabled="saving"
       />
     </div>
@@ -47,7 +47,7 @@
                 <UserCell :src="user.profileImage" :name="user.userName || user.userId" />
               </td>
               <td>
-                <select v-model="user.team" class="select select-bordered select-sm" :disabled="saving">
+                <select v-model="user.team" class="select select-sm" :disabled="saving">
                   <option :value="null">{{ t('scoreRecords.body.noTeam') }}</option>
                   <option v-for="color in daisyUIColor" :key="color" :value="color">
                     {{ record?.teamNames[color] ?? color }}
@@ -58,7 +58,7 @@
                 <input
                   v-model.number="user.score"
                   type="number"
-                  class="input input-bordered input-sm w-24 text-right"
+                  class="input input-sm w-24 text-right"
                   :disabled="saving"
                   :aria-label="user.userName || user.userId"
                 />
@@ -77,7 +77,7 @@
           <input
             v-model.number="draftTeamScores[color]"
             type="number"
-            class="input input-bordered input-sm w-24 text-right"
+            class="input input-sm w-24 text-right"
             :disabled="saving"
             :aria-label="record?.teamNames[color] ?? color"
           />

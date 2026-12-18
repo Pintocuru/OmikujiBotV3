@@ -11,7 +11,7 @@
       :maxlength="MANUAL_USER_NAME_MAX"
       :placeholder="t('usersConsole.actions.placeholder')"
       :aria-label="t('usersConsole.actions.placeholder')"
-      class="input input-sm input-bordered w-56"
+      class="input input-sm w-56"
       @keydown.enter="onEnter($event, addUser)"
     />
     <button

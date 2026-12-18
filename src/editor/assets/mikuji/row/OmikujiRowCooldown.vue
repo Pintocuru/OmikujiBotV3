@@ -3,7 +3,7 @@
 <template>
   <label
     v-if="item.kind === 'scenario'"
-    class="tooltip tooltip-top input input-sm input-bordered flex w-full items-center gap-1"
+    class="tooltip tooltip-top input input-sm flex w-full items-center gap-1"
     :data-tip="t('omikujiItem.header.cooldown.inputTitle')"
   >
     <Timer class="w-3.5 h-3.5 shrink-0 opacity-60" />

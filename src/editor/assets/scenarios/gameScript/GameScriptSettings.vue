@@ -38,7 +38,7 @@
     <input
       v-model="queryString"
       type="text"
-      class="input input-bordered input-sm w-full"
+      class="input input-sm w-full"
       :placeholder="t('scenarioStep.gameScript.paramPlaceholder')"
     />
   </SettingItem>

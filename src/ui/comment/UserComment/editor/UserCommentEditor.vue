@@ -24,7 +24,7 @@
         v-for="index in USER_COMMENT_TAG_KEY_LIMIT"
         :key="index"
         type="text"
-        class="input input-bordered w-36"
+        class="input w-36"
         :placeholder="t(`uiSettings.userComment.tagKeys.placeholder${index}`)"
         :value="userComment.tagKeys[index - 1] ?? ''"
         @input="(e) => updateTagKey(index - 1, (e.target as HTMLInputElement).value)"

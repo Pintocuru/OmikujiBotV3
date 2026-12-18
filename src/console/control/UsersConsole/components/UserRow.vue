@@ -123,12 +123,7 @@
       <div class="flex items-center justify-end gap-0.5">
         <button class="btn btn-xs btn-neutral" @click="emit('addScore', user.userId, -10)">−10</button>
         <button class="btn btn-xs btn-neutral" @click="emit('addScore', user.userId, -1)">−1</button>
-        <input
-          type="number"
-          class="input input-xs input-bordered w-20 text-right font-mono"
-          :value="user.score"
-          @change="onScore"
-        />
+        <input type="number" class="input input-xs w-20 text-right font-mono" :value="user.score" @change="onScore" />
         <button class="btn btn-xs btn-primary" @click="emit('addScore', user.userId, 1)">+1</button>
         <button class="btn btn-xs btn-primary" @click="emit('addScore', user.userId, 10)">+10</button>
       </div>

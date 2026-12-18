@@ -23,7 +23,7 @@
             type="number"
             :value="value.weight"
             min="1"
-            class="input input-bordered input-sm w-full"
+            class="input input-sm w-full"
             :aria-label="t('placeholder.weightLabel')"
             @input="updateWeight(index, $event, handleUpdate)"
           />
@@ -79,7 +79,7 @@
           :id="`placeholder-condition-${index}`"
           type="text"
           :value="value.condition ?? ''"
-          class="input input-bordered input-sm w-full font-mono"
+          class="input input-sm w-full font-mono"
           :class="{ 'input-error': conditionErrors[index] }"
           :placeholder="t('placeholder.conditionPlaceholder')"
           @change="updateCondition(index, ($event.target as HTMLInputElement).value)"

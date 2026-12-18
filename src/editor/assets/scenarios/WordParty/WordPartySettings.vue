@@ -3,12 +3,7 @@
   <div class="space-y-2">
     <!-- WordParty ID -->
     <SettingItem icon="PartyPopper" label="WordParty" descriptionKey="scenarioStep.wordParty.idDesc">
-      <input
-        type="text"
-        v-model="wordPartyIdValue"
-        class="input input-bordered input-sm flex-1"
-        placeholder="WordParty ID"
-      />
+      <input type="text" v-model="wordPartyIdValue" class="input input-sm flex-1" placeholder="WordParty ID" />
     </SettingItem>
 
     <!-- Repeat -->
@@ -18,7 +13,7 @@
       descriptionKey="scenarioStep.wordParty.repeatDesc"
     >
       <div class="flex items-center gap-2 flex-1">
-        <select v-model="repeatMode" class="select select-bordered select-sm w-32">
+        <select v-model="repeatMode" class="select select-sm w-32">
           <option v-for="mode in REPEAT_MODES" :key="mode" :value="mode">
             {{ t(`scenarioStep.wordParty.${mode}`) }}
           </option>
@@ -28,7 +23,7 @@
           v-if="repeatMode === 'fixed'"
           type="number"
           v-model.number="repeatNumber"
-          class="input input-bordered input-sm w-24"
+          class="input input-sm w-24"
           min="1"
           max="20"
           :placeholder="t('scenarioStep.wordParty.count')"

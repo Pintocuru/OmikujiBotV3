@@ -19,7 +19,7 @@
     <select
       :value="settings.developer.daisyUiTheme"
       @change="(e) => update('developer', { daisyUiTheme: (e.target as HTMLSelectElement).value as ThemeType })"
-      class="select select-bordered"
+      class="select"
     >
       <option v-for="theme in themes" :key="theme" :value="theme">
         {{ theme }}
@@ -42,7 +42,7 @@
     <select
       :value="settings.editor.locale"
       @change="(e) => update('editor', { locale: (e.target as HTMLSelectElement).value as LocaleType })"
-      class="select select-bordered w-full max-w-xs"
+      class="select w-full max-w-xs"
     >
       <option v-for="locale in locales" :key="locale.value" :value="locale.value">
         {{ locale.label }}

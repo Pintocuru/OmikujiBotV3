@@ -102,14 +102,14 @@
 
     <!-- カラーピッカー -->
     <div class="flex flex-wrap gap-2">
-      <div v-for="{ label, key } in colorFields" :key="key" class="form-control flex-1 min-w-16">
+      <div v-for="{ label, key } in colorFields" :key="key" class="flex-1 min-w-16">
         <label class="label">
-          <span class="label-text text-sm">{{ t(`editorUi.colorPicker.fields.${label}`) }}</span>
+          <span class="text-sm">{{ t(`editorUi.colorPicker.fields.${label}`) }}</span>
         </label>
 
         <input
           type="color"
-          class="input input-bordered h-12 w-full"
+          class="input h-12 w-full"
           :value="modelValue[key]"
           @input="onUpdate(key, ($event.target as HTMLInputElement).value)"
         />
