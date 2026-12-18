@@ -144,6 +144,10 @@ export class ServiceMetaStore implements ServiceMetaStoreType {
    */
   private handleMeta(normalized: NormalizedMeta) {
     this.clearOfflineTimer()
+    // 新しい配信が始まったら、前の配信のピークは持ち越さない (greaterThanPeak が前の配信のピークを超えるまで発火しなくなるため)
+    if (this.state.current && !this.state.current.isLive && normalized.isLive) {
+      this.state.peak = { upVote: 0, viewer: 0 }
+    }
     this.state.previous = this.state.current
     this.state.current = normalized
 

@@ -16,7 +16,7 @@ export function useRuleProcessor() {
     (status) => {
       if (status !== 'ready') return
 
-      // Vite の HMR で残っているなら稼働前にストップ
+      // 稼働中のものがあれば、作り直す前に止める
       if (processor) {
         processor.timer.stop()
         processor.service.stop()

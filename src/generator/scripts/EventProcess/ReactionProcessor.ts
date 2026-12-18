@@ -5,6 +5,7 @@ import {
   type ReactionTriggerState,
 } from '@/generator/scripts/EventProcess/ReactionTriggerEvaluator'
 import { GetReactions, unsubscribeReactions } from '@/sdk/subscribe/GetReactions'
+import { retryUntilSuccess } from '@/sdk/connection/retryUntilSuccess'
 import { OmikujiProcessor } from '@/generator/scripts/EventProcess/OmikujiProcessor'
 import { describeError, showErrorNotice } from '@/generator/scripts/Notice/showNotice'
 
@@ -14,6 +15,9 @@ export class EventReactionProcessor {
 
   /** 購読の世代。stop / 再 start で進め、古い購読のコールバックを無効にする */
   private session = 0
+
+  /** 最初の購読に失敗したときの、再試行をやめる関数 */
+  private cancelRetry: (() => void) | null = null
 
   /** ルールごとの評価状態(イベントの key → 状態) */
   private readonly triggerStates = new Map<string, ReactionTriggerState>()
@@ -26,19 +30,23 @@ export class EventReactionProcessor {
     this.stopReactions()
     const session = this.session
 
-    GetReactions((aggregated) => {
-      // 停止後(または再起動後)に届いた古い購読のコールバックは無視
-      if (session !== this.session) return
-      this.evaluateReactionRules(aggregated).catch((error) => {
-        console.error('[EventReactionProcessor] リアクションイベントの処理エラー:', error)
-        showErrorNotice(`リアクションイベントの処理エラー: ${describeError(error)}`)
+    const subscribe = () =>
+      GetReactions((aggregated) => {
+        // 停止後(または再起動後)に届いた古い購読のコールバックは無視
+        if (session !== this.session) return
+        this.evaluateReactionRules(aggregated).catch((error) => {
+          console.error('[EventReactionProcessor] リアクションイベントの処理エラー:', error)
+          showErrorNotice(`リアクションイベントの処理エラー: ${describeError(error)}`)
+        })
       })
-    })
+
+    subscribe()
       .then((ok) => {
-        if (!ok) {
-          console.error('Reaction購読失敗')
-          showErrorNotice('リアクションの購読に失敗しました')
-        }
+        if (ok || session !== this.session) return
+        // わんコメ未起動などで最初の接続に失敗したまま、にならないよう、つながるまで裏で再試行する
+        // (一度つながったあとの切断・再接続は OneSDK が行う)
+        console.warn('Reaction購読失敗: つながるまで再試行します')
+        this.cancelRetry = retryUntilSuccess(async () => session === this.session && (await subscribe()))
       })
       .catch((error) => {
         console.error('Reaction購読失敗', error)
@@ -51,6 +59,8 @@ export class EventReactionProcessor {
    */
   stopReactions(): void {
     this.session++
+    this.cancelRetry?.()
+    this.cancelRetry = null
     unsubscribeReactions()
     this.store.reactionStats.reset()
     this.triggerStates.clear()

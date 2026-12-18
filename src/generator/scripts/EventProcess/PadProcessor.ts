@@ -2,6 +2,8 @@
 import { useAppStore } from '@/generator/stores/useAppStore'
 import { OmikujiProcessor } from '@/generator/scripts/EventProcess/OmikujiProcessor'
 import { padApi } from '@/manager/services/padApi'
+import { ConnectionError } from '@/manager/services/baseApiClient'
+import { isHttpUnavailable } from '@/sdk/http/httpAvailability'
 import type { PadIdType } from '@/types/OmikujiData'
 import { PAD_POLL_INTERVAL_MS } from '@/generator/GeneratorConstants'
 import { describeError, showErrorNotice } from '@/generator/scripts/Notice/showNotice'
@@ -32,6 +34,8 @@ export class EventPadProcessor {
    */
   startPads(): void {
     this.stopPads()
+    // HTTP が使えない環境 (file://) では、サーバーに届かないので始めない
+    if (isHttpUnavailable()) return
     const session = this.session
 
     void this.poll(session)
@@ -69,8 +73,10 @@ export class EventPadProcessor {
       if (!isBaseline && status.hasNew && status.padId) {
         await this.fire(status.padId)
       }
-    } catch {
-      // サーバーがない (OBS のみで使っているなど) ときは何もしない
+    } catch (error) {
+      // サーバーがない (OBS のみで使っているなど) ときは何もしない。
+      // それ以外の失敗 (応答の形式が合わない等) は、ポン出しが止まった理由が分からなくなるため記録する
+      if (!(error instanceof ConnectionError)) console.error('[PadProcessor] 状態の取得に失敗しました:', error)
     } finally {
       if (session === this.session) this.running = false
     }

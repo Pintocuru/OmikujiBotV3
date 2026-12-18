@@ -33,6 +33,7 @@ export function compareValue(current: number, count: { comparison: CountComparis
     case 'loop':
       return current % count.value === 0
     default:
-      throw new Error('無効な比較演算子です: ' + count.comparison)
+      // 未知の比較 (新しいデータを古い版で読んだときなど) は、他の条件と同じく満たさない扱いにする
+      return false
   }
 }

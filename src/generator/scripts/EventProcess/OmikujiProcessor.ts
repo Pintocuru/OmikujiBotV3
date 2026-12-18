@@ -1,6 +1,7 @@
 // src/generator/scripts/EventProcess/OmikujiProcessor.ts
 import {
   MikujiItemsType,
+  OmikujiItemControlType,
   OmikujiItemStepsType,
   OmikujiItemType,
   ScenarioStepType,
@@ -53,11 +54,9 @@ export class OmikujiProcessor {
 
     if (!item) return []
 
-    // control: 評価ブロックの評価と通知だけ行う (return / continue はコメントイベントだけの意味。コメントイベントと同じ順)
-    // OmikujiControlProcessor は OmikujiProcessor を import しているため、ここでは呼ばない(循環を避ける)
+    // control: 評価ブロックの評価と通知だけ行う (return / continue はコメントイベントだけの意味)
     if (item.kind === 'control') {
-      if (item.variable.trim()) this.evaluateControlVariable(item.variable, omiken)
-      showControlNotice(item.notice)
+      this.handleControl(item, omiken)
       return []
     }
 
@@ -111,10 +110,15 @@ export class OmikujiProcessor {
   }
 
   /**
-   * control アイテムの variable (評価ブロック) を評価する
+   * control アイテムを実行する: 評価ブロック {{ }} の評価 → 通知 (即時表示。title が空なら出さない)
+   * @returns 'return': 以降のイベントを止める / 'continue': 次のイベントへ進む (コメントイベントだけが使う)
    */
-  evaluateControlVariable(variable: string, omiken?: OmikenCommentType): void {
-    this.omikujiResult.evaluateVariable(variable, this.getDefaultPlaceholders(omiken))
+  handleControl(item: OmikujiItemControlType, omiken?: OmikenCommentType): OmikujiItemControlType['command'] {
+    if (item.variable.trim()) {
+      this.omikujiResult.evaluateVariable(item.variable, this.getDefaultPlaceholders(omiken))
+    }
+    showControlNotice(item.notice)
+    return item.command
   }
 
   /**
