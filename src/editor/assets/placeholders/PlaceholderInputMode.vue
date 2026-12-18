@@ -1,34 +1,40 @@
 <!-- src/editor/assets/placeholders/PlaceholderInputMode.vue -->
 <template>
-  <div v-if="displayValues.length > 0" class="space-y-1 max-h-128 overflow-y-auto">
+  <div v-if="displayValues.length > 0" class="space-y-2">
     <div v-if="hasCondition" class="alert alert-info text-xs py-2">
       <Info class="w-4 h-4 shrink-0" />
       <p>{{ t('placeholder.conditionRule') }}</p>
     </div>
 
-    <div v-for="(value, index) in displayValues" :key="index" class="rounded-lg border border-base-300 bg-base-100 p-2">
+    <div v-for="(value, index) in displayValues" :key="index">
       <div class="flex items-center gap-2">
         <!-- 重みと出現確率。行の左端なので、ツールチップは右に出す -->
-        <div class="w-24 shrink-0">
-          <div class="tooltip tooltip-right w-full" :data-tip="t('placeholder.weightTooltip')">
-            <input
-              type="number"
-              :value="value.weight"
-              min="1"
-              class="input input-bordered input-sm w-full"
-              :aria-label="t('placeholder.weightLabel')"
-              @input="updateWeight(index, $event, handleUpdate)"
-            />
-          </div>
-          <div
-            class="tooltip tooltip-right flex items-center gap-1 text-xs text-base-content/60 tabular-nums"
-            :data-tip="t('placeholder.percentTooltip')"
-          >
-            <ChartPie class="w-3 h-3" />
-            {{ percentages[index] }}%
-          </div>
+        <div
+          class="w-12 tooltip tooltip-right flex items-center gap-1 text-xs text-base-content/60 tabular-nums"
+          :data-tip="t('placeholder.percentTooltip')"
+        >
+          <Scale class="w-3 h-3" />
+          {{ percentages[index] }}%
         </div>
 
+        <!-- 重み -->
+        <div class="w-24">
+          <input
+            type="number"
+            :value="value.weight"
+            min="1"
+            class="input input-bordered input-sm w-full"
+            :aria-label="t('placeholder.weightLabel')"
+            @input="updateWeight(index, $event, handleUpdate)"
+          />
+        </div>
+
+        <!-- テキスト -->
+        <div class="tooltip flex items-center gap-1 text-xs text-base-content/60 tabular-nums pl-2" data-tip="内容">
+          <FileText class="w-3 h-3" />
+        </div>
+
+        <!-- TODO:テキスト箇所とボタンは分離したほうがいいと思う… -->
         <div class="min-w-0 flex-1" role="group" :aria-label="t('placeholder.contentLabel')">
           <MessageTextDialog
             :model-value="value.content"
@@ -42,6 +48,7 @@
           class="tooltip tooltip-left"
           :data-tip="hasValueCondition(value) ? t('placeholder.conditionLabel') : t('placeholder.addCondition')"
         >
+          <!-- 詳細編集 -->
           <button
             type="button"
             class="btn btn-ghost btn-square btn-sm"
@@ -53,12 +60,16 @@
             <Settings2 class="w-4 h-4" />
           </button>
         </div>
+        <!-- ハンバーガーメニュー(コピー・削除) -->
         <MenuDropdown @duplicate="handleDuplicate(index)" @delete="handleRemove(index)" />
       </div>
 
-      <div v-if="isConditionVisible(index, value)" class="mt-2">
+      <!-- 条件 -->
+      <div v-if="isConditionVisible(index, value)" class="flex items-center gap-2 mt-1 mb-4">
+        <!-- TODO:tooltip が出ていない、日本語直書きになっている -->
         <label
-          class="mb-1 flex items-center gap-1 text-xs text-base-content/60"
+          class="w-12 tooltip tooltip-right flex items-center gap-1 text-xs text-base-content/60 tabular-nums"
+          aria-label="抽選に入る条件"
           :for="`placeholder-condition-${index}`"
         >
           <ListFilter class="w-3.5 h-3.5" />
@@ -88,7 +99,7 @@
 <script setup lang="ts">
   import { computed, ref } from 'vue'
   import { useI18n } from 'vue-i18n'
-  import { ChartPie, Info, ListFilter, Settings2, TriangleAlert } from '@lucide/vue'
+  import { FileText, Info, ListFilter, Settings2, TriangleAlert, Scale } from '@lucide/vue'
   import type { WeightValueType, WeightValuesArrayType } from '@/types/OmikujiData'
   import { checkConditionSyntax } from '@/engine/VariablePlaceholder/ExpressionEngine'
   import { useWeightValueManagement } from '@/editor/helpers/shared/useWeightValueManagement'
