@@ -1,8 +1,12 @@
 // src/manager/stores/useManagerState.ts
-import { ref, reactive } from 'vue'
+import { ref, reactive, watch } from 'vue'
 import { FileItem, FileSortMode } from '@/manager/types'
 import type { PresetScope } from '@server/api/actions'
 import { isExpressMode } from '@/manager/services/baseApiClient'
+
+const SORT_MODE_STORAGE_KEY = 'manager.sortMode'
+const isFileSortMode = (value: string | null): value is FileSortMode =>
+  value === 'modified' || value === 'name' || value === 'history'
 
 export function useManagerState() {
   // ファイル関連
@@ -12,8 +16,23 @@ export function useManagerState() {
   // Product プリセット (開発用。本家の一覧とは混ぜない)
   const productFiles = ref<FileItem[]>([])
 
-  // 一覧の並び替え
-  const sortMode = ref<FileSortMode>('modified')
+  // 一覧の並び替え（前回の選択を復元）
+  let initialSortMode: FileSortMode = 'modified'
+  try {
+    const savedSortMode = localStorage.getItem(SORT_MODE_STORAGE_KEY)
+    if (isFileSortMode(savedSortMode)) initialSortMode = savedSortMode
+  } catch {
+    // localStorage が利用できない環境では既定値を使用
+  }
+  const sortMode = ref<FileSortMode>(initialSortMode)
+  watch(sortMode, (mode) => {
+    try {
+      localStorage.setItem(SORT_MODE_STORAGE_KEY, mode)
+    } catch {
+      // localStorage が利用できない環境では保存をスキップ
+    }
+  })
+
   // 開いているフォルダ
   const openFolders = ref<Set<string>>(new Set())
   // 検索文字列
