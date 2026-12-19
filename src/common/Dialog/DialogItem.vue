@@ -59,7 +59,7 @@
 </template>
 
 <script setup lang="ts">
-  import { onBeforeUnmount, onMounted, ref } from 'vue'
+  import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
   import { CircleCheck, CircleHelp, CircleX, Info, TriangleAlert } from '@lucide/vue'
   import type { Component } from 'vue'
   import { removeDialogRequest, type DialogButtonVariant, type DialogRequest, type DialogTone } from './dialogState'
@@ -93,6 +93,10 @@
   const dialogRef = ref<HTMLDialogElement | null>(null)
   const inputValue = ref(props.request.input?.defaultValue ?? '')
   const inputError = ref<string | null>(null)
+  // 入力し直したら、前のエラー表示は消す
+  watch(inputValue, () => {
+    inputError.value = null
+  })
 
   // DaisyUI の modal の transition(.3s)に合わせる
   const CLOSE_ANIMATION_MS = 300

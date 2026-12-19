@@ -1,10 +1,12 @@
 // src/common/EntryCore/core.ts
-import { createApp } from 'vue'
+import { createApp, type Component } from 'vue'
 import { createPinia } from 'pinia'
 import { MotionPlugin } from '@vueuse/motion'
-import '../../../assets/styles/font.css'
+import '@assets/styles/font.css'
 
-export function createBaseApp(AppComponent: any, props?: any) {
+type RootProps = Record<string, unknown>
+
+export function createBaseApp(AppComponent: Component, props?: RootProps) {
   const pinia = createPinia()
   const app = createApp(AppComponent, props)
 
@@ -23,14 +25,25 @@ export function createBaseApp(AppComponent: any, props?: any) {
   return app
 }
 
-// MainGenerator用：OneSDKを動的importで読む（静的importを排除）
-export async function createAppOneSDK(AppComponent: any, props?: any) {
-  const app = createBaseApp(AppComponent, props)
+/** OneSDK を使えなかったときの表示 (ErrorInfo。15 秒後に自動で再読み込みする) */
+async function mountLoadError(error: unknown) {
+  console.error('OneSDK の読み込み・接続に失敗しました:', error)
+  // 通常は使わないので、静的 import にしない
+  const ErrorInfo = (await import('../ErrorInfo/ErrorInfo.vue')).default
+  createBaseApp(ErrorInfo, { errorDetail: error instanceof Error ? error.message : String(error) }).mount('#App')
+}
 
-  const OneSDK = (await import('@onecomme.com/onesdk')).default
-  if (!OneSDK) {
-    console.error('OneSDK が読み込まれていません')
+// MainGenerator用：OneSDKを動的importで読む（静的importを排除）
+// 読み込み・接続に失敗したときは、画面を空にせず ErrorInfo を表示する
+export async function createAppOneSDK(AppComponent: Component, props?: RootProps) {
+  try {
+    const OneSDK = (await import('@onecomme.com/onesdk')).default
+    if (!OneSDK) throw new Error('OneSDK が読み込まれていません')
+    await OneSDK.ready()
+  } catch (error) {
+    await mountLoadError(error)
     return
   }
-  OneSDK.ready().then(() => app.mount('#App'))
+
+  createBaseApp(AppComponent, props).mount('#App')
 }

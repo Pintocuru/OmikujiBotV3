@@ -10,7 +10,7 @@
     class="object-contain w-full h-full"
     @error="emit('error')"
   />
-  <img v-else :src="src" class="object-contain w-full h-full" @error="emit('error')" />
+  <img v-else :src="src" alt="" class="object-contain w-full h-full" @error="emit('error')" />
 </template>
 
 <script setup lang="ts">

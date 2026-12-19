@@ -74,6 +74,12 @@
 </script>
 
 <style scoped>
+  /*
+   * prefers-reduced-motion の上書きは意図的。
+   * OS の「視差効果を減らす」が有効だと animate.css は継続時間を 1ms にするが、
+   * 退場アニメーションは一部のフレームが非表示(透明)のため、1ms にされると一瞬だけ透明になってチラつく。
+   * それを防ぐため、設定した時間どおりに再生する(アクセシビリティ設定には従わない)。
+   */
   @media (prefers-reduced-motion: reduce) {
     .animate__animated {
       animation-duration: var(--animate-duration) !important;

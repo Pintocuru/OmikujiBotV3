@@ -10,6 +10,7 @@ export const commonMessages = {
       copyJson: 'JSONコピー',
       createMikujiBox: 'みくじ箱を新規作成',
       delete: '削除',
+      enlargeImage: '画像を拡大表示',
       drawTest: '抽選テスト',
       duplicate: '複製',
       duplicateSuccess: '項目を複製',

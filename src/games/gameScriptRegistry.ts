@@ -8,7 +8,7 @@ const loaders: Partial<Record<GameScriptKey, GameScriptLoader>> = {}
 
 export const registerGameScript = (map: Partial<Record<GameScriptKey, GameScriptLoader>>) => Object.assign(loaders, map)
 
-export const getGameScriptLoader = (key: GameScriptKey) => loaders[key]
+export const getGameScriptLoader = (key: GameScriptKey) => (Object.hasOwn(loaders, key) ? loaders[key] : undefined)
 
 // 登録済みのキーだけ
 export const getRegisteredGameScriptKeys = (): GameScriptKey[] => Object.keys(loaders) as GameScriptKey[]

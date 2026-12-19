@@ -13,7 +13,7 @@ export function applyKeySuffix(data: OmikujiDataType, suffix?: string): OmikujiD
   const events = Object.fromEntries(
     eventCategory.map((category) => [
       category,
-      data.events[category].map((item) => ({
+      (data.events?.[category] ?? []).map((item) => ({
         ...item,
         key: item.key + normalized,
         mikujiKey: item.mikujiKey ? item.mikujiKey + normalized : item.mikujiKey,
@@ -22,7 +22,7 @@ export function applyKeySuffix(data: OmikujiDataType, suffix?: string): OmikujiD
   ) as OmikujiDataType['events']
 
   const mikuji = Object.fromEntries(
-    Object.entries(data.assets.mikuji).map(([key, box]) => [key + normalized, { ...box, key: box.key + normalized }])
+    Object.entries(data.assets?.mikuji ?? {}).map(([key, box]) => [key + normalized, { ...box, key: box.key + normalized }])
   ) as OmikujiDataType['assets']['mikuji']
 
   return {

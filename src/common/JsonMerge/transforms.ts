@@ -11,13 +11,13 @@ export function applyOrderOffset(data: OmikujiDataType, offset: number): Omikuji
   const shift = <T extends Ordered>(item: T): T => ({ ...item, order: (item.order ?? 0) + offset })
 
   const events = Object.fromEntries(
-    eventCategory.map((category) => [category, data.events[category].map(shift)])
+    eventCategory.map((category) => [category, (data.events?.[category] ?? []).map(shift)])
   ) as OmikujiDataType['events']
 
   const assets = Object.fromEntries(
     assetCategory.map((category) => [
       category,
-      Object.fromEntries(Object.entries(data.assets[category]).map(([key, item]) => [key, shift(item)])),
+      Object.fromEntries(Object.entries(data.assets?.[category] ?? {}).map(([key, item]) => [key, shift(item)])),
     ])
   ) as OmikujiDataType['assets']
 

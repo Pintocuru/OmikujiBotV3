@@ -7,7 +7,7 @@ import {
   type BuildMismatchTranslate,
 } from './validateAgainstBuild'
 import { registerLayout } from '@/ui/uiRegistry'
-import type { OmikujiDataType } from '@/types/OmikujiData'
+import { locales, type OmikujiDataType } from '@/types/OmikujiData'
 
 const originalLocale = i18n.global.locale.value
 const translate: BuildMismatchTranslate = (key, values) => String(i18n.global.t(key, values ?? {}))
@@ -17,12 +17,29 @@ afterEach(() => {
 })
 
 describe('formatBuildMismatchMessage', () => {
-  it.each([
-    ['ja', 'このデータは、このビルドで未対応の機能(UI: missingUi)を含んでいます。対応するビルドで開いてください'],
-  ])('formats the %s locale', (locale, expected) => {
+  it('ja の文言', () => {
+    i18n.global.locale.value = 'ja'
+
+    expect(formatBuildMismatchMessage([{ type: 'ui', key: 'missingUi' }], translate)).toBe(
+      'このデータは、このビルドで未対応の機能(UI: missingUi)を含んでいます。対応するビルドで開いてください'
+    )
+  })
+
+  // 翻訳が無いと、キーの文字列がそのまま出る。対応言語すべてで、翻訳が揃っていることを確かめる
+  it.each(locales.map((l) => l.value))('%s: 翻訳キーが揃っている', (locale) => {
     i18n.global.locale.value = locale
 
-    expect(formatBuildMismatchMessage([{ type: 'ui', key: 'missingUi' }], translate)).toBe(expected)
+    const message = formatBuildMismatchMessage(
+      [
+        { type: 'ui', key: 'k1' },
+        { type: 'layout', key: 'k2' },
+        { type: 'gameScript', key: 'k3' },
+      ],
+      translate
+    )
+
+    expect(message).not.toContain('buildMismatch')
+    for (const key of ['k1', 'k2', 'k3']) expect(message).toContain(key)
   })
 })
 

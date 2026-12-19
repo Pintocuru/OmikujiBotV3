@@ -2,7 +2,7 @@
 <template>
   <div class="alert alert-error text-sm" role="alert">
     <div>
-      <p class="font-bold">データが不一致です</p>
+      <p class="font-bold">{{ t('uiSettings.common.buildMismatch.title') }}</p>
       <p class="text-xs">{{ message }}</p>
     </div>
   </div>

@@ -71,7 +71,7 @@ export const useCharacters = (source: MaybeRefOrGetter<Record<string, CharacterT
     const character = manager.value.getCharacter(key)
     if (!character) return undefined
 
-    const iconKey = manager.value.resolveEmotion(key, message.bubble?.iconKey ?? 'default')
+    const iconKey = manager.value.resolveEmotion(key, message.bubble?.iconKey)
 
     return character.image[iconKey]?.animation
   }

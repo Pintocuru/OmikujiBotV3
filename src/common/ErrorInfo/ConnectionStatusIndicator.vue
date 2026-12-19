@@ -17,6 +17,7 @@
 
 <script setup lang="ts">
   import { computed, onUnmounted, ref, watch } from 'vue'
+  // TODO(lucide): AlertTriangle は旧名の別名 (src/common/LucideIcon/useLucideIcon.ts の TODO を参照)
   import { AlertTriangle, Loader, Wifi, WifiOff } from '@lucide/vue'
   import type { AppStatus, HttpStatus, ReceiveStatus } from '@/types/core'
   import { resolveConnectionBadge, type ConnectionBadgeKind } from './connectionBadge'

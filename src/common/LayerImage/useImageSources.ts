@@ -5,7 +5,10 @@ import { getImagePath } from '@/common/AppEnv'
 export function useImageSources(layers: () => string[] | string) {
   const errorIndexes = ref(new Set<number>())
 
-  const rawLayers = computed(() => (typeof layers() === 'string' ? [layers() as string] : (layers() as string[])))
+  const rawLayers = computed(() => {
+    const value = layers()
+    return typeof value === 'string' ? [value] : value
+  })
 
   const sources = computed(() =>
     rawLayers.value
@@ -19,7 +22,11 @@ export function useImageSources(layers: () => string[] | string) {
     errorIndexes.value = new Set(errorIndexes.value).add(index)
   }
 
-  watch(rawLayers, () => errorIndexes.value.clear())
+  // 親が毎回新しい配列を渡しても、中身が同じなら読み込み失敗の記録を消さない(404 の画像を取り直し続けないため)
+  const layersKey = computed(() => rawLayers.value.join('\n'))
+  watch(layersKey, () => {
+    errorIndexes.value = new Set()
+  })
 
   return { sources, onError }
 }

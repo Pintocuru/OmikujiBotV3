@@ -12,8 +12,10 @@ export const defineGuardedAsyncComponent = (loader: () => Promise<{ default: Com
     loader: async () => {
       try {
         return await loader()
-      } catch {
-        throw new BuildMismatchError([target])
+      } catch (error) {
+        // 本当の原因(構文エラー・チャンク読み込み失敗など)が見えなくなるため、握りつぶさずに記録する
+        console.error('[buildValidation] ローダーの読み込みに失敗しました:', error)
+        throw new BuildMismatchError([target], { cause: error })
       }
     },
     errorComponent: DataMismatchNotice,

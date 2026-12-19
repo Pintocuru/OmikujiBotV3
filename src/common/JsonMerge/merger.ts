@@ -9,7 +9,7 @@ function mergeEvents(
   source: OmikujiDataType['events']
 ): OmikujiDataType['events'] {
   return Object.fromEntries(
-    eventCategory.map((category) => [category, [...(target?.[category] ?? []), ...source[category]]])
+    eventCategory.map((category) => [category, [...(target?.[category] ?? []), ...(source?.[category] ?? [])]])
   ) as OmikujiDataType['events']
 }
 
@@ -22,10 +22,11 @@ function mergeAssets(
   source: OmikujiDataType['assets']
 ): OmikujiDataType['assets'] {
   const merged = Object.fromEntries(
-    assetCategory.map((category) => [category, { ...target?.[category], ...source[category] }])
+    assetCategory.map((category) => [category, { ...target?.[category], ...source?.[category] }])
   ) as OmikujiDataType['assets']
 
-  return { ...merged, characters: source.characters }
+  // 生の JSON で characters が無いときは、それまでの分を残す
+  return source?.characters ? { ...merged, characters: source.characters } : merged
 }
 
 /**

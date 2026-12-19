@@ -117,7 +117,7 @@
         name: msg.slots.listName || msg.user.userName || 'Anonymous',
         symbol: msg.slots.symbol,
         score: msg.slots.scoreText || msg.slots.score,
-        iconUrl: msg.user?.profileImage || getAvatarUrl(msg.user?.userName ?? 'Anonymous'),
+        iconUrl: msg.user?.profileImage || getAvatarUrl(msg.user?.userId),
         placeholder: false,
       }))
     }

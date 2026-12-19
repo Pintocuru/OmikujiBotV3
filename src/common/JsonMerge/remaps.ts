@@ -83,13 +83,15 @@ export function applyRemapsWithHits(
   const hits: RemapHits = { characters: 0, icons: 0 }
   if (Object.keys(rules.characterMap).length === 0 && rules.iconRemaps.length === 0) return { data, hits }
 
-  const clonedData: OmikujiDataType = JSON.parse(JSON.stringify(data))
+  // 元のデータは書き換えない (scenarios だけ新しいオブジェクトにする。ほかは同じ参照のまま)
+  const scenarios = Object.fromEntries(
+    Object.entries(data.assets?.scenarios ?? {}).map(([key, scenario]) => [
+      key,
+      { ...scenario, steps: remapSteps(scenario.steps, rules, hits) },
+    ])
+  ) as OmikujiDataType['assets']['scenarios']
 
-  for (const scenario of Object.values(clonedData.assets.scenarios)) {
-    scenario.steps = remapSteps(scenario.steps, rules, hits)
-  }
-
-  return { data: clonedData, hits }
+  return { data: { ...data, assets: { ...data.assets, scenarios } }, hits }
 }
 
 export const applyRemaps = (data: OmikujiDataType, rules: RemapRules): OmikujiDataType =>

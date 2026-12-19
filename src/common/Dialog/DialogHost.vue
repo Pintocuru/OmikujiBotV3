@@ -5,6 +5,10 @@
 </template>
 
 <script setup lang="ts">
+  import { onBeforeUnmount, onMounted } from 'vue'
   import DialogItem from './DialogItem.vue'
-  import { dialogRequests } from './dialogState'
+  import { dialogRequests, registerDialogHost, unregisterDialogHost } from './dialogState'
+
+  onMounted(registerDialogHost)
+  onBeforeUnmount(unregisterDialogHost)
 </script>
