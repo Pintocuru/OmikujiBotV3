@@ -89,7 +89,11 @@
     }),
   ]
 
-  const { current: displayedComments, add, replay: rebuild } = usePreviewBotMessages(build, {
+  const {
+    current: displayedComments,
+    add,
+    replay: rebuild,
+  } = usePreviewBotMessages(build, {
     selectPreset,
     // 新しいコメントを先頭にする(現行どおり)
     addPosition: 'start',

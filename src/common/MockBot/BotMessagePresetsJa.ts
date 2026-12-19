@@ -13,8 +13,18 @@ export const OMIKUJI_PRESETS_JA = [
   { result: '末吉', detail: '焦りは禁物。じっくりと準備を整えれば、必ず好転の兆しが訪れます。' },
   { result: '凶', detail: '今は嵐の前の静けさ。無理に動かず、内側を整える時期と捉えましょう。' },
   // 追加サンプル(s7以降)。subResult / subDetail は任意
-  { result: '大吉', detail: '迷ったら好きなほうを選ぶ。今日の直感はよく当たる。', subResult: '今日の一言', subDetail: '準備といっても、深呼吸くらいでいい' },
-  { result: '吉', detail: '誰かとの何気ない会話が、思わぬ形で運を運んでくる。', subResult: 'ラッキーアイテム', subDetail: '常連のあいさつ' },
+  {
+    result: '大吉',
+    detail: '迷ったら好きなほうを選ぶ。今日の直感はよく当たる。',
+    subResult: '今日の一言',
+    subDetail: '準備といっても、深呼吸くらいでいい',
+  },
+  {
+    result: '吉',
+    detail: '誰かとの何気ない会話が、思わぬ形で運を運んでくる。',
+    subResult: 'ラッキーアイテム',
+    subDetail: '常連のあいさつ',
+  },
 ] as const
 
 /** greeting: 挨拶・発表などの定型投稿 */

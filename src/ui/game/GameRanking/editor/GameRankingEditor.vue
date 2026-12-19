@@ -133,8 +133,12 @@
   const build = (_preset: PreviewPreset, _seq: number): BotMessageRankingType[] =>
     generateDummyMessages({ limit: 1 }, locale.value)
 
-  const { current: previewMessages, add: addPreviewMessage, clear: clearPreviewMessages, set: setPreviewMessages } =
-    usePreviewBotMessages<BotMessageRankingType>(build, { max: PREVIEW_MAX })
+  const {
+    current: previewMessages,
+    add: addPreviewMessage,
+    clear: clearPreviewMessages,
+    set: setPreviewMessages,
+  } = usePreviewBotMessages<BotMessageRankingType>(build, { max: PREVIEW_MAX })
 
   // 初期表示
   setPreviewMessages(generateDummyMessages({ limit: ranking.value.limit }, locale.value))
