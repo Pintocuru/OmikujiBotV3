@@ -8,12 +8,12 @@
       </div>
 
       <!-- 右下HUD -->
-      <div class="absolute bottom-2 right-2 z-10 space-y-1">
+      <div class="absolute bottom-2 right-2 z-30 space-y-1">
         <slot name="hud" />
       </div>
 
       <!-- 左下HUD + スケール操作 -->
-      <div class="absolute bottom-2 left-2 z-10 space-y-2">
+      <div class="absolute bottom-2 left-2 z-30 space-y-2">
         <slot name="hudLeft" />
         <div class="flex gap-2">
           <div class="text-xs text-white bg-black/50 px-1 rounded">{{ Math.round(scale * 100) }}%</div>
