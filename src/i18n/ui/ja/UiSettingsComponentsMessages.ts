@@ -128,6 +128,7 @@ export const uiSettingsComponents = {
       },
       common: {
         label: 'フォント設定',
+        description: '全体に使うフォントを切り替え',
       },
     },
   },
