@@ -87,12 +87,14 @@
 
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
-  import { computed, ref, watch } from 'vue'
+  import { computed, watch } from 'vue'
   import { storeToRefs } from 'pinia'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
   import { GameRankingType, rankingSortOrders } from '@/types/ui/game/GameRankingSchema'
   import type { BotMessageRankingType } from '@/types/generator'
   import { generateDummyMessages } from '@/common/MockUser/MockGenerators'
+  // add / clear の積み上げと切り替えは MockBot 共通部品を使う(文言は既存 common 流用)
+  import { usePreviewBotMessages, type PreviewPreset } from '@/common/MockBot'
   import { getGameRankingComponent, getGameRankingComponentSets } from '@/ui/game/GameRanking/GameRankingRegistry'
   import { GameRankingSchema } from '@/types/ui/game/GameRankingSchema'
   import DisplayStyleSelector from '@/ui/common/DisplayStyleSelector.vue'
@@ -126,30 +128,24 @@
 
   // プレビュー用のダミーデータ(エディターだけで持つ。本番の配信画面には入れない)
   const PREVIEW_MAX = 50
-  const previewMessages = ref<BotMessageRankingType[]>(
-    generateDummyMessages({ limit: ranking.value.limit }, locale.value)
-  )
+
+  // ダミーを1件作る(文言は既存の MockUser common 流用のまま)
+  const build = (_preset: PreviewPreset, _seq: number): BotMessageRankingType[] =>
+    generateDummyMessages({ limit: 1 }, locale.value)
+
+  const { current: previewMessages, add: addPreviewMessage, clear: clearPreviewMessages, set: setPreviewMessages } =
+    usePreviewBotMessages<BotMessageRankingType>(build, { max: PREVIEW_MAX })
+
+  // 初期表示
+  setPreviewMessages(generateDummyMessages({ limit: ranking.value.limit }, locale.value))
 
   watch(locale, (nextLocale) => {
     if (previewMessages.value.length > 0) {
-      previewMessages.value = generateDummyMessages(
-        { limit: Math.max(ranking.value.limit, previewMessages.value.length) },
-        nextLocale
+      setPreviewMessages(
+        generateDummyMessages({ limit: Math.max(ranking.value.limit, previewMessages.value.length) }, nextLocale)
       )
     }
   })
-
-  // ダミーを1件追加(timestamp が新しいので、新着順では先頭に入る)
-  const addPreviewMessage = () => {
-    previewMessages.value = [...previewMessages.value, ...generateDummyMessages({ limit: 1 }, locale.value)].slice(
-      -PREVIEW_MAX
-    )
-  }
-
-  // 空にして、記録がないときの表示を確認する
-  const clearPreviewMessages = () => {
-    previewMessages.value = []
-  }
 
   // 表示件数を増やしたとき、足りない分のダミーを補う(空にした状態のときは補わない)
   watch(
@@ -157,7 +153,7 @@
     (limit, prevLimit) => {
       const shortage = limit - previewMessages.value.length
       if (limit > prevLimit && previewMessages.value.length > 0 && shortage > 0) {
-        previewMessages.value = [...previewMessages.value, ...generateDummyMessages({ limit: shortage }, locale.value)]
+        setPreviewMessages([...previewMessages.value, ...generateDummyMessages({ limit: shortage }, locale.value)])
       }
     }
   )
