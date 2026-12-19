@@ -10,8 +10,18 @@ export const OMIKUJI_PRESETS_EN = [
   { result: 'Fair Luck', detail: 'Now is the time to sow seeds. Careful effort will grow into great rewards.' },
   { result: 'Future Luck', detail: 'Do not rush. Prepare well and signs of improvement will surely come.' },
   { result: 'Bad Luck', detail: 'The calm before the storm. Do not force things; focus on getting yourself in order.' },
-  { result: 'Great Luck', detail: 'When in doubt, pick what you like. Your gut feeling is sharp today.', subResult: 'Word of the day', subDetail: 'A deep breath is preparation enough' },
-  { result: 'Fair Luck', detail: 'A casual chat with someone brings luck in an unexpected way.', subResult: 'Lucky item', subDetail: 'A regular viewer saying hi' },
+  {
+    result: 'Great Luck',
+    detail: 'When in doubt, pick what you like. Your gut feeling is sharp today.',
+    subResult: 'Word of the day',
+    subDetail: 'A deep breath is preparation enough',
+  },
+  {
+    result: 'Fair Luck',
+    detail: 'A casual chat with someone brings luck in an unexpected way.',
+    subResult: 'Lucky item',
+    subDetail: 'A regular viewer saying hi',
+  },
 ] as const
 
 /** greeting: fixed announcements (stream start, break, closing, etc.) */

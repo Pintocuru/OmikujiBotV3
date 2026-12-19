@@ -1,6 +1,11 @@
 // src/common/MockBot/previewPresets.test.ts
 import { beforeEach, describe, expect, it } from 'vitest'
-import { getPreviewMessageCount, pickPreviewMessage, previewMessageAt, resetPreviewCycleCounters } from './previewPresets'
+import {
+  getPreviewMessageCount,
+  pickPreviewMessage,
+  previewMessageAt,
+  resetPreviewCycleCounters,
+} from './previewPresets'
 
 describe('previewPresets', () => {
   beforeEach(() => resetPreviewCycleCounters())
@@ -31,7 +36,10 @@ describe('previewPresets', () => {
   })
 
   it('random でも ja のプリセットのどれかを返す', () => {
-    const texts = Array.from({ length: getPreviewMessageCount('greeting', 'ja') }, (_, index) => previewMessageAt('greeting', 'ja', index).text)
+    const texts = Array.from(
+      { length: getPreviewMessageCount('greeting', 'ja') },
+      (_, index) => previewMessageAt('greeting', 'ja', index).text
+    )
     expect(texts).toContain(pickPreviewMessage('greeting', 'ja', { mode: 'random' }).text)
   })
 })
