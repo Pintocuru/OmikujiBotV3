@@ -4,47 +4,43 @@ import path from 'path'
 import { ZipArchive } from 'archiver'
 
 /**
- * ビルドしたフォルダを個別にzipする
+ * 今回ビルドしたフォルダ (dist 直下) だけを個別に zip する
+ * @param folderNames 出力フォルダ名 (ResolvedPackageBuildConfig.outputFolderName)
  */
-export async function buildZipFolders(packageRoot: string): Promise<void> {
+export async function buildZipFolders(packageRoot: string, folderNames: string[]): Promise<void> {
   const distRoot = path.resolve(packageRoot, 'dist')
   const zippedDir = path.resolve(distRoot, 'distZipped')
 
-  if (!fs.existsSync(distRoot)) {
-    console.warn(`dist ディレクトリが見つかりません: ${distRoot}`)
-    return
-  }
-
-  fs.mkdirSync(zippedDir, { recursive: true })
-
-  // dist 直下のフォルダを個別に zip 化(出力先の distZipped は除外)
-  const folders = fs
-    .readdirSync(distRoot, { withFileTypes: true })
-    .filter((dirent) => dirent.isDirectory() && dirent.name !== 'distZipped')
-    .map((dirent) => dirent.name)
-
+  const folders = folderNames.filter((name) => fs.existsSync(path.join(distRoot, name)))
   if (folders.length === 0) {
     console.warn('zip化するフォルダが見つかりません')
     return
   }
 
+  fs.mkdirSync(zippedDir, { recursive: true })
+
   for (const folder of folders) {
     const zipName = `${folder}.zip`
-    await zipFolder(path.join(distRoot, folder), path.join(zippedDir, zipName))
+    await zipDirectory(path.join(distRoot, folder), path.join(zippedDir, zipName), false)
     console.log(`✔ ${zipName} を作成しました`)
   }
 }
 
-function zipFolder(sourceDir: string, outPath: string): Promise<void> {
+/**
+ * フォルダを zip にする
+ * @param rootInArchive zip の中のルートフォルダ名 (false なら中身をそのまま zip の直下に置く)
+ */
+export function zipDirectory(sourceDir: string, outPath: string, rootInArchive: string | false): Promise<void> {
   return new Promise((resolve, reject) => {
     const output = fs.createWriteStream(outPath)
     const archive = new ZipArchive({ zlib: { level: 9 } })
 
     output.on('close', resolve)
+    output.on('error', reject)
     archive.on('error', reject)
 
     archive.pipe(output)
-    archive.directory(sourceDir, false)
+    archive.directory(sourceDir, rootInArchive)
     archive.finalize()
   })
 }

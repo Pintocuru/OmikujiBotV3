@@ -57,6 +57,14 @@ describe('findJsonPathInRoots', () => {
     )
   })
 
+  it('同名の JSON が複数あるときは、どれかを選ばず失敗する', () => {
+    put(publicRoot, 'a/Dup.json')
+    put(publicRoot, 'b/Dup.json')
+    expect(() => findJsonPathInRoots([productRoot, publicRoot], 'Dup.json')).toThrow('同名の JSON が複数あります')
+    // フォルダつきで指定すれば選べる
+    expect(findJsonPathInRoots([productRoot, publicRoot], 'a/Dup.json').relativePath).toBe('a/Dup.json')
+  })
+
   it('本家だけの探索では Product のファイルは見つからない', () => {
     put(productRoot, 'OnlyProduct.json')
     expect(() => findJsonPathInRoots([publicRoot], 'OnlyProduct.json')).toThrow('JSON not found')

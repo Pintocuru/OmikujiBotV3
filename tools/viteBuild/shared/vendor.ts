@@ -10,6 +10,7 @@ import './shared.css'
 import axios from 'axios'
 import * as motion from '@vueuse/motion'
 import * as exprEval from 'expr-eval-fork'
+import type { VendorGlobal } from './vendorModules'
 
 // どちらの互換処理でも動くように、自分自身を default としても持たせる
 const selfDefault = <T extends object>(value: T): T => Object.assign(value, { default: value })
@@ -17,7 +18,10 @@ const selfDefault = <T extends object>(value: T): T => Object.assign(value, { de
 // 名前付き import だけで使うライブラリは、名前空間をそのまま展開する
 const named = (ns: object) => ({ ...ns, __esModule: true })
 
-const w = window as unknown as Record<string, unknown>
-w.OmikujiAxios = selfDefault(axios)
-w.OmikujiMotion = named(motion)
-w.OmikujiExprEval = named(exprEval)
+// 公開する global の一覧 (vendorModules.ts の VENDOR_MODULES と過不足があると型エラーになる)
+const exposed: Record<VendorGlobal, object> = {
+  OmikujiAxios: selfDefault(axios),
+  OmikujiMotion: named(motion),
+  OmikujiExprEval: named(exprEval),
+}
+Object.assign(window, exposed)

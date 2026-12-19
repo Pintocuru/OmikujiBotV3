@@ -1,13 +1,13 @@
 // tools/viteBuild/processors/file/FileCopier.ts
 import { promises } from 'fs'
 import path from 'path'
-import { CopyFileItem } from '@tools/types'
+import { CopyFileItem } from '@tools/types/ViteBuild'
 
 /**
  * CopyFileItem のファイルをコピー
  */
 export const copyFiles = async (files: CopyFileItem[], packageRoot: string, outputDir: string): Promise<void> => {
-  const distPath = outputDir ? path.join(packageRoot, 'dist', outputDir) : path.join(packageRoot, 'dist')
+  const distPath = path.join(packageRoot, 'dist', outputDir)
 
   for (const item of files) {
     const from = typeof item === 'string' ? item : item.from

@@ -1,7 +1,7 @@
 // tools/viteBuild/constants/system.ts
 import path from 'path'
 import { fileURLToPath } from 'url'
-import { SystemCommonData } from '@tools/types'
+import { SystemCommonData } from '@tools/types/ViteBuild'
 import { APP_VERSION, DATA_VERSION } from '@/version'
 import { createViteAliases } from '../../viteConfig/CreateViteAliases'
 

@@ -54,7 +54,10 @@ function parseWithPositions(text: string): Node {
   const str = (): { value: string; start: number; end: number } => {
     const start = i
     i++ // "
-    while (text[i] !== '"') i += text[i] === '\\' ? 2 : 1
+    while (text[i] !== '"') {
+      if (i >= text.length) throw new Error('閉じていない文字列があります') // 壊れた JSON で無限ループしない
+      i += text[i] === '\\' ? 2 : 1
+    }
     i++
     return { value: JSON.parse(text.slice(start, i)) as string, start, end: i }
   }

@@ -1,7 +1,7 @@
 // tools/viteBuild/processors/template/ReadmeTxtProcessor.ts
 import fs from 'fs'
 import path from 'path'
-import { ResolvedPackageBuildConfig } from '@tools/types'
+import { ResolvedPackageBuildConfig } from '@tools/types/ViteBuild'
 
 interface TemplateTxtOutput {
   packageName: string

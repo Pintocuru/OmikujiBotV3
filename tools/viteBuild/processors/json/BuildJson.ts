@@ -3,7 +3,7 @@ import fs from 'fs'
 import path from 'path'
 import { PackageJsonType } from '@/types/core'
 import { OmikujiDataType } from '@/types/OmikujiData'
-import { JsonConfig, ResolvedPackageBuildConfig } from '@tools/types'
+import { JsonConfig, ResolvedPackageBuildConfig } from '@tools/types/ViteBuild'
 import { assembleBuildJson } from '@tools/JsonMerge/JsonMergeProcessor'
 
 /**
@@ -26,7 +26,7 @@ export function readJsonFile(filePath: string): PackageJsonType {
   try {
     return JSON.parse(fs.readFileSync(filePath, 'utf-8'))
   } catch (error) {
-    throw new Error(`Failed to read JSON file: ${filePath}. Error: ${error}`)
+    throw new Error(`Failed to read JSON file: ${filePath}`, { cause: error })
   }
 }
 

@@ -17,7 +17,7 @@ export function loadSourceFile(sourceFile: string, jsonPathRoot: string): Omikuj
     console.log(`[JsonMerge] Loaded source file: ${filePath}`)
     return jsonData
   } catch (error) {
-    throw new Error(`Failed to load source file: ${filePath}. Error: ${error}`)
+    throw new Error(`Failed to load source file: ${filePath}`, { cause: error })
   }
 }
 

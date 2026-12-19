@@ -1,11 +1,13 @@
 // tools/presetMeta/syncPresetMeta.ts
 // プリセットJSON (server/presets) の meta を、パッケージ定義に合わせて更新するツール
-// ビルドとは独立している (ビルドはソースJSONを書き換えない)
+// ビルド本体 (buildPackages) はソースJSONを書き換えないが、packages/build.ts はビルド前にこのツールを呼ぶ
+// そのため、ビルドのたびに meta.version の日付 (+YYMMDD) が変わり、プリセットJSONに差分が出る (仕様)
+// 単体実行: packages/syncMeta.ts (--dry-run で変更内容だけ表示)
 import fs from 'fs'
 import path from 'path'
-import { PackageDefinition } from '@tools/types'
+import { PackageDefinition } from '@tools/types/ViteBuild'
 import { resolvePackageBuildConfigs } from '../viteBuild/core/ConfigResolver'
-import { applyMetadata, readJsonFile } from '../viteBuild/processors/json/UpdateJsonMetadata'
+import { applyMetadata, readJsonFile } from '../viteBuild/processors/json/BuildJson'
 
 interface SyncPresetMetaOptions {
   /** 書き込まず、変更される項目だけを表示する */

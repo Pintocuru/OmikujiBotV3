@@ -1,25 +1,23 @@
 // tools/viteBuild/processors/template/TemplateJsonProcessor.ts
 import fs from 'fs'
 import path from 'path'
-import { ResolvedPackageBuildConfig } from '@tools/types'
+import { ResolvedPackageBuildConfig } from '@tools/types/ViteBuild'
 
 /**
  * template.json生成処理
  */
-export class TemplateJsonProcessor {
-  static async generate(distDir: string, config: ResolvedPackageBuildConfig): Promise<void> {
-    const { template } = config
+export async function generateTemplateJson(distDir: string, config: ResolvedPackageBuildConfig): Promise<void> {
+  const { template } = config
 
-    const templateJson = {
-      name: `${template.name} ${config.version}`,
-      author: template.author,
-      link: template.boothURL,
-      description: template.description,
-    }
-
-    const jsonPath = path.join(distDir, 'template.json')
-    fs.writeFileSync(jsonPath, JSON.stringify(templateJson, null, 2), 'utf-8')
-
-    console.log(`[Post-Build] Generated template.json: ${jsonPath}`)
+  const templateJson = {
+    name: `${template.name} ${config.version}`,
+    author: template.author,
+    link: template.boothURL,
+    description: template.description,
   }
+
+  const jsonPath = path.join(distDir, 'template.json')
+  fs.writeFileSync(jsonPath, JSON.stringify(templateJson, null, 2), 'utf-8')
+
+  console.log(`[Post-Build] Generated template.json: ${jsonPath}`)
 }

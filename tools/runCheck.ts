@@ -1,6 +1,12 @@
 // tools/runCheck.ts
 import { execSync } from 'node:child_process'
-import { CHECKS, isCheckPassed, markCheckPassed, type CheckName } from './viteBuild/utils/CheckRunner'
+import {
+  CHECKS,
+  currentSourceHash,
+  isCheckPassed,
+  markCheckPassed,
+  type CheckName,
+} from './viteBuild/utils/CheckRunner'
 
 // チェック (vue-tsc / depcruise) を1件実行し、成功したらビルド前チェックのキャッシュへ記録する。
 // 前回成功時からソースが変わっていなければ再実行しない (--force で強制実行)。
@@ -12,7 +18,9 @@ if (!check) {
   process.exit(1)
 }
 const force = process.argv.includes('--force')
-if (!force && isCheckPassed(process.cwd(), check.name)) {
+// チェック中に編集されても未検査の内容を記録しないよう、ハッシュは実行前に取る
+const sourceHash = currentSourceHash(process.cwd())
+if (!force && isCheckPassed(process.cwd(), check.name, sourceHash)) {
   console.log(`⏭️ ${check.name}: 前回成功時から変更なし (スキップ)`)
   process.exit(0)
 }
@@ -21,4 +29,4 @@ try {
 } catch {
   process.exit(1)
 }
-markCheckPassed(process.cwd(), check.name)
+markCheckPassed(process.cwd(), check.name, sourceHash)
