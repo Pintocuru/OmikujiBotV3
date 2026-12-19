@@ -25,8 +25,6 @@ export const uiSettingsDisplay = {
       preview: {
         replay: 'Replay',
         userName: 'Test user',
-        sample1: 'This is a preview.',
-        sample2: 'Same layout as the live display type.',
       },
     },
   },
