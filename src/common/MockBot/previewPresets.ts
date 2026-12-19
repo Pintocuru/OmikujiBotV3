@@ -13,8 +13,6 @@ export type PreviewPreset = { text: string; slots?: BotMessageSlotsType }
 
 type OmikujiPreset = { result: string; detail: string; subResult?: string; subDetail?: string }
 
-const FALLBACK_LOCALE: LocaleType = 'ja'
-
 // 未対応の言語は ja にフォールバックするため Partial
 const OMIKUJI_BY_LOCALE: Partial<Record<LocaleType, readonly OmikujiPreset[]>> = {
   ja: OMIKUJI_PRESETS_JA,
@@ -58,10 +56,10 @@ export const getPreviewMessageCount = (theme: BotPresetKey, locale: LocaleType =
 export const previewMessageAt = (theme: BotPresetKey, locale: LocaleType = 'ja', index: number): PreviewPreset => {
   if (theme === 'omikuji') {
     const list = OMIKUJI_BY_LOCALE[locale] ?? OMIKUJI_PRESETS_JA
-    return omikujiToPreset(list[index % list.length])
+    return omikujiToPreset(list[index % list.length]!)
   }
   const list = GREETING_BY_LOCALE[locale] ?? GREETING_PRESETS_JA
-  return { text: list[index % list.length] }
+  return { text: list[index % list.length]! }
 }
 
 /**
@@ -83,7 +81,8 @@ export function pickPreviewMessage(
     return { text: custom[(counter - 1) % custom.length] }
   }
   const mode = options?.mode ?? 'cycle'
-  if (mode === 'random') return previewMessageAt(theme, locale, Math.floor(Math.random() * getPreviewMessageCount(theme, locale)))
+  if (mode === 'random')
+    return previewMessageAt(theme, locale, Math.floor(Math.random() * getPreviewMessageCount(theme, locale)))
   const counter = (cycleCounters[theme] ?? 0) + 1
   cycleCounters[theme] = counter
   return previewMessageAt(theme, locale, counter - 1)

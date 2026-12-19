@@ -26,14 +26,20 @@ export function useFilteredBotMessages(kind: UiKind, options: Options = {}) {
     const raw = bot.bubble.message
     const normalized = allowEmpty && !raw?.trim() ? EMPTY_MESSAGE_FALLBACK : raw
 
-    const message = resolveIconPlaceholders(
-      normalized,
-      (userId) => appStore.userStats.get(userId)?.profileImage,
-      userIconSize
-    )
+    const getProfileImage = (userId: string) => appStore.userStats.get(userId)?.profileImage
+    const message = resolveIconPlaceholders(normalized, getProfileImage, userIconSize)
+    const slots = bot.slots
+      ? Object.fromEntries(
+          Object.entries(bot.slots).map(([key, value]) => [
+            key,
+            typeof value === 'string' ? resolveIconPlaceholders(value, getProfileImage, userIconSize) : value,
+          ])
+        )
+      : bot.slots
 
     return {
       ...bot,
+      slots,
       bubble: {
         ...bot.bubble,
         message,
