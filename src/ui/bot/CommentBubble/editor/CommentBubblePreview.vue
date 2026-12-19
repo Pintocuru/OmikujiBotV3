@@ -93,7 +93,7 @@
     selectPreset,
     // 新しいコメントを先頭にする(現行どおり)
     addPosition: 'start',
-    seed: () => build(selectPreset(), 0),
+    seed: () => build(selectPreset()),
   })
 
   const removeComment = (id: string) => {
