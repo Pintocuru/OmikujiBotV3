@@ -1,6 +1,6 @@
 <!-- src/ui/comment/UserComment/UserCommentSelector.vue -->
 <template>
-  <div :class="useFontFamily(fontFamily)">
+  <div :class="resolveFontFamilyClass(fontFamily)">
     <component :is="currentComponent" v-if="currentComponent" :entries="entries" />
     <div v-else-if="editorPreview && loadError" class="alert alert-error" role="alert">
       {{ $t(loadError.key, { id: loadError.id }) }}
@@ -11,7 +11,7 @@
 <script setup lang="ts">
   import { shallowRef, watch, type Component } from 'vue'
   import type { FontFamilyType } from '@/types/OmikujiData'
-  import { useFontFamily } from '@/common/FontFamily/fontFamily'
+  import { resolveFontFamilyClass } from '@/common/FontFamily/fontFamily'
   import type { UserCommentType } from '@/types/ui/comment/UserCommentSchema'
   import { getUserCommentComponent } from './UserCommentRegistry'
   import { notifyUserCommentComponentIssue } from './notifyUserCommentComponentIssue'

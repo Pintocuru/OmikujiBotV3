@@ -110,6 +110,7 @@
 
 <script setup lang="ts">
   import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
+  // TODO(lucide): AlertTriangle / XCircle は旧名の別名 (src/common/LucideIcon/useLucideIcon.ts の TODO を参照)
   import { AlertTriangle, XCircle, ChevronRight, Lightbulb, RotateCcw, Clock } from '@lucide/vue'
 
   defineProps<{
@@ -133,6 +134,11 @@
 
   onMounted(() => {
     if (!rootEl.value) return
+
+    // ResizeObserver の初回通知を待つ間、極小表示(アイコンだけ)にならないよう、先に今の大きさを入れる
+    const rect = rootEl.value.getBoundingClientRect()
+    containerWidth.value = rect.width
+    containerHeight.value = rect.height
 
     resizeObserver = new ResizeObserver(([entry]) => {
       if (!entry) return

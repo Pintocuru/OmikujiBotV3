@@ -40,7 +40,7 @@ export function useCommentSender({ pickUser, pickComment, beforeSend, onUnavaila
             userId: user.userId,
             name: user.userName,
             comment,
-            profileImage: getAvatarUrl(user.userName),
+            profileImage: getAvatarUrl(user.userId),
           }),
         },
         -5

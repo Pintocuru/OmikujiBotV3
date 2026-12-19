@@ -71,8 +71,11 @@
 </script>
 
 <style scoped>
-  /* スタイルは元のままでOK。
-   prefers-reduced-motion の上書き設定はアクセシビリティ上の配慮として残すべきです。 */
+  /*
+   * prefers-reduced-motion の上書きは意図的(LayerImage.vue と同じ理由)。
+   * reduced-motion で継続時間を 1ms にされると、退場アニメーションの透明なフレームだけが一瞬見えてチラつく。
+   * そのため、設定した時間どおりに再生する(アクセシビリティ設定には従わない)。
+   */
   @media (prefers-reduced-motion: reduce) {
     .animate__animated {
       animation-duration: var(--animate-duration) !important;

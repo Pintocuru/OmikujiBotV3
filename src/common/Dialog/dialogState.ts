@@ -69,9 +69,34 @@ export const dialogRequests = ref<DialogRequest[]>([])
 
 let nextId = 1
 
+// ---- 表示先 (DialogHost) の数 ----
+// 表示先が無い画面で dialog.* を呼ぶと、Promise が解決されないまま止まる。気づけるよう警告する
+let hostCount = 0
+const HOST_MISSING_WARN_MS = 1000
+
+export const registerDialogHost = () => {
+  hostCount++
+}
+
+/** 最後の表示先が外れたら、残っている依頼はキャンセル扱いで解決する (await したまま止まらないように) */
+export const unregisterDialogHost = () => {
+  hostCount = Math.max(0, hostCount - 1)
+  if (hostCount > 0) return
+  const pending = dialogRequests.value
+  dialogRequests.value = []
+  for (const request of pending) request.resolve({ key: null })
+}
+
 const open = (request: Omit<DialogRequest, 'id' | 'resolve'>): Promise<DialogResult> =>
   new Promise((resolve) => {
-    dialogRequests.value = [...dialogRequests.value, { ...request, id: nextId++, resolve }]
+    const id = nextId++
+    dialogRequests.value = [...dialogRequests.value, { ...request, id, resolve }]
+
+    setTimeout(() => {
+      if (hostCount === 0 && dialogRequests.value.some((r) => r.id === id)) {
+        console.warn('[dialog] DialogHost が配置されていないため、ダイアログを表示できません (App に <DialogHost /> を置いてください)')
+      }
+    }, HOST_MISSING_WARN_MS)
   })
 
 export const removeDialogRequest = (id: number) => {

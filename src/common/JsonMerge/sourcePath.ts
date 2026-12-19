@@ -13,6 +13,26 @@ export const isSafeSourcePath = (sourceFile: string): boolean => {
   return !sourceFile.split(/[/\\]/).includes('..')
 }
 
+/** パスを区切り ('/' と '\\' の両方) で分ける */
+export const splitSourcePath = (path: string): string[] => path.split(/[/\\]/)
+
+/** ファイル名の部分 (区切りは '/' と '\\' の両方。ビルドの path.basename は Windows で両方を扱う) */
+export const sourceBasename = (path: string): string => splitSourcePath(path).pop() ?? ''
+
+/**
+ * 同名のファイルが複数あるときの優先順 (フォルダごとに名前順で、深さ優先)
+ * ビルド (findJsonPath の再帰探索) も同じ順で探すので、エディターとビルドで同じファイルが選ばれる
+ */
+export const compareSourcePath = (a: string, b: string): number => {
+  const as = splitSourcePath(a)
+  const bs = splitSourcePath(b)
+  const length = Math.min(as.length, bs.length)
+  for (let i = 0; i < length; i++) {
+    if (as[i] !== bs[i]) return as[i] < bs[i] ? -1 : 1
+  }
+  return as.length - bs.length
+}
+
 /** 置き場の外を指すマージ元パス (「見つからない」とは区別して、探索を打ち切る) */
 export class UnsafeSourcePathError extends Error {
   constructor(sourceFile: string) {

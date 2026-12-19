@@ -42,7 +42,7 @@
 <script setup lang="ts">
   import { computed, onMounted, onUnmounted } from 'vue'
   import { UiKind } from '@/types/OmikujiData'
-  import { useFontFamily } from '@/common/FontFamily/fontFamily'
+  import { resolveFontFamilyClass } from '@/common/FontFamily/fontFamily'
   import { isFileProtocol } from '@/common/AppEnv'
   import { useAppInitializer } from '@/generator/composables/useAppInitializer'
   import { useRuleProcessor } from '@/generator/composables/useRuleProcessor'
@@ -57,7 +57,7 @@
   import { validateAgainstBuild } from '@/common/buildValidation/validateAgainstBuild'
 
   const appStore = useAppStore()
-  const fontFamily = computed(() => useFontFamily(appStore.data.ui.fontFamily))
+  const fontFamily = computed(() => resolveFontFamilyClass(appStore.data.ui.fontFamily))
 
   // settings に設定がある UI だけ表示
   // defineGuardedAsyncComponent は呼ぶたびに新しいコンポーネント定義を作る。

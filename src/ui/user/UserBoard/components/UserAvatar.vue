@@ -15,6 +15,6 @@
 
   const props = withDefaults(defineProps<{ user: UserStatsRecord; size?: number }>(), { size: 28 })
 
-  // プロフィール画像がないユーザー (手動で追加したユーザーなど) は、名前から作ったアバターにする
-  const src = computed(() => props.user.profileImage || getAvatarUrl(props.user.userName))
+  // プロフィール画像がないユーザー (手動で追加したユーザーなど) は、userId から作ったアバターにする
+  const src = computed(() => props.user.profileImage || getAvatarUrl(props.user.userId))
 </script>

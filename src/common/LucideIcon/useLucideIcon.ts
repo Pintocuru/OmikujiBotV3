@@ -2,6 +2,13 @@
 import type { Component } from 'vue'
 import * as L from '@lucide/vue'
 
+// TODO(lucide): 旧名のエイリアスを、新しい名前へ置き換える (影響範囲が広いので、別作業でまとめて行う)
+//   @lucide/vue 1.x では、旧名が別名として残っている (動作はする):
+//   Home(House) / Code2(CodeXml) / UserSquare(SquareUser) / Filter(Funnel) / Edit(SquarePen) / MoreHorizontal(Ellipsis)
+//   AlertTriangle・TriangleAlert(TriangleExclamationPoint) / XCircle(CircleX) / CircleHelp(CircleQuestionMark) など
+//   使用箇所: この map のほか、ErrorInfo・ConnectionStatusIndicator・DialogItem、src 全体 (grep で洗い出す)
+//   map のキー名 (LucideIconName) は多くの呼び出し元が参照するので、変えるときは呼び出し側も合わせる
+//
 // 追加手順: 該当カテゴリに1行足すだけ(import 側の編集は不要)。
 // 分類は「使う場所」ではなく「意味」で決める。迷ったら末尾の「演出・装飾」へ。
 export const lucideIconMap = {

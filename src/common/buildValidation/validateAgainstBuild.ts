@@ -1,7 +1,7 @@
 // src/common/buildValidation/validateAgainstBuild.ts
-import { isGameScriptKey, OmikujiDataType, UiKind } from '@/types/OmikujiData'
+import { isGameScriptKey, OmikujiDataType } from '@/types/OmikujiData'
 import { collectRequirements, type PresetRequirements } from './collectRequirements'
-import { getLayoutLoader, getRegisteredLayoutKeys, getUiLoader } from '@/ui/uiRegistry'
+import { getLayoutLoader, getRegisteredLayoutKeys, getRegisteredUiKinds } from '@/ui/uiRegistry'
 import { getGameScriptLoader } from '@/games/gameScriptRegistry'
 import { dialog } from '@/common/Dialog/dialogState'
 import { notify } from '@/common/Notice/notify'
@@ -47,8 +47,10 @@ export const formatBuildMismatchMessage = (items: UnsupportedKey[], translate?: 
 export const findUnsupported = ({ ui, layouts, gameScripts }: PresetRequirements): UnsupportedKey[] => {
   const unsupported: UnsupportedKey[] = []
 
+  // 'constructor' などの継承プロパティを「登録済み」と誤判定しないよう、登録済みキーの一覧と照合する
+  const registeredUi = new Set<string>(getRegisteredUiKinds())
   for (const kind of ui) {
-    if (!getUiLoader(kind as UiKind)) unsupported.push({ type: 'ui', key: kind })
+    if (!registeredUi.has(kind)) unsupported.push({ type: 'ui', key: kind })
   }
   for (const layout of layouts) {
     if (!getLayoutLoader(layout)) unsupported.push({ type: 'layout', key: layout })
@@ -95,8 +97,8 @@ export const repairUnsupportedLayout = (data: OmikujiDataType): { from: string; 
 export class BuildMismatchError extends Error {
   readonly unsupported: UnsupportedKey[]
 
-  constructor(unsupported: UnsupportedKey[]) {
-    super(formatBuildMismatchMessage(unsupported))
+  constructor(unsupported: UnsupportedKey[], options?: { cause?: unknown }) {
+    super(formatBuildMismatchMessage(unsupported), options)
     this.name = 'BuildMismatchError'
     this.unsupported = unsupported
   }

@@ -18,7 +18,7 @@ const layoutCategoryOrder = ['main', 'common', '2026-Q4']
 
 // レジストリ操作
 export const registerLayout = (map: Partial<Record<LayoutKey, LayoutRegistration>>) => Object.assign(layouts, map)
-export const getLayoutLoader = (key: LayoutKey) => layouts[key]?.loader
+export const getLayoutLoader = (key: LayoutKey) => (Object.hasOwn(layouts, key) ? layouts[key]?.loader : undefined)
 /** 登録済みのレイアウトのキー (Product 側で追加されたものも含む。登録順) */
 export const getRegisteredLayoutKeys = (): LayoutKey[] => Object.keys(layouts)
 
@@ -47,6 +47,6 @@ export const getRegisteredLayoutGroups = (): { category: string; keys: LayoutKey
 // UIコンポーネントのレジストリ
 const loaders: Partial<Record<UiKind, UiLoader>> = {}
 export const registerUi = (map: Partial<Record<UiKind, UiLoader>>) => Object.assign(loaders, map)
-export const getUiLoader = (kind: UiKind) => loaders[kind]
+export const getUiLoader = (kind: UiKind) => (Object.hasOwn(loaders, kind) ? loaders[kind] : undefined)
 /** 登録済みの UI 種別のキー (Product 側で追加されたものも含む。登録順) */
 export const getRegisteredUiKinds = (): UiKind[] => Object.keys(loaders)

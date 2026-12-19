@@ -10,6 +10,7 @@ export const commonMessages = {
       copyJson: 'Copy JSON',
       createMikujiBox: 'Create new mikuji box',
       delete: 'Delete',
+      enlargeImage: 'Enlarge image',
       drawTest: 'Draw test',
       duplicate: 'Duplicate',
       duplicateSuccess: 'Item duplicated',

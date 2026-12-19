@@ -24,7 +24,7 @@
 
 <script setup lang="ts">
   import { computed } from 'vue'
-  import { useFontFamily } from '@/common/FontFamily/fontFamily'
+  import { resolveFontFamilyClass } from '@/common/FontFamily/fontFamily'
   import type { CookieCounterType } from '@/types/ui/counter/CookieCounterSchema'
   import CookieCounterSelector from '@/ui/counter/CookieCounter/CookieCounterSelector.vue'
   import HudPreview from '@/editor/parts/HudPreview.vue'
@@ -47,5 +47,5 @@
   const shownCharacters = computed(() => resolveCookieCharacters(props.cookieCounter.characters, characterLookup))
 
   const omikujiStore = useOmikujiStore()
-  const fontFamily = computed(() => useFontFamily(omikujiStore.data.ui.fontFamily ?? 'default'))
+  const fontFamily = computed(() => resolveFontFamilyClass(omikujiStore.data.ui.fontFamily ?? 'default'))
 </script>
