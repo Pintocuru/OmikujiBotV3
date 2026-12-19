@@ -1,42 +1,44 @@
 <!-- src/ui/common/CharacterSlotsDialog.vue -->
 <!-- キャラクター枠: 1行表示(設定済み数+ボタン)、クリックでダイアログから全枠を選ぶ -->
 <template>
-  <SettingItem :label="title">
-    <div class="flex items-center gap-2">
-      <span class="badge badge-ghost">
-        {{ t('uiSettings.common.characterSlots.summary', { count: configuredCount, total: characters.length }) }}
-      </span>
-      <button type="button" class="btn btn-sm" @click="dialogRef?.showModal()">
-        {{ t('uiSettings.common.characterSlots.edit') }}
-      </button>
-    </div>
-  </SettingItem>
+  <div>
+    <SettingItem :label="title">
+      <div class="flex items-center gap-2">
+        <span class="badge badge-ghost">
+          {{ t('uiSettings.common.characterSlots.summary', { count: configuredCount, total: characters.length }) }}
+        </span>
+        <button type="button" class="btn btn-sm" @click="dialogRef?.showModal()">
+          {{ t('uiSettings.common.characterSlots.edit') }}
+        </button>
+      </div>
+    </SettingItem>
 
-  <dialog ref="dialogRef" class="modal">
-    <div class="modal-box max-w-2xl">
-      <h3 class="mb-4 text-lg font-bold">{{ title }}</h3>
-      <div class="grid max-h-[60vh] grid-cols-1 gap-4 overflow-y-auto md:grid-cols-2">
-        <SettingItem
-          v-for="(character, index) in characters"
-          :key="index"
-          :label="slotLabel(index + 1)"
-          layout="vertical"
-        >
-          <CharacterIconPicker
-            :character-key="character.characterKey"
-            :icon-key="character.iconKey"
-            @select="(payload) => emit('select', index, payload)"
-          />
-        </SettingItem>
+    <dialog ref="dialogRef" class="modal">
+      <div class="modal-box max-w-2xl">
+        <h3 class="mb-4 text-lg font-bold">{{ title }}</h3>
+        <div class="grid max-h-[60vh] grid-cols-1 gap-4 overflow-y-auto md:grid-cols-2">
+          <SettingItem
+            v-for="(character, index) in characters"
+            :key="index"
+            :label="slotLabel(index + 1)"
+            layout="vertical"
+          >
+            <CharacterIconPicker
+              :character-key="character.characterKey"
+              :icon-key="character.iconKey"
+              @select="(payload) => emit('select', index, payload)"
+            />
+          </SettingItem>
+        </div>
+        <div class="modal-action">
+          <form method="dialog">
+            <button class="btn">{{ t('uiSettings.common.characterSlots.close') }}</button>
+          </form>
+        </div>
       </div>
-      <div class="modal-action">
-        <form method="dialog">
-          <button class="btn">{{ t('uiSettings.common.characterSlots.close') }}</button>
-        </form>
-      </div>
-    </div>
-    <form method="dialog" class="modal-backdrop"><button>close</button></form>
-  </dialog>
+      <form method="dialog" class="modal-backdrop"><button>close</button></form>
+    </dialog>
+  </div>
 </template>
 
 <script setup lang="ts">
