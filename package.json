@@ -12,6 +12,7 @@
     "tsc": "tsx tools/runCheck.ts vue-tsc",
     "depcruise": "tsx tools/runCheck.ts depcruise",
     "i18n:usage": "tsx tools/i18n-usage.ts",
+    "icons:unused": "tsx tools/find-unused-icons.ts",
     "migrate:slots": "tsx tools/migrateSlotsToNamed.ts",
     "test": "vitest run",
     "test:product": "tsx tools/runProductTest.ts",

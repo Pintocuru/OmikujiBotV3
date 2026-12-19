@@ -3,7 +3,8 @@ import path from 'path'
 import vue from '@vitejs/plugin-vue'
 import tailwindcss from '@tailwindcss/vite'
 import type { InlineConfig } from 'vite'
-import { ViteBuildInput } from '@tools/types'
+import { ViteBuildInput } from '@tools/types/ViteBuild'
+import { VENDOR_GLOBALS } from '../shared/vendorModules'
 import { externalDynamicImportPlugin, failOnCircularDependency, sharedCssPlugin } from './plugins'
 
 /**
@@ -11,16 +12,6 @@ import { externalDynamicImportPlugin, failOnCircularDependency, sharedCssPlugin 
  */
 const EXTERNALS = ['vue', '@onecomme.com/onesdk']
 const GLOBALS = { vue: 'Vue', '@onecomme.com/onesdk': 'OneSDK' }
-
-/**
- * vendor.js (全 entry 共通) に束ねるライブラリ。各 entry からは external として扱う
- * 追加するときは tools/viteBuild/shared/vendor.ts にも同じものを足す
- */
-const VENDOR_GLOBALS = {
-  axios: 'OmikujiAxios',
-  '@vueuse/motion': 'OmikujiMotion',
-  'expr-eval-fork': 'OmikujiExprEval',
-}
 
 /**
  * ビルド時の define (vue-i18n / Vue の機能フラグ)
@@ -87,7 +78,7 @@ export function createViteBuildConfig(
 
 /**
  * 共通ライブラリ + 共通 CSS (vendor.js / vendor.css) のビルド設定
- * 各 entry より先に 1 回だけビルドする
+ * 全パッケージ共通なので、ビルド全体で 1 回だけビルドして各出力へコピーする (buildVendor)
  */
 export function createVendorBuildConfig(config: ViteBuildInput, outDir: string): InlineConfig {
   return {

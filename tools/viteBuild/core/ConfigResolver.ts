@@ -1,7 +1,7 @@
 // tools/viteBuild/core/ConfigResolver.ts
 import fs from 'fs'
 import path from 'path'
-import { PackageDefinition, PackageVariant, ResolvedPackageBuildConfig } from '@tools/types'
+import { PackageDefinition, PackageVariant, ResolvedPackageBuildConfig } from '@tools/types/ViteBuild'
 import { APP_VERSION, BUILD_DATE_SHORT } from '@/version'
 import { DOCS_RAW_BASE } from '../constants/repositoryUrls'
 import { PROJECT_ROOT, SYSTEM_COMMON_DATA } from '../constants/system'
@@ -13,8 +13,7 @@ import {
   GENERATOR_FILES_TO_COPY,
 } from '../projectFactory/defaults'
 import { findJsonPath, findJsonPathInRoots } from '../projectFactory/findJsonPath'
-
-const sanitizeName = (str: string) => str.replace(/[<>:"/\\|?*]/g, '_')
+import { sanitizeName } from '../utils/outputName'
 
 /**
  * パッケージ定義 (全バリエーション) からビルド設定を解決
@@ -67,7 +66,7 @@ function resolveVariant(def: PackageDefinition, v: PackageVariant): ResolvedPack
 
     template: {
       name: `おみくじBOT ${project.title} ${variantLabel}OmikujiBot ${id}`,
-      label: `${project.title} ${variantLabel} ${id}`,
+      label: [project.title, variant, id].filter(Boolean).join(' '),
       author: project.author,
       boothURL: `https://pintocuru.booth.pm/items/${project.boothId}`,
       readmeURL: `${docsBase}README.ja.md`,

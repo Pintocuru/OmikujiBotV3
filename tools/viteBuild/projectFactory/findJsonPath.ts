@@ -3,6 +3,9 @@ import fs from 'fs'
 import path from 'path'
 import { isSafeSourcePath, UnsafeSourcePathError } from '@/common/JsonMerge/sourcePath'
 
+/** 置き場にその JSON が無い (次の置き場を探してよい) ことを表すエラー */
+class JsonNotFoundError extends Error {}
+
 /**
  * presets/<templateName>.json を自動探索
  * templateName は presetsRoot の中の相対パスに限る (外へ出る指定は UnsafeSourcePathError)
@@ -19,10 +22,16 @@ export function findJsonPath(presetsRoot: string, templateName: string): string 
 
   // 2. ダメなら「ファイル名だけ」に落として再帰探索
   const fileName = path.basename(templateName)
-  const fullPath = findJsonPathRecursive(presetsRoot, fileName)
-  if (!fullPath) {
-    throw new Error(`JSON not found for template: ${templateName}`)
+  const found = findJsonPathRecursive(presetsRoot, fileName)
+  if (found.length === 0) {
+    throw new JsonNotFoundError(`JSON not found for template: ${templateName}`)
   }
+  // 同名ファイルが複数あると、どれを使うかが readdir の順で決まってしまうため失敗させる
+  if (found.length > 1) {
+    const list = found.map((f) => path.relative(presetsRoot, f).replace(/\\/g, '/')).join(', ')
+    throw new Error(`同名の JSON が複数あります: ${templateName} (${list})。フォルダつきで指定してください`)
+  }
+  const fullPath = found[0]
   assertInsideRoot(presetsRoot, fullPath, templateName)
 
   return path.relative(presetsRoot, fullPath).replace(/\\/g, '/')
@@ -52,30 +61,29 @@ export function findJsonPathInRoots(
     try {
       return { root, relativePath: findJsonPath(root, templateName) }
     } catch (error) {
-      // 置き場の外を指す指定は、次の置き場を探さずに失敗させる
-      if (error instanceof UnsafeSourcePathError) throw error
-      // この置き場にはない。次の置き場を探す
+      // 「この置き場にはない」ときだけ次の置き場を探す。
+      // 置き場の外を指す指定・同名ファイルの重複・権限エラーなどは、そのまま失敗させる
+      if (!(error instanceof JsonNotFoundError)) throw error
     }
   }
   throw new Error(`JSON not found for template: ${templateName} (searched: ${presetsRoots.join(', ')})`)
 }
 
 /**
- * presets 以下を再帰的に探索し、<templateName>.json を探す
+ * presets 以下を再帰的に探索し、<targetFileName> と同名のファイルをすべて返す
  */
-function findJsonPathRecursive(root: string, targetFileName: string): string | null {
-  const entries = fs.readdirSync(root, { withFileTypes: true })
+function findJsonPathRecursive(root: string, targetFileName: string): string[] {
+  const results: string[] = []
 
-  for (const entry of entries) {
+  for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
     const fullPath = path.join(root, entry.name)
 
     if (entry.isDirectory()) {
-      const result = findJsonPathRecursive(fullPath, targetFileName)
-      if (result) return result
+      results.push(...findJsonPathRecursive(fullPath, targetFileName))
     } else if (entry.isFile() && entry.name === targetFileName) {
-      return fullPath
+      results.push(fullPath)
     }
   }
 
-  return null
+  return results
 }

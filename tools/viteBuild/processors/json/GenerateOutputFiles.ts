@@ -14,6 +14,6 @@ export function generateOutputFiles(distDir: string, jsonData: PackageJsonType):
     fs.writeFileSync(outputJsPath, jsContent, 'utf-8')
     console.log(`[Post-Build] Generated JS file: ${outputJsPath}`)
   } catch (error) {
-    throw new Error(`Failed to generate JS file. Error: ${error}`)
+    throw new Error('Failed to generate JS file', { cause: error })
   }
 }

@@ -1,5 +1,5 @@
 // tools/viteBuild/core/BuildExecutor.ts
-import { ResolvedPackageBuildConfig } from '@tools/types'
+import { ResolvedPackageBuildConfig } from '@tools/types/ViteBuild'
 import { processPostBuild } from '../processors/PostBuildProcessor'
 import fs from 'fs'
 import path from 'path'
@@ -9,16 +9,18 @@ import { runVite } from './ViteRunner'
 /**
  * パッケージビルドを実行
  */
-export async function executePackageBuild(config: ResolvedPackageBuildConfig): Promise<void> {
+export async function executePackageBuild(config: ResolvedPackageBuildConfig, vendorDir: string): Promise<void> {
   const outputSubDir = config.outputFolderName
   console.log(`\n[Package Build] Building: ${outputSubDir}`)
 
   try {
-    // 出力ディレクトリを作成 (dist は buildPackages が先に空にしている)
-    fs.mkdirSync(path.join(config.packageRoot, 'dist', outputSubDir), { recursive: true })
+    // 出力ディレクトリを作り直す (同じ名前の古い出力が混ざらないようにする)
+    const outDir = path.join(config.packageRoot, 'dist', outputSubDir)
+    fs.rmSync(outDir, { recursive: true, force: true })
+    fs.mkdirSync(outDir, { recursive: true })
 
     // パッケージの entryPoints (main.ts / editor.ts / console.ts) を Vite でビルド
-    await runVite(config, outputSubDir)
+    await runVite(config, outputSubDir, vendorDir)
     console.log(`  [vite] Entry: ${JSON.stringify(config.entryPoints)}`)
 
     // 拡張ファイルをコピー

@@ -50,7 +50,7 @@ for (const n of unused) console.log(' -', n)
 
 if (fix && unused.length) {
   let out = src
-  for (const n of unused) out = out.replace(new RegExp(`^\\s*${n}\\s*[:,].*\\n`, 'm'), '')
+  for (const n of unused) out = out.replace(new RegExp(`^[ \\t]*${n}[ \\t]*[:,].*\\n`, 'm'), '')
   writeFileSync(MAP_FILE, out)
   console.log('map から削除しました')
 }

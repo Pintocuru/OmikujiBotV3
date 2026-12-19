@@ -1,6 +1,6 @@
 // packages/OmikujiBot/build.ts
 import { definePackage } from '@tools/viteBuild'
-import { PackageProject, PackageVariant } from '@tools/types'
+import { PackageProject, PackageVariant } from '@tools/types/ViteBuild'
 
 const PROJECT: PackageProject = {
   title: 'おみくじBOT',

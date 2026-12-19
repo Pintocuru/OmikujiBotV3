@@ -1,6 +1,6 @@
 // packages/HondaJanken/build.ts
 import { definePackage } from '@tools/viteBuild'
-import { PackageProject, PackageVariant } from '@tools/types'
+import { PackageProject, PackageVariant } from '@tools/types/ViteBuild'
 
 const PROJECT: PackageProject = {
   docsCategory: '2026-Q4',

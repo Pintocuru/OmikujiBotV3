@@ -1,7 +1,7 @@
 // tools/viteBuild/definePackage.ts
 import path from 'path'
 import { fileURLToPath } from 'url'
-import { PackageDefinition, PackageProject, PackageVariant } from '@tools/types'
+import { PackageDefinition, PackageProject, PackageVariant } from '@tools/types/ViteBuild'
 
 /**
  * パッケージ定義を作る (packages/<category>/<key>/build.ts から呼ぶ)

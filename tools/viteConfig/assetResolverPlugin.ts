@@ -5,7 +5,6 @@ import type { Plugin } from 'vite'
 
 interface AssetResolverOptions {
   publicPrefix: '/images/' | '/sounds/'
-  roots: string[]
   intermediateFolders: string[]
   discoverPackageAssets?: 'images' | 'sounds'
 }
@@ -16,12 +15,8 @@ interface AssetRoot {
   requestPrefix?: string
 }
 
-function isIntermediateFolder(name: string, configured: string[]): boolean {
-  return configured.includes(name)
-}
-
 function getRoots(projectRoot: string, options: AssetResolverOptions): AssetRoot[] {
-  const roots: AssetRoot[] = options.roots.map((root) => ({ path: path.resolve(projectRoot, root) }))
+  const roots: AssetRoot[] = []
 
   if (options.discoverPackageAssets) {
     // 本体 packages と Product サブモジュール内 packages の両方を検索する。
@@ -66,10 +61,30 @@ function getRoots(projectRoot: string, options: AssetResolverOptions): AssetRoot
 export function assetResolverPlugin(projectRoot: string, options: AssetResolverOptions): Plugin {
   const projectRootResolved = path.resolve(projectRoot)
 
+  // roots と中間フォルダの一覧はリクエストごとに作り直さない (画像1枚ごとに packages 全体を走査しないため)
+  // フォルダが増減したら作り直す (configureServer の watcher)
+  type ResolvedRoot = AssetRoot & { intermediate: string[] }
+  let rootsCache: ResolvedRoot[] | null = null
+  const getResolvedRoots = (): ResolvedRoot[] =>
+    (rootsCache ??= getRoots(projectRootResolved, options).map((root) => ({
+      ...root,
+      intermediate: fs
+        .readdirSync(root.path, { withFileTypes: true })
+        .filter((entry) => entry.isDirectory() && options.intermediateFolders.includes(entry.name))
+        .map((entry) => entry.name),
+    })))
+  const warnedDuplicates = new Set<string>()
+
   return {
     name: `asset-resolver-${options.publicPrefix.slice(1, -1)}`,
     apply: 'serve',
     configureServer(server) {
+      const invalidate = () => {
+        rootsCache = null
+      }
+      server.watcher.on('addDir', invalidate)
+      server.watcher.on('unlinkDir', invalidate)
+
       server.middlewares.use((req, _res, next) => {
         const originalUrl = req.url
         if (!originalUrl?.startsWith(options.publicPrefix)) return next()
@@ -83,7 +98,7 @@ export function assetResolverPlugin(projectRoot: string, options: AssetResolverO
         if (!requested || requested.split('/').some((part) => part === '..') || path.isAbsolute(requested))
           return next()
 
-        const roots = getRoots(projectRootResolved, options)
+        const roots = getResolvedRoots()
         const matches: string[] = []
 
         for (const root of roots) {
@@ -95,13 +110,8 @@ export function assetResolverPlugin(projectRoot: string, options: AssetResolverO
             candidates.push(path.resolve(root.path, requested.slice(root.requestPrefix.length + 1)))
           }
 
-          const topFolders = fs
-            .readdirSync(root.path, { withFileTypes: true })
-            .filter((entry) => entry.isDirectory() && isIntermediateFolder(entry.name, options.intermediateFolders))
-            .map((entry) => entry.name)
-
           // Allow URLs with or without configured common/core/wip folder prefixes.
-          for (const folder of topFolders) {
+          for (const folder of root.intermediate) {
             if (requested === folder || requested.startsWith(folder + '/')) continue
             candidates.push(path.resolve(root.path, folder, requested))
           }
@@ -116,7 +126,8 @@ export function assetResolverPlugin(projectRoot: string, options: AssetResolverO
           }
         }
 
-        if (matches.length > 1) {
+        if (matches.length > 1 && !warnedDuplicates.has(requested)) {
+          warnedDuplicates.add(requested) // 同じ画像のリクエストのたびに出さない
           console.warn(`[asset-resolver] Duplicate asset '${requested}'. Using ${matches[0]}`)
         }
         const selected = matches[0]
@@ -132,7 +143,6 @@ export function assetResolverPlugin(projectRoot: string, options: AssetResolverO
 export function imageAssetsPlugin(projectRoot: string): Plugin {
   return assetResolverPlugin(projectRoot, {
     publicPrefix: '/images/',
-    roots: [],
     intermediateFolders: ['common', 'wip'],
     discoverPackageAssets: 'images',
   })
@@ -141,7 +151,6 @@ export function imageAssetsPlugin(projectRoot: string): Plugin {
 export function soundAssetsPlugin(projectRoot: string): Plugin {
   return assetResolverPlugin(projectRoot, {
     publicPrefix: '/sounds/',
-    roots: [],
     intermediateFolders: ['core', 'wip'],
     discoverPackageAssets: 'sounds',
   })

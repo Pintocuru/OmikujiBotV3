@@ -12,7 +12,7 @@ const config: IConfiguration = {
     },
     {
       name: 'types-no-runtime-dependencies',
-      severity: 'warn',
+      severity: 'error',
       comment: '共通型定義は実装層に依存しない',
       from: { path: '^src/types/' },
       to: {
@@ -21,7 +21,7 @@ const config: IConfiguration = {
     },
     {
       name: 'common-no-feature-dependencies',
-      severity: 'warn',
+      severity: 'error',
       comment: '共通処理は各機能に依存しない',
       from: { path: '^src/common/' },
       to: {

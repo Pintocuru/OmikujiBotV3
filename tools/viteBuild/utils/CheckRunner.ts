@@ -69,19 +69,25 @@ const readCache = (file: string): Partial<Record<CheckName, string>> => {
 
 /**
  * チェック成功を記録する (ビルド外で実行した tsc 等の成功を、ビルド前チェックのキャッシュへ反映する)
+ * sourceHash は「チェックを始める前」のハッシュを渡すこと (実行中に編集されたソースを検査済みとして記録しないため)
  */
-export function markCheckPassed(projectRoot: string, name: CheckName) {
+export function markCheckPassed(projectRoot: string, name: CheckName, sourceHash: string) {
   const cacheFile = path.join(projectRoot, CACHE_PATH)
   const cache = readCache(cacheFile)
-  cache[name] = hashSources(projectRoot)
+  cache[name] = sourceHash
   fs.mkdirSync(path.dirname(cacheFile), { recursive: true })
   fs.writeFileSync(cacheFile, JSON.stringify(cache, null, 2))
 }
 
+/** 現在のソースのハッシュ (チェックを始める前に取り、成功時に markCheckPassed へ渡す) */
+export function currentSourceHash(projectRoot: string): string {
+  return hashSources(projectRoot)
+}
+
 /** 前回成功時からソースが変わっていなければ true */
-export function isCheckPassed(projectRoot: string, name: CheckName): boolean {
+export function isCheckPassed(projectRoot: string, name: CheckName, sourceHash = hashSources(projectRoot)): boolean {
   const cache = readCache(path.join(projectRoot, CACHE_PATH))
-  return cache[name] === hashSources(projectRoot)
+  return cache[name] === sourceHash
 }
 
 /**
