@@ -54,7 +54,6 @@
       bubble: {
         name: '',
         message: '1',
-        isToast: false,
         characterKey: '',
         iconKey: 'default',
         displaySeconds: props.settings.displaySeconds,
