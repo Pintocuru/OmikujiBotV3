@@ -1,19 +1,19 @@
 # Editor i18n 使用状況レポート
 
-## 検証強化レポート: 2026-12-18T07:05:11.516Z
+## 検証強化レポート: 2026-12-19T05:03:07.578Z
 
 - Product サブモジュール: 取得済み
-- 本体辞書の葉キー数: 1406
-- Product 辞書の葉キー数: 385
-- 合成後のユニーク葉キー数: 1791
-- main 葉キー数(比較元): 1406
-- main → 現ブランチ差: +0
-- 参照あり(静的・動的): 1791
-- 参照ゼロ候補: 0
-- Product コードから直接参照されないキー(本体コード経由の参照を含む): 121
-- 参照状況: 本体コードのみ 1507 / Product コードのみ 264 / 両方 20 / どこからも参照されない 0
+- 本体辞書の葉キー数: 1393
+- Product 辞書の葉キー数: 424
+- 合成後のユニーク葉キー数: 1817
+- main 葉キー数(比較元): 測定失敗
+- main → 現ブランチ差: 算出不可
+- 参照あり(静的・動的): 1816
+- 参照ゼロ候補: 1
+- Product コードから直接参照されないキー(本体コード経由の参照を含む): 141
+- 参照状況: 本体コードのみ 1513 / Product コードのみ 283 / 両方 20 / どこからも参照されない 1
 - 本体/Product キー衝突: 0（同値 0 / 値違い 0 / 型違い 0）
-- 動的参照でのみ到達: 535
+- 動的参照でのみ到達: 541
 - 解決できない動的参照: 0
 - 参照先なし: 0
 - 要手動確認(t(variable)): 0
@@ -46,6 +46,7 @@
 - src/editor/parts/IconButton.vue
 
 ### 参照ゼロ候補
+- uiSettings.editorSections.common.description [本体]
 
 ### Product コードから直接参照されないキー(本体コード経由の参照を含む)
 - mapText.gameMeta.BomberSpin.label [Product]
@@ -117,6 +118,8 @@
 - mapText.gameOutputs.GoogolClover.googolclover_message [Product]
 - mapText.uiLayout.eternalDoor.label [Product]
 - mapText.uiLayout.eternalDoor.description [Product]
+- mapText.uiLayout.santaHands.label [Product]
+- mapText.uiLayout.santaHands.description [Product]
 - mapText.uiLayout.sesupinSpiki.label [Product]
 - mapText.uiLayout.sesupinSpiki.description [Product]
 - mapText.uiLayout.sesupinTest.label [Product]
@@ -137,6 +140,10 @@
 - mapText.uiKind.lifeHourglass.description [Product]
 - mapText.uiKind.liverBingo.label [Product]
 - mapText.uiKind.liverBingo.description [Product]
+- mapText.uiKind.campFesta.label [Product]
+- mapText.uiKind.campFesta.description [Product]
+- mapText.uiKind.promptCard.label [Product]
+- mapText.uiKind.promptCard.description [Product]
 - mapText.uiKind.labelMaker.label [Product]
 - mapText.uiKind.labelMaker.description [Product]
 - mapText.uiKind.snipeTimer.label [Product]
@@ -147,8 +154,22 @@
 - mapText.uiKind.amidakujiUi.description [Product]
 - mapText.uiKind.liveClock.label [Product]
 - mapText.uiKind.liveClock.description [Product]
-- mapText.uiKind.toastWidgets.label [Product]
-- mapText.uiKind.toastWidgets.description [Product]
+- uiSettings.slots.promptCard.line1.title [Product]
+- uiSettings.slots.promptCard.line1.description [Product]
+- uiSettings.slots.promptCard.line2.title [Product]
+- uiSettings.slots.promptCard.line2.description [Product]
+- uiSettings.slots.promptCard.line3.title [Product]
+- uiSettings.slots.promptCard.line3.description [Product]
+- uiSettings.slots.promptCard.line4.title [Product]
+- uiSettings.slots.promptCard.line4.description [Product]
+- uiSettings.slots.promptCard.line5.title [Product]
+- uiSettings.slots.promptCard.line5.description [Product]
+- uiSettings.slots.promptCard.line6.title [Product]
+- uiSettings.slots.promptCard.line6.description [Product]
+- uiSettings.slots.promptCard.line7.title [Product]
+- uiSettings.slots.promptCard.line7.description [Product]
+- uiSettings.slots.promptCard.line8.title [Product]
+- uiSettings.slots.promptCard.line8.description [Product]
 - uiSettings.slots.liveClock.message.title [Product]
 - uiSettings.slots.liveClock.message.description [Product]
 - uiSettings.slots.flashBanner.defaultMessage.title [Product]
@@ -281,20 +302,6 @@
 - mapText.enterMotion.backInDown.label [本体]
 - mapText.enterMotion.bounce.label [本体]
 - mapText.enterMotion.fade.label [本体]
-- uiSettings.kujibikiPanel.preview.samples.s1.result [本体]
-- uiSettings.kujibikiPanel.preview.samples.s2.result [本体]
-- uiSettings.kujibikiPanel.preview.samples.s3.result [本体]
-- uiSettings.kujibikiPanel.preview.samples.s4.result [本体]
-- uiSettings.kujibikiPanel.preview.samples.s5.result [本体]
-- uiSettings.kujibikiPanel.preview.samples.s6.result [本体]
-- uiSettings.kujibikiPanel.preview.samples.s1.body [本体]
-- uiSettings.kujibikiPanel.preview.samples.s2.body [本体]
-- uiSettings.kujibikiPanel.preview.samples.s3.body [本体]
-- uiSettings.kujibikiPanel.preview.samples.s4.body [本体]
-- uiSettings.kujibikiPanel.preview.samples.s5.body [本体]
-- uiSettings.kujibikiPanel.preview.samples.s6.body [本体]
-- uiSettings.commentBubble.preview.sample1 [本体]
-- uiSettings.commentBubble.preview.sample2 [本体]
 - uiSettings.characterStage.slots.axisX.label [本体]
 - uiSettings.characterStage.slots.axisY.label [本体]
 - uiSettings.characterStage.slots.axisX.description [本体]
@@ -320,12 +327,13 @@
 - mapText.uiKind.flightSeat.label [Product]
 - mapText.uiKind.lifeHourglass.label [Product]
 - mapText.uiKind.liverBingo.label [Product]
+- mapText.uiKind.campFesta.label [Product]
+- mapText.uiKind.promptCard.label [Product]
 - mapText.uiKind.labelMaker.label [Product]
 - mapText.uiKind.snipeTimer.label [Product]
 - mapText.uiKind.flashBanner.label [Product]
 - mapText.uiKind.amidakujiUi.label [Product]
 - mapText.uiKind.liveClock.label [Product]
-- mapText.uiKind.toastWidgets.label [Product]
 - mapText.uiKind.characterStage.description [本体]
 - mapText.uiKind.commentBubble.description [本体]
 - mapText.uiKind.gameRanking.description [本体]
@@ -338,12 +346,13 @@
 - mapText.uiKind.flightSeat.description [Product]
 - mapText.uiKind.lifeHourglass.description [Product]
 - mapText.uiKind.liverBingo.description [Product]
+- mapText.uiKind.campFesta.description [Product]
+- mapText.uiKind.promptCard.description [Product]
 - mapText.uiKind.labelMaker.description [Product]
 - mapText.uiKind.snipeTimer.description [Product]
 - mapText.uiKind.flashBanner.description [Product]
 - mapText.uiKind.amidakujiUi.description [Product]
 - mapText.uiKind.liveClock.description [Product]
-- mapText.uiKind.toastWidgets.description [Product]
 - uiSettings.fontFamily.categories.all [本体]
 - uiSettings.fontFamily.categories.gothic [本体]
 - uiSettings.fontFamily.categories.mincho [本体]
@@ -485,6 +494,22 @@
 - uiSettings.slots.kujibikiPanel.subDetail.description [本体]
 - uiSettings.slots.kujibikiPanel.score.title [本体]
 - uiSettings.slots.kujibikiPanel.score.description [本体]
+- uiSettings.slots.promptCard.line1.title [Product]
+- uiSettings.slots.promptCard.line1.description [Product]
+- uiSettings.slots.promptCard.line2.title [Product]
+- uiSettings.slots.promptCard.line2.description [Product]
+- uiSettings.slots.promptCard.line3.title [Product]
+- uiSettings.slots.promptCard.line3.description [Product]
+- uiSettings.slots.promptCard.line4.title [Product]
+- uiSettings.slots.promptCard.line4.description [Product]
+- uiSettings.slots.promptCard.line5.title [Product]
+- uiSettings.slots.promptCard.line5.description [Product]
+- uiSettings.slots.promptCard.line6.title [Product]
+- uiSettings.slots.promptCard.line6.description [Product]
+- uiSettings.slots.promptCard.line7.title [Product]
+- uiSettings.slots.promptCard.line7.description [Product]
+- uiSettings.slots.promptCard.line8.title [Product]
+- uiSettings.slots.promptCard.line8.description [Product]
 - uiSettings.slots.liveClock.message.title [Product]
 - uiSettings.slots.liveClock.message.description [Product]
 - uiSettings.slots.flashBanner.defaultMessage.title [Product]
@@ -639,6 +664,7 @@
 - mapText.uiLayout.userComment.label [本体]
 - mapText.uiLayout.userBoard.label [本体]
 - mapText.uiLayout.eternalDoor.label [Product]
+- mapText.uiLayout.santaHands.label [Product]
 - mapText.uiLayout.sesupinSpiki.label [Product]
 - mapText.uiLayout.sesupinTest.label [Product]
 - mapText.uiLayout.greedyChocolate.label [Product]
@@ -651,6 +677,7 @@
 - mapText.uiLayout.userComment.description [本体]
 - mapText.uiLayout.userBoard.description [本体]
 - mapText.uiLayout.eternalDoor.description [Product]
+- mapText.uiLayout.santaHands.description [Product]
 - mapText.uiLayout.sesupinSpiki.description [Product]
 - mapText.uiLayout.sesupinTest.description [Product]
 - mapText.uiLayout.greedyChocolate.description [Product]
