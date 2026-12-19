@@ -31,8 +31,9 @@
 </template>
 
 <script setup lang="ts">
-  import { computed, nextTick, onMounted, provide, ref, watch } from 'vue'
+  import { computed, nextTick, onMounted, provide, watch } from 'vue'
   import { useI18n } from 'vue-i18n'
+  import { storeToRefs } from 'pinia'
   import { CharacterColorSchema, type CharacterType, type FontFamilyType } from '@/types/OmikujiData'
   import type { CommentBubbleType, ShownCharacter } from '@/types/ui'
   import { withDisplay, type DisplayedBotMessage } from '@/ui/common/useBotDisplay'
@@ -40,6 +41,9 @@
   import CommentBubbleSelector from '@/ui/bot/CommentBubble/CommentBubbleSelector.vue'
   import { previewColorKey } from '@/ui/bot/CommentBubble/previewColor'
   import HudPreview from '@/editor/parts/HudPreview.vue'
+  import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
+  // Bot投稿文のダミーと「押すたびに切り替わる」仕組みは MockBot 共通部品を使う
+  import { pickPreviewMessage, usePreviewBotMessages, type PreviewPreset } from '@/common/MockBot'
 
   const props = defineProps<{
     settings: CommentBubbleType
@@ -65,45 +69,47 @@
   })
 
   const { t } = useI18n()
+  const { data } = storeToRefs(useOmikujiStore())
+  const locale = computed(() => data.value.settings.editor.locale)
 
-  let previewCommentId = 0
+  const selectPreset = () => pickPreviewMessage('greeting', locale.value, { mode: 'random' })
 
-  const buildSamples = (): DisplayedBotMessage[] => {
-    const sampleKeys = ['sample1', 'sample2'] as const
-    const message = t(`uiSettings.commentBubble.preview.${sampleKeys[Math.floor(Math.random() * sampleKeys.length)]}`)
+  const build = (preset: PreviewPreset): DisplayedBotMessage[] => [
+    withDisplay({
+      id: 'preview', // composable が毎回新規発番に差し替える
+      timestamp: Date.now(),
+      delaySeconds: 0,
+      uiKey: 'commentBubble',
+      bubble: {
+        name: props.character?.displayName ?? t('uiSettings.commentBubble.preview.userName'),
+        message: preset.text,
+        characterKey: props.characterKey ?? '',
+        iconKey: 'default',
+      },
+    }),
+  ]
 
-    return [
-      withDisplay({
-        id: `preview-${previewCommentId++}`,
-        timestamp: Date.now(),
-        delaySeconds: 0,
-        uiKey: 'commentBubble',
-        bubble: {
-          name: props.character?.displayName ?? t('uiSettings.commentBubble.preview.userName'),
-          message,
-          characterKey: props.characterKey ?? '',
-          iconKey: 'default',
-        },
-      }),
-    ]
-  }
-
-  const displayedComments = ref<DisplayedBotMessage[]>([])
+  const { current: displayedComments, add, replay: rebuild } = usePreviewBotMessages(build, {
+    selectPreset,
+    // 新しいコメントを先頭にする(現行どおり)
+    addPosition: 'start',
+    seed: () => build(selectPreset(), 0),
+  })
 
   const removeComment = (id: string) => {
     displayedComments.value = displayedComments.value.filter((m) => m.id !== id)
   }
 
-  // サンプルコメントを追加(新しいコメントを先頭にする)
+  // サンプルコメントを追加
   const addComment = () => {
-    displayedComments.value = [...buildSamples(), ...displayedComments.value]
+    add()
   }
 
-  // 入場アニメーションをやり直す
+  // 入場アニメーションをやり直す(IDが新しくなり、motion が再生される)
   const replay = async () => {
     displayedComments.value = []
     await nextTick()
-    displayedComments.value = buildSamples()
+    rebuild()
   }
 
   onMounted(replay)

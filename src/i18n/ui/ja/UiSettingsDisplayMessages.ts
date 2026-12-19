@@ -26,8 +26,6 @@ export const uiSettingsDisplay = {
       preview: {
         replay: '再表示',
         userName: 'テストユーザー',
-        sample1: 'これはプレビュー表示です。',
-        sample2: '実際の表示タイプと同じ配置で確認できます。',
       },
     },
   },
