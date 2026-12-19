@@ -13,8 +13,6 @@ export type PreviewPreset = { text: string; slots?: BotMessageSlotsType }
 
 type OmikujiPreset = { result: string; detail: string; subResult?: string; subDetail?: string }
 
-const FALLBACK_LOCALE: LocaleType = 'ja'
-
 // 未対応の言語は ja にフォールバックするため Partial
 const OMIKUJI_BY_LOCALE: Partial<Record<LocaleType, readonly OmikujiPreset[]>> = {
   ja: OMIKUJI_PRESETS_JA,
@@ -50,18 +48,18 @@ const omikujiToPreset = (sample: OmikujiPreset): PreviewPreset => ({
 
 /** プリセットの件数(循環やテスト用) */
 export const getPreviewMessageCount = (theme: BotPresetKey, locale: LocaleType = 'ja'): number => {
-  if (theme === 'omikuji') return (OMIKUJI_BY_LOCALE[locale] ?? OMIKUJI_BY_LOCALE[FALLBACK_LOCALE]).length
-  return (GREETING_BY_LOCALE[locale] ?? GREETING_BY_LOCALE[FALLBACK_LOCALE]).length
+  if (theme === 'omikuji') return (OMIKUJI_BY_LOCALE[locale] ?? OMIKUJI_PRESETS_JA).length
+  return (GREETING_BY_LOCALE[locale] ?? GREETING_PRESETS_JA).length
 }
 
 /** 指定位置のプリセット(index は循環) */
 export const previewMessageAt = (theme: BotPresetKey, locale: LocaleType = 'ja', index: number): PreviewPreset => {
   if (theme === 'omikuji') {
-    const list = OMIKUJI_BY_LOCALE[locale] ?? OMIKUJI_BY_LOCALE[FALLBACK_LOCALE]
-    return omikujiToPreset(list[index % list.length])
+    const list = OMIKUJI_BY_LOCALE[locale] ?? OMIKUJI_PRESETS_JA
+    return omikujiToPreset(list[index % list.length]!)
   }
-  const list = GREETING_BY_LOCALE[locale] ?? GREETING_BY_LOCALE[FALLBACK_LOCALE]
-  return { text: list[index % list.length] }
+  const list = GREETING_BY_LOCALE[locale] ?? GREETING_PRESETS_JA
+  return { text: list[index % list.length]! }
 }
 
 /**
