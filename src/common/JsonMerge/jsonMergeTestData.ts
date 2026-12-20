@@ -4,7 +4,9 @@ import type { OmikujiDataType } from '@/types/OmikujiData'
 
 type Loose = Record<string, unknown>
 
-export const makeData = (overrides: { events?: Loose; assets?: Loose; [key: string]: unknown } = {}): OmikujiDataType => {
+export const makeData = (
+  overrides: { events?: Loose; assets?: Loose; [key: string]: unknown } = {}
+): OmikujiDataType => {
   const { events, assets, ...rest } = overrides
   return {
     jsonMerge: [],

@@ -88,8 +88,7 @@ describe('UserStatsManager platform badges', () => {
 })
 
 describe('UserStatsManager change notifications', () => {
-  const entry = (userId: string, tc = 1) =>
-    UserStatsEntrySchema.parse({ userId, userName: userId, tc, lastVisit: 0 })
+  const entry = (userId: string, tc = 1) => UserStatsEntrySchema.parse({ userId, userName: userId, tc, lastVisit: 0 })
 
   it('notifies onUpdate for upsert and update, and onRemove for remove and reset', () => {
     const manager = new UserStatsManager()

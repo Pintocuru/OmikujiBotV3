@@ -3,11 +3,18 @@ import { describe, expect, it } from 'vitest'
 import { compareSourcePath, isSafeSourcePath, sourceBasename } from './sourcePath'
 
 describe('isSafeSourcePath', () => {
-  it.each(['a.json', 'sub/a.json', 'sub\\a.json'])('相対パス %s は許可する', (p) => expect(isSafeSourcePath(p)).toBe(true))
-  it.each(['../a.json', 'sub/../a.json', 'sub\\..\\a.json', '/etc/a.json', '\\\\host\\a.json', 'C:\\a.json', 'a\0.json'])(
-    '%j は拒否する',
-    (p) => expect(isSafeSourcePath(p)).toBe(false)
+  it.each(['a.json', 'sub/a.json', 'sub\\a.json'])('相対パス %s は許可する', (p) =>
+    expect(isSafeSourcePath(p)).toBe(true)
   )
+  it.each([
+    '../a.json',
+    'sub/../a.json',
+    'sub\\..\\a.json',
+    '/etc/a.json',
+    '\\\\host\\a.json',
+    'C:\\a.json',
+    'a\0.json',
+  ])('%j は拒否する', (p) => expect(isSafeSourcePath(p)).toBe(false))
 })
 
 describe('sourceBasename', () => {

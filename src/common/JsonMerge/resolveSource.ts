@@ -15,7 +15,6 @@ export type FilesByScope = Record<PresetScope, string[]>
 export const searchScopesOf = (mainScope: PresetScope): PresetScope[] =>
   mainScope === 'product' ? ['product', 'data'] : ['data']
 
-
 /** 1つの置き場の中で、sourceFile に当たるファイル名 (なければ null) */
 export function findInScope(sourceFile: string, files: string[]): string | null {
   if (!sourceFile) return null
