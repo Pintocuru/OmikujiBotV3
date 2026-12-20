@@ -1,7 +1,14 @@
 <!-- src/editor/parts/BaseEditDialog.vue -->
 <!-- BaseDialog に「キャンセル / 保存して閉じる」と左右サイドバーを足したもの。即時反映で良いなら BaseDialog を直接使う -->
 <template>
-  <BaseDialog :open="open" :title="title" :icon="icon" :size="size" @update:open="onUpdateOpen">
+  <BaseDialog
+    :open="open"
+    :title="title"
+    :icon="icon"
+    :size="size"
+    :persistent="persistent"
+    @update:open="onUpdateOpen"
+  >
     <!-- 本体: 左サイドバー・メイン・右サイドバー。高さは bodyClass で呼び出し側が決める -->
     <div class="flex min-h-0 divide-x divide-base-300" :class="bodyClass">
       <div v-if="$slots['sidebar-left']" class="hidden md:flex w-60 shrink-0 flex-col bg-base-100">
@@ -29,13 +36,13 @@
           <slot name="footer-info" />
         </div>
 
-        <div class="flex gap-2">
-          <button class="btn btn-sm btn-ghost" @click="handleCancel">{{ t('editorUi.editDialog.cancel') }}</button>
-          <button class="btn btn-sm btn-primary gap-2" :disabled="saveDisabled" @click="handleSave">
-            <Check class="w-4 h-4" />
-            {{ t('editorUi.editDialog.saveClose') }}
-          </button>
-        </div>
+        <DialogActions
+          :confirm-label="t('editorUi.editDialog.saveClose')"
+          :confirm-icon="Check"
+          :confirm-disabled="saveDisabled"
+          @cancel="handleCancel"
+          @confirm="handleSave"
+        />
       </div>
     </template>
   </BaseDialog>
@@ -46,6 +53,7 @@
   import { useI18n } from 'vue-i18n'
   import { Check } from '@lucide/vue'
   import BaseDialog from '@/editor/parts/BaseDialog.vue'
+  import DialogActions from '@/editor/parts/DialogActions.vue'
   import type { LucideIconName } from '@/common/LucideIcon/useLucideIcon'
 
   const { t } = useI18n()
@@ -58,8 +66,9 @@
       size?: 'xl' | '2xl' | '3xl' | '4xl' | '5xl' | '6xl' // ダイアログ幅
       bodyClass?: string // 本体の高さ等(Tailwind クラスは完全な文字列で渡す)
       alwaysShowRightSidebar?: boolean // true なら右サイドバーを lg 未満でも表示
+      persistent?: boolean // true の間は、外側のクリックと Esc で閉じない(編集中の内容を守る。キャンセル・×は有効)
     }>(),
-    { saveDisabled: false, size: '3xl', bodyClass: 'h-[70vh]', alwaysShowRightSidebar: false }
+    { saveDisabled: false, size: '3xl', bodyClass: 'h-[70vh]', alwaysShowRightSidebar: false, persistent: false }
   )
 
   const emit = defineEmits<{
@@ -79,7 +88,7 @@
     open.value = false
   }
 
-  // BaseDialog 側の ×・バックドロップ・Esc はキャンセル扱い
+  // BaseDialog 側の ×・バックドロップ・Esc はキャンセル扱い(persistent の間は ×だけ)
   const onUpdateOpen = (value: boolean) => {
     if (!value) handleCancel()
   }

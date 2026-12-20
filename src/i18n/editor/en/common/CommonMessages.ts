@@ -15,6 +15,7 @@ export const commonMessages = {
       duplicate: 'Duplicate',
       duplicateSuccess: 'Item duplicated',
       edit: 'Edit',
+      menu: 'Menu',
       moveDown: 'Move layer down',
       moveUp: 'Move layer up',
       regenerate: 'Regenerate',

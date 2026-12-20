@@ -11,28 +11,8 @@
   import { computed } from 'vue'
   import { useI18n } from 'vue-i18n'
   import type { DaisyUIColorType } from '@/types/core'
-  import type { commonMessages } from '@/i18n/editor/ja/common/CommonMessages'
   import { LucideIconName, resolveLucideIcon } from '@/common/LucideIcon/useLucideIcon'
-
-  type CommonAction = keyof typeof commonMessages.common.actions
-
-  const actionIcons: Partial<Record<CommonAction, LucideIconName>> = {
-    add: 'Plus',
-    addValue: 'Plus',
-    delete: 'Trash2',
-    duplicate: 'CopyPlus',
-    copyJson: 'Copy',
-    pasteJson: 'ClipboardPaste',
-    open: 'ExternalLink',
-    unlink: 'Unlink',
-    stop: 'Square',
-    drawTest: 'Dices',
-    edit: 'Pencil',
-    moveUp: 'ArrowUp',
-    moveDown: 'ArrowDown',
-    regenerate: 'RefreshCw',
-    clear: 'Eraser',
-  }
+  import { actionIcons, type CommonAction } from '@/editor/parts/actionIcons'
 
   // Tailwind が拾えるよう、クラス名は完全な文字列で書く(動的に組み立てない)
   const solidClass: Record<DaisyUIColorType | 'ghost', string> = {

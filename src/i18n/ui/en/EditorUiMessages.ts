@@ -4,8 +4,7 @@ export const editorUiMessages = {
   editorUi: {
     dialog: { close: 'Close' },
     help: { open: 'Show help' },
-    editDialog: { cancel: 'Cancel', saveClose: 'Save and close' },
-    menu: { duplicate: 'Duplicate', copyJson: 'Copy JSON', pasteJson: 'Paste JSON', delete: 'Delete' },
+    editDialog: { saveClose: 'Save and close' },
     characterPicker: { noImage: 'No image' },
     externalLink: { open: 'Open site' },
     colorPicker: {

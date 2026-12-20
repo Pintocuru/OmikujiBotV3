@@ -28,6 +28,7 @@ export function isInlineRandomSyntax(input: string): boolean {
 /**
  * インライン値をパースして配列として取得
  * 'value1','value2','value3' -> ['value1', 'value2', 'value3']
+ * 値の中の ' " \ は、\' \" \\ と書く(例: 'it\'s' -> it's)
  */
 export function parseInlineValues(input: string): string[] {
   const values: string[] = []
@@ -38,8 +39,15 @@ export function parseInlineValues(input: string): string[] {
   for (let i = 0; i < input.length; i++) {
     const char = input[i]
 
+    // バックスラッシュのエスケープ: \' \" \\ は、記号そのものとして扱う
+    if (char === '\\' && (input[i + 1] === "'" || input[i + 1] === '"' || input[i + 1] === '\\')) {
+      current += input[i + 1]
+      i++
+      continue
+    }
+
     // クォートの判定
-    if ((char === "'" || char === '"') && (i === 0 || input[i - 1] !== '\\')) {
+    if (char === "'" || char === '"') {
       if (!inQuote) {
         inQuote = true
         quoteChar = char

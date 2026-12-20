@@ -49,12 +49,12 @@
     </div>
 
     <template #actions>
-      <ModalFooterActions
+      <DialogActions
         class="w-full"
-        :on-cancel="importManager.closePreviewModal"
-        :on-save="handleImportConfirm"
-        :save-name="t('presetImport.import')"
-        :disabled="!importManager.enabledCategories.value.length || !importManager.previewData.value"
+        :confirm-label="t('presetImport.import')"
+        :confirm-disabled="!importManager.enabledCategories.value.length || !importManager.previewData.value"
+        @cancel="importManager.closePreviewModal"
+        @confirm="handleImportConfirm"
       />
     </template>
   </BaseDialog>
@@ -66,7 +66,7 @@
   import { useImportManager } from './composables/useImportManager'
   import CategoryConfigSection from './CategoryConfigSection.vue'
   import ComponentConfigSection from './ComponentConfigSection.vue'
-  import ModalFooterActions from '@/editor/parts/ModalFooterActions.vue'
+  import DialogActions from '@/editor/parts/DialogActions.vue'
   import BaseDialog from '@/editor/parts/BaseDialog.vue'
   import { ComponentImportConfig } from '@/editor/types'
   import { UiKind } from '@/types/OmikujiData'

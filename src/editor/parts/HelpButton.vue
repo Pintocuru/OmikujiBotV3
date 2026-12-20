@@ -1,7 +1,7 @@
 <!-- src/editor/parts/HelpButton.vue -->
 <!-- はてなボタン。押すと説明ダイアログを開く。説明の中身はデフォルトスロットに書く(どの画面でも使い回せる) -->
 <template>
-  <div class="tooltip tooltip-top" :data-tip="t('editorUi.help.open')">
+  <div class="tooltip tooltip-top" :data-tip="t('editorUi.help.open')" v-bind="$attrs">
     <button
       ref="buttonRef"
       type="button"
@@ -32,6 +32,9 @@
   import { CircleHelp } from '@lucide/vue'
   import BaseDialog from '@/editor/parts/BaseDialog.vue'
   import { resolveTeleportTheme } from '@/editor/parts/composables/resolveTeleportTheme'
+
+  // ルートが2つ(ボタン + Teleport)なので、親から渡された class などはボタン側に付ける
+  defineOptions({ inheritAttrs: false })
 
   const { t } = useI18n()
 

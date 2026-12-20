@@ -7,6 +7,10 @@
       role="radio"
       :aria-checked="modelValue === ''"
       class="flex flex-col items-center rounded-lg transition cursor-pointer"
+      :class="[
+        'p-1 gap-1',
+        modelValue === '' ? 'bg-primary text-primary-content' : 'border-2 border-base-300 hover:border-primary',
+      ]"
       :aria-label="emptyLabel ?? t('common.none')"
       @click="modelValue = ''"
     >

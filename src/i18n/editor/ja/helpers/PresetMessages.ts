@@ -1,8 +1,5 @@
 // src/i18n/editor/ja/helpers/PresetMessages.ts
 export const presetMessages = {
-  modalFooter: {
-    save: '保存',
-  },
   saveIssues: {
     count: '{count}件',
     title: '読み込み時に{count}件を除外しています',
