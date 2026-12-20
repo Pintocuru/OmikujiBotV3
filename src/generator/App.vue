@@ -56,6 +56,8 @@
   import DataMismatchNotice from '@/common/buildValidation/DataMismatchNotice.vue'
   import { defineGuardedAsyncComponent } from '@/common/buildValidation/guardedAsyncComponent'
   import { formatUnsupportedBrief, validateAgainstBuild } from '@/common/buildValidation/validateAgainstBuild'
+  import { generatorApi } from '@/manager/services/generatorApi'
+  import { useManagerStore } from '@/manager/stores/useManagerStore'
 
   const appStore = useAppStore()
   const fontFamilyStyle = computed(() => resolveFontFamilyStyle(appStore.data.ui.fontFamily))
@@ -99,7 +101,21 @@
   const mismatches = computed(() => validateAgainstBuild(appStore.data))
 
   const { initialize, dispose } = useAppInitializer()
-  onMounted(initialize)
-  onUnmounted(dispose)
+
+  // サーバー(プラグイン)接続状態: エディターと同じく定期的に確認し、レイアウトやトリガーの server 条件が読めるようにする
+  const managerStore = useManagerStore()
+  let healthCheckTimer: ReturnType<typeof setInterval> | undefined
+  const checkServerConnection = async () => {
+    managerStore.isServerConnected = await generatorApi.getHealth()
+  }
+  onMounted(() => {
+    initialize()
+    void checkServerConnection()
+    healthCheckTimer = setInterval(() => void checkServerConnection(), 5000)
+  })
+  onUnmounted(() => {
+    dispose()
+    if (healthCheckTimer) clearInterval(healthCheckTimer)
+  })
   useRuleProcessor()
 </script>
