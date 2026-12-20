@@ -5,7 +5,10 @@ import { eventItem, makeData } from './jsonMergeTestData'
 
 describe('mergeOmikujiData', () => {
   it('events は連結し、assets は同じキーなら後のデータで上書きする', () => {
-    const a = makeData({ events: { comments: [eventItem('a')] }, assets: { mikuji: { x: { key: 'x', from: 'a' }, y: { key: 'y' } } } })
+    const a = makeData({
+      events: { comments: [eventItem('a')] },
+      assets: { mikuji: { x: { key: 'x', from: 'a' }, y: { key: 'y' } } },
+    })
     const b = makeData({ events: { comments: [eventItem('b')] }, assets: { mikuji: { x: { key: 'x', from: 'b' } } } })
 
     const merged = mergeOmikujiData(a, b)

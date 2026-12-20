@@ -94,7 +94,9 @@ const open = (request: Omit<DialogRequest, 'id' | 'resolve'>): Promise<DialogRes
 
     setTimeout(() => {
       if (hostCount === 0 && dialogRequests.value.some((r) => r.id === id)) {
-        console.warn('[dialog] DialogHost が配置されていないため、ダイアログを表示できません (App に <DialogHost /> を置いてください)')
+        console.warn(
+          '[dialog] DialogHost が配置されていないため、ダイアログを表示できません (App に <DialogHost /> を置いてください)'
+        )
       }
     }, HOST_MISSING_WARN_MS)
   })

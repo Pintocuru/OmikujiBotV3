@@ -1,4 +1,4 @@
-// tools/viteBuild/processors/json/UpdateJsonMetadata.ts
+// tools/viteBuild/processors/json/BuildJson.ts
 import fs from 'fs'
 import path from 'path'
 import { PackageJsonType } from '@/types/core'
