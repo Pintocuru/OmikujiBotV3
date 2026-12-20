@@ -10,13 +10,13 @@
     />
 
     <!-- クールダウンのブロックやエラーの通知(右下。設定がオンのときだけ中身が出る。UI・layout の設定に関係なく表示) -->
-    <NoticeWidget :class="fontFamily" />
+    <NoticeWidget :style="fontFamilyStyle" />
 
     <!-- 初期化完了後のメイン表示 -->
     <div
       v-if="appStore.status === 'ready' && appStore.hasData"
       class="h-screen overflow-hidden"
-      :class="[fontFamily]"
+      :style="fontFamilyStyle"
       data-theme="transparent"
     >
       <!-- このビルドで未登録の UI / layout / gameScript をデータが使っている: 無表示にせず「データ不一致」を表示 -->
@@ -42,7 +42,7 @@
 <script setup lang="ts">
   import { computed, onMounted, onUnmounted } from 'vue'
   import { UiKind } from '@/types/OmikujiData'
-  import { resolveFontFamilyClass } from '@/common/FontFamily/fontFamily'
+  import { resolveFontFamilyStyle } from '@/common/FontFamily/fontFamily'
   import { isFileProtocol } from '@/common/AppEnv'
   import { useAppInitializer } from '@/generator/composables/useAppInitializer'
   import { useRuleProcessor } from '@/generator/composables/useRuleProcessor'
@@ -57,7 +57,7 @@
   import { validateAgainstBuild } from '@/common/buildValidation/validateAgainstBuild'
 
   const appStore = useAppStore()
-  const fontFamily = computed(() => resolveFontFamilyClass(appStore.data.ui.fontFamily))
+  const fontFamilyStyle = computed(() => resolveFontFamilyStyle(appStore.data.ui.fontFamily))
 
   // settings に設定がある UI だけ表示
   // defineGuardedAsyncComponent は呼ぶたびに新しいコンポーネント定義を作る。

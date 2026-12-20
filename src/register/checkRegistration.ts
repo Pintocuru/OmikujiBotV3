@@ -8,7 +8,7 @@ import { uiKindIcons } from '@/maps/OmikujiData'
 import { getUiMessageSpec } from '@/types/generator/scripts/BotMessageSlotMap'
 import { getRegisteredGameScriptKeys } from '@/games/gameScriptRegistry'
 import { getGameScriptMeta } from '@/games/gameScriptMeta'
-import { gameIcons, gameLinksMap } from '@/maps/games'
+import { gameIcons } from '@/maps/games'
 import { consoleViewMap } from '@/console/maps/ConsoleViewMap'
 import { getConsoleViewLoader, getRegisteredConsoleViewLoaderKeys } from '@/console/consoleRegistry'
 
@@ -42,11 +42,10 @@ export const collectRegistrationProblems = (): string[] => {
     }
   }
 
-  // ゲームスクリプト: loader・meta・アイコン・リンクがそろっているか
+  // ゲームスクリプト: loader・meta・アイコンがそろっているか
   for (const key of getRegisteredGameScriptKeys()) {
     if (!getGameScriptMeta(key)) problems.push(`ゲームスクリプト ${key}: meta が未登録`)
     if (!gameIcons[key]) problems.push(`ゲームスクリプト ${key}: アイコンが未登録`)
-    if (!gameLinksMap[key]) problems.push(`ゲームスクリプト ${key}: リンク情報が未登録`)
   }
 
   // コンソール画面: loader と meta が対になっているか

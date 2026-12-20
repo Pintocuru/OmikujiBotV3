@@ -1,5 +1,5 @@
 // src/editor/assets/characters/components/image/composables/probeMedia.ts
-import { isVideoPath } from '@/maps/common/ImageExtensionMap'
+import { isVideoPath } from '@/common/LayerImage/mediaPath'
 
 /** 読み込みを待つ上限。存在しない URL は普通すぐ失敗するので、これは応答が止まったときの保険 */
 const DEFAULT_TIMEOUT_MS = 4000

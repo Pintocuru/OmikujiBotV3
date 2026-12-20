@@ -1,14 +1,14 @@
 // src/maps/engine/trigger/GiftConditionMap.ts
-import { GiftConditionType } from '@/types/engine/trigger'
+import { giftTierRanges, type GiftTierType } from '@/types/engine/trigger'
 
-/** ギフト金額帯のUI表示(判定境界は TriggerHelpers.getGiftTier と一致させる) */
-export const giftConditionMap: Record<Exclude<GiftConditionType, 'all'>, string> = {
-  blue: '<¥200',
-  lightBlue: '¥200-499',
-  green: '¥500-999',
-  yellow: '¥1000-1999',
-  orange: '¥2000-4999',
-  pink: '¥5000-9999',
-  red: '¥10000-19999',
-  purple: '¥20000+',
-}
+/**
+ * ギフト金額帯のUI表示(giftTierRanges から作るので、判定の境界と必ず一致する)
+ * 例: '<¥200' / '¥200-499' / '¥20000+'
+ */
+export const giftConditionMap = Object.fromEntries(
+  giftTierRanges.map(({ key, min }, index) => {
+    const next = giftTierRanges[index + 1]?.min
+    const label = index === 0 ? `<¥${next}` : next === undefined ? `¥${min}+` : `¥${min}-${next - 1}`
+    return [key, label]
+  })
+) as Record<GiftTierType, string>

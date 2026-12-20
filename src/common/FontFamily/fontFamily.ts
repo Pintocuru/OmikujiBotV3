@@ -1,30 +1,45 @@
 // src/common/FontFamily/fontFamily.ts
+import type { CSSProperties } from 'vue'
 import { fontFamilyMap } from '@/maps/OmikujiData'
 import { FontFamilyType } from '@/types/OmikujiData'
 
-const loadedFonts = new Set<string>()
+const loadedFonts = new Set<FontFamilyType>()
 
 /**
- * フォントのクラス名を返す。
- * googleFontsUrl が設定されている場合、未読み込みなら <link> を動的挿入する(副作用あり。同じフォントは 1 回だけ)。
+ * Google Fonts を読み込む(副作用あり。未読み込みなら <link> を動的挿入する。同じフォントは 1 回だけ)
  */
-export const resolveFontFamilyClass = (font?: FontFamilyType): string => {
-  if (font === undefined) return ''
-  const entry = fontFamilyMap[font] ?? fontFamilyMap.default
-  if (entry.googleFontsUrl && !loadedFonts.has(font)) {
-    const link = document.createElement('link')
-    link.rel = 'stylesheet'
-    link.href = entry.googleFontsUrl
-    // 読み込みに失敗したら、次回また試せるようにする
-    link.addEventListener('error', () => {
-      loadedFonts.delete(font)
-      link.remove()
-    })
-    document.head.appendChild(link)
-    loadedFonts.add(font)
-  }
-  return entry.className ?? ''
+export const loadFontFamily = (font: FontFamilyType) => {
+  const entry = fontFamilyMap[font]
+  if (!entry?.googleFontsUrl || loadedFonts.has(font)) return
+  const link = document.createElement('link')
+  link.rel = 'stylesheet'
+  link.href = entry.googleFontsUrl
+  // 読み込みに失敗したら、次回また試せるようにする
+  link.addEventListener('error', () => {
+    loadedFonts.delete(font)
+    link.remove()
+  })
+  document.head.appendChild(link)
+  loadedFonts.add(font)
 }
 
-/** @deprecated composable ではないため resolveFontFamilyClass に改名した。Product 側の移行が終わるまでの別名 */
-export const useFontFamily = resolveFontFamilyClass
+/**
+ * フォントを当てる style を返す(読み込みはしない)
+ */
+export const getFontStyle = (font?: FontFamilyType): CSSProperties => {
+  const entry = fontFamilyMap[font ?? 'default'] ?? fontFamilyMap.default
+  return {
+    fontFamily: entry.family || undefined,
+    fontWeight: entry.weight,
+  }
+}
+
+/**
+ * フォントを読み込み、当てる style を返す。`:style="resolveFontFamilyStyle(fontFamily)"` の形で使う
+ * font が undefined のときは何も読み込まず、style も空
+ */
+export const resolveFontFamilyStyle = (font?: FontFamilyType): CSSProperties => {
+  if (font === undefined) return {}
+  loadFontFamily(font)
+  return getFontStyle(font)
+}

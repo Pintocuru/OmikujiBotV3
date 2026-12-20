@@ -1,6 +1,6 @@
 <!-- src/ui/game/GameRanking/GameRankingSelector.vue -->
 <template>
-  <div class="relative" :class="resolveFontFamilyClass(fontFamily)">
+  <div class="relative" :style="resolveFontFamilyStyle(fontFamily)">
     <component :is="currentComponent" v-if="currentComponent" :rankingMessages="rankingMessages" :settings="settings" />
     <div v-else-if="editorPreview && loadError" class="alert alert-error" role="alert">
       {{ $t(loadError.key, { id: loadError.id }) }}
@@ -13,7 +13,7 @@
   import type { GameRankingType } from '@/types/ui'
   import { BotMessageRankingType } from '@/types/generator'
   import { FontFamilyType } from '@/types/OmikujiData'
-  import { resolveFontFamilyClass } from '@/common/FontFamily/fontFamily'
+  import { resolveFontFamilyStyle } from '@/common/FontFamily/fontFamily'
   import { getGameRankingComponent } from './GameRankingRegistry'
   import { notifyGameRankingComponentIssue } from './notifyGameRankingComponentIssue'
 

@@ -2,7 +2,6 @@
 import { createApp, type Component } from 'vue'
 import { createPinia } from 'pinia'
 import { MotionPlugin } from '@vueuse/motion'
-import '@assets/styles/font.css'
 
 type RootProps = Record<string, unknown>
 

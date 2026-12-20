@@ -15,6 +15,7 @@
 
 <script setup lang="ts">
   import { computed } from 'vue'
+  import { isVideoPath } from './mediaPath'
 
   const props = withDefaults(
     defineProps<{
@@ -29,6 +30,5 @@
     error: []
   }>()
 
-  // クエリ文字列（?v= 等）付きでも動画と判定できるように末尾一致を緩める
-  const isVideo = computed(() => /\.(webm|mp4)(?:[?#].*)?$/i.test(props.src))
+  const isVideo = computed(() => isVideoPath(props.src))
 </script>

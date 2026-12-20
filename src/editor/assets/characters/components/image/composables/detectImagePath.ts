@@ -1,7 +1,9 @@
 // src/editor/assets/characters/components/image/composables/detectImagePath.ts
 import { getImagePath } from '@/common/AppEnv'
-import { imageExtensions } from '@/maps/common/ImageExtensionMap'
 import { probeMedia } from './probeMedia'
+
+/** 自動検出する拡張子。並びが優先順位 (既定パッケージが webp のため webp が先頭) */
+const imageExtensions = ['webp', 'png', 'gif', 'jpg', 'jpeg', 'svg', 'webm', 'mp4'] as const
 
 type DetectOptions = {
   /** キャラクターのキー (パスの先頭) */
