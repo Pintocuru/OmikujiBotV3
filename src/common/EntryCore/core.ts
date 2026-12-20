@@ -2,6 +2,7 @@
 import { createApp, type Component } from 'vue'
 import { createPinia } from 'pinia'
 import { MotionPlugin } from '@vueuse/motion'
+import { isDev } from '@/common/AppEnv'
 
 type RootProps = Record<string, unknown>
 
@@ -11,7 +12,8 @@ export function createBaseApp(AppComponent: Component, props?: RootProps) {
 
   app.config.errorHandler = (err, instance) => {
     console.error('エラー:', err)
-    if (instance) {
+    // props/data/el の丸ごと出力は視聴者情報等が混ざるため開発時のみ
+    if (isDev && instance) {
       console.log('props:', instance.$props)
       console.log('data:', instance.$data)
       console.log('el:', instance.$el)
