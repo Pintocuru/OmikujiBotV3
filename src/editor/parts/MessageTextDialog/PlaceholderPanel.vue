@@ -84,59 +84,22 @@
           </div>
         </div>
 
-        <!-- 展開: 値一覧 -->
+        <!-- 展開: 挿入ボタン + 値一覧 -->
         <div v-if="expandedKeys.has(ph.key)" class="bg-base-200/60 px-2 pb-2">
           <button class="btn btn-sm btn-secondary w-full gap-2 mt-1 mb-2" @click="emit('insert', ph.key)">
             <CornerDownLeft class="w-4 h-4" />
             {{ t('scenarioStep.placeholderPanel.insertKey', { ph: `<<${ph.key}>>` }) }}
           </button>
 
+          <!-- 値一覧(読み取り専用。値の編集はプレースホルダーの管理画面で行う) -->
           <div class="space-y-1">
-            <div
-              v-for="(val, idx) in handleNormalizedValues(ph.values)"
-              :key="idx"
-              class="flex items-center gap-1 group"
-            >
+            <div v-for="(val, idx) in handleNormalizedValues(ph.values)" :key="idx" class="flex items-center gap-1">
               <span class="badge badge-xs badge-ghost font-mono shrink-0">{{ val.weight }}</span>
-              <input
-                type="text"
-                class="input input-xs flex-1 font-mono text-xs"
-                :value="val.content"
-                @change="updatePlaceholderValue(ph.key, idx, $event)"
-              />
-              <IconButton
-                action="delete"
-                size="sm"
-                circle
-                class="opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 shrink-0"
-                @click="removePlaceholderValue(ph.key, idx)"
-              />
+              <span class="flex-1 min-w-0 truncate font-mono text-xs" :title="val.content">{{ val.content }}</span>
             </div>
           </div>
-
-          <IconButton action="addValue" size="sm" block class="w-full mt-1" @click="addPlaceholderValue(ph.key)" />
         </div>
       </div>
-
-      <!-- 新規プレースホルダー追加フォーム -->
-      <div v-if="showAddPlaceholder" class="px-3 py-2 border-b border-base-300 bg-warning/10 shrink-0">
-        <p class="text-xs font-semibold text-warning mb-1">{{ t('scenarioStep.placeholderPanel.newTitle') }}</p>
-        <div class="flex gap-1">
-          <input
-            v-model="newPlaceholderKey"
-            type="text"
-            class="input input-xs flex-1 font-mono"
-            :placeholder="t('scenarioStep.placeholderPanel.keyPlaceholder')"
-            @keydown.enter="createNewPlaceholder"
-          />
-          <button class="btn btn-xs btn-secondary" :disabled="!canCreatePlaceholder" @click="createNewPlaceholder">
-            {{ t('scenarioStep.placeholderPanel.create') }}
-          </button>
-        </div>
-      </div>
-
-      <!-- プレースホルダーを追加 -->
-      <IconButton action="add" variant="secondary" @click="showAddPlaceholder = !showAddPlaceholder" />
     </div>
   </div>
 </template>
@@ -147,7 +110,6 @@
   import { usePlaceholderEditor } from './composables/usePlaceholderEditor'
   import { toRef } from 'vue'
   import { handleNormalizedValues } from '@/types/OmikujiData'
-  import IconButton from '@/editor/parts/IconButton.vue'
 
   const { t } = useI18n()
 
@@ -160,18 +122,5 @@
     openInlinePh: []
   }>()
 
-  const {
-    showAddPlaceholder,
-    newPlaceholderKey,
-    expandedKeys,
-    defaultPlaceholderList,
-    sortedUserPlaceholders,
-    usedKeys,
-    canCreatePlaceholder,
-    togglePlaceholder,
-    updatePlaceholderValue,
-    removePlaceholderValue,
-    addPlaceholderValue,
-    createNewPlaceholder,
-  } = usePlaceholderEditor(toRef(props, 'draftText'))
+  const { expandedKeys, defaultPlaceholderList, sortedUserPlaceholders, usedKeys, togglePlaceholder } = usePlaceholderEditor(toRef(props, 'draftText'))
 </script>
