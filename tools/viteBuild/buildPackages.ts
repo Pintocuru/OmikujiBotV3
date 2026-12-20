@@ -6,7 +6,7 @@ import { executePackageBuild } from './core/BuildExecutor'
 import { buildVendor } from './core/ViteRunner'
 import { cleanStaleOutputs } from './utils/CleanOutputs'
 import { buildZipFolders } from './utils/ZipBuilder'
-import { runPreBuildChecks } from './utils/CheckRunner'
+import { runPackageRegistrationChecks, runPreBuildChecks } from './utils/CheckRunner'
 
 interface BuildPackagesOptions {
   /** 全ビルド後に、今回ビルドしたフォルダを個別に ZIP 化する (既定: true = 配布用) */
@@ -32,6 +32,9 @@ export async function buildPackages(definitions: PackageDefinition[], options: B
   // 型チェックと依存関係チェックは全体で1回だけ (ソースが前回成功時と同じなら飛ばす)
   // 失敗しても前回の成果物が残るよう、dist を触る前に行う
   runPreBuildChecks(PROJECT_ROOT)
+
+  // 登録検査(register.test.ts)は、今回ビルドするパッケージだけ。ソースの変更に関係なく毎回行う
+  runPackageRegistrationChecks(PROJECT_ROOT, definitions)
 
   // 古い出力が ZIP に混ざらないよう、今回ビルドするパッケージのぶんだけ消す
   cleanStaleOutputs(PROJECT_ROOT, configs)

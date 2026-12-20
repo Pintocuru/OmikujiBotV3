@@ -3,6 +3,7 @@ import crypto from 'crypto'
 import fs from 'fs'
 import path from 'path'
 import { execSync } from 'child_process'
+import type { PackageDefinition } from '@tools/types/ViteBuild'
 
 /** ビルド前に通すチェック */
 export const CHECKS = [
@@ -112,5 +113,40 @@ export function runPreBuildChecks(projectRoot: string, options: { force?: boolea
     cache[name] = current
     fs.mkdirSync(path.dirname(cacheFile), { recursive: true })
     fs.writeFileSync(cacheFile, JSON.stringify(cache, null, 2))
+  }
+}
+
+/**
+ * ビルドするパッケージの register.test.ts を実行する (登録検査)
+ * - manifest の登録失敗(componentSets の指定ミスなど)や、同梱データと登録内容の不一致を、
+ *   配布物を作る前に見つける (起動してから気づくと、OBS では原因が見えない)
+ * - 失敗時は throw (ビルドを止める)。register.test.ts が無いパッケージ(Console 専用など)は飛ばす
+ * - 本体と Product はテストの対象設定(OMIKUJI_TEST_TARGET)が違うので、分けて実行する
+ */
+export function runPackageRegistrationChecks(projectRoot: string, definitions: readonly PackageDefinition[]) {
+  const productsRoot = path.resolve(projectRoot, 'products')
+  const isProduct = (dir: string) => {
+    const relative = path.relative(productsRoot, dir)
+    return relative !== '' && !relative.startsWith('..') && !path.isAbsolute(relative)
+  }
+
+  const groups: Record<'engine' | 'product', string[]> = { engine: [], product: [] }
+  for (const { key, dir } of definitions) {
+    const testFile = path.join(dir, 'register.test.ts')
+    if (!fs.existsSync(testFile)) {
+      console.log(`⏭️ 登録検査: ${key} は register.test.ts が無いので飛ばします`)
+      continue
+    }
+    groups[isProduct(dir) ? 'product' : 'engine'].push(path.relative(projectRoot, testFile).replace(/\\/g, '/'))
+  }
+
+  for (const [target, files] of Object.entries(groups)) {
+    if (files.length === 0) continue
+    console.log(`🔍 登録検査を実行中 (${files.length} パッケージ: ${target})...`)
+    execSync(`npx vitest run ${files.map((f) => `"${f}"`).join(' ')}`, {
+      stdio: 'inherit',
+      cwd: projectRoot,
+      env: { ...process.env, OMIKUJI_TEST_TARGET: target },
+    })
   }
 }

@@ -31,6 +31,14 @@ export const uiSettingsCore = {
           gameScript: 'ゲームスクリプト: {key}',
         },
         separator: '、',
+        from: {
+          settings: 'UI設定',
+          layout: 'レイアウト設定',
+          messageStep: 'シナリオ「{scenario}」のメッセージ',
+          gameScriptStep: 'シナリオ「{scenario}」のゲームスクリプト',
+          more: '他{count}件',
+          wrap: '({details})',
+        },
         devOpenTitle: '開発版のため未対応データを開きました',
         layoutRepairedTitle: 'レイアウトを既定に戻しました',
         layoutRepaired:

@@ -9,6 +9,7 @@ vi.mock('@/common/buildValidation/guardedAsyncComponent', () => ({
 
 import { manifest } from './manifest'
 import { collectManifestEditorProblems, registerForEditor } from '@/register/manifest/registerManifest'
+import { collectPresetProblems } from '@tools/JsonMerge/presetBuildCheck'
 import { collectRegistrationProblems } from '@/register/checkRegistration'
 import { resolveManifestEditors } from '@/register/editor/uiEditorAttachments'
 import { getRegisteredLayoutKeys, getRegisteredUiKinds } from '@/ui/uiRegistry'
@@ -33,5 +34,9 @@ describe('packages/GouseiSuika の登録(main + editor)', () => {
     expect(getRegisteredLayoutKeys()).toEqual(['gameRanking'])
     expect(getLayoutUis('gameRanking')).toEqual(['gameRanking'])
     expect(Object.keys(getUiComponentSets('gameRanking'))).toEqual(['standard'])
+  })
+
+  it('ビルドで同梱されるデータ(jsonMerge の取り込み後)が、このパッケージの登録内容で動く', async () => {
+    expect(await collectPresetProblems('GouseiSuika.json', import.meta.url)).toEqual([])
   })
 })

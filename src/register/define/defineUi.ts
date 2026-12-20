@@ -81,7 +81,11 @@ export const registerUiRuntimes = (defs: readonly UiRuntimeDefinition[], compone
   if (componentSets) {
     for (const kind of Object.keys(componentSets)) {
       if (!kinds.has(kind)) {
-        throw new Error(`manifest.componentSets: UI "${kind}" はこのパッケージで使われていません`)
+        throw new Error(
+          `manifest.componentSets: UI "${kind}" はこのパッケージで使われていません。` +
+            `レイアウト定義の uis に "${kind}" を追加する(レイアウトの Vue にも表示部品を置く)か、` +
+            `componentSets から "${kind}" を外してください(このパッケージが使う UI: ${[...kinds].join(', ') || 'なし'})`
+        )
       }
     }
   }
