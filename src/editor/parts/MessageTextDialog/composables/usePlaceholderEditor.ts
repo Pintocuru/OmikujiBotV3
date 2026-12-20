@@ -1,8 +1,7 @@
 // src/editor/parts/MessageTextDialog/composables/usePlaceholderEditor.ts
-import { computed, Ref, ref } from 'vue'
+import { computed, ref, type Ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { PlaceholderSchema, PlaceholderType, handleNormalizedValues } from '@/types/OmikujiData'
-import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
+import type { PlaceholderType } from '@/types/OmikujiData'
 import { useGetAssetData } from '@/editor/stores/useGetAssetData'
 import { defaultPlaceholderMap } from '@/maps/engine/placeholder/DefaultPlaceholderMap'
 import { defaultPlaceholderLabel } from '@/types/engine'
@@ -12,11 +11,8 @@ const PLACEHOLDER_ID_PATTERN = /^[a-zA-Z0-9_]+$/
 
 export function usePlaceholderEditor(draftText: Ref<string>) {
   const { t } = useI18n()
-  const omikujiStore = useOmikujiStore()
   const { getAssets } = useGetAssetData()
 
-  const showAddPlaceholder = ref(false)
-  const newPlaceholderKey = ref('')
   const expandedKeys = ref<Set<string>>(new Set())
 
   // data.placeholders のマップ（isPlaceholder=false なら空）
@@ -45,16 +41,6 @@ export function usePlaceholderEditor(draftText: Ref<string>) {
     })
   })
 
-  // 新規作成できるキーか(形式が正しく、ユーザー定義・デフォルトのどれとも重複しない)
-  const canCreatePlaceholder = computed(() => {
-    const key = newPlaceholderKey.value.trim()
-    return (
-      PLACEHOLDER_ID_PATTERN.test(key) &&
-      !(key in placeholderMap.value) &&
-      !(defaultPlaceholderLabel as readonly string[]).includes(key)
-    )
-  })
-
   // テキスト内で使用中のキー
   const usedKeys = computed<Set<string>>(() => {
     const set = new Set<string>()
@@ -73,57 +59,11 @@ export function usePlaceholderEditor(draftText: Ref<string>) {
     expandedKeys.value = s
   }
 
-  // プレースホルダー値の更新
-  const updatePlaceholderValue = (phKey: string, idx: number, e: Event) => {
-    const ph = placeholderMap.value[phKey]
-    if (!ph) return
-    const vals = handleNormalizedValues(ph.values)
-    vals[idx] = { ...vals[idx], content: (e.target as HTMLInputElement).value }
-    omikujiStore.updateAsset('placeholders', phKey, { ...ph, values: vals })
-  }
-
-  const removePlaceholderValue = (phKey: string, idx: number) => {
-    const ph = placeholderMap.value[phKey]
-    if (!ph) return
-    const vals = handleNormalizedValues(ph.values).filter((_, i) => i !== idx)
-    omikujiStore.updateAsset('placeholders', phKey, {
-      ...ph,
-      values: vals.length ? vals : [{ weight: 1, content: '' }],
-    })
-  }
-
-  const addPlaceholderValue = (phKey: string) => {
-    const ph = placeholderMap.value[phKey]
-    if (!ph) return
-    const vals = handleNormalizedValues(ph.values)
-    vals.push({ weight: 1, content: '' })
-    omikujiStore.updateAsset('placeholders', phKey, { ...ph, values: vals })
-  }
-
-  // 新規プレースホルダー作成
-  const createNewPlaceholder = () => {
-    if (!canCreatePlaceholder.value) return
-    const key = newPlaceholderKey.value.trim()
-    const parsed = PlaceholderSchema.parse({ key, name: key })
-    // 実際に付いたキーを使う(addAsset は戻り値で確定したキーを返す)
-    const createdKey = omikujiStore.addAsset('placeholders', parsed)
-    newPlaceholderKey.value = ''
-    showAddPlaceholder.value = false
-    expandedKeys.value = new Set([...expandedKeys.value, createdKey])
-  }
-
   return {
-    showAddPlaceholder,
-    newPlaceholderKey,
     expandedKeys,
     defaultPlaceholderList,
     sortedUserPlaceholders,
     usedKeys,
-    canCreatePlaceholder,
     togglePlaceholder,
-    updatePlaceholderValue,
-    removePlaceholderValue,
-    addPlaceholderValue,
-    createNewPlaceholder,
   }
 }
