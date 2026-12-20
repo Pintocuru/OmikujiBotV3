@@ -55,7 +55,10 @@ export function usePreviewBotMessages<T>(
     const seq = ++previewSeq
     const added = buildWith(selectPreset ? selectPreset() : { text: '' }, seq)
     current.value = addPosition === 'start' ? [...added, ...current.value] : [...current.value, ...added]
-    if (max !== undefined && current.value.length > max) current.value = current.value.slice(-max)
+    if (max !== undefined && current.value.length > max) {
+      // 古い分を捨てる ('end' は先頭側が古く、'start' は末尾側が古い)
+      current.value = addPosition === 'start' ? current.value.slice(0, max) : current.value.slice(-max)
+    }
   }
 
   /** 空表示の確認用 */

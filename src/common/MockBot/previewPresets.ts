@@ -28,12 +28,12 @@ export type PreviewPresetMode = 'cycle' | 'random'
 
 const pick = <T>(list: readonly T[]): T => list[Math.floor(Math.random() * list.length)]
 
-// cycle モードの「押すたびに次へ」のカウンター(テーマごと)
-const cycleCounters: Partial<Record<BotPresetKey, number>> = {}
+// cycle モードの「押すたびに次へ」のカウンター(テーマごと。カスタム文言は別に数える)
+const cycleCounters: Record<string, number | undefined> = {}
 
 /** テストで循環の起点を戻すためのヘルパー */
 export const resetPreviewCycleCounters = () => {
-  for (const key of Object.keys(cycleCounters)) delete cycleCounters[key as BotPresetKey]
+  for (const key of Object.keys(cycleCounters)) delete cycleCounters[key]
 }
 
 const omikujiToPreset = (sample: OmikujiPreset): PreviewPreset => ({
@@ -53,7 +53,7 @@ export const getPreviewMessageCount = (theme: BotPresetKey, locale: LocaleType =
 }
 
 /** 指定位置のプリセット(index は循環) */
-export const previewMessageAt = (theme: BotPresetKey, locale: LocaleType = 'ja', index: number): PreviewPreset => {
+export const previewMessageAt = (theme: BotPresetKey, locale: LocaleType, index: number): PreviewPreset => {
   if (theme === 'omikuji') {
     const list = OMIKUJI_BY_LOCALE[locale] ?? OMIKUJI_PRESETS_JA
     return omikujiToPreset(list[index % list.length]!)
@@ -76,8 +76,9 @@ export function pickPreviewMessage(
   if (custom && custom.length > 0) {
     const mode = options?.mode ?? 'cycle'
     if (mode === 'random') return { text: pick(custom) }
-    const counter = (cycleCounters[theme] ?? 0) + 1
-    cycleCounters[theme] = counter
+    const counterKey = `${theme}:custom`
+    const counter = (cycleCounters[counterKey] ?? 0) + 1
+    cycleCounters[counterKey] = counter
     return { text: custom[(counter - 1) % custom.length] }
   }
   const mode = options?.mode ?? 'cycle'

@@ -4,27 +4,27 @@
  * タイ語配信者っぽい名前（名）
  * 親しみやすく、覚えやすいニックネーム
  */
-export const MOCK_GIVEN_NAME_TH_MAP: Record<string, { label: string; avatarStyle: string }> = {
-  may: { label: 'เมย์', avatarStyle: 'lorelei' }, // May（5月生まれに多い）
-  ploy: { label: 'พลอย', avatarStyle: 'soft' }, // Ploy（宝石）
-  ice: { label: 'ไอซ์', avatarStyle: 'pixel-art' }, // Ice（英語由来）
-  bank: { label: 'แบงค์', avatarStyle: 'adventurer' }, // Bank（銀行/紙幣）
-  beer: { label: 'เบียร์', avatarStyle: 'fun-emoji' }, // Beer（ビール）
-  nam: { label: 'น้ำ', avatarStyle: 'big-ears' }, // Nam（水）
-  fa: { label: 'ฟ้า', avatarStyle: 'sunset' }, // Fa（空）
-  new: { label: 'นิว', avatarStyle: 'adventurer' }, // New（新しい）
-  ball: { label: 'บอล', avatarStyle: 'pixel-art' }, // Ball（ボール）
-  golf: { label: 'กอล์ฟ', avatarStyle: 'big-ears' }, // Golf（ゴルフ）
-  film: { label: 'ฟิล์ม', avatarStyle: 'lorelei' }, // Film（フィルム）
-  book: { label: 'บุ๊ค', avatarStyle: 'soft' }, // Book（本）
-  mind: { label: 'มายด์', avatarStyle: 'fun-emoji' }, // Mind（心）
-  fame: { label: 'เฟม', avatarStyle: 'adventurer' }, // Fame（名声）
-  mook: { label: 'มุก', avatarStyle: 'lorelei' }, // Mook（真珠）
-  look: { label: 'ลูก', avatarStyle: 'pixel-art' }, // Look（子供/果実）
-  arm: { label: 'อาร์ม', avatarStyle: 'adventurer' }, // Arm（腕）
-  ken: { label: 'เคน', avatarStyle: 'big-ears' }, // Ken（ケン）
-  james: { label: 'เจมส์', avatarStyle: 'soft' }, // James（ジェームズ）
-  belle: { label: 'เบลล์', avatarStyle: 'lorelei' }, // Belle（ベル）
+export const MOCK_GIVEN_NAME_TH_MAP: Record<string, string> = {
+  may: 'เมย์', // May（5月生まれに多い）
+  ploy: 'พลอย', // Ploy（宝石）
+  ice: 'ไอซ์', // Ice（英語由来）
+  bank: 'แบงค์', // Bank（銀行/紙幣）
+  beer: 'เบียร์', // Beer（ビール）
+  nam: 'น้ำ', // Nam（水）
+  fa: 'ฟ้า', // Fa（空）
+  new: 'นิว', // New（新しい）
+  ball: 'บอล', // Ball（ボール）
+  golf: 'กอล์ฟ', // Golf（ゴルフ）
+  film: 'ฟิล์ม', // Film（フィルム）
+  book: 'บุ๊ค', // Book（本）
+  mind: 'มายด์', // Mind（心）
+  fame: 'เฟม', // Fame（名声）
+  mook: 'มุก', // Mook（真珠）
+  look: 'ลูก', // Look（子供/果実）
+  arm: 'อาร์ม', // Arm（腕）
+  ken: 'เคน', // Ken（ケン）
+  james: 'เจมส์', // James（ジェームズ）
+  belle: 'เบลล์', // Belle（ベル）
 }
 
 export const MOCK_GIVEN_NAME_TH_LIST = Object.values(MOCK_GIVEN_NAME_TH_MAP)

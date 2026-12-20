@@ -1,7 +1,6 @@
 // src/common/migrations/index.ts
 import { OmikujiDataSchema, OmikujiDataType } from '@/types/OmikujiData'
 import { collectParseIssues, ParseIssue } from '@/types/core/ParseIssues'
-import { notify } from '@/common/Notice/notify'
 import { APP_VERSION, DATA_VERSION } from '@/version'
 import { ensureSampleCharacters } from './ensureSampleCharacters'
 import { migrateV2ToV3 } from './v2ToV3'
@@ -9,9 +8,28 @@ import { migrateV2ToV3 } from './v2ToV3'
 /** これ未満の dataVersion は旧形式（v2 以前）。v3 の形式へ変換が必要 */
 const LEGACY_DATA_VERSION_LIMIT = 3
 
+/** このアプリより新しい形式のデータ (読み込めない)。画面に出す文言は、呼び出し側が言語に合わせて作る */
+export class DataVersionError extends Error {
+  constructor(
+    readonly incomingVersion: number,
+    readonly appVersion: number
+  ) {
+    super(`This data is in v${incomingVersion} format and cannot be loaded by this app (v${appVersion}).`)
+    this.name = 'DataVersionError'
+  }
+}
+
+/** おみくじデータではない入力 (meta が無い・オブジェクトではない)。画面に出す文言は、呼び出し側が作る */
+export class NotOmikujiDataError extends Error {
+  constructor() {
+    super('This is not OmikujiBot data (meta is missing).')
+    this.name = 'NotOmikujiDataError'
+  }
+}
+
 /** データの dataVersion を数値で取得する。存在しない場合は v1 と見なす */
 function getDataVersion(data: unknown): number {
-  const v = (data as any)?.meta?.dataVersion
+  const v = (data as { meta?: { dataVersion?: unknown } } | null)?.meta?.dataVersion
   return typeof v === 'number' ? v : 1
 }
 
@@ -27,40 +45,48 @@ export function isOmikujiDataLike(data: unknown): boolean {
 export interface NormalizeResult {
   data: OmikujiDataType
   issues: ParseIssue[]
+  /** 旧形式 (v2 以前) から変換したときの、変換前後の dataVersion。変換していなければ null (知らせるかどうかは呼び出し側が決める) */
+  migration: { from: number; to: number } | null
+}
+
+export interface NormalizeOptions {
+  /**
+   * true: おみくじデータではない入力 (undefined など) を、初期データとして扱う (omikujiData.js が無いときの起動用)
+   * false (既定): NotOmikujiDataError を投げる (ユーザーが選んだファイルが違うとき、黙って空のデータにしないため)
+   */
+  allowEmpty?: boolean
+}
+
+/** 初期データ (OmikujiDataSchema の既定値 + サンプルキャラクター) */
+export function createInitialData(): OmikujiDataType {
+  return ensureSampleCharacters(
+    OmikujiDataSchema.parse({
+      meta: {
+        generatorName: 'omikuji-bot',
+        generatorVersion: APP_VERSION,
+        dataVersion: DATA_VERSION,
+      },
+    })
+  )
 }
 
 /**
  * データを現在のアプリのバージョンに合わせてマイグレーションする
  * 不正な要素は除外して読み込みを続け、除外した内容を issues で返す
  */
-export function normalizeData(data: unknown): NormalizeResult {
-  // データにメタ情報がなければ、初期データとして扱う
+export function normalizeData(data: unknown, options: NormalizeOptions = {}): NormalizeResult {
   if (!isOmikujiDataLike(data)) {
-    // OmikujiDataSchemaのデフォルト値を返す
-    return {
-      data: ensureSampleCharacters(
-        OmikujiDataSchema.parse({
-          meta: {
-            generatorName: 'omikuji-bot',
-            generatorVersion: APP_VERSION,
-            dataVersion: DATA_VERSION,
-          },
-        })
-      ),
-      issues: [],
-    }
+    if (!options.allowEmpty) throw new NotOmikujiDataError()
+    return { data: createInitialData(), issues: [], migration: null }
   }
 
   // 読み込むデータが現在よりも新しい場合
   const incomingVersion = getDataVersion(data)
-  if (incomingVersion > DATA_VERSION) {
-    const msg = `このデータは v${incomingVersion} 形式です。\nこのアプリ（v${DATA_VERSION}）では読み込めません。`
-    notify.error('読み込みエラー', { text: msg })
-    throw new Error(msg)
-  }
+  if (incomingVersion > DATA_VERSION) throw new DataVersionError(incomingVersion, DATA_VERSION)
 
   // まずは生データをそのまま使う
-  let updatedData: any = { ...(data as object) }
+  let updatedData: Record<string, any> = { ...(data as object) }
+  let migration: NormalizeResult['migration'] = null
 
   /**
    * マイグレーション実行
@@ -70,9 +96,7 @@ export function normalizeData(data: unknown): NormalizeResult {
   if (incomingVersion < LEGACY_DATA_VERSION_LIMIT) {
     console.log(`Migrating data from v${incomingVersion} to v${LEGACY_DATA_VERSION_LIMIT}...`)
     updatedData = migrateV2ToV3(updatedData)
-    notify.warning('古いバージョンのデータを変換しました', {
-      text: `v${incomingVersion} → v${LEGACY_DATA_VERSION_LIMIT} 形式に変換し、廃止された項目は破棄しました。`,
-    })
+    migration = { from: incomingVersion, to: LEGACY_DATA_VERSION_LIMIT }
   }
 
   // スキーマで保証
@@ -86,5 +110,5 @@ export function normalizeData(data: unknown): NormalizeResult {
       },
     })
   )
-  return { data: ensureSampleCharacters(parsed.data), issues: parsed.issues }
+  return { data: ensureSampleCharacters(parsed.data), issues: parsed.issues, migration }
 }

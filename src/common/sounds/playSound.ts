@@ -16,7 +16,6 @@ export const playSoundResolved = (sound: string, soundPath = '') => {
   const path = resolveSound(sound, soundPath)
   if (!path) return
   const audio = new Audio(resolveAsset(path))
-  audio.currentTime = 0
   audio.play().catch((e) => console.warn(`Sound failed to play:`, e))
 }
 

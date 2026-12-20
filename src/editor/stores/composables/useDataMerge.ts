@@ -18,6 +18,7 @@ import {
   validateAgainstBuild,
 } from '@/common/buildValidation/validateAgainstBuild'
 import i18n from '@/i18n/editorI18n'
+import { describeDataError, notifyDataMigrated } from './dataLoadMessages'
 import { isDev } from '@/common/AppEnv'
 
 const t = (key: string) => i18n.global.t(key)
@@ -58,7 +59,7 @@ export function useDataMerge(data: Ref<OmikujiDataType>, hasChanged: Ref<boolean
   const mergeDataSets = (importedRawData: unknown, preview: ImportPreview): boolean => {
     try {
       // インポートデータにマイグレーション&バリデーションを適用
-      const { data: importedData, issues } = normalizeData(importedRawData)
+      const { data: importedData, issues, migration } = normalizeData(importedRawData)
       if (issues.length > 0) console.warn(`[merge] ${issues.length}件の不正な要素を除外しました`, issues)
 
       const result = processPartialMerge(importedData, preview)
@@ -72,13 +73,14 @@ export function useDataMerge(data: Ref<OmikujiDataType>, hasChanged: Ref<boolean
         return false
       }
 
+      notifyDataMigrated(migration)
       notify.success(t('dataOperation.mergeSuccess'))
 
       data.value = result
       hasChanged.value = true
       return true
     } catch (error) {
-      void dialog.alert({ tone: 'error', title: t('dataOperation.mergeError'), text: String(error) })
+      void dialog.alert({ tone: 'error', title: t('dataOperation.mergeError'), text: describeDataError(error) })
       console.error('Merge error:', error)
       return false
     }
