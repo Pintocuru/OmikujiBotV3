@@ -4,17 +4,17 @@
  * 韓国語配信者っぽい名前（名）
  * 親しみやすく、覚えやすい名前
  */
-export const MOCK_GIVEN_NAME_KO_MAP: Record<string, { label: string; avatarStyle: string }> = {
-  jiWoo: { label: '지우', avatarStyle: 'adventurer' },
-  minJun: { label: '민준', avatarStyle: 'pixel-art' },
-  seoYeon: { label: '서연', avatarStyle: 'lorelei' },
-  haJun: { label: '하준', avatarStyle: 'soft' },
-  jiAn: { label: '지안', avatarStyle: 'big-ears' },
-  suJi: { label: '수지', avatarStyle: 'fun-emoji' },
-  iSu: { label: '이수', avatarStyle: 'adventurer' },
-  naEun: { label: '나은', avatarStyle: 'lorelei' },
-  doYun: { label: '도윤', avatarStyle: 'sunset' },
-  yeJin: { label: '예진', avatarStyle: 'soft' },
+export const MOCK_GIVEN_NAME_KO_MAP: Record<string, string> = {
+  jiWoo: '지우',
+  minJun: '민준',
+  seoYeon: '서연',
+  haJun: '하준',
+  jiAn: '지안',
+  suJi: '수지',
+  iSu: '이수',
+  naEun: '나은',
+  doYun: '도윤',
+  yeJin: '예진',
 }
 
 export const MOCK_GIVEN_NAME_KO_LIST = Object.values(MOCK_GIVEN_NAME_KO_MAP)

@@ -48,6 +48,7 @@ const hostCount: Record<NoticeScope, number> = { app: 0, stage: 0 }
 /** ホストのマウント時に呼ぶ。戻り値はアンマウント時に呼ぶ */
 export const registerNoticeHost = (scope: NoticeScope): (() => void) => {
   hostCount[scope] += 1
+  startPendingNotices()
   return () => {
     hostCount[scope] -= 1
   }
@@ -58,6 +59,24 @@ export const registerNoticeHost = (scope: NoticeScope): (() => void) => {
 const resolveScope = (requested: NoticeScope): NoticeScope => {
   const other: NoticeScope = requested === 'app' ? 'stage' : 'app'
   return hostCount[requested] === 0 && hostCount[other] > 0 ? other : requested
+}
+
+// ---- ホストが 1 つも無い間に出した通知 ----
+// 起動直後などに出した通知が、誰にも見られないまま消えないよう、ホストが現れるまで時間を数え始めない。
+// 表示先も、ホストが現れた時点で決め直す(requested は、呼び出し側が指定した表示先)
+const pending = new Map<number, { requested: NoticeScope }>()
+
+const hasAnyHost = () => hostCount.app + hostCount.stage > 0
+
+function startPendingNotices() {
+  if (pending.size === 0) return
+  const started = new Map(pending)
+  pending.clear()
+  notices.value = notices.value.map((notice) => {
+    const entry = started.get(notice.id)
+    return entry ? { ...notice, scope: resolveScope(entry.requested) } : notice
+  })
+  for (const id of started.keys()) arm(id)
 }
 
 // ---- 自動で消すタイマー(ホバー中の一時停止に対応) ----
@@ -89,6 +108,7 @@ export const removeNotice = (id: number) => {
   const timer = timers.get(id)
   if (timer?.handle !== undefined) window.clearTimeout(timer.handle)
   timers.delete(id)
+  pending.delete(id)
   notices.value = notices.value.filter((notice) => notice.id !== id)
 }
 
@@ -100,7 +120,8 @@ let nextId = 1
  * kind は問わない(同じ文言なら、新しい通知の kind で表示する)
  */
 export const pushNotice = (input: NoticeInput): number => {
-  const scope = resolveScope(input.scope ?? 'app')
+  const requested = input.scope ?? 'app'
+  const scope = resolveScope(requested)
   const id = nextId++
   const notice: Notice = {
     id,
@@ -123,6 +144,7 @@ export const pushNotice = (input: NoticeInput): number => {
   sameScope.slice(0, Math.max(0, sameScope.length - MAX_NOTICES_PER_SCOPE)).forEach((n) => removeNotice(n.id))
 
   timers.set(id, { handle: undefined, remainingMs: notice.durationMs, startedAt: 0 })
-  arm(id)
+  if (hasAnyHost()) arm(id)
+  else pending.set(id, { requested })
   return id
 }

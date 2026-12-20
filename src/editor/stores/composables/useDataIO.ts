@@ -2,7 +2,8 @@
 import { Ref } from 'vue'
 import { OmikujiDataSchema, OmikujiDataType } from '@/types/OmikujiData'
 import { DataSource } from '@/editor/types'
-import { isOmikujiDataLike, normalizeData } from '@/common/migrations/index'
+import { isOmikujiDataLike, normalizeData, type NormalizeOptions } from '@/common/migrations/index'
+import { describeDataError, notifyDataMigrated } from './dataLoadMessages'
 import { dialog } from '@/common/Dialog/dialogState'
 import type { ParseIssue } from '@/types/core/ParseIssues'
 import { logParseIssues } from '@/common/ParseIssues/logParseIssues'
@@ -31,9 +32,9 @@ export function useDataIO(
 ) {
   // データを読み込み、マイグレーションとバリデーションを行う
   // このビルドで未対応のキーを含むデータは、ストアに入れず拒否する(読み込みはここ1か所)
-  const loadData = (rawData: unknown): boolean => {
+  const loadData = (rawData: unknown, options?: NormalizeOptions): boolean => {
     try {
-      const { data: normalized, issues } = normalizeData(rawData)
+      const { data: normalized, issues, migration } = normalizeData(rawData, options)
       const repairedLayout = isDev ? repairUnsupportedLayout(normalized) : undefined
 
       const unsupported = validateAgainstBuild(normalized)
@@ -44,6 +45,7 @@ export function useDataIO(
 
       data.value = normalized
       hasChanged.value = Boolean(repairedLayout)
+      notifyDataMigrated(migration)
       if (repairedLayout) {
         issues.push({
           category: 'ui',
@@ -67,7 +69,7 @@ export function useDataIO(
       dataSource.value = 'api'
       return true
     } catch (error) {
-      void dialog.alert({ tone: 'error', title: t('dataOperation.loadError'), text: String(error) })
+      void dialog.alert({ tone: 'error', title: t('dataOperation.loadError'), text: describeDataError(error) })
       console.error('Load data error:', error)
       return false
     }
@@ -78,7 +80,7 @@ export function useDataIO(
   // rejected: 読み込みを拒否した(エラー表示済み)
   const openLocalOmikujiData = (): 'loaded' | 'empty' | 'rejected' => {
     if (!isOmikujiDataLike(window.omikujiData)) {
-      if (!loadData(undefined)) return 'rejected'
+      if (!loadData(undefined, { allowEmpty: true })) return 'rejected'
       dataSource.value = 'unknown' // 実際には何も読んでいない(NO DATA)
       return 'empty'
     }

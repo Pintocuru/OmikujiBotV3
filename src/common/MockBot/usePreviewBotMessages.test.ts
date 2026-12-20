@@ -31,10 +31,27 @@ describe('usePreviewBotMessages', () => {
 
   it('addPosition start は先頭に積む', () => {
     const { current, add } = usePreviewBotMessages(build, { selectPreset: () => preset, addPosition: 'start' })
-    const firstId = (current.value[0] ?? { id: '' }).id
     add()
-    expect(current.value[0].id).not.toBe(firstId)
+    const firstId = current.value[0].id
+    add()
     expect(current.value).toHaveLength(2)
+    expect(current.value[0].id).not.toBe(firstId)
+    expect(current.value[1].id).toBe(firstId)
+  })
+
+  it('addPosition start で max を超えたら、古い(末尾の)分を破棄する', () => {
+    const { current, add } = usePreviewBotMessages(build, {
+      selectPreset: () => preset,
+      addPosition: 'start',
+      max: 2,
+    })
+    add()
+    add()
+    const [newest, second] = current.value.map((m) => m.id)
+    add()
+    expect(current.value).toHaveLength(2)
+    expect(current.value[1].id).toBe(newest)
+    expect(current.value.map((m) => m.id)).not.toContain(second)
   })
 
   it('clear で空になり、replay で新規IDで作り直す', () => {

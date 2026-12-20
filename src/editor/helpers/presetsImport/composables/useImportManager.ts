@@ -3,6 +3,7 @@ import { ref, computed } from 'vue'
 import { DataCategoryType, OmikujiDataType, UiKind } from '@/types/OmikujiData/'
 import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
 import { normalizeData } from '@/common/migrations/index'
+import { describeDataError, notifyDataMigrated } from '@/editor/stores/composables/dataLoadMessages'
 import { generateCategoryPreview, generateComponentPreview } from './importHelpers'
 import { CategoryImportConfig, ComponentImportConfig, ImportPreview } from '@/editor/types'
 import i18n from '@/i18n/editorI18n'
@@ -43,13 +44,15 @@ export const useImportManager = () => {
         }
       }
 
-      const { data: validatedData, issues } = normalizeData(jsonData)
+      const { data: validatedData, issues, migration } = normalizeData(jsonData)
+      notifyDataMigrated(migration)
       if (issues.length > 0) console.warn(`[import] ${issues.length}件の不正な要素を除外しました`, issues)
       importedData.value = validatedData
 
       return { success: true, data: validatedData }
     } catch (error) {
-      const message = error instanceof Error ? error.message : i18n.global.t('common.states.unknownError')
+      const message =
+        error instanceof Error ? describeDataError(error) : i18n.global.t('common.states.unknownError')
       return { success: false, error: message }
     } finally {
       isLoading.value = false

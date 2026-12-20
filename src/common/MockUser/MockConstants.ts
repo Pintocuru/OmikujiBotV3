@@ -1,7 +1,10 @@
 // src/common/MockUser/MockConstants.ts
 
-// サフィックスを付与する確率
+// ダミー名に、苗字・サフィックス(ch / TV など)をそれぞれ付ける確率
 export const SUFFIX_PROBABILITY = 0.2
+
+// ダミーユーザーの人数の上限
+export const MOCK_USER_POOL_MAX = 300
 
 // ユーザー統計のランダム値レンジ
 export const USER_STATS_RANGES = {

@@ -1,7 +1,8 @@
 // src/common/UserStats/UserStatsManager.test.ts
 import { describe, expect, it } from 'vitest'
 import { OmikenCommentSchema } from '@/types/OmikenComment'
-import { UserStatsManager } from './UserStatsManager'
+import { UserStatsEntrySchema } from '@/types/api'
+import { LAST_COMMENT_MAX_LENGTH, UserStatsManager } from './UserStatsManager'
 
 const comment = (timestamp: number, label: string, accessLevel: 'member' | 'moderator') =>
   OmikenCommentSchema.parse({
@@ -83,5 +84,65 @@ describe('UserStatsManager platform badges', () => {
 
     expect(latest.platformBadges).toEqual([{ url: 'https://example.com/メンバー2年目.png', label: 'メンバー2年目' }])
     expect(latest.platformAccessLevel).toBe('moderator')
+  })
+})
+
+describe('UserStatsManager change notifications', () => {
+  const entry = (userId: string, tc = 1) =>
+    UserStatsEntrySchema.parse({ userId, userName: userId, tc, lastVisit: 0 })
+
+  it('notifies onUpdate for upsert and update, and onRemove for remove and reset', () => {
+    const manager = new UserStatsManager()
+    const updated: string[] = []
+    const removed: string[] = []
+    manager.onUpdate((r) => updated.push(`${r.userId}:${r.tc}`))
+    manager.onRemove((id) => removed.push(id))
+
+    manager.upsert(entry('a'))
+    manager.upsert(entry('b'))
+    manager.update('a', { tc: 5 })
+    manager.update('missing', { tc: 9 }) // 無いユーザーは通知しない
+    manager.remove('b')
+    manager.remove('b') // 既に無いので通知しない
+    manager.reset()
+
+    expect(updated).toEqual(['a:1', 'b:1', 'a:5'])
+    expect(removed).toEqual(['b', 'a'])
+    expect(manager.getUniqueCount()).toBe(0)
+  })
+
+  it('does not let update change userId (the key)', () => {
+    const manager = new UserStatsManager()
+    manager.upsert(entry('a'))
+    const updated = manager.update('a', { userId: 'other' } as never)
+
+    expect(updated?.userId).toBe('a')
+    expect(manager.get('other')).toBeNull()
+  })
+
+  it('unsubscribes with the returned function', () => {
+    const manager = new UserStatsManager()
+    const seen: string[] = []
+    const off = manager.onUpdate((r) => seen.push(r.userId))
+    off()
+    manager.upsert(entry('a'))
+
+    expect(seen).toEqual([])
+  })
+
+  it('does not cut a surrogate pair when truncating the last comment', () => {
+    const manager = new UserStatsManager()
+    const record = manager.recordComment(
+      OmikenCommentSchema.parse({
+        id: 'c1',
+        userId: 'u',
+        userName: 'U',
+        timestamp: 1,
+        comment: `${'a'.repeat(LAST_COMMENT_MAX_LENGTH - 1)}😀`,
+        meta: { no: 1, tc: 1, lc: 1 },
+      })
+    )
+
+    expect(record.lastComment).toBe('a'.repeat(LAST_COMMENT_MAX_LENGTH - 1))
   })
 })

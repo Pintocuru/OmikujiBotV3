@@ -12,7 +12,7 @@
         :key="notice.id"
         class="alert pointer-events-auto relative max-w-sm cursor-pointer items-start overflow-hidden text-sm shadow-lg"
         :class="kindClass[notice.kind]"
-        role="status"
+        :role="notice.kind === 'error' ? 'alert' : 'status'"
         @mouseenter="pauseNotice(notice.id)"
         @mouseleave="resumeNotice(notice.id)"
         @click="removeNotice(notice.id)"

@@ -1,12 +1,12 @@
 // src/editor/preview/TestComment/composables/useMockUserPool.ts
 import { ref, shallowRef, watch, type Ref } from 'vue'
-import { createMockUserPool, MOCK_USER_PICK_MODE_LABELS, type MockUserPickMode } from '@/common/MockUser'
+import { createMockUserPool, MOCK_USER_PICK_MODES, type MockUserPickMode } from '@/common/MockUser'
 import { LocaleType } from '@/types/OmikujiData'
 
 export function useMockUserPool(locale: Ref<LocaleType>) {
   const userCount = ref(50)
   const pickMode = ref<MockUserPickMode>('regular')
-  const pickModes = Object.keys(MOCK_USER_PICK_MODE_LABELS) as MockUserPickMode[]
+  const pickModes: readonly MockUserPickMode[] = MOCK_USER_PICK_MODES
   const pool = shallowRef(createMockUserPool(userCount.value, locale.value))
 
   function rebuildPool() {

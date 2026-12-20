@@ -2,8 +2,10 @@
 // おみくじデータの UserTagRegister ステップから、登録しようとしている tag の key を集める(editor の入力候補用)。
 // サーバーやユーザーデータには依存せず、編集中のデータだけで分かる。データ全体を走査するだけなので、必要なときに computed で呼ぶ。
 import { parseQueryString } from '@/games/shared/parseQueryString'
+import type { GameScriptKey } from '@/types/OmikujiData'
 
-const USER_TAG_REGISTER_KEY = 'UserTagRegister'
+// GameScript のキーが変わったときに、型エラーで気づけるようにする
+const USER_TAG_REGISTER_KEY = 'UserTagRegister' satisfies GameScriptKey
 
 /** collectUserTagKeys が読む、シナリオ(assets.scenarios の値)の最小の形 */
 type ScenarioLike = {

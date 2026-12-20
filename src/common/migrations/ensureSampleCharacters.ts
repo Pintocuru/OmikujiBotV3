@@ -11,8 +11,8 @@ export function ensureSampleCharacters(data: OmikujiDataType): OmikujiDataType {
 
   const sample = CharacterSchema.parse({
     key: SAMPLE_CHARACTER_KEY,
-    name: 'サンプル',
-    displayName: 'サンプル',
+    name: 'sample',
+    displayName: 'sample',
     order: 1,
     color: { name: '#212121', text: '#212121', background: '#FFF3E0', accent: '#FF9800' },
     image: {

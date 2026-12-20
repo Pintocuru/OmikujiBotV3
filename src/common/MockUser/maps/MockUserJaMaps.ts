@@ -3,163 +3,46 @@
 /**
  * ランダムな名前
  */
-export const MOCK_USER_GIVEN_JA_MAP: Record<string, { label: string; avatarStyle: string }> = {
-  daisuika: {
-    label: 'てい',
-    avatarStyle: 'pixel-art',
-  },
-  poppii: {
-    label: 'ポッピィー',
-    avatarStyle: 'adventurer',
-  },
-  hutonchan: {
-    label: 'おふとん',
-    avatarStyle: 'soft',
-  },
-  mokou: {
-    label: 'もこもこ',
-    avatarStyle: 'big-ears',
-  },
-  jun: {
-    label: 'じゅん',
-    avatarStyle: 'fun-emoji',
-  },
-  takayuki: {
-    label: 'たかゆき',
-    avatarStyle: 'adventurer',
-  },
-  suisei: {
-    label: 'すいすい',
-    avatarStyle: 'pixel-art',
-  },
-  amemiya: {
-    label: 'たいよう',
-    avatarStyle: 'sunset',
-  },
-  fuwami: {
-    label: 'ふわみ',
-    avatarStyle: 'soft',
-  },
-  iroha: {
-    label: 'いろは',
-    avatarStyle: 'lorelei',
-  },
-  nana: {
-    label: 'なな',
-    avatarStyle: 'adventurer',
-  },
-  kiyoshi: {
-    label: 'きよし',
-    avatarStyle: 'pixel-art',
-  },
-  otoha: {
-    label: 'おとは',
-    avatarStyle: 'lorelei',
-  },
-  kohaku: {
-    label: 'こはく',
-    avatarStyle: 'big-ears',
-  },
-  sakura: {
-    label: 'さくら',
-    avatarStyle: 'adventurer',
-  },
-  pokora: {
-    label: 'ぽこら',
-    avatarStyle: 'soft',
-  },
-  minato: {
-    label: 'あくま',
-    avatarStyle: 'evil',
-  },
-  joker: {
-    label: 'りきいち',
-    avatarStyle: 'pixel-art',
-  },
-  seikin: {
-    label: 'せいじん',
-    avatarStyle: 'adventurer',
-  },
-  president: {
-    label: 'はじめ',
-    avatarStyle: 'fun-emoji',
-  },
-  akami: {
-    label: 'かるび',
-    avatarStyle: 'pixel-art',
-  },
-  miku: {
-    label: 'みく',
-    avatarStyle: 'lorelei',
-  },
-  hikawa: {
-    label: 'あおい',
-    avatarStyle: 'soft',
-  },
-  bayashi: {
-    label: 'こばや',
-    avatarStyle: 'big-ears',
-  },
-  quiz: {
-    label: 'くいず',
-    avatarStyle: 'adventurer',
-  },
-  darkrai: {
-    label: 'さーくら',
-    avatarStyle: 'pixel-art',
-  },
-  shachi: {
-    label: 'しゃち',
-    avatarStyle: 'adventurer',
-  },
-  zunko: {
-    label: 'とうほく',
-    avatarStyle: 'fun-emoji',
-  },
-  neko: {
-    label: 'ねこ',
-    avatarStyle: 'big-ears',
-  },
-  plus: {
-    label: 'ぷらす',
-    avatarStyle: 'pixel-art',
-  },
-  onair: {
-    label: 'うかい',
-    avatarStyle: 'adventurer',
-  },
-  sushi: {
-    label: 'りく',
-    avatarStyle: 'sunset',
-  },
-  cook: {
-    label: 'まぐれ',
-    avatarStyle: 'fun-emoji',
-  },
-  takana: {
-    label: 'たかな',
-    avatarStyle: 'pixel-art',
-  },
-  miko: {
-    label: 'みこ',
-    avatarStyle: 'lorelei',
-  },
-  takatora: {
-    label: 'たかとら',
-    avatarStyle: 'adventurer',
-  },
-  dosukebe: {
-    label: 'どすけべ',
-    avatarStyle: 'evil',
-  },
-  sesupin: {
-    label: 'せすぴん',
-    avatarStyle: 'soft',
-  },
-  boobobo: {
-    label: '渋谷区大型デパートヨコセヨ',
-    avatarStyle: 'pixel-art',
-  },
+export const MOCK_USER_GIVEN_JA_MAP: Record<string, string> = {
+  daisuika: 'てい',
+  poppii: 'ポッピィー',
+  hutonchan: 'おふとん',
+  mokou: 'もこもこ',
+  jun: 'じゅん',
+  takayuki: 'たかゆき',
+  suisei: 'すいすい',
+  amemiya: 'たいよう',
+  fuwami: 'ふわみ',
+  iroha: 'いろは',
+  nana: 'なな',
+  kiyoshi: 'きよし',
+  otoha: 'おとは',
+  kohaku: 'こはく',
+  sakura: 'さくら',
+  pokora: 'ぽこら',
+  minato: 'あくま',
+  joker: 'りきいち',
+  seikin: 'せいじん',
+  president: 'はじめ',
+  akami: 'かるび',
+  miku: 'みく',
+  hikawa: 'あおい',
+  bayashi: 'こばや',
+  quiz: 'くいず',
+  darkrai: 'さーくら',
+  shachi: 'しゃち',
+  zunko: 'とうほく',
+  neko: 'ねこ',
+  plus: 'ぷらす',
+  onair: 'うかい',
+  sushi: 'りく',
+  cook: 'まぐれ',
+  takana: 'たかな',
+  miko: 'みこ',
+  takatora: 'たかとら',
+  dosukebe: 'どすけべ',
+  sesupin: 'せすぴん',
+  boobobo: '渋谷区大型デパートヨコセヨ',
 }
 
 // ランダム選択用の配列（必要に応じて）

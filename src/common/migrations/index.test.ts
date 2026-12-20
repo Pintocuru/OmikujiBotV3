@@ -1,17 +1,18 @@
 // src/common/migrations/index.test.ts
-import { describe, expect, it, vi } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import v2Sample from './__fixtures__/TweetSpiki.v2.json'
-import { normalizeData } from './index'
+import { DataVersionError, NotOmikujiDataError, normalizeData } from './index'
 import { DATA_VERSION } from '@/version'
-
-vi.mock('@/common/Notice/notify', () => ({
-  notify: { error: vi.fn(), warning: vi.fn(), success: vi.fn(), info: vi.fn() },
-}))
 
 const clone = <T>(v: T): T => JSON.parse(JSON.stringify(v))
 
 describe('normalizeData: v2 -> 現行形式', () => {
-  const { data, issues } = normalizeData(clone(v2Sample))
+  const { data, issues, migration } = normalizeData(clone(v2Sample))
+
+  it('変換したことを migration で返す (通知は呼び出し側が行う)', () => {
+    expect(migration).toEqual({ from: expect.any(Number), to: 3 })
+    expect(migration!.from).toBeLessThan(3)
+  })
 
   it('検証で除外・既定値に戻された項目がない', () => {
     expect(issues).toEqual([])
@@ -49,13 +50,40 @@ describe('normalizeData: v2 -> 現行形式', () => {
 
 describe('normalizeData: 空データ', () => {
   it('サンプルキャラクターが補完される', () => {
-    const { data } = normalizeData(undefined)
+    const { data, migration } = normalizeData(undefined, { allowEmpty: true })
     expect(Object.keys(data.assets.characters)).toEqual(['omiken'])
+    expect(migration).toBeNull()
+  })
+
+  it('サンプルキャラクターの名前は、言語に依存しない "sample"', () => {
+    const { data } = normalizeData(undefined, { allowEmpty: true })
+    expect(data.assets.characters.omiken).toMatchObject({ name: 'sample', displayName: 'sample' })
+  })
+})
+
+describe('normalizeData: おみくじデータではない入力', () => {
+  it.each([undefined, null, 'text', {}, { events: {} }])('既定では NotOmikujiDataError を投げる: %j', (input) => {
+    expect(() => normalizeData(input)).toThrow(NotOmikujiDataError)
+  })
+
+  it('allowEmpty なら、初期データにする', () => {
+    expect(normalizeData({}, { allowEmpty: true }).data.meta.dataVersion).toBe(DATA_VERSION)
   })
 })
 
 describe('normalizeData: 新しすぎるデータ', () => {
-  it('エラーを投げる', () => {
-    expect(() => normalizeData({ meta: { dataVersion: DATA_VERSION + 1 } })).toThrow()
+  it('DataVersionError を投げる (画面の文言は呼び出し側が作る)', () => {
+    const run = () => normalizeData({ meta: { dataVersion: DATA_VERSION + 1 } })
+    expect(run).toThrow(DataVersionError)
+    try {
+      run()
+    } catch (error) {
+      expect(error).toMatchObject({ incomingVersion: DATA_VERSION + 1, appVersion: DATA_VERSION })
+    }
+  })
+
+  it('現行のデータは、変換せず migration は null', () => {
+    const { data } = normalizeData(undefined, { allowEmpty: true })
+    expect(normalizeData(clone(data)).migration).toBeNull()
   })
 })

@@ -55,3 +55,42 @@ describe('pushNotice の重複まとめ', () => {
     expect(notices.value).toHaveLength(0)
   })
 })
+
+describe('ホストが無い間の通知', () => {
+  beforeEach(() => {
+    vi.useFakeTimers()
+    vi.stubGlobal('window', globalThis)
+  })
+
+  afterEach(() => {
+    notices.value.forEach((n) => removeNotice(n.id))
+    vi.useRealTimers()
+    vi.unstubAllGlobals()
+  })
+
+  it('ホストが現れるまで、自動で消えない', () => {
+    pushNotice({ kind: 'info', title: 'early', durationMs: 1000 })
+    vi.advanceTimersByTime(60_000)
+    expect(notices.value.map((n) => n.title)).toEqual(['early'])
+  })
+
+  it('ホストが現れたときから、表示時間を数え始める', () => {
+    pushNotice({ kind: 'info', title: 'early', durationMs: 1000 })
+    vi.advanceTimersByTime(60_000)
+
+    const unregister = registerNoticeHost('app')
+    vi.advanceTimersByTime(999)
+    expect(notices.value).toHaveLength(1)
+    vi.advanceTimersByTime(1)
+    expect(notices.value).toHaveLength(0)
+    unregister()
+  })
+
+  it('app 宛の通知は、stage のホストだけが現れたとき、stage に出す', () => {
+    pushNotice({ kind: 'info', scope: 'app', title: 'early' })
+
+    const unregister = registerNoticeHost('stage')
+    expect(notices.value[0].scope).toBe('stage')
+    unregister()
+  })
+})

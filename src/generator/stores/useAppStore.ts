@@ -19,7 +19,7 @@ let initialDataError: string | null = null
 let omikujiData: OmikujiDataType
 let initialIssues: ParseIssue[] = []
 try {
-  const result = normalizeData(rawOmikujiData)
+  const result = normalizeData(rawOmikujiData, { allowEmpty: true })
   omikujiData = result.data
   if (isDev) repairUnsupportedLayout(omikujiData)
   initialIssues = result.issues
@@ -28,7 +28,7 @@ try {
   console.error('omikujiData.js の読み込みに失敗:', error)
   initialHasData = false
   initialDataError = error instanceof Error ? error.message : String(error)
-  omikujiData = normalizeData(undefined).data
+  omikujiData = normalizeData(undefined, { allowEmpty: true }).data
 }
 
 export const useAppStore = defineStore('app', () => {

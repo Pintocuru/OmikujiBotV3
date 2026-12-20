@@ -7,9 +7,18 @@ import { UserStatsEntry } from '@/types/api'
 import { OmikenCommentType } from '@/types/OmikenComment'
 
 type StatsEventListener = (record: UserStatsEntry) => void
+type StatsRemoveListener = (userId: string) => void
 
 /** 最新コメント本文として保持する最大文字数 (表示は1行に省略するため、全文は持たない) */
 export const LAST_COMMENT_MAX_LENGTH = 500
+
+/** 最新コメント本文を上限で切る (絵文字などのサロゲートペアを、途中で割らない) */
+const truncateComment = (comment: string): string => {
+  if (comment.length <= LAST_COMMENT_MAX_LENGTH) return comment
+  const cut = comment.slice(0, LAST_COMMENT_MAX_LENGTH)
+  const last = cut.charCodeAt(cut.length - 1)
+  return last >= 0xd800 && last <= 0xdbff ? cut.slice(0, -1) : cut
+}
 
 /** 記録済みコメントの ID を覚えておく件数の上限 */
 const SEEN_COMMENT_ID_MAX = 1000
@@ -20,6 +29,7 @@ const SEEN_COMMENT_ID_MAX = 1000
  */
 export class UserStatsManager {
   private readonly listeners = new Set<StatsEventListener>()
+  private readonly removeListeners = new Set<StatsRemoveListener>()
   /** 記録済みコメントの ID (再送で二重に数えないため。直近分だけ覚える) */
   private readonly seenCommentIds = new Set<string>()
 
@@ -40,7 +50,7 @@ export class UserStatsManager {
     const { userId, userName, profileImage, timestamp, accessLevel, platformBadges } = omiken
     const giftPrice = omiken.giftPrice ?? 0
     // 最新コメント本文は表示用に保持する。長すぎる本文でメモリを圧迫しないよう、先頭で切る
-    const lastComment = (omiken.comment ?? '').slice(0, LAST_COMMENT_MAX_LENGTH)
+    const lastComment = truncateComment(omiken.comment ?? '')
 
     const existing = this.stats.get(userId)
 
@@ -105,9 +115,10 @@ export class UserStatsManager {
     }
   }
 
-  // 記録をそのまま登録する (開発用のダミーユーザーなど。通常はコメントから recordComment で作る)
+  // 記録をそのまま登録する (開発用のダミーユーザー、サーバー名簿の取り込みなど。通常はコメントから recordComment で作る)
   upsert(record: UserStatsEntry): void {
     this.stats.set(record.userId, record)
+    this.notifyListeners(record)
   }
 
   // 指定ユーザーの名簿を取得
@@ -126,30 +137,46 @@ export class UserStatsManager {
   }
 
   // 名簿の部分更新 (コメント由来の値の修正用。操作結果の反映には使わない)
-  update(userId: string, patch: Partial<UserStatsEntry>): UserStatsEntry | null {
+  // userId は記録のキーなので変えられない (変えるときは、remove して upsert する)
+  update(userId: string, patch: Partial<Omit<UserStatsEntry, 'userId'>>): UserStatsEntry | null {
     const existing = this.stats.get(userId)
     if (!existing) return null
-    const updated = { ...existing, ...patch }
+    const updated: UserStatsEntry = { ...existing, ...patch, userId }
     this.stats.set(userId, updated)
+    this.notifyListeners(updated)
     return updated
   }
 
   // 指定ユーザーを削除 (手動で追加したユーザーを消すときなど)
   remove(userId: string): boolean {
-    return this.stats.delete(userId)
+    const removed = this.stats.delete(userId)
+    if (removed) this.notifyRemoved(userId)
+    return removed
   }
 
-  // セッションリセット
+  // セッションリセット (名簿のユーザーは、1 人ずつ削除として通知する)
   reset(): void {
+    const userIds = Array.from(this.stats.keys())
     this.stats.clear()
     this.seenCommentIds.clear()
+    for (const userId of userIds) this.notifyRemoved(userId)
   }
 
-  // コメントで記録が作られた・更新されたときのリスナーを登録（解除用関数を返す。UserStatsControlSync が使う）
+  // 記録が作られた・更新されたとき (コメント・upsert・update) のリスナーを登録（解除用関数を返す。UserStatsControlSync が使う）
   // 画面の再描画に使う必要はない (保存先がリアクティブなので、get / getAll / getUniqueCount を computed で読めばよい)
   onUpdate(listener: StatsEventListener): () => void {
     this.listeners.add(listener)
-    return () => this.listeners.delete(listener)
+    return () => {
+      this.listeners.delete(listener)
+    }
+  }
+
+  // 記録が削除されたとき (remove・reset) のリスナーを登録（解除用関数を返す）
+  onRemove(listener: StatsRemoveListener): () => void {
+    this.removeListeners.add(listener)
+    return () => {
+      this.removeListeners.delete(listener)
+    }
   }
 
   private notifyListeners(record: UserStatsEntry): void {
@@ -159,6 +186,16 @@ export class UserStatsManager {
         l(record)
       } catch (error) {
         console.error('[UserStatsManager] 更新通知の購読者でエラー:', error)
+      }
+    })
+  }
+
+  private notifyRemoved(userId: string): void {
+    this.removeListeners.forEach((l) => {
+      try {
+        l(userId)
+      } catch (error) {
+        console.error('[UserStatsManager] 削除通知の購読者でエラー:', error)
       }
     })
   }

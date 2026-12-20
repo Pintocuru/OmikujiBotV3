@@ -2,19 +2,20 @@
 import { BotMessageRankingSchema, BotMessageRankingType } from '@/types/generator'
 import { UserStatsRecord, UserStatsRecordSchema } from '@/types/api'
 import { LocaleType } from '@/types/OmikujiData/'
-import { RANKING_POINTS_RANGE, SUFFIX_PROBABILITY, USER_STATS_RANGES } from './MockConstants'
+import { MOCK_USER_POOL_MAX, RANKING_POINTS_RANGE, SUFFIX_PROBABILITY, USER_STATS_RANGES } from './MockConstants'
 import { MOCK_FAMILY_NAME_JA_LIST, MOCK_USER_GIVEN_JA_LIST } from './maps/MockUserJaMaps'
 import { MOCK_FAMILY_NAME_EN_LIST, MOCK_GIVEN_NAME_EN_LIST } from './maps/MockUserEnMaps'
 import { NAME_SUFFIXES } from './maps/MockUserMaps'
 
 type DummyRankingSettings = { limit?: number; sortOrder?: 'high' | 'low' | 'new' }
 
-const GIVEN_NAME_LIST_MAP: Record<LocaleType, { label: string; avatarStyle: string }[]> = {
+// 言語を足すときは、maps/ の名前リストを作ってここへ追加する (Ko / Th / Zh は作成済み。対応する言語の追加時に使う)
+const GIVEN_NAME_LIST_MAP: Record<LocaleType, readonly string[]> = {
   ja: MOCK_USER_GIVEN_JA_LIST,
   en: MOCK_GIVEN_NAME_EN_LIST,
 }
 
-const FAMILY_NAME_LIST_MAP: Record<LocaleType, string[]> = {
+const FAMILY_NAME_LIST_MAP: Record<LocaleType, readonly string[]> = {
   ja: MOCK_FAMILY_NAME_JA_LIST,
   en: MOCK_FAMILY_NAME_EN_LIST,
 }
@@ -24,7 +25,7 @@ const FALLBACK_LOCALE: LocaleType = 'ja'
 const randInt = (min: number, max: number): number => Math.floor(Math.random() * (max - min + 1)) + min
 const pickRandom = <T>(arr: readonly T[]): T => arr[Math.floor(Math.random() * arr.length)]
 
-const pickGivenName = (locale: LocaleType): { label: string; avatarStyle: string } => {
+const pickGivenName = (locale: LocaleType): string => {
   const list = GIVEN_NAME_LIST_MAP[locale] ?? GIVEN_NAME_LIST_MAP[FALLBACK_LOCALE]
   return pickRandom(list)
 }
@@ -35,7 +36,7 @@ const pickFamilyName = (locale: LocaleType): string | undefined => {
 }
 
 const buildUserName = (locale: LocaleType): string => {
-  const { label: baseName } = pickGivenName(locale)
+  const baseName = pickGivenName(locale)
   const familyName = Math.random() < SUFFIX_PROBABILITY ? pickFamilyName(locale) : undefined
   const nameWithFamily = familyName ? `${familyName} ${baseName}` : baseName
 
@@ -56,7 +57,7 @@ const LAST_COMMENTS: Record<LocaleType, readonly string[]> = {
 
 export const generateDummyUserStats = (count: number, locale: LocaleType = 'ja'): UserStatsRecord[] => {
   const { tc, no, score, giftPrice } = USER_STATS_RANGES
-  const maxCount = Math.min(count, 300)
+  const maxCount = Math.min(count, MOCK_USER_POOL_MAX)
   let previewIdCounter = 0
 
   return Array.from({ length: maxCount }, () => {
@@ -87,7 +88,7 @@ export const generateDummyMessages = (
   const messages: BotMessageRankingType[] = Array.from({ length: count }, () => {
     let listName: string
     do {
-      listName = pickGivenName(locale).label
+      listName = pickGivenName(locale)
     } while (usedNames.has(listName) && usedNames.size < nameLimit)
     usedNames.add(listName)
 

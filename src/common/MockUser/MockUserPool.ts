@@ -1,6 +1,7 @@
 // src/common/MockUser/MockUserPool.ts
 import { UserStatsRecord } from '@/types/api'
 import { LocaleType } from '@/types/OmikujiData/'
+import { MOCK_USER_POOL_MAX } from './MockConstants'
 import { generateDummyUserStats } from './MockGenerators'
 
 /**
@@ -9,20 +10,18 @@ import { generateDummyUserStats } from './MockGenerators'
  * - 同じ userId が繰り返し現れるので「n回目の人」を条件にした判定のテストができる
  */
 
-// generateDummyUserStats 側の上限(300)に合わせる
-export const MOCK_USER_POOL_MAX = 300
+export { MOCK_USER_POOL_MAX }
 
 // 画面から選ぶ人数のプリセット
 export const MOCK_USER_POOL_PRESETS = [10, 50, 100] as const
 
-export type MockUserPickMode =
-  | 'even' // 全員が同じ確率で投稿する
-  | 'regular' // 一部の常連がよく投稿する(先頭の人ほど投稿しやすい)
-
-export const MOCK_USER_PICK_MODE_LABELS: Record<MockUserPickMode, string> = {
-  even: '均等',
-  regular: '常連あり',
-}
+/**
+ * 投稿者の選び方
+ * - even: 全員が同じ確率で投稿する
+ * - regular: 一部の常連がよく投稿する(先頭の人ほど投稿しやすい)
+ */
+export const MOCK_USER_PICK_MODES = ['even', 'regular'] as const
+export type MockUserPickMode = (typeof MOCK_USER_PICK_MODES)[number]
 
 export type MockUserPool = {
   readonly users: readonly UserStatsRecord[]
