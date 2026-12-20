@@ -13,6 +13,7 @@ import { defineUiRuntime, registerUiRuntimes, withUiEditor } from '@/register/de
 import { commentBubbleRuntime } from '@/ui/bot/CommentBubble/definition'
 import { kujibikiPanelRuntime } from '@/ui/bot/KujibikiPanel/definition'
 import {
+  collectManifestComponentSetProblems,
   collectManifestEditorProblems,
   collectManifestUis,
   registerForEditor,
@@ -146,6 +147,33 @@ describe('componentSets(UI 内コンポーネントのセット選択)', () => {
     expect(() =>
       registerForGenerator(defineManifest({ layouts: [layoutC], componentSets: { manifestTestMissing: ['bubble'] } }))
     ).toThrow('manifestTestMissing')
+  })
+
+  it('componentSets が、レイアウトの uis に無い UI を指していると、レイアウトと対処を示して例外になる', () => {
+    const bad = defineManifest({
+      layouts: [layoutC],
+      componentSets: { manifestTestC: ['bubble'], commentBubble: ['bubble'] },
+    })
+    const [problem] = collectManifestComponentSetProblems(bad)
+    expect(problem).toContain('UI "commentBubble"')
+    expect(problem).toContain('レイアウト(manifestTestC)の uis に含まれていません')
+    expect(problem).toContain('componentSets から "commentBubble" を外してください')
+    expect(problem).toContain('使われている UI: manifestTestC')
+    expect(() => registerForGenerator(bad)).toThrow('componentSets から "commentBubble" を外してください')
+  })
+
+  it('componentSets の問題が無ければ空配列', () => {
+    expect(
+      collectManifestComponentSetProblems(
+        defineManifest({ layouts: [layoutC], componentSets: { manifestTestC: ['bubble'] } })
+      )
+    ).toEqual([])
+  })
+
+  it('registerUiRuntimes を直接呼んでも、使われていない UI の例外に対処が付く', () => {
+    expect(() => registerUiRuntimes([runtimeC], { commentBubble: ['bubble'] })).toThrow(
+      'レイアウト定義の uis に "commentBubble" を追加する'
+    )
   })
 
   it('resolveManifestEditors は、manifest のレイアウトからエディターを導出する', () => {

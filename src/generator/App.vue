@@ -7,7 +7,7 @@
       :receive="appStore.receiveStatus"
       :http="appStore.httpStatus"
       :is-file="isFileProtocol"
-      :mismatches="mismatches.map((m) => `${m.type}: ${m.key}`)"
+      :mismatches="mismatches.map(formatUnsupportedBrief)"
     />
 
     <!-- クールダウンのブロックやエラーの通知(右下。設定がオンのときだけ中身が出る。UI・layout の設定に関係なく表示) -->
@@ -55,7 +55,7 @@
   import { getLayoutLoader, getUiLoader } from '@/ui/uiRegistry'
   import DataMismatchNotice from '@/common/buildValidation/DataMismatchNotice.vue'
   import { defineGuardedAsyncComponent } from '@/common/buildValidation/guardedAsyncComponent'
-  import { validateAgainstBuild } from '@/common/buildValidation/validateAgainstBuild'
+  import { formatUnsupportedBrief, validateAgainstBuild } from '@/common/buildValidation/validateAgainstBuild'
 
   const appStore = useAppStore()
   const fontFamilyStyle = computed(() => resolveFontFamilyStyle(appStore.data.ui.fontFamily))

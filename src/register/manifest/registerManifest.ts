@@ -53,7 +53,32 @@ export const collectManifestEditorProblems = (manifest: Manifest, editors: reado
   return problems
 }
 
+/**
+ * manifest.componentSets の過不足(レイアウトの uis に無い UI を指定している)。問題がなければ空配列
+ * - 登録の副作用が起きる前に、まとめて見つけるための検査(registerUiRuntimes の例外より前に出す)
+ */
+export const collectManifestComponentSetProblems = (manifest: Manifest): string[] => {
+  const usedKinds = new Set<string>()
+  for (const layout of manifest.layouts) for (const ui of layout.uis) usedKinds.add(ui.kind)
+
+  const layoutKeys = manifest.layouts.map((layout) => layout.key).join(', ')
+  const problems: string[] = []
+  for (const kind of Object.keys(manifest.componentSets)) {
+    if (usedKinds.has(kind)) continue
+    problems.push(
+      `componentSets: UI "${kind}" は、レイアウト(${layoutKeys})の uis に含まれていません。` +
+        `レイアウト定義の uis に "${kind}" を追加する(レイアウトの Vue にも表示部品を置く)か、` +
+        `componentSets から "${kind}" を外してください(使われている UI: ${[...usedKinds].join(', ')})`
+    )
+  }
+  return problems
+}
+
 const registerRuntime = (manifest: Manifest) => {
+  const componentSetProblems = collectManifestComponentSetProblems(manifest)
+  if (componentSetProblems.length > 0) {
+    throw new Error(`manifest の登録に問題があります:\n${componentSetProblems.map((p) => `- ${p}`).join('\n')}`)
+  }
   const layouts = collectLayouts(manifest)
   const uis = collectManifestUis(manifest)
   // manifest.componentSets で、UI 内コンポーネントの登録セットを明示的に選ぶ

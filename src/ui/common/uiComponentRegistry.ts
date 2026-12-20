@@ -99,11 +99,17 @@ export const hasUiComponent = (uiName: string, id: string): boolean => getUiComp
 export function validateUiComponentSetSelection(uiName: string, select: ReadonlySet<string>): void {
   const known = knownComponentSets.get(uiName)
   if (known && known.size > 0 && select.size === 0) {
-    throw new Error(`${ERR} Component set selection is required for ${uiName}`)
+    throw new Error(
+      `${ERR} Component set selection is required for ${uiName}. ` +
+        `選べるセット: ${[...known].join(', ')}。manifest.componentSets に { ${uiName}: ['<セット名>'] } を書いてください`
+    )
   }
   for (const setName of select) {
     if (!known?.has(setName)) {
-      throw new Error(`${ERR} Unknown component set "${setName}" in ${uiName}`)
+      throw new Error(
+        `${ERR} Unknown component set "${setName}" in ${uiName}. ` +
+          `選べるセット: ${known && known.size > 0 ? [...known].join(', ') : '(なし。この UI はセットを持たないので、componentSets から外してください)'}`
+      )
     }
   }
 }
