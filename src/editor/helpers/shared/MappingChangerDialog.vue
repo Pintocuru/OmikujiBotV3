@@ -7,12 +7,12 @@
     </div>
 
     <template #actions>
-      <ModalFooterActions
+      <DialogActions
         class="w-full"
-        :on-cancel="() => emit('close')"
-        :on-save="() => emit('execute')"
-        :save-name="t('mapping.execute')"
-        :disabled="!canExecute"
+        :confirm-label="t('mapping.execute')"
+        :confirm-disabled="!canExecute"
+        @cancel="emit('close')"
+        @confirm="emit('execute')"
       />
     </template>
   </BaseDialog>
@@ -21,7 +21,7 @@
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
   import BaseDialog from '@/editor/parts/BaseDialog.vue'
-  import ModalFooterActions from '@/editor/parts/ModalFooterActions.vue'
+  import DialogActions from '@/editor/parts/DialogActions.vue'
   import type { LucideIconName } from '@/common/LucideIcon/useLucideIcon'
 
   const { t } = useI18n()

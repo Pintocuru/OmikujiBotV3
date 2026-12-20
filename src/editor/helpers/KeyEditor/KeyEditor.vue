@@ -32,7 +32,7 @@
     </div>
 
     <template #actions>
-      <ModalFooterActions :on-cancel="closeDialog" :on-save="saveKey" :disabled="!canSave" />
+      <DialogActions :confirm-disabled="!canSave" @cancel="closeDialog" @confirm="saveKey" />
     </template>
   </BaseDialog>
 </template>
@@ -43,7 +43,7 @@
   import KeyEditorUsage from './KeyEditorUsage.vue'
   import KeyEditorWarning from './KeyEditorWarning.vue'
   import BaseDialog from '@/editor/parts/BaseDialog.vue'
-  import ModalFooterActions from '@/editor/parts/ModalFooterActions.vue'
+  import DialogActions from '@/editor/parts/DialogActions.vue'
   import SettingItem from '@/editor/parts/SettingItem.vue'
 
   defineProps<{

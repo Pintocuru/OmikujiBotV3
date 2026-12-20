@@ -48,11 +48,13 @@
     </div>
 
     <template #actions>
-      <button class="btn btn-sm btn-ghost" @click="close">{{ t('common.actions.cancel') }}</button>
-      <button class="btn btn-sm btn-primary gap-2" :disabled="!canInsert" @click="insert">
-        <CornerDownLeft class="w-4 h-4" />
-        {{ t('scenarioStep.common.insert') }}
-      </button>
+      <DialogActions
+        :confirm-label="t('scenarioStep.common.insert')"
+        :confirm-icon="CornerDownLeft"
+        :confirm-disabled="!canInsert"
+        @cancel="close"
+        @confirm="insert"
+      />
     </template>
   </BaseDialog>
 </template>
@@ -63,6 +65,7 @@
   import { CornerDownLeft, Info } from '@lucide/vue'
   import BaseDialog from '@/editor/parts/BaseDialog.vue'
   import IconButton from '@/editor/parts/IconButton.vue'
+  import DialogActions from '@/editor/parts/DialogActions.vue'
 
   const { t } = useI18n()
 
@@ -100,7 +103,7 @@
       // 候補が1つなら通常テキストとして返す
       return validItems.value[0]
     }
-    const joined = validItems.value.map((s) => `'${s.replace(/'/g, "\\'")}'`).join(',\n  ')
+    const joined = validItems.value.map((s) => `'${s.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`).join(',\n  ')
     return `<<\n  ${joined}\n>>`
   })
 

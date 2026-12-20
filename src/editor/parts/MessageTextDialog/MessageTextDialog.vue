@@ -1,7 +1,7 @@
 <!-- src/editor/parts/MessageTextDialog/MessageTextDialog.vue -->
 <template>
   <!-- 1行インライン表示 -->
-  <div class="flex gap-2 items-center w-full">
+  <div class="flex gap-2 items-center w-full" v-bind="$attrs">
     <!-- singleLine モード:input(高さ 1 行固定) -->
     <input
       v-if="singleLine"
@@ -33,6 +33,7 @@
     size="6xl"
     body-class="h-[calc(90vh-12rem)] min-h-80"
     always-show-right-sidebar
+    :persistent="isDirty"
     :title="t('scenarioStep.messageDialog.dialogTitle')"
     icon="MessageSquare"
     @save="handleSave"
@@ -106,6 +107,9 @@
   import IconButton from '@/editor/parts/IconButton.vue'
   import { VARIABLE_PLACEHOLDER_CheatSheet_URL } from '@/editor/constants/docsUrl.ts'
 
+  // ルートが複数(入力欄 + ダイアログ)なので、親から渡された class などは入力欄側に付ける
+  defineOptions({ inheritAttrs: false })
+
   const { t } = useI18n()
 
   const props = defineProps<{
@@ -126,6 +130,9 @@
     get: () => props.modelValue ?? '',
     set: (value: string) => emit('update:modelValue', value),
   })
+
+  // 編集中(元の文と違う)の間は、Esc・外側クリックで閉じない(キャンセル・×は有効)
+  const isDirty = computed(() => draftText.value !== displayValue.value)
 
   const openDialog = () => {
     draftText.value = displayValue.value

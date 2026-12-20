@@ -1,6 +1,5 @@
 // src/i18n/editor/en/helpers/PresetMessages.ts
 export const presetMessages = {
-  modalFooter: { save: 'Save' },
   saveIssues: {
     count: '{count} items',
     title: '{count} items were excluded on load',
