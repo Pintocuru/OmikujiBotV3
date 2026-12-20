@@ -1,19 +1,19 @@
 # Editor i18n 使用状況レポート
 
-## 検証強化レポート: 2026-12-20T03:13:48.088Z
+## 検証強化レポート: 2026-12-20T06:25:52.460Z
 
 - Product サブモジュール: 取得済み
-- 本体辞書の葉キー数: 1398
+- 本体辞書の葉キー数: 1404
 - Product 辞書の葉キー数: 432
-- 合成後のユニーク葉キー数: 1830
-- main 葉キー数(比較元): 1398
+- 合成後のユニーク葉キー数: 1836
+- main 葉キー数(比較元): 1404
 - main → 現ブランチ差: +0
-- 参照あり(静的・動的): 1829
+- 参照あり(静的・動的): 1835
 - 参照ゼロ候補: 1
 - Product コードから直接参照されないキー(本体コード経由の参照を含む): 141
-- 参照状況: 本体コードのみ 1518 / Product コードのみ 291 / 両方 20 / どこからも参照されない 1
+- 参照状況: 本体コードのみ 1524 / Product コードのみ 291 / 両方 20 / どこからも参照されない 1
 - 本体/Product キー衝突: 0（同値 0 / 値違い 0 / 型違い 0）
-- 動的参照でのみ到達: 541
+- 動的参照でのみ到達: 539
 - 解決できない動的参照: 0
 - 参照先なし: 0
 - 要手動確認(t(variable)): 0
@@ -192,7 +192,6 @@
 - uiSettings.slots.characterStage.anchor.description [Product]
 
 ### 動的参照でのみ到達できるキー
-- categories.jsonMerge.label [本体]
 - categories.comments.label [本体]
 - categories.timers.label [本体]
 - categories.services.label [本体]
@@ -359,7 +358,6 @@
 - uiSettings.fontFamily.categories.rounded [本体]
 - uiSettings.fontFamily.categories.handwriting [本体]
 - uiSettings.fontFamily.categories.display [本体]
-- categories.jsonMerge.description [本体]
 - categories.comments.description [本体]
 - categories.timers.description [本体]
 - categories.services.description [本体]

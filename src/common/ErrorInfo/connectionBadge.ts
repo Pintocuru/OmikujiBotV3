@@ -2,7 +2,8 @@
 // 右上の接続バッジに何を出すかを決める(層ごとの状態 → 表示)。表示言い回しはここに集める
 import type { AppStatus, HttpStatus, ReceiveStatus } from '@/types/core'
 
-export type ConnectionBadgeKind = 'connecting' | 'connected' | 'receive-lost' | 'http-limited' | 'error' | 'data-mismatch'
+export type ConnectionBadgeKind =
+  'connecting' | 'connected' | 'receive-lost' | 'http-limited' | 'error' | 'data-mismatch'
 
 export type ConnectionBadge = {
   kind: ConnectionBadgeKind
