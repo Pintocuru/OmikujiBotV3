@@ -5,10 +5,12 @@
     <div class="space-y-4">
       <!-- jsonMerge: 取り込み忘れに気づけるよう、開発版ではアイテムより上に常に出す -->
       <section v-if="isDev && jsonMergeItems.length > 0" class="space-y-1.5">
-        <div class="flex items-center gap-2">
-          <span class="badge badge-warning badge-sm">jsonMerge</span>
-          <span class="text-sm font-bold">{{ jsonMergeItems.length }}件のデータを取り込んでいます</span>
-        </div>
+        <TopCategoryHeader
+          :icon="categoryContentMap.jsonMerge.icon"
+          :title="t('categories.jsonMerge.label')"
+          :description="t('categories.jsonMerge.description')"
+          :count="jsonMergeItems.length"
+        />
         <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-1.5">
           <button
             v-for="item in jsonMergeItems"
@@ -49,6 +51,9 @@
   import { useGetEventData } from '@/editor/stores/useGetEventData'
   import { isDev } from '@/common/AppEnv'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
+  import { useI18n } from 'vue-i18n'
+  import { categoryContentMap } from '@/editor/maps/category/CategoryContentMap'
+  import TopCategoryHeader from '@/editor/parts/TopCategoryHeader.vue'
   import ItemEditDialog from './components/summary/ItemEditDialog.vue'
   import TopUiSection from './components/top/TopUiSection.vue'
   import TopCharacterSection from './components/top/TopCharacterSection.vue'
@@ -56,6 +61,7 @@
 
   const { selectedCategory, selectedItemKey } = storeToRefs(useNavigationStore())
   const { getEventCount } = useGetEventData()
+  const { t } = useI18n()
   const { data } = storeToRefs(useOmikujiStore())
   const navigationStore = useNavigationStore()
   const jsonMergeItems = computed(() => data.value.jsonMerge)
