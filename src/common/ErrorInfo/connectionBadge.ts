@@ -2,7 +2,7 @@
 // 右上の接続バッジに何を出すかを決める(層ごとの状態 → 表示)。表示言い回しはここに集める
 import type { AppStatus, HttpStatus, ReceiveStatus } from '@/types/core'
 
-export type ConnectionBadgeKind = 'connecting' | 'connected' | 'receive-lost' | 'http-limited' | 'error'
+export type ConnectionBadgeKind = 'connecting' | 'connected' | 'receive-lost' | 'http-limited' | 'error' | 'data-mismatch'
 
 export type ConnectionBadge = {
   kind: ConnectionBadgeKind
@@ -21,8 +21,18 @@ export function resolveConnectionBadge(input: {
   receive: ReceiveStatus
   http: HttpStatus
   isFile: boolean
+  /** データ不一致の件数。接続が正常でも「接続済み」と出さないための入力 */
+  mismatchCount?: number
 }): ConnectionBadge {
-  const { status, receive, http, isFile } = input
+  const { status, receive, http, isFile, mismatchCount = 0 } = input
+
+  if (mismatchCount > 0) {
+    return {
+      kind: 'data-mismatch',
+      label: 'データが不一致です / Data mismatch',
+      detail: `このビルドで未対応の機能が ${mismatchCount} 件あります / ${mismatchCount} unsupported feature(s) in this build.`,
+    }
+  }
 
   if (status === 'error') return { kind: 'error', label: '未接続 / Disconnected' }
   if (status === 'initializing' || receive === 'connecting') {

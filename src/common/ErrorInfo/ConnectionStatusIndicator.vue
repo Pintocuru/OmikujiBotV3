@@ -29,12 +29,13 @@
       receive?: ReceiveStatus
       http?: HttpStatus
       isFile?: boolean
+      mismatchCount?: number
     }>(),
-    { receive: 'connected', http: 'unknown', isFile: false }
+    { receive: 'connected', http: 'unknown', isFile: false, mismatchCount: 0 }
   )
 
   const badge = computed(() =>
-    resolveConnectionBadge({ status: props.status, receive: props.receive, http: props.http, isFile: props.isFile })
+    resolveConnectionBadge({ status: props.status, receive: props.receive, http: props.http, isFile: props.isFile, mismatchCount: props.mismatchCount })
   )
 
   const BADGE_STYLE: Record<ConnectionBadgeKind, { icon: typeof Wifi; badgeClass: string }> = {
@@ -43,6 +44,7 @@
     'receive-lost': { icon: WifiOff, badgeClass: 'text-error border border-error/40' },
     'http-limited': { icon: AlertTriangle, badgeClass: 'text-warning border border-warning/40' },
     error: { icon: WifiOff, badgeClass: 'text-error border border-error/40' },
+    'data-mismatch': { icon: AlertTriangle, badgeClass: 'text-error border border-error/40' },
   }
   const icon = computed(() => BADGE_STYLE[badge.value.kind].icon)
   const badgeClass = computed(() => BADGE_STYLE[badge.value.kind].badgeClass)
