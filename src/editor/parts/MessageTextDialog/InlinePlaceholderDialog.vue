@@ -10,7 +10,7 @@
       <div class="alert alert-info text-xs py-2">
         <Info :size="14" />
         <span>
-          {{ t('scenarioStep.inlinePh.descPre') }}<code class="font-mono">&lt;&lt; '候補A', '候補B' &gt;&gt;</code
+          {{ t('scenarioStep.inlinePh.descPre') }}<code class="font-mono">&lt;&lt; 'A', 'B' &gt;&gt;</code
           >{{ t('scenarioStep.inlinePh.descMid') }} <code class="font-mono">&lt;&lt;user&gt;&gt;</code
           >{{ t('scenarioStep.inlinePh.descPost') }}
         </span>
@@ -38,7 +38,7 @@
               action="delete"
               size="sm"
               circle
-              class="opacity-0 group-hover:opacity-100 transition-opacity shrink-0"
+              class="opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity shrink-0"
               :disabled="items.length <= 1"
               @click="removeItem(idx)"
             />

@@ -20,6 +20,7 @@
         <!-- 説明ダイアログを開くインフォメーションアイコン -->
         <div v-if="hasInfo" class="tooltip tooltip-top" :data-tip="t('appInfoEditor.settings.common.help')">
           <button
+            ref="infoButtonRef"
             type="button"
             class="btn btn-ghost btn-xs btn-circle text-info"
             :aria-label="infoLabel ?? t('appInfoEditor.settings.common.help')"
@@ -53,8 +54,8 @@
       </button>
     </div>
 
-    <!-- 説明ダイアログ。テーマが効くよう body へ移す -->
-    <Teleport to="body">
+    <!-- 説明ダイアログ。テーマが効くよう body へ移す(info が無い項目には描画しない) -->
+    <Teleport v-if="hasInfo" to="body">
       <div :data-theme="theme">
         <BaseDialog v-model:open="infoOpen" :title="label" size="xl">
           <div class="space-y-3 text-sm">
@@ -77,6 +78,7 @@
   import { LucideIconName, resolveLucideIcon } from '@/common/LucideIcon/useLucideIcon'
   import BaseDialog from '@/editor/parts/BaseDialog.vue'
   import IconButton from '@/editor/parts/IconButton.vue'
+  import { resolveTeleportTheme } from '@/editor/parts/composables/resolveTeleportTheme'
 
   const props = withDefaults(
     defineProps<{
@@ -125,12 +127,10 @@
 
   // 説明ダイアログの開閉。テーマはボタン位置から引き継ぐ(Teleport 先には data-theme が届かないため)
   const infoOpen = ref(false)
+  const infoButtonRef = ref<HTMLButtonElement | null>(null)
   const theme = ref<string | undefined>(undefined)
   const openInfo = () => {
-    theme.value =
-      document.querySelector('[data-theme]')?.getAttribute('data-theme') ??
-      document.documentElement.getAttribute('data-theme') ??
-      undefined
+    theme.value = resolveTeleportTheme(infoButtonRef.value)
     infoOpen.value = true
   }
 </script>

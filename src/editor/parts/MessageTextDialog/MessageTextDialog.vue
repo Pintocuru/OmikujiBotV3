@@ -15,7 +15,7 @@
       v-else
       v-model="displayValue"
       rows="3"
-      class="textarea textarea-bordered textarea-sm w-full"
+      class="textarea textarea-sm w-full"
       :placeholder="t('scenarioStep.messageDialog.inlinePlaceholder', { ph: '<<userName>>' })"
     />
     <IconButton
@@ -57,9 +57,10 @@
           ref="textareaRef"
           v-model="draftText"
           autofocus
-          class="textarea textarea-bordered flex-1 min-h-16 font-mono text-sm resize-none leading-relaxed w-full"
+          class="textarea flex-1 min-h-16 font-mono text-sm resize-none leading-relaxed w-full"
           :placeholder="t('scenarioStep.messageDialog.textareaPlaceholder', { userName: '<<userName>>', r: '<<r>>' })"
           @keydown.ctrl.enter="handleSave"
+          @keydown.meta.enter="handleSave"
         />
         <div class="text-right text-xs text-base-content/60">
           {{ t('scenarioStep.messageDialog.charCount', { n: draftText.length }) }}
@@ -127,7 +128,7 @@
   })
 
   const openDialog = () => {
-    draftText.value = props.modelValue
+    draftText.value = displayValue.value
     baseDialog.value?.showModal()
   }
 

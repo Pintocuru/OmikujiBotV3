@@ -17,7 +17,7 @@
         <slot name="hudLeft" />
         <div class="flex gap-2">
           <div class="text-xs text-white bg-black/50 px-1 rounded">{{ Math.round(scale * 100) }}%</div>
-          <input v-model="scale" type="range" min="0.2" max="1" step="0.1" class="range range-xs w-12" />
+          <input v-model.number="scale" type="range" min="0.2" max="1" step="0.1" class="range range-xs w-12" />
         </div>
       </div>
 
@@ -31,8 +31,8 @@
       >
         <component
           :is="icon"
-          v-for="{ icon, action } in tools"
-          :key="icon.name"
+          v-for="{ key, icon, action } in tools"
+          :key="key"
           :size="24"
           class="cursor-pointer hover:text-gray-300 transition-colors"
           @click="action"
@@ -43,7 +43,7 @@
 </template>
 
 <script setup lang="ts">
-  import { ref, computed } from 'vue'
+  import { ref, computed, onBeforeUnmount } from 'vue'
   import { Sun, Moon, Palette } from '@lucide/vue'
 
   const props = withDefaults(
@@ -71,10 +71,12 @@
     hideTimer = window.setTimeout(() => (showTools.value = false), 2000)
   }
 
+  onBeforeUnmount(() => clearTimeout(hideTimer))
+
   const tools = [
-    { icon: Sun, action: () => (lightness.value = Math.min(lightness.value + 10, 100)) },
-    { icon: Moon, action: () => (lightness.value = Math.max(lightness.value - 10, 0)) },
-    { icon: Palette, action: () => (hue.value = (hue.value + 40) % 360) },
+    { key: 'sun', icon: Sun, action: () => (lightness.value = Math.min(lightness.value + 10, 100)) },
+    { key: 'moon', icon: Moon, action: () => (lightness.value = Math.max(lightness.value - 10, 0)) },
+    { key: 'palette', icon: Palette, action: () => (hue.value = (hue.value + 40) % 360) },
   ]
 
   const contentStyle = computed(() => {

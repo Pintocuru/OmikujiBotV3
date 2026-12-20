@@ -7,6 +7,7 @@
         type="button"
         role="tab"
         class="tab gap-1"
+        :aria-selected="activeTab === 'ai'"
         :class="{ 'tab-active': activeTab === 'ai' }"
         @click="activeTab = 'ai'"
       >
@@ -17,6 +18,7 @@
         type="button"
         role="tab"
         class="tab"
+        :aria-selected="activeTab === 'my'"
         :class="{ 'tab-active': activeTab === 'my' }"
         @click="activeTab = 'my'"
       >
@@ -28,6 +30,7 @@
         type="button"
         role="tab"
         class="tab"
+        :aria-selected="activeTab === tab.key"
         :class="{ 'tab-active': activeTab === tab.key }"
         @click="activeTab = tab.key"
       >
@@ -53,8 +56,8 @@
         </div>
         <div v-if="favorites.length" class="grid grid-cols-4 sm:grid-cols-6 gap-2">
           <ColorThemeChip
-            v-for="(set, i) in favorites"
-            :key="`fav-${i}`"
+            v-for="set in favorites"
+            :key="`fav-${setKey(set)}`"
             :theme="set"
             :favorite="true"
             :favorite-title="t('editorUi.colorPicker.my.removeFavorite')"
@@ -69,8 +72,8 @@
         <h4 class="text-sm font-bold">{{ t('editorUi.colorPicker.my.recent') }}</h4>
         <div v-if="recent.length" class="grid grid-cols-4 sm:grid-cols-6 gap-2">
           <ColorThemeChip
-            v-for="(set, i) in recent"
-            :key="`recent-${i}`"
+            v-for="set in recent"
+            :key="`recent-${setKey(set)}`"
             :theme="set"
             :favorite="isFavorite(set)"
             :favorite-title="
@@ -102,18 +105,15 @@
 
     <!-- カラーピッカー -->
     <div class="flex flex-wrap gap-2">
-      <div v-for="{ label, key } in colorFields" :key="key" class="flex-1 min-w-16">
-        <label class="label">
-          <span class="text-sm">{{ t(`editorUi.colorPicker.fields.${label}`) }}</span>
-        </label>
-
+      <label v-for="{ label, key } in colorFields" :key="key" class="flex-1 min-w-16">
+        <span class="label text-sm">{{ t(`editorUi.colorPicker.fields.${label}`) }}</span>
         <input
           type="color"
           class="input h-12 w-full"
           :value="modelValue[key]"
           @input="onUpdate(key, ($event.target as HTMLInputElement).value)"
         />
-      </div>
+      </label>
     </div>
   </div>
 </template>
@@ -149,6 +149,8 @@
     accent: v.accent,
   })
   const currentSet = computed(() => toSet(props.modelValue))
+  // v-for のキー用(4色が同じなら同じセット)
+  const setKey = (s: ColorSet) => `${s.name}|${s.text}|${s.background}|${s.accent}`
 
   // 保存があれば「マイカラー」、なければ最初のプリセットタブから開く
   const activeTab = ref<'ai' | 'my' | PresetTabKey>(
@@ -159,17 +161,27 @@
   // 色入力は連続して発火するので、操作が止まってから履歴に追加する
   const RECENT_DEBOUNCE_MS = 800
   let recentTimer: ReturnType<typeof setTimeout> | undefined
+  // まだ履歴に入れていない最後の色(履歴へ入れたら null に戻す)
+  let pendingSet: ColorSet | null = null
+
+  const flushPending = () => {
+    clearTimeout(recentTimer)
+    if (pendingSet) pushRecent(pendingSet)
+    pendingSet = null
+  }
 
   const onUpdate = (key: keyof CharacterColorType, value: string) => {
     const next = { ...props.modelValue, [key]: value }
     emit('update:modelValue', next)
 
+    pendingSet = toSet(next)
     clearTimeout(recentTimer)
-    recentTimer = setTimeout(() => pushRecent(toSet(next)), RECENT_DEBOUNCE_MS)
+    recentTimer = setTimeout(flushPending, RECENT_DEBOUNCE_MS)
   }
 
   const applySet = (set: ColorSet) => {
     clearTimeout(recentTimer)
+    pendingSet = null
     emit('update:modelValue', { ...props.modelValue, ...toSet(set) })
     pushRecent(toSet(set))
   }
@@ -180,11 +192,6 @@
     activeTab.value = 'my'
   }
 
-  onBeforeUnmount(() => {
-    // 閉じる直前の操作も取りこぼさない
-    if (recentTimer !== undefined) {
-      clearTimeout(recentTimer)
-      pushRecent(currentSet.value)
-    }
-  })
+  // 閉じる直前の操作も取りこぼさない
+  onBeforeUnmount(flushPending)
 </script>

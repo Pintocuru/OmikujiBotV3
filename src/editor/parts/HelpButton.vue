@@ -31,6 +31,7 @@
   import { useI18n } from 'vue-i18n'
   import { CircleHelp } from '@lucide/vue'
   import BaseDialog from '@/editor/parts/BaseDialog.vue'
+  import { resolveTeleportTheme } from '@/editor/parts/composables/resolveTeleportTheme'
 
   const { t } = useI18n()
 
@@ -44,10 +45,7 @@
   const theme = ref<string | undefined>(undefined)
 
   const show = () => {
-    theme.value =
-      buttonRef.value?.closest('[data-theme]')?.getAttribute('data-theme') ??
-      document.documentElement.getAttribute('data-theme') ??
-      undefined
+    theme.value = resolveTeleportTheme(buttonRef.value)
     isOpen.value = true
   }
 </script>

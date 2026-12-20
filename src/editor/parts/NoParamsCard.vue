@@ -3,10 +3,10 @@
   <div class="card bg-base-200 p-4 flex flex-col items-center justify-center space-y-2">
     <component :is="icon" class="w-8 h-8 text-base-content/60" />
     <div class="text-base text-base-content/60 text-center">
-      {{ message }}
+      {{ messageText }}
     </div>
-    <div v-if="sub" class="text-sm text-base-content/60 text-center">
-      {{ sub }}
+    <div v-if="subText" class="text-sm text-base-content/60 text-center">
+      {{ subText }}
     </div>
     <slot />
   </div>
@@ -32,8 +32,8 @@
 
   const { t } = useI18n()
 
-  const message = computed(() => (props.messageKey ? t(props.messageKey) : (props.message ?? '')))
-  const sub = computed(() => (props.subKey ? t(props.subKey) : (props.sub ?? '')))
+  const messageText = computed(() => (props.messageKey ? t(props.messageKey) : (props.message ?? '')))
+  const subText = computed(() => (props.subKey ? t(props.subKey) : (props.sub ?? '')))
 
-  const icon = resolveLucideIcon(props.iconName)
+  const icon = computed(() => resolveLucideIcon(props.iconName))
 </script>

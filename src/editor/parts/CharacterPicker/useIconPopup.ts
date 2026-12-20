@@ -1,5 +1,6 @@
 // src/editor/parts/CharacterPicker/useIconPopup.ts
 import { computed, onBeforeUnmount, onMounted, ref, type Ref } from 'vue'
+import { resolveTeleportTheme } from '@/editor/parts/composables/resolveTeleportTheme'
 import type { CharacterItem } from './types'
 
 const OPEN_DELAY = 500 // 最初のポップアップが出るまで
@@ -62,10 +63,7 @@ export const useIconPopup = (items: Ref<CharacterItem[]>, enabled: Ref<boolean>)
         // ネイティブ dialog はトップレイヤーに表示されるため、内部のポップアップも dialog 内へ Teleport する
         popupTarget.value = el.closest('dialog[open]') ?? 'body'
         // Teleport 先では data-theme が届かないので、元の位置のテーマを引き継ぐ
-        theme.value =
-          el.closest('[data-theme]')?.getAttribute('data-theme') ??
-          document.documentElement.getAttribute('data-theme') ??
-          undefined
+        theme.value = resolveTeleportTheme(el)
         activeKey.value = item.key
       },
       activeKey.value ? SWITCH_DELAY : OPEN_DELAY
