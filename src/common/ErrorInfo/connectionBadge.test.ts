@@ -36,6 +36,12 @@ describe('resolveConnectionBadge', () => {
     expect(badge.detail).not.toContain('file://')
   })
 
+  it('データ不一致があるときは、接続が正常でも「接続済み」と出さない', () => {
+    const badge = resolveConnectionBadge({ ...base, mismatchCount: 2 })
+    expect(badge.kind).toBe('data-mismatch')
+    expect(badge.autoHideMs).toBeUndefined()
+  })
+
   it('HTTP の状態が不明のあいだは、通常の「接続済み」', () => {
     expect(resolveConnectionBadge({ ...base, http: 'unknown' }).kind).toBe('connected')
   })
