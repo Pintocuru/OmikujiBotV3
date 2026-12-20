@@ -1,6 +1,6 @@
 <!-- src/ui/user/UserBoard/UserBoardSelector.vue -->
 <template>
-  <div class="relative" :class="resolveFontFamilyClass(fontFamily)">
+  <div class="relative" :style="resolveFontFamilyStyle(fontFamily)">
     <component
       :is="currentComponent"
       v-if="currentComponent"
@@ -20,7 +20,7 @@
   import { computed, provide, shallowRef, watch, type Component } from 'vue'
   import type { TeamScoresType, UserStatsRecord, WinnerType } from '@/types/api'
   import { FontFamilyType } from '@/types/OmikujiData'
-  import { resolveFontFamilyClass } from '@/common/FontFamily/fontFamily'
+  import { resolveFontFamilyStyle } from '@/common/FontFamily/fontFamily'
   import type { UserBoardType } from '@/types/ui/user'
   import { getUserBoardComponent, type UserBoardComponent } from './UserBoardRegistry'
   import { notifyUserBoardComponentIssue } from './notifyUserBoardComponentIssue'

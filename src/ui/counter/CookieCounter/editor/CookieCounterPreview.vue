@@ -1,7 +1,7 @@
 <!-- src/ui/counter/CookieCounter/editor/CookieCounterPreview.vue -->
 <template>
   <HudPreview :defaultScale="0.8">
-    <div :class="[fontFamily]">
+    <div :style="fontFamilyStyle">
       <CookieCounterSelector
         editorPreview
         :key="cookieCounter.component"
@@ -24,7 +24,7 @@
 
 <script setup lang="ts">
   import { computed } from 'vue'
-  import { resolveFontFamilyClass } from '@/common/FontFamily/fontFamily'
+  import { resolveFontFamilyStyle } from '@/common/FontFamily/fontFamily'
   import type { CookieCounterType } from '@/types/ui/counter/CookieCounterSchema'
   import CookieCounterSelector from '@/ui/counter/CookieCounter/CookieCounterSelector.vue'
   import HudPreview from '@/editor/parts/HudPreview.vue'
@@ -47,5 +47,5 @@
   const shownCharacters = computed(() => resolveCookieCharacters(props.cookieCounter.characters, characterLookup))
 
   const omikujiStore = useOmikujiStore()
-  const fontFamily = computed(() => resolveFontFamilyClass(omikujiStore.data.ui.fontFamily ?? 'default'))
+  const fontFamilyStyle = computed(() => resolveFontFamilyStyle(omikujiStore.data.ui.fontFamily ?? 'default'))
 </script>

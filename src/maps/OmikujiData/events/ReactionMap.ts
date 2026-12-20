@@ -1,5 +1,5 @@
 // src/maps/OmikujiData/events/ReactionMap.ts
-import { YoutubeReactionType } from '@/types/OmikujiData'
+import type { YoutubeReactionType } from '@/types/OmikujiData'
 
 /**
  * リアクションマップ（プラットフォーム別）

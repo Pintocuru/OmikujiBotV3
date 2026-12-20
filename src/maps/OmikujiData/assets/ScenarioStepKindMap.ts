@@ -1,6 +1,6 @@
 // src/maps/OmikujiData/assets/ScenarioStepKindMap.ts
-import { LucideIconName } from '@/common/LucideIcon/useLucideIcon'
-import { ScenarioStepKind } from '@/types/OmikujiData'
+import type { LucideIconName } from '@/common/LucideIcon/useLucideIcon'
+import type { ScenarioStepKind } from '@/types/OmikujiData'
 
 /**
  * シナリオステップのアイコンマップ

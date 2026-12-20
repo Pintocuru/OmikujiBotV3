@@ -1,7 +1,7 @@
 <!-- src/editor/ui/common/FontFamilyEditor.vue -->
 <template>
   <!-- プレビュー -->
-  <div class="mb-4 p-4 rounded-box border bg-base-200" :class="[fontFamilyClass]">
+  <div class="mb-4 p-4 rounded-box border bg-base-200" :style="fontFamilyStyle">
     <div class="text-3xl font-bold mb-1">{{ t('uiSettings.fontFamily.previewTitle') }}</div>
     <div class="text-lg leading-relaxed">
       {{ t('uiSettings.fontFamily.previewText') }} ABC abc 123 あいうえお アイウエオ
@@ -47,10 +47,10 @@
           v-for="[key, font] in filteredFonts"
           :key="key"
           class="flex flex-col items-start gap-1 p-3 rounded-box border cursor-pointer transition-colors text-left w-full"
-          :class="[
-            font.className,
-            fontFamilyKey === key ? 'border-primary bg-primary/10' : 'border-base-300 bg-base-100 hover:bg-base-200',
-          ]"
+          :class="
+            fontFamilyKey === key ? 'border-primary bg-primary/10' : 'border-base-300 bg-base-100 hover:bg-base-200'
+          "
+          :style="getFontStyle(key)"
           @click="selectFont(key)"
         >
           <span
@@ -67,7 +67,7 @@
 </template>
 
 <script setup lang="ts">
-  import { computed, ref } from 'vue'
+  import { computed, ref, watchEffect } from 'vue'
   import { storeToRefs } from 'pinia'
   import { useI18n } from 'vue-i18n'
 
@@ -76,7 +76,7 @@
   import { useCommonStyleUpdate } from './useCommonStyleUpdate'
   import { fontFamilyMap } from '@/maps/OmikujiData'
   import { FontFamilyType } from '@/types/OmikujiData'
-  import { useFontFamily } from '@/common/FontFamily/fontFamily'
+  import { getFontStyle, loadFontFamily, resolveFontFamilyStyle } from '@/common/FontFamily/fontFamily'
 
   const { t } = useI18n()
   type FontCategory = 'gothic' | 'mincho' | 'rounded' | 'handwriting' | 'display'
@@ -86,7 +86,7 @@
   const { updateCommonStyleField } = useCommonStyleUpdate()
 
   const fontFamilyKey = computed(() => data.value.ui.fontFamily ?? 'default')
-  const fontFamilyClass = computed(() => useFontFamily(fontFamilyKey.value))
+  const fontFamilyStyle = computed(() => resolveFontFamilyStyle(fontFamilyKey.value))
 
   const activeCategory = ref<'all' | FontCategory>('all')
 
@@ -108,6 +108,9 @@
       }
     )
   })
+
+  // カードはそのフォントで表示するので、見えているフォントを読み込む
+  watchEffect(() => filteredFonts.value.forEach(([key]) => loadFontFamily(key)))
 
   const selectFont = (key: string) => {
     updateCommonStyleField('fontFamily', key as FontFamilyType)

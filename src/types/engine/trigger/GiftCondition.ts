@@ -17,6 +17,24 @@ export const giftConditions = [
 ] as const
 
 /**
+ * ギフトの金額の段階(YouTube基準)の下限。min 以上で次の段階の min 未満がその段階(単位: 円)
+ * 判定(getGiftTier)と UI の金額表示(giftConditionMap)の両方がこの表から作る。段階を変えるときはここだけ直す
+ */
+export const giftTierRanges = [
+  { key: 'blue', min: 0 },
+  { key: 'lightBlue', min: 200 },
+  { key: 'green', min: 500 },
+  { key: 'yellow', min: 1000 },
+  { key: 'orange', min: 2000 },
+  { key: 'pink', min: 5000 },
+  { key: 'red', min: 10000 },
+  { key: 'purple', min: 20000 },
+] as const satisfies readonly { key: Exclude<(typeof giftConditions)[number], 'all'>; min: number }[]
+
+/** 金額の段階(all を除く) */
+export type GiftTierType = (typeof giftTierRanges)[number]['key']
+
+/**
  * 廃止した値(保存データの gift に残っていても、読み込み時に取り除く)
  * - special は金額なしのギフト用だったが、判定が届かなかったため廃止(種類は giftKinds で指定する)
  */

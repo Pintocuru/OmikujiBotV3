@@ -1,6 +1,10 @@
 <!-- src/ui/bot/CommentBubble/CommentBubbleSelector.vue -->
 <template>
-  <div class="relative pointer-events-none" :class="[editorPreview ? 'h-full' : 'h-screen', resolveFontFamilyClass(fontFamily)]">
+  <div
+    class="relative pointer-events-none"
+    :class="editorPreview ? 'h-full' : 'h-screen'"
+    :style="resolveFontFamilyStyle(fontFamily)"
+  >
     <component
       :is="currentComponent"
       v-if="currentComponent"
@@ -18,7 +22,7 @@
 <script setup lang="ts">
   import { shallowRef, watch, type Component } from 'vue'
   import { FontFamilyType } from '@/types/OmikujiData'
-  import { resolveFontFamilyClass } from '@/common/FontFamily/fontFamily'
+  import { resolveFontFamilyStyle } from '@/common/FontFamily/fontFamily'
   import { getCommentBubbleComponent, type CommentBubbleComponentProps } from './CommentBubbleRegistry'
   import { notifyCommentBubbleComponentIssue } from './notifyCommentBubbleComponentIssue'
 

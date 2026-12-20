@@ -1,7 +1,10 @@
 // src/maps/engine/trigger/TriggerConditionIcons.ts
-import { LucideIconName } from '@/common/LucideIcon/useLucideIcon'
-import { TriggerConditionType } from '@/types/engine'
+import type { LucideIconName } from '@/common/LucideIcon/useLucideIcon'
+import type { TriggerConditionType } from '@/types/engine'
 
+/**
+ * トリガー条件の種類のアイコン
+ */
 export const triggerConditionIcons: Record<TriggerConditionType, LucideIconName> = {
   comment: 'MessageSquare',
   syoken: 'Sparkles',

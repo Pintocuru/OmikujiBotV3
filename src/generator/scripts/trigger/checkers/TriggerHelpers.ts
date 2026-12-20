@@ -1,22 +1,15 @@
 // src/generator/scripts/trigger/checkers/TriggerHelpers.ts
-import { CountComparisonCondition, GiftConditionType } from '@/types/engine'
+import { CountComparisonCondition, GiftTierType, giftTierRanges } from '@/types/engine'
 
 /**
  * ギフトの金額の段階(YouTube基準)。有料ギフトの金額に対して使う
  */
-export const getGiftTier = (price: number): GiftConditionType => {
-  const ranges: [number, GiftConditionType][] = [
-    [200, 'blue'],
-    [500, 'lightBlue'],
-    [1000, 'green'],
-    [2000, 'yellow'],
-    [5000, 'orange'],
-    [10000, 'pink'],
-    [20000, 'red'],
-    [Infinity, 'purple'],
-  ]
-
-  return ranges.find(([threshold]) => price < threshold)?.[1] ?? 'purple'
+export const getGiftTier = (price: number): GiftTierType => {
+  let tier: GiftTierType = giftTierRanges[0].key
+  for (const { key, min } of giftTierRanges) {
+    if (price >= min) tier = key
+  }
+  return tier
 }
 
 /**

@@ -1,32 +1,16 @@
 // src/maps/games/GameScriptMap.ts
-import { LucideIconName } from '@/common/LucideIcon/useLucideIcon'
-import { GameScriptKey } from '@/types/OmikujiData'
-
-const DOCS = 'https://github.com/Pintocuru/OmikujiBot-Docs'
-const MAIN = `${DOCS}/blob/main`
-const RAW = `${DOCS}/raw/main`
+import type { LucideIconName } from '@/common/LucideIcon/useLucideIcon'
+import type { GameScriptKey } from '@/types/OmikujiData'
 
 /**
- * ゲームスクリプトのアイコン(各スクリプトの definition.ts が登録する)
- * label は src/i18n/editor/maps/ScenarioMapMessages.ts にあります
+ * ゲームスクリプトのアイコン
+ *
+ * 他の Map と違い、最初は空で、各スクリプトの definition.ts が registerGameScriptIcons で登録する。
+ * ビルドによってゲームスクリプトを外せる(含めない)仕様のため、ここに静的に書かない。
+ * 登録漏れは checkRegistration が検出する。
+ * label は src/i18n/editor/ja/maps/ScenarioMapMessages.ts にあります
  */
 export const gameIcons: Partial<Record<GameScriptKey, LucideIconName>> = {}
 
-/**
- * ゲームスクリプトのリンク情報(各スクリプトの definition.ts が登録する)
- */
-export const gameLinksMap: Partial<Record<GameScriptKey, { url: string; banner: string }>> = {}
-
-/** 解説ページとバナー画像の URL を作る(Docs リポジトリ内のパスを渡す) */
-export const docsLink = (docPath: string, bannerPath: string) => ({
-  url: `${MAIN}/${docPath}`,
-  banner: `${RAW}/${bannerPath}`,
-})
-
-export const registerGameScriptMetadata = (
-  icons: Partial<Record<GameScriptKey, LucideIconName>>,
-  links: Partial<Record<GameScriptKey, { url: string; banner: string }>>
-) => {
+export const registerGameScriptIcons = (icons: Partial<Record<GameScriptKey, LucideIconName>>) =>
   Object.assign(gameIcons, icons)
-  Object.assign(gameLinksMap, links)
-}
