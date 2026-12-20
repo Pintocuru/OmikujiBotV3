@@ -1,42 +1,39 @@
 <!-- src/editor/content/TopPage.vue -->
 <!-- TOPページの殻。各セクションは top/ 配下、共通の操作は helpers/useItemActions に分けている -->
 <template>
-  <div class="card bg-base-200 p-4">
-    <div class="space-y-4">
-      <!-- jsonMerge: 取り込み忘れに気づけるよう、開発版ではアイテムより上に常に出す -->
-      <section v-if="isDev && jsonMergeItems.length > 0" class="space-y-1.5">
-        <TopCategoryHeader
-          :icon="categoryContentMap.jsonMerge.icon"
-          :title="t('categories.jsonMerge.label')"
-          :description="t('categories.jsonMerge.description')"
-          :count="jsonMergeItems.length"
-        />
-        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-1.5">
-          <button
-            v-for="item in jsonMergeItems"
-            :key="item.key"
-            type="button"
-            class="flex items-center gap-2 rounded-lg bg-warning/20 px-3 py-2 text-left hover:bg-warning hover:text-warning-content transition-colors min-w-0 cursor-pointer"
-            @click="goToJsonMerge"
-          >
-            <div class="min-w-0">
-              <div class="text-lg font-bold truncate">{{ item.name || item.sourceFile }}</div>
-              <div class="text-xs opacity-70 truncate">{{ item.sourceFile }}</div>
-            </div>
-          </button>
-        </div>
-      </section>
-
-      <TopUiSection />
-      <TopCharacterSection @edit="openEdit" />
-      <!-- events: 0件のカテゴリは表示しない -->
-      <TopEventSection
-        v-for="category in visibleEventCategories"
-        :key="category"
-        :category="category"
-        @edit="openEdit"
+  <div class="card bg-base-200 p-4 space-y-4">
+    <!-- jsonMerge -->
+    <section v-if="isDev && jsonMergeItems.length > 0" class="space-y-1.5">
+      <TopCategoryHeader
+        :icon="categoryContentMap.jsonMerge.icon"
+        :title="t('categories.jsonMerge.label')"
+        :description="t('categories.jsonMerge.description')"
+        :count="jsonMergeItems.length"
       />
-    </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2">
+        <button
+          v-for="item in jsonMergeItems"
+          :key="item.key"
+          type="button"
+          class="flex items-center gap-2 rounded-lg bg-warning/20 px-3 py-2 text-left hover:bg-warning hover:text-warning-content transition-colors min-w-0 cursor-pointer"
+          @click="goToJsonMerge"
+        >
+          <div class="min-w-0">
+            <div class="text-lg font-bold truncate">{{ item.name || item.sourceFile }}</div>
+            <div class="text-xs opacity-70 truncate">{{ item.sourceFile }}</div>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ui -->
+    <TopUiSection />
+
+    <!-- character -->
+    <TopCharacterSection @edit="openEdit" />
+
+    <!-- events -->
+    <TopEventSection v-for="category in visibleEventCategories" :key="category" :category="category" @edit="openEdit" />
 
     <!-- 基本設定の編集ダイアログ(対象アイテムを一時選択して開く) -->
     <ItemEditDialog v-model:open="editOpen" />
