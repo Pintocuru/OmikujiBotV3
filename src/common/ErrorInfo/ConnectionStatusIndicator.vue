@@ -35,7 +35,13 @@
   )
 
   const badge = computed(() =>
-    resolveConnectionBadge({ status: props.status, receive: props.receive, http: props.http, isFile: props.isFile, mismatches: props.mismatches })
+    resolveConnectionBadge({
+      status: props.status,
+      receive: props.receive,
+      http: props.http,
+      isFile: props.isFile,
+      mismatches: props.mismatches,
+    })
   )
 
   const BADGE_STYLE: Record<ConnectionBadgeKind, { icon: typeof Wifi; badgeClass: string }> = {
