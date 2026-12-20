@@ -29,13 +29,13 @@
       receive?: ReceiveStatus
       http?: HttpStatus
       isFile?: boolean
-      mismatchCount?: number
+      mismatches?: string[]
     }>(),
-    { receive: 'connected', http: 'unknown', isFile: false, mismatchCount: 0 }
+    { receive: 'connected', http: 'unknown', isFile: false, mismatches: () => [] }
   )
 
   const badge = computed(() =>
-    resolveConnectionBadge({ status: props.status, receive: props.receive, http: props.http, isFile: props.isFile, mismatchCount: props.mismatchCount })
+    resolveConnectionBadge({ status: props.status, receive: props.receive, http: props.http, isFile: props.isFile, mismatches: props.mismatches })
   )
 
   const BADGE_STYLE: Record<ConnectionBadgeKind, { icon: typeof Wifi; badgeClass: string }> = {

@@ -21,16 +21,16 @@ export function resolveConnectionBadge(input: {
   receive: ReceiveStatus
   http: HttpStatus
   isFile: boolean
-  /** データ不一致の件数。接続が正常でも「接続済み」と出さないための入力 */
-  mismatchCount?: number
+  /** データ不一致の一覧（「UI: xxx」形式）。接続が正常でも「接続済み」と出さないための入力 */
+  mismatches?: string[]
 }): ConnectionBadge {
-  const { status, receive, http, isFile, mismatchCount = 0 } = input
+  const { status, receive, http, isFile, mismatches = [] } = input
 
-  if (mismatchCount > 0) {
+  if (mismatches.length > 0) {
     return {
       kind: 'data-mismatch',
       label: 'データが不一致です / Data mismatch',
-      detail: `このビルドで未対応の機能が ${mismatchCount} 件あります / ${mismatchCount} unsupported feature(s) in this build.`,
+      detail: `未対応: ${mismatches.join('、')} / Unsupported: ${mismatches.join(', ')}`,
     }
   }
 

@@ -37,9 +37,10 @@ describe('resolveConnectionBadge', () => {
   })
 
   it('データ不一致があるときは、接続が正常でも「接続済み」と出さない', () => {
-    const badge = resolveConnectionBadge({ ...base, mismatchCount: 2 })
+    const badge = resolveConnectionBadge({ ...base, mismatches: ['ui: characterStage', 'ui: commentBubble'] })
     expect(badge.kind).toBe('data-mismatch')
     expect(badge.autoHideMs).toBeUndefined()
+    expect(badge.detail).toContain('characterStage')
   })
 
   it('HTTP の状態が不明のあいだは、通常の「接続済み」', () => {

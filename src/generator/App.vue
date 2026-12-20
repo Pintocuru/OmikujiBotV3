@@ -7,7 +7,7 @@
       :receive="appStore.receiveStatus"
       :http="appStore.httpStatus"
       :is-file="isFileProtocol"
-      :mismatch-count="mismatches.length"
+      :mismatches="mismatches.map((m) => `${m.type}: ${m.key}`)"
     />
 
     <!-- クールダウンのブロックやエラーの通知(右下。設定がオンのときだけ中身が出る。UI・layout の設定に関係なく表示) -->
