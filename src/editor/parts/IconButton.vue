@@ -1,6 +1,6 @@
 <!-- src/editor/parts/IconButton.vue -->
 <template>
-  <div :class="['tooltip', `tooltip-${tooltipPosition}`, block && 'w-full']" :data-tip="tip">
+  <div :class="['tooltip', tooltipClass[tooltipPosition], block && 'w-full']" :data-tip="tip">
     <button type="button" :class="buttonClass" :aria-label="tip" :disabled="disabled" @click="$emit('click', $event)">
       <component :is="IconComponent" class="w-4 h-4" />
     </button>
@@ -34,6 +34,37 @@
     clear: 'Eraser',
   }
 
+  // Tailwind が拾えるよう、クラス名は完全な文字列で書く(動的に組み立てない)
+  const solidClass: Record<DaisyUIColorType | 'ghost', string> = {
+    ghost: 'btn-ghost',
+    primary: 'btn-primary',
+    secondary: 'btn-secondary',
+    accent: 'btn-accent',
+    neutral: 'btn-neutral',
+    info: 'btn-info',
+    success: 'btn-success',
+    warning: 'btn-warning',
+    error: 'btn-error',
+  }
+  const outlineClass: Record<DaisyUIColorType | 'ghost', string> = {
+    ghost: 'btn-outline',
+    primary: 'btn-outline btn-primary',
+    secondary: 'btn-outline btn-secondary',
+    accent: 'btn-outline btn-accent',
+    neutral: 'btn-outline btn-neutral',
+    info: 'btn-outline btn-info',
+    success: 'btn-outline btn-success',
+    warning: 'btn-outline btn-warning',
+    error: 'btn-outline btn-error',
+  }
+  const sizeClass = { xs: 'btn-xs', sm: 'btn-sm' } as const
+  const tooltipClass = {
+    top: 'tooltip-top',
+    bottom: 'tooltip-bottom',
+    left: 'tooltip-left',
+    right: 'tooltip-right',
+  } as const
+
   const props = withDefaults(
     defineProps<{
       action: CommonAction
@@ -52,15 +83,13 @@
 
   defineEmits<{ click: [event: MouseEvent] }>()
 
-  const composer = useI18n()
-  const { t } = composer
-  const action = computed(() => props.action)
-  const tip = computed(() => (props.tipKey ? composer.t(props.tipKey) : t(`common.actions.${action.value}`)))
+  const { t } = useI18n()
+  const tip = computed(() => t(props.tipKey ?? `common.actions.${props.action}`))
   const IconComponent = computed(() => resolveLucideIcon(props.icon ?? actionIcons[props.action]))
   const buttonClass = computed(() => [
     'btn',
-    props.outline ? 'btn-outline' : `btn-${props.variant ?? 'ghost'}`,
-    `btn-${props.size}`,
+    (props.outline ? outlineClass : solidClass)[props.variant ?? 'ghost'],
+    sizeClass[props.size],
     props.circle ? 'btn-circle' : props.block ? 'w-full' : 'btn-square',
   ])
 </script>

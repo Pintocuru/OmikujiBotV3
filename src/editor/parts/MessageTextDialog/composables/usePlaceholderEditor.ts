@@ -45,6 +45,16 @@ export function usePlaceholderEditor(draftText: Ref<string>) {
     })
   })
 
+  // 新規作成できるキーか(形式が正しく、ユーザー定義・デフォルトのどれとも重複しない)
+  const canCreatePlaceholder = computed(() => {
+    const key = newPlaceholderKey.value.trim()
+    return (
+      PLACEHOLDER_ID_PATTERN.test(key) &&
+      !(key in placeholderMap.value) &&
+      !(defaultPlaceholderLabel as readonly string[]).includes(key)
+    )
+  })
+
   // テキスト内で使用中のキー
   const usedKeys = computed<Set<string>>(() => {
     const set = new Set<string>()
@@ -92,13 +102,14 @@ export function usePlaceholderEditor(draftText: Ref<string>) {
 
   // 新規プレースホルダー作成
   const createNewPlaceholder = () => {
+    if (!canCreatePlaceholder.value) return
     const key = newPlaceholderKey.value.trim()
-    if (!key || !PLACEHOLDER_ID_PATTERN.test(key)) return
     const parsed = PlaceholderSchema.parse({ key, name: key })
-    omikujiStore.addAsset('placeholders', parsed)
+    // 実際に付いたキーを使う(addAsset は戻り値で確定したキーを返す)
+    const createdKey = omikujiStore.addAsset('placeholders', parsed)
     newPlaceholderKey.value = ''
     showAddPlaceholder.value = false
-    expandedKeys.value = new Set([...expandedKeys.value, key])
+    expandedKeys.value = new Set([...expandedKeys.value, createdKey])
   }
 
   return {
@@ -108,6 +119,7 @@ export function usePlaceholderEditor(draftText: Ref<string>) {
     defaultPlaceholderList,
     sortedUserPlaceholders,
     usedKeys,
+    canCreatePlaceholder,
     togglePlaceholder,
     updatePlaceholderValue,
     removePlaceholderValue,

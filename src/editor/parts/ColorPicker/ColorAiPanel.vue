@@ -13,7 +13,7 @@
         </button>
       </div>
       <textarea
-        class="textarea textarea-bordered w-full font-mono text-xs resize-none"
+        class="textarea w-full font-mono text-xs resize-none"
         rows="5"
         readonly
         :value="COLOR_AI_PROMPT"
@@ -27,11 +27,12 @@
       <h4 class="text-sm font-bold">{{ t('editorUi.colorPicker.ai.step2') }}</h4>
       <textarea
         v-model="pasted"
-        class="textarea textarea-bordered w-full font-mono text-xs resize-none"
+        class="textarea w-full font-mono text-xs resize-none"
         rows="4"
         placeholder='{"name":"#...","text":"#...","background":"#...","accent":"#..."}'
         @input="hasError = false"
         @keydown.ctrl.enter="apply"
+        @keydown.meta.enter="apply"
       />
       <p v-if="hasError" class="text-xs text-error">{{ t('editorUi.colorPicker.ai.invalid') }}</p>
       <div class="flex justify-end">

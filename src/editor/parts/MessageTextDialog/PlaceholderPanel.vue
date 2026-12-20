@@ -48,8 +48,13 @@
       >
         <!-- ヘッダー行 -->
         <div
+          role="button"
+          tabindex="0"
+          :aria-expanded="expandedKeys.has(ph.key)"
           class="flex items-center gap-1 px-2 py-1.5 cursor-pointer hover:bg-base-200 group"
           @click="togglePlaceholder(ph.key)"
+          @keydown.enter.self.prevent="togglePlaceholder(ph.key)"
+          @keydown.space.self.prevent="togglePlaceholder(ph.key)"
         >
           <ChevronRight
             :size="12"
@@ -66,7 +71,7 @@
             <p class="text-xs text-base-content/60 truncate">{{ ph.name }}</p>
           </div>
           <div
-            class="tooltip tooltip-left opacity-0 group-hover:opacity-100 transition-opacity shrink-0"
+            class="tooltip tooltip-left opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity shrink-0"
             :data-tip="t('scenarioStep.placeholderPanel.insertTip')"
           >
             <button
@@ -103,7 +108,7 @@
                 action="delete"
                 size="sm"
                 circle
-                class="opacity-0 group-hover:opacity-100 shrink-0"
+                class="opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 shrink-0"
                 @click="removePlaceholderValue(ph.key, idx)"
               />
             </div>
@@ -124,7 +129,7 @@
             :placeholder="t('scenarioStep.placeholderPanel.keyPlaceholder')"
             @keydown.enter="createNewPlaceholder"
           />
-          <button class="btn btn-xs btn-secondary" :disabled="!newPlaceholderKey.trim()" @click="createNewPlaceholder">
+          <button class="btn btn-xs btn-secondary" :disabled="!canCreatePlaceholder" @click="createNewPlaceholder">
             {{ t('scenarioStep.placeholderPanel.create') }}
           </button>
         </div>
@@ -162,6 +167,7 @@
     defaultPlaceholderList,
     sortedUserPlaceholders,
     usedKeys,
+    canCreatePlaceholder,
     togglePlaceholder,
     updatePlaceholderValue,
     removePlaceholderValue,

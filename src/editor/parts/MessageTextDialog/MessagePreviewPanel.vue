@@ -22,7 +22,7 @@
         <span v-if="unresolvedRest > 0">{{ t('scenarioStep.preview.unresolvedMore', { n: unresolvedRest }) }}</span>
       </div>
 
-      <div v-if="expandedPreviewDisplay.length">
+      <div v-if="expandedResult.text.length">
         <!-- 展開結果: 高さを制限し、はみ出しは枠内スクロール。エラー時は既定で短く折りたたむ -->
         <div
           class="overflow-y-auto rounded-lg px-3 py-2 text-xs font-mono whitespace-pre-wrap wrap-break-word cursor-pointer transition-colors select-none"
@@ -32,10 +32,13 @@
               : 'bg-base-200 text-base-content/60 hover:bg-base-300',
             expanded ? 'max-h-64' : hasError ? 'max-h-16' : 'max-h-40',
           ]"
+          role="button"
+          tabindex="0"
           :title="t('scenarioStep.preview.clickRefresh')"
-          v-html="expandedPreviewDisplay"
           @click="refresh"
-        />
+          @keydown.enter.prevent="refresh"
+          @keydown.space.prevent="refresh"
+>{{ expandedResult.text }}</div>
         <button v-if="canToggle" class="btn btn-sm btn-ghost mt-1 gap-2" @click="expanded = !expanded">
           <component :is="expanded ? ChevronUp : ChevronDown" class="w-4 h-4" />
           {{ expanded ? t('scenarioStep.preview.collapse') : t('scenarioStep.preview.showAll') }}
@@ -76,10 +79,6 @@
     refreshCount.value++
   }
 
-  function escapeHtml(str: string) {
-    return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-  }
-
   // 展開例（refreshCount を依存に含めることで再計算される）
   const expandedResult = computed(() => {
     void refreshCount.value
@@ -91,10 +90,6 @@
         hasError: true,
       }
     }
-  })
-
-  const expandedPreviewDisplay = computed(() => {
-    return escapeHtml(expandedResult.value.text)
   })
 
   const hasError = computed(() => expandedResult.value.hasError)
