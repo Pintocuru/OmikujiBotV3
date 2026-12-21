@@ -136,7 +136,7 @@ export const uiSettingsCore = {
         },
         score: {
           title: '得点',
-          description: 'ゲームログに記録する数値(例: 8)。大きいほど良い運勢。空・数値以外は 0',
+          description: '例: 8 大きいほど良い運勢。空白可。',
         },
       },
       characterStage: {
