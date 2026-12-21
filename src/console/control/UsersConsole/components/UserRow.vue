@@ -254,10 +254,12 @@
     failedBadgeUrls.value = new Set(failedBadgeUrls.value).add(url)
   }
 
-  const visibleTags = computed(() => userTagEntries(props.user.tags).slice(0, MAX_VISIBLE_TAGS))
-  const hiddenTagCount = computed(() => Math.max(0, userTagEntries(props.user.tags).length - MAX_VISIBLE_TAGS))
+  // 空文字のタグは「消した」扱いで表示しない(一括変更ではdeleteできず空文字にするため)
+  const displayTags = computed(() => userTagEntries(props.user.tags).filter((tag) => tag.value !== ''))
+  const visibleTags = computed(() => displayTags.value.slice(0, MAX_VISIBLE_TAGS))
+  const hiddenTagCount = computed(() => Math.max(0, displayTags.value.length - MAX_VISIBLE_TAGS))
   const hiddenTagLabels = computed(() =>
-    userTagEntries(props.user.tags)
+    displayTags.value
       .slice(MAX_VISIBLE_TAGS)
       .map((tag) => `${tag.key}: ${tag.value}`)
       .join(', ')
