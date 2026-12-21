@@ -34,6 +34,8 @@ export const BotMessageSchema = BotMessageBaseSchema.extend({
   user: UserNameSchema.optional(),
   bubble: BotBubbleSchema.optional(),
   slots: BotMessageSlotsSchema.optional(),
+  // bubble を使わない UI の表示秒数(null は無期限。bubble 側の displaySeconds より優先)
+  displaySeconds: z.number().min(0).max(60).nullable().optional(),
 })
 export type BotMessageType = z.infer<typeof BotMessageSchema>
 

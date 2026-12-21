@@ -1,13 +1,15 @@
 // src/ui/common/useBotDisplay.ts
 import { ref, computed, Ref } from 'vue'
-import type { BotMessageBubbleType } from '@/types/generator'
+import type { BotMessageBubbleType, BotMessageType } from '@/types/generator'
 import type { WithDisplay } from '@/types/ui'
 
 // 表示管理中のメッセージ(display を必ず持つ)
 export type DisplayedBotMessage = WithDisplay<BotMessageBubbleType>
+// bubble を使わない slots 表示 UI 用
+export type DisplayedSlotMessage = WithDisplay<BotMessageType>
 
 // メッセージに表示状態を付与する(常時表示など、useBotDisplay を経由しない場合にも使用)
-export const withDisplay = (message: BotMessageBubbleType): DisplayedBotMessage => ({
+export const withDisplay = <T extends BotMessageType>(message: T): WithDisplay<T> => ({
   ...message,
   display: { visible: true, hideTimeout: undefined },
 })
@@ -22,11 +24,13 @@ const DISPLAY_CONFIG = {
   MAX_DISPLAYED: 50, // 保持するコメントの上限(超えた古い分は破棄する)
 } as const
 
-export const useBotDisplay = (botMessages: Ref<BotMessageBubbleType[]>) => {
-  const displayedComments = ref<DisplayedBotMessage[]>([])
+export const useBotDisplay = <T extends BotMessageType>(botMessages: Ref<T[]>) => {
+  const displayedComments = ref([]) as Ref<WithDisplay<T>[]>
   const animationFrameId = ref<number>()
 
-  const comments = computed(() => botMessages.value.filter((m) => !!m.bubble?.message))
+  const comments = computed(() =>
+    botMessages.value.filter((m) => !!m.bubble?.message || (m.slots && Object.keys(m.slots).length > 0))
+  )
 
   const removeComment = (messageId: string) => {
     const index = displayedComments.value.findIndex((item) => item.id === messageId)
@@ -64,7 +68,7 @@ export const useBotDisplay = (botMessages: Ref<BotMessageBubbleType[]>) => {
       newComments.forEach((nextComment) => {
         // --- 表示時間の解決 ---
         let totalLifeTime: number | null
-        const sec = nextComment.bubble?.displaySeconds
+        const sec = nextComment.displaySeconds ?? nextComment.bubble?.displaySeconds
         if (sec === null) {
           totalLifeTime = null // null → 無限表示
         } else if (sec !== undefined) {
@@ -142,5 +146,9 @@ export const useBotDisplay = (botMessages: Ref<BotMessageBubbleType[]>) => {
   }
 }
 
-const buildMessageKey = (msg: BotMessageBubbleType): string =>
-  [msg.bubble?.message ?? '', msg.bubble?.displaySeconds ?? 'auto'].join('|')
+const buildMessageKey = (msg: BotMessageType): string =>
+  [
+    msg.bubble?.message ?? '',
+    msg.displaySeconds ?? msg.bubble?.displaySeconds ?? 'auto',
+    JSON.stringify(msg.slots ?? {}),
+  ].join('|')

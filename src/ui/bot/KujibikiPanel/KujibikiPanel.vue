@@ -7,7 +7,7 @@
   import { computed, onMounted, onUnmounted } from 'vue'
   import { KujibikiPanelSchema } from '@/types/ui'
   import KujibikiPanelSelector from './KujibikiPanelSelector.vue'
-  import { useFilteredBotMessages } from '@/ui/common/useFilteredBotMessages'
+  import { useFilteredSlotMessages } from '@/ui/common/useFilteredBotMessages'
   import { useBotDisplay, withDisplay } from '@/ui/common/useBotDisplay'
 
   import { useAppCharacters } from '@/ui/common/useAppCharacters'
@@ -22,7 +22,7 @@
   const appCharacters = useAppCharacters()
   const character = computed(() => resolveKujibikiCharacter(settings.value.character, appCharacters))
 
-  const { messages } = useFilteredBotMessages('kujibikiPanel', {
+  const { messages } = useFilteredSlotMessages('kujibikiPanel', {
     displaySeconds: settings.value.displaySeconds,
     userIconSize: 12,
   })

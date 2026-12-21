@@ -14,7 +14,7 @@
   import { storeToRefs } from 'pinia'
   import { KujibikiPanelType } from '@/types/ui'
   import { UserNameSchema } from '@/types/OmikenComment'
-  import type { DisplayedBotMessage } from '@/ui/common/useBotDisplay'
+  import type { DisplayedSlotMessage } from '@/ui/common/useBotDisplay'
   import KujibikiPanelSelector from '@/ui/bot/KujibikiPanel/KujibikiPanelSelector.vue'
   import HudPreview from '@/editor/parts/HudPreview.vue'
   import IconButton from '@/editor/parts/IconButton.vue'
@@ -44,20 +44,14 @@
 
   const selectPreset = () => pickPreviewMessage('omikuji', locale.value)
 
-  const build = (preset: PreviewPreset, seq: number): DisplayedBotMessage[] => [
+  const build = (preset: PreviewPreset, seq: number): DisplayedSlotMessage[] => [
     {
       id: `preview-${seq}`, // composable が毎回新規発番に差し替える
       uiKey: 'kujibikiPanel',
       timestamp: Date.now(),
       delaySeconds: 0,
       user: mockUsers.value[seq % SAMPLE_COUNT],
-      bubble: {
-        name: '',
-        message: '1',
-        characterKey: '',
-        iconKey: 'default',
-        displaySeconds: props.settings.displaySeconds,
-      },
+      displaySeconds: props.settings.displaySeconds,
       // おみくじ結果の文言は MockBot のプリセット(subResult / subDetail 付き)
       slots: preset.slots ?? {},
       display: { visible: true },
