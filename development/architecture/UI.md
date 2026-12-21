@@ -40,6 +40,14 @@ UI は `definition.ts` に Runtime 側の情報を定義します。必要に応
 
 Manifest に含まれるレイアウトから、そのレイアウトが利用する UI Runtime が登録されます。Editor は別途、Manifest が利用する UI と一致する定義を渡します。
 
+## 表示と投稿の分離
+
+UI の表示内容は slots で受け取るのが原則です。例外は commentBubble だけで、slots を使わず、フキダシ表示とわんコメへの投稿・読み上げが一体になっています。
+
+commentBubble 以外の UI は全て slots を使い、表示だけを担います。わんコメへの投稿・読み上げが必要な場合は、シナリオの投稿step（kind: `post`）を別に置きます。表示stepの slots は `[[slot_<項目名>_<<userId>>]]` として公開されるため、投稿stepから同じ結果を参照でき、表示と投稿で同じ文言を二重に書く必要はありません。
+
+新しい UI を作るときは、表示内容を slots の項目として定義し、`messageSpec` の `bubble` は `false` にしてください。`bubble: 'comment'` を使うのは commentBubble だけです。
+
 ## 表示
 
 Generator は設定データの `ui.settings` に有効化された UI を Registry から取得します。レイアウトが指定されている場合は、個別 UI の表示に代えてレイアウトコンポーネントを表示します。
