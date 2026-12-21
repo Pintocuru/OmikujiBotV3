@@ -22,8 +22,8 @@ import GameScriptSettings from '../gameScript/GameScriptSettings.vue'
 // kind → 設定コンポーネント
 export const settingsComponentMap: Record<ScenarioStepKind, Component> = {
   message: MessageSettings,
-  post: PostSettings,
   sound: SoundSettings,
+  post: PostSettings,
   wordParty: WordPartySettings,
   variable: VariableSettings,
   gameScript: GameScriptSettings,
@@ -33,8 +33,8 @@ export const settingsComponentMap: Record<ScenarioStepKind, Component> = {
 // kind → スキーマ (parse の結果だけ使うので、構造的な型にしてバージョン差を避ける)
 export const stepSchemaMap: Record<ScenarioStepKind, { parse: (value: unknown) => ScenarioStepType }> = {
   message: ScenarioStepMessageSchema,
-  post: ScenarioStepPostSchema,
   sound: ScenarioStepSoundSchema,
+  post: ScenarioStepPostSchema,
   wordParty: ScenarioStepWordPartySchema,
   variable: ScenarioStepVariableSchema,
   gameScript: ScenarioStepGameScriptSchema,

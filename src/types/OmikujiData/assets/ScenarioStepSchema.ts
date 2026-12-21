@@ -9,8 +9,8 @@ import { soundKeys } from '@/types/OmikujiData/assets/SoundKey'
  */
 export const scenarioStepKinds = [
   'message',
-  'post',
   'sound',
+  'post',
   'wordParty',
   'variable',
   'gameScript',

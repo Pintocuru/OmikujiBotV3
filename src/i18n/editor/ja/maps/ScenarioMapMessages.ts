@@ -60,7 +60,7 @@ export const scenarioMapMessages = {
       },
       post: {
         label: 'わんコメ投稿',
-        description: '表示せず、わんコメへの投稿・読み上げだけを行います',
+        description: 'わんコメへの投稿・読み上げを行います',
       },
       sound: {
         label: 'サウンド',

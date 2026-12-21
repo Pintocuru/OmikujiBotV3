@@ -1,21 +1,26 @@
 <!-- src/editor/parts/IconCheckGroup.vue -->
 <template>
-  <div class="flex flex-wrap gap-2" role="group" :aria-label="ariaLabel">
-    <div v-for="key in keys" :key="key" class="tooltip" :data-tip="t(`${i18nPrefix}.${key}.description`)">
+  <div class="flex flex-1 min-w-0" role="group" :aria-label="ariaLabel">
+    <div
+      v-for="key in keys"
+      :key="key"
+      class="tooltip flex-1 min-w-0"
+      :data-tip="t(`${i18nPrefix}.${key}.description`)"
+    >
       <button
         type="button"
         role="checkbox"
         :aria-checked="modelValue.includes(key)"
-        class="flex flex-col items-center gap-1 rounded-lg p-2 transition cursor-pointer"
+        class="flex flex-col items-center rounded-lg transition cursor-pointer w-full py-2"
         :class="
           modelValue.includes(key) ? 'bg-primary text-primary-content' : 'border-2 border-base-300 hover:border-primary'
         "
         @click="toggle(key)"
       >
-        <div class="flex items-center justify-center w-8 h-8">
-          <component :is="resolveLucideIcon(icons[key])" class="w-5 h-5" />
+        <div class="flex items-center justify-center w-6 h-6">
+          <component :is="resolveLucideIcon(icons[key])" class="w-6 h-6" />
         </div>
-        <span class="text-xs truncate max-w-20">{{ t(`${i18nPrefix}.${key}.label`) }}</span>
+        <span class="text-xs truncate">{{ t(`${i18nPrefix}.${key}.label`) }}</span>
       </button>
     </div>
   </div>
