@@ -73,7 +73,6 @@ export class EventReactionProcessor {
   private async evaluateReactionRules(aggregated: Record<string, number>): Promise<void> {
     const enabledEvents = Object.values(this.store.data.events.reactions)
       .filter((rule) => rule.isEnabled)
-      .sort((a, b) => a.order - b.order)
 
     const stats = this.store.reactionStats
     const now = Date.now()
