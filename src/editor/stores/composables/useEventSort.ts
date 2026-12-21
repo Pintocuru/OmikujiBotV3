@@ -19,7 +19,7 @@ const sortByIds = <T extends { id: string }>(items: readonly T[], ids: readonly 
 export function useEventSort(data: Ref<OmikujiDataType>, hasChanged: Ref<boolean>) {
   const reorderEvents = (category: EventCategoryType, orderedIds: string[]) => {
     // 配列は共変なので、キャストなしで { id } 配列として扱える
-    const list: Array<{ id: string }> = data.value.events[category]
+    const list: Array<{ id: string; order: number }> = data.value.events[category]
     const sorted = sortByIds(list, orderedIds)
 
     // 同じ並びなら何もしない（hasChanged を無駄に立てない）
@@ -27,6 +27,10 @@ export function useEventSort(data: Ref<OmikujiDataType>, hasChanged: Ref<boolean
 
     // 配列を差し替えず in-place で並べ替える（参照を保ち、Vue のリアクティビティも維持）
     list.splice(0, list.length, ...sorted)
+    // ジェネレーターは order で並べ替えるため、表示順と食い違わないよう振り直す(アセット側と同じ1始まり)
+    list.forEach((item, index) => {
+      item.order = index + 1
+    })
     hasChanged.value = true
   }
 

@@ -88,7 +88,6 @@ export class EventPadProcessor {
   private async fire(padId: PadIdType): Promise<void> {
     const events = Object.values(this.store.data.events.pads)
       .filter((rule) => rule.isEnabled && rule.trigger.padId === padId)
-      .sort((a, b) => a.order - b.order)
 
     for (const event of events) {
       try {
