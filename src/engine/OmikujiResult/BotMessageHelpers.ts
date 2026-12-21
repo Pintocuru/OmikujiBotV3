@@ -31,8 +31,19 @@ export function createBotMessagesFromStep(
     return [createBubbleMessage(step, message, delaySeconds, characterResolver, user, slots)]
   }
 
-  // bubble を使わない UI は slots だけを渡す
-  return slots ? [BotMessageSchema.parse({ uiKey: step.uiKey, delaySeconds, user, slots })] : []
+  // bubble を使わない UI は slots とキャラクターを渡す。
+  // slots が空でも作る(FlightSeat のように到着だけを受け取る UI がある)
+  const resolved = characterResolver?.resolveCharacter({ characterKey: step.characterKey, iconKey: step.iconKey })
+  return [
+    BotMessageSchema.parse({
+      uiKey: step.uiKey,
+      delaySeconds,
+      user,
+      characterKey: resolved?.characterKey,
+      iconKey: resolved?.iconKey,
+      slots: slots ?? {},
+    }),
+  ]
 }
 
 /**

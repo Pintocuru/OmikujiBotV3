@@ -6,8 +6,8 @@
   <PostOnlyUiNotice v-else-if="isPostOnly" :uiKey="step.uiKey" class="mb-4" />
 
   <template v-if="isRegistered || isPostOnly">
-    <!-- bubble を使う UI: キャラ・アイコン・本文 -->
-    <template v-if="spec?.bubble">
+    <!-- bubble を使う UI・キャラクターを使う UI: キャラ・アイコン・本文 -->
+    <template v-if="spec?.bubble || spec?.usesCharacter">
       <!-- キャラクター選択 -->
       <SettingItem layout="vertical" icon="User" labelKey="scenarioStep.common.character">
         <CharacterIconPicker :character-key="step.characterKey ?? ''" :icon-key="step.iconKey" @select="updateStep" />
@@ -68,7 +68,7 @@
     </div>
 
     <!-- 投稿を受け取らない UI (データ不整合の保険) -->
-    <p v-if="!spec?.bubble && slotKeys.length === 0" class="text-sm opacity-60">
+    <p v-if="!spec?.bubble && slotKeys.length === 0 && !spec?.acceptsEmptyMessage" class="text-sm opacity-60">
       {{ t('scenarioStep.messageSettings.noPost') }}
     </p>
   </template>
