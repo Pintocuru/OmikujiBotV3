@@ -22,12 +22,7 @@ export interface GameRunContext {
 
 // スクリプトのメイン実行クラス
 export interface ScriptClass {
-  run(
-    queryString: string,
-    characterKey: string,
-    omiken?: OmikenCommentType,
-    ctx?: GameRunContext
-  ): ScriptResult | Promise<ScriptResult> // メイン実行関数
+  run(queryString: string, omiken?: OmikenCommentType, ctx?: GameRunContext): ScriptResult | Promise<ScriptResult> // メイン実行関数
   sampleRun?(queryString?: string, ctx?: GameRunContext): string // エディター用サンプルゲーム関数
   getGameState?(): GameStateType // ゲームステート取得(任意)
 }

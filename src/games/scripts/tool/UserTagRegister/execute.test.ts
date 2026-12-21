@@ -27,42 +27,42 @@ describe('UserTagRegister', () => {
   })
 
   it('固定値を key 単位で登録する', async () => {
-    await script.run('key=都道府県&mode=fixed&value=静岡県', '', comment('登録'))
+    await script.run('key=都道府県&mode=fixed&value=静岡県', comment('登録'))
     expect(mocks.updateUserStats).toHaveBeenCalledWith([
       { userId: 'user-1', setTag: { key: '都道府県', value: '静岡県' } },
     ])
   })
 
   it('正規表現のキャプチャグループ1を登録する', async () => {
-    await script.run('key=都道府県&mode=regex&pattern=都道府県：(.*)', '', comment('都道府県：群馬県'))
+    await script.run('key=都道府県&mode=regex&pattern=都道府県：(.*)', comment('都道府県：群馬県'))
     expect(mocks.updateUserStats).toHaveBeenCalledWith([
       { userId: 'user-1', setTag: { key: '都道府県', value: '群馬県' } },
     ])
   })
 
   it('パターン不一致・空の抽出値では登録しない', async () => {
-    await script.run('key=都道府県&mode=regex&pattern=都道府県：(.*)', '', comment('登録します'))
-    await script.run('key=都道府県&mode=regex&pattern=都道府県：(.*)', '', comment('都道府県：'))
+    await script.run('key=都道府県&mode=regex&pattern=都道府県：(.*)', comment('登録します'))
+    await script.run('key=都道府県&mode=regex&pattern=都道府県：(.*)', comment('都道府県：'))
     expect(mocks.updateUserStats).not.toHaveBeenCalled()
   })
 
   it('不正な正規表現では登録しない', async () => {
-    await script.run('key=都道府県&mode=regex&pattern=(', '', comment('都道府県：静岡県'))
+    await script.run('key=都道府県&mode=regex&pattern=(', comment('都道府県：静岡県'))
     expect(mocks.updateUserStats).not.toHaveBeenCalled()
   })
 
   it('HTTP 不可・omiken 不在・userId 不在では登録しない', async () => {
     mocks.isHttpUnavailable.mockReturnValue(true)
-    await script.run('key=role&value=member', '', comment('x'))
+    await script.run('key=role&value=member', comment('x'))
     mocks.isHttpUnavailable.mockReturnValue(false)
-    await script.run('key=role&value=member', '')
-    await script.run('key=role&value=member', '', { ...comment('x'), userId: '' })
+    await script.run('key=role&value=member')
+    await script.run('key=role&value=member', { ...comment('x'), userId: '' })
     expect(mocks.updateUserStats).not.toHaveBeenCalled()
   })
 
   it('通信失敗を外へ出さない', async () => {
     mocks.updateUserStats.mockRejectedValueOnce(new Error('offline'))
-    await expect(script.run('key=role&value=member', '', comment('x'))).resolves.toEqual({ steps: [] })
+    await expect(script.run('key=role&value=member', comment('x'))).resolves.toEqual({ steps: [] })
   })
 
   it('sampleRun で設定内容を確認できる', () => {

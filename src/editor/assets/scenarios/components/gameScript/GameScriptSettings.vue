@@ -13,15 +13,6 @@
     />
   </SettingItem>
 
-  <!-- キャラクター -->
-  <SettingItem layout="vertical" icon="User" labelKey="scenarioStep.common.character">
-    <CharacterIconPicker
-      :character-key="characterKey"
-      :is-icon-key="false"
-      @select="characterKey = $event.characterKey"
-    />
-  </SettingItem>
-
   <!-- パラメータ: 宣言のあるゲームは項目ごとの入力欄、ないゲームは従来の手入力欄 -->
   <GameScriptParamFields
     v-if="meta && scriptKey"
@@ -50,7 +41,6 @@
   import { isGameScriptKey, type GameScriptKey, type ScenarioStepGameScriptType } from '@/types/OmikujiData'
   import SettingItem from '@/editor/parts/SettingItem.vue'
   import { getRegisteredGameScriptKeys } from '@/games/gameScriptRegistry'
-  import CharacterIconPicker from '@/editor/parts/CharacterPicker/CharacterIconPicker.vue'
   import { gameIcons } from '@/maps/games'
   import IconRadioGroup from '@/editor/parts/IconRadioGroup.vue'
   import GameScriptParamFields from './GameScriptParamFields.vue'
@@ -96,6 +86,5 @@
         updateStep({ [key]: value } as Partial<ScenarioStepGameScriptType>),
     })
   }
-  const characterKey = createStepComputed('characterKey')
   const queryString = createStepComputed('queryString')
 </script>
