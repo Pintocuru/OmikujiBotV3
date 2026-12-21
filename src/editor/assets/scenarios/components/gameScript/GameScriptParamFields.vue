@@ -61,21 +61,32 @@
     description-key="scenarioStep.gameScript.outputsDesc"
   >
     <ul class="flex flex-col gap-1 text-sm">
-      <li v-for="output in outputs" :key="output.name" class="flex flex-wrap items-center gap-2">
-        <code class="rounded bg-base-100 px-1">{{ placeholderOf(output) }}</code>
-        <span>{{ output.label ?? t(`mapText.gameOutputs.${gameKey}.${output.name}`) }}</span>
+      <li v-for="output in outputs" :key="output.name" class="flex items-center gap-2">
+        <input
+          type="text"
+          readonly
+          class="input input-sm min-w-0 flex-1 font-mono text-xs text-base-content/60"
+          :value="placeholderOf(output)"
+          @click="($event.target as HTMLInputElement).select()"
+        />
+        <span class="shrink-0">{{ output.label ?? t(`mapText.gameOutputs.${gameKey}.${output.name}`) }}</span>
+        <button type="button" class="btn btn-sm btn-outline shrink-0" @click="copyPlaceholder(output)">
+          <Check v-if="copiedName === output.name" class="h-4 w-4" />
+          <Copy v-else class="h-4 w-4" />
+        </button>
       </li>
     </ul>
   </SettingItem>
 </template>
 
 <script setup lang="ts">
-  import { computed } from 'vue'
+  import { computed, ref } from 'vue'
   import { useI18n } from 'vue-i18n'
   import SettingItem from '@/editor/parts/SettingItem.vue'
   import type { GameScriptKey } from '@/types/OmikujiData'
   import type { GameInputField, GameOutputVariable, GameScriptMeta } from '@/games/types'
   import { buildQueryString, parseQueryFields } from '@/games/shared/queryFields'
+  import { Check, Copy } from '@lucide/vue'
 
   const { t, te } = useI18n()
 
@@ -115,4 +126,16 @@
 
   const placeholderOf = (output: GameOutputVariable): string =>
     output.perUser ? `[[${output.name}_<<userId>>]]` : `[[${output.name}]]`
+
+  // 変数参照のコピー(クリップボードが使えない環境では入力欄の選択でコピーできる)
+  const copiedName = ref('')
+  const copyPlaceholder = async (output: GameOutputVariable) => {
+    try {
+      await navigator.clipboard.writeText(placeholderOf(output))
+    } catch {
+      return
+    }
+    copiedName.value = output.name
+    setTimeout(() => (copiedName.value = ''), 1200)
+  }
 </script>
