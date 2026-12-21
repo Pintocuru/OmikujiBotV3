@@ -114,6 +114,5 @@ export class EventCommentProcessor {
   private getSortedEnabledRules(): CommentEventType[] {
     return Object.values(this.store.data.events.comments)
       .filter((rule) => rule.isEnabled)
-      .sort((a, b) => a.order - b.order)
   }
 }
