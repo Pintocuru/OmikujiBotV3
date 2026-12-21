@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useAppStore } from '@/generator/stores/useAppStore'
-import { isBubbleMessage, type BotMessageBubbleType } from '@/types/generator'
+import { isBubbleMessage, type BotMessageBubbleType, type BotMessageType } from '@/types/generator'
 import type { UiKind } from '@/types/OmikujiData'
 import { replaceUserIconMarkup } from '@/common/UserIconMarkup/userIconMarkup'
 
@@ -56,6 +56,40 @@ export function useFilteredBotMessages(kind: UiKind, options: Options = {}) {
       if (!isBubbleMessage(msg) || msg.uiKey !== kind) return []
       if (!allowEmpty && !msg.bubble.message?.trim()) return []
       return [buildMessage(msg)]
+    })
+  })
+
+  return { messages }
+}
+
+/**
+ * bubble を使わない slots 表示 UI 向け。uiKey が一致し slots を持つメッセージを返す。
+ * slots 内の {{icon userId}} は本文と同じくアイコン画像に置換する
+ */
+export function useFilteredSlotMessages(kind: UiKind, options: Options = {}) {
+  const appStore = useAppStore()
+  const { botMessages, data } = storeToRefs(appStore)
+  const isKindEnabled = computed(() => !!data.value.ui.settings[kind])
+  const { displaySeconds, userIconSize = 6 } = options
+
+  const messages = computed<BotMessageType[]>(() => {
+    if (!isKindEnabled.value) return []
+    const getProfileImage = (userId: string) => appStore.userStats.get(userId)?.profileImage
+    return botMessages.value.flatMap((msg) => {
+      if (msg.uiKey !== kind || !msg.slots || Object.keys(msg.slots).length === 0) return []
+      const slots = Object.fromEntries(
+        Object.entries(msg.slots).map(([key, value]) => [
+          key,
+          typeof value === 'string' ? resolveIconPlaceholders(value, getProfileImage, userIconSize) : value,
+        ])
+      )
+      return [
+        {
+          ...msg,
+          slots,
+          displaySeconds: displaySeconds != null ? (displaySeconds === 0 ? null : displaySeconds) : msg.displaySeconds,
+        },
+      ]
     })
   })
 
