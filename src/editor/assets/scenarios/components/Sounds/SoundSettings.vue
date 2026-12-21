@@ -22,21 +22,22 @@
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
   import { computed } from 'vue'
-  import { ScenarioStepMessageType, ScenarioStepSoundType } from '@/types/OmikujiData'
+  import { ScenarioStepMessageType, ScenarioStepPostType, ScenarioStepSoundType } from '@/types/OmikujiData'
   import { soundMap } from '@/maps/OmikujiData'
   import SettingItem from '@/editor/parts/SettingItem.vue'
   const { t } = useI18n()
 
   const props = defineProps<{
-    step: ScenarioStepMessageType | ScenarioStepSoundType
+    step: ScenarioStepMessageType | ScenarioStepPostType | ScenarioStepSoundType
   }>()
 
   const emit = defineEmits<{
-    'update:step': [step: ScenarioStepMessageType | ScenarioStepSoundType]
+    'update:step': [step: ScenarioStepMessageType | ScenarioStepPostType | ScenarioStepSoundType]
   }>()
 
-  const updateStep = (updates: Partial<ScenarioStepMessageType | ScenarioStepSoundType>) => {
-    const updatedStep = { ...props.step, ...updates } as ScenarioStepMessageType | ScenarioStepSoundType
+  const updateStep = (updates: Partial<ScenarioStepMessageType | ScenarioStepPostType | ScenarioStepSoundType>) => {
+    const updatedStep = { ...props.step, ...updates } as
+      ScenarioStepMessageType | ScenarioStepPostType | ScenarioStepSoundType
     emit('update:step', updatedStep)
   }
 

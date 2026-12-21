@@ -43,7 +43,7 @@
     <div class="w-full text-center mt-2">
       <WordPartyTestButton v-if="step.kind === 'wordParty'" :id="step.wordPartyId" :repeat="step.repeat" />
       <SoundTestButton
-        v-if="soundEnabled && (step.kind === 'sound' || step.kind === 'message')"
+        v-if="soundEnabled && (step.kind === 'sound' || step.kind === 'message' || step.kind === 'post')"
         :sound="step.sound"
         :soundPath="step.soundPath"
       />
@@ -87,7 +87,7 @@
   const processedMessage = computed(() => {
     const _ = messageKey.value
 
-    if (props.step.kind !== 'message') return t('scenarioStep.stepPreview.invalid')
+    if (props.step.kind !== 'message' && props.step.kind !== 'post') return t('scenarioStep.stepPreview.invalid')
     const content = props.step.message
     if (!content) return t('scenarioStep.stepPreview.noMessage')
     const processed = processTestPlaceholder(content, data.value.assets.placeholders)
@@ -147,6 +147,9 @@
         characterKey: a.characterKey,
         iconKey: a.iconKey,
       }
+    }
+    if (a.kind === 'post') {
+      return { message: processedMessage.value, characterKey: a.characterKey, iconKey: a.iconKey }
     }
     if (a.kind === 'gameScript') {
       return { message: gameScriptMessage.value, characterKey: a.characterKey, iconKey: 'default' }

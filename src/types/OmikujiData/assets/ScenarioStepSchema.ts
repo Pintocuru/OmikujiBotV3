@@ -7,7 +7,15 @@ import { soundKeys } from '@/types/OmikujiData/assets/SoundKey'
 /**
  * シナリオステップの kind
  */
-export const scenarioStepKinds = ['message', 'sound', 'wordParty', 'variable', 'gameScript', 'scenarioCall'] as const
+export const scenarioStepKinds = [
+  'message',
+  'post',
+  'sound',
+  'wordParty',
+  'variable',
+  'gameScript',
+  'scenarioCall',
+] as const
 export const ScenarioStepKindSchema = z.enum(scenarioStepKinds).default('message').catch('message')
 export type ScenarioStepKind = z.infer<typeof ScenarioStepKindSchema>
 
@@ -39,6 +47,16 @@ export const ScenarioStepMessageSchema = ScenarioStepBaseSchema.extend({
   message: z.string().catch(''),
 })
 export type ScenarioStepMessageType = z.infer<typeof ScenarioStepMessageSchema>
+
+// ScenarioStep Post わんコメ投稿専用(UI 宛先を持たない。表示は message step、投稿はこの step)
+export const ScenarioStepPostSchema = ScenarioStepBaseSchema.extend({
+  kind: z.literal('post'),
+  characterKey: z.string().default('').catch(''), // 空文字はキャラなし(投稿されない)
+  iconKey: z.string().default('default').catch('default'),
+  ...SoundMixin,
+  message: z.string().catch(''),
+})
+export type ScenarioStepPostType = z.infer<typeof ScenarioStepPostSchema>
 
 // ScenarioStep sound
 export const ScenarioStepSoundSchema = ScenarioStepBaseSchema.extend({
@@ -84,18 +102,19 @@ export type ScenarioStepGameScriptType = z.infer<typeof ScenarioStepGameScriptSc
 /**
  * message プロパティを持つ ScenarioStep のユニオン型
  */
-export type ScenarioStepWithMessageType = ScenarioStepMessageType | ScenarioStepVariableType
+export type ScenarioStepWithMessageType = ScenarioStepMessageType | ScenarioStepPostType | ScenarioStepVariableType
 
 /**
  * 与えられた ScenarioStep が message プロパティを保持しているか判定する
  */
 export const hasScenarioStepMessage = (flow: ScenarioStepType): flow is ScenarioStepWithMessageType => {
-  return flow.kind === 'message' || flow.kind === 'variable'
+  return flow.kind === 'message' || flow.kind === 'post' || flow.kind === 'variable'
 }
 
 // ScenarioStep わんコメ・BOTちゃんに投稿する型定義
 export const ScenarioStepSchema = z.discriminatedUnion('kind', [
   ScenarioStepMessageSchema,
+  ScenarioStepPostSchema,
   ScenarioStepSoundSchema,
   ScenarioStepWordPartySchema,
   ScenarioStepVariableSchema,

@@ -35,7 +35,7 @@ export function useScenarioStepIconKeys() {
     const pairs: IconKeyPair[] = []
 
     steps.forEach((step) => {
-      if (step.kind !== 'message' || !step.characterKey) return
+      if ((step.kind !== 'message' && step.kind !== 'post') || !step.characterKey) return
       if (!isInvalidIconKey(step.characterKey, step.iconKey)) return
 
       const key = toCompositeKey(step.characterKey, step.iconKey)
@@ -55,7 +55,7 @@ export function useScenarioStepIconKeys() {
     const counts: Record<string, number> = {}
 
     steps.forEach((step) => {
-      if (step.kind !== 'message' || !step.characterKey) return
+      if ((step.kind !== 'message' && step.kind !== 'post') || !step.characterKey) return
       const key = toCompositeKey(step.characterKey, step.iconKey)
       counts[key] = (counts[key] || 0) + 1
     })
@@ -67,7 +67,7 @@ export function useScenarioStepIconKeys() {
    * iconKeyマッピングを適用（mappingsのキーは toCompositeKey の複合キー）
    */
   const applyIconKeyMapping = (step: ScenarioStepType, mappings: Record<string, string>): ScenarioStepType => {
-    if (step.kind !== 'message' || !step.characterKey) return step
+    if ((step.kind !== 'message' && step.kind !== 'post') || !step.characterKey) return step
     const newIconKey = mappings[toCompositeKey(step.characterKey, step.iconKey)]
     return newIconKey ? { ...step, iconKey: newIconKey } : step
   }

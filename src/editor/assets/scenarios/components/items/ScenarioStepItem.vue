@@ -44,6 +44,8 @@
         :is="currentComponent"
         v-bind="componentProps"
         @update:step="handleStepUpdate"
+        @add-post-step="emit('add-post-step')"
+        @convert-to-post-step="emit('convert-to-post-step')"
       />
     </div>
   </div>
@@ -70,6 +72,8 @@
 
   const emit = defineEmits<{
     'update:step': [value: ScenarioStepWithIdType]
+    'add-post-step': []
+    'convert-to-post-step': []
   }>()
 
   // 現在表示する設定コンポーネント

@@ -38,12 +38,26 @@ export type CharacterStageSlotKey = (typeof CharacterStageSlotKeys)[number]
 /**
  * UI ごとの「投稿メッセージの仕様」
  */
-export type UiMessageSpec = { bubble: 'comment' | 'character' | false; slots: readonly string[] }
+export type UiMessageSpec = {
+  bubble: 'comment' | 'character' | false
+  slots: readonly string[]
+  /**
+   * 投稿stepを追加するとき、初期messageに参照を並べる slot(省略時は slots 全部)。
+   * score のような投稿文に要らない slot はここから外す
+   */
+  postSlots?: readonly string[]
+  /** 初期messageで slot 参照をつなぐ区切り(省略時は半角スペース) */
+  postSeparator?: string
+}
 
 export const UiMessageSpecs: Partial<Record<UiKind, UiMessageSpec>> = {
   characterStage: { bubble: 'character', slots: CharacterStageSlotKeys },
   commentBubble: { bubble: 'comment', slots: [] },
-  kujibikiPanel: { bubble: 'comment', slots: KujibikiSlotKeys },
+  kujibikiPanel: {
+    bubble: 'comment',
+    slots: KujibikiSlotKeys,
+    postSlots: ['result', 'detail', 'subResult', 'subDetail'],
+  },
   gameRanking: { bubble: false, slots: RankingSlotKeys },
 }
 

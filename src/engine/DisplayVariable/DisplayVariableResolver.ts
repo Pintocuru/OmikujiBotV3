@@ -35,6 +35,9 @@ export class DisplayVariableResolver {
           slots: Object.fromEntries(Object.entries(step.slots).map(([k, v]) => [k, this.resolve(v)])),
         }
       }
+      if (step.kind === 'post') {
+        return { ...step, message: this.resolve(step.message) }
+      }
       // wordParty の wordPartyId を [[key]] で置換
       if (step.kind === 'wordParty') {
         return { ...step, wordPartyId: this.resolve(step.wordPartyId) }

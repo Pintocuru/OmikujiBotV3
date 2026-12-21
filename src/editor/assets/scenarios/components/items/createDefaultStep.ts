@@ -22,6 +22,16 @@ export const createDefaultStep = (
         soundPath: '',
         message: '',
       } satisfies Extract<ScenarioStepType, { kind: 'message' }>
+    case 'post':
+      return {
+        kind,
+        delaySeconds,
+        characterKey,
+        iconKey: 'default',
+        sound: '',
+        soundPath: '',
+        message: '',
+      } satisfies Extract<ScenarioStepType, { kind: 'post' }>
     case 'sound':
       return { kind, delaySeconds, sound: '', soundPath: '' } satisfies Extract<ScenarioStepType, { kind: 'sound' }>
     case 'wordParty':

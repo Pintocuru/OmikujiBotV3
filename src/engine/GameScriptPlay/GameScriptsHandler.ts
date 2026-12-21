@@ -22,8 +22,11 @@ export class GameScriptsHandler {
 
     const { steps } = scriptResult
 
-    // 2. variable ステップの評価ブロックを評価
-    for (const step of steps) this.generator.evaluateVariableStep(step)
+    // 2. variable ステップの評価ブロックを評価し、message step の slots を変数として公開する
+    for (const step of steps) {
+      this.generator.evaluateVariableStep(step)
+      this.generator.publishStepSlots(step, omiken?.userId ?? '')
+    }
 
     // 3. わんコメへ投稿 & BotMessage を生成
     return this.generator.postAndGenerate(steps, omiken)

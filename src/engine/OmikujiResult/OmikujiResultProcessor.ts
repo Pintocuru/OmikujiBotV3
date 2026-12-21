@@ -58,6 +58,7 @@ export class OmikujiResultProcessor {
         // variable は式の評価のみ (BotMessage は作らない)
         case 'scenarioCall':
         case 'message':
+        case 'post':
         case 'variable':
         case 'sound':
         case 'wordParty':
@@ -104,7 +105,8 @@ export class OmikujiResultProcessor {
     }
 
     const handled =
-      messages.length > 0 || deferred.some((step) => step.kind === 'message' || step.kind === 'gameScript')
+      messages.length > 0 ||
+      deferred.some((step) => step.kind === 'message' || step.kind === 'post' || step.kind === 'gameScript')
     return { messages, handled }
   }
 
