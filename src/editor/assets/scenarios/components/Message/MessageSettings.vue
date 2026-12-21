@@ -1,9 +1,11 @@
 <!-- src/editor/assets/scenarios/components/Message/MessageSettings.vue -->
 <template>
   <!-- 未登録 UI -->
-  <UnregisteredUiNotice v-if="!isRegistered" :uiKey="step.uiKey" class="mb-4" />
+  <UnregisteredUiNotice v-if="!isRegistered && !isPostOnly" :uiKey="step.uiKey" class="mb-4" />
+  <!-- 投稿専用 UI(表示なし): 注記を出しつつ、本文・キャラクターは編集できる -->
+  <PostOnlyUiNotice v-else-if="isPostOnly" :uiKey="step.uiKey" class="mb-4" />
 
-  <template v-else>
+  <template v-if="isRegistered || isPostOnly">
     <!-- bubble を使う UI: キャラ・アイコン・本文 -->
     <template v-if="spec?.bubble">
       <!-- キャラクター選択 -->
@@ -79,8 +81,9 @@
   import SoundSettings from '../Sounds/SoundSettings.vue'
   import { getUiMessageSpec } from '@/types/generator'
   import { getUiSlotsEditor } from '@/editor/ui/uiEditorRegistry'
-  import { getUiLoader } from '@/ui/uiRegistry'
+  import { getUiLoader, isPostOnlyUi } from '@/ui/uiRegistry'
   import UnregisteredUiNotice from '../preview/UnregisteredUiNotice.vue'
+  import PostOnlyUiNotice from '../preview/PostOnlyUiNotice.vue'
   import { CONTENT_PLACEHOLDER_HELP_URL } from '@/editor/constants/docsUrl'
 
   const { t, te } = useI18n()
@@ -96,6 +99,7 @@
   const { data } = storeToRefs(useOmikujiStore())
   const soundEnabled = computed(() => data.value.settings.generator.soundEnabled)
   const isRegistered = computed(() => !!getUiLoader(props.step.uiKey))
+  const isPostOnly = computed(() => !isRegistered.value && isPostOnlyUi(props.step.uiKey))
   const slotsEditor = computed(() => getUiSlotsEditor(props.step.uiKey))
   // 表示先の UI
   const spec = computed(() => getUiMessageSpec(props.step.uiKey))

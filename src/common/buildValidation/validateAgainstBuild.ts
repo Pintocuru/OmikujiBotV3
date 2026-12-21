@@ -8,7 +8,7 @@ import {
   type UnsupportedKey,
 } from './collectRequirements'
 import { describeUnsupportedForDeveloper } from './describeMismatch'
-import { getLayoutLoader, getRegisteredLayoutKeys, getRegisteredUiKinds } from '@/ui/uiRegistry'
+import { getLayoutLoader, getRegisteredLayoutKeys, getRegisteredUiKinds, isPostOnlyUi } from '@/ui/uiRegistry'
 import { getGameScriptLoader } from '@/games/gameScriptRegistry'
 import { dialog } from '@/common/Dialog/dialogState'
 import { notify } from '@/common/Notice/notify'
@@ -102,10 +102,15 @@ export const findUnsupportedEntries = (entries: readonly RequirementEntry[]): Un
   const registeredUi = new Set<string>(getRegisteredUiKinds())
 
   for (const { type, key, origins } of entries) {
+    // 投稿専用 UI(manifest.postOnlyUis)は、message step の宛先としてだけ既知にする。
+    // ui.settings 由来の要求は、表示しない UI の設定が残っている不整合として従来どおり弾く。
+    // 出所を持たない経路(Manager の一覧)では由来を区別できないため、宣言を優先して通す
+    const postOnlySupported =
+      type === 'ui' && isPostOnlyUi(key) && origins.every((origin) => origin.from === 'messageStep')
     // gameScript: scriptKey は文字列なので、gameScriptKeys にない値も未対応として扱う
     const supported =
       type === 'ui'
-        ? registeredUi.has(key)
+        ? registeredUi.has(key) || postOnlySupported
         : type === 'layout'
           ? Boolean(getLayoutLoader(key))
           : isGameScriptKey(key) && Boolean(getGameScriptLoader(key))

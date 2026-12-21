@@ -108,6 +108,11 @@ export const scenarioStepMessages = {
       message: 'UI "{uiKey}" is not registered in this build',
       description: 'Open with a matching build or plugin',
     },
+    postOnlyUi: {
+      title: 'Post only (not displayed)',
+      message: 'UI "{uiKey}" is not displayed in this build',
+      description: 'Used only for posting to OneComme and text-to-speech',
+    },
     tests: { sound: 'Test sound', wordParty: 'Test WordParty' },
     delay: { decreaseTip: 'Shorten all delays by 0.1s', label: 'Delay', increaseTip: 'Lengthen all delays by 0.1s' },
     toolbar: {

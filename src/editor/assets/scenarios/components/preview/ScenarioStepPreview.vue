@@ -63,8 +63,9 @@
   import { processTestPlaceholder } from '@/editor/helpers/shared/processTestPlaceholder'
   import CommentBubbleMessagePreview from './CommentBubbleMessagePreview.vue'
   import UnregisteredUiNotice from './UnregisteredUiNotice.vue'
+  import PostOnlyUiNotice from './PostOnlyUiNotice.vue'
   import { getUiPreview } from '@/editor/ui/uiEditorRegistry'
-  import { getUiLoader } from '@/ui/uiRegistry'
+  import { getUiLoader, isPostOnlyUi } from '@/ui/uiRegistry'
   import { GameScriptManager } from '@/engine/GameScriptPlay/GameScriptManager'
   import { replaceUserIconMarkup } from '@/common/UserIconMarkup/userIconMarkup'
 
@@ -131,7 +132,7 @@
   // message / gameScript を UI のプレビューに渡す。gameScript は CommentBubbleMessagePreview 固定
   const previewComponent = computed<Component>(() => {
     if (props.step.kind !== 'message') return CommentBubbleMessagePreview
-    if (!getUiLoader(props.step.uiKey)) return UnregisteredUiNotice
+    if (!getUiLoader(props.step.uiKey)) return isPostOnlyUi(props.step.uiKey) ? PostOnlyUiNotice : UnregisteredUiNotice
     return getUiPreview(props.step.uiKey) ?? CommentBubbleMessagePreview
   })
   const previewProps = computed(() => {
