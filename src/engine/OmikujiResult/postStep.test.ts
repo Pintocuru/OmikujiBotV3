@@ -65,6 +65,9 @@ describe('slots の変数公開と投稿step', () => {
     ])
 
     expect(messages.map((m) => m.uiKey)).toEqual(['kujibikiPanel'])
+    // KujibikiPanel は bubble を使わない(slots のみの BotMessage)
+    expect(messages[0].bubble).toBeUndefined()
+    expect(messages[0].slots?.result).toBe('大吉')
     expect(posted.filter((s) => s.kind === 'post').map((s) => s.message)).toEqual(['テストさんは大吉。良いことがある'])
   })
 

@@ -92,10 +92,10 @@
 <script setup lang="ts">
   import { computed } from 'vue'
   import { Sparkles, Moon, Star } from '@lucide/vue'
-  import { BotMessageBubbleType } from '@/types/generator'
+  import { BotMessageType } from '@/types/generator'
 
   const props = defineProps<{
-    messages: BotMessageBubbleType[]
+    messages: BotMessageType[]
   }>()
 
   const current = computed(() => props.messages[0])

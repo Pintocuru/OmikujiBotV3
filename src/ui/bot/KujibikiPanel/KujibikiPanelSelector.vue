@@ -19,7 +19,7 @@
   import { computed, shallowRef, watch, type Component } from 'vue'
   import type { KujibikiPanelType } from '@/types/ui'
   import type { ShownCharacter } from '@/types/ui'
-  import type { DisplayedBotMessage } from '@/ui/common/useBotDisplay'
+  import type { DisplayedSlotMessage } from '@/ui/common/useBotDisplay'
   import MotionWrapper from '@/ui/common/MotionVariants/MotionWrapper.vue'
   import { getKujibikiPanelComponent } from './KujibikiPanelRegistry'
   import { notifyKujibikiComponentIssue } from './notifyKujibikiComponentIssue'
@@ -28,7 +28,7 @@
     defineProps<{
       settings: KujibikiPanelType
       character?: ShownCharacter | null
-      messages: DisplayedBotMessage[]
+      messages: DisplayedSlotMessage[]
       editorPreview?: boolean
     }>(),
     { editorPreview: false }
@@ -76,7 +76,9 @@
     currentIsVisual.value ? { character: props.character, iconSize: props.settings.iconSize } : {}
   )
 
-  const hasMessage = computed(() => props.messages.some((message) => !!message.bubble?.message))
+  const hasMessage = computed(() =>
+    props.messages.some((message) => message.slots && Object.values(message.slots).some((value) => value !== ''))
+  )
   const isVisible = computed(() => props.messages[0]?.display.visible ?? true)
   const currentKey = computed(() => `${props.messages[0]?.id ?? ''}-${props.settings.animation}`)
 </script>

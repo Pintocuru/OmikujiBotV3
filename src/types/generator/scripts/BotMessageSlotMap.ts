@@ -53,8 +53,9 @@ export type UiMessageSpec = {
 export const UiMessageSpecs: Partial<Record<UiKind, UiMessageSpec>> = {
   characterStage: { bubble: 'character', slots: CharacterStageSlotKeys },
   commentBubble: { bubble: 'comment', slots: [] },
+  // 表示は slots のみ。投稿・読み上げは投稿step(post)が担う
   kujibikiPanel: {
-    bubble: 'comment',
+    bubble: false,
     slots: KujibikiSlotKeys,
     postSlots: ['result', 'detail', 'subResult', 'subDetail'],
   },
