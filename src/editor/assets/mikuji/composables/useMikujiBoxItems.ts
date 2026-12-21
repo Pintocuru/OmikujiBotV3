@@ -2,6 +2,7 @@
 import { computed, watch, type Ref } from 'vue'
 import { OmikujiItemSchema, type MikujiBoxType, type OmikujiItemType } from '@/types/OmikujiData/'
 import { generateId } from '@/types/core'
+import { makeCopyName } from '@/editor/helpers/makeCopyName'
 import { calcOmikujiPercentages } from '@/engine/DrawOmikuji/DrawOmikuji'
 import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
 import { useGetAssetData } from '@/editor/stores/useGetAssetData'
@@ -75,7 +76,7 @@ export function useMikujiBoxItems(mikujiKey: Ref<string | null>) {
     if (!src) return
     const id = generateId()
     // JSON.parse(JSON.stringify(src)) で Proxy やリアクティブ参照を完全に除去してディープコピー
-    const copy: OmikujiItemType = { ...JSON.parse(JSON.stringify(src)), id, key: id, name: `${src.name}(コピー)` }
+    const copy: OmikujiItemType = { ...JSON.parse(JSON.stringify(src)), id, key: id, name: makeCopyName(src.name) }
     const next = [...omikujiItem.value]
     next.splice(index + 1, 0, copy)
     commit(next)

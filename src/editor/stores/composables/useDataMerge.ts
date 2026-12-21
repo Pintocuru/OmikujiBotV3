@@ -7,28 +7,22 @@ import {
   EventCategoryType,
   OmikujiDataType,
 } from '@/types/OmikujiData'
-import { useDataMergeHelpers } from './useDataMergeHelpers'
+import { mergeCategoryData, mergeEventCategoryData } from './useDataMergeHelpers'
 import { ImportPreview } from '@/editor/types'
 import { normalizeData } from '@/common/migrations/index'
 import { dialog } from '@/common/Dialog/dialogState'
 import { notify } from '@/common/Notice/notify'
-import {
-  repairUnsupportedLayout,
-  reportDataMismatch,
-  validateAgainstBuild,
-} from '@/common/buildValidation/validateAgainstBuild'
+import { logParseIssues } from '@/common/ParseIssues/logParseIssues'
 import i18n from '@/i18n/editorI18n'
-import { describeDataError, notifyDataMigrated } from './dataLoadMessages'
-import { isDev } from '@/common/AppEnv'
+import { describeDataError, guardAgainstBuild, notifyDataMigrated } from './dataLoadMessages'
 
-const t = (key: string) => i18n.global.t(key)
-const translateBuildMismatch = (key: string, values?: Record<string, string>) =>
-  String(i18n.global.t(key, values ?? {}))
+const t = (key: string) => String(i18n.global.t(key))
 
 /**
  * structuredClone は Vue の reactive proxy を複製できないため、
  * ネストした proxy まで剥がしてから複製する。
  * スプレッド代入などで proxy が生データ側へ混入するため、toRaw だけでは足りない。
+ * (JSON 経由の複製は undefined の値を持つキーが消えるため使わない)
  */
 const deepToRaw = (value: unknown): unknown => {
   const raw = toRaw(value)
@@ -53,31 +47,23 @@ const cloneData = (value: OmikujiDataType): OmikujiDataType => structuredClone(d
  * データマージ機能
  */
 export function useDataMerge(data: Ref<OmikujiDataType>, hasChanged: Ref<boolean>) {
-  const helpers = useDataMergeHelpers()
-
   // インポートされたデータを既存データにマージ
   const mergeDataSets = (importedRawData: unknown, preview: ImportPreview): boolean => {
     try {
       // インポートデータにマイグレーション&バリデーションを適用
       const { data: importedData, issues, migration } = normalizeData(importedRawData)
-      if (issues.length > 0) console.warn(`[merge] ${issues.length}件の不正な要素を除外しました`, issues)
+      logParseIssues('editor:merge', issues)
 
       const result = processPartialMerge(importedData, preview)
 
-      if (isDev) repairUnsupportedLayout(result)
-
       // loadData と同様、このビルドで未対応のキー(gameScript など)を含むデータは取り込まない
-      const unsupported = validateAgainstBuild(result)
-      if (unsupported.length > 0 && !isDev) {
-        reportDataMismatch(unsupported, { translate: translateBuildMismatch })
-        return false
-      }
+      if (!guardAgainstBuild(result).accepted) return false
 
+      // data の参照は差し替えない(差し替えは「別データの読み込み」として、表示位置のリセットが走るため)
+      Object.assign(data.value, result)
+      hasChanged.value = true
       notifyDataMigrated(migration)
       notify.success(t('dataOperation.mergeSuccess'))
-
-      data.value = result
-      hasChanged.value = true
       return true
     } catch (error) {
       void dialog.alert({ tone: 'error', title: t('dataOperation.mergeError'), text: describeDataError(error) })
@@ -98,7 +84,7 @@ export function useDataMerge(data: Ref<OmikujiDataType>, hasChanged: Ref<boolean
       const currentItems = result.events[category]
       const importItems = importedData.events[category]
 
-      result.events[category] = helpers.mergeEventCategoryData<K>(currentItems, importItems, config.mode)
+      result.events[category] = mergeEventCategoryData<K>(currentItems, importItems, config.mode)
     }
     eventCategory.forEach(mergeEventCategory)
 
@@ -110,7 +96,7 @@ export function useDataMerge(data: Ref<OmikujiDataType>, hasChanged: Ref<boolean
       const currentItems = result.assets[category]
       const importItems = importedData.assets[category]
 
-      result.assets[category] = helpers.mergeCategoryData<K>(currentItems, importItems, config.mode)
+      result.assets[category] = mergeCategoryData<K>(currentItems, importItems, config.mode)
     }
     assetCategory.forEach(mergeAssetCategory)
 

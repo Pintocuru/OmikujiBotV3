@@ -1,6 +1,7 @@
 // src/editor/stores/useMikujiSelectionStore.ts
-import { ref } from 'vue'
-import { defineStore } from 'pinia'
+import { ref, watch } from 'vue'
+import { defineStore, storeToRefs } from 'pinia'
+import { useOmikujiStore } from './useOmikujiStore'
 
 /**
  * おみくじBOXごとの「選択中アイテムID」
@@ -9,5 +10,12 @@ import { defineStore } from 'pinia'
  */
 export const useMikujiSelectionStore = defineStore('mikujiSelection', () => {
   const selectedIdByBox = ref<Record<string, string | null>>({})
+
+  // 別データを読み込んだら、前のデータの選択は持ち越さない
+  const { data } = storeToRefs(useOmikujiStore())
+  watch(data, () => {
+    selectedIdByBox.value = {}
+  })
+
   return { selectedIdByBox }
 })

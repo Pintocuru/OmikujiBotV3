@@ -17,27 +17,40 @@ export const createNavigationHistory = (initial: NavigationLocation): Navigation
   index: 0,
 })
 
+/** 履歴に残す件数の上限(超えた分は古いものから捨てる) */
+export const MAX_NAVIGATION_HISTORY = 100
+
 export const pushNavigationHistory = (history: NavigationHistory, location: NavigationLocation): NavigationHistory => {
   if (sameNavigationLocation(history.entries[history.index], location)) return history
-  const entries = [...history.entries.slice(0, history.index + 1), location]
+  const entries = [...history.entries.slice(0, history.index + 1), location].slice(-MAX_NAVIGATION_HISTORY)
   return { entries, index: entries.length - 1 }
 }
 
+/**
+ * 現在地から direction 方向へ、有効な場所まで移動する。
+ * 通り過ぎた無効な場所は履歴から取り除く。有効な場所が無ければ移動せず location は null。
+ */
 const moveNavigationHistory = (
   history: NavigationHistory,
   direction: -1 | 1,
   isValid: (location: NavigationLocation) => boolean
 ): { history: NavigationHistory; location: NavigationLocation | null } => {
-  const entries = [...history.entries]
-  let index = history.index + direction
+  const inRange = (index: number) => index >= 0 && index < history.entries.length
 
-  while (index >= 0 && index < entries.length) {
-    if (isValid(entries[index])) return { history: { entries, index }, location: entries[index] }
-    entries.splice(index, 1)
-    if (direction === -1) index -= 1
+  const skipped = new Set<number>()
+  let target = history.index + direction
+  while (inRange(target) && !isValid(history.entries[target])) {
+    skipped.add(target)
+    target += direction
   }
 
-  return { history: { entries, index: Math.min(history.index, entries.length - 1) }, location: null }
+  const found = inRange(target)
+  const entries = history.entries.filter((_, index) => !skipped.has(index))
+  const current = found ? target : history.index
+  // 取り除いた分だけ、それより後ろの index が前へずれる
+  const index = current - [...skipped].filter((skippedIndex) => skippedIndex < current).length
+
+  return { history: { entries, index }, location: found ? history.entries[target] : null }
 }
 
 export const backNavigationHistory = (history: NavigationHistory, isValid: (location: NavigationLocation) => boolean) =>

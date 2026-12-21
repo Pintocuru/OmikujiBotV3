@@ -13,6 +13,7 @@ export const dataOperationMessages = {
       description: 'Cannot export because the data is invalid.',
     },
     mergeSuccess: 'Data partially updated',
+    copyName: '{name} (copy)',
     mergeError: 'Error while updating data',
   },
 } as const

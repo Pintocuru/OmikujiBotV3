@@ -1,7 +1,7 @@
 // src/editor/stores/useNavigationStore.ts
-import { ref, watch, computed, nextTick } from 'vue'
+import { ref, watch, computed } from 'vue'
 import { defineStore, storeToRefs } from 'pinia'
-import { CategoryType, AssetCategoryType, eventCategory } from '@/types/OmikujiData/'
+import { CategoryType, eventCategory } from '@/types/OmikujiData/'
 import { sortByOrder } from '@/editor/helpers/sortByOrder'
 import { useGetEventData } from './useGetEventData'
 import { useGetAssetData } from './useGetAssetData'
@@ -12,7 +12,6 @@ import {
   createNavigationHistory,
   forwardNavigationHistory,
   pushNavigationHistory,
-  sameNavigationLocation,
   type NavigationLocation,
 } from './navigationHistory'
 
@@ -20,50 +19,51 @@ import {
 type NavigableItem = { key: string; name?: string; isEnabled?: boolean; order?: number }
 
 export const useNavigationStore = defineStore('navigation', () => {
-  const { getEvents, isEventCategory } = useGetEventData()
-  const { getAssets, isAssetCategory } = useGetAssetData()
+  const { getEvents, hasEvent, getEventCount, isEventCategory } = useGetEventData()
+  const { getAssets, hasAsset, isAssetCategory } = useGetAssetData()
   const { data } = storeToRefs(useOmikujiStore())
+
+  // Events/Assets どちらかに属するカテゴリかどうか
+  const isDataCategory = (category: CategoryType): boolean => isEventCategory(category) || isAssetCategory(category)
+
+  // カテゴリの一覧を、key/order を持つ配列に正規化して返す(データカテゴリ以外は undefined)
+  const buildNavigableItems = (category: CategoryType): NavigableItem[] | undefined => {
+    // events の発動順は配列の並びが正(order プロパティでは並べ直さない)
+    if (isEventCategory(category)) {
+      return getEvents(category).map(({ id, name, isEnabled, order }) => ({ key: id, name, isEnabled, order }))
+    }
+    if (isAssetCategory(category)) {
+      return sortByOrder(
+        Object.values(getAssets(category)).map(({ key, name, isEnabled, order }) => ({ key, name, isEnabled, order }))
+      )
+    }
+    return undefined
+  }
+
+  const firstItemKey = (category: CategoryType): string | null => buildNavigableItems(category)?.[0]?.key ?? null
 
   // イベントが1つもないデータ(UI設定だけの商品など)は、最初の表示をUI設定にする
   const initialLocation = (): NavigationLocation =>
-    eventCategory.some((category) => data.value.events[category].length > 0)
+    eventCategory.some((category) => getEventCount(category) > 0)
       ? { kind: 'top' }
       : { kind: 'category', category: 'ui', itemKey: null }
 
   /**
    * 状態
    */
-  const isTopPage = ref(initialLocation().kind === 'top')
-  const selectedCategory = ref<CategoryType>(initialLocation().kind === 'top' ? 'comments' : 'ui')
+  const isTopPage = ref(true)
+  const selectedCategory = ref<CategoryType>('comments')
   const selectedItemKey = ref<string | null>(null)
   const activeSection = ref<string | null>(null)
 
   /**
    * 計算プロパティ
    */
-
-  // Events/Assets どちらかに属するカテゴリかどうか
-  const isDataCategory = (category: CategoryType): boolean => isEventCategory(category) || isAssetCategory(category)
-
   const isCurrentDataCategory = computed(() => isDataCategory(selectedCategory.value))
 
-  // 現在のカテゴリの一覧を、key/order を持つ配列に正規化して取得
-  const categoryArray = computed<NavigableItem[] | undefined>(() => {
-    const category = selectedCategory.value
+  const categoryArray = computed(() => buildNavigableItems(selectedCategory.value))
 
-    if (isEventCategory(category)) {
-      // events の発動順は配列の並びが正(order プロパティでは並べ直さない)
-      return [...getEvents(category)].map((item) => ({ ...item, key: item.id }))
-    }
-
-    if (isAssetCategory(category)) {
-      return sortByOrder(Object.values(getAssets(category)))
-    }
-
-    return undefined
-  })
-
-  // 選択されているアイテムの詳細データ
+  // 選択されているアイテム(一覧用に正規化した形。書き込みは useSelectedRecord を使う)
   const selectedItem = computed(() => {
     if (!selectedItemKey.value || !categoryArray.value) return null
     return categoryArray.value.find((item) => item.key === selectedItemKey.value) ?? null
@@ -74,34 +74,33 @@ export const useNavigationStore = defineStore('navigation', () => {
       ? { kind: 'top' }
       : { kind: 'category', category: selectedCategory.value, itemKey: selectedItemKey.value }
   )
-  const history = ref(createNavigationHistory(initialLocation()))
-  let applyingHistory = false
-  let resettingHistory = false
+
+  /**
+   * 履歴(戻る・進む)
+   */
+  const history = ref(createNavigationHistory(currentLocation.value))
 
   const isValidLocation = (location: NavigationLocation): boolean => {
-    if (location.kind === 'top' || !isDataCategory(location.category)) return true
-    if (location.itemKey === null) return true
-    return isEventCategory(location.category)
-      ? getEvents(location.category).some((item) => item.id === location.itemKey)
-      : location.itemKey in getAssets(location.category as AssetCategoryType)
+    if (location.kind === 'top' || location.itemKey === null) return true
+    const { category, itemKey } = location
+    if (isEventCategory(category)) return hasEvent(category, itemKey)
+    if (isAssetCategory(category)) return hasAsset(category, itemKey)
+    return true
   }
 
   const canGoBack = computed(() => canMoveNavigationHistory(history.value, -1, isValidLocation))
   const canGoForward = computed(() => canMoveNavigationHistory(history.value, 1, isValidLocation))
 
+  // 履歴の指す場所を画面に反映する(履歴側は移動済みなので、下の watch では積まれない)
   const applyLocation = (location: NavigationLocation) => {
-    applyingHistory = true
     if (location.kind === 'top') {
       isTopPage.value = true
-    } else {
-      if (location.category !== selectedCategory.value) activeSection.value = null
-      isTopPage.value = false
-      selectedCategory.value = location.category
-      selectedItemKey.value = location.itemKey
+      return
     }
-    void nextTick(() => {
-      applyingHistory = false
-    })
+    if (location.category !== selectedCategory.value) activeSection.value = null
+    isTopPage.value = false
+    selectedCategory.value = location.category
+    selectedItemKey.value = location.itemKey
   }
 
   const goBack = () => {
@@ -116,37 +115,32 @@ export const useNavigationStore = defineStore('navigation', () => {
     if (result.location) applyLocation(result.location)
   }
 
+  // 画面の場所が変わったら履歴に積む(同じ場所は積まれない)
   watch(currentLocation, (location) => {
-    if (applyingHistory) return
-    if (resettingHistory) {
-      history.value = createNavigationHistory(location)
-      return
-    }
-    if (!sameNavigationLocation(history.value.entries[history.value.index], location)) {
-      history.value = pushNavigationHistory(history.value, location)
-    }
+    history.value = pushNavigationHistory(history.value, location)
   })
 
-  // 別データを読み込んだら、最初の表示に戻し、前のデータの場所へ戻れないよう履歴をリセットする
-  watch(data, () => {
-    resettingHistory = true
-    const location = initialLocation()
-    if (location.kind === 'top') {
-      isTopPage.value = true
-      selectedCategory.value = 'comments'
-      selectedItemKey.value = null
-    } else {
-      isTopPage.value = false
-      selectedCategory.value = location.category
-      selectedItemKey.value = null
+  // 表示中のレコードが無くなったら(置き換えマージなど)、そのカテゴリの先頭を選び直す
+  watch(
+    () => isValidLocation(currentLocation.value),
+    (isValid) => {
+      if (!isValid) selectedItemKey.value = firstItemKey(selectedCategory.value)
     }
+  )
+
+  // 最初の表示に戻し、前のデータの場所へ戻れないよう履歴をリセットする
+  const resetNavigation = () => {
+    const initial = initialLocation()
+    isTopPage.value = initial.kind === 'top'
+    selectedCategory.value = initial.kind === 'top' ? 'comments' : initial.category
+    selectedItemKey.value = firstItemKey(selectedCategory.value)
     activeSection.value = null
-    history.value = createNavigationHistory(location)
-    void nextTick(() => {
-      resettingHistory = false
-      history.value = createNavigationHistory(currentLocation.value)
-    })
-  })
+    history.value = createNavigationHistory(currentLocation.value)
+  }
+
+  resetNavigation()
+  // 別データを読み込んだとき(data の差し替え)
+  watch(data, resetNavigation)
 
   /**
    * 操作
@@ -162,19 +156,8 @@ export const useNavigationStore = defineStore('navigation', () => {
     // 選択中のタブは、ContentArea 側で新しいカテゴリのタブに合わせ直す
     activeSection.value = null
 
-    if (!isDataCategory(safeCategory)) {
-      selectedItemKey.value = null
-      return
-    }
-
-    // categoryArray は selectedCategory 変更後の値を computed 経由で取り直す必要があるため、
-    // ここでは直接算出する
-    const list = isEventCategory(safeCategory)
-      ? [...getEvents(safeCategory)].map((item) => ({ key: item.id, order: item.order }))
-      : Object.values(getAssets(safeCategory as AssetCategoryType))
-
-    const firstItem = sortByOrder(list)[0]
-    selectedItemKey.value = firstItem?.key ?? null
+    // データカテゴリは先頭のレコードを自動選択する
+    selectedItemKey.value = firstItemKey(safeCategory)
   }
 
   const selectItem = (key: string | null, section?: string) => {
@@ -196,10 +179,7 @@ export const useNavigationStore = defineStore('navigation', () => {
     if (section) activeSection.value = section
   }
 
-  const clearSelection = () => {
-    selectedItemKey.value = null
-  }
-
+  /** 次のアイテムを選ぶ(末尾なら1つ前、1件だけなら選択なし)。削除する前に呼ぶ */
   const selectNextItem = () => {
     if (!categoryArray.value || categoryArray.value.length === 0) {
       selectedItemKey.value = null
@@ -219,16 +199,6 @@ export const useNavigationStore = defineStore('navigation', () => {
     }
   }
 
-  watch(
-    () => getEvents('comments'),
-    (arr) => {
-      if (arr.length > 0 && selectedItemKey.value === null && selectedCategory.value === 'comments') {
-        selectedItemKey.value = arr[0].id
-      }
-    },
-    { immediate: true }
-  )
-
   return {
     isTopPage,
     isEventCategory,
@@ -244,7 +214,6 @@ export const useNavigationStore = defineStore('navigation', () => {
     selectCategory,
     selectItem,
     openItem,
-    clearSelection,
     selectNextItem,
     canGoBack,
     canGoForward,

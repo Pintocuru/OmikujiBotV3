@@ -43,7 +43,7 @@ export const useOmikujiStore = defineStore('omikuji', () => {
   const assetCRUD = useAssetCRUD(data, hasChanged)
 
   const eventProperties = useEventProperties(eventCRUD)
-  const assetProperties = useAssetProperties(data, assetCRUD)
+  const assetProperties = useAssetProperties(assetCRUD)
 
   // 並び替え
   const eventSort = useEventSort(data, hasChanged)

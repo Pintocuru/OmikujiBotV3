@@ -5,6 +5,7 @@ import {
   canMoveNavigationHistory,
   createNavigationHistory,
   forwardNavigationHistory,
+  MAX_NAVIGATION_HISTORY,
   pushNavigationHistory,
   type NavigationLocation,
 } from './navigationHistory'
@@ -41,5 +42,26 @@ describe('navigationHistory', () => {
 
     const forward = forwardNavigationHistory(back.history, isValid)
     expect(forward.location).toEqual(mikuji)
+  })
+
+  it('戻り先がすべて削除済みなら移動せず、現在地を指したまま無効な場所だけ取り除く', () => {
+    const history = { entries: [comments, top, mikuji], index: 1 }
+    const back = backNavigationHistory(history, (location) => location !== comments)
+    expect(back.location).toBeNull()
+    expect(back.history).toEqual({ entries: [top, mikuji], index: 0 })
+  })
+
+  it('上限を超えたら古い履歴から捨てる', () => {
+    let history = createNavigationHistory(top)
+    for (let i = 0; i < MAX_NAVIGATION_HISTORY + 10; i++) {
+      history = pushNavigationHistory(history, { kind: 'category', category: 'comments', itemKey: String(i) })
+    }
+    expect(history.entries).toHaveLength(MAX_NAVIGATION_HISTORY)
+    expect(history.index).toBe(MAX_NAVIGATION_HISTORY - 1)
+    expect(history.entries[history.index]).toEqual({
+      kind: 'category',
+      category: 'comments',
+      itemKey: String(MAX_NAVIGATION_HISTORY + 9),
+    })
   })
 })

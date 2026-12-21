@@ -2,6 +2,7 @@
 import { ref, toRaw } from 'vue'
 import { describe, expect, it, vi } from 'vitest'
 import {
+  AssetCategorySchemaMap,
   assetCategory,
   DataCategoryType,
   eventCategory,
@@ -88,6 +89,44 @@ describe('useDataMerge', () => {
     const result = mergeDataSets(createImportedData(), createPreview('comments'))
 
     expect(result).toBe(true)
+    expect(data.value.events.comments).toHaveLength(1)
+  })
+})
+
+describe('useDataMerge (assets の order)', () => {
+  it('部分マージ後の order は、既存 → 取り込みの順で重複なく振り直される', () => {
+    const data = ref<OmikujiDataType>(OmikujiDataSchema.parse({}))
+    const hasChanged = ref(false)
+    const keyedAsset = (key: string, order: number) => ({
+      ...AssetCategorySchemaMap.placeholders.parse({ key }),
+      order,
+    })
+    data.value.assets.placeholders = { a: keyedAsset('a', 1), b: keyedAsset('b', 2) }
+
+    const imported = createImportedData()
+    imported.assets.placeholders = { x: keyedAsset('x', 1), y: keyedAsset('y', 2) }
+
+    const { mergeDataSets } = useDataMerge(data, hasChanged)
+    expect(mergeDataSets(imported, createPreview('placeholders'))).toBe(true)
+
+    const merged = Object.values(data.value.assets.placeholders)
+    expect(merged.map((item) => [item.key, item.order])).toEqual([
+      ['a', 1],
+      ['b', 2],
+      ['x', 3],
+      ['y', 4],
+    ])
+  })
+})
+
+describe('useDataMerge (参照の維持)', () => {
+  it('マージしても data の参照は差し替えない(表示位置のリセットを起こさない)', () => {
+    const data = ref<OmikujiDataType>(OmikujiDataSchema.parse({}))
+    const before = data.value
+    const { mergeDataSets } = useDataMerge(data, ref(false))
+
+    expect(mergeDataSets(createImportedData(), createPreview('comments'))).toBe(true)
+    expect(data.value).toBe(before)
     expect(data.value.events.comments).toHaveLength(1)
   })
 })

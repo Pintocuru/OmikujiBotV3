@@ -11,7 +11,7 @@ export function useEventCRUD(data: Ref<OmikujiDataType>, hasChanged: Ref<boolean
     const schema = EventCategorySchemaMap[category]
     const newItem = schema.parse(item) as EventCategoryDataMap[C]
     const events = data.value.events[category] as EventCategoryDataMap[C][]
-    events.push(newItem)
+    data.value.events[category] = [...events, newItem] as (typeof data.value.events)[C]
     hasChanged.value = true
     return newItem.id
   }

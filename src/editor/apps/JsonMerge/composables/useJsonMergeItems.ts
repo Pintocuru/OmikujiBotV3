@@ -3,6 +3,7 @@ import { computed, ref, watch } from 'vue'
 import { storeToRefs } from 'pinia'
 import { JsonMergeItemSchema, type JsonMergeItemType } from '@/types/OmikujiData'
 import { generateId } from '@/types/core'
+import { makeCopyName } from '@/editor/helpers/makeCopyName'
 import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
 
 /**
@@ -52,7 +53,7 @@ export function useJsonMergeItems() {
       ...JSON.parse(JSON.stringify(source)),
       id: newId,
       key: newId,
-      name: `${source.name}(コピー)`,
+      name: makeCopyName(source.name),
     }
     const next = [...items.value]
     next.splice(index + 1, 0, duplicated)
