@@ -11,7 +11,7 @@ import {
   type UnsupportedKey,
 } from './validateAgainstBuild'
 import { describeUnsupportedForDeveloper } from './describeMismatch'
-import { registerLayout } from '@/ui/uiRegistry'
+import { registerLayout, registerPostOnlyUis } from '@/ui/uiRegistry'
 import { locales, type OmikujiDataType } from '@/types/OmikujiData'
 
 const originalLocale = i18n.global.locale.value
@@ -118,6 +118,37 @@ describe('findUnsupportedEntries', () => {
   })
 })
 
+describe('postOnlyUis(表示せず投稿だけに使う UI)', () => {
+  registerPostOnlyUis(['postOnlyTestUi'])
+
+  it('message step 由来の要求は不一致にしない', () => {
+    expect(
+      findUnsupportedEntries([
+        { type: 'ui', key: 'postOnlyTestUi', origins: [{ from: 'messageStep', scenarioId: 's', stepId: 't' }] },
+      ])
+    ).toEqual([])
+  })
+
+  it('ui.settings 由来の要求は、表示しない UI の設定として弾く', () => {
+    expect(findUnsupportedEntries([{ type: 'ui', key: 'postOnlyTestUi', origins: [{ from: 'settings' }] }])).toEqual([
+      { type: 'ui', key: 'postOnlyTestUi', origins: [{ from: 'settings' }] },
+    ])
+    expect(
+      findUnsupportedEntries([
+        {
+          type: 'ui',
+          key: 'postOnlyTestUi',
+          origins: [{ from: 'settings' }, { from: 'messageStep', scenarioId: 's', stepId: 't' }],
+        },
+      ])
+    ).toHaveLength(1)
+  })
+
+  it('出所を持たない集約(Manager の一覧)では宣言を優先して通す', () => {
+    expect(findUnsupported({ ui: ['postOnlyTestUi'], layouts: [], gameScripts: [] })).toEqual([])
+  })
+})
+
 describe('describeUnsupportedForDeveloper(開発者向けの対処つき説明)', () => {
   it('message step が要求した UI は、出所と「データ側 / パッケージ側」の対処を示す', () => {
     const [text] = describeUnsupportedForDeveloper([withOrigins])
@@ -125,6 +156,8 @@ describe('describeUnsupportedForDeveloper(開発者向けの対処つき説明)'
     expect(text).toContain('シナリオ「いい子」(id: sc1)の message step(step id: st1)')
     expect(text).toContain('対処A: データ側')
     expect(text).toContain('対処B: パッケージ側')
+    expect(text).toContain('対処C: 表示せず')
+    expect(text).toContain('manifest.postOnlyUis に "commentBubble"')
     expect(text).toContain('componentSets だけに書いても直らない')
   })
 

@@ -50,3 +50,11 @@ export const registerUi = (map: Partial<Record<UiKind, UiLoader>>) => Object.ass
 export const getUiLoader = (kind: UiKind) => (Object.hasOwn(loaders, kind) ? loaders[kind] : undefined)
 /** 登録済みの UI 種別のキー (Product 側で追加されたものも含む。登録順) */
 export const getRegisteredUiKinds = (): UiKind[] => Object.keys(loaders)
+
+// 表示せず、わんコメへの投稿・読み上げだけに使う UI(manifest.postOnlyUis の宣言)
+// - 表示部品(loader)は登録しない。message step の宛先としてだけ既知にする
+const postOnlyUis = new Set<UiKind>()
+export const registerPostOnlyUis = (kinds: readonly UiKind[]) => kinds.forEach((kind) => postOnlyUis.add(kind))
+export const isPostOnlyUi = (kind: UiKind) => postOnlyUis.has(kind)
+/** 投稿専用として宣言された UI 種別のキー (登録順) */
+export const getPostOnlyUiKinds = (): UiKind[] => [...postOnlyUis]
