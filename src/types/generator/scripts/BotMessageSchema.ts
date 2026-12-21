@@ -32,6 +32,9 @@ const BotBubbleSchema = z.object({
 export const BotMessageSchema = BotMessageBaseSchema.extend({
   uiKey: UiKindSchema,
   user: UserNameSchema.optional(),
+  // bubble を使わない UI がキャラクター表示に使う(FlashBanner など)
+  characterKey: z.string().optional(),
+  iconKey: z.string().optional(),
   bubble: BotBubbleSchema.optional(),
   slots: BotMessageSlotsSchema.optional(),
   // bubble を使わない UI の表示秒数(null は無期限。bubble 側の displaySeconds より優先)

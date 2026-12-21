@@ -1,7 +1,7 @@
 // src/common/characters/useCharacters.ts
 import { computed, MaybeRefOrGetter, toValue } from 'vue'
 import { CharacterAnimationType, CharacterType } from '@/types/OmikujiData'
-import { BotMessageBubbleType } from '@/types/generator'
+import { BotMessageType } from '@/types/generator'
 import { CharacterResolver } from '@/engine/CharacterResolver/CharacterResolver'
 
 /**
@@ -20,11 +20,11 @@ export const useCharacters = (source: MaybeRefOrGetter<Record<string, CharacterT
   const characterArray = computed(() => manager.value.characterArray)
 
   // メッセージからキャラクター画像レイヤーを取得
-  const getCharacterLayers = (message: BotMessageBubbleType): string[] => {
-    const key = message.bubble?.characterKey
+  const getCharacterLayers = (message: BotMessageType): string[] => {
+    const key = message.characterKey ?? message.bubble?.characterKey
     if (!key || !manager.value.isValidCharacter(key)) return []
 
-    const emotion = manager.value.resolveEmotion(key, message.bubble?.iconKey)
+    const emotion = manager.value.resolveEmotion(key, message.iconKey ?? message.bubble?.iconKey)
 
     return manager.value.iconSrc(key, emotion)
   }
@@ -62,8 +62,8 @@ export const useCharacters = (source: MaybeRefOrGetter<Record<string, CharacterT
   }
 
   // アニメーションを取得
-  const getCharacterAnimation = (message: BotMessageBubbleType): CharacterAnimationType | undefined => {
-    const key = message.bubble?.characterKey
+  const getCharacterAnimation = (message: BotMessageType): CharacterAnimationType | undefined => {
+    const key = message.characterKey ?? message.bubble?.characterKey
     if (!key || !manager.value.isValidCharacter(key)) {
       return undefined
     }
@@ -71,7 +71,7 @@ export const useCharacters = (source: MaybeRefOrGetter<Record<string, CharacterT
     const character = manager.value.getCharacter(key)
     if (!character) return undefined
 
-    const iconKey = manager.value.resolveEmotion(key, message.bubble?.iconKey)
+    const iconKey = manager.value.resolveEmotion(key, message.iconKey ?? message.bubble?.iconKey)
 
     return character.image[iconKey]?.animation
   }
