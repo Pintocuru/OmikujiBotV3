@@ -1,13 +1,13 @@
 // src/ui/comment/UserComment/scripts/userComment.test.ts
 import { describe, expect, it } from 'vitest'
-import type { BotMessageBubbleType } from '@/types/generator'
+import type { BotMessageType } from '@/types/generator'
 import type { OmikenCommentType } from '@/types/OmikenComment'
 import { UserCommentSchema } from '@/types/ui/comment/UserCommentSchema'
 import { ANONYMOUS_NAME, resolveCommentName, resolveCommentTags, resolveCommentTitle } from './userCommentName'
 import { buildAllCommentEntries, buildEntries, type UserCommentUser } from './userCommentEntries'
 
 const make = (id: string, origin?: { userName: string; userId: string; profileImage: string; comment: string }) =>
-  ({ id, origin, bubble: { message: `結果${id}` } }) as unknown as BotMessageBubbleType
+  ({ id, origin, slots: { reply: `結果${id}` } }) as unknown as BotMessageType
 const comment = (n: number) =>
   ({
     id: `comment-${n}`,
