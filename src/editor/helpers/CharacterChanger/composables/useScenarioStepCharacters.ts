@@ -6,11 +6,10 @@ import type { ScenarioStepType } from '@/types/OmikujiData'
  */
 export function useScenarioStepCharacters() {
   /**
-   * ステップが参照しているキャラクターキー（message / post / gameScript）
+   * ステップが参照しているキャラクターキー（message / post）
    */
   const getStepCharacterKey = (step: ScenarioStepType): string | null => {
-    if (step.kind === 'message' || step.kind === 'post' || step.kind === 'gameScript')
-      return step.characterKey.trim() || null
+    if (step.kind === 'message' || step.kind === 'post') return step.characterKey.trim() || null
     return null
   }
 
@@ -39,19 +38,16 @@ export function useScenarioStepCharacters() {
   }
 
   /**
-   * キャラクター未設定(characterKey が空)の message / post / gameScript ステップ数
+   * キャラクター未設定(characterKey が空)の message / post ステップ数
    */
   const countUnsetCharacterSteps = (steps: ScenarioStepType[]): number =>
-    steps.filter(
-      (step) =>
-        (step.kind === 'message' || step.kind === 'post' || step.kind === 'gameScript') && !step.characterKey.trim()
-    ).length
+    steps.filter((step) => (step.kind === 'message' || step.kind === 'post') && !step.characterKey.trim()).length
 
   /**
    * キャラクターマッピングに基づいて ステップを更新
    */
   const applyCharacterMapping = (step: ScenarioStepType, mappings: Record<string, string>): ScenarioStepType => {
-    if (step.kind !== 'message' && step.kind !== 'post' && step.kind !== 'gameScript') return step
+    if (step.kind !== 'message' && step.kind !== 'post') return step
     const newKey = mappings[step.characterKey || '']
     return newKey ? { ...step, characterKey: newKey } : step
   }

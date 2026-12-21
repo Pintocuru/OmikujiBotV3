@@ -67,11 +67,11 @@ export function updateMikujiReferences(oldKey: string, newKey: string): void {
 }
 
 /**
- * キャラクター参照の更新（message / post / gameScript が characterKey を持つ）
+ * キャラクター参照の更新（message / post が characterKey を持つ）
  */
 export function updateCharacterReferences(oldKey: string, newKey: string): void {
   updateAllSteps((step) =>
-    (step.kind === 'message' || step.kind === 'post' || step.kind === 'gameScript') && step.characterKey === oldKey
+    (step.kind === 'message' || step.kind === 'post') && step.characterKey === oldKey
       ? { ...step, characterKey: newKey }
       : step
   )

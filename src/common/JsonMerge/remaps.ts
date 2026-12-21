@@ -4,7 +4,6 @@ import type {
   JsonMergeItemType,
   ScenarioStepRecordType,
   ScenarioStepMessageType,
-  ScenarioStepGameScriptType,
 } from '@/types/OmikujiData/'
 
 /** リマップのルール (JsonMergeItem の characterMap / iconRemaps) */
@@ -46,27 +45,12 @@ function remapMessage(step: ScenarioStepMessageType, rules: RemapRules, hits: Re
 }
 
 /**
- * gameScript の characterKey にリマップルールを適用 (iconKey は持たない)
- */
-function remapGameScript(
-  step: ScenarioStepGameScriptType,
-  rules: RemapRules,
-  hits: RemapHits
-): ScenarioStepGameScriptType {
-  const characterKey = remapCharacterKey(step.characterKey, rules.characterMap)
-  if (characterKey === step.characterKey) return step
-  hits.characters++
-  return { ...step, characterKey }
-}
-
-/**
  * ステップ(Record)に対してリマップルールを適用
  */
 function remapSteps(steps: ScenarioStepRecordType, rules: RemapRules, hits: RemapHits): ScenarioStepRecordType {
   return Object.fromEntries(
     Object.entries(steps).map(([id, step]) => {
       if (step.kind === 'message') return [id, { ...remapMessage(step, rules, hits), id }]
-      if (step.kind === 'gameScript') return [id, { ...remapGameScript(step, rules, hits), id }]
       return [id, step]
     })
   )
