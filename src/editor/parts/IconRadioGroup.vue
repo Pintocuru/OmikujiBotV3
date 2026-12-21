@@ -1,6 +1,6 @@
 <!-- src/editor/parts/IconRadioGroup.vue -->
 <template>
-  <div class="flex gap-1" :class="compact ? '' : 'flex-wrap'" role="radiogroup" :aria-label="ariaLabel">
+  <div class="flex" :class="compact ? '' : 'flex-wrap'" role="radiogroup" :aria-label="ariaLabel">
     <button
       v-if="allowEmpty"
       type="button"
@@ -14,24 +14,18 @@
       :aria-label="emptyLabel ?? t('common.none')"
       @click="modelValue = ''"
     >
-      <div class="flex items-center justify-center w-8 h-8">
+      <div class="flex items-center justify-center">
         <component :is="resolveLucideIcon('Ban')" class="w-5 h-5" />
       </div>
-      <span v-if="!compact" class="text-xs truncate max-w-20">{{ emptyLabel ?? t('common.none') }}</span>
+      <span v-if="!compact" class="text-xs truncate">{{ emptyLabel ?? t('common.none') }}</span>
     </button>
 
-    <div
-      v-for="key in keys"
-      :key="key"
-      class="tooltip"
-      :class="compact ? 'flex-1 min-w-0' : ''"
-      :data-tip="t(`${i18nBase(key)}.description`)"
-    >
+    <div v-for="key in keys" :key="key" class="tooltip flex-1 min-w-0" :data-tip="t(`${i18nBase(key)}.description`)">
       <button
         type="button"
         role="radio"
         :aria-checked="modelValue === key"
-        class="flex flex-col items-center rounded-lg transition cursor-pointer w-full"
+        class="flex flex-col items-center rounded-lg transition cursor-pointer w-full py-2"
         :class="[
           'p-1 gap-1',
           modelValue === key ? 'bg-primary text-primary-content' : 'border-2 border-base-300 hover:border-primary',
@@ -39,10 +33,10 @@
         :aria-label="t(`${i18nBase(key)}.label`)"
         @click="modelValue = key"
       >
-        <div class="flex items-center justify-center w-8 h-8">
-          <component :is="resolveLucideIcon(icons[key])" class="w-5 h-5" />
+        <div class="flex items-center justify-center w-6 h-6">
+          <component :is="resolveLucideIcon(icons[key])" class="w-6 h-6" />
         </div>
-        <span v-if="!compact" class="text-xs truncate max-w-20">{{ t(`${i18nBase(key)}.label`) }}</span>
+        <span v-if="!compact" class="text-xs truncate">{{ t(`${i18nBase(key)}.label`) }}</span>
       </button>
     </div>
   </div>

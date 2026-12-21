@@ -11,15 +11,15 @@ export const commentTriggerMessages = {
     },
     conditions: {
       comment: {
-        label: 'チャットワード',
+        label: 'コメント',
         description: 'チャット内のキーワードで判定',
       },
       syoken: {
-        label: '初見判定ちゃん',
+        label: '初回コメント',
         description: '初見ユーザーと配信中の初回コメントを判定',
       },
       access: {
-        label: 'ユーザーの役職',
+        label: 'ユーザー役職',
         description: '配信者・モデレーターなどを判定',
       },
       gift: {
@@ -35,7 +35,7 @@ export const commentTriggerMessages = {
         description: '指定したユーザー名で判定',
       },
       expression: {
-        label: '判定式',
+        label: '評価ブロック',
         description: '式の評価結果で判定',
       },
       server: {

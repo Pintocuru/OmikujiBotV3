@@ -7,19 +7,19 @@ export const uiMapMessages = {
         description: 'シンプルなフキダシでおみくじ結果を表示',
       },
       gameRanking: {
-        label: 'ゲームランキング',
+        label: 'ランキング',
         description: 'ゲーム結果をランキング形式で表示',
       },
       cookieCounter: {
-        label: 'ライバーカウンター',
+        label: 'カウンター',
         description: '同時接続数や高評価数などのカウンターを表示',
       },
       kujibikiPanel: {
-        label: 'くじ引きパネル',
+        label: 'くじ引き',
         description: 'おみくじ・占いの結果をパネル形式で表示',
       },
       userComment: {
-        label: 'ユーザーコメント',
+        label: 'コメント表示',
         description: 'おみくじが反応したコメントと結果を、レス風に縦に並べて表示',
       },
       userBoard: {
@@ -33,23 +33,23 @@ export const uiMapMessages = {
         description: '画像を指定位置・秒数で表示する演出',
       },
       commentBubble: {
-        label: 'コメントパネル',
+        label: 'コメント',
         description: 'BOTの発言をパネル形式で表示',
       },
       gameRanking: {
-        label: 'ゲームランキング',
+        label: 'ランキング',
         description: 'スイカゲームなどの結果をランキング形式で表示',
       },
       cookieCounter: {
-        label: 'ライバーカウンター',
+        label: 'カウンター',
         description: '同時接続数や高評価数などを表示',
       },
       kujibikiPanel: {
-        label: 'くじ引きパネル',
+        label: 'くじ引き',
         description: 'おみくじ・占いの結果をパネル形式で表示します。',
       },
       userComment: {
-        label: 'ユーザーコメント',
+        label: 'コメント表示',
         description: 'おみくじが反応したコメントと結果を、レス風に縦に並べて表示',
       },
       userBoard: {
