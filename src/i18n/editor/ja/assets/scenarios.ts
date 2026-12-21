@@ -58,7 +58,8 @@ export const scenarioStepMessages = {
       message: '投稿文',
       messageInfo:
         '表示stepが公開した変数を [[slot_result_<<userId>>]] のように参照できます。\n変数の表示は [[変数名]]。詳細はドキュメントへ。',
-      note: 'キャラクターの表示設定が「なし」の場合は投稿されません',
+      invalidNoCharacter: 'キャラクターが設定されていないため、この投稿は無効になります',
+      invalidModeNone: 'キャラクターの表示設定が「なし」のため、この投稿は無効になります',
       addPostStep: '投稿stepを追加',
       convertToPostStep: '投稿stepへ変換',
     },

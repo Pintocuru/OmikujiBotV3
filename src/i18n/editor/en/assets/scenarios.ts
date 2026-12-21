@@ -53,7 +53,8 @@ export const scenarioStepMessages = {
       message: 'Post text',
       messageInfo:
         'Reference variables published by display steps, e.g. [[slot_result_<<userId>>]].\nShow variables with [[varName]]. See docs for details.',
-      note: 'Nothing is posted when the character display option is set to none',
+      invalidNoCharacter: 'No character is set, so this post will have no effect',
+      invalidModeNone: 'The character display option is set to none, so this post will have no effect',
       addPostStep: 'Add post step',
       convertToPostStep: 'Convert to post step',
     },
