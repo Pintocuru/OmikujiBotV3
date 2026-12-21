@@ -16,7 +16,10 @@
     <MessageTextDialog v-model="message" />
   </SettingItem>
 
-  <p class="text-sm opacity-60">{{ t('scenarioStep.postSettings.note') }}</p>
+  <!-- 投稿が無効になる設定のときだけ警告する(投稿される場合は何も出さない) -->
+  <div v-if="invalidReason" role="alert" class="alert alert-warning text-sm">
+    {{ t(`scenarioStep.postSettings.${invalidReason}`) }}
+  </div>
 
   <SoundSettings v-if="soundEnabled" :step="step" @update:step="emit('update:step', $event as ScenarioStepPostType)" />
 </template>
@@ -32,6 +35,7 @@
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
   import SoundSettings from '../Sounds/SoundSettings.vue'
   import { CONTENT_PLACEHOLDER_HELP_URL } from '@/editor/constants/docsUrl'
+  import { useCharacterLookup } from '@/editor/helpers/useCharacterLookup'
 
   const { t } = useI18n()
 
@@ -44,6 +48,15 @@
   }>()
 
   const { data } = storeToRefs(useOmikujiStore())
+  const { getCharacter } = useCharacterLookup()
+
+  // キャラクター未設定・表示設定「なし」では投稿されない(PostOmikujiService の判定と揃える)
+  const invalidReason = computed<'invalidNoCharacter' | 'invalidModeNone' | null>(() => {
+    const character = props.step.characterKey ? getCharacter(props.step.characterKey) : null
+    if (!character) return 'invalidNoCharacter'
+    if (character.displayOption.mode === 'none') return 'invalidModeNone'
+    return null
+  })
   const soundEnabled = computed(() => data.value.settings.generator.soundEnabled)
 
   const updateStep = (updates: Partial<ScenarioStepPostType>) => {
