@@ -13,6 +13,7 @@ export const dataOperationMessages = {
       description: 'データに不備があるためエクスポートできません。',
     },
     mergeSuccess: 'データを部分更新しました',
+    copyName: '{name}(コピー)',
     mergeError: 'データの更新中にエラーが発生',
   },
 } as const

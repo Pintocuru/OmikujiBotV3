@@ -1,6 +1,7 @@
 // src/editor/stores/composables/useAssetCRUD.ts
 import type { Ref } from 'vue'
 import { generateId } from '@/types/core'
+import { makeCopyName } from '@/editor/helpers/makeCopyName'
 import { AssetCategorySchemaMap, AssetCategoryType, AssetCategoryDataMap, OmikujiDataType } from '@/types/OmikujiData'
 
 /**
@@ -17,7 +18,7 @@ export function useAssetCRUD(data: Ref<OmikujiDataType>, hasChanged: Ref<boolean
       delete parseItem.key
     }
 
-    // order値を自動設定
+    // order値を自動設定(追加も複製も、末尾の有効なアセットとして作る)
     const existingItems = Object.values(data.value.assets[category])
     const maxOrder = Math.max(0, ...existingItems.map((item) => item.order ?? 0))
 
@@ -95,7 +96,7 @@ export function useAssetCRUD(data: Ref<OmikujiDataType>, hasChanged: Ref<boolean
         : {}),
       id: undefined,
       key: `${key.replace(/_copy_\d+$/, '')}_copy_${Date.now()}`,
-      name: `${item.name}(コピー)`,
+      name: makeCopyName(item.name),
       createdAt: timestamp,
       updatedAt: timestamp,
     }
@@ -131,18 +132,11 @@ export function useAssetCRUD(data: Ref<OmikujiDataType>, hasChanged: Ref<boolean
     return true
   }
 
-  // Assetカテゴリ全削除
-  const clearAssets = <C extends AssetCategoryType>(category: C) => {
-    data.value.assets[category] = {}
-    hasChanged.value = true
-  }
-
   return {
     addAsset,
     updateAsset,
     removeAsset,
     duplicateAsset,
     updateAssetKey,
-    clearAssets,
   }
 }

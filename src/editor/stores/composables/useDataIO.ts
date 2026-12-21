@@ -3,23 +3,15 @@ import { Ref } from 'vue'
 import { OmikujiDataSchema, OmikujiDataType } from '@/types/OmikujiData'
 import { DataSource } from '@/editor/types'
 import { isOmikujiDataLike, normalizeData, type NormalizeOptions } from '@/common/migrations/index'
-import { describeDataError, notifyDataMigrated } from './dataLoadMessages'
+import { describeDataError, guardAgainstBuild, notifyDataMigrated, translateBuildMismatch } from './dataLoadMessages'
 import { dialog } from '@/common/Dialog/dialogState'
 import type { ParseIssue } from '@/types/core/ParseIssues'
 import { logParseIssues } from '@/common/ParseIssues/logParseIssues'
-import {
-  repairUnsupportedLayout,
-  reportDataMismatch,
-  validateAgainstBuild,
-} from '@/common/buildValidation/validateAgainstBuild'
-import { notify } from '@/common/Notice/notify'
-import { isDev } from '@/common/AppEnv'
 import { formatBuildMismatchMessage } from '@/common/buildValidation/validateAgainstBuild'
+import { notify } from '@/common/Notice/notify'
 import i18n from '@/i18n/editorI18n'
 
-const t = (key: string) => i18n.global.t(key)
-const translateBuildMismatch = (key: string, values?: Record<string, string>) =>
-  String(i18n.global.t(key, values ?? {}))
+const t = (key: string) => String(i18n.global.t(key))
 
 /**
  * データの入出力（読み込み・保存・エクスポート）を提供
@@ -32,16 +24,13 @@ export function useDataIO(
 ) {
   // データを読み込み、マイグレーションとバリデーションを行う
   // このビルドで未対応のキーを含むデータは、ストアに入れず拒否する(読み込みはここ1か所)
-  const loadData = (rawData: unknown, options?: NormalizeOptions): boolean => {
+  const applyLoadedData = (rawData: unknown, source: DataSource, options?: NormalizeOptions): boolean => {
     try {
       const { data: normalized, issues, migration } = normalizeData(rawData, options)
-      const repairedLayout = isDev ? repairUnsupportedLayout(normalized) : undefined
 
-      const unsupported = validateAgainstBuild(normalized)
-      if (unsupported.length > 0 && !isDev) {
-        reportDataMismatch(unsupported, { translate: translateBuildMismatch })
-        return false
-      }
+      const guard = guardAgainstBuild(normalized)
+      if (!guard.accepted) return false
+      const { unsupported, repairedLayout } = guard
 
       data.value = normalized
       hasChanged.value = Boolean(repairedLayout)
@@ -66,7 +55,7 @@ export function useDataIO(
       }
       loadIssues.value = issues
       logParseIssues('editor', issues)
-      dataSource.value = 'api'
+      dataSource.value = source
       return true
     } catch (error) {
       void dialog.alert({ tone: 'error', title: t('dataOperation.loadError'), text: describeDataError(error) })
@@ -75,22 +64,21 @@ export function useDataIO(
     }
   }
 
+  const loadData = (rawData: unknown, options?: NormalizeOptions): boolean => applyLoadedData(rawData, 'api', options)
+
   // グローバルの omikujiData.js を開く
   // loaded: omikujiData.js を読み込んだ / empty: omikujiData.js が無い・読めないため初期データで開始した
   // rejected: 読み込みを拒否した(エラー表示済み)
   const openLocalOmikujiData = (): 'loaded' | 'empty' | 'rejected' => {
     if (!isOmikujiDataLike(window.omikujiData)) {
-      if (!loadData(undefined, { allowEmpty: true })) return 'rejected'
-      dataSource.value = 'unknown' // 実際には何も読んでいない(NO DATA)
-      return 'empty'
+      // 実際には何も読んでいない(NO DATA)ので 'unknown'
+      return applyLoadedData(undefined, 'unknown', { allowEmpty: true }) ? 'empty' : 'rejected'
     }
-    if (!loadData(window.omikujiData)) return 'rejected'
-    dataSource.value = 'local'
-    return 'loaded'
+    return applyLoadedData(window.omikujiData, 'local') ? 'loaded' : 'rejected'
   }
 
   // データをJSON形式でエクスポート
-  const exportData = () => {
+  const exportData = (): string | undefined => {
     const validation = OmikujiDataSchema.safeParse(data.value)
     if (validation.success) {
       return JSON.stringify(data.value)
@@ -101,6 +89,7 @@ export function useDataIO(
       title: t('dataOperation.exportValidationError.title'),
       text: t('dataOperation.exportValidationError.description'),
     })
+    return undefined
   }
 
   return {
