@@ -95,6 +95,12 @@ export const uiSettingsCore = {
       },
     },
     slots: {
+      userComment: {
+        reply: {
+          title: '返信文',
+          description: '元のコメントに対するBOTの返信',
+        },
+      },
       gameRanking: {
         gameKey: {
           title: 'ゲームキー',

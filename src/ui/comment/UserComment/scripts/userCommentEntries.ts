@@ -1,5 +1,5 @@
 // src/ui/comment/UserComment/scripts/userCommentEntries.ts
-import type { BotMessageBubbleType } from '@/types/generator'
+import type { BotMessageType } from '@/types/generator'
 import type { OmikenCommentType } from '@/types/OmikenComment'
 import { USER_COMMENT_HISTORY_LIMIT } from '@/types/ui/comment/UserCommentSchema'
 import { resolveCommentName, resolveCommentTags, resolveCommentTitle } from './userCommentName'
@@ -24,7 +24,7 @@ const noUser: LookupUser = () => null
 
 /** BOTが反応したコメントと結果のペアを、古い順に返す(standard用) */
 export function buildEntries(
-  messages: BotMessageBubbleType[],
+  messages: BotMessageType[],
   tagKeys: readonly string[] = [],
   lookup: LookupUser = noUser
 ): UserCommentEntry[] {
@@ -40,7 +40,7 @@ export function buildEntries(
         title: resolveCommentTitle(user?.title),
         tags: resolveCommentTags(tagKeys, user?.tags),
         comment: origin.comment,
-        reply: message.bubble.message,
+        reply: String(message.slots?.reply ?? ''),
       }
     })
 }

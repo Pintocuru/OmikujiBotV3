@@ -7,6 +7,10 @@ import type { UiKind } from '@/types/OmikujiData'
  * 追加は新しいキー名で、廃止はキーを外すだけ(データ側の未知キーは editor が知らせる)。
  */
 
+/** userComment (reply: BOTの返信文。元のコメントは origin から表示する) */
+export const UserCommentSlotKeys = ['reply'] as const
+export type UserCommentSlotKey = (typeof UserCommentSlotKeys)[number]
+
 /** gameRanking */
 export const RankingSlotKeys = ['gameKey', 'listName', 'symbol', 'scoreText', 'score'] as const
 export type RankingSlotKey = (typeof RankingSlotKeys)[number]

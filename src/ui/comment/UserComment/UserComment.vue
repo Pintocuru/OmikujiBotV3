@@ -8,14 +8,14 @@
   import { computed } from 'vue'
   import { UserCommentSchema } from '@/types/ui/comment/UserCommentSchema'
   import { useAppStore } from '@/generator/stores/useAppStore'
-  import { useFilteredBotMessages } from '@/ui/common/useFilteredBotMessages'
+  import { useFilteredSlotMessages } from '@/ui/common/useFilteredBotMessages'
   import UserCommentSelector from './UserCommentSelector.vue'
   import { getUserCommentComponent } from './UserCommentRegistry'
   import { buildAllCommentEntries, buildEntries } from './scripts/userCommentEntries'
 
   const appStore = useAppStore()
   const settings = computed(() => UserCommentSchema.parse(appStore.data.ui?.settings?.userComment ?? {}))
-  const { messages } = useFilteredBotMessages('userComment', { userIconSize: 6 })
+  const { messages } = useFilteredSlotMessages('userComment')
   const { userStatsSync, recentComments } = appStore
   const entries = computed(() => {
     const lookup = (userId: string) => userStatsSync.getRecord(userId)
