@@ -71,10 +71,10 @@ describe('slots の変数公開と投稿step', () => {
     expect(posted.filter((s) => s.kind === 'post').map((s) => s.message)).toEqual(['テストさんは大吉。良いことがある'])
   })
 
-  it('commentBubble の message も slot_message として公開される', async () => {
+  it('commentBubble の本文は変数として公開されない(slots を使わない例外)', async () => {
     await run([messageStep('commentBubble', {}, 'こんにちは'), postStep('再送: [[slot_message_<<userId>>]]')])
 
-    expect(posted.filter((s) => s.kind === 'post').map((s) => s.message)).toEqual(['再送: こんにちは'])
+    expect(posted.filter((s) => s.kind === 'post').map((s) => s.message)).toEqual(['再送: [[slot_message_u9]]'])
   })
 
   it('空の slot は空文字で上書きされ、前の値が残らない', async () => {
