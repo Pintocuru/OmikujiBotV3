@@ -87,6 +87,12 @@ export const uiSettingsCore = {
       },
     },
     slots: {
+      userComment: {
+        reply: {
+          title: 'Reply',
+          description: "The bot's reply to the original comment",
+        },
+      },
       gameRanking: {
         gameKey: { title: 'Game key', description: 'Recognition key for the game (optional)' },
         listName: { title: 'Username', description: 'Display name. Blank uses user.userName' },
