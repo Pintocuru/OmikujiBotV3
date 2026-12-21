@@ -53,9 +53,7 @@ export function useKeyEditor() {
           const scenario = getAsset('scenarios', item.scenarioKey)
           if (!scenario) return false
           return Object.values(scenario.steps).some(
-            (step) =>
-              (step.kind === 'message' || step.kind === 'post' || step.kind === 'gameScript') &&
-              step.characterKey === characterKey
+            (step) => (step.kind === 'message' || step.kind === 'post') && step.characterKey === characterKey
           )
         })
 

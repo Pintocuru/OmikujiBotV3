@@ -1,7 +1,7 @@
 // src/editor/assets/scenarios/components/items/createDefaultStep.ts
 import type { ScenarioStepKind, ScenarioStepType } from '@/types/OmikujiData'
 
-// characterKey: message / gameScript の初期キャラ(新規ステップ追加と同じく、先頭のキャラクターを渡す)
+// characterKey: message / post の初期キャラ(新規ステップ追加と同じく、先頭のキャラクターを渡す)
 // uiKey: message の表示先 UI(レイアウトで使える UI の既定を渡す。useLayoutUiKinds の defaultUiKind)
 export const createDefaultStep = (
   kind: ScenarioStepKind,
@@ -46,7 +46,6 @@ export const createDefaultStep = (
         kind,
         delaySeconds,
         scriptKey: '',
-        characterKey,
         queryString: '',
       } satisfies Extract<ScenarioStepType, { kind: 'gameScript' }>
     case 'scenarioCall':

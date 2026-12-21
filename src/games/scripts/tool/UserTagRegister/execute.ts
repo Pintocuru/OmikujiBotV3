@@ -9,7 +9,7 @@ import { GameParamsSchema } from './params'
 const EMPTY_RESULT: ScriptResult = { steps: [] }
 
 export class ExecuteScript implements ScriptClass {
-  async run(queryString: string, _characterKey: string, omiken?: OmikenCommentType): Promise<ScriptResult> {
+  async run(queryString: string, omiken?: OmikenCommentType): Promise<ScriptResult> {
     if (isHttpUnavailable() || !omiken?.userId) return EMPTY_RESULT
 
     const parsed = GameParamsSchema.safeParse(parseQueryString(queryString))

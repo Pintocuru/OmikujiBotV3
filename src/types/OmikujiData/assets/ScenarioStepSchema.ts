@@ -94,7 +94,6 @@ export type ScenarioStepCallType = z.infer<typeof ScenarioStepCallSchema>
 export const ScenarioStepGameScriptSchema = ScenarioStepBaseSchema.extend({
   kind: z.literal('gameScript'),
   scriptKey: z.string().default('').catch(''), // 実行するゲームスクリプトのキー(GameScriptKey)
-  characterKey: z.string().default('').catch(''), // 空文字はキャラなし
   queryString: z.string().default('').catch(''),
 })
 export type ScenarioStepGameScriptType = z.infer<typeof ScenarioStepGameScriptSchema>

@@ -40,7 +40,7 @@ const buildReferenceGraph = (data: OmikujiDataType) => {
           addEdge(scenarioCallers, calledKey, scenarioKey)
         }
       }
-      if ((step.kind === 'message' || step.kind === 'post' || step.kind === 'gameScript') && step.characterKey) {
+      if ((step.kind === 'message' || step.kind === 'post') && step.characterKey) {
         addEdge(characterScenarios, step.characterKey, scenarioKey)
       }
       if (hasScenarioStepMessage(step)) {
