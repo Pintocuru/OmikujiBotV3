@@ -115,6 +115,11 @@ export const scenarioStepMessages = {
       message: 'UI「{uiKey}」はこのビルドで未登録です',
       description: '対応するビルドまたはプラグインで開いてください',
     },
+    postOnlyUi: {
+      title: '投稿専用（表示なし）',
+      message: 'UI「{uiKey}」はこのビルドでは表示されません',
+      description: 'わんコメへの投稿・読み上げだけに使われます',
+    },
     tests: {
       sound: 'サウンドをテスト',
       wordParty: 'WordPartyをテスト',

@@ -15,6 +15,7 @@ import { kujibikiPanelRuntime } from '@/ui/bot/KujibikiPanel/definition'
 import {
   collectManifestComponentSetProblems,
   collectManifestEditorProblems,
+  collectManifestPostOnlyProblems,
   collectManifestUis,
   registerForEditor,
   registerForGenerator,
@@ -26,7 +27,7 @@ import {
   validateUiComponentSetSelection,
 } from '@/ui/common/uiComponentRegistry'
 import { getLayoutUis } from '@/ui/uiLayoutMap'
-import { getRegisteredLayoutKeys, getRegisteredUiKinds } from '@/ui/uiRegistry'
+import { getPostOnlyUiKinds, getRegisteredLayoutKeys, getRegisteredUiKinds } from '@/ui/uiRegistry'
 import { getUiEditorEntries } from '@/editor/ui/uiEditorRegistry'
 
 const loader = async () => ({ default: {} })
@@ -185,5 +186,39 @@ describe('componentSets(UI 内コンポーネントのセット選択)', () => {
     const editorManifest = defineManifest({ layouts: [editorLayout], componentSets: {} })
     const editors = resolveManifestEditors(editorManifest)
     expect(editors.map((e) => e.kind).sort()).toEqual(['commentBubble', 'kujibikiPanel'])
+  })
+})
+
+describe('postOnlyUis(表示せず投稿だけに使う UI)', () => {
+  it('登録され、表示 UI としては登録されない', () => {
+    registerForGenerator(
+      defineManifest({ layouts: [layoutA], componentSets: {}, postOnlyUis: ['manifestTestPostOnly'] })
+    )
+    expect(getPostOnlyUiKinds()).toContain('manifestTestPostOnly')
+    expect(getRegisteredUiKinds()).not.toContain('manifestTestPostOnly')
+  })
+
+  it('レイアウトの uis にもある UI を宣言すると矛盾として例外になる', () => {
+    const bad = defineManifest({ layouts: [layoutA], componentSets: {}, postOnlyUis: ['manifestTestA'] })
+    const [problem] = collectManifestPostOnlyProblems(bad)
+    expect(problem).toContain('postOnlyUis: UI "manifestTestA" はレイアウトの uis にも含まれています')
+    expect(() => registerForGenerator(bad)).toThrow('postOnlyUis')
+  })
+
+  it('componentSets にもある UI を宣言すると矛盾として例外になる', () => {
+    const bad = defineManifest({
+      layouts: [layoutA],
+      componentSets: { manifestTestPostOnly: ['bubble'] },
+      postOnlyUis: ['manifestTestPostOnly'],
+    })
+    expect(collectManifestPostOnlyProblems(bad)[0]).toContain('componentSets にも書かれています')
+  })
+
+  it('問題が無ければ空配列', () => {
+    expect(
+      collectManifestPostOnlyProblems(
+        defineManifest({ layouts: [layoutA], componentSets: {}, postOnlyUis: ['manifestTestPostOnly'] })
+      )
+    ).toEqual([])
   })
 })
