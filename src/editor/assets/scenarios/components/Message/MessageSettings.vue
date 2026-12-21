@@ -19,6 +19,7 @@
         icon="MessageSquare"
         layout="vertical"
         labelKey="scenarioStep.messageSettings.message"
+        :description="slotVariableReference('message')"
         infoKey="scenarioStep.messageSettings.messageInfo"
         :infoUrl="CONTENT_PLACEHOLDER_HELP_URL"
       >
@@ -35,11 +36,12 @@
       labelKey="scenarioStep.messageSettings.slots"
     >
       <div v-for="key in slotKeys" :key="key" class="mb-2">
-        <p class="mb-1 text-sm font-medium">
+        <p class="mb-1 flex flex-wrap items-baseline gap-x-2 text-sm font-medium">
           {{ slotText(key, 'title') }}
-          <span class="ml-2 text-xs opacity-60">
+          <span class="text-xs opacity-60">
             {{ slotText(key, 'description') }}
           </span>
+          <code class="ml-auto text-xs font-normal opacity-60 select-all">{{ slotVariableReference(key) }}</code>
         </p>
 
         <input
@@ -95,7 +97,7 @@
   import UnregisteredUiNotice from '../preview/UnregisteredUiNotice.vue'
   import PostOnlyUiNotice from '../preview/PostOnlyUiNotice.vue'
   import { CONTENT_PLACEHOLDER_HELP_URL } from '@/editor/constants/docsUrl'
-  import { canAddPostStep } from '../items/postStep'
+  import { canAddPostStep, slotVariableReference } from '../items/postStep'
 
   const { t, te } = useI18n()
 
