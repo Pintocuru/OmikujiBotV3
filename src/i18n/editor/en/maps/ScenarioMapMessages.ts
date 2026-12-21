@@ -54,6 +54,7 @@ export const scenarioMapMessages = {
     },
     scenarioStepKind: {
       message: { label: 'Message', description: 'Text shown by OmikujiBot' },
+      post: { label: 'OneComme post', description: 'Post or speak via OneComme without displaying anything' },
       sound: { label: 'Sound', description: 'Sound effect played when the scenario runs' },
       wordParty: { label: 'WordParty', description: 'Triggers a OneComme WordParty effect' },
       variable: { label: 'Eval block', description: 'Assign variables, compute, or evaluate scripts' },

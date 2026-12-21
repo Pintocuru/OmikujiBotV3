@@ -4,6 +4,7 @@ import {
   ScenarioStepCallSchema,
   ScenarioStepGameScriptSchema,
   ScenarioStepMessageSchema,
+  ScenarioStepPostSchema,
   ScenarioStepSoundSchema,
   ScenarioStepVariableSchema,
   ScenarioStepWordPartySchema,
@@ -11,6 +12,7 @@ import {
   type ScenarioStepType,
 } from '@/types/OmikujiData'
 import MessageSettings from '../Message/MessageSettings.vue'
+import PostSettings from '../Post/PostSettings.vue'
 import SoundSettings from '../Sounds/SoundSettings.vue'
 import WordPartySettings from '../WordParty/WordPartySettings.vue'
 import VariableSettings from '../variable/VariableSettings.vue'
@@ -20,6 +22,7 @@ import GameScriptSettings from '../gameScript/GameScriptSettings.vue'
 // kind → 設定コンポーネント
 export const settingsComponentMap: Record<ScenarioStepKind, Component> = {
   message: MessageSettings,
+  post: PostSettings,
   sound: SoundSettings,
   wordParty: WordPartySettings,
   variable: VariableSettings,
@@ -30,6 +33,7 @@ export const settingsComponentMap: Record<ScenarioStepKind, Component> = {
 // kind → スキーマ (parse の結果だけ使うので、構造的な型にしてバージョン差を避ける)
 export const stepSchemaMap: Record<ScenarioStepKind, { parse: (value: unknown) => ScenarioStepType }> = {
   message: ScenarioStepMessageSchema,
+  post: ScenarioStepPostSchema,
   sound: ScenarioStepSoundSchema,
   wordParty: ScenarioStepWordPartySchema,
   variable: ScenarioStepVariableSchema,

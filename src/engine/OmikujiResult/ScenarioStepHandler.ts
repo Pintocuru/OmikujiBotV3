@@ -52,6 +52,8 @@ export class ScenarioStepHandler {
     const preparedSteps = expandedSteps.map((step) => {
       const [resolved] = this.resolvePlaceholders([step], defaultPlaceholders)
       this.generator.evaluateVariableStep(resolved)
+      // message step の slots を変数として公開する(後続の投稿stepが参照できる)
+      this.generator.publishStepSlots(resolved, String(defaultPlaceholders.userId ?? ''))
       return resolved
     })
 

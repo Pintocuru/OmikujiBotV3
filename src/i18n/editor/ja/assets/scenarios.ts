@@ -54,6 +54,14 @@ export const scenarioStepMessages = {
       messageInfo:
         "{'<<'}user>> などの予約語・定義済み・インラインランダムが使えます。\n変数の表示は [[変数名]]。詳細はドキュメントへ。",
     },
+    postSettings: {
+      message: '投稿文',
+      messageInfo:
+        '表示stepが公開した変数を [[slot_result_<<userId>>]] のように参照できます。\n変数の表示は [[変数名]]。詳細はドキュメントへ。',
+      note: 'キャラクターの表示設定が「なし」の場合は投稿されません',
+      addPostStep: '投稿stepを追加',
+      convertToPostStep: '投稿stepへ変換',
+    },
     stepsEditor: {
       empty: 'ステップがありません',
       addFirst: '最初のステップを追加',

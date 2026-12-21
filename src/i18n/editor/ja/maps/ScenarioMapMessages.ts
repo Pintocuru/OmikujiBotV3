@@ -58,6 +58,10 @@ export const scenarioMapMessages = {
         label: 'メッセージ',
         description: 'おみくじBOTに表示するテキスト',
       },
+      post: {
+        label: 'わんコメ投稿',
+        description: '表示せず、わんコメへの投稿・読み上げだけを行います',
+      },
       sound: {
         label: 'サウンド',
         description: 'シナリオ実行時に再生する効果音',

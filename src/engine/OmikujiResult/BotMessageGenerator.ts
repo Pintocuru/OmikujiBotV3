@@ -17,7 +17,10 @@ export class BotMessageGenerator {
   private readonly soundEnabled: boolean
   private readonly basicDelaySeconds: number
 
-  constructor(omikujiData: OmikujiDataType, variable: PlaceholderVariableType) {
+  constructor(
+    omikujiData: OmikujiDataType,
+    private readonly variable: PlaceholderVariableType
+  ) {
     const { soundEnabled, basicDelaySeconds } = omikujiData.settings.generator
 
     this.variableProcessor = new VariablePlaceholderProcessor(variable)
@@ -33,6 +36,19 @@ export class BotMessageGenerator {
    */
   evaluateVariableStep(step: ScenarioStepType): void {
     if (step.kind === 'variable' && step.message) this.variableProcessor.run(step.message)
+  }
+
+  /**
+   * message step の結果(slots と message)を変数として公開する。
+   * - 変数名は slot_<slot名>_<userId> / slot_message_<userId>
+   * - 公開したら後は知らんぷり。後続の投稿stepなどが [[slot_result_<<userId>>]] で自由に使う
+   * - 空の slot も空文字で上書きする(前の実行の値が残らないように)
+   */
+  publishStepSlots(step: ScenarioStepType, userId: string): void {
+    if (step.kind !== 'message') return
+    const evaluator = this.variable.getEvaluator()
+    for (const [key, value] of Object.entries(step.slots)) evaluator.set(`slot_${key}_${userId}`, value)
+    evaluator.set(`slot_message_${userId}`, step.message ?? '')
   }
 
   /**
@@ -63,6 +79,11 @@ export class BotMessageGenerator {
       switch (step.kind) {
         case 'message':
           messages.push(...createBotMessagesFromStep(step, delaySeconds, this.characterResolver, omiken))
+          if (canPlaySound && (step.sound || step.soundPath)) playSoundDelay(step.sound, step.soundPath, delaySeconds)
+          break
+
+        case 'post':
+          // 表示なし。投稿は PostOmikujiService が担う
           if (canPlaySound && (step.sound || step.soundPath)) playSoundDelay(step.sound, step.soundPath, delaySeconds)
           break
 

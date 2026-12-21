@@ -49,6 +49,14 @@ export const scenarioStepMessages = {
       messageInfo:
         "Reserved words like {'<<'}user>>, defined placeholders, and inline random are available.\nShow variables with [[varName]]. See docs for details.",
     },
+    postSettings: {
+      message: 'Post text',
+      messageInfo:
+        'Reference variables published by display steps, e.g. [[slot_result_<<userId>>]].\nShow variables with [[varName]]. See docs for details.',
+      note: 'Nothing is posted when the character display option is set to none',
+      addPostStep: 'Add post step',
+      convertToPostStep: 'Convert to post step',
+    },
     stepsEditor: { empty: 'No steps', addFirst: 'Add first step' },
     sound: {
       label: 'Sound',

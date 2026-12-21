@@ -7,6 +7,7 @@ import type { ScenarioStepKind } from '@/types/OmikujiData'
  */
 export const scenarioStepKindIcons: Record<ScenarioStepKind, LucideIconName> = {
   message: 'MessageSquare',
+  post: 'Megaphone',
   sound: 'Volume2',
   wordParty: 'PartyPopper',
   variable: 'Brackets',

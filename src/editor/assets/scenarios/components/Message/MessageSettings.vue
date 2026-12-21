@@ -56,6 +56,16 @@
       {{ t('scenarioStep.messageSettings.unknownSlots', { keys: unknownSlotKeys.join(', ') }) }}
     </div>
 
+    <!-- 投稿stepの追加・変換(commentBubble 以外の slots を持つ UI) -->
+    <div v-if="showPostStepButtons" class="flex gap-2">
+      <button type="button" class="btn btn-sm btn-outline" @click="emit('add-post-step')">
+        {{ t('scenarioStep.postSettings.addPostStep') }}
+      </button>
+      <button v-if="step.message" type="button" class="btn btn-sm btn-outline" @click="emit('convert-to-post-step')">
+        {{ t('scenarioStep.postSettings.convertToPostStep') }}
+      </button>
+    </div>
+
     <!-- 投稿を受け取らない UI (データ不整合の保険) -->
     <p v-if="!spec?.bubble && slotKeys.length === 0" class="text-sm opacity-60">
       {{ t('scenarioStep.messageSettings.noPost') }}
@@ -85,6 +95,7 @@
   import UnregisteredUiNotice from '../preview/UnregisteredUiNotice.vue'
   import PostOnlyUiNotice from '../preview/PostOnlyUiNotice.vue'
   import { CONTENT_PLACEHOLDER_HELP_URL } from '@/editor/constants/docsUrl'
+  import { canAddPostStep } from '../items/postStep'
 
   const { t, te } = useI18n()
 
@@ -94,6 +105,8 @@
 
   const emit = defineEmits<{
     'update:step': [step: ScenarioStepMessageType]
+    'add-post-step': []
+    'convert-to-post-step': []
   }>()
 
   const { data } = storeToRefs(useOmikujiStore())
@@ -106,6 +119,7 @@
   const slotKeys = computed<readonly string[]>(() => spec.value?.slots ?? [])
   // step.slots にあるが、この UI の項目名にないキー(専用エディターの UI でも出す)
   const unknownSlotKeys = computed(() => Object.keys(props.step.slots).filter((k) => !slotKeys.value.includes(k)))
+  const showPostStepButtons = computed(() => canAddPostStep(props.step))
 
   const updateStep = (updates: Partial<ScenarioStepMessageType>) => {
     emit('update:step', { ...props.step, ...updates })
