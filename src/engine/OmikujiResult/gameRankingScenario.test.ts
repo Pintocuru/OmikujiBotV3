@@ -32,7 +32,7 @@ const omiken = { userId: 'u9', userName: 'テスト', comment: 'スイカ' } as 
 const run = async (scenarioKey: string, withComment: boolean, defaults: Record<string, string> = {}) => {
   const processor = new OmikujiResultProcessor(
     preset,
-    async (step, o) => gouseiSuika.run(step.queryString, step.characterKey, o, { locale: 'ja' }),
+    async (step, o) => gouseiSuika.run(step.queryString, o, { locale: 'ja' }),
     new PlaceholderVariable()
   )
   const steps = Object.values(preset.assets.scenarios[scenarioKey].steps)

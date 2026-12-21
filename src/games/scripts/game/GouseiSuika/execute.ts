@@ -12,7 +12,7 @@ import { GachaGame } from './game'
 import { msg } from './messages'
 
 export class ExecuteScript implements ScriptClass {
-  run(queryString: string, _characterKey: string, omiken?: OmikenCommentType, ctx?: GameRunContext): ScriptResult {
+  run(queryString: string, omiken?: OmikenCommentType, ctx?: GameRunContext): ScriptResult {
     const locale = ctx?.locale ?? DEFAULT_GAME_LOCALE
     const params = this.parseParams(queryString)
     const gameResult = new GachaGame(params).play()

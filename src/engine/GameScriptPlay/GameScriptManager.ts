@@ -61,13 +61,13 @@ export class GameScriptManager {
     omiken?: OmikenCommentType
   ): Promise<ScriptResult | null> => {
     if (!gameScripts) return null
-    const { scriptKey, queryString, characterKey } = gameScripts
+    const { scriptKey, queryString } = gameScripts
     if (!scriptKey) return null
 
     try {
       const script = await this.loadScript(scriptKey)
       // await しないと run が async の場合に例外を拾えない
-      return await script.run(queryString, characterKey, omiken, this.createContext())
+      return await script.run(queryString, omiken, this.createContext())
     } catch (error) {
       // データ不一致: 画面表示 + わんコメへのシステムメッセージ(コンソールエラーの代わり)
       if (error instanceof BuildMismatchError) {

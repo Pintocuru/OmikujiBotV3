@@ -152,7 +152,7 @@
       return { message: processedMessage.value, characterKey: a.characterKey, iconKey: a.iconKey }
     }
     if (a.kind === 'gameScript') {
-      return { message: gameScriptMessage.value, characterKey: a.characterKey, iconKey: 'default' }
+      return { message: gameScriptMessage.value, characterKey: '', iconKey: 'default' }
     }
     return null
   })

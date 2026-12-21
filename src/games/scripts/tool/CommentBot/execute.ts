@@ -30,7 +30,7 @@ export class ExecuteScript implements ScriptClass {
    * BOT としてわんコメにコメントを投稿する(いつ呼ぶかは呼び出し側の責務)
    * userId は botUserId 固定: 投稿は BOT のコメントとして扱われ、エンジンの処理対象にならない
    */
-  async run(queryString: string, _characterKey: string, _omiken?: OmikenCommentType): Promise<ScriptResult> {
+  async run(queryString: string, _omiken?: OmikenCommentType): Promise<ScriptResult> {
     // HTTP が使えない環境では、BOT のコメントを投稿できない(1回だけ伝える)
     if (isHttpUnavailable()) {
       reportHttpUnavailable('CommentBot(コメントの投稿)')
