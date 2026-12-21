@@ -31,7 +31,6 @@ export class EventTimerProcessor {
     const appStore = useAppStore()
     const enabledTimers = Object.values(appStore.data.events.timers)
       .filter((rule) => rule.isEnabled)
-      .sort((a, b) => a.order - b.order)
 
     enabledTimers.forEach((rule) => {
       switch (rule.mode) {
