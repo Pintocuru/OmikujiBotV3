@@ -5,7 +5,7 @@ import { PackageProject, PackageVariant } from '@tools/types/ViteBuild'
 const PROJECT: PackageProject = {
   docsCategory: '2026-Q4',
   title: 'スイカジェネレーター +カボチャ&クジラ',
-  description: 'コメントでスイカゲーム風のおみくじを楽しめるジェネレーター',
+  description: 'コメントでフルーツが降ってくるジェネレーター',
   author: 'Pintocuru(せすじピンとしてます)',
   tags: ['スイカジェネレーター', 'カボチャジェネレーター', 'クジラジェネレーター'],
   boothId: '5813323',

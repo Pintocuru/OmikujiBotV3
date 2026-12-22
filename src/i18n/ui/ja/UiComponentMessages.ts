@@ -10,7 +10,7 @@ export const uiComponentMessages = {
     },
     gameRanking: {
       standard: { label: 'スタンダード' },
-      suikaGame: { label: 'スイカゲーム風ランキング' },
+      suikaGame: { label: '得点の表示されるランキング' },
     },
     cookieCounter: {
       pixelBadge: { label: 'ピクセルバッジ' },

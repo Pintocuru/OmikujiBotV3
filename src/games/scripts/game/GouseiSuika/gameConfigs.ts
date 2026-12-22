@@ -41,7 +41,7 @@ export const GAME_CONSTANTS = {
  */
 
 export const GAME_CONFIGS: GameConfigs = {
-  // スイカゲーム
+  // スイカ
   watermelon: {
     small: [
       { chance: 67, times: 15, points: 1, partyId: 'Strawber' }, // いちご：1点
@@ -60,7 +60,7 @@ export const GAME_CONFIGS: GameConfigs = {
     ],
   },
 
-  // カボチャゲーム
+  // カボチャ
   pumpkin: {
     small: [
       { chance: 67, times: 15, points: 1, partyId: 'Strawber' }, // いちご strawberry
@@ -80,7 +80,7 @@ export const GAME_CONFIGS: GameConfigs = {
     ],
   },
 
-  // クジラゲーム
+  // クジラ
   whale: {
     small: [
       { chance: 50, times: 5, points: 11, partyId: 'Clownfis' }, // クマノミ

@@ -38,7 +38,7 @@ export const uiMapMessages = {
       },
       gameRanking: {
         label: 'ランキング',
-        description: 'スイカゲームなどの結果をランキング形式で表示',
+        description: 'ゲームの結果をランキング形式で表示',
       },
       cookieCounter: {
         label: 'カウンター',
