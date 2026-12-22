@@ -1,6 +1,6 @@
 [English](README.md) | 日本語
 
-# OmikujiBot
+# おみくじBOT
 
 ![OmikujiBot](assets/OmikujiBot_logo.webp)
 
