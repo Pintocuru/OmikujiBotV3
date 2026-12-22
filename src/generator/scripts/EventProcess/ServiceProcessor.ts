@@ -48,8 +48,7 @@ export class EventServiceProcessor {
    * メタデータ更新時の処理
    */
   private async processMetaRules(event: MetaUpdateEvent): Promise<void> {
-    const enabledEvents = Object.values(this.store.data.events.services)
-      .filter((rule) => rule.isEnabled)
+    const enabledEvents = Object.values(this.store.data.events.services).filter((rule) => rule.isEnabled)
 
     // 先に全イベントを判定し(判定は同期)、そのあとで順に実行する
     const firedEvents = enabledEvents.filter((rule) => this.shouldFire(rule.key, rule.trigger, event))

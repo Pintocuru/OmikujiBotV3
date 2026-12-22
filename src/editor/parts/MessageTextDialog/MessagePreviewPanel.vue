@@ -38,7 +38,9 @@
           @click="refresh"
           @keydown.enter.prevent="refresh"
           @keydown.space.prevent="refresh"
->{{ expandedResult.text }}</div>
+        >
+          {{ expandedResult.text }}
+        </div>
         <button v-if="canToggle" class="btn btn-sm btn-ghost mt-1 gap-2" @click="expanded = !expanded">
           <component :is="expanded ? ChevronUp : ChevronDown" class="w-4 h-4" />
           {{ expanded ? t('scenarioStep.preview.collapse') : t('scenarioStep.preview.showAll') }}

@@ -29,8 +29,7 @@ export class EventTimerProcessor {
     this.stopTimers()
 
     const appStore = useAppStore()
-    const enabledTimers = Object.values(appStore.data.events.timers)
-      .filter((rule) => rule.isEnabled)
+    const enabledTimers = Object.values(appStore.data.events.timers).filter((rule) => rule.isEnabled)
 
     enabledTimers.forEach((rule) => {
       switch (rule.mode) {
