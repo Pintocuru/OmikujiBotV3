@@ -112,7 +112,6 @@ export class EventCommentProcessor {
    * 有効な CommentEventType を取得する
    */
   private getSortedEnabledRules(): CommentEventType[] {
-    return Object.values(this.store.data.events.comments)
-      .filter((rule) => rule.isEnabled)
+    return Object.values(this.store.data.events.comments).filter((rule) => rule.isEnabled)
   }
 }

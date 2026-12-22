@@ -86,8 +86,9 @@ export class EventPadProcessor {
    * padId に反応する、有効な pads イベントを order 順に実行して BotMessage をスケジュールする
    */
   private async fire(padId: PadIdType): Promise<void> {
-    const events = Object.values(this.store.data.events.pads)
-      .filter((rule) => rule.isEnabled && rule.trigger.padId === padId)
+    const events = Object.values(this.store.data.events.pads).filter(
+      (rule) => rule.isEnabled && rule.trigger.padId === padId
+    )
 
     for (const event of events) {
       try {

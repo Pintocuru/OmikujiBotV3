@@ -71,8 +71,7 @@ export class EventReactionProcessor {
    * トリガー条件を満たしたルールのおみくじを実行してBotMessageをスケジュールする。
    */
   private async evaluateReactionRules(aggregated: Record<string, number>): Promise<void> {
-    const enabledEvents = Object.values(this.store.data.events.reactions)
-      .filter((rule) => rule.isEnabled)
+    const enabledEvents = Object.values(this.store.data.events.reactions).filter((rule) => rule.isEnabled)
 
     const stats = this.store.reactionStats
     const now = Date.now()

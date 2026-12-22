@@ -122,5 +122,6 @@
     openInlinePh: []
   }>()
 
-  const { expandedKeys, defaultPlaceholderList, sortedUserPlaceholders, usedKeys, togglePlaceholder } = usePlaceholderEditor(toRef(props, 'draftText'))
+  const { expandedKeys, defaultPlaceholderList, sortedUserPlaceholders, usedKeys, togglePlaceholder } =
+    usePlaceholderEditor(toRef(props, 'draftText'))
 </script>
