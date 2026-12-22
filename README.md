@@ -2,6 +2,8 @@ English | [日本語](README.ja.md)
 
 # OmikujiBot
 
+![OmikujiBot](assets/OmikujiBot_logo.webp)
+
 OmikujiBot is software for building and providing applications that run in "OneComme", an app for streamers.
 The shared OmikujiBot engine consists of various components, including the Generator, Console, and Plugin, as well as shared features, and each distribution package differs in purpose and functionality. Some packages run on the Generator alone without requiring the Plugin, while others use the Plugin and a server to provide features such as the Console.
 
@@ -63,32 +65,43 @@ Defines the configuration, entry points, and build targets for each product. It 
 
 ## Directory Structure
 
-| Directory    | Contents                                               |
-| ------------ | ------------------------------------------------------ |
-| `src/`       | Application source code                                |
-| `packages/`  | Distribution package definitions and entry points      |
-| `tools/`     | Development tools for building, JSON merging, and more |
-| `docs/`      | User manuals and developer documentation               |
-| `assets/`    | Assets such as character images and sounds             |
-| `server/`    | Shared API processing and the development Express server |
+| Directory   | Contents                                                 |
+| ----------- | -------------------------------------------------------- |
+| `src/`      | Application source code                                  |
+| `packages/` | Distribution package definitions and entry points        |
+| `tools/`    | Development tools for building, JSON merging, and more   |
+| `docs/`     | User manuals and developer documentation                 |
+| `assets/`   | Assets such as character images and sounds               |
+| `server/`   | Shared API processing and the development Express server |
 
 ### Inside `src`
 
-| Directory    | Contents                                                                 |
-| ------------ | ------------------------------------------------------------------------ |
-| `generator/` | BOT initialization, event processing, and state management               |
-| `editor/`    | Configuration editor                                                     |
+| Directory    | Contents                                                                            |
+| ------------ | ----------------------------------------------------------------------------------- |
+| `generator/` | BOT initialization, event processing, and state management                          |
+| `editor/`    | Configuration editor                                                                |
 | `engine/`    | Processing foundation for omikuji lotteries, step execution, placeholders, and more |
-| `games/`     | Game and tool scripts                                                    |
-| `ui/`        | Stream screen UI, and editing and layouts for each UI                    |
-| `layout/`    | Screen layouts that combine multiple UIs                                 |
-| `plugin/`    | OneComme plugin                                                          |
-| `manager/`   | Data management screens and API client                                   |
-| `console/`   | LiveConsole                                                              |
-| `sdk/`       | Connection to OneComme, comment subscription, and posting                |
-| `common/`    | Processing shared by multiple features                                   |
-| `maps/`      | Definition maps for UI displays, choices, and more                       |
-| `i18n/`      | Internationalization                                                     |
-| `types/`     | Zod schemas and type definitions                                         |
+| `games/`     | Game and tool scripts                                                               |
+| `ui/`        | Stream screen UI, and editing and layouts for each UI                               |
+| `layout/`    | Screen layouts that combine multiple UIs                                            |
+| `plugin/`    | OneComme plugin                                                                     |
+| `manager/`   | Data management screens and API client                                              |
+| `console/`   | LiveConsole                                                                         |
+| `sdk/`       | Connection to OneComme, comment subscription, and posting                           |
+| `common/`    | Processing shared by multiple features                                              |
+| `maps/`      | Definition maps for UI displays, choices, and more                                  |
+| `i18n/`      | Internationalization                                                                |
+| `types/`     | Zod schemas and type definitions                                                    |
 
 For developer details, see the [architecture documentation](development/architecture/README.md).
+
+## Distribution and Related Repositories
+
+- [OmikujiBot Plugin V3 (BOOTH)](https://pintocuru.booth.pm/items/9259437)
+- [OmikujiBotV3-Docs (documentation)](https://github.com/Pintocuru/OmikujiBotV3-Docs)
+
+## License
+
+- Source code: [Apache License 2.0](LICENSE)
+- Bundled audio and images: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) (images are AI-generated or original)
+- Parts derived from OneComme: [MIT License](src/plugin/LICENSE-MIT)

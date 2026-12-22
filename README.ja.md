@@ -2,6 +2,8 @@
 
 # OmikujiBot
 
+![OmikujiBot](assets/OmikujiBot_logo.webp)
+
 OmikujiBotは、配信向けアプリ「わんコメ」で動作するアプリケーションを構築・提供するソフトウェアです。
 共通の OmikujiBot エンジンは、Generator、Console、Plugin をはじめとする各種コンポーネントや共通機能で構成され、配布パッケージごとに用途や機能が異なります。Plugin を必要とせず Generator 単体で動作するパッケージもあれば、Plugin とサーバーを利用して Console などの機能を提供するパッケージもあります。
 
@@ -92,3 +94,14 @@ OmikujiBot 専用のわんコメプラグインです。サーバー API を提�
 | `types/`     | Zodスキーマ・型定義                                        |
 
 開発者向けの詳細は [アーキテクチャ資料](development/architecture/README.md) を参照してください。
+
+## 配布と関連リポジトリ
+
+- [おみくじBOTプラグインV3（BOOTH）](https://pintocuru.booth.pm/items/9259437)
+- [OmikujiBotV3-Docs（ドキュメント）](https://github.com/Pintocuru/OmikujiBotV3-Docs)
+
+## ライセンス
+
+- ソースコード：[Apache License 2.0](LICENSE)
+- 同梱の音声・画像：[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)（画像はAI生成物または自作）
+- わんコメ（OneComme）由来の部分：[MIT License](src/plugin/LICENSE-MIT)
