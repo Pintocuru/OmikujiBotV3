@@ -105,3 +105,5 @@ OmikujiBot 専用のわんコメプラグインです。サーバー API を提�
 - ソースコード：[Apache License 2.0](LICENSE)
 - 同梱の音声・画像：[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)（画像はAI生成物または自作）
 - わんコメ（OneComme）由来の部分：[MIT License](src/plugin/LICENSE-MIT)
+- StrawberryChocolate のプリセット：CC BY 4.0
+  （表示名：Pintocuru(せすじピンとしてます)）
