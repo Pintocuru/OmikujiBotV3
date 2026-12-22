@@ -105,3 +105,5 @@ For developer details, see the [architecture documentation](development/architec
 - Source code: [Apache License 2.0](LICENSE)
 - Bundled audio and images: [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) (images are AI-generated or original)
 - Parts derived from OneComme: [MIT License](src/plugin/LICENSE-MIT)
+- StrawberryChocolate preset: CC BY 4.0
+  (attribution: Pintocuru(せすじピンとしてます))

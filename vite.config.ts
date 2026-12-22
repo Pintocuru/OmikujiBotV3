@@ -25,7 +25,7 @@ export default defineConfig({
     vue(),
     tailwindcss(),
     checker({
-      // テンプレート内もチェック
+      vueTsc: true,
       overlay: { initialIsOpen: 'error' },
       terminal: true,
     }),
