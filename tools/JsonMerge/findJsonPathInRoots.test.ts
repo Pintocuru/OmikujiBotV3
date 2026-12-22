@@ -24,15 +24,15 @@ describe('findJsonPathInRoots', () => {
   })
   afterEach(() => fs.rmSync(tmp, { recursive: true, force: true }))
 
-  it('Product にあれば Product、なければ本家を返す (HondaJanken / GouseiSuika のケース)', () => {
-    put(productRoot, 'HondaJanken.json')
+  it('Product にあれば Product、なければ本家を返す (SampleGame / GouseiSuika のケース)', () => {
+    put(productRoot, 'SampleGame.json')
     put(publicRoot, 'GouseiSuika.json')
-    put(publicRoot, 'HondaJanken.json')
+    put(publicRoot, 'SampleGame.json')
 
     const roots = [productRoot, publicRoot]
-    expect(findJsonPathInRoots(roots, 'HondaJanken.json')).toEqual({
+    expect(findJsonPathInRoots(roots, 'SampleGame.json')).toEqual({
       root: productRoot,
-      relativePath: 'HondaJanken.json',
+      relativePath: 'SampleGame.json',
     })
     expect(findJsonPathInRoots(roots, 'GouseiSuika.json')).toEqual({
       root: publicRoot,
