@@ -78,7 +78,6 @@ describe('プリセット GouseiSuika の gameRanking', () => {
   })
 
   it.each([
-    ['GouseiSuika_aa1ece5f-6985-4900-a2a4-e6b92f66a41f', 'スイカ'],
     ['GouseiSuikaPumpkin_aa1ece5f-6985-4900-a2a4-e6b92f66a41f', 'カボチャ'],
     ['GouseiSuikaWhale_aa1ece5f-6985-4900-a2a4-e6b92f66a41f', 'クジラ'],
   ])('%s: 本文はシナリオの commentBubble 宛て message step で、従来と同じ内容・キャラ・遅延で出る', async (key) => {
@@ -99,13 +98,13 @@ describe('プリセット GouseiSuika の gameRanking', () => {
     expect(bubbles[0].delaySeconds).toBe(preset.settings.generator.basicDelaySeconds)
   })
 
-  it('コメントなし: 既定のプレースホルダー(userId = test)で、ボット名の本文が出る(従来どおり)', async () => {
-    vi.useFakeTimers()
+  it('GouseiSuika: 本文は投稿step(post)で、commentBubble宛てmessage stepはない', () => {
     const key = 'GouseiSuika_aa1ece5f-6985-4900-a2a4-e6b92f66a41f'
-    const { deferred } = await run(key, false, { userId: 'test', user: 'テスト' })
-    const bubbles = deferred.filter((m) => m.uiKey === 'commentBubble')
-    expect(bubbles).toHaveLength(1)
-    expect(bubbles[0].bubble?.message).toMatch(/^おみくじBOTの得点は\d+!$/)
+    const steps = Object.values(preset.assets.scenarios[key].steps)
+    const post = steps.find((st) => st.kind === 'post')
+    expect(post?.delaySeconds).toBe(3.5)
+    expect(post && 'characterKey' in post ? post.characterKey : '').toBe('omiken')
+    expect(steps.some((st) => st.kind === 'message' && st.uiKey === 'commentBubble')).toBe(false)
   })
 
   it('コメントなし(omiken なし)では、ランキングに出ない', async () => {
