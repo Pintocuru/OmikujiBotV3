@@ -33,7 +33,6 @@ export const lucideIconMap = {
   ListChecks: L.ListChecks,
   FileText: L.FileText,
   FilePen: L.FilePen,
-  Tv: L.Tv,
 
   // ── 人・ユーザー ──
   User: L.User,
@@ -86,7 +85,6 @@ export const lucideIconMap = {
   Tag: L.Tag,
   Tags: L.Tags,
   Key: L.Key,
-  Fingerprint: L.Fingerprint,
 
   // ── 状態・警告 ──
   Info: L.Info,

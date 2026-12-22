@@ -1,19 +1,19 @@
 # Editor i18n 使用状況レポート
 
-## 検証強化レポート: 2026-12-21T03:19:35.741Z
+## 検証強化レポート: 2026-12-22T06:08:07.629Z
 
 - Product サブモジュール: 取得済み
-- 本体辞書の葉キー数: 1397
-- Product 辞書の葉キー数: 432
-- 合成後のユニーク葉キー数: 1829
-- main 葉キー数(比較元): 1397
+- 本体辞書の葉キー数: 1410
+- Product 辞書の葉キー数: 455
+- 合成後のユニーク葉キー数: 1865
+- main 葉キー数(比較元): 1410
 - main → 現ブランチ差: +0
-- 参照あり(静的・動的): 1828
+- 参照あり(静的・動的): 1864
 - 参照ゼロ候補: 1
-- Product コードから直接参照されないキー(本体コード経由の参照を含む): 141
-- 参照状況: 本体コードのみ 1517 / Product コードのみ 291 / 両方 20 / どこからも参照されない 1
+- Product コードから直接参照されないキー(本体コード経由の参照を含む): 159
+- 参照状況: 本体コードのみ 1548 / Product コードのみ 296 / 両方 20 / どこからも参照されない 1
 - 本体/Product キー衝突: 0（同値 0 / 値違い 0 / 型違い 0）
-- 動的参照でのみ到達: 539
+- 動的参照でのみ到達: 565
 - 解決できない動的参照: 0
 - 参照先なし: 0
 - 要手動確認(t(variable)): 0
@@ -130,6 +130,8 @@
 - mapText.uiLayout.lifeHourglass.description [Product]
 - mapText.uiLayout.liverBingo.label [Product]
 - mapText.uiLayout.liverBingo.description [Product]
+- mapText.uiKind.quizChoice.label [Product]
+- mapText.uiKind.quizChoice.description [Product]
 - mapText.uiKind.eternalDoor.label [Product]
 - mapText.uiKind.eternalDoor.description [Product]
 - mapText.uiKind.deadAir.label [Product]
@@ -170,8 +172,12 @@
 - uiSettings.slots.promptCard.line7.description [Product]
 - uiSettings.slots.promptCard.line8.title [Product]
 - uiSettings.slots.promptCard.line8.description [Product]
+- uiSettings.slots.liveClock.caption.title [Product]
+- uiSettings.slots.liveClock.caption.description [Product]
 - uiSettings.slots.liveClock.message.title [Product]
 - uiSettings.slots.liveClock.message.description [Product]
+- uiSettings.slots.flashBanner.message.title [Product]
+- uiSettings.slots.flashBanner.message.description [Product]
 - uiSettings.slots.flashBanner.defaultMessage.title [Product]
 - uiSettings.slots.flashBanner.defaultMessage.description [Product]
 - uiSettings.slots.snipeTimer.targetAt.title [Product]
@@ -190,6 +196,18 @@
 - uiSettings.slots.characterStage.clearPrevious.description [Product]
 - uiSettings.slots.characterStage.motionDuration.description [Product]
 - uiSettings.slots.characterStage.anchor.description [Product]
+- uiSettings.slots.quizChoice.question.title [Product]
+- uiSettings.slots.quizChoice.question.description [Product]
+- uiSettings.slots.quizChoice.choice1.title [Product]
+- uiSettings.slots.quizChoice.choice1.description [Product]
+- uiSettings.slots.quizChoice.choice2.title [Product]
+- uiSettings.slots.quizChoice.choice2.description [Product]
+- uiSettings.slots.quizChoice.choice3.title [Product]
+- uiSettings.slots.quizChoice.choice3.description [Product]
+- uiSettings.slots.quizChoice.choice4.title [Product]
+- uiSettings.slots.quizChoice.choice4.description [Product]
+- uiSettings.slots.quizChoice.highlight.title [Product]
+- uiSettings.slots.quizChoice.highlight.description [Product]
 
 ### 動的参照でのみ到達できるキー
 - categories.comments.label [本体]
@@ -321,6 +339,7 @@
 - mapText.uiKind.kujibikiPanel.label [本体]
 - mapText.uiKind.userComment.label [本体]
 - mapText.uiKind.userBoard.label [本体]
+- mapText.uiKind.quizChoice.label [Product]
 - mapText.uiKind.eternalDoor.label [Product]
 - mapText.uiKind.deadAir.label [Product]
 - mapText.uiKind.flightSeat.label [Product]
@@ -340,6 +359,7 @@
 - mapText.uiKind.kujibikiPanel.description [本体]
 - mapText.uiKind.userComment.description [本体]
 - mapText.uiKind.userBoard.description [本体]
+- mapText.uiKind.quizChoice.description [Product]
 - mapText.uiKind.eternalDoor.description [Product]
 - mapText.uiKind.deadAir.description [Product]
 - mapText.uiKind.flightSeat.description [Product]
@@ -472,6 +492,10 @@
 - mapText.sound.negative [本体]
 - mapText.sound.fail [本体]
 - mapText.sound.explosion [本体]
+- scenarioStep.postSettings.invalidNoCharacter [本体]
+- scenarioStep.postSettings.invalidModeNone [本体]
+- uiSettings.slots.userComment.reply.title [本体]
+- uiSettings.slots.userComment.reply.description [本体]
 - uiSettings.slots.gameRanking.gameKey.title [本体]
 - uiSettings.slots.gameRanking.gameKey.description [本体]
 - uiSettings.slots.gameRanking.listName.title [本体]
@@ -508,8 +532,12 @@
 - uiSettings.slots.promptCard.line7.description [Product]
 - uiSettings.slots.promptCard.line8.title [Product]
 - uiSettings.slots.promptCard.line8.description [Product]
+- uiSettings.slots.liveClock.caption.title [Product]
+- uiSettings.slots.liveClock.caption.description [Product]
 - uiSettings.slots.liveClock.message.title [Product]
 - uiSettings.slots.liveClock.message.description [Product]
+- uiSettings.slots.flashBanner.message.title [Product]
+- uiSettings.slots.flashBanner.message.description [Product]
 - uiSettings.slots.flashBanner.defaultMessage.title [Product]
 - uiSettings.slots.flashBanner.defaultMessage.description [Product]
 - uiSettings.slots.snipeTimer.targetAt.title [Product]
@@ -528,6 +556,18 @@
 - uiSettings.slots.characterStage.clearPrevious.description [Product]
 - uiSettings.slots.characterStage.motionDuration.description [Product]
 - uiSettings.slots.characterStage.anchor.description [Product]
+- uiSettings.slots.quizChoice.question.title [Product]
+- uiSettings.slots.quizChoice.question.description [Product]
+- uiSettings.slots.quizChoice.choice1.title [Product]
+- uiSettings.slots.quizChoice.choice1.description [Product]
+- uiSettings.slots.quizChoice.choice2.title [Product]
+- uiSettings.slots.quizChoice.choice2.description [Product]
+- uiSettings.slots.quizChoice.choice3.title [Product]
+- uiSettings.slots.quizChoice.choice3.description [Product]
+- uiSettings.slots.quizChoice.choice4.title [Product]
+- uiSettings.slots.quizChoice.choice4.description [Product]
+- uiSettings.slots.quizChoice.highlight.title [Product]
+- uiSettings.slots.quizChoice.highlight.description [Product]
 - mapText.gameOutputs.GouseiSuika.gouseisuika_points [本体]
 - mapText.gameOutputs.GouseiSuika.gouseisuika_symbol [本体]
 - mapText.gameOutputs.GouseiSuika.gouseisuika_message [本体]
@@ -706,6 +746,10 @@
 - uiSettings.flightSeat.statKey.userName [Product]
 - uiSettings.flightSeat.statKey.tc [Product]
 - uiSettings.flightSeat.statKey.giftPrice [Product]
+- uiSettings.quizChoice.sample.choice1 [Product]
+- uiSettings.quizChoice.sample.choice2 [Product]
+- uiSettings.quizChoice.sample.choice3 [Product]
+- uiSettings.quizChoice.sample.choice4 [Product]
 - uiSettings.liverBingo.item.source.counter.syoken [Product]
 - uiSettings.liverBingo.item.source.counter.commenter [Product]
 - uiSettings.liverBingo.item.source.counter.totalComments [Product]
