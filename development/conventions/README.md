@@ -2,9 +2,9 @@
 
 ## 配置
 
-- `docs/conventions/`: 長く有効な設計上の制約・共通方針。
-- `docs/architecture/`: 現在の構造や処理の説明。
-- `docs/work/`: 一時的な作業計画・引き継ぎ。完了後は不要なら削除する。
+- `development/conventions/`: 長く有効な設計上の制約・共通方針。
+- `development/architecture/`: 現在の構造や処理の説明。
+- `development/work/`: 一時的な作業計画・引き継ぎ。完了後は不要なら削除する。
 
 規約は必要最小限にする。細かな作業手順、チェックリスト、作業履歴を恒久規約に含めない。
 
@@ -25,8 +25,10 @@
 - [editor-ui-style.md](./editor-ui-style.md): UI 表現の基本方針
 - [ui-component-registry.md](./ui-component-registry.md): UI 内コンポーネント登録の設計
 - [root-readme.md](./root-readme.md): README・構成ドキュメント
-- [readme-template-rules.md](./readme-template-rules.md): Obsidian の README テンプレート・部品の編集ルール
-- [obs-server-access.md](./obs-server-access.md): OBS 側（UI・ゲーム）のサーバーアクセス。ユーザー情報の書き込みは LiveConsole の手動操作と Generator のエンジン／スクリプト層から、リセットは LiveConsole の手動操作だけ
+
+## Product との責務分担
+
+このリポジトリの規約は、本体が提供する共通基盤の制約を扱う。Product 固有の開発方針・実装例外は Product リポジトリの `development/conventions/` で管理する。共通規約を Product 側へ複製せず、Product 固有の記述を本体側へ追加しない。
 
 ## src/ への配置
 
