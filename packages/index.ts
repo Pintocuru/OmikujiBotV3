@@ -8,7 +8,7 @@ import UserScore from './UserScore/build'
 import ShoshunOmikuji from './ShoshunOmikuji/build'
 
 export default [
-  // StrawberryChocolate, // コアプロジェクト
+  // StrawberryChocolate, 
   // UserBoardRanking,
   // UserScore,
   // GouseiSuika,
