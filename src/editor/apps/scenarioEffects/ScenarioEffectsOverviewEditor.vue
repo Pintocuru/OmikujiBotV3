@@ -69,7 +69,7 @@
                   :value="row.step.delaySeconds"
                   @change="updateDelay(row, $event)"
                 />
-                <span class="text-xs text-base-content/60">秒</span>
+                <span class="text-xs text-base-content/60">{{ t('scenarioEffects.seconds') }}</span>
               </label>
             </td>
             <td class="max-w-40 truncate">{{ row.target }}</td>
