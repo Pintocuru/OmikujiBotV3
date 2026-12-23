@@ -10,7 +10,7 @@
         <input
           type="number"
           min="0"
-          step="1"
+          step="0.1"
           class="input input-sm w-28"
           :placeholder="String(defaults.seconds)"
           :value="getRaw('seconds')"
