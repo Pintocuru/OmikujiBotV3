@@ -59,7 +59,8 @@
   import { storeToRefs } from 'pinia'
   import { TriangleAlert } from '@lucide/vue'
   import { useI18n } from 'vue-i18n'
-  import { scenarioStepKinds, sortedStepsFromRecord, type ScenarioStepType } from '@/types/OmikujiData'
+  import { scenarioStepKinds, sortedStepsFromRecord, type GameScriptKey, type ScenarioStepType } from '@/types/OmikujiData'
+  import { getGameScriptMeta } from '@/games/gameScriptMeta'
   import { uiKindIcons } from '@/maps/OmikujiData'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
   import { useNavigationStore } from '@/editor/stores/useNavigationStore'
@@ -127,6 +128,9 @@
       }
     } else if (step.kind === 'gameScript') {
       target = step.scriptKey || t('scenarioEffects.scriptUnset')
+      if (step.scriptKey && !getGameScriptMeta(step.scriptKey as GameScriptKey)) {
+        warnings.push(t('scenarioEffects.gameScriptMissing', { key: step.scriptKey }))
+      }
     } else if (step.kind === 'wordParty') {
       target = step.wordPartyId || t('scenarioEffects.wordPartyUnset')
     } else if (step.kind === 'sound') {
