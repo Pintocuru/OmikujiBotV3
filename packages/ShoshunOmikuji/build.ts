@@ -14,6 +14,15 @@ const PROJECT: PackageProject = {
 const VARIANTS: PackageVariant[] = [
   {
     variant: '',
+    withEditor: false,
+    jsonFileName: 'ShoshunOmikuji.json',
+    extraFiles: [
+      // サムネイル
+      { from: 'packages/StrawberryChocolate/StrawberryChocolate.gif', to: 'thumb.gif' },
+    ],
+  },
+  {
+    variant: 'Adv',
     withEditor: true,
     jsonFileName: 'ShoshunOmikuji.json',
     extraFiles: [
