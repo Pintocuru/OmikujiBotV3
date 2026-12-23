@@ -99,7 +99,7 @@
     const _ = messageKey.value
     if (props.step.kind !== 'message') return {}
     return Object.fromEntries(
-      Object.entries(props.step.slots).map(([key, value]) => [
+      Object.entries(props.step.slots ?? {}).map(([key, value]) => [
         key,
         processTestPlaceholder(value, data.value.assets.placeholders).text,
       ])
