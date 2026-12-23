@@ -15,6 +15,7 @@ export const scenarioEffectsMessages = {
     uiMissing: 'UI "{key}" is not registered',
     characterMissing: 'Character "{key}" does not exist',
     scenarioMissing: 'Called scenario "{key}" does not exist',
+    gameScriptMissing: 'Game script "{key}" is not registered',
     scriptUnset: 'No script selected',
     wordPartyUnset: 'No WordParty selected',
     sound: 'Sound',
