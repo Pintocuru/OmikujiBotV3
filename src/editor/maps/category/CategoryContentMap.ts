@@ -9,6 +9,7 @@ import JsonMergeEditor from '@/editor/apps/JsonMerge/JsonMergeEditor.vue'
 import AppInfoEditor from '@/editor/apps/appInfo/AppInfoEditor.vue'
 import OrphanItemsEditor from '@/editor/apps/orphans/OrphanItemsEditor.vue'
 import CooldownOverviewEditor from '@/editor/apps/cooldown/CooldownOverviewEditor.vue'
+import ScenarioEffectsOverviewEditor from '@/editor/apps/scenarioEffects/ScenarioEffectsOverviewEditor.vue'
 import UiEditor from '@/editor/ui/UiEditor.vue'
 
 import ItemEditor from '@/editor/content/item/ItemEditor.vue'
@@ -122,5 +123,6 @@ export const categoryContentMap: Record<CategoryType, CategoryContentDef> = {
   // settings
   orphans: { icon: categoryIconMap.orphans, editor: OrphanItemsEditor },
   cooldown: { icon: categoryIconMap.cooldown, editor: CooldownOverviewEditor },
+  scenarioEffects: { icon: categoryIconMap.scenarioEffects, editor: ScenarioEffectsOverviewEditor },
   appInfo: { icon: categoryIconMap.appInfo, editor: AppInfoEditor },
 }

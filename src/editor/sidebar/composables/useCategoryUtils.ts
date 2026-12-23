@@ -27,7 +27,7 @@ export const useCategoryUtils = () => {
    * ナビゲーションのアイテム数バッジ表示
    */
   const getCategoryItemCount = (category: CategoryType): number => {
-    if (category === 'appInfo' || category === 'ui' || category === 'orphans' || category === 'cooldown') return 0
+    if (category === 'appInfo' || category === 'ui' || category === 'orphans' || category === 'cooldown' || category === 'scenarioEffects') return 0
     if (category === 'jsonMerge') return data.value.jsonMerge.length
     // 残りは Event か Asset のどちらか
     return isEventCategory(category) ? getEventCount(category) : getAssetCount(category)
@@ -68,7 +68,7 @@ export const useCategoryUtils = () => {
   const settingsCategoryGroups = computed<CategoryGroup<SettingsCategoryType>[]>(() => {
     const groups: CategoryGroup<SettingsCategoryType>[] = [
       { id: 'ui', keys: pick(['ui']) as SettingsCategoryType[] },
-      { id: 'check', keys: pick(['orphans', 'cooldown']) as SettingsCategoryType[] }, // 全体を見渡して整えるページ
+      { id: 'check', keys: pick(['orphans', 'cooldown', 'scenarioEffects']) as SettingsCategoryType[] }, // 全体を見渡して整えるページ
       { id: 'other', keys: pick(['jsonMerge', 'appInfo']) as SettingsCategoryType[] }, // 表示順は categoryContentMap に従う
     ]
     return groups.filter((group) => group.keys.length > 0)

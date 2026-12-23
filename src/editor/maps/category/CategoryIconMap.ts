@@ -29,5 +29,6 @@ export const categoryIconMap: Record<CategoryType, LucideIconName> = {
   // settings
   orphans: 'Search',
   cooldown: 'Timer',
+  scenarioEffects: 'ListChecks',
   appInfo: 'Settings',
 }

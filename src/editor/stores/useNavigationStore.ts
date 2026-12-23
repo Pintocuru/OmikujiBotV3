@@ -55,6 +55,7 @@ export const useNavigationStore = defineStore('navigation', () => {
   const selectedCategory = ref<CategoryType>('comments')
   const selectedItemKey = ref<string | null>(null)
   const activeSection = ref<string | null>(null)
+  const scenarioStepToFocus = ref<{ scenarioKey: string; stepId: string } | null>(null)
 
   /**
    * 計算プロパティ
@@ -135,6 +136,7 @@ export const useNavigationStore = defineStore('navigation', () => {
     selectedCategory.value = initial.kind === 'top' ? 'comments' : initial.category
     selectedItemKey.value = firstItemKey(selectedCategory.value)
     activeSection.value = null
+    scenarioStepToFocus.value = null
     history.value = createNavigationHistory(currentLocation.value)
   }
 
@@ -179,6 +181,12 @@ export const useNavigationStore = defineStore('navigation', () => {
     if (section) activeSection.value = section
   }
 
+  /** 演出一覧から指定ステップを開く */
+  const focusScenarioStep = (scenarioKey: string, stepId: string) => {
+    scenarioStepToFocus.value = { scenarioKey, stepId }
+    openItem('scenarios', scenarioKey)
+  }
+
   /** 次のアイテムを選ぶ(末尾なら1つ前、1件だけなら選択なし)。削除する前に呼ぶ */
   const selectNextItem = () => {
     if (!categoryArray.value || categoryArray.value.length === 0) {
@@ -206,6 +214,8 @@ export const useNavigationStore = defineStore('navigation', () => {
     selectedCategory,
     selectedItemKey,
     activeSection,
+    scenarioStepToFocus,
+    focusScenarioStep,
     isCurrentDataCategory,
     categoryArray,
     selectedItem,

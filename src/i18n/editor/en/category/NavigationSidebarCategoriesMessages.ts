@@ -14,6 +14,7 @@ export const navigationSidebarCategoriesMessages = {
     ui: { label: 'Items', description: 'Items shown in the Generator' },
     orphans: { label: 'Unused items', description: 'Find and delete items not reachable from events' },
     cooldown: { label: 'Cooldown list', description: 'List and adjust cooldowns for all fortunes' },
+    scenarioEffects: { label: 'Scenario effects', description: 'Review effect steps across all scenarios' },
     appInfo: { label: 'Settings / app info', description: 'Generator and Editor features and controls' },
   },
 } as const
