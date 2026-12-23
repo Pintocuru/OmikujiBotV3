@@ -38,7 +38,9 @@
 
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
-  import { computed } from 'vue'
+  import { computed, watch } from 'vue'
+  import { storeToRefs } from 'pinia'
+  import { useNavigationStore } from '@/editor/stores/useNavigationStore'
   import { ScenarioStepRecordType } from '@/types/OmikujiData/'
   import ScenarioStepTabs from './components/tooltab/ScenarioStepTabs.vue'
   import ScenarioStepToolbar from './components/tooltab/ScenarioStepToolbar.vue'
@@ -50,6 +52,8 @@
   import { generateId } from '@/types/core'
 
   const { t } = useI18n()
+  const navigation = useNavigationStore()
+  const { scenarioStepToFocus } = storeToRefs(navigation)
 
   const props = defineProps<{
     modelValue: ScenarioStepRecordType
@@ -72,6 +76,17 @@
     duplicateStep,
     removeStep,
   } = useScenarioStepTabs(steps, (newSteps) => emit('update:modelValue', newSteps))
+
+  // 演出一覧から指定されたステップを選択
+  watch(
+    () => [scenarioStepToFocus.value, props.currentKey] as const,
+    ([target]) => {
+      if (!target || target.scenarioKey !== props.currentKey) return
+      setActiveTab(target.stepId)
+      scenarioStepToFocus.value = null
+    },
+    { immediate: true }
+  )
 
   // ステップ1件の JSON コピー・貼り付け
   const { copyStep, pasteStep } = useScenarioStepClipboard(steps, replaceStep)
