@@ -136,6 +136,7 @@ export const useNavigationStore = defineStore('navigation', () => {
     selectedCategory.value = initial.kind === 'top' ? 'comments' : initial.category
     selectedItemKey.value = firstItemKey(selectedCategory.value)
     activeSection.value = null
+    scenarioStepToFocus.value = null
     history.value = createNavigationHistory(currentLocation.value)
   }
 
