@@ -1,6 +1,6 @@
 <!-- src/editor/apps/scenarioEffects/ScenarioEffectsOverviewEditor.vue -->
 <template>
-  <div class="space-y-3">
+  <div class="space-y-2">
     <p class="text-sm text-base-content/70">{{ t('scenarioEffects.description') }}</p>
 
     <div class="flex flex-wrap gap-2" :aria-label="t('scenarioEffects.kind')">
@@ -93,7 +93,12 @@
   import { storeToRefs } from 'pinia'
   import { Check, TriangleAlert } from '@lucide/vue'
   import { useI18n } from 'vue-i18n'
-  import { scenarioStepKinds, sortedStepsFromRecord, type GameScriptKey, type ScenarioStepType } from '@/types/OmikujiData'
+  import {
+    scenarioStepKinds,
+    sortedStepsFromRecord,
+    type GameScriptKey,
+    type ScenarioStepType,
+  } from '@/types/OmikujiData'
   import { getGameScriptMeta } from '@/games/gameScriptMeta'
   import { scenarioStepKindIcons, uiKindIcons } from '@/maps/OmikujiData'
   import { resolveLucideIcon } from '@/common/LucideIcon/useLucideIcon'
@@ -134,7 +139,8 @@
       } else if (step.characterKey) target += ` / ${getCharacterName(step.characterKey)}`
     } else if (step.kind === 'post') {
       target = step.characterKey || t('scenarioEffects.noCharacter')
-      if (step.characterKey && !isValidCharacter(step.characterKey)) warnings.push(t('scenarioEffects.characterMissing', { key: step.characterKey }))
+      if (step.characterKey && !isValidCharacter(step.characterKey))
+        warnings.push(t('scenarioEffects.characterMissing', { key: step.characterKey }))
       else if (step.characterKey) target = getCharacterName(step.characterKey)
     } else if (step.kind === 'scenarioCall') {
       target = t('scenarioEffects.scenarioTarget')
@@ -166,8 +172,7 @@
       .filter((row) => !selectedKind.value || row.step.kind === selectedKind.value)
   )
 
-  const getKindIcon = (kind: (typeof scenarioStepKinds)[number]) =>
-    resolveLucideIcon(scenarioStepKindIcons[kind])
+  const getKindIcon = (kind: (typeof scenarioStepKinds)[number]) => resolveLucideIcon(scenarioStepKindIcons[kind])
 
   const getStepIcon = (step: ScenarioStepType) =>
     resolveLucideIcon(step.kind === 'message' ? uiKindIcons[step.uiKey] : scenarioStepKindIcons[step.kind])
