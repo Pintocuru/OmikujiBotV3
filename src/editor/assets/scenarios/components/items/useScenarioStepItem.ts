@@ -68,7 +68,7 @@ export const useScenarioStepItem = (props: Props, emit: Emit) => {
     const spec = next.kind === 'message' ? getUiMessageSpec(next.uiKey) : undefined
     if (next.kind === 'message' && spec) {
       const declared = spec.slots ?? []
-      const dropped = Object.entries(next.slots).filter(([key, value]) => !declared.includes(key) && value !== '')
+      const dropped = Object.entries(next.slots ?? {}).filter(([key, value]) => !declared.includes(key) && value !== '')
       if (dropped.length > 0) {
         const ok = await dialog.confirm({
           title: t('scenarioStep.stepItem.dropSlotsTitle'),
@@ -81,7 +81,7 @@ export const useScenarioStepItem = (props: Props, emit: Emit) => {
       }
       next = {
         ...next,
-        slots: Object.fromEntries(Object.entries(next.slots).filter(([key]) => declared.includes(key))),
+        slots: Object.fromEntries(Object.entries(next.slots ?? {}).filter(([key]) => declared.includes(key))),
       }
     }
 
