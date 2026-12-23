@@ -30,7 +30,7 @@
       /** キャンセルボタンの文言(省略時は「キャンセル」) */
       cancelLabel?: string
     }>(),
-    { confirmLabel: undefined, confirmIcon: Save, confirmDisabled: false, cancelLabel: undefined }
+    { confirmLabel: undefined, confirmIcon: () => Save, confirmDisabled: false, cancelLabel: undefined }
   )
 
   const emit = defineEmits<{ cancel: []; confirm: [] }>()
