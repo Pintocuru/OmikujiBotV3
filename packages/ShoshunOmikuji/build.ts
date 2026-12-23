@@ -7,7 +7,7 @@ const PROJECT: PackageProject = {
   description: '文語調の、ちょっと本格的なおみくじ。願事・待人・失物など、伝統の9カテゴリから一言添えます。',
   author: 'Pintocuru(せすじピンとしてます)',
   tags: ['おみくじ', '初春おみくじ', '初詣'],
-  boothId: '',
+  boothId: '9487487',
   licenseLabel: '利用規約に準拠',
 }
 
