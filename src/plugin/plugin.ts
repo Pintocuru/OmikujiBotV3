@@ -8,13 +8,17 @@ import { pluginRequest } from '@server/adapters/pluginAdapter'
 import { recordUserComment, resetCommentUsers } from '@server/core/services/userListService'
 import { recordServiceMeta } from '@server/core/services/streamActivityService'
 import { registerProductRoutesOnce } from '@server/core/productRoutes'
+import { registerProductCommentFiltersOnce, runCommentFilters } from '@server/core/commentFilters'
 
-// Product独自のAPIルートを登録する。products/ が無いビルドでは glob が空になり、何も登録しない
-const productRoutes = import.meta.glob<{ registerPrivateServerRoutes: () => void }>(
-  '../../products/server/registerPrivateRoutes.ts',
-  { eager: true }
-)
+// Product独自のAPIルートとコメントフィルターを登録する。products/ が無いビルドでは glob が空になり、何も登録しない
+const productRoutes = import.meta.glob<{
+  registerPrivateServerRoutes: () => void
+  registerPrivateCommentFilters?: () => void
+}>('../../products/server/registerPrivateRoutes.ts', { eager: true })
 registerProductRoutesOnce(Object.values(productRoutes).map((module) => module.registerPrivateServerRoutes))
+registerProductCommentFiltersOnce(
+  Object.values(productRoutes).map((module) => module.registerPrivateCommentFilters)
+)
 
 const plugin: OnePlugin = {
   name: `${PLUGIN_NAME}`,
@@ -41,10 +45,11 @@ const plugin: OnePlugin = {
     if (!omiken) return comment
 
     // コメントしたユーザーを、サーバーのユーザーリスト (LiveConsole 用) に記録する
+    // 記録はフィルターより前なので、名簿には原文が残る
     recordUserComment(omiken)
 
-    // コメント自体はそのまま返す
-    return comment
+    // Product が登録したコメントフィルターを実行する (未登録ならそのまま返る)
+    return runCommentFilters(comment, omiken)
   },
 
   // - clear: わんコメの「クリア」で、コメント由来のユーザーリストを空にする (手動の操作結果・手動ユーザーは残す)
