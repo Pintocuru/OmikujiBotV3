@@ -10,6 +10,7 @@ export const scenarioEffectsMessages = {
     summary: 'Summary',
     status: 'Reference check',
     delay: 'Delay',
+    seconds: 's',
     ok: 'OK',
     noTarget: '—',
     noCharacter: 'No character',
