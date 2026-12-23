@@ -108,8 +108,12 @@
 
     if (step.kind === 'message') {
       target = step.uiKey
-      if (!uiKindIcons[step.uiKey as keyof typeof uiKindIcons]) warnings.push(t('scenarioEffects.uiMissing', { key: step.uiKey }))
-      if (step.characterKey && !isValidCharacter(step.characterKey)) warnings.push(t('scenarioEffects.characterMissing', { key: step.characterKey }))
+      if (!uiKindIcons[step.uiKey as keyof typeof uiKindIcons]) {
+        warnings.push(t('scenarioEffects.uiMissing', { key: step.uiKey }))
+      }
+      if (step.characterKey && !isValidCharacter(step.characterKey)) {
+        warnings.push(t('scenarioEffects.characterMissing', { key: step.characterKey }))
+      }
       else if (step.characterKey) target += ` / ${getCharacterName(step.characterKey)}`
     } else if (step.kind === 'post') {
       target = step.characterKey || t('scenarioEffects.noCharacter')
