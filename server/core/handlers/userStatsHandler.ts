@@ -111,6 +111,21 @@ async function commit(next: StoreState): Promise<void> {
 }
 
 /**
+ * 指定ユーザーのタグ値を1件読む (コメントフィルター用)。
+ * タグが無い・空文字のときは undefined。読み込みに失敗しても例外は投げない。
+ */
+export async function getUserStatsTag(userId: string, key: string): Promise<string | undefined> {
+  try {
+    const state = await getState()
+    const value = state.users.get(userId)?.tags?.[key]
+    return value ? value : undefined
+  } catch (error) {
+    console.error('Failed to read user tag:', error)
+    return undefined
+  }
+}
+
+/**
  * 操作結果を取得
  * since 以降に変更されたユーザーだけを返す。since 未指定・リセット前の値・サーバより先の値のときは全件 (isFull)
  * 優勝状態 (winner) は、差分取得でも常に現在の値を返す
