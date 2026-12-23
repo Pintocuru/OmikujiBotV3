@@ -21,7 +21,7 @@
         <thead>
           <tr>
             <th>{{ t('scenarioEffects.scenario') }}</th>
-            <th>種別</th>
+            <th>{{ t('scenarioEffects.kind') }}</th>
             <th>{{ t('scenarioEffects.target') }}</th>
             <th>{{ t('scenarioEffects.summary') }}</th>
             <th>{{ t('scenarioEffects.status') }}</th>
@@ -98,7 +98,11 @@
     }
   }
 
-  const buildRow = (scenarioKey: string, scenario: (typeof data.value.assets.scenarios)[string], step: ScenarioStepType & { id: string }): ScenarioEffectRow => {
+  const buildRow = (
+    scenarioKey: string,
+    scenario: (typeof data.value.assets.scenarios)[string],
+    step: ScenarioStepType & { id: string }
+  ): ScenarioEffectRow => {
     const warnings: string[] = []
     let target = t('scenarioEffects.noTarget')
 
@@ -109,7 +113,7 @@
       else if (step.characterKey) target += ` / ${getCharacterName(step.characterKey)}`
     } else if (step.kind === 'post') {
       target = step.characterKey || t('scenarioEffects.noCharacter')
-      if (step.characterKey && !isValidCharacter(step.characterKey)) warnings.push(`キャラクター「${step.characterKey}」が存在しません`)
+      if (step.characterKey && !isValidCharacter(step.characterKey)) warnings.push(t('scenarioEffects.characterMissing', { key: step.characterKey }))
       else if (step.characterKey) target = getCharacterName(step.characterKey)
     } else if (step.kind === 'scenarioCall') {
       target = t('scenarioEffects.scenarioTarget')
@@ -137,9 +141,13 @@
     }
   }
 
-  const rows = computed(() => Object.entries(data.value.assets.scenarios)
-    .flatMap(([scenarioKey, scenario]) => sortedStepsFromRecord(scenario.steps).map((step) => buildRow(scenarioKey, scenario, step)))
-    .filter((row) => !selectedKind.value || row.step.kind === selectedKind.value))
+  const rows = computed(() =>
+    Object.entries(data.value.assets.scenarios)
+      .flatMap(([scenarioKey, scenario]) =>
+        sortedStepsFromRecord(scenario.steps).map((step) => buildRow(scenarioKey, scenario, step))
+      )
+      .filter((row) => !selectedKind.value || row.step.kind === selectedKind.value)
+  )
 
   const openStep = (row: ScenarioEffectRow) => navigation.focusScenarioStep(row.scenarioKey, row.step.id)
 </script>
