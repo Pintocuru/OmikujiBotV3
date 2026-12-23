@@ -53,6 +53,10 @@ export const navigationSidebarCategoriesMessages = {
       label: 'クールダウン一覧',
       description: 'すべてのおみくじのクールダウンを一覧・調整',
     },
+    scenarioEffects: {
+      label: '演出一覧',
+      description: '全シナリオの演出ステップを横断して確認',
+    },
     appInfo: {
       label: '設定 / アプリ情報',
       description: 'ジェネレーターとエディターの機能と制御',
