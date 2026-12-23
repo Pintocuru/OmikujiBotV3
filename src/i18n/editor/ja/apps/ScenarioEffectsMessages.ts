@@ -10,6 +10,7 @@ export const scenarioEffectsMessages = {
     summary: '要約',
     status: '参照チェック',
     delay: '遅延時間',
+    seconds: '秒',
     ok: 'OK',
     noTarget: '—',
     noCharacter: 'キャラクターなし',
