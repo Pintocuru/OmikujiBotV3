@@ -2,7 +2,7 @@
 // コメントフィルターの汎用フック
 import type { Comment } from '@onecomme.com/onesdk/types/Comment'
 import type { OmikenCommentType } from '@/types/OmikenComment'
-import { getUserStatsTag } from '@server/core/handlers/userStatsHandler'
+import { getUserStatsTag } from '@server/core/services/userStatsStore'
 
 export interface CommentFilterContext {
   /** 変換済みコメント。userId は正規化済みで、名簿記録と同じ ID */

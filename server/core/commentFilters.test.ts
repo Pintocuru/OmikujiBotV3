@@ -5,7 +5,7 @@ import type { OmikenCommentType } from '@/types/OmikenComment'
 
 const tags = vi.hoisted(() => new Map<string, string>())
 
-vi.mock('@server/core/handlers/userStatsHandler', () => ({
+vi.mock('@server/core/services/userStatsStore', () => ({
   getUserStatsTag: async (userId: string, key: string) => tags.get(`${userId}:${key}`),
 }))
 

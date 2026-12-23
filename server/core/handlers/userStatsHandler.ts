@@ -1,20 +1,15 @@
 // server/core/handlers/userStatsHandler.ts
 // ブラウザから操作したユーザー統計 (score / team / tags / badges / order) を保持する。
 // Generator (OBS) は load-user-stats を since 付きでポーリングして、差分を取り込む。
-import { z } from 'zod'
 import { ApiResult } from '@server/types'
-import { loadFile, saveFile, moveFile } from '@server/core/services/fileSystemService'
 import { ok, badRequest, guard } from '@server/core/utils/result'
 import { parseWith } from '@server/core/utils/schema'
 import { withLock } from '@server/core/utils/mutex'
-import { FILE_NAME } from '@server/core/constants'
 import { randomUUID } from 'node:crypto'
 import { getCommentUsers, resetCommentUsers, seedCommentUsers } from '@server/core/services/userListService'
 import { getStreamActivity } from '@server/core/services/streamActivityService'
 import { buildUserList } from '@server/core/utils/userList'
 import { isSafeRecordKey, parseSince } from '@server/core/utils/validation'
-import { mergeUserStatsBadges, removeUserStatsBadges } from '@server/core/utils/mergeUserStatsBadges'
-import { resetUserStatsControl } from '@server/core/utils/resetUserStatsControl'
 import * as scoreRecordService from '@server/core/services/scoreRecordService'
 import { getTeamSettings } from '@server/core/services/teamSettingsService'
 import { buildRecordTeamNames, buildRecordTeamScores, buildRecordUsers } from '@server/core/utils/scoreRecordSnapshot'
@@ -23,107 +18,13 @@ import {
   DeclareWinnerRequestSchema,
   RemoveManualUserRequestSchema,
   SeedMockUsersRequestSchema,
-  TeamScoresSchema,
-  TeamScoresType,
   TeamScoresUpdateRequestSchema,
-  UserStatsControlSchema,
-  UserStatsControlType,
   UserStatsUpdateRequestSchema,
   UserStatsResetRequestSchema,
   SaveScoreRecordRequestSchema,
-  WinnerSchema,
-  WinnerType,
 } from '@/types/api'
-
-const LOCK_KEY = 'user-stats'
-
-/**
- * 保存ファイル (server/data/userStats.json) の形
- * - revision: 変更のたびに +1 される通し番号
- * - baseRevision: 最後にリセットされたときの revision。これより古い since は差分で渡せない
- * - teamScores: チーム自体の得点 (ユーザーに依らない)。古いファイルにはないので、なければ空
- * - winner: 優勝状態 (配信者の宣言。古いファイルにはないので、なければ null)
- */
-const UserStatsFileSchema = z.object({
-  revision: z.number(),
-  baseRevision: z.number(),
-  users: z.record(z.string(), UserStatsControlSchema),
-  teamScores: TeamScoresSchema.default({}),
-  winner: WinnerSchema.nullable().default(null),
-})
-
-interface StoreState {
-  revision: number
-  baseRevision: number
-  users: Map<string, UserStatsControlType> // userId をキーに使うので、プロトタイプの影響を受けない Map で持つ
-  teamScores: TeamScoresType
-  winner: WinnerType | null
-}
-
-let cache: StoreState | null = null
-
-async function getState(): Promise<StoreState> {
-  if (cache) return cache
-
-  try {
-    const file = UserStatsFileSchema.parse(await loadFile('data', FILE_NAME.userStats))
-    cache = {
-      revision: file.revision,
-      baseRevision: file.baseRevision,
-      users: new Map(Object.entries(file.users)),
-      teamScores: file.teamScores,
-      winner: file.winner,
-    }
-  } catch (error: any) {
-    if (error?.code !== 'ENOENT') await backupUnreadableFile(error)
-    cache = { revision: 0, baseRevision: 0, users: new Map(), teamScores: {}, winner: null }
-  }
-  return cache
-}
-
-/**
- * 読めないファイルは、次の保存で上書きされて消えないよう、別名に退避してから空で始める
- * (配信中に止まらないことを優先する。退避できなかったときも、続行はする)
- */
-async function backupUnreadableFile(cause: unknown): Promise<void> {
-  const backupName = FILE_NAME.userStats.replace(/\.json$/, `.corrupt-${Date.now()}.json`)
-  console.error(`User stats file is unreadable, backing up to ${backupName} and starting empty:`, cause)
-  try {
-    await moveFile('data', FILE_NAME.userStats, backupName)
-  } catch (error) {
-    console.error('Failed to back up unreadable user stats file:', error)
-  }
-}
-
-/**
- * 保存に成功したら cache を差し替える (保存に失敗したときに、メモリだけ進まないようにする)
- */
-async function commit(next: StoreState): Promise<void> {
-  const file = {
-    revision: next.revision,
-    baseRevision: next.baseRevision,
-    users: Object.fromEntries(next.users),
-    teamScores: next.teamScores,
-    winner: next.winner,
-  }
-  await saveFile('data', FILE_NAME.userStats, JSON.stringify(file))
-  cache = next
-}
-
-/**
- * 指定ユーザーのタグ値を1件読む (コメントフィルター用)。
- * タグが無い・空文字のときは undefined。読み込みに失敗しても例外は投げない。
- */
-export async function getUserStatsTag(userId: string, key: string): Promise<string | undefined> {
-  try {
-    const state = await getState()
-    const value = state.users.get(userId)?.tags?.[key]
-    return value ? value : undefined
-  } catch (error) {
-    console.error('Failed to read user tag:', error)
-    return undefined
-  }
-}
+import { commit, getState, USER_STATS_LOCK_KEY as LOCK_KEY } from '@server/core/services/userStatsStore'
+import { applyReset, applyTeamScoreUpdates, applyUserUpdates, applyWinner } from '@server/core/utils/userStatsChanges'
 
 /**
  * 操作結果を取得
@@ -165,27 +66,11 @@ export async function updateUserStats(body: unknown): Promise<ApiResult> {
   return withLock(LOCK_KEY, () =>
     guard<unknown>('Update user stats', 'Failed to update user stats', async () => {
       const state = await getState()
-      const revision = state.revision + 1
-      const now = Date.now()
-      const users = new Map(state.users)
+      const next = applyUserUpdates(state, parsed.data.updates, Date.now())
+      if (!next) return badRequest('score is out of range')
 
-      // 適用順序: set → setTag → addScore → removeBadges → addBadges (同じ userId の更新は配列の順)
-      // setTag は set の後に適用するので、set.tags と同じ更新に入っていても、置き換え後の tags にその key だけを上書きする
-      for (const { userId, set, setTag, addScore, removeBadges, addBadges } of parsed.data.updates) {
-        const previous = users.get(userId)
-        const next: UserStatsControlType = { ...previous, ...set, rev: revision, updatedAt: now }
-        // tags は新しいオブジェクトを作って、指定した key だけを置き換える (previous の tags を書き換えない)
-        if (setTag) next.tags = { ...next.tags, [setTag.key]: setTag.value }
-        if (addScore !== undefined) next.score = (next.score ?? 0) + addScore
-        if (removeBadges?.length) next.badges = removeUserStatsBadges(next.badges ?? [], removeBadges)
-        if (addBadges?.length) next.badges = mergeUserStatsBadges(next.badges ?? [], addBadges)
-        // Infinity は JSON で null になり、次回から読めなくなるため、保存前に弾く
-        if (next.score !== undefined && !Number.isFinite(next.score)) return badRequest('score is out of range')
-        users.set(userId, next)
-      }
-
-      await commit({ ...state, revision, users })
-      return ok({ revision, updated: parsed.data.updates.length })
+      await commit(next)
+      return ok({ revision: next.revision, updated: parsed.data.updates.length })
     })
   )
 }
@@ -201,19 +86,11 @@ export async function updateTeamScores(body: unknown): Promise<ApiResult> {
   return withLock(LOCK_KEY, () =>
     guard<unknown>('Update team scores', 'Failed to update team scores', async () => {
       const state = await getState()
-      const revision = state.revision + 1
-      const teamScores: TeamScoresType = { ...state.teamScores }
+      const next = applyTeamScoreUpdates(state, parsed.data.updates)
+      if (!next) return badRequest('score is out of range')
 
-      for (const { team, set, addScore } of parsed.data.updates) {
-        let score = set ?? teamScores[team] ?? 0
-        if (addScore !== undefined) score += addScore
-        if (!Number.isFinite(score)) return badRequest('score is out of range')
-        if (score === 0) delete teamScores[team]
-        else teamScores[team] = score
-      }
-
-      await commit({ ...state, revision, teamScores })
-      return ok({ revision, teamScores })
+      await commit(next)
+      return ok({ revision: next.revision, teamScores: next.teamScores })
     })
   )
 }
@@ -239,27 +116,10 @@ export async function declareWinner(body: unknown): Promise<ApiResult> {
         if (!exists) return badRequest('Unknown userId')
       }
 
-      const current = state.winner ?? { team: null, userId: null, declaredAt: 0 }
-      const nextTeam = team !== undefined ? team : current.team
-      const nextUserId = userId !== undefined ? userId : current.userId
-
-      // 変化がない (同じ宣言の再送) ときは、revision を進めない
-      if (state.winner && state.winner.team === nextTeam && state.winner.userId === nextUserId) {
-        return ok({ revision: state.revision, winner: state.winner })
-      }
-
-      // 両項目の解除 (null) なら、優勝状態全体をなくす
-      if (nextTeam === null && nextUserId === null) {
-        if (!state.winner) return ok({ revision: state.revision, winner: null })
-        const revision = state.revision + 1
-        await commit({ ...state, revision, winner: null })
-        return ok({ revision, winner: null })
-      }
-
-      const winner: WinnerType = { team: nextTeam, userId: nextUserId, declaredAt: Date.now() }
-      const revision = state.revision + 1
-      await commit({ ...state, revision, winner })
-      return ok({ revision, winner })
+      const next = applyWinner(state, parsed.data, Date.now())
+      // 変化がない (同じ宣言の再送) ときは、保存せず revision も進めない
+      if (next !== state) await commit(next)
+      return ok({ revision: next.revision, winner: next.winner })
     })
   )
 }
@@ -276,25 +136,13 @@ export async function resetUserStats(body: unknown): Promise<ApiResult> {
   return withLock(LOCK_KEY, () =>
     guard<unknown>('Reset user stats', 'Failed to reset user stats', async () => {
       const state = await getState()
-      const revision = state.revision + 1
       const { targets } = parsed.data
-      const hasUserTargets = targets.some((target) => target !== 'teamScore')
-      const clearWinner = targets.includes('score') || targets.includes('team')
+      const next = applyReset(state, targets, Date.now())
 
-      // チーム自体の得点だけなら、ユーザーごとの操作結果には触れない
-      const users = hasUserTargets ? new Map(state.users) : state.users
-      if (hasUserTargets) {
-        const now = Date.now()
-        for (const [userId, control] of users) {
-          users.set(userId, resetUserStatsControl(control, targets, revision, now))
-        }
-      }
-
-      const teamScores = targets.includes('teamScore') ? {} : state.teamScores
-      const winner = clearWinner ? null : state.winner
-      await commit({ ...state, revision, users, teamScores, winner })
+      await commit(next)
       console.info(`🧹 Reset user stats targets: ${targets.join(', ')}`)
-      return ok({ revision, targets, updated: hasUserTargets ? users.size : 0 })
+      const updated = targets.some((target) => target !== 'teamScore') ? next.users.size : 0
+      return ok({ revision: next.revision, targets, updated })
     })
   )
 }
@@ -331,13 +179,9 @@ export async function saveScoreRecord(body: unknown): Promise<ApiResult> {
       })
 
       try {
-        const revision = state.revision + 1
-        const now = Date.now()
-        const resetUsers = new Map<string, UserStatsControlType>()
-        for (const [userId, control] of state.users) {
-          resetUsers.set(userId, resetUserStatsControl(control, ['score'], revision, now))
-        }
-        await commit({ ...state, revision, users: resetUsers, teamScores: {} })
+        // 得点だけをリセットする。チーム得点は空にし、優勝状態は結果表示として残す
+        const next = applyReset(state, ['score', 'teamScore'], Date.now())
+        await commit({ ...next, winner: state.winner })
       } catch (error) {
         try {
           await scoreRecordService.rollbackScoreRecords(saved.previous)
@@ -424,25 +268,19 @@ export async function removeManualUser(body: unknown): Promise<ApiResult> {
  * 個人優勝 (userId) だけを解除し、チーム優勝 (team) は残す
  */
 export async function resetUsers(): Promise<ApiResult> {
-  resetCommentUsers()
+  return withLock(LOCK_KEY, () =>
+    guard('Reset users', 'Failed to reset users', async () => {
+      resetCommentUsers()
 
-  // 優勝ユーザーが名簿から消えるため、個人優勝だけを解除する
-  const state = await getState()
-  if (state.winner?.userId != null) {
-    await withLock(LOCK_KEY, () =>
-      guard('Reset users', 'Failed to reset users', async () => {
-        const current = await getState()
-        if (!current.winner?.userId) return ok({ reset: true })
-        const revision = current.revision + 1
-        const winner: WinnerType = { ...current.winner, userId: null, declaredAt: Date.now() }
-        await commit({ ...current, revision, winner })
-        return ok({ reset: true })
-      })
-    )
-  }
+      // 優勝ユーザーが名簿から消えるため、個人優勝だけを解除する
+      const state = await getState()
+      const next = applyWinner(state, { userId: null }, Date.now())
+      if (state.winner?.userId != null) await commit(next)
 
-  console.info('🧹 Reset comment users')
-  return ok({ reset: true })
+      console.info('🧹 Reset comment users')
+      return ok({ reset: true })
+    })
+  )
 }
 
 /**
