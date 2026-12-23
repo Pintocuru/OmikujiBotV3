@@ -4,54 +4,58 @@
 
 配信画面に表示する UI コンポーネントと、複数の UI を組み合わせるレイアウトの共通基盤です。
 
-本家が提供する標準 UI と、Product が追加する UI は、同じ Registry・登録機構を利用します。商品固有 UI の一覧や実装詳細は [Product の構成資料](https://github.com/Pintocuru/OmikujiBotV3-Product/tree/main/development/architecture) を参照してください。
-
 ## 本家の標準 UI
 
-現在、本家の `src/register/registerUi.ts` で標準 UI として登録するものは次のとおりです。
+`src/register/manifest/coreManifest.ts` のレイアウトで利用する UI は次のとおりです。
 
-| UI             | 役割                                 |
-| -------------- | ------------------------------------ |
-| CharacterStage | キャラクターをステージ配置で表示     |
-| CommentBubble  | BOT メッセージを吹き出しで表示       |
-| KujibikiPanel  | BOT メッセージをパネル形式で表示     |
-| GameRanking    | BOT メッセージをランキング形式で表示 |
+| UI             | 役割                                       |
+| -------------- | ------------------------------------------ |
+| CommentBubble  | BOT メッセージを吹き出しで表示             |
+| CharacterStage | キャラクターをステージ上に配置して表示     |
+| KujibikiPanel  | おみくじや占いの結果をパネルで表示         |
+| GameRanking    | ランキングを表示                           |
+| UserComment    | 反応したコメントと結果をレス風に表示       |
+| UserBoard      | ユーザーの得点・チームを表示               |
+| CookieCounter  | 同時接続数や高評価数などのカウンターを表示 |
 
-この一覧は本家の登録定義に基づきます。Product 側で追加される UI は含みません。
+CharacterStage は、CommentBubble と KujibikiPanel のレイアウトに含まれます。
 
 ## 構成
 
-- `src/ui/`: 標準 UI 本体と共通 UI 機能
-- `src/layout/`: レイアウトコンポーネント
+- `src/ui/`: 標準 UI 本体と共通 UI 機能。UI ごとの定義は各フォルダの `definition.ts`
+- `src/layout/`: レイアウトの定義(`<名前>.layout.ts`)とコンポーネント(`<名前>.vue`)
 - `src/types/ui/`: UI 設定データのスキーマ・型
-- `src/register/define/defineUi.ts`: UI Runtime / Editor 定義と登録関数
-- `src/register/registerUi.ts`: 本家の標準 UI 定義一覧
-- `src/register/registerLayouts.ts`: 本家の標準レイアウト登録
+- `src/types/generator/scripts/BotMessageSlotMap.ts`: slots とメッセージ仕様
+- `src/register/define/defineUi.ts`: UI の定義と登録関数
+- `src/register/define/defineLayout.ts`: レイアウトの定義
+- `src/register/editor/uiEditorAttachments.ts`: UI kind と Editor 定義の対応表
 - `src/ui/uiRegistry.ts`: UI・レイアウトの loader Registry
 - `src/ui/uiLayoutMap.ts`: レイアウトと UI の対応情報
 
 ## 登録の考え方
 
-UI は `definition.ts` に Runtime 側の情報を定義します。必要に応じて Editor 定義を分けて持たせます。
+- Runtime: `definition.ts` で、配信画面の loader、アイコン、メッセージ仕様、UI 内部コンポーネント登録を定義します。
+- Editor: 添付表で、編集画面やプレビューの loader を定義します。配信画面に Editor のコードを含めないため、Runtime とは分けます。
+- Layout: 利用する UI Runtime を `uis` に指定します。UI が1つでもレイアウトを定義します。
 
-- Runtime: 配信画面の loader、アイコン、メッセージ仕様、UI 内部コンポーネント登録
-- Editor: 編集画面やプレビューなどの loader
-- Layout: 複数の UI Runtime を組み合わせる画面定義
-
-Manifest に含まれるレイアウトから、そのレイアウトが利用する UI Runtime が登録されます。Editor は別途、Manifest が利用する UI と一致する定義を渡します。
+Manifest のレイアウトから UI Runtime が登録されます。UI 内部コンポーネントのセットは、Manifest の `componentSets` で選びます。
 
 ## 表示と投稿の分離
 
-UI の表示内容は slots で受け取るのが原則です。例外は commentBubble と CharacterStage の2つだけです。commentBubble は slots を使わず、フキダシ表示とわんコメへの投稿・読み上げが一体になっています。CharacterStage はキャラクター運搬のために bubble を使います。
+BOT メッセージの表示内容は slots で受け取るのが原則です。
 
-commentBubble 以外の UI は全て slots を使い、表示だけを担います。わんコメへの投稿・読み上げが必要な場合は、シナリオの投稿step（kind: `post`）を別に置きます。表示stepの slots は `[[slot_<項目名>_<<userId>>]]` として公開されるため、投稿stepから同じ結果を参照でき、表示と投稿で同じ文言を二重に書く必要はありません。
+- CommentBubble は slots を使わず、フキダシ表示とわんコメへの投稿・読み上げが一体になっています。
+- CharacterStage は slots に加え、キャラクターの指定に bubble を使います。
+- UserBoard と CookieCounter は、slots ではなくユーザー統計や配信の数値を表示します。
 
-新しい UI を作るときは、表示内容を slots の項目として定義し、`messageSpec` の `bubble` は `false` にしてください。`bubble: 'comment'` を使うのは commentBubble だけです（それ以外で宣言すると登録時に例外になります）。
+CommentBubble 以外の UI は表示だけを担います。投稿・読み上げが必要な場合は、シナリオに投稿step(`post`)を置きます。表示stepの slots は `[[slot_<項目名>_<<userId>>]]` として公開されるため、投稿stepから同じ結果を参照できます。
+
+新しい UI で BOT メッセージを表示する場合は、slots を定義し、`bubble` を `false` にします。`bubble: 'comment'` は CommentBubble 専用で、他の UI で指定すると登録時に例外になります。
 
 ## 表示
 
-Generator は設定データの `ui.settings` に有効化された UI を Registry から取得します。レイアウトが指定されている場合は、個別 UI の表示に代えてレイアウトコンポーネントを表示します。
+Generator は、`ui.settings` に設定がある登録済みの UI を表示します。レイアウトが指定されている場合は、レイアウトを表示します。
 
-ビルドに含まれない UI やレイアウトが設定データに含まれる場合は、データ不一致として通知されます。
+ビルドに含まれない UI やレイアウトが設定データに含まれる場合は、データ不一致として通知します。
 
 関連: [Generator](./Generator.md)、[Editor](./Editor.md)、[Registration](./Registration.md)

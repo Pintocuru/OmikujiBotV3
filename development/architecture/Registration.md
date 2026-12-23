@@ -2,63 +2,61 @@
 
 ## 役割
 
-本家が提供する UI・レイアウト・ゲームスクリプト・Console 画面の登録機構を説明します。
-
-本家の標準機能と Product 固有機能は、共通の Registry や拡張 API を利用しますが、定義と登録入口はそれぞれのリポジトリで管理します。
+本家が提供する UI・レイアウト・ゲームスクリプト・Console 画面の登録機構を説明します。登録した定義だけが利用できます。
 
 ## Generator の Manifest
 
-`src/register/manifest/defineManifest.ts` の `Manifest` は、パッケージが利用するレイアウトとゲームスクリプトを定義します。
+`src/register/manifest/defineManifest.ts` の `Manifest` は、パッケージが利用する機能を定義します。
 
 - `layouts`: 利用するレイアウト。必須
 - `games`: 利用するゲームスクリプト。任意
-- `componentSets`: UI 内コンポーネントのセット選択。必須。コンポーネントセットを登録する UI は、その UI kind の選択が必須。単一セットの UI も例外ではない
-- `postOnlyUis`: 表示せず、わんコメへの投稿・読み上げだけに使う UI kind。任意。その UI 宛ての message step は表示部品が無くてもデータ不一致にならない(投稿は uiKey を見ない)。レイアウトの `uis` / `componentSets` にも書くのは矛盾として登録時に例外になる。`ui.settings` にその UI の設定がある場合は従来どおり不一致として扱う
+- `componentSets`: UI 内部コンポーネントのセット選択。必須
+- `postOnlyUis`: 表示せず、わんコメへの投稿・読み上げだけに使う UI kind。任意
 
-`componentSets` の例:`{ commentBubble: ['bubble'] }` → CommentBubble はフキダシセットだけを登録・同梱し、messageBoard セットは含まれない。存在しないセット名、選択漏れ、空配列は登録時に例外になる。
+### componentSets
 
-セットを持たない UI は `componentSets` に記述しません。セット選択が不要なパッケージも、`componentSets: {}` を指定します。本体の開発用 `coreManifest` では、利用する全セットを明示します。単一セットの UI も `standard` などのセット名を指定します。
+コンポーネントセットを持つ UI は、使うセットを指定します。セットが1つでも指定が必要です。選んだセットだけが登録されます。
 
-レイアウト定義は `defineLayout()` で作成し、利用する UI Runtime 定義も保持します。Manifest のレイアウトから UI Runtime が収集されるため、レイアウトと UI の対応表を別途重複して記述する必要はありません。
+例: `{ commentBubble: ['bubble'] }` は、CommentBubble のフキダシセットだけを登録します。
+
+存在しないセット名、選択漏れ、空配列は、登録時に例外になります。セットを持たない UI は記述しません。指定するセットがない場合は `componentSets: {}` とします。
+
+### postOnlyUis
+
+指定した UI 宛ての message step は、表示部品がなくてもデータ不一致になりません。同じ UI を、レイアウトの `uis` や `componentSets` にも指定すると例外になります。`ui.settings` にその UI の設定がある場合は、不一致として扱います。
 
 ## Generator / Editor の登録
 
 - `src/register/start/startGenerator.ts`: Manifest を登録して Generator を起動
-- `src/register/start/startEditor.ts`: Manifest を受け取り、エディター定義を導出して検査・登録したうえで Editor を起動
-- `src/register/manifest/registerManifest.ts`: Manifest のレイアウト、UI Runtime、ゲームスクリプトを登録(componentSets の選択もここで渡す)
+- `src/register/start/startEditor.ts`: Manifest と Editor 定義を登録して Editor を起動
+- `src/register/manifest/registerManifest.ts`: レイアウト、UI Runtime、ゲームスクリプトの登録
 
-Generator 側は Manifest が指定する Runtime のみを登録します。Editor 側は、エディター定義を `src/register/editor/uiEditorAttachments.ts` の添付表から導出し、Manifest が使用する UI と過不足なく一致することを確認してから登録します。
+レイアウトは `defineLayout()` で定義し、利用する UI Runtime を `uis` に指定します。UI Runtime はレイアウトから収集されるため、対応表を別に記述する必要はありません。
 
-エディター定義の一覧をパッケージ側で手書きする必要はありません。Product 固有 UI は、Product 側の添付登録モジュール(`registerUiEditorAttachment()`)で kind → editor を登録します。
+Generator は Runtime だけを登録します。Editor は、`src/register/editor/uiEditorAttachments.ts` の添付表から Editor 定義を導出して登録します。パッケージ側で一覧を書く必要はありません。
 
 ## UI の定義
 
-UI は `definition.ts` に Runtime の情報を定義します。
+- Runtime: 各 UI の `definition.ts` で、`defineUiRuntime()` を使って配信画面の loader やメッセージ仕様などを定義
+- Editor: 添付表で、編集画面やプレビューなどの loader を定義
+- Layout: 利用する UI Runtime とレイアウトコンポーネントを定義
 
-- Runtime: 配信画面の loader、アイコン、メッセージ仕様、UI 内部コンポーネント登録
-- Editor: 編集画面・プレビューなどの loader(`uiEditorAttachments` が持つ)
-- Layout: 利用する UI Runtime とレイアウトコンポーネント
+配布ビルドはコード分割をしないため、Generator 側から Editor の loader を import しません。
 
-配布ビルドではコード分割を行わないため、Generator 用エントリーポイントから Editor の loader を import しない構成にします。本体の既知 UI のエディターは `uiEditorAttachments.ts` に、lazy import で添付します。Product 固有 UI では `defineUiRuntime()` / `withUiEditor()` を使って 1 定義にまとめてよい(その場合、Product 側の添付登録モジュールが editor を登録する)。
+本家以外で追加する UI は、`registerUiEditorAttachment()` で Editor 定義を添付表に追加します。同じ kind の二重登録は例外になります。
 
 ## ゲームスクリプトの定義
 
-ゲームスクリプトは `defineGameScript()` でキー、loader、Editor 用 meta、アイコンなどを定義します。`registerGameScriptDefinitions()` が関連情報をまとめて登録します。
-
-本家の標準スクリプト一覧は `src/register/registerGameScripts.ts` で管理します。Product 固有スクリプトは Product 側の登録入口で管理します。
+ゲームスクリプトは `defineGameScript()` で、キー、loader、Editor 用 meta、アイコンを定義します。Manifest の `games` に指定したものを、`registerGameScriptDefinitions()` でまとめて登録します。
 
 ## Console 画面の定義
 
-Console 画面は `defineConsoleView()` でキー、loader、表示メタ情報を定義します。`registerConsoleViewDefinitions()` に渡した画面だけが Registry に登録されます。
+Console 画面は `defineConsoleView()` で、キー、loader、表示メタ情報を定義します。`registerConsoleViewDefinitions()` に渡した画面だけが登録されます。
 
-Console 画面は Generator の Manifest には含めません。配布ビルドで OBS 側の成果物に Console のコードが混入しないよう、Console の `console.ts` から別に登録します。
+Console 画面は Manifest に含めません。OBS 側の成果物に Console のコードが混入しないよう、`console.ts` から `startConsole()` で登録します。
 
-## 本家と Product の登録境界
+## 本家の標準定義
 
-本家の標準 UI・レイアウト・ゲームスクリプト・Console 画面は、本家の `src/register/` で管理します。
-
-Product 固有の定義は Product リポジトリで管理します。開発時は Product 側の登録入口が本家の共通登録機構を利用し、Product のサブモジュールがない環境では本家単体で動作できる構成です。
-
-Product 固有の登録関数や追加定義の詳細は [Product の構成資料](https://github.com/Pintocuru/OmikujiBotV3-Product/tree/main/development/architecture) を参照してください。
+本家の全部入りの定義は `src/register/manifest/coreManifest.ts` にあります。標準のレイアウトとゲームスクリプトは `coreManifest`、Console 画面は `coreConsoleViews` で指定します。開発用であり、配布パッケージからは import しません。
 
 関連: [UI](./UI.md)、[Games](./Games.md)、[Console](./Console.md)、[Packages](./Packages.md)

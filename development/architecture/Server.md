@@ -4,11 +4,11 @@
 
 Manager、Generator、Console などからの API リクエストを処理し、設定ファイル・ゲーム状態・ユーザー情報などを管理する共通サーバー機能です。
 
-本家は標準 API と共通 Router / Handler / Service を提供します。Product 固有の API ルートと処理は Product 側で実装し、拡張登録の仕組みを利用します。
+本家は標準 API と共通 Router / Handler / Service を提供します。
 
 ## 共通処理
 
-- `server/api/actions.ts`: 標準 API アクション定義
+- `server/api/actions.ts`: 標準 API アクション定義(クライアントと共有)
 - `server/core/router.ts`: 共通 Router と拡張ルート登録
 - `server/core/handlers/`: 標準 API アクションごとの処理
 - `server/core/services/`: ファイルシステムやユーザーリストなどの共通 Service
@@ -19,25 +19,24 @@ Manager、Generator、Console などからの API リクエストを処理し、
 
 ## 標準 Handler
 
-| Handler             | 役割                                   |
-| ------------------- | -------------------------------------- |
-| `configHandler`     | 設定ファイルの読み書き・移動・削除     |
-| `generatorHandler`  | Generator 設定・パッケージの読み書き   |
-| `omikujiHandler`    | おみくじデータの保存                   |
-| `gameStateHandler`  | ゲームログ・ゲームステートの記録と取得 |
-| `userStatsHandler`  | ユーザー統計・手動ユーザーの管理       |
-| `padHandler`        | ポン出しの状態と操作                   |
-| `gameConfigHandler` | ゲーム設定ファイルの読み書き           |
-| `aiHandler`         | AI 設定の保存と問い合わせ              |
-| `teamSettingsHandler` | UsersConsole のチーム設定 API          |
+| Handler               | 役割                                                                 |
+| --------------------- | -------------------------------------------------------------------- |
+| `configHandler`       | 設定ファイルの一覧・読み書き・移動・削除                             |
+| `generatorHandler`    | Generator 設定・パッケージの管理                                     |
+| `omikujiHandler`      | おみくじデータの保存                                                 |
+| `gameStateHandler`    | ゲームログ・ゲームステートの記録と取得                               |
+| `userStatsHandler`    | ユーザー統計・手動ユーザー・優勝・チーム得点の管理、得点の記録の保存 |
+| `scoreRecordHandler`  | 得点・チームの記録の一覧・修正・削除                                 |
+| `padHandler`          | ポン出しの状態と操作                                                 |
+| `gameConfigHandler`   | ゲーム設定ファイルの読み書き                                         |
+| `aiHandler`           | AI 設定の保存と問い合わせ                                            |
+| `teamSettingsHandler` | UsersConsole のチーム設定                                            |
 
-## Product API の拡張
+## API の拡張
 
-共通 Router の `registerApiRoutes()` は、標準アクション以外の GET / POST ルートを追加登録するための仕組みです。同じメソッド・アクションの重複登録はエラーになります。
+`registerApiRoutes()` で、標準アクション以外の GET / POST ルートを追加できます。同じメソッド・アクションの重複登録はエラーになります。
 
-Product の登録関数は `products/server/registerPrivateRoutes.ts` から提供され、Plugin 起動時と開発用 Express API 起動時に読み込まれます。登録の多重実行は `server/core/productRoutes.ts` の `registerProductRoutesOnce()` で防ぎます。
-
-Product の Handler / Service / API 定義は Product リポジトリで管理します。本家の標準 Handler に商品固有処理を混在させないでください。
+登録関数の多重実行は、`server/core/productRoutes.ts` の `registerProductRoutesOnce()` で防ぎます。標準 Handler には、商品固有の処理を置きません。
 
 ## 本番: OneComme Plugin
 
@@ -45,14 +44,26 @@ Product の Handler / Service / API 定義は Product リポジトリで管理�
 
 ## 開発: Express API
 
-`npm run dev` は `server/start-dev-server.ts` を起動し、開発用 Express API と Vite 開発サーバーを起動します。`server/dev-api.ts` は Express Adapter を通じて共通 Router を利用します。
+`npm run dev` は `server/start-dev-server.ts` を起動し、開発用 Express API と Vite 開発サーバーを立ち上げます。`server/dev-api.ts` は Express Adapter を通じて共通 Router を利用します。
 
-開発用 API は localhost からのアクセスに限定されます。開発環境では、わんコメに接続しなくても動作確認できるよう、開発専用のモックユーザー関連処理も利用できます。
+開発用 API は localhost からのアクセスに限定されます。わんコメに接続しなくても確認できるよう、ダミーユーザーを用意しています。ダミーデータを追加するアクションは開発サーバー専用です。
 
 ## 状態と保存
 
-標準 API の保存先やファイル形式は、各 Handler / Service の実装を参照してください。メモリ上で管理する状態とファイルへ保存する状態は、各機能の実装で区別されています。
+状態には、メモリ上で管理するものとファイルに保存するものがあります。主な保存先は `server/` 配下の次の場所です。定義は `server/core/constants.ts` にあります。
 
-チーム設定は `teamSettingsService.getTeamSettings()` / `saveTeamSettings()` から読み書きできます。保存先は `server/data/teamSettings.json` で、未保存時は既定値を返します。
+| 保存先                        | 内容                         |
+| ----------------------------- | ---------------------------- |
+| `presets/`                    | 編集する設定ファイル         |
+| `generator.json`、`packages/` | Generator 設定               |
+| `data/streams/`               | 配信ごとのゲームステート     |
+| `data/stream-activity/`       | 配信ごとのユーザー活動       |
+| `data/game-configs/`          | ゲーム設定                   |
+| `data/userStats.json`         | 手動操作したユーザー統計     |
+| `data/teamSettings.json`      | チーム設定(未保存時は既定値) |
+| `data/score-records.json`     | 得点・チームの記録           |
+| `data/ai-settings.json`       | AI の接続先                  |
+
+`ai-settings.json` は API キーを含むため、画面・ログ・配布物・Git に出しません。
 
 関連: [Plugin](./Plugin.md)、[Manager](./Manager.md)
