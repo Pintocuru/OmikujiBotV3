@@ -1,4 +1,5 @@
 // src/editor/helpers/presetsImport/composables/useImportManager.ts
+import type { ParseIssue } from '@/types/core/ParseIssues'
 import { ref, computed } from 'vue'
 import { DataCategoryType, OmikujiDataType, UiKind } from '@/types/OmikujiData/'
 import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
@@ -17,6 +18,8 @@ export const useImportManager = () => {
   // State
   const importedData = ref<OmikujiDataType | null>(null)
   const previewData = ref<ImportPreview | null>(null)
+  // 読み込んだファイルの検証結果(結合したときに loadIssues へ引き継ぐ)
+  let importedIssues: ParseIssue[] = []
   const isLoading = ref(false)
   const showPreviewModal = ref(false)
 
@@ -48,6 +51,7 @@ export const useImportManager = () => {
       notifyDataMigrated(migration)
       if (issues.length > 0) console.warn(`[import] ${issues.length}件の不正な要素を除外しました`, issues)
       importedData.value = validatedData
+      importedIssues = issues
 
       return { success: true, data: validatedData }
     } catch (error) {
@@ -123,7 +127,7 @@ export const useImportManager = () => {
     if (!importedData.value || !previewData.value) return false
 
     const omikujiStore = useOmikujiStore()
-    const result = omikujiStore.mergeDataSets(importedData.value, previewData.value)
+    const result = omikujiStore.mergeDataSets(importedData.value, previewData.value, importedIssues)
 
     if (result) resetImportProcess()
 

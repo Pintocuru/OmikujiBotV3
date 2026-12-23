@@ -60,10 +60,21 @@ export type TimerEventType = z.infer<typeof TimerEventSchema>
 /**
  * Services スキーマ
  */
-export const ServiceEventSchema = BaseEventSchema.extend({
+const ServiceEventBaseSchema = BaseEventSchema.extend({
   kind: z.literal('services').default('services'),
   trigger: normalizedObject(ServiceTriggerSchema, 'events.services.trigger'),
 })
+
+/**
+ * 読めない条件を「変化したら発火」に戻したまま動かすと誤発火するので、イベントを無効化して再設定してもらう。
+ * trigger が無いデータは、初期値のまま有効にする。
+ */
+export const ServiceEventSchema = z.preprocess((raw) => {
+  if (!raw || typeof raw !== 'object') return raw
+  const event = raw as Record<string, unknown>
+  if (event.trigger === undefined || ServiceTriggerSchema.safeParse(event.trigger).success) return raw
+  return { ...event, isEnabled: false }
+}, ServiceEventBaseSchema)
 export type ServiceEventType = z.infer<typeof ServiceEventSchema>
 
 /**

@@ -14,6 +14,7 @@ import { dialog } from '@/common/Dialog/dialogState'
 import { notify } from '@/common/Notice/notify'
 import { logParseIssues } from '@/common/ParseIssues/logParseIssues'
 import i18n from '@/i18n/editorI18n'
+import type { ParseIssue } from '@/types/core/ParseIssues'
 import { describeDataError, guardAgainstBuild, notifyDataMigrated } from './dataLoadMessages'
 
 const t = (key: string) => String(i18n.global.t(key))
@@ -46,9 +47,14 @@ const cloneData = (value: OmikujiDataType): OmikujiDataType => structuredClone(d
 /**
  * データマージ機能
  */
-export function useDataMerge(data: Ref<OmikujiDataType>, hasChanged: Ref<boolean>) {
+export function useDataMerge(data: Ref<OmikujiDataType>, hasChanged: Ref<boolean>, loadIssues: Ref<ParseIssue[]>) {
   // インポートされたデータを既存データにマージ
-  const mergeDataSets = (importedRawData: unknown, preview: ImportPreview): boolean => {
+  // sourceIssues: 呼び出し側が先に検証したときの issues(検証済みのデータを渡すと、ここでは再び出ないため)
+  const mergeDataSets = (
+    importedRawData: unknown,
+    preview: ImportPreview,
+    sourceIssues: ParseIssue[] = []
+  ): boolean => {
     try {
       // インポートデータにマイグレーション&バリデーションを適用
       const { data: importedData, issues, migration } = normalizeData(importedRawData)
@@ -62,6 +68,7 @@ export function useDataMerge(data: Ref<OmikujiDataType>, hasChanged: Ref<boolean
       // data の参照は差し替えない(差し替えは「別データの読み込み」として、表示位置のリセットが走るため)
       Object.assign(data.value, result)
       hasChanged.value = true
+      loadIssues.value = [...loadIssues.value, ...issuesOfMerged([...sourceIssues, ...issues], preview)]
       notifyDataMigrated(migration)
       notify.success(t('dataOperation.mergeSuccess'))
       return true
@@ -70,6 +77,19 @@ export function useDataMerge(data: Ref<OmikujiDataType>, hasChanged: Ref<boolean
       console.error('Merge error:', error)
       return false
     }
+  }
+
+  // 取り込んだカテゴリの issues だけを残す
+  const issuesOfMerged = (issues: ParseIssue[], preview: ImportPreview): ParseIssue[] => {
+    const enabled = [...eventCategory, ...assetCategory].filter((c) => preview.recordCategories[c].enabled)
+    const targets: string[] = [
+      ...eventCategory.filter((c) => enabled.includes(c)).map((c) => `events.${c}`),
+      ...assetCategory.filter((c) => enabled.includes(c)).map((c) => `assets.${c}`),
+    ]
+    // 重み付きの値は、プレースホルダーとシナリオ(scenarioCall)が持つ
+    if (enabled.includes('placeholders') || enabled.includes('scenarios')) targets.push('assets.weightValues')
+
+    return issues.filter((issue) => targets.some((t) => issue.category === t || issue.category.startsWith(`${t}.`)))
   }
 
   // 部分マージ処理

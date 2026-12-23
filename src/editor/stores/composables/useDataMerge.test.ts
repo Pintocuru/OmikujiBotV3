@@ -12,6 +12,7 @@ import {
 } from '@/types/OmikujiData'
 import { CategoryImportConfig, ImportPreview } from '@/editor/types'
 import { APP_VERSION, DATA_VERSION } from '@/version'
+import type { ParseIssue } from '@/types/core/ParseIssues'
 import { useDataMerge } from './useDataMerge'
 
 // ビルド登録に依存する検証は対象外とし、マージ処理自体を見る
@@ -57,7 +58,7 @@ describe('useDataMerge', () => {
     data.value.ui = { ...data.value.ui }
     expect(() => structuredClone(toRaw(data.value))).toThrow()
 
-    const { mergeDataSets } = useDataMerge(data, hasChanged)
+    const { mergeDataSets } = useDataMerge(data, hasChanged, ref([]))
     const result = mergeDataSets(createImportedData(), createPreview('comments'))
 
     expect(result).toBe(true)
@@ -74,7 +75,7 @@ describe('useDataMerge', () => {
     settings['__testUndefined'] = undefined
     data.value.ui = { ...data.value.ui }
 
-    const { mergeDataSets } = useDataMerge(data, hasChanged)
+    const { mergeDataSets } = useDataMerge(data, hasChanged, ref([]))
     const result = mergeDataSets(createImportedData(), createPreview('comments'))
 
     expect(result).toBe(true)
@@ -85,7 +86,7 @@ describe('useDataMerge', () => {
     const data = ref<OmikujiDataType>(OmikujiDataSchema.parse({}))
     const hasChanged = ref(false)
 
-    const { mergeDataSets } = useDataMerge(data, hasChanged)
+    const { mergeDataSets } = useDataMerge(data, hasChanged, ref([]))
     const result = mergeDataSets(createImportedData(), createPreview('comments'))
 
     expect(result).toBe(true)
@@ -106,7 +107,7 @@ describe('useDataMerge (assets の order)', () => {
     const imported = createImportedData()
     imported.assets.placeholders = { x: keyedAsset('x', 1), y: keyedAsset('y', 2) }
 
-    const { mergeDataSets } = useDataMerge(data, hasChanged)
+    const { mergeDataSets } = useDataMerge(data, hasChanged, ref([]))
     expect(mergeDataSets(imported, createPreview('placeholders'))).toBe(true)
 
     const merged = Object.values(data.value.assets.placeholders)
@@ -123,10 +124,29 @@ describe('useDataMerge (参照の維持)', () => {
   it('マージしても data の参照は差し替えない(表示位置のリセットを起こさない)', () => {
     const data = ref<OmikujiDataType>(OmikujiDataSchema.parse({}))
     const before = data.value
-    const { mergeDataSets } = useDataMerge(data, ref(false))
+    const { mergeDataSets } = useDataMerge(data, ref(false), ref([]))
 
     expect(mergeDataSets(createImportedData(), createPreview('comments'))).toBe(true)
     expect(data.value).toBe(before)
     expect(data.value.events.comments).toHaveLength(1)
+  })
+})
+
+describe('useDataMerge (issues の引き継ぎ)', () => {
+  it('取り込んだカテゴリの issues だけを loadIssues に追加する', () => {
+    const loadIssues = ref<ParseIssue[]>([])
+    const { mergeDataSets } = useDataMerge(ref(createImportedData()), ref(false), loadIssues)
+    const issue = (category: string): ParseIssue => ({
+      category,
+      key: 0,
+      path: [],
+      action: 'dropped',
+      reason: '',
+      raw: null,
+    })
+    const source = [issue('events.comments'), issue('events.comments.trigger'), issue('events.timers')]
+
+    expect(mergeDataSets(createImportedData(), createPreview('comments'), source)).toBe(true)
+    expect(loadIssues.value.map((i) => i.category)).toEqual(['events.comments', 'events.comments.trigger'])
   })
 })
