@@ -1,8 +1,5 @@
 // server/core/commentFilters.ts
-// Product が登録するコメントフィルターの汎用フック。
-// 本体は商品固有の加工を持たず、登録されたフィルターを登録順に実行するだけ。
-// フィルターは comment.data.comment の書き換え (改ざん)、data.speechText の空文字化
-// (表示は残して読み上げだけ止める)、false の返却 (コメントを弾く) のいずれもできる。
+// コメントフィルターの汎用フック
 import type { Comment } from '@onecomme.com/onesdk/types/Comment'
 import type { OmikenCommentType } from '@/types/OmikenComment'
 import { getUserStatsTag } from '@server/core/handlers/userStatsHandler'
