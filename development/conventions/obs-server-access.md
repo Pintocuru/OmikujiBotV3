@@ -1,6 +1,6 @@
 # OBS 側のサーバーアクセス
 
-OBS のブラウザソースで動く部分（Generator、`src/ui/`、`src/games/`）が、サーバーとどう関わるかの制約です。
+OBS のブラウザソースで動く部分（Generator、`src/ui/`、`src/games/`）が、サーバーとどう関わるかの共通制約です。
 
 ## 前提
 
@@ -34,10 +34,8 @@ OBS のブラウザソースで動く部分（Generator、`src/ui/`、`src/games
 - 得点: ユーザーの得点（`update-user-stats`）。配信での得点計算に使う。LiveConsole の手動操作と、Generator からの自動書き込みで変わる。
 - スコア・ポイント: ゲームログの記録（`GameLog` の `score`、集計の累計ポイント）。ランキング・集計用で、得点とは別のもの。LiveConsole の `GameLog` 画面では、この言葉を使う。
 
-### 現在の例外
+## Product 固有の通信
 
-- LiverBingo(Product側。APIもProduct側が登録する)は、LiveConsole との同期のために、ビンゴのカードの写し（`save-bingo-snapshot`）を送り、LiveConsole の命令（`load-bingo-commands`）を取りに行く。表示の同期だけで、サーバーがなければ何もしない。
-
-OBS 側が書き込むものを新しく増やすときは、この文書に書く。
+Product が追加する OBS 側機能の通信・例外は、Product リポジトリの `development/conventions/obs-server-access.md` で管理する。本体の共通制約を Product 固有の事情で上書きしない。
 
 関連: [UI](../architecture/UI.md)、[Console](../architecture/Console.md)、[Server](../architecture/Server.md)
