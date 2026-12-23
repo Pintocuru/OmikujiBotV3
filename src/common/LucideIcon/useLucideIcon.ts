@@ -51,7 +51,7 @@ export const lucideIconMap = {
   Cpu: L.Cpu,
   Palette: L.Palette,
   Type: L.Type,
-  Image: L.Image,
+  Image: L.ImageIcon,
   Languages: L.Languages,
 
   // ── 操作 ──
