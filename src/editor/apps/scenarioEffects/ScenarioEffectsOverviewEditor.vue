@@ -21,7 +21,7 @@
         :aria-pressed="selectedKind === kind"
         @click="selectedKind = selectedKind === kind ? '' : kind"
       >
-        <component :is="scenarioStepKindIcons[kind]" class="h-3.5 w-3.5" />
+        <component :is="getKindIcon(kind)" class="h-3.5 w-3.5" />
         {{ t(`mapText.scenarioStepKind.${kind}`) }}
       </button>
     </div>
@@ -54,7 +54,7 @@
             <td class="font-medium">{{ row.scenarioName }}</td>
             <td>
               <span class="badge badge-ghost badge-sm gap-1 whitespace-nowrap">
-                <component :is="scenarioStepKindIcons[row.step.kind]" class="h-3.5 w-3.5" />
+                <component :is="getStepIcon(row.step)" class="h-3.5 w-3.5" />
                 {{ t(`mapText.scenarioStepKind.${row.step.kind}`) }}
               </span>
             </td>
@@ -96,6 +96,7 @@
   import { scenarioStepKinds, sortedStepsFromRecord, type GameScriptKey, type ScenarioStepType } from '@/types/OmikujiData'
   import { getGameScriptMeta } from '@/games/gameScriptMeta'
   import { scenarioStepKindIcons, uiKindIcons } from '@/maps/OmikujiData'
+  import { resolveLucideIcon } from '@/common/LucideIcon/useLucideIcon'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
   import { useNavigationStore } from '@/editor/stores/useNavigationStore'
   import { useCharacterLookup } from '@/editor/helpers/useCharacterLookup'
@@ -164,6 +165,12 @@
       )
       .filter((row) => !selectedKind.value || row.step.kind === selectedKind.value)
   )
+
+  const getKindIcon = (kind: (typeof scenarioStepKinds)[number]) =>
+    resolveLucideIcon(scenarioStepKindIcons[kind])
+
+  const getStepIcon = (step: ScenarioStepType) =>
+    resolveLucideIcon(step.kind === 'message' ? uiKindIcons[step.uiKey] : scenarioStepKindIcons[step.kind])
 
   const updateDelay = (row: ScenarioEffectRow, event: Event) => {
     const input = event.target as HTMLInputElement
