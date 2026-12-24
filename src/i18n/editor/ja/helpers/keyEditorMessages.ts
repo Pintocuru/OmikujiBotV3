@@ -27,6 +27,7 @@ export const keyEditorMessages = {
         services: '配信数値イベント',
         reactions: 'リアクションイベント',
         surveys: 'アンケートイベント',
+        platformEvents: 'プラットフォームイベント',
         pads: 'ポン出しイベント',
       },
     },

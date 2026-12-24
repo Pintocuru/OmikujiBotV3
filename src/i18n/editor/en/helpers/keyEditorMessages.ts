@@ -26,6 +26,7 @@ export const keyEditorMessages = {
         services: 'Stream metric events',
         reactions: 'Reaction events',
         surveys: 'Poll events',
+        platformEvents: 'Platform events',
         pads: 'Soundboard events',
       },
     },

@@ -41,7 +41,15 @@ export function useKeyEditor() {
    * event → mikujiKey → mikuji → steps の message を辿る
    */
   function getCharacterUsage(characterKey: string): CharacterUsage {
-    const usage: CharacterUsage = { comments: [], timers: [], services: [], reactions: [], surveys: [], pads: [] }
+    const usage: CharacterUsage = {
+      comments: [],
+      timers: [],
+      services: [],
+      reactions: [],
+      surveys: [],
+      platformEvents: [],
+      pads: [],
+    }
 
     eventCategory.forEach((category) => {
       getEvents(category).forEach((event) => {

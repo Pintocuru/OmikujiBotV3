@@ -5,6 +5,7 @@ import { UserStatsControlSync } from './UserStats/UserStatsControlSync'
 import { ServiceMetaStore } from './MetaState/MetaStateService'
 import { StreamStatsManager } from './StreamStats/StreamStatsManager'
 import { SurveyStateManager } from './Survey/SurveyStateManager'
+import { ExternalEventState } from './ExternalEvent/ExternalEventState'
 import { ReactionStatsManager } from './ReactionManager/ReactionStatsManager'
 import { RecentCommentsManager } from './RecentComments/RecentCommentsManager'
 import { ExpressionEngine } from '@/engine/VariablePlaceholder/ExpressionEngine'
@@ -31,6 +32,7 @@ export function createAppServices(getGameLocale?: () => GameLocaleType) {
   const reactionStats = new ReactionStatsManager()
   const recentComments = new RecentCommentsManager()
   const surveyState = new SurveyStateManager()
+  const externalEventState = new ExternalEventState()
 
   // 配信単位のデータ(配信統計・ユーザー統計)をまとめてリセットする
   // 配信開始時、わんコメ側のコメントがリセットされたとき、エディターのセッションリセットで使う。
@@ -60,6 +62,7 @@ export function createAppServices(getGameLocale?: () => GameLocaleType) {
     reactionStats,
     recentComments,
     surveyState,
+    externalEventState,
     resetStreamData,
   }
 }

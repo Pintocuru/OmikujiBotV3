@@ -49,6 +49,10 @@ export const eventTriggersMessages = {
     timingLabel: 'Timing',
     timingDescription: 'Which point of the poll fires this event',
   },
+  platformEventsTrigger: {
+    label: 'Target events',
+    description: 'Events to react to (multi-select)',
+  },
   timerInterval: {
     modeLabel: 'Mode',
     modeDescription: 'Run type',

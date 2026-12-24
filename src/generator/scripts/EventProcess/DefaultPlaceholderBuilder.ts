@@ -20,6 +20,7 @@ function buildBasePlaceholders(store: AppStore): Record<string, string | number>
     commenter: userStats.getUniqueCount(),
     syoken: streamStats.getStats().syoken,
     ...store.surveyState.getValues(),
+    ...store.externalEventState.getValues(),
   })
 }
 

@@ -37,6 +37,9 @@ export const navigationSidebarPresetsMessages = {
         description: 'Announce on start and report the result on finish',
       },
     },
+    platformEvents: {
+      raidThanks: { label: 'Raid thanks', description: 'Thank the raider' },
+    },
     mikuji: {
       omikuji5: { label: 'Fortune (5 tiers)', description: 'Five-tier fortune box from great luck to bad' },
       fortune: {

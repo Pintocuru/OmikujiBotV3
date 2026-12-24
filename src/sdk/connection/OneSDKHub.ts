@@ -28,6 +28,11 @@ export type SurveyPayload = {
 }
 type SurveyListener = (payload: SurveyPayload) => void
 
+export type PlatformEventPayload = {
+  event?: { kind?: string; phase?: string }
+  message?: string
+  user?: { name?: string }
+}
 const surveyActions = [
   { action: 'yt.survey.start', platform: 'youtube', timing: 'start' },
   { action: 'yt.survey.update', platform: 'youtube', timing: 'update' },
@@ -52,6 +57,7 @@ const servicesListeners = new Set<ServicesListener>()
 const metaClearListeners = new Set<MetaClearListener>()
 const surveyListeners = new Set<SurveyListener>()
 let pendingSurveys: SurveyPayload[] = [] // リスナーが付く前に届いた分(接続時に開催中のアンケートなど)
+const platformEventListeners = new Set<(payload: PlatformEventPayload) => void>()
 
 let startPromise: Promise<boolean> | null = null
 let subscriberIds: number[] = []
@@ -71,6 +77,7 @@ function buildConfig(commentLimit: number): Partial<OneSDKConfig> {
       OneSDK.PERM.SERVICE,
       OneSDK.PERM.YT_SURVEY,
       OneSDK.PERM.NI_SURVEY,
+      OneSDK.PERM.EVENT,
     ]),
     mode: 'all',
     commentLimit,
@@ -151,6 +158,10 @@ async function connect(): Promise<boolean> {
       ...surveyActions.map(({ action, platform, timing }) =>
         OneSDK.subscribe({ action, callback: (data: unknown) => handleSurvey({ platform, timing, data }) })
       ),
+      OneSDK.subscribe({
+        action: 'events',
+        callback: (payload: PlatformEventPayload) => notify(platformEventListeners, payload),
+      }),
       // 接続直後の services を初期値として受け取る(services の購読だけでは初期状態が届かない場合に備える)
       OneSDK.subscribe({
         action: 'connected',
@@ -247,6 +258,14 @@ export function addSurveyListener(listener: SurveyListener): () => void {
   for (const payload of pending) notify([listener], payload)
   return () => {
     surveyListeners.delete(listener)
+  }
+}
+
+/** プラットフォームイベントのリスナーを追加する。戻り値は解除関数 */
+export function addPlatformEventListener(listener: (payload: PlatformEventPayload) => void): () => void {
+  platformEventListeners.add(listener)
+  return () => {
+    platformEventListeners.delete(listener)
   }
 }
 

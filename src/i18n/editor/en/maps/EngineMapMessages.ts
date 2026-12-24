@@ -16,6 +16,10 @@ export const engineMapMessages = {
       surveyTitle: { label: 'Poll title', short: '[Poll title]' },
       surveyTotal: { label: 'Poll total votes', short: '[Total votes]' },
       surveyResult: { label: 'Poll result', short: '[Poll result]' },
+      eventKind: { label: 'Event kind', short: '[Event kind]' },
+      eventPhase: { label: 'Event phase', short: '[Phase]' },
+      eventMessage: { label: 'Event message', short: '[Event message]' },
+      eventUser: { label: 'Event user', short: '[Event user]' },
     },
   },
 } as const

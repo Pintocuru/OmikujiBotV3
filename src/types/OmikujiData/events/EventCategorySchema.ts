@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { normalizedArray } from '@/types/core/ParsedDefault'
 import {
   CommentEventSchema,
+  PlatformEventsEventSchema,
   PadEventSchema,
   ReactionEventSchema,
   ServiceEventSchema,
@@ -13,7 +14,15 @@ import {
 /**
  * eventCategory
  */
-export const eventCategory = ['comments', 'timers', 'services', 'reactions', 'surveys', 'pads'] as const
+export const eventCategory = [
+  'comments',
+  'timers',
+  'services',
+  'reactions',
+  'surveys',
+  'platformEvents',
+  'pads',
+] as const
 export type EventCategoryType = (typeof eventCategory)[number]
 
 // カテゴリごとのスキーマ(eventCategory に足し忘れ・書き忘れがあると型エラーになる)
@@ -23,6 +32,7 @@ export const EventCategorySchemaMap = {
   services: ServiceEventSchema,
   reactions: ReactionEventSchema,
   surveys: SurveyEventSchema,
+  platformEvents: PlatformEventsEventSchema,
   pads: PadEventSchema,
 } as const satisfies Record<EventCategoryType, z.ZodType>
 
@@ -38,6 +48,7 @@ const eventCategoryShape = {
   services: normalizedArray(ServiceEventSchema, 'events.services'),
   reactions: normalizedArray(ReactionEventSchema, 'events.reactions'),
   surveys: normalizedArray(SurveyEventSchema, 'events.surveys'),
+  platformEvents: normalizedArray(PlatformEventsEventSchema, 'events.platformEvents'),
   pads: normalizedArray(PadEventSchema, 'events.pads'),
 } satisfies Record<EventCategoryType, z.ZodType>
 

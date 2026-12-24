@@ -80,6 +80,7 @@ function usePlaceholderResolver() {
       commenter: uniqueCount,
       syoken: syoken,
       ...appStore.surveyState.getValues(),
+      ...appStore.externalEventState.getValues(),
     })
 
     const cp = new ContentPlaceholder(appStore.data.assets.placeholders)

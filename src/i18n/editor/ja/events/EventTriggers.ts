@@ -53,6 +53,10 @@ export const eventTriggersMessages = {
     timingLabel: 'タイミング',
     timingDescription: 'アンケートのどの時点で発動するか',
   },
+  platformEventsTrigger: {
+    label: '対象イベント',
+    description: '反応するイベント(複数選択可)',
+  },
   timerInterval: {
     modeLabel: 'モード',
     modeDescription: '実行タイプ',

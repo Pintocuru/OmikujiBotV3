@@ -6,6 +6,53 @@ export const eventMapMessages = {
       update: { label: 'Voting' },
       finish: { label: 'Finish' },
     },
+    platformEventKind: {
+      raid: {
+        label: 'Raid',
+      },
+      sub: {
+        label: 'Subscribe',
+      },
+      resub: {
+        label: 'Resubscribe',
+      },
+      subgift: {
+        label: 'Gift sub',
+      },
+      watchStreak: {
+        label: 'Watch streak',
+      },
+      milestone: {
+        label: 'Milestone',
+      },
+      adBreak: {
+        label: 'Ad break',
+      },
+      redirect: {
+        label: 'Redirect',
+      },
+      nicoad: {
+        label: 'Nico ad',
+      },
+      cruise: {
+        label: 'Cruise',
+      },
+      ichiba: {
+        label: 'Ichiba',
+      },
+      programExtended: {
+        label: 'Program extended',
+      },
+      rankingIn: {
+        label: 'Ranking in',
+      },
+      rankingUpdated: {
+        label: 'Ranking updated',
+      },
+      visited: {
+        label: 'Visit',
+      },
+    },
     reactionCondition: {
       milestone: {
         label: 'Increased',

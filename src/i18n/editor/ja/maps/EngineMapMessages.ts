@@ -16,6 +16,10 @@ export const engineMapMessages = {
       surveyTitle: { label: 'アンケートのタイトル', short: '【アンケート題】' },
       surveyTotal: { label: 'アンケートの総票数', short: '【総票数】' },
       surveyResult: { label: 'アンケートの結果', short: '【アンケート結果】' },
+      eventKind: { label: 'イベントの種類', short: '【イベント種類】' },
+      eventPhase: { label: 'イベントの局面', short: '【局面】' },
+      eventMessage: { label: 'イベントの通知文', short: '【通知文】' },
+      eventUser: { label: 'イベントのユーザー名', short: '【イベントユーザー】' },
     },
   },
 } as const

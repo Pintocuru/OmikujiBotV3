@@ -7,6 +7,7 @@ export const navigationSidebarCategoriesMessages = {
     services: { label: 'Stream metric events', description: 'Fire on viewer or like count changes' },
     reactions: { label: 'Reaction events (YouTube)', description: 'Fire on viewer reactions' },
     surveys: { label: 'Poll events', description: 'Fire when a poll starts, updates, or finishes' },
+    platformEvents: { label: 'Platform events', description: 'Fire on raids, subs, ads and more' },
     pads: { label: 'Soundboard events', description: 'Fire from LiveConsole soundboard buttons' },
     mikuji: { label: 'Mikuji box', description: 'Configure fortune contents' },
     scenarios: { label: 'Scenarios', description: 'Create BOT comment and WordParty presets' },

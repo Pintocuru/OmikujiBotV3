@@ -6,6 +6,53 @@ export const eventMapMessages = {
       update: { label: '募集中' },
       finish: { label: '終了' },
     },
+    platformEventKind: {
+      raid: {
+        label: 'レイド',
+      },
+      sub: {
+        label: 'サブスク',
+      },
+      resub: {
+        label: 'サブスク継続',
+      },
+      subgift: {
+        label: 'サブスクギフト',
+      },
+      watchStreak: {
+        label: '連続視聴',
+      },
+      milestone: {
+        label: 'マイルストーン',
+      },
+      adBreak: {
+        label: '広告期間',
+      },
+      redirect: {
+        label: 'リダイレクト',
+      },
+      nicoad: {
+        label: 'ニコニ広告',
+      },
+      cruise: {
+        label: 'クルーズ',
+      },
+      ichiba: {
+        label: '市場',
+      },
+      programExtended: {
+        label: '放送延長',
+      },
+      rankingIn: {
+        label: 'ランクイン',
+      },
+      rankingUpdated: {
+        label: 'ランキング更新',
+      },
+      visited: {
+        label: '来場',
+      },
+    },
     reactionCondition: {
       milestone: {
         label: '増加した',

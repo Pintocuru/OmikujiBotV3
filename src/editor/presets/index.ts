@@ -5,6 +5,7 @@ import { timerPresets } from './timers'
 import { servicePresets } from './services'
 import { reactionPresets } from './reactions'
 import { surveyPresets } from './surveys'
+import { platformEventsPresets } from './platformEvents'
 import { characterPresets } from './characters'
 import { actionPresets, mikujiPresets, placeholderPresets } from './assetPresets'
 import type { PresetDefinition } from './types'
@@ -19,6 +20,7 @@ const presetMap: Partial<Record<DataCategoryType, readonly PresetDefinition<any>
   services: servicePresets,
   reactions: reactionPresets,
   surveys: surveyPresets,
+  platformEvents: platformEventsPresets,
   mikuji: mikujiPresets,
   scenarios: actionPresets,
   placeholders: placeholderPresets,

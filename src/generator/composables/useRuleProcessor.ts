@@ -5,6 +5,7 @@ import { EventTimerProcessor } from '@/generator/scripts/EventProcess/TimerProce
 import { EventServiceProcessor } from '@/generator/scripts/EventProcess/ServiceProcessor'
 import { EventReactionProcessor } from '../scripts/EventProcess/ReactionProcessor'
 import { EventSurveyProcessor } from '@/generator/scripts/EventProcess/SurveyProcessor'
+import { EventPlatformEventsProcessor } from '@/generator/scripts/EventProcess/PlatformEventsProcessor'
 import { EventPadProcessor } from '@/generator/scripts/EventProcess/PadProcessor'
 
 export function useRuleProcessor() {
@@ -24,6 +25,7 @@ export function useRuleProcessor() {
         processor.reaction.stop()
         processor.survey.stop()
         processor.pad.stop()
+        processor.external.forEach((item) => item.stop())
       }
       console.log('🔄 RuleProcessor起動')
 
@@ -40,6 +42,7 @@ export function useRuleProcessor() {
       processor.survey.start()
       console.log('▶️ ポン出しイベント起動')
       processor.pad.start()
+      processor.external.forEach((item) => item.start())
     },
     { immediate: true }
   )
@@ -52,8 +55,15 @@ export function useRuleProcessor() {
     processor.reaction.stop()
     processor.survey.stop()
     processor.pad.stop()
+    processor.external.forEach((item) => item.stop())
   })
 }
+
+/** 外部イベント(対象のイベントがあるときだけ購読・取得する) */
+const createExternalProcessors = () => [
+  new EventPlatformEventsProcessor(),
+  // --- external ---
+]
 
 /**
  * RuleProcessorファクトリー
@@ -66,6 +76,7 @@ function createRuleProcessor() {
   const pad = new EventPadProcessor()
 
   return {
+    external: createExternalProcessors(),
     timer: {
       start: timer.startTimers.bind(timer),
       stop: timer.stopTimers.bind(timer),

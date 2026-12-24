@@ -22,6 +22,7 @@ export const navigationSidebarCategoriesMessages = {
       description: '視聴者のリアクションで発動',
     },
     surveys: { label: 'アンケートイベント', description: 'アンケートの開始・募集中・終了で発動' },
+    platformEvents: { label: 'プラットフォームイベント', description: 'レイド・サブスク・広告などで発動' },
     pads: {
       label: 'ポン出しイベント',
       description: 'LiveConsoleのポン出しボタンで発動',

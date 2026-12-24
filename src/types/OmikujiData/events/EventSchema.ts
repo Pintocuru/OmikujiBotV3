@@ -6,6 +6,7 @@ import { normalizedObject } from '@/types/core/ParsedDefault'
 import { ReactionTriggerSchema } from '@/types/OmikujiData/events/ReactionTriggerSchema'
 import { PadTriggerSchema } from '@/types/OmikujiData/events/PadTriggerSchema'
 import { SurveyTriggerSchema } from '@/types/OmikujiData/events/SurveyTriggerSchema'
+import { PlatformEventsTriggerSchema } from '@/types/OmikujiData/events/PlatformEventsTriggerSchema'
 import { BaseRecordSchema } from '@/types/core'
 
 /**
@@ -123,6 +124,15 @@ export const SurveyEventSchema = BaseEventSchema.extend({
 export type SurveyEventType = z.infer<typeof SurveyEventSchema>
 
 /**
+ * platformEvents スキーマ (プラットフォームイベント)
+ */
+export const PlatformEventsEventSchema = BaseEventSchema.extend({
+  kind: z.literal('platformEvents').default('platformEvents'),
+  trigger: normalizedObject(PlatformEventsTriggerSchema, 'events.platformEvents.trigger'),
+})
+export type PlatformEventsEventType = z.infer<typeof PlatformEventsEventSchema>
+
+/**
  * pads スキーマ (ポン出し: LiveConsole のボタンが押されたとき)
  */
 export const PadEventSchema = BaseEventSchema.extend({
@@ -135,4 +145,10 @@ export type PadEventType = z.infer<typeof PadEventSchema>
  * 型
  */
 export type EventType =
-  CommentEventType | TimerEventType | ServiceEventType | ReactionEventType | SurveyEventType | PadEventType
+  | CommentEventType
+  | TimerEventType
+  | ServiceEventType
+  | ReactionEventType
+  | SurveyEventType
+  | PlatformEventsEventType
+  | PadEventType
