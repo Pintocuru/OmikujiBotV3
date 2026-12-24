@@ -8,6 +8,7 @@ const PROJECT: PackageProject = {
   author: 'Pintocuru(せすじピンとしてます)',
   tags: ['おみくじ', '初春おみくじ', '初詣'],
   boothId: '9487487',
+  docsCategory: 'common',
   licenseLabel: '利用規約に準拠',
 }
 
@@ -18,16 +19,16 @@ const VARIANTS: PackageVariant[] = [
     jsonFileName: 'ShoshunOmikuji.json',
     extraFiles: [
       // サムネイル
-      { from: 'packages/StrawberryChocolate/StrawberryChocolate.gif', to: 'thumb.gif' },
+      { from: 'packages/ShoshunOmikuji/thumb.gif', to: 'thumb.gif' },
     ],
   },
   {
-    variant: 'Adv',
+    variant: 'Pro',
     withEditor: true,
     jsonFileName: 'ShoshunOmikuji.json',
     extraFiles: [
       // サムネイル
-      { from: 'packages/StrawberryChocolate/StrawberryChocolate.gif', to: 'thumb.gif' },
+      { from: 'packages/ShoshunOmikuji/thumb_pro.gif', to: 'thumb.gif' },
     ],
   },
 ]
