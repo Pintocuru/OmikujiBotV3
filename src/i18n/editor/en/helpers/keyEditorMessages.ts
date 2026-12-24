@@ -29,6 +29,7 @@ export const keyEditorMessages = {
         platformEvents: 'Platform events',
         waitingList: 'Waiting list events',
         setList: 'Setlist events',
+        spreadsheets: 'Spreadsheet events',
         pads: 'Soundboard events',
       },
     },

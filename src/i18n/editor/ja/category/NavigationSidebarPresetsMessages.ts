@@ -43,6 +43,9 @@ export const navigationSidebarPresetsMessages = {
     setList: {
       requestThanks: { label: 'リクエストのお礼', description: 'リクエストを受け付けたことを伝える' },
     },
+    spreadsheets: {
+      formArrived: { label: 'フォーム受付', description: '新しい回答が届いたら知らせる(URLを設定してください)' },
+    },
     mikuji: {
       omikuji5: { label: 'おみくじ(5段階)', description: '大吉〜凶の5段階のおみくじ箱です' },
       fortune: {

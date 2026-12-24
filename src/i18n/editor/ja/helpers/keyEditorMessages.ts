@@ -30,6 +30,7 @@ export const keyEditorMessages = {
         platformEvents: 'プラットフォームイベント',
         waitingList: '参加待ちイベント',
         setList: 'セットリストイベント',
+        spreadsheets: 'スプレッドシートイベント',
         pads: 'ポン出しイベント',
       },
     },

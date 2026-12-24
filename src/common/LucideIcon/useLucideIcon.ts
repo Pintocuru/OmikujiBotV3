@@ -32,6 +32,7 @@ export const lucideIconMap = {
   Home: L.Home,
   ListChecks: L.ListChecks,
   ChartColumn: L.ChartColumn,
+  Table: L.Table,
   Music: L.Music,
   ListOrdered: L.ListOrdered,
   Radio: L.Radio,

@@ -22,6 +22,7 @@ import SurveyTriggerEditor from '@/editor/events/survey/SurveyTriggerEditor.vue'
 import PlatformEventsTriggerEditor from '@/editor/events/platformEvent/PlatformEventsTriggerEditor.vue'
 import WaitingListTriggerEditor from '@/editor/events/waitingList/WaitingListTriggerEditor.vue'
 import SetListTriggerEditor from '@/editor/events/setList/SetListTriggerEditor.vue'
+import SpreadsheetsTriggerEditor from '@/editor/events/spreadsheet/SpreadsheetsTriggerEditor.vue'
 import PadTriggerEditor from '@/editor/events/pad/PadTriggerEditor.vue'
 
 import MikujiBoxEditor from '@/editor/assets/mikuji/MikujiBoxEditor.vue'
@@ -110,6 +111,11 @@ export const categoryContentMap: Record<CategoryType, CategoryContentDef> = {
     icon: categoryIconMap.setList,
     editor: ItemEditor,
     item: triggerItem(SetListTriggerEditor),
+  },
+  spreadsheets: {
+    icon: categoryIconMap.spreadsheets,
+    editor: ItemEditor,
+    item: triggerItem(SpreadsheetsTriggerEditor),
   },
   pads: {
     icon: categoryIconMap.pads,

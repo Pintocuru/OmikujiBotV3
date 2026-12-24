@@ -25,6 +25,7 @@ export const navigationSidebarCategoriesMessages = {
     platformEvents: { label: 'プラットフォームイベント', description: 'レイド・サブスク・広告などで発動' },
     waitingList: { label: '参加待ちイベント', description: '参加待ちリストの変化で発動' },
     setList: { label: 'セットリストイベント', description: 'リクエスト受信・曲完了で発動' },
+    spreadsheets: { label: 'スプレッドシートイベント', description: 'Googleスプレッドシートの新着行で発動' },
     pads: {
       label: 'ポン出しイベント',
       description: 'LiveConsoleのポン出しボタンで発動',

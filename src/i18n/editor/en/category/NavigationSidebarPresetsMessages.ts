@@ -46,6 +46,9 @@ export const navigationSidebarPresetsMessages = {
     setList: {
       requestThanks: { label: 'Request thanks', description: 'Acknowledge a song request' },
     },
+    spreadsheets: {
+      formArrived: { label: 'Form received', description: 'Announce new responses (set the URL)' },
+    },
     mikuji: {
       omikuji5: { label: 'Fortune (5 tiers)', description: 'Five-tier fortune box from great luck to bad' },
       fortune: {

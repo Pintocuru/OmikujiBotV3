@@ -9,6 +9,7 @@ import { SurveyTriggerSchema } from '@/types/OmikujiData/events/SurveyTriggerSch
 import { PlatformEventsTriggerSchema } from '@/types/OmikujiData/events/PlatformEventsTriggerSchema'
 import { WaitingListTriggerSchema } from '@/types/OmikujiData/events/WaitingListTriggerSchema'
 import { SetListTriggerSchema } from '@/types/OmikujiData/events/SetListTriggerSchema'
+import { SpreadsheetsTriggerSchema } from '@/types/OmikujiData/events/SpreadsheetsTriggerSchema'
 import { BaseRecordSchema } from '@/types/core'
 
 /**
@@ -153,6 +154,15 @@ export const SetListEventSchema = BaseEventSchema.extend({
 export type SetListEventType = z.infer<typeof SetListEventSchema>
 
 /**
+ * spreadsheets スキーマ (スプレッドシートイベント)
+ */
+export const SpreadsheetsEventSchema = BaseEventSchema.extend({
+  kind: z.literal('spreadsheets').default('spreadsheets'),
+  trigger: normalizedObject(SpreadsheetsTriggerSchema, 'events.spreadsheets.trigger'),
+})
+export type SpreadsheetsEventType = z.infer<typeof SpreadsheetsEventSchema>
+
+/**
  * pads スキーマ (ポン出し: LiveConsole のボタンが押されたとき)
  */
 export const PadEventSchema = BaseEventSchema.extend({
@@ -173,4 +183,5 @@ export type EventType =
   | PlatformEventsEventType
   | WaitingListEventType
   | SetListEventType
+  | SpreadsheetsEventType
   | PadEventType

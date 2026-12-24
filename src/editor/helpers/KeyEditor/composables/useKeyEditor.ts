@@ -50,6 +50,7 @@ export function useKeyEditor() {
       platformEvents: [],
       waitingList: [],
       setList: [],
+      spreadsheets: [],
       pads: [],
     }
 

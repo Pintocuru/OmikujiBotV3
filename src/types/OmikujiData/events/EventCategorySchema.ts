@@ -6,6 +6,7 @@ import {
   PlatformEventsEventSchema,
   WaitingListEventSchema,
   SetListEventSchema,
+  SpreadsheetsEventSchema,
   PadEventSchema,
   ReactionEventSchema,
   ServiceEventSchema,
@@ -25,6 +26,7 @@ export const eventCategory = [
   'platformEvents',
   'waitingList',
   'setList',
+  'spreadsheets',
   'pads',
 ] as const
 export type EventCategoryType = (typeof eventCategory)[number]
@@ -39,6 +41,7 @@ export const EventCategorySchemaMap = {
   platformEvents: PlatformEventsEventSchema,
   waitingList: WaitingListEventSchema,
   setList: SetListEventSchema,
+  spreadsheets: SpreadsheetsEventSchema,
   pads: PadEventSchema,
 } as const satisfies Record<EventCategoryType, z.ZodType>
 
@@ -57,6 +60,7 @@ const eventCategoryShape = {
   platformEvents: normalizedArray(PlatformEventsEventSchema, 'events.platformEvents'),
   waitingList: normalizedArray(WaitingListEventSchema, 'events.waitingList'),
   setList: normalizedArray(SetListEventSchema, 'events.setList'),
+  spreadsheets: normalizedArray(SpreadsheetsEventSchema, 'events.spreadsheets'),
   pads: normalizedArray(PadEventSchema, 'events.pads'),
 } satisfies Record<EventCategoryType, z.ZodType>
 

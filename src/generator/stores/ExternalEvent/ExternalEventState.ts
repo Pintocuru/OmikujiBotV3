@@ -12,6 +12,11 @@ const initialValues = {
   setListTitle: '',
   setListName: '',
   setListTiming: '',
+  sheet1: '',
+  sheet2: '',
+  sheet3: '',
+  sheet4: '',
+  sheet5: '',
   // --- values ---
 }
 

@@ -20,6 +20,7 @@ export const makeData = (
       platformEvents: [],
       waitingList: [],
       setList: [],
+      spreadsheets: [],
       pads: [],
       ...events,
     },

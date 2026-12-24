@@ -8,6 +8,7 @@ import { surveyPresets } from './surveys'
 import { platformEventsPresets } from './platformEvents'
 import { waitingListPresets } from './waitingList'
 import { setListPresets } from './setList'
+import { spreadsheetsPresets } from './spreadsheets'
 import { characterPresets } from './characters'
 import { actionPresets, mikujiPresets, placeholderPresets } from './assetPresets'
 import type { PresetDefinition } from './types'
@@ -25,6 +26,7 @@ const presetMap: Partial<Record<DataCategoryType, readonly PresetDefinition<any>
   platformEvents: platformEventsPresets,
   waitingList: waitingListPresets,
   setList: setListPresets,
+  spreadsheets: spreadsheetsPresets,
   mikuji: mikujiPresets,
   scenarios: actionPresets,
   placeholders: placeholderPresets,
