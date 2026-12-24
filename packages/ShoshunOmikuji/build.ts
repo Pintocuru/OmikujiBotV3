@@ -8,6 +8,7 @@ const PROJECT: PackageProject = {
   author: 'Pintocuru(せすじピンとしてます)',
   tags: ['おみくじ', '初春おみくじ', '初詣'],
   boothId: '9487487',
+  docsCategory: 'common',
   licenseLabel: '利用規約に準拠',
 }
 
