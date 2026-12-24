@@ -27,7 +27,14 @@ export const useCategoryUtils = () => {
    * ナビゲーションのアイテム数バッジ表示
    */
   const getCategoryItemCount = (category: CategoryType): number => {
-    if (category === 'appInfo' || category === 'ui' || category === 'orphans' || category === 'cooldown' || category === 'scenarioEffects') return 0
+    if (
+      category === 'appInfo' ||
+      category === 'ui' ||
+      category === 'orphans' ||
+      category === 'cooldown' ||
+      category === 'scenarioEffects'
+    )
+      return 0
     if (category === 'jsonMerge') return data.value.jsonMerge.length
     // 残りは Event か Asset のどちらか
     return isEventCategory(category) ? getEventCount(category) : getAssetCount(category)

@@ -16,9 +16,7 @@ const productRoutes = import.meta.glob<{
   registerPrivateCommentFilters?: () => void
 }>('../../products/server/registerPrivateRoutes.ts', { eager: true })
 registerProductRoutesOnce(Object.values(productRoutes).map((module) => module.registerPrivateServerRoutes))
-registerProductCommentFiltersOnce(
-  Object.values(productRoutes).map((module) => module.registerPrivateCommentFilters)
-)
+registerProductCommentFiltersOnce(Object.values(productRoutes).map((module) => module.registerPrivateCommentFilters))
 
 const plugin: OnePlugin = {
   name: `${PLUGIN_NAME}`,
