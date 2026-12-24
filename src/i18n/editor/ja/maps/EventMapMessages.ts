@@ -70,6 +70,14 @@ export const eventMapMessages = {
         label: 'キャンセル',
       },
     },
+    setListTiming: {
+      request: {
+        label: 'リクエスト受信',
+      },
+      completed: {
+        label: '曲完了',
+      },
+    },
     reactionCondition: {
       milestone: {
         label: '増加した',

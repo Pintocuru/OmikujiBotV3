@@ -24,6 +24,7 @@ export const navigationSidebarCategoriesMessages = {
     surveys: { label: 'アンケートイベント', description: 'アンケートの開始・募集中・終了で発動' },
     platformEvents: { label: 'プラットフォームイベント', description: 'レイド・サブスク・広告などで発動' },
     waitingList: { label: '参加待ちイベント', description: '参加待ちリストの変化で発動' },
+    setList: { label: 'セットリストイベント', description: 'リクエスト受信・曲完了で発動' },
     pads: {
       label: 'ポン出しイベント',
       description: 'LiveConsoleのポン出しボタンで発動',

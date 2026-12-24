@@ -43,6 +43,9 @@ export const navigationSidebarPresetsMessages = {
     waitingList: {
       turnNotice: { label: 'Turn notice', description: 'Tell the user it is their turn' },
     },
+    setList: {
+      requestThanks: { label: 'Request thanks', description: 'Acknowledge a song request' },
+    },
     mikuji: {
       omikuji5: { label: 'Fortune (5 tiers)', description: 'Five-tier fortune box from great luck to bad' },
       fortune: {

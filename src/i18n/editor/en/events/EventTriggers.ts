@@ -57,6 +57,10 @@ export const eventTriggersMessages = {
     label: 'Timing',
     description: 'Changes to react to (multi-select)',
   },
+  setListTrigger: {
+    label: 'Timing',
+    description: 'Changes to react to (multi-select)',
+  },
   timerInterval: {
     modeLabel: 'Mode',
     modeDescription: 'Run type',

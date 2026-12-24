@@ -40,6 +40,9 @@ export const navigationSidebarPresetsMessages = {
     waitingList: {
       turnNotice: { label: '順番のお知らせ', description: '順番が来た人に知らせる' },
     },
+    setList: {
+      requestThanks: { label: 'リクエストのお礼', description: 'リクエストを受け付けたことを伝える' },
+    },
     mikuji: {
       omikuji5: { label: 'おみくじ(5段階)', description: '大吉〜凶の5段階のおみくじ箱です' },
       fortune: {

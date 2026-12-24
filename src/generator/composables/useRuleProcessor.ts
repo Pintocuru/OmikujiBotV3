@@ -7,6 +7,7 @@ import { EventReactionProcessor } from '../scripts/EventProcess/ReactionProcesso
 import { EventSurveyProcessor } from '@/generator/scripts/EventProcess/SurveyProcessor'
 import { EventPlatformEventsProcessor } from '@/generator/scripts/EventProcess/PlatformEventsProcessor'
 import { EventWaitingListProcessor } from '@/generator/scripts/EventProcess/WaitingListProcessor'
+import { EventSetListProcessor } from '@/generator/scripts/EventProcess/SetListProcessor'
 import { EventPadProcessor } from '@/generator/scripts/EventProcess/PadProcessor'
 
 export function useRuleProcessor() {
@@ -64,6 +65,7 @@ export function useRuleProcessor() {
 const createExternalProcessors = () => [
   new EventPlatformEventsProcessor(),
   new EventWaitingListProcessor(),
+  new EventSetListProcessor(),
   // --- external ---
 ]
 

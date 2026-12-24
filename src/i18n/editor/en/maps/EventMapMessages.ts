@@ -70,6 +70,14 @@ export const eventMapMessages = {
         label: 'Canceled',
       },
     },
+    setListTiming: {
+      request: {
+        label: 'Request received',
+      },
+      completed: {
+        label: 'Song completed',
+      },
+    },
     reactionCondition: {
       milestone: {
         label: 'Increased',

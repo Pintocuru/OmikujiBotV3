@@ -10,6 +10,7 @@
 import OneSDK from '@onecomme.com/onesdk'
 import type { PublishActions } from '@onecomme.com/onesdk/types/ApiActions'
 import type { OrderItem } from '@onecomme.com/onesdk/types/Order'
+import type { RequestItem, SetListAPIResponse } from '@onecomme.com/onesdk/types/Setlist'
 import type { Comment } from '@onecomme.com/onesdk/types/Comment'
 import type { OneSDKConfig } from '@onecomme.com/onesdk/types/SDK'
 import type { Service } from '@onecomme.com/onesdk/types/Service'
@@ -35,6 +36,8 @@ export type PlatformEventPayload = {
   user?: { name?: string }
 }
 type WaitingListListener = (items: OrderItem[]) => void
+export type SetListUpdate = { type: 'request'; items: RequestItem[] } | { type: 'setList'; setList: SetListAPIResponse }
+type SetListListener = (update: SetListUpdate) => void
 const surveyActions = [
   { action: 'yt.survey.start', platform: 'youtube', timing: 'start' },
   { action: 'yt.survey.update', platform: 'youtube', timing: 'update' },
@@ -62,6 +65,8 @@ let pendingSurveys: SurveyPayload[] = [] // リスナーが付く前に届いた
 const platformEventListeners = new Set<(payload: PlatformEventPayload) => void>()
 const waitingListListeners = new Set<WaitingListListener>()
 let latestWaitingList: OrderItem[] | null = null // 後から付くリスナーにも、基準として渡す
+const setListListeners = new Set<SetListListener>()
+const latestSetList = new Map<SetListUpdate['type'], SetListUpdate>() // 後から付くリスナーにも、基準として渡す
 
 let startPromise: Promise<boolean> | null = null
 let subscriberIds: number[] = []
@@ -81,6 +86,7 @@ function buildConfig(commentLimit: number): Partial<OneSDKConfig> {
       OneSDK.PERM.SERVICE,
       OneSDK.PERM.YT_SURVEY,
       OneSDK.PERM.NI_SURVEY,
+      OneSDK.PERM.SETLIST,
       OneSDK.PERM.ORDER,
       OneSDK.PERM.EVENT,
     ]),
@@ -145,6 +151,11 @@ function handleSurvey(payload: SurveyPayload): void {
   notify(surveyListeners, payload)
 }
 
+function handleSetList(update: SetListUpdate): void {
+  latestSetList.set(update.type, update)
+  notify(setListListeners, update)
+}
+
 async function connect(): Promise<boolean> {
   try {
     await OneSDK.setup(buildConfig(COMMENT_LIMIT_INITIAL))
@@ -173,6 +184,14 @@ async function connect(): Promise<boolean> {
           latestWaitingList = items
           notify(waitingListListeners, items)
         },
+      }),
+      OneSDK.subscribe({
+        action: 'setList',
+        callback: (setList: SetListAPIResponse) => handleSetList({ type: 'setList', setList }),
+      }),
+      OneSDK.subscribe({
+        action: 'setList.request',
+        callback: (items: RequestItem[]) => handleSetList({ type: 'request', items }),
       }),
       // 接続直後の services を初期値として受け取る(services の購読だけでは初期状態が届かない場合に備える)
       OneSDK.subscribe({
@@ -208,6 +227,7 @@ function release(): void {
   pendingMeta = null
   deliveredMetaListeners.clear()
   latestServices = null
+  latestSetList.clear()
   latestWaitingList = null
   pendingSurveys = []
 }
@@ -288,6 +308,15 @@ export function addWaitingListListener(listener: WaitingListListener): () => voi
   if (latestWaitingList) notify([listener], latestWaitingList)
   return () => {
     waitingListListeners.delete(listener)
+  }
+}
+
+/** セットリストのリスナーを追加する。受信済みなら最新の内容をすぐに渡す。戻り値は解除関数 */
+export function addSetListListener(listener: SetListListener): () => void {
+  setListListeners.add(listener)
+  for (const update of latestSetList.values()) notify([listener], update)
+  return () => {
+    setListListeners.delete(listener)
   }
 }
 

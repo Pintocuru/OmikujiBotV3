@@ -61,6 +61,10 @@ export const eventTriggersMessages = {
     label: 'タイミング',
     description: '反応する変化(複数選択可)',
   },
+  setListTrigger: {
+    label: 'タイミング',
+    description: '反応する変化(複数選択可)',
+  },
   timerInterval: {
     modeLabel: 'モード',
     modeDescription: '実行タイプ',

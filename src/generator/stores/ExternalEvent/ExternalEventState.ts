@@ -9,6 +9,9 @@ const initialValues = {
   waitingName: '',
   waitingTiming: '',
   waitingCount: 0,
+  setListTitle: '',
+  setListName: '',
+  setListTiming: '',
   // --- values ---
 }
 
