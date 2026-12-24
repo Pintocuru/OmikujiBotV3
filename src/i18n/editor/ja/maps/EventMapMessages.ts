@@ -53,6 +53,23 @@ export const eventMapMessages = {
         label: '来場',
       },
     },
+    waitingListTiming: {
+      added: {
+        label: '追加',
+      },
+      turn: {
+        label: '順番到来',
+      },
+      completed: {
+        label: '完了',
+      },
+      pending: {
+        label: '保留',
+      },
+      canceled: {
+        label: 'キャンセル',
+      },
+    },
     reactionCondition: {
       milestone: {
         label: '増加した',

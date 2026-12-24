@@ -53,6 +53,10 @@ export const eventTriggersMessages = {
     label: 'Target events',
     description: 'Events to react to (multi-select)',
   },
+  waitingListTrigger: {
+    label: 'Timing',
+    description: 'Changes to react to (multi-select)',
+  },
   timerInterval: {
     modeLabel: 'Mode',
     modeDescription: 'Run type',

@@ -9,6 +9,7 @@
 // - 接続の成否は OneSDK.connect() 自体で決める(HTTP の Ping は接続可否の判定に使わない)
 import OneSDK from '@onecomme.com/onesdk'
 import type { PublishActions } from '@onecomme.com/onesdk/types/ApiActions'
+import type { OrderItem } from '@onecomme.com/onesdk/types/Order'
 import type { Comment } from '@onecomme.com/onesdk/types/Comment'
 import type { OneSDKConfig } from '@onecomme.com/onesdk/types/SDK'
 import type { Service } from '@onecomme.com/onesdk/types/Service'
@@ -33,6 +34,7 @@ export type PlatformEventPayload = {
   message?: string
   user?: { name?: string }
 }
+type WaitingListListener = (items: OrderItem[]) => void
 const surveyActions = [
   { action: 'yt.survey.start', platform: 'youtube', timing: 'start' },
   { action: 'yt.survey.update', platform: 'youtube', timing: 'update' },
@@ -58,6 +60,8 @@ const metaClearListeners = new Set<MetaClearListener>()
 const surveyListeners = new Set<SurveyListener>()
 let pendingSurveys: SurveyPayload[] = [] // リスナーが付く前に届いた分(接続時に開催中のアンケートなど)
 const platformEventListeners = new Set<(payload: PlatformEventPayload) => void>()
+const waitingListListeners = new Set<WaitingListListener>()
+let latestWaitingList: OrderItem[] | null = null // 後から付くリスナーにも、基準として渡す
 
 let startPromise: Promise<boolean> | null = null
 let subscriberIds: number[] = []
@@ -77,6 +81,7 @@ function buildConfig(commentLimit: number): Partial<OneSDKConfig> {
       OneSDK.PERM.SERVICE,
       OneSDK.PERM.YT_SURVEY,
       OneSDK.PERM.NI_SURVEY,
+      OneSDK.PERM.ORDER,
       OneSDK.PERM.EVENT,
     ]),
     mode: 'all',
@@ -162,6 +167,13 @@ async function connect(): Promise<boolean> {
         action: 'events',
         callback: (payload: PlatformEventPayload) => notify(platformEventListeners, payload),
       }),
+      OneSDK.subscribe({
+        action: 'waitingList',
+        callback: (items: OrderItem[]) => {
+          latestWaitingList = items
+          notify(waitingListListeners, items)
+        },
+      }),
       // 接続直後の services を初期値として受け取る(services の購読だけでは初期状態が届かない場合に備える)
       OneSDK.subscribe({
         action: 'connected',
@@ -196,6 +208,7 @@ function release(): void {
   pendingMeta = null
   deliveredMetaListeners.clear()
   latestServices = null
+  latestWaitingList = null
   pendingSurveys = []
 }
 
@@ -266,6 +279,15 @@ export function addPlatformEventListener(listener: (payload: PlatformEventPayloa
   platformEventListeners.add(listener)
   return () => {
     platformEventListeners.delete(listener)
+  }
+}
+
+/** 参加待ちリストのリスナーを追加する。受信済みなら最新のリストをすぐに渡す。戻り値は解除関数 */
+export function addWaitingListListener(listener: WaitingListListener): () => void {
+  waitingListListeners.add(listener)
+  if (latestWaitingList) notify([listener], latestWaitingList)
+  return () => {
+    waitingListListeners.delete(listener)
   }
 }
 

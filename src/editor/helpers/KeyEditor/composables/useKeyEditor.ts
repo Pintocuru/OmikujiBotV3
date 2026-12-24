@@ -48,6 +48,7 @@ export function useKeyEditor() {
       reactions: [],
       surveys: [],
       platformEvents: [],
+      waitingList: [],
       pads: [],
     }
 

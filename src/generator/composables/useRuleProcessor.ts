@@ -6,6 +6,7 @@ import { EventServiceProcessor } from '@/generator/scripts/EventProcess/ServiceP
 import { EventReactionProcessor } from '../scripts/EventProcess/ReactionProcessor'
 import { EventSurveyProcessor } from '@/generator/scripts/EventProcess/SurveyProcessor'
 import { EventPlatformEventsProcessor } from '@/generator/scripts/EventProcess/PlatformEventsProcessor'
+import { EventWaitingListProcessor } from '@/generator/scripts/EventProcess/WaitingListProcessor'
 import { EventPadProcessor } from '@/generator/scripts/EventProcess/PadProcessor'
 
 export function useRuleProcessor() {
@@ -62,6 +63,7 @@ export function useRuleProcessor() {
 /** 外部イベント(対象のイベントがあるときだけ購読・取得する) */
 const createExternalProcessors = () => [
   new EventPlatformEventsProcessor(),
+  new EventWaitingListProcessor(),
   // --- external ---
 ]
 

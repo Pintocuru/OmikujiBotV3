@@ -4,6 +4,7 @@ import { normalizedArray } from '@/types/core/ParsedDefault'
 import {
   CommentEventSchema,
   PlatformEventsEventSchema,
+  WaitingListEventSchema,
   PadEventSchema,
   ReactionEventSchema,
   ServiceEventSchema,
@@ -21,6 +22,7 @@ export const eventCategory = [
   'reactions',
   'surveys',
   'platformEvents',
+  'waitingList',
   'pads',
 ] as const
 export type EventCategoryType = (typeof eventCategory)[number]
@@ -33,6 +35,7 @@ export const EventCategorySchemaMap = {
   reactions: ReactionEventSchema,
   surveys: SurveyEventSchema,
   platformEvents: PlatformEventsEventSchema,
+  waitingList: WaitingListEventSchema,
   pads: PadEventSchema,
 } as const satisfies Record<EventCategoryType, z.ZodType>
 
@@ -49,6 +52,7 @@ const eventCategoryShape = {
   reactions: normalizedArray(ReactionEventSchema, 'events.reactions'),
   surveys: normalizedArray(SurveyEventSchema, 'events.surveys'),
   platformEvents: normalizedArray(PlatformEventsEventSchema, 'events.platformEvents'),
+  waitingList: normalizedArray(WaitingListEventSchema, 'events.waitingList'),
   pads: normalizedArray(PadEventSchema, 'events.pads'),
 } satisfies Record<EventCategoryType, z.ZodType>
 

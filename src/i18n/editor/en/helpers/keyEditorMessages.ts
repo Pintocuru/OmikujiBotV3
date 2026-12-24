@@ -27,6 +27,7 @@ export const keyEditorMessages = {
         reactions: 'Reaction events',
         surveys: 'Poll events',
         platformEvents: 'Platform events',
+        waitingList: 'Waiting list events',
         pads: 'Soundboard events',
       },
     },

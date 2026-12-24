@@ -57,6 +57,10 @@ export const eventTriggersMessages = {
     label: '対象イベント',
     description: '反応するイベント(複数選択可)',
   },
+  waitingListTrigger: {
+    label: 'タイミング',
+    description: '反応する変化(複数選択可)',
+  },
   timerInterval: {
     modeLabel: 'モード',
     modeDescription: '実行タイプ',

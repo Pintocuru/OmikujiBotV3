@@ -53,6 +53,23 @@ export const eventMapMessages = {
         label: 'Visit',
       },
     },
+    waitingListTiming: {
+      added: {
+        label: 'Added',
+      },
+      turn: {
+        label: 'Turn',
+      },
+      completed: {
+        label: 'Completed',
+      },
+      pending: {
+        label: 'Pending',
+      },
+      canceled: {
+        label: 'Canceled',
+      },
+    },
     reactionCondition: {
       milestone: {
         label: 'Increased',

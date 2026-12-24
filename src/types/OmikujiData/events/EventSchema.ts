@@ -7,6 +7,7 @@ import { ReactionTriggerSchema } from '@/types/OmikujiData/events/ReactionTrigge
 import { PadTriggerSchema } from '@/types/OmikujiData/events/PadTriggerSchema'
 import { SurveyTriggerSchema } from '@/types/OmikujiData/events/SurveyTriggerSchema'
 import { PlatformEventsTriggerSchema } from '@/types/OmikujiData/events/PlatformEventsTriggerSchema'
+import { WaitingListTriggerSchema } from '@/types/OmikujiData/events/WaitingListTriggerSchema'
 import { BaseRecordSchema } from '@/types/core'
 
 /**
@@ -133,6 +134,15 @@ export const PlatformEventsEventSchema = BaseEventSchema.extend({
 export type PlatformEventsEventType = z.infer<typeof PlatformEventsEventSchema>
 
 /**
+ * waitingList スキーマ (参加待ちイベント)
+ */
+export const WaitingListEventSchema = BaseEventSchema.extend({
+  kind: z.literal('waitingList').default('waitingList'),
+  trigger: normalizedObject(WaitingListTriggerSchema, 'events.waitingList.trigger'),
+})
+export type WaitingListEventType = z.infer<typeof WaitingListEventSchema>
+
+/**
  * pads スキーマ (ポン出し: LiveConsole のボタンが押されたとき)
  */
 export const PadEventSchema = BaseEventSchema.extend({
@@ -151,4 +161,5 @@ export type EventType =
   | ReactionEventType
   | SurveyEventType
   | PlatformEventsEventType
+  | WaitingListEventType
   | PadEventType

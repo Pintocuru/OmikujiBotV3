@@ -18,6 +18,7 @@ export const makeData = (
       reactions: [],
       surveys: [],
       platformEvents: [],
+      waitingList: [],
       pads: [],
       ...events,
     },

@@ -6,6 +6,9 @@ const initialValues = {
   eventPhase: '',
   eventMessage: '',
   eventUser: '',
+  waitingName: '',
+  waitingTiming: '',
+  waitingCount: 0,
   // --- values ---
 }
 
