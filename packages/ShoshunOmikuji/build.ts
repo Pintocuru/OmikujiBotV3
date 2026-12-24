@@ -12,6 +12,12 @@ const PROJECT: PackageProject = {
   licenseLabel: '利用規約に準拠',
 }
 
+const ASSET_FILES = [
+  // 画像・効果音
+  { from: 'packages/ShoshunOmikuji/images/omikuji/', to: 'images/omikuji/' },
+  { from: 'packages/ShoshunOmikuji/sounds/omikuji/', to: 'sounds/omikuji/' },
+]
+
 const VARIANTS: PackageVariant[] = [
   {
     variant: '',
@@ -20,6 +26,7 @@ const VARIANTS: PackageVariant[] = [
     extraFiles: [
       // サムネイル
       { from: 'packages/ShoshunOmikuji/thumb.gif', to: 'thumb.gif' },
+      ...ASSET_FILES,
     ],
   },
   {
@@ -29,6 +36,7 @@ const VARIANTS: PackageVariant[] = [
     extraFiles: [
       // サムネイル
       { from: 'packages/ShoshunOmikuji/thumb_pro.gif', to: 'thumb.gif' },
+      ...ASSET_FILES,
     ],
   },
 ]
