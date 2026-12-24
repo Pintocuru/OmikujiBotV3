@@ -7,6 +7,11 @@ export const navigationSidebarNavigationMessages = {
     exportConfigTip: 'Export the config file. Press this button to save',
     unnamed: '(unnamed)',
     groups: { events: 'Events', assets: 'Assets', ui: 'UI', check: 'Check', other: 'Other' },
+    categoryVisibility: {
+      toggle: 'Show or hide event categories',
+      hidden: 'Hidden categories: {count}',
+      hiddenEvents: '({count} events)',
+    },
     create: {
       button: 'New',
       buttonTip: 'Create a new "{category}"',

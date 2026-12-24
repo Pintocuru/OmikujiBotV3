@@ -4,15 +4,28 @@
   <div class="flex flex-col gap-0.5 px-2 pt-2">
     <template v-for="(group, groupIndex) in dataCategoryGroups" :key="group.id">
       <!-- グループのサブラベル -->
-      <div
-        class="px-3 pb-0.5 text-[10px] font-semibold tracking-wider opacity-50 select-none"
-        :class="groupIndex > 0 ? 'pt-3' : 'pt-1'"
-      >
-        {{ t(`navigation.groups.${group.id}`) }}
+      <div class="flex items-center justify-between px-3 pb-0.5" :class="groupIndex > 0 ? 'pt-3' : 'pt-1'">
+        <span class="text-[10px] font-semibold tracking-wider opacity-50 select-none">
+          {{ t(`navigation.groups.${group.id}`) }}
+        </span>
+        <button
+          v-if="group.id === 'events'"
+          type="button"
+          class="btn btn-ghost btn-xs btn-square"
+          :title="t('navigation.categoryVisibility.toggle')"
+          :aria-label="t('navigation.categoryVisibility.toggle')"
+          :aria-expanded="isPanelOpen"
+          @click="isPanelOpen = !isPanelOpen"
+        >
+          <Eye class="w-3 h-3" />
+        </button>
       </div>
 
-      <template v-for="key in group.keys" :key="key">
+      <CategoryVisibilityPanel v-if="group.id === 'events' && isPanelOpen" />
+
+      <template v-for="key in shownKeys(group.keys)" :key="key">
         <CategoryButton
+          :class="{ 'opacity-50': isHidden(key) }"
           :category="key"
           :icon="visibleCategories[key].icon"
           :count="getCategoryItemCount(key)"
@@ -41,13 +54,37 @@
           </div>
         </transition>
       </template>
+
+      <!-- 非表示中のカテゴリがあるときの入口(全部非表示でも残る) -->
+      <button
+        v-if="group.id === 'events' && hiddenCategories.length > 0"
+        type="button"
+        class="btn btn-ghost btn-xs justify-start gap-2 px-3 font-normal opacity-60"
+        :aria-expanded="isPanelOpen"
+        @click="isPanelOpen = !isPanelOpen"
+      >
+        <EyeOff class="w-3 h-3 shrink-0" />
+        <span class="truncate">
+          {{ t('navigation.categoryVisibility.hidden', { count: hiddenCategories.length }) }}
+          <template v-if="hiddenEventCount > 0">
+            {{ t('navigation.categoryVisibility.hiddenEvents', { count: hiddenEventCount }) }}
+          </template>
+        </span>
+      </button>
     </template>
   </div>
 </template>
 
 <script setup lang="ts">
+  import { computed, ref } from 'vue'
+  import { storeToRefs } from 'pinia'
   import { useI18n } from 'vue-i18n'
-  import { DataCategoryType } from '@/types/OmikujiData/'
+  import { Eye, EyeOff } from '@lucide/vue'
+  import { DataCategoryType, eventCategory } from '@/types/OmikujiData/'
+  import { useGetEventData } from '@/editor/stores/useGetEventData'
+  import { useNavigationStore } from '@/editor/stores/useNavigationStore'
+  import { useCategoryVisibility } from '../composables/useCategoryVisibility'
+  import CategoryVisibilityPanel from './CategoryVisibilityPanel.vue'
   import { DraggableSubItem } from '@/editor/types/apps'
   import { useCategoryUtils } from '../composables/useCategoryUtils'
   import { useCategoryOpen } from '../composables/useCategoryOpen'
@@ -60,6 +97,20 @@
 
   const { getCategoryItemCount, visibleCategories, dataCategoryGroups } = useCategoryUtils()
   const { selectedCategory, isOpenCategory, navigateCategory } = useCategoryOpen()
+
+  // イベントカテゴリの表示/非表示
+  const { isTopPage } = storeToRefs(useNavigationStore())
+  const { isEventCategory, getEventCount } = useGetEventData()
+  const { isCategoryVisible } = useCategoryVisibility()
+  const isPanelOpen = ref(false)
+
+  const isHidden = (key: DataCategoryType) => isEventCategory(key) && !isCategoryVisible(key, getEventCount(key))
+  const hiddenCategories = computed(() => eventCategory.filter(isHidden))
+  const hiddenEventCount = computed(() => hiddenCategories.value.reduce((sum, key) => sum + getEventCount(key), 0))
+
+  // 非表示でも、そのカテゴリを開いている間は薄く表示する(他の画面からのリンクで来た場合)
+  const shownKeys = (keys: DataCategoryType[]) =>
+    keys.filter((key) => !isHidden(key) || (!isTopPage.value && selectedCategory.value === key))
 
   // 隠しモード: 右クリック / Shift+クリックで、そのカテゴリのJSON直接編集を開く
   const { openJsonEdit } = useJsonEditEntry()

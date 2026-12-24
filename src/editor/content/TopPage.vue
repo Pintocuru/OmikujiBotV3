@@ -46,6 +46,7 @@
   import { eventCategory, type CategoryType } from '@/types/OmikujiData'
   import { useNavigationStore } from '@/editor/stores/useNavigationStore'
   import { useGetEventData } from '@/editor/stores/useGetEventData'
+  import { useCategoryVisibility } from '@/editor/sidebar/composables/useCategoryVisibility'
   import { isDev } from '@/common/AppEnv'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
   import { useI18n } from 'vue-i18n'
@@ -64,7 +65,13 @@
   const jsonMergeItems = computed(() => data.value.jsonMerge)
   const goToJsonMerge = () => navigationStore.selectCategory('jsonMerge')
 
-  const visibleEventCategories = computed(() => eventCategory.filter((category) => getEventCount(category) > 0))
+  const { isCategoryVisible } = useCategoryVisibility()
+  const visibleEventCategories = computed(() =>
+    eventCategory.filter((category) => {
+      const count = getEventCount(category)
+      return count > 0 && isCategoryVisible(category, count)
+    })
+  )
 
   // 編集(ItemEditDialog):対象を一時選択してから開く(TOPページからは移動しない)
   const editOpen = ref(false)

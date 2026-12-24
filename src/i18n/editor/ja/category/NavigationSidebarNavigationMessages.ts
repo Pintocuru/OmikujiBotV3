@@ -13,6 +13,11 @@ export const navigationSidebarNavigationMessages = {
       check: 'チェック',
       other: 'その他',
     },
+    categoryVisibility: {
+      toggle: 'イベントカテゴリの表示切り替え',
+      hidden: '非表示中（{count}カテゴリ）',
+      hiddenEvents: '・イベント{count}件',
+    },
     create: {
       button: '新規作成',
       buttonTip: '「{category}」を新しく作成します',
