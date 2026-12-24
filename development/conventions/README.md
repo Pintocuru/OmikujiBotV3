@@ -17,6 +17,12 @@
 - より適切な方法があれば、理由を説明したうえで規約にない方法を採用してよい。
 - 作業依頼に関係する文書だけを読む。無関係な規約や work 文書を一律に読み込まない。
 
+## 優先順位と確認
+
+- 依頼で明示された指示は推奨より優先する。「必須」に反する場合は、実行前に確認する。
+- 文書と実装が食い違う場合は、実装を確認して食い違いを報告する。
+- 変更内容に応じて `npm run tsc`、`npm run test`、`npm run depcruise` を実行し、未実施の確認は報告する。
+
 ## 文書一覧
 
 - [naming.md](./naming.md): 命名とドメイン用語
@@ -25,6 +31,8 @@
 - [editor-ui-style.md](./editor-ui-style.md): UI 表現の基本方針
 - [ui-component-registry.md](./ui-component-registry.md): UI 内コンポーネント登録の設計
 - [root-readme.md](./root-readme.md): README・構成ドキュメント
+- [obs-server-access.md](./obs-server-access.md): OBS 側のサーバー通信(必須の制約を含む)
+- [character-spec-rules.md](./character-spec-rules.md): キャラクター設定資料の作成
 
 ## Product との責務分担
 

@@ -23,25 +23,25 @@ Generatorが使用する設定データをGUIで作成・編集します。お�
 
 ### UI : 配信画面UI (`src/ui`)
 
-コメント吹き出し、ランキング、カウンターなど、配信画面に表示するUIコンポーネントを提供します。役割別フォルダ(`bot/`, `counter/`, `game/`, `user/`)に分類されており、UIごとのレイアウトや設定画面も含みます。
+コメント吹き出し、ランキング、カウンターなど、配信画面に表示するUIコンポーネントを提供します。役割別フォルダ(`bot/`, `comment/`, `counter/`, `game/`, `user/`)に分類されています。レイアウトは `src/layout` で定義します。
 
 [詳細: UI](development/architecture/UI.md)
 
 ### Manager : データマネージャー (`src/manager`)
 
-EditorやGenerator、LiveConsoleが利用する設定ファイルや配信データを、サーバーAPI経由で管理します。
+EditorやGenerator、Consoleが利用する設定ファイルや配信データを、サーバーAPI経由で管理します。
 
 [詳細: Manager](development/architecture/Manager.md)
 
 ### Games : ゲームスクリプト (`src/games`)
 
-Generatorから実行されるゲーム・ツール用スクリプトです。実行結果としてステップやランキングメッセージなどを返します。
+Generatorから実行されるゲーム・ツール用スクリプトです。実行結果をステップとして返します。
 
 [詳細: Games](development/architecture/Games.md)
 
 ### Plugin : わんコメプラグイン (`src/plugin`)
 
-OmikujiBot 専用のわんコメプラグインです。サーバー API を提供し、Generator の情報やユーザー情報などの管理、Console との連携、機能拡張を担います。
+OmikujiBot 専用のわんコメプラグインです。コメントしたユーザーや配信ごとの活動を記録し、Generator・Editor・Console が利用するサーバー API を提供します。
 
 [詳細: Plugin](development/architecture/Plugin.md)
 
@@ -65,14 +65,15 @@ OmikujiBot 専用のわんコメプラグインです。サーバー API を提�
 
 ## ディレクトリ構造
 
-| ディレクトリ | 内容                                         |
-| ------------ | -------------------------------------------- |
-| `src/`       | アプリケーションのソースコード               |
-| `packages/`  | 配布パッケージの定義とエントリーポイント     |
-| `tools/`     | ビルド、JSONマージなどの開発ツール           |
-| `docs/`      | 利用者向けマニュアルと開発者向けドキュメント |
-| `assets/`    | キャラクター画像、サウンドなどの素材         |
-| `server/`    | 共通API処理と開発用Expressサーバー           |
+| ディレクトリ   | 内容                                     |
+| -------------- | ---------------------------------------- |
+| `src/`         | アプリケーションのソースコード           |
+| `packages/`    | 配布パッケージの定義とエントリーポイント |
+| `tools/`       | ビルド、各種チェックなどの開発ツール     |
+| `docs/`        | 利用者向けドキュメントのテンプレート     |
+| `development/` | 開発者向けドキュメント(構成、規約)       |
+| `assets/`      | ロゴ、エントリー HTML、スタイル          |
+| `server/`      | 共通API処理と開発用Expressサーバー       |
 
 ### `src` の中身
 
@@ -82,11 +83,12 @@ OmikujiBot 専用のわんコメプラグインです。サーバー API を提�
 | `editor/`    | 設定エディター                                             |
 | `engine/`    | おみくじ抽選、ステップ実行、プレースホルダーなどの処理基盤 |
 | `games/`     | ゲーム・ツール用スクリプト                                 |
-| `ui/`        | 配信画面UI、UIごとの編集・レイアウト                       |
+| `ui/`        | 配信画面UI、UIごとの編集画面                               |
 | `layout/`    | 複数のUIを組み合わせる画面レイアウト                       |
 | `plugin/`    | わんコメプラグイン                                         |
 | `manager/`   | データ管理画面とAPIクライアント                            |
-| `console/`   | LiveConsole                                                |
+| `console/`   | Console                                                    |
+| `register/`  | UI・ゲーム・Console 画面の登録と起動                       |
 | `sdk/`       | わんコメとの接続、コメント購読、投稿                       |
 | `common/`    | 複数機能で共有する処理                                     |
 | `maps/`      | UI表示や選択肢などの定義マップ                             |

@@ -23,25 +23,25 @@ Creates and edits, through a GUI, the configuration data used by the Generator. 
 
 ### UI : Stream screen UI (`src/ui`)
 
-Provides UI components displayed on the stream screen, such as comment bubbles, rankings, and counters. They are organized into role-based folders (`bot/`, `counter/`, `game/`, `user/`), and include layouts and configuration screens for each UI.
+Provides UI components displayed on the stream screen, such as comment bubbles, rankings, and counters. They are organized into role-based folders (`bot/`, `comment/`, `counter/`, `game/`, `user/`). Layouts are defined in `src/layout`.
 
 [Details: UI](development/architecture/UI.md)
 
 ### Manager : Data manager (`src/manager`)
 
-Manages, via the server API, the configuration files and stream data used by the Editor, Generator, and LiveConsole.
+Manages, via the server API, the configuration files and stream data used by the Editor, Generator, and Console.
 
 [Details: Manager](development/architecture/Manager.md)
 
 ### Games : Game scripts (`src/games`)
 
-Game and tool scripts executed by the Generator. They return steps, ranking messages, and other results of their execution.
+Game and tool scripts executed by the Generator. They return the results of their execution as steps.
 
 [Details: Games](development/architecture/Games.md)
 
 ### Plugin : OneComme plugin (`src/plugin`)
 
-A OneComme plugin dedicated to OmikujiBot. It provides the server API, and handles management of Generator information and user information, integration with the Console, and feature extensions.
+A OneComme plugin dedicated to OmikujiBot. It records users who comment and per-stream activity, and serves the server API used by the Generator, Editor, and Console.
 
 [Details: Plugin](development/architecture/Plugin.md)
 
@@ -65,14 +65,15 @@ Defines the configuration, entry points, and build targets for each product. It 
 
 ## Directory Structure
 
-| Directory   | Contents                                                 |
-| ----------- | -------------------------------------------------------- |
-| `src/`      | Application source code                                  |
-| `packages/` | Distribution package definitions and entry points        |
-| `tools/`    | Development tools for building, JSON merging, and more   |
-| `docs/`     | User manuals and developer documentation                 |
-| `assets/`   | Assets such as character images and sounds               |
-| `server/`   | Shared API processing and the development Express server |
+| Directory      | Contents                                                 |
+| -------------- | -------------------------------------------------------- |
+| `src/`         | Application source code                                  |
+| `packages/`    | Distribution package definitions and entry points        |
+| `tools/`       | Development tools for building, checks, and more         |
+| `docs/`        | Templates for user documentation                         |
+| `development/` | Developer documentation (architecture, conventions)      |
+| `assets/`      | Logo, entry HTML, and styles                             |
+| `server/`      | Shared API processing and the development Express server |
 
 ### Inside `src`
 
@@ -82,11 +83,12 @@ Defines the configuration, entry points, and build targets for each product. It 
 | `editor/`    | Configuration editor                                                                |
 | `engine/`    | Processing foundation for omikuji lotteries, step execution, placeholders, and more |
 | `games/`     | Game and tool scripts                                                               |
-| `ui/`        | Stream screen UI, and editing and layouts for each UI                               |
+| `ui/`        | Stream screen UI and editing screens for each UI                                    |
 | `layout/`    | Screen layouts that combine multiple UIs                                            |
 | `plugin/`    | OneComme plugin                                                                     |
 | `manager/`   | Data management screens and API client                                              |
-| `console/`   | LiveConsole                                                                         |
+| `console/`   | Console                                                                             |
+| `register/`  | Registration and startup of UIs, games, and Console views                           |
 | `sdk/`       | Connection to OneComme, comment subscription, and posting                           |
 | `common/`    | Processing shared by multiple features                                              |
 | `maps/`      | Definition maps for UI displays, choices, and more                                  |

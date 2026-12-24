@@ -1,7 +1,7 @@
 # README・構成ドキュメントの方針
 
-- ルートの README はプロジェクトの概要と入口を担い、詳細な設計・処理説明は `docs/architecture/` に分ける。
-- `docs/core/` は利用者向け説明、`docs/conventions/` は恒久的な開発方針、`docs/work/` は一時的な作業記録に使う。
+- ルートの README はプロジェクトの概要と入口を担い、詳細な設計・処理説明は `development/architecture/` に分ける。
+- `development/conventions/` は恒久的な開発方針、`development/work/` は一時的な作業記録に使う。
 - README は簡潔にし、詳細が必要な項目から関連文書へリンクする。
 - ドキュメントは実装・設定・既存資料を確認して書く。確認できた事実、設計意図、将来構想を区別し、不明点を推測で補わない。
 - パスやリンクは実在を確認する。コード例やコマンドは現行構成と一致させる。
@@ -16,4 +16,3 @@
 - Templater の実行タグや埋め込み記法を、通常の Markdown リンクへ不用意に書き換えない。
 - 生成後の `README.md` / `README.<lang>.md` は、GitHub で表示できる通常の Markdown とする。
 - インストール手順などの共通説明は、既存の部品を利用し、各 README で重複して記述しない。
-- 部品・テンプレートの編集、命名、見出しのルールは [readme-template-rules.md](./readme-template-rules.md) に従う。
