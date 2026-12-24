@@ -26,14 +26,14 @@
       </div>
     </section>
 
+    <!-- events -->
+    <TopEventSection v-for="category in visibleEventCategories" :key="category" :category="category" @edit="openEdit" />
+
     <!-- ui -->
     <TopUiSection />
 
     <!-- character -->
     <TopCharacterSection @edit="openEdit" />
-
-    <!-- events -->
-    <TopEventSection v-for="category in visibleEventCategories" :key="category" :category="category" @edit="openEdit" />
 
     <!-- 基本設定の編集ダイアログ(対象アイテムを一時選択して開く) -->
     <ItemEditDialog v-model:open="editOpen" />
