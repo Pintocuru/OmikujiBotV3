@@ -56,6 +56,9 @@ export const eventTriggersMessages = {
   platformEventsTrigger: {
     label: '対象イベント',
     description: '反応するイベント(複数選択可)',
+    info: 'Twitch・ニコニコ生放送限定のイベントです。\nYouTube等の他プラットフォームでは発火しません。',
+    twitch: 'Twitch',
+    niconico: 'ニコニコ生放送',
   },
   waitingListTrigger: {
     label: 'タイミング',

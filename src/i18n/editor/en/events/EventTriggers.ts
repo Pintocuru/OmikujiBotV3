@@ -52,6 +52,9 @@ export const eventTriggersMessages = {
   platformEventsTrigger: {
     label: 'Target events',
     description: 'Events to react to (multi-select)',
+    info: 'These events are only available on Twitch and Niconico Live.\nThey never fire on YouTube or other platforms.',
+    twitch: 'Twitch',
+    niconico: 'Niconico Live',
   },
   waitingListTrigger: {
     label: 'Timing',
