@@ -23,6 +23,14 @@ export const lucideIconMap = {
   Bell: L.Bell,
   Megaphone: L.Megaphone,
   Gift: L.Gift,
+  Play: L.Play,
+  Flag: L.Flag,
+  Flame: L.Flame,
+  Star: L.Star,
+  Coins: L.Coins,
+  ShoppingBag: L.ShoppingBag,
+  TrendingUp: L.TrendingUp,
+  ArrowRight: L.ArrowRight,
 
   // ── 構造・レイアウト・ドキュメント ──
   Layers: L.Layers,

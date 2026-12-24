@@ -1,51 +1,34 @@
 <!-- src/editor/parts/IconRadioGroup.vue -->
 <template>
-  <div class="flex" :class="compact ? '' : 'flex-wrap'" role="radiogroup" :aria-label="ariaLabel">
-    <button
+  <div class="flex flex-wrap gap-1" role="radiogroup" :aria-label="ariaLabel">
+    <IconOptionButton
       v-if="allowEmpty"
-      type="button"
       role="radio"
-      :aria-checked="modelValue === ''"
-      class="flex flex-col items-center rounded-lg transition cursor-pointer"
-      :class="[
-        'p-1 gap-1',
-        modelValue === '' ? 'bg-primary text-primary-content' : 'border-2 border-base-300 hover:border-primary',
-      ]"
-      :aria-label="emptyLabel ?? t('common.none')"
+      icon="Ban"
+      :label="emptyLabel ?? t('common.none')"
+      :selected="modelValue === ''"
+      :compact="compact"
       @click="modelValue = ''"
-    >
-      <div class="flex items-center justify-center">
-        <component :is="resolveLucideIcon('Ban')" class="w-5 h-5" />
-      </div>
-      <span v-if="!compact" class="text-xs truncate">{{ emptyLabel ?? t('common.none') }}</span>
-    </button>
-
-    <div v-for="key in keys" :key="key" class="tooltip flex-1 min-w-0" :data-tip="t(`${i18nBase(key)}.description`)">
-      <button
-        type="button"
-        role="radio"
-        :aria-checked="modelValue === key"
-        class="flex flex-col items-center rounded-lg transition cursor-pointer w-full py-2"
-        :class="[
-          'p-1 gap-1',
-          modelValue === key ? 'bg-primary text-primary-content' : 'border-2 border-base-300 hover:border-primary',
-        ]"
-        :aria-label="t(`${i18nBase(key)}.label`)"
-        @click="modelValue = key"
-      >
-        <div class="flex items-center justify-center w-6 h-6">
-          <component :is="resolveLucideIcon(icons[key])" class="w-6 h-6" />
-        </div>
-        <span v-if="!compact" class="text-xs truncate">{{ t(`${i18nBase(key)}.label`) }}</span>
-      </button>
-    </div>
+    />
+    <IconOptionButton
+      v-for="key in keys"
+      :key="key"
+      role="radio"
+      :icon="icons[key]"
+      :label="t(`${i18nBase(key)}.label`)"
+      :description="t(`${i18nBase(key)}.description`)"
+      :selected="modelValue === key"
+      :compact="compact"
+      @click="modelValue = key"
+    />
   </div>
 </template>
 
 <script setup lang="ts" generic="K extends string">
   import { computed } from 'vue'
   import { useI18n } from 'vue-i18n'
-  import { resolveLucideIcon, type LucideIconName } from '@/common/LucideIcon/useLucideIcon'
+  import type { LucideIconName } from '@/common/LucideIcon/useLucideIcon'
+  import IconOptionButton from '@/editor/parts/IconOptionButton.vue'
 
   const props = withDefaults(
     defineProps<{

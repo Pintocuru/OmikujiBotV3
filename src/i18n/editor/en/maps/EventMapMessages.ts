@@ -2,55 +2,70 @@
 export const eventMapMessages = {
   mapText: {
     surveyTiming: {
-      start: { label: 'Start' },
-      update: { label: 'Voting' },
-      finish: { label: 'Finish' },
+      start: { label: 'Start', description: 'When a poll starts' },
+      update: { label: 'Voting', description: 'When votes change during the poll (YouTube only)' },
+      finish: { label: 'Finish', description: 'When a poll finishes' },
     },
     platformEventKind: {
       raid: {
         label: 'Raid',
+        description: 'When viewers arrive via a raid',
       },
       sub: {
         label: 'Subscribe',
+        description: 'When someone subscribes',
       },
       resub: {
         label: 'Resubscribe',
+        description: 'When someone subscribes',
       },
       subgift: {
         label: 'Gift sub',
+        description: 'When someone gifts a sub',
       },
       watchStreak: {
         label: 'Watch streak',
+        description: 'When a watch streak milestone is reached',
       },
       milestone: {
         label: 'Milestone',
+        description: 'When a viewer milestone is reached',
       },
       adBreak: {
         label: 'Ad break',
+        description: 'Ad break start/end and similar',
       },
       redirect: {
         label: 'Redirect',
+        description: 'When redirecting to another stream',
       },
       nicoad: {
         label: 'Nico ad',
+        description: 'When a Nico ad is placed',
       },
       cruise: {
         label: 'Cruise',
+        description: 'When viewers arrive via cruise',
       },
       ichiba: {
         label: 'Ichiba',
+        description: 'When an item is posted to Ichiba',
       },
       programExtended: {
         label: 'Program extended',
+        description: 'When the program is extended',
       },
       rankingIn: {
         label: 'Ranking in',
+        description: 'When entering a ranking',
       },
       rankingUpdated: {
         label: 'Ranking updated',
+        description: 'When a ranking updates',
       },
       visited: {
         label: 'Visit',
+        description: 'When a viewer visits',
       },
     },
     waitingListTiming: {

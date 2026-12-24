@@ -9,26 +9,19 @@
     <div class="flex flex-col gap-3">
       <div v-for="group in kindGroups" :key="group.labelKey">
         <div class="mb-1 text-xs font-bold opacity-70">{{ t(group.labelKey) }}</div>
-        <div class="flex flex-wrap gap-2">
-          <label v-for="key in group.kinds" :key="key" class="cursor-pointer">
-            <input type="checkbox" class="hidden" :checked="modelValue.kinds.includes(key)" @change="toggle(key)" />
-            <span
-              class="badge badge-lg select-none"
-              :class="modelValue.kinds.includes(key) ? 'badge-primary' : 'badge-ghost'"
-            >
-              {{ t(`mapText.platformEventKind.${key}.label`) }}
-            </span>
-          </label>
-        </div>
+        <IconCheckGroup v-model="kinds" i18n-prefix="mapText.platformEventKind" :icons="kindIcons" :keys="group.kinds" />
       </div>
     </div>
   </SettingItem>
 </template>
 
 <script setup lang="ts">
+  import { computed } from 'vue'
   import { useI18n } from 'vue-i18n'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
   import SettingItem from '@/editor/parts/SettingItem.vue'
+  import IconCheckGroup from '@/editor/parts/IconCheckGroup.vue'
+  import type { LucideIconName } from '@/common/LucideIcon/useLucideIcon'
   import { PlatformEventKindType, PlatformEventsTriggerType } from '@/types/OmikujiData'
 
   const { t } = useI18n()
@@ -51,11 +44,29 @@
     },
   ]
 
-  const toggle = (key: PlatformEventKindType) => {
-    if (!props.selectedItemKey) return
-    const set = new Set(props.modelValue.kinds)
-    if (set.has(key)) set.delete(key)
-    else set.add(key)
-    updateEventProperty('platformEvents', props.selectedItemKey, 'trigger', { ...props.modelValue, kinds: [...set] })
+  const kindIcons: Record<PlatformEventKindType, LucideIconName> = {
+    raid: 'Users',
+    sub: 'Star',
+    resub: 'Repeat',
+    subgift: 'Gift',
+    watchStreak: 'Flame',
+    milestone: 'Flag',
+    adBreak: 'Megaphone',
+    redirect: 'ArrowRight',
+    nicoad: 'Coins',
+    cruise: 'Rocket',
+    ichiba: 'ShoppingBag',
+    programExtended: 'Clock',
+    rankingIn: 'Trophy',
+    rankingUpdated: 'TrendingUp',
+    visited: 'UserPlus',
   }
+
+  const kinds = computed<PlatformEventKindType[]>({
+    get: () => props.modelValue.kinds,
+    set: (value) => {
+      if (!props.selectedItemKey) return
+      updateEventProperty('platformEvents', props.selectedItemKey, 'trigger', { ...props.modelValue, kinds: value })
+    },
+  })
 </script>

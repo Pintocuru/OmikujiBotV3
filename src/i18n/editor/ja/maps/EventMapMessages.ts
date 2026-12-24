@@ -2,55 +2,70 @@
 export const eventMapMessages = {
   mapText: {
     surveyTiming: {
-      start: { label: '開始' },
-      update: { label: '募集中' },
-      finish: { label: '終了' },
+      start: { label: '開始', description: 'アンケートが開始したとき' },
+      update: { label: '募集中', description: '募集中に票数が変動したとき(YouTubeのみ)' },
+      finish: { label: '終了', description: 'アンケートが終了したとき' },
     },
     platformEventKind: {
       raid: {
         label: 'レイド',
+        description: '他の配信からレイドで視聴者が来たとき',
       },
       sub: {
         label: 'サブスク',
+        description: 'サブスクに加入したとき',
       },
       resub: {
         label: 'サブスク継続',
+        description: 'サブスクに加入したとき',
       },
       subgift: {
         label: 'サブスクギフト',
+        description: 'サブスクをギフトしたとき',
       },
       watchStreak: {
         label: '連続視聴',
+        description: '連続視聴の節目に達したとき',
       },
       milestone: {
         label: 'マイルストーン',
+        description: '視聴者マイルストーンに達したとき',
       },
       adBreak: {
         label: '広告期間',
+        description: '広告期間の開始・終了など',
       },
       redirect: {
         label: 'リダイレクト',
+        description: '他の配信へリダイレクトしたとき',
       },
       nicoad: {
         label: 'ニコニ広告',
+        description: 'ニコニ広告が入ったとき',
       },
       cruise: {
         label: 'クルーズ',
+        description: 'クルーズで視聴者が来たとき',
       },
       ichiba: {
         label: '市場',
+        description: 'ニコニ市場で商品が貼られたとき',
       },
       programExtended: {
         label: '放送延長',
+        description: '放送が延長されたとき',
       },
       rankingIn: {
         label: 'ランクイン',
+        description: 'ランキングに入ったとき',
       },
       rankingUpdated: {
         label: 'ランキング更新',
+        description: 'ランキングが更新されたとき',
       },
       visited: {
         label: '来場',
+        description: '視聴者が来場したとき',
       },
     },
     waitingListTiming: {
