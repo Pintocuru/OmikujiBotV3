@@ -18,6 +18,7 @@ import CommentTriggerEditor from '@/editor/events/comment/CommentTriggerEditor.v
 import TimerIntervalEditor from '@/editor/events/timer/TimerIntervalEditor.vue'
 import ServiceTrigger from '@/editor/events/service/ServiceTrigger.vue'
 import ReactionTriggerEditor from '@/editor/events/reaction/ReactionTriggerEditor.vue'
+import SurveyTriggerEditor from '@/editor/events/survey/SurveyTriggerEditor.vue'
 import PadTriggerEditor from '@/editor/events/pad/PadTriggerEditor.vue'
 
 import MikujiBoxEditor from '@/editor/assets/mikuji/MikujiBoxEditor.vue'
@@ -86,6 +87,11 @@ export const categoryContentMap: Record<CategoryType, CategoryContentDef> = {
     icon: categoryIconMap.reactions,
     editor: ItemEditor,
     item: triggerItem(ReactionTriggerEditor, { noticeKey: 'reactionEditor.platformNotice' }),
+  },
+  surveys: {
+    icon: categoryIconMap.surveys,
+    editor: ItemEditor,
+    item: triggerItem(SurveyTriggerEditor, { noticeKey: 'surveyEditor.platformNotice' }),
   },
   pads: {
     icon: categoryIconMap.pads,

@@ -15,6 +15,7 @@ export const categoryIconMap: Record<CategoryType, LucideIconName> = {
   timers: 'Timer',
   services: 'ThumbsUp',
   reactions: 'Smile',
+  surveys: 'ChartColumn',
   pads: 'LayoutGrid',
 
   // assets

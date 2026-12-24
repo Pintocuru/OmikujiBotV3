@@ -9,8 +9,8 @@ import ShoshunOmikuji from './ShoshunOmikuji/build'
 
 export default [
   // StrawberryChocolate,
-  // UserBoardRanking,
-  // UserScore,
+  UserBoardRanking,
+  UserScore,
   // GouseiSuika,
-  ShoshunOmikuji,
+  // ShoshunOmikuji,
 ]

@@ -21,11 +21,27 @@ type MetaListener = (payload: MetaPayload) => void
 type ServicesListener = (services: Service[]) => void
 /** meta.clear: 枠の ID(その枠のメタを消す)。null は meta.clear.all(すべて消す) */
 type MetaClearListener = (serviceId: string | null) => void
+export type SurveyPayload = {
+  platform: 'youtube' | 'niconico'
+  timing: 'start' | 'update' | 'finish'
+  data: unknown
+}
+type SurveyListener = (payload: SurveyPayload) => void
+
+const surveyActions = [
+  { action: 'yt.survey.start', platform: 'youtube', timing: 'start' },
+  { action: 'yt.survey.update', platform: 'youtube', timing: 'update' },
+  { action: 'yt.survey.finish', platform: 'youtube', timing: 'finish' },
+  { action: 'ni.survey.start', platform: 'niconico', timing: 'start' },
+  { action: 'ni.survey.finish', platform: 'niconico', timing: 'finish' },
+] as const
 
 // 接続直後に履歴として受け取るコメント数の上限
 const COMMENT_LIMIT_INITIAL = 500
 // meta のリスナーが付く前に届いた分を預かる上限
 const META_PENDING_LIMIT = 100
+// アンケートのリスナーが付く前に届いた分を預かる上限
+const SURVEY_PENDING_LIMIT = 20
 // 履歴を受け取ったあとの通常の保持数
 export const COMMENT_LIMIT_NORMAL = 100
 
@@ -34,6 +50,8 @@ const reactionListeners = new Set<ReactionListener>()
 const metaListeners = new Set<MetaListener>()
 const servicesListeners = new Set<ServicesListener>()
 const metaClearListeners = new Set<MetaClearListener>()
+const surveyListeners = new Set<SurveyListener>()
+let pendingSurveys: SurveyPayload[] = [] // リスナーが付く前に届いた分(接続時に開催中のアンケートなど)
 
 let startPromise: Promise<boolean> | null = null
 let subscriberIds: number[] = []
@@ -51,6 +69,8 @@ function buildConfig(commentLimit: number): Partial<OneSDKConfig> {
       OneSDK.PERM.REACTION,
       OneSDK.PERM.META,
       OneSDK.PERM.SERVICE,
+      OneSDK.PERM.YT_SURVEY,
+      OneSDK.PERM.NI_SURVEY,
     ]),
     mode: 'all',
     commentLimit,
@@ -105,6 +125,14 @@ function handleServices(services: Service[]): void {
   notify(servicesListeners, services)
 }
 
+function handleSurvey(payload: SurveyPayload): void {
+  if (surveyListeners.size === 0) {
+    pendingSurveys = [...pendingSurveys, payload].slice(-SURVEY_PENDING_LIMIT)
+    return
+  }
+  notify(surveyListeners, payload)
+}
+
 async function connect(): Promise<boolean> {
   try {
     await OneSDK.setup(buildConfig(COMMENT_LIMIT_INITIAL))
@@ -120,6 +148,9 @@ async function connect(): Promise<boolean> {
       OneSDK.subscribe({ action: 'meta.clear', callback: (id: string) => handleMetaClear(id) }),
       OneSDK.subscribe({ action: 'meta.clear.all', callback: () => handleMetaClear(null) }),
       OneSDK.subscribe({ action: 'services', callback: handleServices }),
+      ...surveyActions.map(({ action, platform, timing }) =>
+        OneSDK.subscribe({ action, callback: (data: unknown) => handleSurvey({ platform, timing, data }) })
+      ),
       // 接続直後の services を初期値として受け取る(services の購読だけでは初期状態が届かない場合に備える)
       OneSDK.subscribe({
         action: 'connected',
@@ -154,6 +185,7 @@ function release(): void {
   pendingMeta = null
   deliveredMetaListeners.clear()
   latestServices = null
+  pendingSurveys = []
 }
 
 /** OneSDK に接続する(接続済み・接続中なら、その結果を共有する。失敗したら次回やり直せる) */
@@ -207,6 +239,17 @@ export function addMetaListener(listener: MetaListener): () => void {
   }
 }
 
+/** アンケートのリスナーを追加する。預かっている分があれば、すぐに渡す。戻り値は解除関数 */
+export function addSurveyListener(listener: SurveyListener): () => void {
+  surveyListeners.add(listener)
+  const pending = pendingSurveys
+  pendingSurveys = []
+  for (const payload of pending) notify([listener], payload)
+  return () => {
+    surveyListeners.delete(listener)
+  }
+}
+
 /** meta.clear のリスナーを追加する。戻り値は解除関数 */
 export function addMetaClearListener(listener: MetaClearListener): () => void {
   metaClearListeners.add(listener)
@@ -234,5 +277,6 @@ if (import.meta.hot) {
     metaListeners.clear()
     servicesListeners.clear()
     metaClearListeners.clear()
+    surveyListeners.clear()
   })
 }

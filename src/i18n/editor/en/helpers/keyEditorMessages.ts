@@ -25,6 +25,7 @@ export const keyEditorMessages = {
         timers: 'Timer events',
         services: 'Stream metric events',
         reactions: 'Reaction events',
+        surveys: 'Poll events',
         pads: 'Soundboard events',
       },
     },

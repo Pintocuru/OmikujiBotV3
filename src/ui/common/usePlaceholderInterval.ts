@@ -79,6 +79,7 @@ function usePlaceholderResolver() {
       follower: meta?.follower ?? 0,
       commenter: uniqueCount,
       syoken: syoken,
+      ...appStore.surveyState.getValues(),
     })
 
     const cp = new ContentPlaceholder(appStore.data.assets.placeholders)

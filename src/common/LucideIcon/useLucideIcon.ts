@@ -31,6 +31,7 @@ export const lucideIconMap = {
   Package: L.Package, // resolver の既定値(削除しない)
   Home: L.Home,
   ListChecks: L.ListChecks,
+  ChartColumn: L.ChartColumn,
   FileText: L.FileText,
   FilePen: L.FilePen,
 

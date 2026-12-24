@@ -45,6 +45,10 @@ export const eventTriggersMessages = {
     windowDescription: 'Count reactions pressed within this many seconds',
     windowPlaceholder: 'e.g. 10',
   },
+  surveyTrigger: {
+    timingLabel: 'Timing',
+    timingDescription: 'Which point of the poll fires this event',
+  },
   timerInterval: {
     modeLabel: 'Mode',
     modeDescription: 'Run type',

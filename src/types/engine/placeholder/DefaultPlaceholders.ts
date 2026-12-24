@@ -12,6 +12,9 @@ export const defaultPlaceholderLabel = [
   'lc',
   'commenter',
   'syoken',
+  'surveyTitle',
+  'surveyTotal',
+  'surveyResult',
   'user',
   'userId',
   'price',
@@ -32,6 +35,9 @@ export const DefaultPlaceholdersMetaSchema = z.object({
   follower: z.coerce.number().default(0).catch(0),
   commenter: z.coerce.number().default(0).catch(0),
   syoken: z.coerce.number().default(0).catch(0),
+  surveyTitle: z.string().default('').catch(''),
+  surveyTotal: z.coerce.number().default(0).catch(0),
+  surveyResult: z.string().default('').catch(''),
 })
 
 export const DefaultPlaceholdersCommentSchema = z.object({

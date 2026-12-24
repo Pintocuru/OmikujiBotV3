@@ -4,6 +4,7 @@ import { useAppStore } from '@/generator/stores/useAppStore'
 import { EventTimerProcessor } from '@/generator/scripts/EventProcess/TimerProcessor'
 import { EventServiceProcessor } from '@/generator/scripts/EventProcess/ServiceProcessor'
 import { EventReactionProcessor } from '../scripts/EventProcess/ReactionProcessor'
+import { EventSurveyProcessor } from '@/generator/scripts/EventProcess/SurveyProcessor'
 import { EventPadProcessor } from '@/generator/scripts/EventProcess/PadProcessor'
 
 export function useRuleProcessor() {
@@ -21,6 +22,7 @@ export function useRuleProcessor() {
         processor.timer.stop()
         processor.service.stop()
         processor.reaction.stop()
+        processor.survey.stop()
         processor.pad.stop()
       }
       console.log('🔄 RuleProcessor起動')
@@ -34,6 +36,8 @@ export function useRuleProcessor() {
       processor.service.start()
       console.log('▶️ リアクションイベント起動')
       processor.reaction.start()
+      console.log('▶️ アンケートイベント起動')
+      processor.survey.start()
       console.log('▶️ ポン出しイベント起動')
       processor.pad.start()
     },
@@ -46,6 +50,7 @@ export function useRuleProcessor() {
     processor.timer.stop()
     processor.service.stop()
     processor.reaction.stop()
+    processor.survey.stop()
     processor.pad.stop()
   })
 }
@@ -57,6 +62,7 @@ function createRuleProcessor() {
   const timer = new EventTimerProcessor()
   const service = new EventServiceProcessor()
   const reaction = new EventReactionProcessor()
+  const survey = new EventSurveyProcessor()
   const pad = new EventPadProcessor()
 
   return {
@@ -71,6 +77,10 @@ function createRuleProcessor() {
     reaction: {
       start: reaction.startReactions.bind(reaction),
       stop: reaction.stopReactions.bind(reaction),
+    },
+    survey: {
+      start: survey.startSurveys.bind(survey),
+      stop: survey.stopSurveys.bind(survey),
     },
     pad: {
       start: pad.startPads.bind(pad),

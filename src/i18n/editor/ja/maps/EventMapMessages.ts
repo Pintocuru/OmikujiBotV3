@@ -1,6 +1,11 @@
 // src/i18n/editor/ja/maps/EventMapMessages.ts
 export const eventMapMessages = {
   mapText: {
+    surveyTiming: {
+      start: { label: '開始' },
+      update: { label: '募集中' },
+      finish: { label: '終了' },
+    },
     reactionCondition: {
       milestone: {
         label: '増加した',

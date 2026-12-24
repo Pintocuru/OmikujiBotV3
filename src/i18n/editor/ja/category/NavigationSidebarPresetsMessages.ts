@@ -31,6 +31,9 @@ export const navigationSidebarPresetsMessages = {
       },
       heartSurge: { label: 'ハート盛り上がり', description: 'ハートが盛り上がったらお礼を伝える' },
     },
+    surveys: {
+      surveyAnnounce: { label: 'アンケート告知と結果発表', description: '開始で告知し、終了で結果を発表' },
+    },
     mikuji: {
       omikuji5: { label: 'おみくじ(5段階)', description: '大吉〜凶の5段階のおみくじ箱です' },
       fortune: {

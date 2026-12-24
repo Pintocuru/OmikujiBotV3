@@ -19,6 +19,7 @@ function buildBasePlaceholders(store: AppStore): Record<string, string | number>
     follower: meta?.follower ?? 0,
     commenter: userStats.getUniqueCount(),
     syoken: streamStats.getStats().syoken,
+    ...store.surveyState.getValues(),
   })
 }
 

@@ -31,6 +31,12 @@ export const navigationSidebarPresetsMessages = {
       reactionSurge: { label: 'Reaction surge', description: 'Show "It\'s heating up~" at 50 reactions in 10 seconds' },
       heartSurge: { label: 'Heart surge', description: 'Thank when hearts surge' },
     },
+    surveys: {
+      surveyAnnounce: {
+        label: 'Poll notice and result',
+        description: 'Announce on start and report the result on finish',
+      },
+    },
     mikuji: {
       omikuji5: { label: 'Fortune (5 tiers)', description: 'Five-tier fortune box from great luck to bad' },
       fortune: {

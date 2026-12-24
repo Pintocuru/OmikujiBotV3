@@ -26,6 +26,7 @@ export const keyEditorMessages = {
         timers: 'タイマーイベント',
         services: '配信数値イベント',
         reactions: 'リアクションイベント',
+        surveys: 'アンケートイベント',
         pads: 'ポン出しイベント',
       },
     },

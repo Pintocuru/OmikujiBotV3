@@ -6,13 +6,14 @@ import {
   PadEventSchema,
   ReactionEventSchema,
   ServiceEventSchema,
+  SurveyEventSchema,
   TimerEventSchema,
 } from '@/types/OmikujiData/events/EventSchema'
 
 /**
  * eventCategory
  */
-export const eventCategory = ['comments', 'timers', 'services', 'reactions', 'pads'] as const
+export const eventCategory = ['comments', 'timers', 'services', 'reactions', 'surveys', 'pads'] as const
 export type EventCategoryType = (typeof eventCategory)[number]
 
 // カテゴリごとのスキーマ(eventCategory に足し忘れ・書き忘れがあると型エラーになる)
@@ -21,6 +22,7 @@ export const EventCategorySchemaMap = {
   timers: TimerEventSchema,
   services: ServiceEventSchema,
   reactions: ReactionEventSchema,
+  surveys: SurveyEventSchema,
   pads: PadEventSchema,
 } as const satisfies Record<EventCategoryType, z.ZodType>
 
@@ -35,6 +37,7 @@ const eventCategoryShape = {
   timers: normalizedArray(TimerEventSchema, 'events.timers'),
   services: normalizedArray(ServiceEventSchema, 'events.services'),
   reactions: normalizedArray(ReactionEventSchema, 'events.reactions'),
+  surveys: normalizedArray(SurveyEventSchema, 'events.surveys'),
   pads: normalizedArray(PadEventSchema, 'events.pads'),
 } satisfies Record<EventCategoryType, z.ZodType>
 

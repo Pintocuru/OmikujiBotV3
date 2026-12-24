@@ -11,7 +11,7 @@ export const makeData = (
   return {
     jsonMerge: [],
     ...rest,
-    events: { comments: [], timers: [], services: [], reactions: [], pads: [], ...events },
+    events: { comments: [], timers: [], services: [], reactions: [], surveys: [], pads: [], ...events },
     assets: { mikuji: {}, scenarios: {}, placeholders: {}, characters: {}, ...assets },
   } as unknown as OmikujiDataType
 }

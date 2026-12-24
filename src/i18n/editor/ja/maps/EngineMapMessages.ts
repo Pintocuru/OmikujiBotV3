@@ -13,6 +13,9 @@ export const engineMapMessages = {
       userId: { label: 'コメントしたユーザーID', short: '【ユーザーID】' },
       price: { label: 'ギフト金額', short: '【ギフト金額】' },
       giftCount: { label: 'ギフトの個数', short: '【メンバーギフト数】' },
+      surveyTitle: { label: 'アンケートのタイトル', short: '【アンケート題】' },
+      surveyTotal: { label: 'アンケートの総票数', short: '【総票数】' },
+      surveyResult: { label: 'アンケートの結果', short: '【アンケート結果】' },
     },
   },
 } as const

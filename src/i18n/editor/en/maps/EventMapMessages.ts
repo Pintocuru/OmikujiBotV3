@@ -1,6 +1,11 @@
 // src/i18n/editor/en/maps/EventMapMessages.ts
 export const eventMapMessages = {
   mapText: {
+    surveyTiming: {
+      start: { label: 'Start' },
+      update: { label: 'Voting' },
+      finish: { label: 'Finish' },
+    },
     reactionCondition: {
       milestone: {
         label: 'Increased',

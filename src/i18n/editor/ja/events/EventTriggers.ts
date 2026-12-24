@@ -49,6 +49,10 @@ export const eventTriggersMessages = {
     windowDescription: 'この秒数以内に押された回数で判定',
     windowPlaceholder: '例：10',
   },
+  surveyTrigger: {
+    timingLabel: 'タイミング',
+    timingDescription: 'アンケートのどの時点で発動するか',
+  },
   timerInterval: {
     modeLabel: 'モード',
     modeDescription: '実行タイプ',

@@ -13,6 +13,9 @@ export const engineMapMessages = {
       userId: { label: 'Commenting user ID', short: '[User ID]' },
       price: { label: 'Gift amount', short: '[Gift amount]' },
       giftCount: { label: 'Gift count', short: '[Member gifts]' },
+      surveyTitle: { label: 'Poll title', short: '[Poll title]' },
+      surveyTotal: { label: 'Poll total votes', short: '[Total votes]' },
+      surveyResult: { label: 'Poll result', short: '[Poll result]' },
     },
   },
 } as const
