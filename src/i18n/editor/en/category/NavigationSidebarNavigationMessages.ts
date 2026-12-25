@@ -18,6 +18,9 @@ export const navigationSidebarNavigationMessages = {
       untaggedTip: 'Show only items without tags',
       count: '{matched} of {total} match',
       clearTip: 'Clear selection',
+      expandTip: 'Show remaining tags',
+      collapse: 'Close',
+      collapseTip: 'Collapse tag list',
     },
     create: {
       button: 'New',
