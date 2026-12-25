@@ -30,6 +30,10 @@ export const lucideIconMap = {
   Coins: L.Coins,
   ShoppingBag: L.ShoppingBag,
   TrendingUp: L.TrendingUp,
+  Equal: L.Equal,
+  ArrowDownToLine: L.ArrowDownToLine,
+  ArrowUpToLine: L.ArrowUpToLine,
+  TrendingDown: L.TrendingDown,
   ArrowRight: L.ArrowRight,
 
   // ── 構造・レイアウト・ドキュメント ──

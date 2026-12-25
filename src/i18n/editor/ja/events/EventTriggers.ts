@@ -14,9 +14,9 @@ export const eventTriggersMessages = {
   serviceTrigger: {
     conditionLabel: '適用する発動条件',
     conditions: {
-      upVote: '👍高評価',
-      viewer: '👀視聴者数',
-      follower: '⭐登録者数',
+      upVote: { label: '高評価', description: '高評価数の変化を監視' },
+      viewer: { label: '視聴者数', description: '視聴者数の変化を監視' },
+      follower: { label: '登録者数', description: '登録者数が増えたときに発火' },
     },
     conditionDescription: '監視するメタデータ',
     upVoteLabel: '高評価数',

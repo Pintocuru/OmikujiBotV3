@@ -2,16 +2,8 @@
 <template>
   <SettingItem :icon="icon" :label="label" :description="description">
     <!-- 比較方法 -->
-    <div class="flex flex-wrap gap-2 pb-2">
-      <select
-        :value="modelValue?.comparison"
-        @change="updateField('comparison', ($event.target as HTMLSelectElement).value)"
-        class="select select-sm flex-1"
-      >
-        <option v-for="key in comparisonOptions" :key="key" :value="key">
-          {{ t(`mapText.serviceCondition.${key}.label`) }}
-        </option>
-      </select>
+    <div class="pb-2">
+      <IconRadioGroup v-model="comparison" i18n-prefix="mapText.serviceCondition" :icons="comparisonIcons" :keys="comparisonOptions" />
     </div>
 
     <!-- 数値入力（特定の比較方法のみ） -->
@@ -26,10 +18,6 @@
       />
     </div>
 
-    <!-- 説明テキスト -->
-    <p v-if="comparisonDescription" class="text-xs opacity-70 mt-1">
-      {{ comparisonDescription }}
-    </p>
   </SettingItem>
 </template>
 
@@ -45,8 +33,9 @@
     serviceConditions,
   } from '@/types/OmikujiData'
   import { LucideIconName } from '@/common/LucideIcon/useLucideIcon'
+  import IconRadioGroup from '@/editor/parts/IconRadioGroup.vue'
 
-  const { t, te } = useI18n()
+  const { t } = useI18n()
   const props = defineProps<{
     modelValue?: ServiceConditionType
     label: string
@@ -90,12 +79,22 @@
     }
   })
 
-  const comparisonDescription = computed(() => {
-    const comparison = props.modelValue?.comparison
-    if (!comparison) return ''
-    return te(`mapText.serviceCondition.${comparison}.description`)
-      ? t(`mapText.serviceCondition.${comparison}.description`)
-      : ''
+
+  const comparisonIcons: Record<ServiceComparisonConditionType, LucideIconName> = {
+    changed: 'RefreshCw',
+    increased: 'TrendingUp',
+    decreased: 'TrendingDown',
+    greaterThanPeak: 'Trophy',
+    lowerBound: 'ArrowUpToLine',
+    upperBound: 'ArrowDownToLine',
+    equal: 'Equal',
+    loop: 'Repeat',
+  }
+  const comparison = computed<ServiceComparisonConditionType | ''>({
+    get: () => props.modelValue?.comparison ?? 'changed',
+    set: (value) => {
+      if (value !== '') updateField('comparison', value)
+    },
   })
 
   const updateField = (field: 'comparison' | 'value', value: string | number) => {
