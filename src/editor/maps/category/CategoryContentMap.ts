@@ -90,12 +90,12 @@ export const categoryContentMap: Record<CategoryType, CategoryContentDef> = {
   reactions: {
     icon: categoryIconMap.reactions,
     editor: ItemEditor,
-    item: triggerItem(ReactionTriggerEditor, { noticeKey: 'reactionEditor.platformNotice' }),
+    item: triggerItem(ReactionTriggerEditor),
   },
   surveys: {
     icon: categoryIconMap.surveys,
     editor: ItemEditor,
-    item: triggerItem(SurveyTriggerEditor, { noticeKey: 'surveyEditor.platformNotice' }),
+    item: triggerItem(SurveyTriggerEditor),
   },
   platformEvents: {
     icon: categoryIconMap.platformEvents,
@@ -120,7 +120,7 @@ export const categoryContentMap: Record<CategoryType, CategoryContentDef> = {
   pads: {
     icon: categoryIconMap.pads,
     editor: ItemEditor,
-    item: triggerItem(PadTriggerEditor, { noticeKey: 'padEditor.notice' }),
+    item: triggerItem(PadTriggerEditor),
   },
 
   // assets

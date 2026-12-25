@@ -2,11 +2,6 @@
 <!-- Events / Assets の 1 セクションのカテゴリ共通のエディター。中身は categoryContentMap の item で決まる -->
 <template>
   <template v-if="selectedRecord">
-    <!-- 補足(プラットフォームの注意など) -->
-    <InformationCard v-if="content.noticeKey" variant="info" class="mt-4 p-4">
-      {{ t(content.noticeKey) }}
-    </InformationCard>
-
     <SubSection
       v-if="!isDisabled"
       :icon="content.section.icon"
@@ -24,18 +19,15 @@
 <script setup lang="ts">
   import { computed } from 'vue'
   import { storeToRefs } from 'pinia'
-  import { useI18n } from 'vue-i18n'
   import type { BaseRecordType } from '@/types/core'
   import type { ItemContentDef } from '@/editor/types/apps'
   import { useNavigationStore } from '@/editor/stores/useNavigationStore'
   import { useSelectedRecord } from '@/editor/content/composables/useSelectedRecord'
   import DisabledEventNotice from './DisabledEventNotice.vue'
-  import InformationCard from '@/editor/parts/InformationCard.vue'
   import SubSection from '@/editor/parts/SubSection.vue'
 
   const props = defineProps<{ content: ItemContentDef }>()
 
-  const { t } = useI18n()
   const { selectedItemKey } = storeToRefs(useNavigationStore())
   const { selectedRecord } = useSelectedRecord()
 

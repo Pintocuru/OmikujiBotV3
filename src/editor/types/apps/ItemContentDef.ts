@@ -18,6 +18,4 @@ export type ItemContentDef = {
   modelField?: string | null
   /** アイテムのキー(events は id)を受け取る子エディターの props 名。受け取らないなら省略 */
   keyProp?: string
-  /** セクションの上に出す補足(InformationCard)。アイテムが無効でも出す。値は i18n キー */
-  noticeKey?: string
 }

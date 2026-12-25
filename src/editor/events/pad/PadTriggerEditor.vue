@@ -1,5 +1,10 @@
 <!-- src/editor/events/pad/PadTriggerEditor.vue -->
 <template>
+  <!-- 補足(プラットフォームの注意など) -->
+  <InformationCard variant="info" class="mb-4 p-4">
+    {{ t('padEditor.notice') }}
+  </InformationCard>
+
   <SettingItem icon="LayoutGrid" labelKey="padTrigger.padLabel" descriptionKey="padTrigger.padDescription">
     <!-- グリッドサイズ切り替えタブ -->
     <div role="tablist" aria-label="グリッドサイズ" class="mb-2 flex w-fit gap-1 border-b border-base-300">
@@ -49,6 +54,7 @@
   import { padIds, type PadIdType, type PadTriggerType } from '@/types/OmikujiData'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
   import SettingItem from '@/editor/parts/SettingItem.vue'
+  import InformationCard from '@/editor/parts/InformationCard.vue'
 
   const { t } = useI18n()
   const props = defineProps<{

@@ -1,5 +1,10 @@
 <!-- src/editor/events/reaction/ReactionTriggerEditor.vue -->
 <template>
+  <!-- 補足(プラットフォームの注意など) -->
+  <InformationCard variant="info" class="mb-4 p-4">
+    {{ t('reactionEditor.platformNotice') }}
+  </InformationCard>
+
   <!-- リアクション選択 -->
   <SettingItem
     icon="ThumbsUp"
@@ -60,6 +65,7 @@
   import { computed } from 'vue'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
   import SettingItem from '@/editor/parts/SettingItem.vue'
+  import InformationCard from '@/editor/parts/InformationCard.vue'
   import IconRadioGroup from '@/editor/parts/IconRadioGroup.vue'
   import type { LucideIconName } from '@/common/LucideIcon/useLucideIcon'
   import { ReactionKeyType, ReactionTriggerType, reactionConditions } from '@/types/OmikujiData'
