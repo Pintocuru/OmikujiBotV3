@@ -21,19 +21,6 @@
       >
         <span class="truncate max-w-32">{{ tag }}</span>
       </button>
-
-      <!-- 付け忘れの点検用 -->
-      <button
-        type="button"
-        class="btn btn-xs h-6 min-h-0 rounded-full border px-2 font-normal"
-        :class="selectedTag === TAG_FILTER_NONE ? 'btn-primary' : 'btn-ghost border-base-content/20 opacity-70 hover:opacity-100'"
-        :aria-pressed="selectedTag === TAG_FILTER_NONE"
-        :title="t('navigation.tagFilter.untaggedTip')"
-        @click="selectedTag === TAG_FILTER_NONE ? clearTag() : setTag(TAG_FILTER_NONE)"
-      >
-        <TagOff class="w-3 h-3 shrink-0" />
-        <span>{{ t('navigation.tagFilter.untagged') }}</span>
-      </button>
     </div>
 
     <!-- 該当件数(events + assets 全体) -->
@@ -45,9 +32,8 @@
 
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
-  import { TagOff } from '@lucide/vue'
   import { useTagSuggestions } from '@/editor/stores/useTagSuggestions'
-  import { useTagFilter, TAG_FILTER_NONE } from './composables/useTagFilter'
+  import { useTagFilter } from './composables/useTagFilter'
 
   const { t } = useI18n()
 
