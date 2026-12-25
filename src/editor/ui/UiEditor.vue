@@ -66,6 +66,7 @@
       section: 'commonStyle',
       icon: 'Palette' as const,
       labelKey: 'uiSettings.editorSections.common.label',
+      descriptionKey: 'uiSettings.editorSections.common.description',
       component: markRaw(FontFamilyEditor),
     },
     // レイアウト選択: 登録済みレイアウトが2つ以上のとき

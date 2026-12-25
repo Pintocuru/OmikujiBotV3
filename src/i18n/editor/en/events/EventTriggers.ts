@@ -52,7 +52,6 @@ export const eventTriggersMessages = {
     secondUnit: 's',
     windowLabel: 'Recent seconds',
     windowDescription: 'Count reactions pressed within this many seconds',
-    windowPlaceholder: 'e.g. 10',
   },
   surveyTrigger: {
     timingLabel: 'Timing',
