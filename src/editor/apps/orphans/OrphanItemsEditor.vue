@@ -12,7 +12,7 @@
   <div v-else class="space-y-4">
     <InformationCard variant="warning" icon="Sparkles">
       <p>
-        {{ t('orphans.criteria') }}<br />
+        {{ t('orphans.trigger') }}<br />
         {{ t('orphans.caution') }}
       </p>
     </InformationCard>

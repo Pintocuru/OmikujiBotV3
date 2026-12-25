@@ -4,22 +4,22 @@
     <!-- 追加発動条件の有効化 -->
     <SettingItem
       icon="Filter"
-      labelKey="omikujiItem.priority.criteria.label"
-      descriptionKey="omikujiItem.priority.criteria.description"
+      labelKey="omikujiItem.priority.trigger.label"
+      descriptionKey="omikujiItem.priority.trigger.description"
     >
       <label class="label cursor-pointer gap-2">
         <input
           type="checkbox"
           class="toggle toggle-primary"
-          :checked="hasCriteria"
-          @change="setCriteriaEnabled(($event.target as HTMLInputElement).checked)"
+          :checked="hasTrigger"
+          @change="setTriggerEnabled(($event.target as HTMLInputElement).checked)"
         />
         <span>{{ t('omikujiItem.priority.enable') }}</span>
       </label>
     </SettingItem>
 
     <!-- 優先度 -->
-    <template v-if="hasCriteria">
+    <template v-if="hasTrigger">
       <SubSectionHeader
         icon="Filter"
         titleKey="omikujiItem.priority.sectionTitle"
@@ -49,7 +49,7 @@
       </SettingItem>
 
       <!-- 発動条件 -->
-      <OmikujiConditionCriteria :omikujiItem="omikujiItem" @update="emit('update', $event)" />
+      <OmikujiConditionTrigger :omikujiItem="omikujiItem" @update="emit('update', $event)" />
     </template>
   </div>
 </template>
@@ -57,7 +57,7 @@
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
   import type { OmikujiItemType } from '@/types/OmikujiData/'
-  import OmikujiConditionCriteria from './OmikujiConditionCriteria.vue'
+  import OmikujiConditionTrigger from './OmikujiConditionTrigger.vue'
   import SubSectionHeader from '@/editor/parts/SubSectionHeader.vue'
   import SettingItem from '@/editor/parts/SettingItem.vue'
   import { useOmikujiLottery } from '../../composables/useOmikujiLottery'
@@ -66,7 +66,7 @@
   const emit = defineEmits<{ update: [item: OmikujiItemType] }>()
   const { t } = useI18n()
 
-  const { hasCriteria, isPriority, setCriteriaEnabled, setPriority } = useOmikujiLottery(
+  const { hasTrigger, isPriority, setTriggerEnabled, setPriority } = useOmikujiLottery(
     () => props.omikujiItem,
     (i) => emit('update', i)
   )

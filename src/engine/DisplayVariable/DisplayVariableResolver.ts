@@ -31,7 +31,6 @@ export class DisplayVariableResolver {
       if (step.kind === 'message') {
         return {
           ...step,
-          message: this.resolve(step.message),
           slots: Object.fromEntries(Object.entries(step.slots).map(([k, v]) => [k, this.resolve(v)])),
         }
       }

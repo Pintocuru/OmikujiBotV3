@@ -13,7 +13,7 @@ import { drawOmikuji } from '@/engine/DrawOmikuji/DrawOmikuji'
 import { BotMessageType } from '@/types/generator'
 import { OmikujiResultProcessor } from '@/engine/OmikujiResult/OmikujiResultProcessor'
 import { useGetAssetData } from '@/editor/stores/useGetAssetData'
-import { checkCriteriaTriggers } from '@/generator/scripts/trigger/TriggerChecker'
+import { checkAllTriggers } from '@/generator/scripts/trigger/TriggerChecker'
 import i18n from '@/i18n/editorI18n'
 
 const t = (key: string, named?: Record<string, unknown>) => (named ? i18n.global.t(key, named) : i18n.global.t(key))
@@ -67,7 +67,7 @@ export function useTestPost() {
 
   /**
    * おみくじ箱から抽選して実行する(本番の CommentProcessor と同じ流れ)
-   * criteria で絞り込み(テスト用コメントで判定) → 抽選 → control / steps
+   * trigger で絞り込み(テスト用コメントで判定) → 抽選 → control / steps
    * クールダウンは適用しない(続けてテストできるように)
    */
   const postTestMikuji = async (mikujiKey: string) => {
@@ -75,8 +75,8 @@ export function useTestPost() {
     if (!mikujiBox) return
 
     const candidates = mikujiBox.omikuji.filter((item) => {
-      const criteria = item.lottery.criteria
-      return !criteria || checkCriteriaTriggers(MOCK_COMMENT, criteria, managerStore.isServerConnected)
+      const trigger = item.lottery.trigger
+      return !trigger || checkAllTriggers(MOCK_COMMENT, trigger, managerStore.isServerConnected)
     })
     const omikujiItem = drawOmikuji(candidates)
 

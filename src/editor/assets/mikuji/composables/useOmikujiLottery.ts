@@ -1,31 +1,25 @@
 // src/editor/assets/mikuji/composables/useOmikujiLottery.ts
 import { computed } from 'vue'
-import {
-  CriteriaThresholdSchema,
-  CriteriaThresholdType,
-  CriteriaThresholdCondition,
-  OmikujiLotteryType,
-  OmikujiItemType,
-} from '@/types/OmikujiData/'
+import { CommentTriggerSchema, CommentTriggerType, OmikujiLotteryType, OmikujiItemType } from '@/types/OmikujiData/'
 
-const defaultCriteria = () => CriteriaThresholdSchema.parse({})
+const defaultTrigger = () => CommentTriggerSchema.parse({})
 
 export function useOmikujiLottery(getItem: () => OmikujiItemType, emitUpdate: (item: OmikujiItemType) => void) {
   const lottery = computed(() => getItem().lottery)
-  const hasCriteria = computed(() => lottery.value.criteria !== null)
+  const hasTrigger = computed(() => lottery.value.trigger !== null)
   const isPriority = computed(() => lottery.value.isPriority)
-  const criteria = computed(() => lottery.value.criteria ?? defaultCriteria())
+  const trigger = computed(() => lottery.value.trigger ?? defaultTrigger())
 
   const emitLottery = (next: OmikujiLotteryType) => {
     emitUpdate({ ...getItem(), lottery: next } as OmikujiItemType)
   }
 
   // 条件なし / 条件あり(通常) に切り替える。優先は必ず解除される
-  const setCriteriaEnabled = (enabled: boolean) => {
+  const setTriggerEnabled = (enabled: boolean) => {
     emitLottery({
       isPriority: false,
       weight: lottery.value.weight,
-      criteria: enabled ? criteria.value : null,
+      trigger: enabled ? trigger.value : null,
     })
   }
 
@@ -34,31 +28,16 @@ export function useOmikujiLottery(getItem: () => OmikujiItemType, emitUpdate: (i
     const weight = lottery.value.weight
     emitLottery(
       value
-        ? { isPriority: true, weight, criteria: criteria.value }
-        : { isPriority: false, weight, criteria: criteria.value }
+        ? { isPriority: true, weight, trigger: trigger.value }
+        : { isPriority: false, weight, trigger: trigger.value }
     )
   }
 
-  // criteria の中身だけ差し替える（isPriority はそのまま）
-  const setCriteria = (next: CriteriaThresholdType) => {
-    const weight = lottery.value.weight
-    emitLottery(
-      lottery.value.isPriority
-        ? { isPriority: true, weight, criteria: next }
-        : { isPriority: false, weight, criteria: next }
-    )
+  // trigger の中身だけ差し替える（isPriority はそのまま）
+  const setTrigger = (next: CommentTriggerType) => {
+    const { isPriority: priority, weight } = lottery.value
+    emitLottery(priority ? { isPriority: true, weight, trigger: next } : { isPriority: false, weight, trigger: next })
   }
 
-  const updateCriteriaKey = <K extends keyof CriteriaThresholdType>(key: K, value: CriteriaThresholdType[K]) =>
-    setCriteria({ ...criteria.value, [key]: value })
-
-  const toggleCondition = (condition: CriteriaThresholdCondition) => {
-    const list = criteria.value.conditions
-    setCriteria({
-      ...criteria.value,
-      conditions: list.includes(condition) ? list.filter((c) => c !== condition) : [...list, condition],
-    })
-  }
-
-  return { hasCriteria, isPriority, criteria, setCriteriaEnabled, setPriority, updateCriteriaKey, toggleCondition }
+  return { hasTrigger, isPriority, trigger, setTriggerEnabled, setPriority, setTrigger }
 }

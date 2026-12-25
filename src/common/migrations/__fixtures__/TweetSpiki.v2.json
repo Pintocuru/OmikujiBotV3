@@ -240,7 +240,7 @@
     "FirstSyokenSpiki": {
       "id": "FirstSyokenSpiki",
       "key": "FirstSyokenSpiki",
-      "name": "初見判定ちゃん",
+      "name": "初回コメント",
       "description": "처음 뵈어요!",
       "createdAt": "2025-08-16T09:51:49.474Z",
       "updatedAt": "2026-04-29T03:02:29.714Z",

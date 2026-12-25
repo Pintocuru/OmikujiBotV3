@@ -13,7 +13,11 @@ const turnNotice: PresetDefinition<'waitingList'> = {
     return {
       assets: { scenarios },
       events: [
-        { name: '順番のお知らせ', scenarioKey: key, trigger: WaitingListTriggerSchema.parse({ timings: ['turn'] }) },
+        {
+          name: '順番のお知らせ',
+          destination: { kind: 'scenario', key },
+          trigger: WaitingListTriggerSchema.parse({ timings: ['turn'] }),
+        },
       ],
     }
   },

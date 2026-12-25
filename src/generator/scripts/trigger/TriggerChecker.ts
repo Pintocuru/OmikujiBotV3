@@ -1,6 +1,6 @@
 // src/generator/scripts/trigger/TriggerChecker.ts
 import { OmikenCommentType } from '@/types/OmikenComment'
-import type { CriteriaThresholdType } from '@/types/OmikujiData'
+import type { CommentTriggerType } from '@/types/OmikujiData'
 import {
   AccessConditionType,
   CountConditionType,
@@ -56,6 +56,7 @@ export function checkAllTriggers(
     usernames?: string[]
     expression?: string
     server?: boolean
+    timeRange?: { start: number; end: number }
   },
   isServerConnected = false
 ): boolean {
@@ -69,6 +70,7 @@ export function checkAllTriggers(
     username: () => checkUsername(omiken.userName, trigger.usernames),
     // 判定式: 評価できない場合は false
     expression: () => checkExpression(omiken, trigger.expression),
+    timeRange: () => !!trigger.timeRange && checkTimeRange(trigger.timeRange.start, trigger.timeRange.end),
   }
 
   // conditions配列で指定された条件のみ実行
@@ -80,32 +82,14 @@ export function checkAllTriggers(
 }
 
 /**
- * みくじ箱の criteria 専用チェッカー。
- * timeRange は CommentCriteriaSchema のみに適用する。
- */
-export function checkCriteriaTriggers(
-  omiken: OmikenCommentType,
-  criteria: CriteriaThresholdType,
-  isServerConnected = false
-): boolean {
-  const { conditions } = criteria
-  const commonConditions = conditions.filter((condition) => condition !== 'timeRange')
-
-  if (!checkAllTriggers(omiken, { ...criteria, conditions: commonConditions }, isServerConnected)) return false
-  if (!conditions.includes('timeRange')) return true
-
-  return checkTimeRange(criteria.timeRange.start, criteria.timeRange.end)
-}
-
-/**
- * コメントイベント以外のおみくじ箱 criteria 判定。
+ * コメントイベント以外のおみくじアイテムの trigger 判定。
  * コメント・ユーザー情報を持たないイベントでは、時間帯とサーバー接続だけを評価する。
  * 既知のコメント系条件は無視し、未知の条件は安全のため不成立とする。
  */
-export function checkNonCommentCriteriaTriggers(criteria: CriteriaThresholdType, isServerConnected = false): boolean {
-  return criteria.conditions.every((condition) => {
-    if (condition === 'server') return checkServer(criteria.server, isServerConnected)
-    if (condition === 'timeRange') return checkTimeRange(criteria.timeRange.start, criteria.timeRange.end)
+export function checkNonCommentTriggers(trigger: CommentTriggerType, isServerConnected = false): boolean {
+  return trigger.conditions.every((condition) => {
+    if (condition === 'server') return checkServer(trigger.server, isServerConnected)
+    if (condition === 'timeRange') return checkTimeRange(trigger.timeRange.start, trigger.timeRange.end)
     return isCommentOnlyCondition(condition)
   })
 }

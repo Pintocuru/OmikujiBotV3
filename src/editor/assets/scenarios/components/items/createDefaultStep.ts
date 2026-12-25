@@ -1,4 +1,5 @@
 // src/editor/assets/scenarios/components/items/createDefaultStep.ts
+import { getUiMessageSpec } from '@/types/generator'
 import type { ScenarioStepKind, ScenarioStepType } from '@/types/OmikujiData'
 
 // characterKey: message / post の初期キャラ(新規ステップ追加と同じく、先頭のキャラクターを渡す)
@@ -20,7 +21,7 @@ export const createDefaultStep = (
         iconKey: 'default',
         sound: '',
         soundPath: '',
-        message: '',
+        post: getUiMessageSpec(uiKey)?.postByDefault ?? false,
       } satisfies Extract<ScenarioStepType, { kind: 'message' }>
     case 'post':
       return {

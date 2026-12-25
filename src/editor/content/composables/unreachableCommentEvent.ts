@@ -10,7 +10,7 @@ export const isUnconditionalCommentEvent = (event: CommentEventType, items: Miku
   event.isEnabled &&
   event.trigger.conditions.length === 0 &&
   (getEventTarget(event).kind === 'scenario' ||
-    !!items?.some((item) => !item.lottery.criteria || item.lottery.criteria.conditions.length === 0))
+    !!items?.some((item) => !item.lottery.trigger || item.lottery.trigger.conditions.length === 0))
 
 /**
  * 到達できないおみくじがある状態か

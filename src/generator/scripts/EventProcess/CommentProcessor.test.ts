@@ -18,7 +18,6 @@ vi.mock('@/generator/stores/useAppStore', () => ({
 vi.mock('@/manager/stores/useManagerStore', () => ({ useManagerStore: () => ({ isServerConnected: true }) }))
 vi.mock('@/generator/scripts/trigger/TriggerChecker', () => ({
   checkAllTriggers: () => true,
-  checkCriteriaTriggers: () => true,
 }))
 vi.mock('@/generator/scripts/Notice/showNotice', () => ({ describeError: String, showErrorNotice: vi.fn() }))
 vi.mock('@/generator/scripts/EventProcess/OmikujiProcessor', () => ({
@@ -28,7 +27,11 @@ vi.mock('@/generator/scripts/EventProcess/OmikujiProcessor', () => ({
   },
 }))
 
-const direct = (scenarioKey: string) => ({ isEnabled: true, name: scenarioKey, mikujiKey: '', scenarioKey })
+const direct = (scenarioKey: string) => ({
+  isEnabled: true,
+  name: scenarioKey,
+  destination: { kind: 'scenario', key: scenarioKey },
+})
 const omiken = {} as never
 const executed = () => mocks.run.mock.calls.map(([event]) => event.scenarioKey)
 

@@ -24,7 +24,7 @@ vi.mock('@/generator/scripts/Notice/showNotice', () => ({
   describeError: (error: unknown) => String(error),
 }))
 
-import { PostOmikujiService } from './PostOmikujiService'
+import { PostOmikujiService, slotsPostText } from './PostOmikujiService'
 
 const FRAME_ID = 'frame-new'
 const service = (id: string) => ({ id })
@@ -47,7 +47,7 @@ const makeService = (frameId = FRAME_ID) =>
   )
 
 const step = {
-  kind: 'message',
+  kind: 'post',
   message: 'こんにちは',
   characterKey: 'c1',
   delaySeconds: 0,
@@ -104,5 +104,19 @@ describe('PostOmikujiService: 枠の作成', () => {
     await makeService().post([step, step])
     expect(mocks.postComment).not.toHaveBeenCalled()
     expect(mocks.postSpeech).toHaveBeenCalledTimes(2)
+  })
+})
+
+describe('slotsPostText', () => {
+  const step = {
+    kind: 'message',
+    uiKey: 'kujibikiPanel',
+    post: true,
+    slots: { result: '大吉', detail: '', score: '9' },
+  }
+
+  it('投稿 ON なら postSlots の空でない値を連結し、OFF なら空', () => {
+    expect(slotsPostText(step as never)).toBe('大吉')
+    expect(slotsPostText({ ...step, post: false } as never)).toBe('')
   })
 })

@@ -18,15 +18,20 @@ describe('normalizeData: v2 -> 現行形式', () => {
     expect(issues).toEqual([])
   })
 
+  it('旧い v3 形式は読み込まない', () => {
+    expect(() => normalizeData({ meta: { dataVersion: 3.000004 } })).toThrow(/beta/)
+  })
+
   it('dataVersion が現行になる', () => {
     expect(data.meta.dataVersion).toBe(DATA_VERSION)
   })
 
-  it('イベントとみくじ箱が移行される(mikujiKey が assets.mikuji を指す)', () => {
+  it('イベントとみくじ箱が移行される(destination が assets.mikuji を指す)', () => {
     const events = Object.values(data.events).flat()
     expect(events.length).toBeGreaterThan(0)
     for (const event of events) {
-      expect(data.assets.mikuji[event.mikujiKey], `mikujiKey: ${event.mikujiKey}`).toBeDefined()
+      const key = event.destination?.key ?? ''
+      expect(data.assets.mikuji[key], `destination: ${key}`).toBeDefined()
     }
   })
 

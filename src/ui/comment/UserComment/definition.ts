@@ -8,6 +8,6 @@ export const userCommentRuntime = defineUiRuntime({
   icon: 'MessagesSquare',
   loader: () => import('@/ui/comment/UserComment/UserComment.vue'),
   // 表示は slots のみ(reply)。投稿は投稿stepが担う
-  messageSpec: { bubble: false, slots: UserCommentSlotKeys },
+  messageSpec: { slots: UserCommentSlotKeys },
   registerComponents: (select) => registerStandardUserCommentComponents(select),
 })

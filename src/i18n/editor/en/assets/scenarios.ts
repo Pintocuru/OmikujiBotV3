@@ -42,6 +42,7 @@ export const scenarioStepMessages = {
       insertKey: 'Insert {ph}',
     },
     messageSettings: {
+      post: 'Post / read aloud via OneComme',
       message: 'Message',
       slots: 'Display slots',
       noPost: 'This UI has no post message',
@@ -56,7 +57,6 @@ export const scenarioStepMessages = {
       invalidNoCharacter: 'No character is set, so this post will have no effect',
       invalidModeNone: 'The character display option is set to none, so this post will have no effect',
       addPostStep: 'Add post step',
-      convertToPostStep: 'Convert to post step',
     },
     stepsEditor: { empty: 'No steps', addFirst: 'Add first step' },
     sound: {
@@ -116,11 +116,6 @@ export const scenarioStepMessages = {
       title: 'Unregistered UI',
       message: 'UI "{uiKey}" is not registered in this build',
       description: 'Open with a matching build or plugin',
-    },
-    postOnlyUi: {
-      title: 'Post only (not displayed)',
-      message: 'UI "{uiKey}" is not displayed in this build',
-      description: 'Used only for posting to OneComme and text-to-speech',
     },
     tests: { sound: 'Test sound', wordParty: 'Test WordParty' },
     delay: { decreaseTip: 'Shorten all delays by 0.1s', label: 'Delay', increaseTip: 'Lengthen all delays by 0.1s' },

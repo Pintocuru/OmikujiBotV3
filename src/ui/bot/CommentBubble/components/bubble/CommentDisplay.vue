@@ -16,9 +16,9 @@
       >
         <div class="flex" :class="ALIGN_CLASS[align]">
           <CommentBubbleItem
-            :botName="item.bubble.name ?? ''"
-            :message="item.bubble.message"
-            :color="previewColor ?? getCharacterColor(item.bubble.characterKey) ?? undefined"
+            :botName="item.name ?? ''"
+            :message="item.slots.message"
+            :color="previewColor ?? getCharacterColor(item.characterKey ?? '') ?? undefined"
             :arrow-direction="arrow"
             :brightnessLevel="index"
             :style="{ zIndex: index }"

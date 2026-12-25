@@ -14,7 +14,7 @@ const reactionSurge: PresetDefinition<'reactions'> = {
       events: [
         {
           name: 'リアクション盛り上がり',
-          scenarioKey: key,
+          destination: { kind: 'scenario', key },
           trigger: ReactionTriggerSchema.parse({ comparison: 'windowReach', value: 50, windowSeconds: 10 }),
         },
       ],
@@ -33,7 +33,7 @@ const heartSurge: PresetDefinition<'reactions'> = {
       events: [
         {
           name: 'ハート盛り上がり',
-          scenarioKey: key,
+          destination: { kind: 'scenario', key },
           trigger: ReactionTriggerSchema.parse({
             reactions: ['heart'],
             comparison: 'windowReach',

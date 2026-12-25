@@ -160,10 +160,7 @@
           warnings.push(t('scenarioEffects.uiMissing', { key: step.uiKey }))
         }
         // 本文がない UI は、最初に入力のある slot を使う
-        summary = withName(
-          step.characterKey,
-          oneLine(step.message || Object.values(step.slots).find((value) => value !== '') || '')
-        )
+        summary = withName(step.characterKey, oneLine(Object.values(step.slots).find((value) => value !== '') ?? ''))
         break
       case 'post':
         summary = step.characterKey

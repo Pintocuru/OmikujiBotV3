@@ -10,8 +10,8 @@
       @after-leave="() => removeComment(item.id)"
     >
       <MiniBubbleItem
-        :message="item.bubble.message"
-        :color="previewColor ?? getCharacterColor(item.bubble.characterKey) ?? undefined"
+        :message="item.slots.message"
+        :color="previewColor ?? getCharacterColor(item.characterKey ?? '') ?? undefined"
         :arrow-direction="arrow"
         :arrow-offset="arrowOffset"
       />

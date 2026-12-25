@@ -50,7 +50,7 @@ export function drawByWeight<T extends WeightedItem>(items: T[]): T | null {
  * おみくじアイテムを抽選する
  * - isPriority のアイテムがあれば、抽選せず配列の先頭側の 1 件を返す
  * - なければ lottery.weight による重み付き抽選
- * criteria による絞り込みは呼び出し側で済ませてから渡すこと
+ * trigger による絞り込みは呼び出し側で済ませてから渡すこと
  */
 export function drawOmikuji<T extends LotteryItem>(items: T[]): T | null {
   const priority = items.find((item) => item.lottery.isPriority)

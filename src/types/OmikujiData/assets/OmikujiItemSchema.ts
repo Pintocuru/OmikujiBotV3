@@ -1,6 +1,6 @@
 // src/types/OmikujiData/assets/OmikujiItemSchema.ts
 import { z } from 'zod'
-import { CriteriaThresholdSchema } from '@/types/OmikujiData/events/CommentCriteriaSchema'
+import { CommentTriggerSchema } from '@/types/OmikujiData/events/CommentTriggerSchema'
 import { normalizedObject } from '@/types/core/ParsedDefault'
 import { BaseSchema } from '@/types/core'
 
@@ -20,14 +20,14 @@ export type OmikujiItemKind = (typeof omikujiItemKinds)[number]
 const OmikujiPrioritySchema = z.object({
   isPriority: z.literal(true),
   weight: z.number().min(0).default(1).catch(1),
-  criteria: normalizedObject(CriteriaThresholdSchema, 'assets.mikuji.items.criteria'),
+  trigger: normalizedObject(CommentTriggerSchema, 'assets.mikuji.items.trigger'),
 })
 
 // 通常アイテム（weight を使う）
 const OmikujiWeightedSchema = z.object({
   isPriority: z.literal(false).default(false),
   weight: z.number().min(0).default(1).catch(1),
-  criteria: CriteriaThresholdSchema.nullable().default(null),
+  trigger: CommentTriggerSchema.nullable().default(null),
 })
 
 // 統合

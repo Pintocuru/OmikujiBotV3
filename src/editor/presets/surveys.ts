@@ -15,8 +15,16 @@ const surveyAnnounce: PresetDefinition<'surveys'> = {
     return {
       assets: { scenarios: [...start.scenarios, ...finish.scenarios] },
       events: [
-        { name: 'アンケート開始', scenarioKey: start.key, trigger: SurveyTriggerSchema.parse({ timing: 'start' }) },
-        { name: 'アンケート終了', scenarioKey: finish.key, trigger: SurveyTriggerSchema.parse({ timing: 'finish' }) },
+        {
+          name: 'アンケート開始',
+          destination: { kind: 'scenario', key: start.key },
+          trigger: SurveyTriggerSchema.parse({ timing: 'start' }),
+        },
+        {
+          name: 'アンケート終了',
+          destination: { kind: 'scenario', key: finish.key },
+          trigger: SurveyTriggerSchema.parse({ timing: 'finish' }),
+        },
       ],
     }
   },

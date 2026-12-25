@@ -80,7 +80,6 @@ export class ContentPlaceholder {
       if (step.kind === 'message') {
         return {
           ...step,
-          message: this.processText(step.message),
           slots: Object.fromEntries(Object.entries(step.slots).map(([k, v]) => [k, this.processText(v)])),
         }
       }

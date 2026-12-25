@@ -43,36 +43,30 @@ export type CharacterStageSlotKey = (typeof CharacterStageSlotKeys)[number]
  * UI ごとの「投稿メッセージの仕様」
  */
 export type UiMessageSpec = {
-  /**
-   * 'comment' は commentBubble 専用(表示と投稿が一体の例外)。
-   * それ以外の UI は false にして slots で表示し、投稿は投稿stepが担う。
-   * 'character' は characterStage がキャラクター運搬に使う
-   */
-  bubble: 'comment' | 'character' | false
   slots: readonly string[]
-  /** bubble を使わないがキャラクター選択を使う UI(FlashBanner など) */
+  /** キャラクター選択を使う UI */
   usesCharacter?: boolean
   /** slots が空でも投稿を受け取る UI(FlightSeat のように到着だけを受け取る) */
   acceptsEmptyMessage?: boolean
   /**
-   * 投稿stepを追加するとき、初期messageに参照を並べる slot(省略時は slots 全部)。
-   * score のような投稿文に要らない slot はここから外す
+   * 投稿文に入れる slot。宣言がある UI だけ、message step の投稿 ON/OFF を使える。
+   * 投稿stepの初期messageに並べる slot でもある (省略時は slots 全部)
    */
   postSlots?: readonly string[]
-  /** 初期messageで slot 参照をつなぐ区切り(省略時は半角スペース) */
+  /** 新規 message step の投稿を ON にする (postSlots が必要) */
+  postByDefault?: boolean
+  /** 投稿文で slot をつなぐ区切り(省略時は半角スペース) */
   postSeparator?: string
 }
 
 export const UiMessageSpecs: Partial<Record<UiKind, UiMessageSpec>> = {
-  characterStage: { bubble: 'character', slots: CharacterStageSlotKeys },
-  commentBubble: { bubble: 'comment', slots: [] },
-  // 表示は slots のみ。投稿・読み上げは投稿step(post)が担う
+  characterStage: { slots: CharacterStageSlotKeys, usesCharacter: true },
+  commentBubble: { slots: ['message'], postSlots: ['message'], postByDefault: true, usesCharacter: true },
   kujibikiPanel: {
-    bubble: false,
     slots: KujibikiSlotKeys,
     postSlots: ['result', 'detail', 'subResult', 'subDetail'],
   },
-  gameRanking: { bubble: false, slots: RankingSlotKeys },
+  gameRanking: { slots: RankingSlotKeys },
 }
 
 export const getUiMessageSpec = (kind: UiKind): UiMessageSpec | undefined => UiMessageSpecs[kind]
@@ -80,7 +74,7 @@ export const getUiMessageSpec = (kind: UiKind): UiMessageSpec | undefined => UiM
 /** 投稿を受け取れる UI か (editor の UI 選択に出すか) */
 export const acceptsPost = (kind: UiKind): boolean => {
   const spec = getUiMessageSpec(kind)
-  return !!spec?.bubble || (spec?.slots.length ?? 0) > 0 || !!spec?.acceptsEmptyMessage
+  return (spec?.slots.length ?? 0) > 0 || !!spec?.acceptsEmptyMessage
 }
 
 export const postUiKinds: UiKind[] = []
@@ -93,12 +87,12 @@ refreshPostUiKinds()
 
 export const registerUiMessageSpecs = (specs: Partial<Record<UiKind, UiMessageSpec>>) => {
   for (const [kind, spec] of Object.entries(specs)) {
-    // bubble: 'comment' は commentBubble だけの例外。それ以外の UI は slots で表示する
-    if (kind !== 'commentBubble' && spec?.bubble === 'comment') {
-      throw new Error(
-        `UI "${kind}" は bubble: 'comment' を使えません。commentBubble 以外の UI は bubble: false にして、` +
-          '表示内容を slots で受け取り、わんコメへの投稿は投稿step(post)を使ってください'
-      )
+    const postSlots = spec?.postSlots
+    if (postSlots?.some((key) => !spec?.slots.includes(key))) {
+      throw new Error(`UI "${kind}" の postSlots は、slots にある名前だけを指定してください`)
+    }
+    if (spec?.postByDefault && !postSlots?.length) {
+      throw new Error(`UI "${kind}" の postByDefault には postSlots が必要です`)
     }
   }
   Object.assign(UiMessageSpecs, specs)

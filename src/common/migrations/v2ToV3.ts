@@ -5,7 +5,7 @@
 // v2 のデータ構造を元にしているが、実行時には v2 のスキーマを使わない。
 // 「素のJSON」を読んで v3 の形に組み替えるだけにして、最終的な検証・補完は v3 の OmikujiDataSchema に任せる。
 // ※ zod の配列は要素が1つでも不正だと配列ごと catch されるため、v3 の enum に収まらない値はここで取り除く。
-import { commentTriggerConditions, criteriaThresholdConditions, reactionKeys } from '@/types/OmikujiData'
+import { commentTriggerConditions, reactionKeys } from '@/types/OmikujiData'
 
 type Obj = Record<string, any>
 
@@ -62,11 +62,13 @@ function migrateStep(old: unknown): Obj | null {
       return {
         ...base,
         kind: 'message',
+        uiKey: 'commentBubble',
         characterKey: f.characterKey ?? '',
         iconKey: f.iconKey,
         sound: f.sound,
         soundPath: f.soundPath,
-        message: messageText(f.message),
+        slots: { message: messageText(f.message) },
+        post: true,
       }
     case 'sound':
       return { ...base, kind: 'sound', sound: f.sound, soundPath: f.soundPath }
@@ -127,18 +129,19 @@ function migrateSteps(old: Obj): Obj[] {
 // OmikujiItem (v2: おみくじ内の ActionSet + weight/criteria) -> v3: kind 付きアイテム + lottery
 // ---------------------------------------------------------------------------
 
-function migrateCriteria(c: unknown): Obj {
+/** v2 の criteria -> v3 の lottery.trigger */
+function migrateItemTrigger(c: unknown): Obj {
   const o = obj(c)
-  return { ...renameKey(o, 'userName', 'usernames'), conditions: only(criteriaThresholdConditions, o.conditions) }
+  return { ...renameKey(o, 'userName', 'usernames'), conditions: only(commentTriggerConditions, o.conditions) }
 }
 
 function migrateLottery(old: Obj): Obj {
   const weight = typeof old.weight === 'number' ? old.weight : 1
-  const criteria = old.criteria ? migrateCriteria(old.criteria) : null
-  // 優先アイテムは criteria 必須
+  const trigger = old.criteria ? migrateItemTrigger(old.criteria) : null
+  // 優先アイテムは trigger 必須
   return old.isPriority === true
-    ? { isPriority: true, weight, criteria: criteria ?? {} }
-    : { isPriority: false, weight, criteria }
+    ? { isPriority: true, weight, trigger: trigger ?? {} }
+    : { isPriority: false, weight, trigger }
 }
 
 /** 特殊動作の種別。旧データ（special が文字列）は return 以外を continue として扱う（v2 の transform と同じ） */
@@ -256,7 +259,7 @@ function migrateEvents(old: Obj, mikuji: Obj, scenarios: Obj): Obj {
       }
 
       const trigger = migrateTrigger(from, ev.trigger)
-      const event: Obj = { ...baseRecord(ev), kind, mikujiKey: boxKey }
+      const event: Obj = { ...baseRecord(ev), kind, destination: { kind: 'mikuji', key: boxKey } }
       if (trigger) event.trigger = trigger
       if (from === 'timers') {
         event.mode = ev.mode

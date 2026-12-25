@@ -22,16 +22,16 @@
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
   import SettingItem from '@/editor/parts/SettingItem.vue'
-  import type { CriteriaTimeRangeType } from '@/types/OmikujiData/events/CommentCriteriaSchema'
+  import type { TriggerTimeRangeType } from '@/types/OmikujiData/events/CommentTriggerSchema'
 
   const { t } = useI18n()
-  const props = defineProps<{ modelValue: CriteriaTimeRangeType }>()
-  const emit = defineEmits<{ 'update:modelValue': [value: CriteriaTimeRangeType] }>()
+  const props = defineProps<{ modelValue: TriggerTimeRangeType }>()
+  const emit = defineEmits<{ 'update:modelValue': [value: TriggerTimeRangeType] }>()
 
   const hours = Array.from({ length: 24 }, (_, hour) => hour)
   const formatHour = (hour: number) => `${String(hour).padStart(2, '0')}:00`
 
-  const update = (field: keyof CriteriaTimeRangeType, event: Event) => {
+  const update = (field: keyof TriggerTimeRangeType, event: Event) => {
     const value = Number((event.target as HTMLSelectElement).value)
     emit('update:modelValue', { ...props.modelValue, [field]: value })
   }

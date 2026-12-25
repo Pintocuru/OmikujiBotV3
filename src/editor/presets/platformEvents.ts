@@ -11,7 +11,11 @@ const raidThanks: PresetDefinition<'platformEvents'> = {
     return {
       assets: { scenarios },
       events: [
-        { name: 'レイドのお礼', scenarioKey: key, trigger: PlatformEventsTriggerSchema.parse({ kinds: ['raid'] }) },
+        {
+          name: 'レイドのお礼',
+          destination: { kind: 'scenario', key },
+          trigger: PlatformEventsTriggerSchema.parse({ kinds: ['raid'] }),
+        },
       ],
     }
   },

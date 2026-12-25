@@ -28,7 +28,6 @@
   import LayerImage from '@/common/LayerImage/LayerImage.vue'
 
   // UI プレビュー共通の props(uiEditorRegistry の preview はすべてこれを受ける)
-  // slots は使わない(CommentBubble には slots がない)
   const props = defineProps<{
     message?: string
     characterKey?: string

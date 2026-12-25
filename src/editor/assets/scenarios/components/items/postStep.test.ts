@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import type { ScenarioStepMessageType } from '@/types/OmikujiData'
 import { canAddPostStep, createPostStepFromMessage, initialPostMessage } from './postStep'
 
-const messageStep = (uiKey: string, message = ''): ScenarioStepMessageType => ({
+const messageStep = (uiKey: string): ScenarioStepMessageType => ({
   kind: 'message',
   delaySeconds: 1.5,
   uiKey,
@@ -12,7 +12,7 @@ const messageStep = (uiKey: string, message = ''): ScenarioStepMessageType => ({
   iconKey: 'default',
   sound: '',
   soundPath: '',
-  message,
+  post: false,
 })
 
 describe('投稿stepの生成', () => {
@@ -27,8 +27,7 @@ describe('投稿stepの生成', () => {
     expect(canAddPostStep(messageStep('kujibikiPanel'))).toBe(true)
   })
 
-  it('既存 message があれば引き継ぎ、無ければ初期messageを使う', () => {
-    expect(createPostStepFromMessage(messageStep('kujibikiPanel', '既存の投稿文')).message).toBe('既存の投稿文')
+  it('初期messageを持つ投稿stepを作り、キャラクターと delay を引き継ぐ', () => {
     const created = createPostStepFromMessage(messageStep('kujibikiPanel'))
     expect(created.kind).toBe('post')
     expect(created.delaySeconds).toBe(1.5)

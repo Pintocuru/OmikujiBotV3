@@ -3,7 +3,6 @@ import { ref, watch, onUnmounted } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useAppStore } from '@/generator/stores/useAppStore'
 import { useCharacters } from '@/common/characters/useCharacters'
-import { isBubbleMessage } from '@/types/generator'
 import { resolveStageSlots, STAGE_DEFAULTS } from './resolveStageSlots'
 import { buildStageItem } from './buildStageItem'
 import type { StageItem } from './types'
@@ -83,7 +82,7 @@ export const useCharacterStage = () => {
     botMessages,
     (list) => {
       for (const msg of list) {
-        if (msg.uiKey !== 'characterStage' || !isBubbleMessage(msg) || processed.has(msg.id)) continue
+        if (msg.uiKey !== 'characterStage' || processed.has(msg.id)) continue
         processed.add(msg.id)
         show(msg)
       }

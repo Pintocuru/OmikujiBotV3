@@ -70,7 +70,7 @@ export function useCooldownOverview() {
           itemName: event.name,
           boxKey: '',
           boxName: scenario.name,
-          cooldownSeconds: event.cooldownSeconds ?? 0,
+          cooldownSeconds: (event.destination?.kind === 'scenario' && event.destination.cooldownSeconds) || 0,
           eventCategory: category,
           events: [{ link, isEnabled }],
           isActive: isEnabled,
@@ -125,7 +125,9 @@ export function useCooldownOverview() {
     const num = parseFloat(value)
     const cooldownSeconds = isNaN(num) ? 0 : num
     if (row.eventCategory) {
-      if (getEvent(row.eventCategory, row.itemId)) updateEvent(row.eventCategory, row.itemId, { cooldownSeconds })
+      const destination = getEvent(row.eventCategory, row.itemId)?.destination
+      if (destination?.kind === 'scenario')
+        updateEvent(row.eventCategory, row.itemId, { destination: { ...destination, cooldownSeconds } })
       return
     }
     const box = getAsset('mikuji', row.boxKey)

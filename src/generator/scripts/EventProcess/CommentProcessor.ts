@@ -6,8 +6,9 @@ import { BotMessageSchema, BotMessageType } from '@/types/generator'
 import { useAppStore } from '@/generator/stores/useAppStore'
 import { useManagerStore } from '@/manager/stores/useManagerStore'
 import { drawOmikuji } from '@/engine/DrawOmikuji/DrawOmikuji'
-import { checkAllTriggers, checkCriteriaTriggers } from '@/generator/scripts/trigger/TriggerChecker'
+import { checkAllTriggers } from '@/generator/scripts/trigger/TriggerChecker'
 import { OmikujiProcessor } from '@/generator/scripts/EventProcess/OmikujiProcessor'
+import { toScenarioRunTarget } from '@/generator/scripts/EventProcess/toScenarioRunTarget'
 import { describeError, showErrorNotice } from '@/generator/scripts/Notice/showNotice'
 
 /** 1 ルールの処理結果。handled が true なら、以降のルールは評価しない */
@@ -76,17 +77,19 @@ export class EventCommentProcessor {
     if (!checkAllTriggers(omiken, event.trigger, this.managerStore.isServerConnected)) return NOT_HANDLED
 
     // シナリオ直接接続: 抽選せずに実行する。handled とクールダウンの扱いは、みくじ箱経由と同じ
-    if (getEventTarget(event).kind === 'scenario') {
+    const target = getEventTarget(event)
+    if (target.kind === 'scenario') {
       const processor = new OmikujiProcessor()
-      if (!processor.tryAcquireCooldown(event, omiken)) return stopFollowingRules()
-      return processor.runSteps(event, omiken)
+      const runTarget = toScenarioRunTarget(event)
+      if (!processor.tryAcquireCooldown(runTarget, omiken)) return stopFollowingRules()
+      return processor.runSteps(runTarget, omiken)
     }
 
-    // criteria フィルタ適用後に抽選
-    const mikujiBox = data.assets.mikuji[event.mikujiKey]
+    // trigger フィルタ適用後に抽選
+    const mikujiBox = data.assets.mikuji[target.key]
     if (!mikujiBox) return NOT_HANDLED
 
-    const selectedItem = this.lotteryWithCriteria(mikujiBox.omikuji, omiken)
+    const selectedItem = this.lotteryWithTrigger(mikujiBox.omikuji, omiken)
     if (!selectedItem) return NOT_HANDLED
 
     const omikujiProcessor = new OmikujiProcessor()
@@ -104,12 +107,12 @@ export class EventCommentProcessor {
   }
 
   /**
-   * criteria フィルタを適用してからおみくじ抽選する
+   * trigger フィルタを適用してからおみくじ抽選する
    */
-  private lotteryWithCriteria(mikujiItems: MikujiItemsType, omiken: OmikenCommentType): MikujiItemsType[number] | null {
+  private lotteryWithTrigger(mikujiItems: MikujiItemsType, omiken: OmikenCommentType): MikujiItemsType[number] | null {
     const filtered = mikujiItems.filter((item) => {
-      const criteria = item.lottery.criteria
-      return !criteria || checkCriteriaTriggers(omiken, criteria, this.managerStore.isServerConnected)
+      const trigger = item.lottery.trigger
+      return !trigger || checkAllTriggers(omiken, trigger, this.managerStore.isServerConnected)
     })
     if (!filtered.length) return null
     return drawOmikuji(filtered)

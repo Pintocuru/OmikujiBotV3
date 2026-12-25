@@ -5,7 +5,7 @@ import { registerStandardCookieComponents } from '@/ui/counter/CookieCounter/com
 export const cookieCounterRuntime = defineUiRuntime({
   kind: 'cookieCounter',
   icon: 'Hash',
-  messageSpec: { bubble: false, slots: [] },
+  messageSpec: { slots: [] },
   loader: () => import('@/ui/counter/CookieCounter/CookieCounter.vue'),
   registerComponents: (select) => registerStandardCookieComponents(select),
 })

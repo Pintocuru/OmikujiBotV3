@@ -45,12 +45,16 @@ Manifest のレイアウトから UI Runtime が登録されます。UI 内部�
 BOT メッセージの表示内容は slots で受け取るのが原則です。
 
 - CommentBubble は slots を使わず、フキダシ表示とわんコメへの投稿・読み上げが一体になっています。
-- CharacterStage は slots に加え、キャラクターの指定に bubble を使います。
+- CharacterStage は slots とキャラクターを使います。投稿はできません。
 - UserBoard と CookieCounter は、slots ではなくユーザー統計や配信の数値を表示します。
 
 CommentBubble 以外の UI は表示だけを担います。投稿・読み上げが必要な場合は、シナリオに投稿step(`post`)を置きます。表示stepの slots は `[[slot_<項目名>_<<userId>>]]` として公開されるため、投稿stepから同じ結果を参照できます。
 
-新しい UI で BOT メッセージを表示する場合は、slots を定義し、`bubble` を `false` にします。`bubble: 'comment'` は CommentBubble 専用で、他の UI で指定すると登録時に例外になります。
+BOT メッセージを表示する UI は、すべて slots で受け取ります(CommentBubble の本文は `slots.message`)。
+
+- `usesCharacter`: キャラクターを選択できます。
+- `postSlots`: 投稿文に入れる slot です。宣言した UI だけ、message step の投稿 ON/OFF(`post`)を使えます。`slots` の部分集合にします。
+- `postByDefault`: 新規 message step の投稿を ON にします。`postSlots` が必要です。
 
 ## 表示
 

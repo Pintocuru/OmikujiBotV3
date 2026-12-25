@@ -1,6 +1,6 @@
 // src/editor/helpers/KeyEditor/keyUpdateReferences.ts
 import type { ScenarioStepRecordType, ScenarioStepWithIdType, WeightValuesArrayType } from '@/types/OmikujiData/'
-import { eventCategory, hasScenarioStepMessage } from '@/types/OmikujiData/'
+import { eventCategory, mapScenarioStepTexts, scenarioStepTexts } from '@/types/OmikujiData/'
 import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
 import { useGetEventData } from '@/editor/stores/useGetEventData'
 import { useGetAssetData } from '@/editor/stores/useGetAssetData'
@@ -53,7 +53,7 @@ function updateAllSteps(updateFn: StepUpdater): void {
 }
 
 /**
- * mikuji 参照の更新（events の mikujiKey）
+ * mikuji 参照の更新（events の接続先）
  */
 export function updateMikujiReferences(oldKey: string, newKey: string): void {
   const { updateEvent } = useOmikujiStore()
@@ -61,7 +61,9 @@ export function updateMikujiReferences(oldKey: string, newKey: string): void {
 
   eventCategory.forEach((category) => {
     getEvents(category).forEach((event) => {
-      if (event.mikujiKey === oldKey) updateEvent(category, event.id, { mikujiKey: newKey })
+      const { destination } = event
+      if (destination?.kind === 'mikuji' && destination.key === oldKey)
+        updateEvent(category, event.id, { destination: { ...destination, key: newKey } })
     })
   })
 }
@@ -96,10 +98,10 @@ export function updatePlaceholderReferences(oldKey: string, newKey: string): voi
     if (values) updateAsset('placeholders', placeholder.key, { values })
   })
 
-  // steps 内の参照（message を持つのは message / variable / bot）
+  // steps 内の参照（message step は slots、post / variable は message）
   updateAllSteps((step) => {
-    if (!hasScenarioStepMessage(step) || !step.message.includes(oldPlaceholder)) return step
-    return { ...step, message: replaceAll(step.message, oldPlaceholder, newPlaceholder) }
+    if (!scenarioStepTexts(step).some((text) => text.includes(oldPlaceholder))) return step
+    return mapScenarioStepTexts(step, (text) => replaceAll(text, oldPlaceholder, newPlaceholder))
   })
 }
 
@@ -119,7 +121,7 @@ function updateMikujiStepKeys(oldKey: string, newKey: string): void {
 }
 
 /**
- * 直接接続イベントの scenarioKey 更新
+ * 直接接続イベントの接続先キー更新
  */
 function updateEventScenarioKeys(oldKey: string, newKey: string): void {
   const { updateEvent } = useOmikujiStore()
@@ -127,7 +129,9 @@ function updateEventScenarioKeys(oldKey: string, newKey: string): void {
 
   eventCategory.forEach((category) => {
     getEvents(category).forEach((event) => {
-      if (event.scenarioKey === oldKey) updateEvent(category, event.id, { scenarioKey: newKey })
+      const { destination } = event
+      if (destination?.kind === 'scenario' && destination.key === oldKey)
+        updateEvent(category, event.id, { destination: { ...destination, key: newKey } })
     })
   })
 }

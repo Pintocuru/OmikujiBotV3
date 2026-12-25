@@ -10,7 +10,15 @@ const hourlyChime: PresetDefinition<'timers'> = {
     const { key, scenarios } = buildSimpleScenario('時報', [message('時報です。')])
     return {
       assets: { scenarios },
-      events: [{ name: '時報', scenarioKey: key, mode: 'interval', intervalSeconds: 60 * 60, isBaseZero: true }],
+      events: [
+        {
+          name: '時報',
+          destination: { kind: 'scenario', key },
+          mode: 'interval',
+          intervalSeconds: 60 * 60,
+          isBaseZero: true,
+        },
+      ],
     }
   },
 }
@@ -25,7 +33,9 @@ const viewerWordParty: PresetDefinition<'timers'> = {
     ])
     return {
       assets: { scenarios },
-      events: [{ name: '同時接続数WordParty', scenarioKey: key, mode: 'interval', intervalSeconds: 30 }],
+      events: [
+        { name: '同時接続数WordParty', destination: { kind: 'scenario', key }, mode: 'interval', intervalSeconds: 30 },
+      ],
     }
   },
 }
@@ -40,7 +50,9 @@ const reminder: PresetDefinition<'timers'> = {
     ])
     return {
       assets: { scenarios },
-      events: [{ name: '定期告知', scenarioKey: key, mode: 'interval', intervalSeconds: 60 * 10 }],
+      events: [
+        { name: '定期告知', destination: { kind: 'scenario', key }, mode: 'interval', intervalSeconds: 60 * 10 },
+      ],
     }
   },
 }

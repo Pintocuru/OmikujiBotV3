@@ -40,11 +40,11 @@ const SoundMixin = {
 export const ScenarioStepMessageSchema = ScenarioStepBaseSchema.extend({
   kind: z.literal('message').default('message'),
   uiKey: z.string().default('commentBubble'), // 表示先の UI
-  slots: z.record(z.string(), z.string()).default({}).catch({}), // slotN の値 (UiMessageSpecs の map で意味が決まる)
+  slots: z.record(z.string(), z.string()).default({}).catch({}), // 名前付きの値 (UiMessageSpecs の slots で意味が決まる)
   characterKey: z.string().default('').catch(''), // 空文字はキャラなし
   iconKey: z.string().default('default').catch('default'),
   ...SoundMixin,
-  message: z.string().catch(''),
+  post: z.boolean().default(false).catch(false), // 表示に加えて、わんコメへ投稿・読み上げする (UI 仕様の postSlots を連結)
 })
 export type ScenarioStepMessageType = z.infer<typeof ScenarioStepMessageSchema>
 
@@ -101,13 +101,13 @@ export type ScenarioStepGameScriptType = z.infer<typeof ScenarioStepGameScriptSc
 /**
  * message プロパティを持つ ScenarioStep のユニオン型
  */
-export type ScenarioStepWithMessageType = ScenarioStepMessageType | ScenarioStepPostType | ScenarioStepVariableType
+export type ScenarioStepWithMessageType = ScenarioStepPostType | ScenarioStepVariableType
 
 /**
  * 与えられた ScenarioStep が message プロパティを保持しているか判定する
  */
 export const hasScenarioStepMessage = (flow: ScenarioStepType): flow is ScenarioStepWithMessageType => {
-  return flow.kind === 'message' || flow.kind === 'post' || flow.kind === 'variable'
+  return flow.kind === 'post' || flow.kind === 'variable'
 }
 
 // ScenarioStep わんコメ・BOTちゃんに投稿する型定義
@@ -156,3 +156,17 @@ export const sortedStepsFromRecord = (record: ScenarioStepRecordType): ScenarioS
  */
 export const stepsToRecord = (steps: readonly ScenarioStepWithIdType[]): ScenarioStepRecordType =>
   Object.fromEntries(steps.map((step) => [step.id, step]))
+
+/** ステップが持つ本文 (message step は slots の値)。参照の検索に使う */
+export const scenarioStepTexts = (step: ScenarioStepType): string[] => {
+  if (step.kind === 'message') return Object.values(step.slots)
+  return hasScenarioStepMessage(step) ? [step.message] : []
+}
+
+/** ステップが持つ本文をすべて置き換える */
+export const mapScenarioStepTexts = <T extends ScenarioStepType>(step: T, map: (text: string) => string): T => {
+  if (step.kind === 'message') {
+    return { ...step, slots: Object.fromEntries(Object.entries(step.slots).map(([k, v]) => [k, map(v)])) }
+  }
+  return step.kind === 'post' || step.kind === 'variable' ? { ...step, message: map(step.message) } : step
+}

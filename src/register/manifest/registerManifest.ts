@@ -9,7 +9,7 @@ import {
   type UiRuntimeDefinition,
 } from '@/register/define/defineUi'
 import { registerGameScriptDefinitions } from '@/register/define/defineGameScript'
-import { registerLayout, registerPostOnlyUis } from '@/ui/uiRegistry'
+import { registerLayout } from '@/ui/uiRegistry'
 import { registerLayoutUis } from '@/ui/uiLayoutMap'
 
 /** 同じ定義オブジェクトは 1 つにまとめ、同じキーで別の定義があれば例外にする */
@@ -74,37 +74,11 @@ export const collectManifestComponentSetProblems = (manifest: Manifest): string[
   return problems
 }
 
-/**
- * manifest.postOnlyUis の矛盾(表示する UI を投稿専用にも宣言している)。
- * 問題がなければ空配列
- */
-export const collectManifestPostOnlyProblems = (manifest: Manifest): string[] => {
-  const usedKinds = new Set<string>()
-  for (const layout of manifest.layouts) for (const ui of layout.uis) usedKinds.add(ui.kind)
-
-  const problems: string[] = []
-  for (const kind of manifest.postOnlyUis ?? []) {
-    if (usedKinds.has(kind)) {
-      problems.push(
-        `postOnlyUis: UI "${kind}" はレイアウトの uis にも含まれています。` +
-          `表示するなら postOnlyUis から外し、表示しないならレイアウトの uis と componentSets から外してください`
-      )
-    } else if (Object.hasOwn(manifest.componentSets, kind)) {
-      problems.push(
-        `postOnlyUis: UI "${kind}" は componentSets にも書かれています。` +
-          `表示しない UI のセット選択は不要なので、componentSets から外してください`
-      )
-    }
-  }
-  return problems
-}
-
 const registerRuntime = (manifest: Manifest) => {
-  const problems = [...collectManifestComponentSetProblems(manifest), ...collectManifestPostOnlyProblems(manifest)]
+  const problems = collectManifestComponentSetProblems(manifest)
   if (problems.length > 0) {
     throw new Error(`manifest の登録に問題があります:\n${problems.map((p) => `- ${p}`).join('\n')}`)
   }
-  if (manifest.postOnlyUis?.length) registerPostOnlyUis(manifest.postOnlyUis)
   const layouts = collectLayouts(manifest)
   const uis = collectManifestUis(manifest)
   // manifest.componentSets で、UI 内コンポーネントの登録セットを明示的に選ぶ

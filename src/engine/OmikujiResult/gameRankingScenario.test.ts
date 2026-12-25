@@ -87,8 +87,8 @@ describe('プリセット GouseiSuika の gameRanking', () => {
     expect(immediate.filter((m) => m.uiKey === 'commentBubble')).toHaveLength(0)
     const bubbles = deferred.filter((m) => m.uiKey === 'commentBubble')
     expect(bubbles).toHaveLength(1)
-    expect(bubbles[0].bubble?.message).toMatch(/^テストの得点は\d+!$/)
-    expect(bubbles[0].bubble?.characterKey).toBe('omiken')
+    expect(bubbles[0].slots?.message).toMatch(/^テストの得点は\d+!$/)
+    expect(bubbles[0].characterKey).toBe('omiken')
     // 従来は GameScript の delaySeconds 3.5 (+ basicDelaySeconds)。シナリオ側は step の 3.5 秒後に、basicDelaySeconds の遅れで出る
     const step = Object.values(preset.assets.scenarios[key].steps).find(
       (st) => st.kind === 'message' && st.uiKey === 'commentBubble'

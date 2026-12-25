@@ -10,7 +10,9 @@ const formArrived: PresetDefinition<'spreadsheets'> = {
     const { key, scenarios } = buildSimpleScenario('フォーム受付', [message('フォームが届きました: <<sheet1>>')])
     return {
       assets: { scenarios },
-      events: [{ name: 'フォーム受付', scenarioKey: key, trigger: SpreadsheetsTriggerSchema.parse({}) }],
+      events: [
+        { name: 'フォーム受付', destination: { kind: 'scenario', key }, trigger: SpreadsheetsTriggerSchema.parse({}) },
+      ],
     }
   },
 }

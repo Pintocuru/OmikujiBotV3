@@ -1,7 +1,7 @@
 // src/editor/helpers/referenceGraph/useReferenceGraph.ts
 import { effectScope, ref, shallowRef, watch } from 'vue'
 import { getActivePinia, storeToRefs, type Pinia } from 'pinia'
-import { eventCategory, getEventTarget, hasScenarioStepMessage, type OmikujiDataType } from '@/types/OmikujiData/'
+import { eventCategory, getEventTarget, scenarioStepTexts, type OmikujiDataType } from '@/types/OmikujiData/'
 import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
 import type { LinkItem } from './types'
 import { addEdge, cyclicNodes, findCycle, reachable, type Edges } from './graphUtils'
@@ -43,8 +43,8 @@ const buildReferenceGraph = (data: OmikujiDataType) => {
       if ((step.kind === 'message' || step.kind === 'post') && step.characterKey) {
         addEdge(characterScenarios, step.characterKey, scenarioKey)
       }
-      if (hasScenarioStepMessage(step)) {
-        for (const token of tokensOf(step.message)) {
+      for (const text of scenarioStepTexts(step)) {
+        for (const token of tokensOf(text)) {
           if (!placeholderKeys.has(token)) continue
           addEdge(scenarioPlaceholders, scenarioKey, token)
           addEdge(placeholderScenarios, token, scenarioKey)
@@ -101,7 +101,7 @@ const buildReferenceGraph = (data: OmikujiDataType) => {
     scenarioEvents,
     // 存在するシナリオのキー。みくじ箱の scenarioKey / scenarioCall の callKeys はシナリオ削除後も残るため、存在確認に使う
     scenarioKeys: new Set(Object.keys(scenarios)),
-    mikujiKeys: new Set(Object.keys(mikuji)), // イベントの mikujiKey の存在確認に使う
+    mikujiKeys: new Set(Object.keys(mikuji)), // イベントの接続先の存在確認に使う
     names: {
       scenarios: (key: string) => scenarios[key]?.name || key,
       placeholders: (key: string) => placeholders[key]?.name || key,

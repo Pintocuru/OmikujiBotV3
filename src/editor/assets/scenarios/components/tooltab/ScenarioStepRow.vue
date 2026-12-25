@@ -39,7 +39,7 @@
     switch (step.kind) {
       case 'message':
         // 本文がない UI(slots だけで表示するもの)は、最初に入力のある項目を使う
-        return oneLine(step.message || Object.values(step.slots).find((value) => value !== '') || '')
+        return oneLine(Object.values(step.slots).find((value) => value !== '') ?? '')
       case 'post':
         return oneLine(step.message)
       case 'variable':

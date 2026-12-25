@@ -13,7 +13,11 @@ const requestThanks: PresetDefinition<'setList'> = {
     return {
       assets: { scenarios },
       events: [
-        { name: 'リクエストのお礼', scenarioKey: key, trigger: SetListTriggerSchema.parse({ timings: ['request'] }) },
+        {
+          name: 'リクエストのお礼',
+          destination: { kind: 'scenario', key },
+          trigger: SetListTriggerSchema.parse({ timings: ['request'] }),
+        },
       ],
     }
   },

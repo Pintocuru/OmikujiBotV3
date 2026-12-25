@@ -11,7 +11,6 @@
 - `layouts`: 利用するレイアウト。必須
 - `games`: 利用するゲームスクリプト。任意
 - `componentSets`: UI 内部コンポーネントのセット選択。必須
-- `postOnlyUis`: 表示せず、わんコメへの投稿・読み上げだけに使う UI kind。任意
 
 ### componentSets
 
@@ -20,10 +19,6 @@
 例: `{ commentBubble: ['bubble'] }` は、CommentBubble のフキダシセットだけを登録します。
 
 存在しないセット名、選択漏れ、空配列は、登録時に例外になります。セットを持たない UI は記述しません。指定するセットがない場合は `componentSets: {}` とします。
-
-### postOnlyUis
-
-指定した UI 宛ての message step は、表示部品がなくてもデータ不一致になりません。同じ UI を、レイアウトの `uis` や `componentSets` にも指定すると例外になります。`ui.settings` にその UI の設定がある場合は、不一致として扱います。
 
 ## Generator / Editor の登録
 

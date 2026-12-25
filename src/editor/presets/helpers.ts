@@ -33,7 +33,7 @@ const stepsItem = (name: string, scenarioKey: string, weight?: number) =>
   })
 
 /**
- * ステップを1件実行するだけのみくじ箱を作る(events の mikujiKey 用に key を返す)
+ * ステップを1件実行するだけのみくじ箱を作る(events の接続先用に key を返す)
  * - シナリオも作るので、assets に mikuji と scenarios の両方を渡すこと(mikuji を先頭にすると作成後に選択される)
  */
 export const buildSimpleMikuji = (name: string, steps: StepsInput) => {
@@ -47,14 +47,14 @@ export const buildSimpleMikuji = (name: string, steps: StepsInput) => {
   return { key, mikuji, scenarios: [scenario] }
 }
 
-/** シナリオ直接接続のイベント用に、シナリオだけを作る(events の scenarioKey 用に key を返す) */
+/** シナリオ直接接続のイベント用に、シナリオだけを作る(events の接続先用に key を返す) */
 export const buildSimpleScenario = (name: string, steps: StepsInput) => {
   const scenario = buildScenario(name, steps)
   return { key: scenario.key, scenarios: [scenario] }
 }
 
 /** 通常のメッセージ投稿 */
-export const message = (text: string) => ({ kind: 'message' as const, message: text })
+export const message = (text: string) => ({ kind: 'message' as const, slots: { message: text }, post: true })
 
 /** 重み付きの結果一覧から、みくじ箱を作る(結果ごとに1つのシナリオを作る) */
 export const buildWeightedMikuji = (

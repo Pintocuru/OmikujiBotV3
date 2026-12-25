@@ -35,10 +35,10 @@ export const omikujiItemMessages = {
     summary: {
       unnamed: 'アイテム',
       editNameDescription: '名前・説明を編集',
-      criteriaBadge: '追加条件',
+      triggerBadge: '追加条件',
     },
     priority: {
-      criteria: {
+      trigger: {
         label: '追加発動条件',
         description: '条件を満たした場合の優先度',
       },
@@ -107,7 +107,7 @@ export const omikujiItemMessages = {
         },
       },
     },
-    criteria: {
+    trigger: {
       label: '適用する発動条件',
       description: 'このおみくじに適用する追加条件',
       info: '【追加発動条件】は、コメント内容やチャット数などを基に、イベントの発動を制御\n複数の条件がある場合、すべて満たすと発動\nコメントイベント以外では、コメント・ユーザー・判定式に関する条件は無視され、時間帯とサーバー接続のみ適用されます。\n管理者限定コマンドなどにも応用可能',

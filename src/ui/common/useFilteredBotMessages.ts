@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useAppStore } from '@/generator/stores/useAppStore'
-import { isBubbleMessage, type BotMessageBubbleType, type BotMessageType } from '@/types/generator'
+import { type BotMessageTextType, type BotMessageType } from '@/types/generator'
 import type { UiKind } from '@/types/OmikujiData'
 import { replaceUserIconMarkup } from '@/common/UserIconMarkup/userIconMarkup'
 
@@ -22,39 +22,31 @@ export function useFilteredBotMessages(kind: UiKind, options: Options = {}) {
 
   const { displaySeconds, userIconSize = 6, allowEmptyMessage: allowEmpty = false } = options
 
-  const buildMessage = (bot: BotMessageBubbleType): BotMessageBubbleType => {
-    const raw = bot.bubble.message
-    const normalized = allowEmpty && !raw?.trim() ? EMPTY_MESSAGE_FALLBACK : raw
+  const textOf = (msg: BotMessageType) => String(msg.slots?.message ?? '')
+
+  const buildMessage = (bot: BotMessageType): BotMessageTextType => {
+    const raw = textOf(bot)
+    const normalized = allowEmpty && !raw.trim() ? EMPTY_MESSAGE_FALLBACK : raw
 
     const getProfileImage = (userId: string) => appStore.userStats.get(userId)?.profileImage
-    const message = resolveIconPlaceholders(normalized, getProfileImage, userIconSize)
-    const slots = bot.slots
-      ? Object.fromEntries(
-          Object.entries(bot.slots).map(([key, value]) => [
-            key,
-            typeof value === 'string' ? resolveIconPlaceholders(value, getProfileImage, userIconSize) : value,
-          ])
-        )
-      : bot.slots
+    const resolve = (text: string) => resolveIconPlaceholders(text, getProfileImage, userIconSize)
+    const slots = Object.fromEntries(
+      Object.entries(bot.slots ?? {}).map(([key, value]) => [key, typeof value === 'string' ? resolve(value) : value])
+    )
 
     return {
       ...bot,
-      slots,
-      bubble: {
-        ...bot.bubble,
-        message,
-        displaySeconds:
-          displaySeconds != null ? (displaySeconds === 0 ? null : displaySeconds) : bot.bubble.displaySeconds,
-      },
+      slots: { ...slots, message: resolve(normalized) },
+      displaySeconds: displaySeconds != null ? (displaySeconds === 0 ? null : displaySeconds) : bot.displaySeconds,
     }
   }
 
-  const messages = computed<BotMessageBubbleType[]>(() => {
+  const messages = computed<BotMessageTextType[]>(() => {
     if (!isKindEnabled.value) return []
 
     return botMessages.value.flatMap((msg) => {
-      if (!isBubbleMessage(msg) || msg.uiKey !== kind) return []
-      if (!allowEmpty && !msg.bubble.message?.trim()) return []
+      if (!msg.slots || msg.uiKey !== kind) return []
+      if (!allowEmpty && !textOf(msg).trim()) return []
       return [buildMessage(msg)]
     })
   })
@@ -63,7 +55,7 @@ export function useFilteredBotMessages(kind: UiKind, options: Options = {}) {
 }
 
 /**
- * bubble を使わない slots 表示 UI 向け。uiKey が一致し slots を持つメッセージを返す。
+ * slots 表示 UI 向け。uiKey が一致し slots を持つメッセージを返す。
  * slots 内の {{icon userId}} は本文と同じくアイコン画像に置換する
  */
 export function useFilteredSlotMessages(kind: UiKind, options: Options = {}) {

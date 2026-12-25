@@ -46,9 +46,9 @@
           <Filter class="w-3 h-3" />
           {{ t('omikujiItem.priority.priority.badge') }}
         </span>
-        <span v-else-if="item.lottery.criteria" class="badge badge-sm badge-secondary">
+        <span v-else-if="item.lottery.trigger" class="badge badge-sm badge-secondary">
           <Filter class="w-3 h-3" />
-          {{ t('omikujiItem.summary.criteriaBadge') }}
+          {{ t('omikujiItem.summary.triggerBadge') }}
         </span>
       </div>
     </div>

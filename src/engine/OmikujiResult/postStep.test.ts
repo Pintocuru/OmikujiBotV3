@@ -35,7 +35,7 @@ const run = async (steps: ScenarioStepType[]) => {
   return messages
 }
 
-const messageStep = (uiKey: string, slots: Record<string, string>, message = ''): ScenarioStepType => ({
+const messageStep = (uiKey: string, slots: Record<string, string>): ScenarioStepType => ({
   kind: 'message',
   delaySeconds: 0,
   uiKey,
@@ -44,7 +44,7 @@ const messageStep = (uiKey: string, slots: Record<string, string>, message = '')
   iconKey: 'default',
   sound: '',
   soundPath: '',
-  message,
+  post: false,
 })
 
 const postStep = (message: string): ScenarioStepType => ({
@@ -65,16 +65,14 @@ describe('slots の変数公開と投稿step', () => {
     ])
 
     expect(messages.map((m) => m.uiKey)).toEqual(['kujibikiPanel'])
-    // KujibikiPanel は bubble を使わない(slots のみの BotMessage)
-    expect(messages[0].bubble).toBeUndefined()
     expect(messages[0].slots?.result).toBe('大吉')
     expect(posted.filter((s) => s.kind === 'post').map((s) => s.message)).toEqual(['テストさんは大吉。良いことがある'])
   })
 
-  it('commentBubble の本文は変数として公開されない(slots を使わない例外)', async () => {
-    await run([messageStep('commentBubble', {}, 'こんにちは'), postStep('再送: [[slot_message_<<userId>>]]')])
+  it('commentBubble の本文も slot_message として公開される', async () => {
+    await run([messageStep('commentBubble', { message: 'こんにちは' }), postStep('再送: [[slot_message_<<userId>>]]')])
 
-    expect(posted.filter((s) => s.kind === 'post').map((s) => s.message)).toEqual(['再送: [[slot_message_u9]]'])
+    expect(posted.filter((s) => s.kind === 'post').map((s) => s.message)).toEqual(['再送: こんにちは'])
   })
 
   it('空の slot は空文字で上書きされ、前の値が残らない', async () => {

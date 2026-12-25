@@ -37,7 +37,7 @@
 
       <template v-if="connected">
         <LinkGroup :items="targetItems" :loading="false" />
-        <!-- 直接接続 → みくじ箱(抽選や criteria を使いたくなったとき) -->
+        <!-- 直接接続 → みくじ箱(抽選や trigger を使いたくなったとき) -->
         <div v-if="mode === 'scenario'" class="tooltip tooltip-bottom" :data-tip="t('connections.convertToBox')">
           <button
             class="btn btn-xs btn-ghost btn-square"
@@ -64,7 +64,7 @@
             type="number"
             class="min-w-0 grow"
             step="0.1"
-            :value="event?.cooldownSeconds ?? 0"
+            :value="directCooldown ?? 0"
             :title="t('omikujiItem.header.cooldown.inputTitle')"
             @change="updateCooldown(($event.target as HTMLInputElement).value)"
           />
@@ -130,6 +130,10 @@
       : null
   )
   const target = computed(() => getEventTarget(event.value ?? {}))
+  const directCooldown = computed(() => {
+    const destination = event.value?.destination
+    return destination?.kind === 'scenario' ? destination.cooldownSeconds : undefined
+  })
 
   /** 表示中の方式。接続済みならその接続先に合わせ、切り替えはピッカーを選ぶためだけに使う */
   const mode = ref<'mikuji' | 'scenario'>('mikuji')
@@ -161,7 +165,11 @@
     if (selectedCategory.value !== 'comments' || !event.value) return undefined
     const current = event.value as CommentEventType
     const events = getEvents('comments') as CommentEventType[]
-    return findUnreachableCommentEventWarning(current, events, (item) => getAsset('mikuji', item.mikujiKey)?.omikuji)
+    return findUnreachableCommentEventWarning(
+      current,
+      events,
+      (item) => getAsset('mikuji', getEventTarget(item).key)?.omikuji
+    )
   })
 
   const unreachableWarningReason = computed(() => {
@@ -172,14 +180,19 @@
       : t('connections.unreachableOmikujiBlockedByEarlier', { name: warning.blockerName })
   })
 
-  /** 表示中の方式で接続先を切り替える('' で接続解除)。もう一方のキーは必ず空にする */
+  /** 表示中の方式で接続先を切り替える('' で接続解除) */
   const onSelect = (key: string) => {
     if (!event.value) return
     updateEvent(selectedCategory.value as EventCategoryType, event.value.id, {
-      mikujiKey: mode.value === 'mikuji' ? key : '',
-      scenarioKey: mode.value === 'scenario' ? key : '',
+      destination: key ? toDestination(key) : null,
     })
   }
+
+  /** 表示中の方式の接続先を作る。直接接続どうしの付け替えではクールダウンを引き継ぐ */
+  const toDestination = (key: string) =>
+    mode.value === 'mikuji'
+      ? { kind: 'mikuji' as const, key }
+      : { kind: 'scenario' as const, key, cooldownSeconds: directCooldown.value }
 
   /** 新しいみくじ箱 / シナリオを作成して、すぐ接続する */
   const createAndConnect = () => onSelect(addAsset(mode.value === 'mikuji' ? 'mikuji' : 'scenarios'))
@@ -193,13 +206,11 @@
       name,
       kind: 'scenario',
       scenarioKey: key,
-      cooldownSeconds: event.value.cooldownSeconds,
+      cooldownSeconds: directCooldown.value,
     })
     const boxKey = addAsset('mikuji', { name, omikuji: [item] })
     updateEvent(selectedCategory.value as EventCategoryType, event.value.id, {
-      mikujiKey: boxKey,
-      scenarioKey: '',
-      cooldownSeconds: undefined,
+      destination: { kind: 'mikuji', key: boxKey },
     })
   }
 
@@ -216,10 +227,11 @@
 
   /** 直接接続のクールダウン(空欄・数値でない入力は 0) */
   const updateCooldown = (value: string) => {
-    if (!event.value) return
+    const { kind, key } = target.value
+    if (!event.value || kind !== 'scenario') return
     const num = parseFloat(value)
     updateEvent(selectedCategory.value as EventCategoryType, event.value.id, {
-      cooldownSeconds: isNaN(num) ? 0 : num,
+      destination: { kind, key, cooldownSeconds: isNaN(num) ? 0 : num },
     })
   }
 </script>

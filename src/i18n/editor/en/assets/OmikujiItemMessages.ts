@@ -33,9 +33,9 @@ export const omikujiItemMessages = {
       empty: 'No fortunes yet',
       headerOmikuji: 'Fortune',
     },
-    summary: { unnamed: 'Item', editNameDescription: 'Edit name and description', criteriaBadge: 'Conditions' },
+    summary: { unnamed: 'Item', editNameDescription: 'Edit name and description', triggerBadge: 'Conditions' },
     priority: {
-      criteria: { label: 'Extra trigger conditions', description: 'Priority when conditions match' },
+      trigger: { label: 'Extra trigger conditions', description: 'Priority when conditions match' },
       priority: {
         label: 'Priority',
         badge: 'Priority',
@@ -93,7 +93,7 @@ export const omikujiItemMessages = {
         },
       },
     },
-    criteria: {
+    trigger: {
       label: 'Trigger conditions',
       description: 'Extra conditions applied to this fortune',
       info: 'Extra trigger conditions control firing based on comment content, chat count, etc.\nWhen multiple conditions exist, all must match\nFor non-comment events, comment, user, and expression conditions are ignored. Only time range and server connection are applied.\nAlso useful for admin-only commands',

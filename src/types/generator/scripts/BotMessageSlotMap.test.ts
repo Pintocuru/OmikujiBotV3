@@ -3,13 +3,19 @@ import { describe, expect, it } from 'vitest'
 import { registerUiMessageSpecs } from './BotMessageSlotMap'
 
 describe('registerUiMessageSpecs', () => {
-  it("commentBubble 以外の bubble: 'comment' は登録時に例外になる", () => {
-    expect(() => registerUiMessageSpecs({ flashBanner: { bubble: 'comment', slots: [] } })).toThrow(
-      /bubble: 'comment' を使えません/
+  it('postSlots が slots にない名前を含むと登録時に例外になる', () => {
+    expect(() => registerUiMessageSpecs({ flashBanner: { slots: ['message'], postSlots: ['other'] } })).toThrow(
+      /postSlots/
     )
   })
 
-  it('bubble: false の登録は通る', () => {
-    expect(() => registerUiMessageSpecs({ flashBanner: { bubble: false, slots: ['message'] } })).not.toThrow()
+  it('postSlots のない postByDefault は例外になる', () => {
+    expect(() => registerUiMessageSpecs({ flashBanner: { slots: ['message'], postByDefault: true } })).toThrow(
+      /postSlots/
+    )
+  })
+
+  it('正しい登録は通る', () => {
+    expect(() => registerUiMessageSpecs({ flashBanner: { slots: ['message'] } })).not.toThrow()
   })
 })

@@ -1,4 +1,5 @@
 // src/engine/PostOmikuji/PostOmikujiService.ts
+import { getUiMessageSpec } from '@/types/generator'
 import { BOT_ICON } from './BotIcon'
 import { ServiceMetaStore } from '@/generator/stores/MetaState/MetaStateService'
 import { CharacterResolver } from '@/engine/CharacterResolver/CharacterResolver'
@@ -24,6 +25,15 @@ const MAX_REPEAT_COUNT = 30
 /**
  * メッセージ投稿を管理するクラス
  */
+/** 投稿 ON の message step の投稿文。UI 仕様の postSlots の値を連結する */
+export const slotsPostText = (step: ScenarioStepMessageType): string => {
+  const spec = step.post ? getUiMessageSpec(step.uiKey) : undefined
+  return (spec?.postSlots ?? [])
+    .map((key) => step.slots[key])
+    .filter(Boolean)
+    .join(spec?.postSeparator ?? ' ')
+}
+
 export class PostOmikujiService {
   private readonly serviceAPI = ServiceAPI.getInstance()
   private readonly serviceMetaStore = ServiceMetaStore.connect()
@@ -69,8 +79,8 @@ export class PostOmikujiService {
 
   // メッセージ投稿
   private async processMessagePost(post: ScenarioStepMessageType | ScenarioStepPostType): Promise<void> {
-    const bubble = cleanPostMessage(post.message)
-    if (!bubble) return
+    const text = cleanPostMessage(post.kind === 'post' ? post.message : slotsPostText(post))
+    if (!text) return
 
     const { delaySeconds = 0, characterKey } = post
     const character = this.characterResolver.getCharacter(characterKey)
@@ -81,28 +91,28 @@ export class PostOmikujiService {
     if (displayOption.mode === 'comment') {
       const frameId = await this.resolveFrameId(character)
       if (frameId) {
-        this.postAsComment(bubble, character?.displayName, delaySeconds, frameId, displayOption.imageBase64)
+        this.postAsComment(text, character?.displayName, delaySeconds, frameId, displayOption.imageBase64)
       } else {
-        postSpeech(bubble, this.withBasicDelay(delaySeconds)).catch(notifyPostError)
+        postSpeech(text, this.withBasicDelay(delaySeconds)).catch(notifyPostError)
       }
       return
     }
 
     if (displayOption.mode === 'voice') {
-      postSpeech(bubble, this.withBasicDelay(delaySeconds)).catch(notifyPostError)
+      postSpeech(text, this.withBasicDelay(delaySeconds)).catch(notifyPostError)
     }
     // none / rpgVoice はわんコメ側では何もしない
   }
 
   private postAsComment(
-    bubble: string,
+    text: string,
     displayName: string = 'おみくじBOT',
     delaySeconds: number,
     frameId: string,
     imageBase64: string
   ): void {
     try {
-      const sendComment = buildCommentRequest(frameId, bubble, displayName, imageBase64)
+      const sendComment = buildCommentRequest(frameId, text, displayName, imageBase64)
       // 呼び出し元は完了を待たない設計。失敗は catch で通知する(console への記録は delayPost 側)
       postComment(sendComment, this.withBasicDelay(delaySeconds)).catch(notifyPostError)
     } catch (error) {

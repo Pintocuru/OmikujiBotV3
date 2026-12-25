@@ -66,6 +66,10 @@ export const useScenarioStepItem = (props: Props, emit: Emit) => {
 
     // 切り替え先の UI にない slots の項目は引き継げない。値が消えると元に戻せないので、確認する
     const spec = next.kind === 'message' ? getUiMessageSpec(next.uiKey) : undefined
+    // 表示先の UI を変えたら、投稿の ON/OFF は切り替え先の既定値にする
+    if (next.kind === 'message' && (current.kind !== 'message' || current.uiKey !== next.uiKey)) {
+      next = { ...next, post: spec?.postByDefault ?? false }
+    }
     if (next.kind === 'message' && spec) {
       const declared = spec.slots ?? []
       const dropped = Object.entries(next.slots ?? {}).filter(([key, value]) => !declared.includes(key) && value !== '')

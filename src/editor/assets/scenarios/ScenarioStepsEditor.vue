@@ -24,7 +24,6 @@
         :current-key="currentKey"
         @update:step="updateCurrentStep"
         @add-post-step="addPostStep"
-        @convert-to-post-step="convertToPostStep"
       />
     </template>
 
@@ -96,22 +95,8 @@
     const current = currentStep.value
     if (!current || current.kind !== 'message') return
     const id = generateId()
-    const postStep = createPostStepFromMessage({ ...current, message: '' })
-    emit('update:modelValue', { ...props.modelValue, [id]: { ...postStep, id } })
-    setActiveTab(id)
-  }
-
-  // 既存の message を投稿stepへ切り出す(表示stepは message を空にして表示専用にする)
-  const convertToPostStep = () => {
-    const current = currentStep.value
-    if (!current || current.kind !== 'message' || !current.message) return
-    const id = generateId()
     const postStep = createPostStepFromMessage(current)
-    emit('update:modelValue', {
-      ...props.modelValue,
-      [current.id]: { ...current, message: '' },
-      [id]: { ...postStep, id },
-    })
+    emit('update:modelValue', { ...props.modelValue, [id]: { ...postStep, id } })
     setActiveTab(id)
   }
 </script>

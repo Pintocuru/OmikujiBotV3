@@ -18,8 +18,8 @@ export const TRIGGER_CHECKER_CHAT_WORD_HELP_URL = docsUrl(
   'core/ConfigEditor/sub/TriggerChecker.md#1-適用するチャットワード'
 )
 
-/** 発動条件: 初見判定ちゃん */
-export const TRIGGER_CHECKER_SYOKEN_HELP_URL = docsUrl('core/ConfigEditor/sub/TriggerChecker.md#初見判定ちゃん')
+/** 発動条件: 初回コメント */
+export const TRIGGER_CHECKER_SYOKEN_HELP_URL = docsUrl('core/ConfigEditor/sub/TriggerChecker.md#初回コメント')
 
 /** 発動条件: チャット数 */
 export const TRIGGER_CHECKER_COUNT_HELP_URL = docsUrl('core/ConfigEditor/sub/TriggerChecker.md#チャット数')

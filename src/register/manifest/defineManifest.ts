@@ -17,13 +17,6 @@ export type Manifest = {
    * セット選択が不要なパッケージも空オブジェクトを指定する。
    */
   componentSets: { readonly [kind: string]: readonly string[] }
-  /**
-   * 表示せず、わんコメへの投稿・読み上げだけに使う UI kind。
-   * - その UI 宛ての message step は、表示部品が無くてもデータ不一致にしない(投稿は uiKey を見ないため)
-   * - レイアウトの uis / componentSets にも書くのは矛盾(表示するならそちらだけに書く)
-   * - ui.settings にその UI の設定がある場合は、従来どおり不一致として扱う
-   */
-  postOnlyUis?: readonly UiKind[]
 }
 
 /** 型推論のためのヘルパー(実体は恒等関数。レイアウトキーのリテラル型を保つ) */

@@ -9,7 +9,7 @@ import { notify } from '@/common/Notice/notify'
 
 /**
  * サイドバーからのプリセット追加
- * assets(みくじ箱など) → events の順に追加し、events の mikujiKey 参照を成立させる
+ * assets(みくじ箱など) → events の順に追加し、events の接続先参照を成立させる
  */
 export const useSidebarPreset = () => {
   const { t } = useI18n()

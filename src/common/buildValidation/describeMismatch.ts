@@ -39,8 +39,7 @@ const describeRemedy = ({ type, key, origins = [] }: UnsupportedKey): string[] =
         `対処A: データ側 … message step の宛先(uiKey)を、登録済みの UI に変える、またはその step を消す`,
         `対処B: パッケージ側 … レイアウトの uis に "${key}" を追加し(レイアウトの Vue にも表示部品を置く)、` +
           `セットを持つ UI なら manifest.componentSets にも書く`,
-        `対処C: 表示せず、わんコメへの投稿・読み上げだけが目的なら、manifest.postOnlyUis に "${key}" を書く` +
-          `(レイアウトの uis には置かない。投稿は uiKey を見ないため、そのまま喋る)`
+        `対処C: 表示せず、わんコメへの投稿・読み上げだけが目的なら、message step を投稿step(post)に置き換える`
       )
     } else {
       lines.push(

@@ -1,4 +1,5 @@
 // src/generator/scripts/EventProcess/OmikujiProcessor.ts
+import { toScenarioRunTarget } from './toScenarioRunTarget'
 import {
   getEventTarget,
   type EventType,
@@ -13,7 +14,7 @@ import { OmikenCommentType } from '@/types/OmikenComment'
 
 import { useAppStore } from '@/generator/stores/useAppStore'
 import { useManagerStore } from '@/manager/stores/useManagerStore'
-import { checkNonCommentCriteriaTriggers } from '@/generator/scripts/trigger/TriggerChecker'
+import { checkNonCommentTriggers } from '@/generator/scripts/trigger/TriggerChecker'
 import { BotMessageType } from '@/types/generator'
 import { drawOmikuji } from '@/engine/DrawOmikuji/DrawOmikuji'
 import { OmikujiResultProcessor } from '@/engine/OmikujiResult/OmikujiResultProcessor'
@@ -56,22 +57,23 @@ export class OmikujiProcessor {
    */
   async executeEvent(event: EventType, omiken?: OmikenCommentType): Promise<BotMessageType[]> {
     const target = getEventTarget(event)
-    if (target.kind !== 'scenario') return this.executeOmikuji(event.mikujiKey, omiken)
+    if (target.kind !== 'scenario') return this.executeOmikuji(target.key, omiken)
 
-    if (!this.tryAcquireCooldown(event, omiken)) return []
-    return (await this.runSteps(event, omiken)).messages
+    const runTarget = toScenarioRunTarget(event)
+    if (!this.tryAcquireCooldown(runTarget, omiken)) return []
+    return (await this.runSteps(runTarget, omiken)).messages
   }
 
   /**
    * おみくじ抽選 & 実行
-   * @param mikujiKey data.assets.mikuji のキー (event.mikujiKey)
+   * @param mikujiKey data.assets.mikuji のキー (接続先の key)
    */
   async executeOmikuji(mikujiKey: string, omiken?: OmikenCommentType): Promise<BotMessageType[]> {
     const mikujiBox = this.store.data.assets.mikuji[mikujiKey]?.omikuji ?? []
     const managerStore = useManagerStore()
     const candidates = mikujiBox.filter((item) => {
-      const criteria = item.lottery.criteria
-      return !criteria || checkNonCommentCriteriaTriggers(criteria, managerStore.isServerConnected)
+      const trigger = item.lottery.trigger
+      return !trigger || checkNonCommentTriggers(trigger, managerStore.isServerConnected)
     })
     const item = this.lotteryOmikujiItem(candidates)
 

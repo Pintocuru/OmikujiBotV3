@@ -1,11 +1,11 @@
 // src/generator/scripts/trigger/TriggerChecker.test.ts
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { OmikenCommentType } from '@/types/OmikenComment'
-import type { CriteriaThresholdType } from '@/types/OmikujiData'
+import type { CommentTriggerType } from '@/types/OmikujiData'
 
 vi.mock('@/generator/stores/useAppStore', () => ({ useAppStore: () => ({}) }))
 
-import { checkAllTriggers, checkNonCommentCriteriaTriggers } from './TriggerChecker'
+import { checkAllTriggers, checkNonCommentTriggers } from './TriggerChecker'
 import { compareValue } from './checkers/TriggerHelpers'
 import { checkTimeRange } from './checkers/CheckTimeRange'
 
@@ -39,19 +39,19 @@ describe('checkAllTriggers', () => {
   })
 })
 
-describe('checkNonCommentCriteriaTriggers', () => {
-  const criteria = (conditions: string[], extra: object = {}) =>
-    ({ conditions, server: true, timeRange: { start: 0, end: 24 }, ...extra }) as unknown as CriteriaThresholdType
+describe('checkNonCommentTriggers', () => {
+  const trigger = (conditions: string[], extra: object = {}) =>
+    ({ conditions, server: true, timeRange: { start: 0, end: 24 }, ...extra }) as unknown as CommentTriggerType
 
   it('コメント系の条件は無視し、未知の条件は満たさない', () => {
-    expect(checkNonCommentCriteriaTriggers(criteria(['comment', 'gift', 'expression']))).toBe(true)
-    expect(checkNonCommentCriteriaTriggers(criteria(['unknown']))).toBe(false)
+    expect(checkNonCommentTriggers(trigger(['comment', 'gift', 'expression']))).toBe(true)
+    expect(checkNonCommentTriggers(trigger(['unknown']))).toBe(false)
   })
 
   it('server: コメントイベントと同じ向きで判定する', () => {
-    expect(checkNonCommentCriteriaTriggers(criteria(['server']), true)).toBe(true)
-    expect(checkNonCommentCriteriaTriggers(criteria(['server']), false)).toBe(false)
-    expect(checkNonCommentCriteriaTriggers(criteria(['server'], { server: false }), false)).toBe(true)
+    expect(checkNonCommentTriggers(trigger(['server']), true)).toBe(true)
+    expect(checkNonCommentTriggers(trigger(['server']), false)).toBe(false)
+    expect(checkNonCommentTriggers(trigger(['server'], { server: false }), false)).toBe(true)
   })
 })
 

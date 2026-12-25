@@ -21,10 +21,10 @@ export const useCharacters = (source: MaybeRefOrGetter<Record<string, CharacterT
 
   // メッセージからキャラクター画像レイヤーを取得
   const getCharacterLayers = (message: BotMessageType): string[] => {
-    const key = message.characterKey ?? message.bubble?.characterKey
+    const key = message.characterKey
     if (!key || !manager.value.isValidCharacter(key)) return []
 
-    const emotion = manager.value.resolveEmotion(key, message.iconKey ?? message.bubble?.iconKey)
+    const emotion = manager.value.resolveEmotion(key, message.iconKey)
 
     return manager.value.iconSrc(key, emotion)
   }
@@ -63,7 +63,7 @@ export const useCharacters = (source: MaybeRefOrGetter<Record<string, CharacterT
 
   // アニメーションを取得
   const getCharacterAnimation = (message: BotMessageType): CharacterAnimationType | undefined => {
-    const key = message.characterKey ?? message.bubble?.characterKey
+    const key = message.characterKey
     if (!key || !manager.value.isValidCharacter(key)) {
       return undefined
     }
@@ -71,7 +71,7 @@ export const useCharacters = (source: MaybeRefOrGetter<Record<string, CharacterT
     const character = manager.value.getCharacter(key)
     if (!character) return undefined
 
-    const iconKey = manager.value.resolveEmotion(key, message.iconKey ?? message.bubble?.iconKey)
+    const iconKey = manager.value.resolveEmotion(key, message.iconKey)
 
     return character.image[iconKey]?.animation
   }

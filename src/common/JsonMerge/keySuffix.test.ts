@@ -5,7 +5,7 @@ import { eventItem, makeData } from './jsonMergeTestData'
 
 describe('applyKeySuffix', () => {
   const data = makeData({
-    events: { comments: [eventItem('greet', { mikujiKey: 'box' }), eventItem('nobox')] },
+    events: { comments: [eventItem('greet', { destination: { kind: 'mikuji', key: 'box' } }), eventItem('nobox')] },
     assets: { mikuji: { box: { key: 'box' } } },
   })
 
@@ -18,15 +18,15 @@ describe('applyKeySuffix', () => {
     const result = applyKeySuffix(data, 'sub')
 
     expect(result.events.comments.map((e) => e.key)).toEqual(['greetSub', 'noboxSub'])
-    expect(result.events.comments[0].mikujiKey).toBe('boxSub')
-    expect(result.events.comments[1].mikujiKey).toBeUndefined()
+    expect(result.events.comments[0].destination?.key).toBe('boxSub')
+    expect(result.events.comments[1].destination).toBeUndefined()
     expect(Object.keys(result.assets.mikuji)).toEqual(['boxSub'])
     expect(result.assets.mikuji.boxSub.key).toBe('boxSub')
   })
 
   it('直接接続の scenarioKey は変えない (scenarios の key に接尾辞を付けないため)', () => {
-    const direct = makeData({ events: { timers: [eventItem('t', { scenarioKey: 'sc' })] } })
-    expect(applyKeySuffix(direct, 'sub').events.timers[0].scenarioKey).toBe('sc')
+    const direct = makeData({ events: { timers: [eventItem('t', { destination: { kind: 'scenario', key: 'sc' } })] } })
+    expect(applyKeySuffix(direct, 'sub').events.timers[0].destination?.key).toBe('sc')
   })
 
   it('元のデータは書き換えない', () => {

@@ -47,6 +47,7 @@ export const scenarioStepMessages = {
       insertKey: '{ph} を挿入',
     },
     messageSettings: {
+      post: 'わんコメへ投稿・読み上げする',
       message: 'メッセージ',
       slots: '表示内容の項目',
       noPost: 'このUIには投稿を表示するメッセージはありません',
@@ -61,7 +62,6 @@ export const scenarioStepMessages = {
       invalidNoCharacter: 'キャラクターが設定されていないため、この投稿は無効になります',
       invalidModeNone: 'キャラクターの表示設定が「なし」のため、この投稿は無効になります',
       addPostStep: '投稿stepを追加',
-      convertToPostStep: '投稿stepへ変換',
     },
     stepsEditor: {
       empty: 'ステップがありません',
@@ -123,11 +123,6 @@ export const scenarioStepMessages = {
       title: '未登録のUI',
       message: 'UI「{uiKey}」はこのビルドで未登録です',
       description: '対応するビルドまたはプラグインで開いてください',
-    },
-    postOnlyUi: {
-      title: '投稿専用（表示なし）',
-      message: 'UI「{uiKey}」はこのビルドでは表示されません',
-      description: 'わんコメへの投稿・読み上げだけに使われます',
     },
     tests: {
       sound: 'サウンドをテスト',

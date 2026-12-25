@@ -19,6 +19,17 @@ export class DataVersionError extends Error {
   }
 }
 
+/** 旧い v3 形式のデータ。アプリ内では変換しないので読み込まない (beta 版は互換性を保証しない) */
+export class OutdatedDataError extends Error {
+  constructor(readonly incomingVersion: number) {
+    super(
+      `This data is in an old beta format (v${incomingVersion}) and cannot be loaded. ` +
+        `古い beta 版のデータ形式 (v${incomingVersion}) のため読み込めません。`
+    )
+    this.name = 'OutdatedDataError'
+  }
+}
+
 /** おみくじデータではない入力 (meta が無い・オブジェクトではない)。画面に出す文言は、呼び出し側が作る */
 export class NotOmikujiDataError extends Error {
   constructor() {
@@ -83,6 +94,11 @@ export function normalizeData(data: unknown, options: NormalizeOptions = {}): No
   // 読み込むデータが現在よりも新しい場合
   const incomingVersion = getDataVersion(data)
   if (incomingVersion > DATA_VERSION) throw new DataVersionError(incomingVersion, DATA_VERSION)
+
+  // v3 の旧形式は、そのまま読むと接続先などが黙って落ちるので止める
+  if (incomingVersion >= LEGACY_DATA_VERSION_LIMIT && incomingVersion < DATA_VERSION) {
+    throw new OutdatedDataError(incomingVersion)
+  }
 
   // まずは生データをそのまま使う
   let updatedData: Record<string, any> = { ...(data as object) }

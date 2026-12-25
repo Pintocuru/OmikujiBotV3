@@ -1,11 +1,11 @@
 // src/ui/common/useBotDisplay.ts
 import { ref, computed, Ref } from 'vue'
-import type { BotMessageBubbleType, BotMessageType } from '@/types/generator'
+import type { BotMessageTextType, BotMessageType } from '@/types/generator'
 import type { WithDisplay } from '@/types/ui'
 
 // 表示管理中のメッセージ(display を必ず持つ)
-export type DisplayedBotMessage = WithDisplay<BotMessageBubbleType>
-// bubble を使わない slots 表示 UI 用
+export type DisplayedBotMessage = WithDisplay<BotMessageTextType>
+// slots 表示 UI 用
 export type DisplayedSlotMessage = WithDisplay<BotMessageType>
 
 // メッセージに表示状態を付与する(常時表示など、useBotDisplay を経由しない場合にも使用)
@@ -28,9 +28,7 @@ export const useBotDisplay = <T extends BotMessageType>(botMessages: Ref<T[]>) =
   const displayedComments = ref([]) as Ref<WithDisplay<T>[]>
   const animationFrameId = ref<number>()
 
-  const comments = computed(() =>
-    botMessages.value.filter((m) => !!m.bubble?.message || (m.slots && Object.keys(m.slots).length > 0))
-  )
+  const comments = computed(() => botMessages.value.filter((m) => m.slots && Object.keys(m.slots).length > 0))
 
   const removeComment = (messageId: string) => {
     const index = displayedComments.value.findIndex((item) => item.id === messageId)
@@ -68,14 +66,14 @@ export const useBotDisplay = <T extends BotMessageType>(botMessages: Ref<T[]>) =
       newComments.forEach((nextComment) => {
         // --- 表示時間の解決 ---
         let totalLifeTime: number | null
-        const sec = nextComment.displaySeconds ?? nextComment.bubble?.displaySeconds
+        const sec = nextComment.displaySeconds
         if (sec === null) {
           totalLifeTime = null // null → 無限表示
         } else if (sec !== undefined) {
           totalLifeTime = sec * 1000 // 数値指定
         } else {
           // undefined → 文字数から自動計算
-          const rawLength = nextComment.bubble?.message?.length ?? 0
+          const rawLength = String(nextComment.slots?.message ?? '').length
           const commentLength = Math.min(rawLength, DISPLAY_CONFIG.MAX_MESSAGE_LENGTH)
           const extraTime = Math.max(commentLength - DISPLAY_CONFIG.THRESHOLD, 0) * DISPLAY_CONFIG.EXTRA_TIME_PER_CHAR
           totalLifeTime = DISPLAY_CONFIG.BASE_LIFE_TIME + extraTime
@@ -147,8 +145,4 @@ export const useBotDisplay = <T extends BotMessageType>(botMessages: Ref<T[]>) =
 }
 
 const buildMessageKey = (msg: BotMessageType): string =>
-  [
-    msg.bubble?.message ?? '',
-    msg.displaySeconds ?? msg.bubble?.displaySeconds ?? 'auto',
-    JSON.stringify(msg.slots ?? {}),
-  ].join('|')
+  [String(msg.slots?.message ?? ''), msg.displaySeconds ?? 'auto', JSON.stringify(msg.slots ?? {})].join('|')

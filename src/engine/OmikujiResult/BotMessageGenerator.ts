@@ -41,7 +41,6 @@ export class BotMessageGenerator {
   /**
    * message step の slots を変数として公開する。
    * - 変数名は slot_<slot名>_<userId>
-   * - commentBubble は slots を使わない例外のため、本文は公開しない
    * - 公開したら後は知らんぷり。後続の投稿stepなどが [[slot_result_<<userId>>]] で自由に使う
    * - 空の slot も空文字で上書きする(前の実行の値が残らないように)
    */
