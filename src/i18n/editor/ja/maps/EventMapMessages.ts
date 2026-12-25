@@ -111,7 +111,7 @@ export const eventMapMessages = {
       },
       windowReach: {
         label: '直近で盛り上がった',
-        description: '直近の秒数以内にしきい値回数以上押された瞬間に1回だけ発火',
+        description: '直近の秒数以内に指定回数以上押された瞬間に1回だけ発火',
       },
     },
     serviceCondition: {

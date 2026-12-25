@@ -108,7 +108,7 @@ export const eventMapMessages = {
       equal: { label: 'Equals value', description: 'Fires once when the total equals the specified value' },
       windowReach: {
         label: 'Recent surge',
-        description: 'Fires once when the threshold is reached within the recent seconds',
+        description: 'Fires once when pressed at least the specified count within the recent seconds',
       },
     },
     serviceCondition: {

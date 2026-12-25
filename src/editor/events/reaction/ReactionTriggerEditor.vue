@@ -22,31 +22,22 @@
     labelKey="reactionTrigger.conditionLabel"
     descriptionKey="reactionTrigger.conditionDescription"
   >
-    <select class="select select-sm w-full" v-model="comparison">
-      <option v-for="key in reactionConditions" :key="key" :value="key">
-        {{ t(`mapText.reactionCondition.${key}.label`) }}
-      </option>
-    </select>
-
-    <!-- 説明 -->
-    <p class="text-xs opacity-70 mt-1">
-      {{ t(`mapText.reactionCondition.${comparison}.description`) }}
-    </p>
+    <IconRadioGroup v-model="comparisonModel" i18n-prefix="mapText.reactionCondition" :icons="conditionIcons" :keys="reactionConditions" />
   </SettingItem>
 
   <!-- 数値指定 -->
   <SettingItem
     v-if="comparison === 'milestone' || comparison === 'equal' || comparison === 'windowReach'"
     icon="Sliders"
-    labelKey="reactionTrigger.thresholdLabel"
-    descriptionKey="reactionTrigger.thresholdDescription"
+    :label="t('reactionTrigger.countLabel')"
+    :description="t(`reactionTrigger.countDescription.${comparison}`)"
   >
     <input
       type="number"
       min="0"
       class="input input-sm w-full"
       v-model.number="value"
-      :placeholder="t('reactionTrigger.thresholdPlaceholder')"
+      :placeholder="t('reactionTrigger.countPlaceholder')"
     />
   </SettingItem>
 
@@ -57,14 +48,10 @@
     labelKey="reactionTrigger.windowLabel"
     descriptionKey="reactionTrigger.windowDescription"
   >
-    <input
-      type="number"
-      min="1"
-      max="600"
-      class="input input-sm w-full"
-      v-model.number="windowSeconds"
-      :placeholder="t('reactionTrigger.windowPlaceholder')"
-    />
+    <div class="flex items-center gap-3">
+      <input type="range" class="range range-primary grow" min="5" max="60" step="5" v-model.number="windowSeconds" />
+      <span class="w-20 shrink-0 text-right tabular-nums">{{ windowSeconds }}{{ t('reactionTrigger.secondUnit') }}</span>
+    </div>
   </SettingItem>
 </template>
 
@@ -73,6 +60,8 @@
   import { computed } from 'vue'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
   import SettingItem from '@/editor/parts/SettingItem.vue'
+  import IconRadioGroup from '@/editor/parts/IconRadioGroup.vue'
+  import type { LucideIconName } from '@/common/LucideIcon/useLucideIcon'
   import { ReactionKeyType, ReactionTriggerType, reactionConditions } from '@/types/OmikujiData'
   import { reactionMap } from '@/maps/OmikujiData'
 
@@ -94,8 +83,20 @@
       },
     })
 
+  const conditionIcons: Record<(typeof reactionConditions)[number], LucideIconName> = {
+    milestone: 'Flag',
+    equal: 'Equal',
+    windowReach: 'Flame',
+  }
+
   const reactions = createComputed('reactions')
   const comparison = createComputed('comparison')
+  const comparisonModel = computed<(typeof reactionConditions)[number] | ''>({
+    get: () => comparison.value,
+    set: (value) => {
+      if (value !== '') comparison.value = value
+    },
+  })
   const value = createComputed('value')
   const windowSeconds = createComputed('windowSeconds')
 
