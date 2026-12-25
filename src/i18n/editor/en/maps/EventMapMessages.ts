@@ -71,26 +71,33 @@ export const eventMapMessages = {
     waitingListTiming: {
       added: {
         label: 'Added',
+        description: 'When added to the waiting list',
       },
       turn: {
         label: 'Turn',
+        description: 'When their turn comes',
       },
       completed: {
         label: 'Completed',
+        description: 'When completed',
       },
       pending: {
         label: 'Pending',
+        description: 'When put on hold',
       },
       canceled: {
         label: 'Canceled',
+        description: 'When canceled',
       },
     },
     setListTiming: {
       request: {
         label: 'Request received',
+        description: 'When a song request is received',
       },
       completed: {
         label: 'Song completed',
+        description: 'When a song is completed',
       },
     },
     reactionCondition: {

@@ -71,26 +71,33 @@ export const eventMapMessages = {
     waitingListTiming: {
       added: {
         label: '追加',
+        description: '参加待ちに追加されたとき',
       },
       turn: {
         label: '順番到来',
+        description: '順番が来てプレイ中になったとき',
       },
       completed: {
         label: '完了',
+        description: '完了になったとき',
       },
       pending: {
         label: '保留',
+        description: '保留になったとき',
       },
       canceled: {
         label: 'キャンセル',
+        description: 'キャンセルされたとき',
       },
     },
     setListTiming: {
       request: {
         label: 'リクエスト受信',
+        description: '曲リクエストを受け取ったとき',
       },
       completed: {
         label: '曲完了',
+        description: '曲が完了になったとき',
       },
     },
     reactionCondition: {
