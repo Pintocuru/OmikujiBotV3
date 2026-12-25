@@ -11,10 +11,8 @@ export type WeightedItem = { weight: number }
 /** おみくじアイテム(OmikujiItemType など)。重みと優先は lottery の中にある */
 export type LotteryItem = { lottery: Pick<OmikujiLotteryType, 'isPriority' | 'weight'> }
 
-// weight が 0 でも抽選対象から外れないようにする下限
-const MIN_WEIGHT = 0.001
-// NaN / Infinity など不正な数値も下限に丸める(合計が NaN になって抽選が壊れるのを防ぐ)
-const clampWeight = (weight: number): number => (Number.isFinite(weight) ? Math.max(weight, MIN_WEIGHT) : MIN_WEIGHT)
+// weight が 0 以下・NaN・Infinity のものは抽選対象外(重み0は「出ない」)
+const clampWeight = (weight: number): number => (Number.isFinite(weight) && weight > 0 ? weight : 0)
 
 // グローバルな高品質乱数生成器インスタンス
 const globalRandom = new HighQualityRandom()
@@ -23,6 +21,7 @@ const globalRandom = new HighQualityRandom()
 function pickIndex(weights: number[]): number {
   if (weights.length === 0) return -1
   const total = weights.reduce((sum, w) => sum + w, 0)
+  if (total <= 0) return -1
   const randomValue = globalRandom.nextFloat(0, total)
 
   let current = 0
