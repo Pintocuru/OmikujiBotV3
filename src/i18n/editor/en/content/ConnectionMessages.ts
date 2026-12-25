@@ -1,6 +1,7 @@
 // src/i18n/editor/en/content/ConnectionMessages.ts
 export const connectionMessages = {
   connections: {
+    switchToScenario: 'Switch to direct scenario connection',
     convertToBox: 'Convert to mikuji box',
     changeScenario: 'Change scenario',
     noScenarioHint: 'Select or create a scenario',

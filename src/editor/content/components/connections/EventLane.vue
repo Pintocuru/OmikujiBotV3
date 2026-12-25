@@ -47,6 +47,16 @@
             <PackagePlus class="w-4 h-4" />
           </button>
         </div>
+        <!-- みくじ箱 → シナリオ直接接続(解除しなくても切り替えられる) -->
+        <div v-if="mode === 'mikuji'" class="tooltip tooltip-bottom" :data-tip="t('connections.switchToScenario')">
+          <button
+            class="btn btn-xs btn-ghost btn-square"
+            :aria-label="t('connections.switchToScenario')"
+            @click="switchToScenario"
+          >
+            <Zap class="w-4 h-4" />
+          </button>
+        </div>
         <!-- 直接接続のクールダウン(みくじ箱経由はアイテム側で設定する) -->
         <label v-if="mode === 'scenario'" class="input input-xs flex w-36 items-center gap-1">
           <span class="text-xs opacity-60">{{ t('cooldownOverview.columns.cooldown') }}</span>
@@ -91,7 +101,7 @@
   import { computed, ref, watch } from 'vue'
   import { storeToRefs } from 'pinia'
   import { useI18n } from 'vue-i18n'
-  import { ArrowLeftRight, PackagePlus, TriangleAlert } from '@lucide/vue'
+  import { ArrowLeftRight, PackagePlus, TriangleAlert, Zap } from '@lucide/vue'
   import { getEventTarget, OmikujiItemSchema, type CommentEventType, type EventCategoryType } from '@/types/OmikujiData'
   import { useNavigationStore } from '@/editor/stores/useNavigationStore'
   import { useGetEventData } from '@/editor/stores/useGetEventData'
@@ -192,6 +202,17 @@
       cooldownSeconds: undefined,
     })
   }
+
+  /** みくじ箱接続から、シナリオ直接接続へ切り替える(ピッカーで選ぶまでデータは変わらない) */
+  const switchToScenario = () => {
+    mode.value = 'scenario'
+    pickerOpen.value = true
+  }
+
+  // ピッカーを閉じたら、表示中の方式を実際の接続先に戻す(選ばずに閉じた場合)
+  watch(pickerOpen, (open) => {
+    if (!open) mode.value = target.value.kind === 'scenario' ? 'scenario' : 'mikuji'
+  })
 
   /** 直接接続のクールダウン(空欄・数値でない入力は 0) */
   const updateCooldown = (value: string) => {

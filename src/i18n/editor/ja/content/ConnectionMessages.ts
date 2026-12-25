@@ -1,6 +1,7 @@
 // src/i18n/editor/ja/content/ConnectionMessages.ts
 export const connectionMessages = {
   connections: {
+    switchToScenario: 'シナリオ直接接続に変更',
     convertToBox: 'みくじ箱に変換',
     changeScenario: 'シナリオを変更',
     noScenarioHint: 'シナリオを選択、または新規作成',
