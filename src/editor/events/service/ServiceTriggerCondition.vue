@@ -16,7 +16,7 @@
       <input
         type="number"
         :value="modelValue && 'value' in modelValue ? modelValue.value : undefined"
-        @input="updateField('value', Number(($event.target as HTMLInputElement).value))"
+        @change="onValueChange"
         min="0"
         class="input input-sm flex-1"
         :placeholder="valuePlaceholder"
@@ -26,6 +26,7 @@
 </template>
 
 <script setup lang="ts">
+  import { normalizeNumberInput } from '@/editor/events/normalizeNumberInput'
   import { useI18n } from 'vue-i18n'
   import { computed } from 'vue'
 
@@ -99,6 +100,11 @@
       if (value !== '') updateField('comparison', value)
     },
   })
+
+  const onValueChange = (event: Event) => {
+    const current = props.modelValue && 'value' in props.modelValue ? props.modelValue.value : 0
+    updateField('value', normalizeNumberInput(event, current))
+  }
 
   const updateField = (field: 'comparison' | 'value', value: string | number) => {
     const current = props.modelValue ?? defaultCondition()

@@ -7,7 +7,6 @@
       class="textarea textarea-bordered w-full min-h-30"
       rows="6"
     />
-    <div class="text-sm text-gray-500 mt-2"></div>
   </SettingItem>
 </template>
 

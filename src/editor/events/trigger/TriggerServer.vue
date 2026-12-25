@@ -2,15 +2,17 @@
 <template>
   <SettingItem icon="Activity" labelKey="triggerServer.label" descriptionKey="triggerServer.description">
     <div class="flex flex-wrap gap-2">
-      <span
+      <button
+        type="button"
         v-for="option in options"
         :key="String(option)"
         class="badge badge-sm cursor-pointer select-none"
         :class="modelValue === option ? 'badge-secondary' : 'badge-ghost'"
+        :aria-pressed="modelValue === option"
         @click="emit('update:modelValue', option)"
       >
         {{ t(`triggerServer.options.${option ? 'connected' : 'offline'}`) }}
-      </span>
+      </button>
     </div>
   </SettingItem>
 </template>

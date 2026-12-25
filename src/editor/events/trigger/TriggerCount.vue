@@ -9,15 +9,17 @@
   >
     <!-- 対象の値 -->
     <div class="flex flex-wrap gap-2 pb-2">
-      <span
+      <button
+        type="button"
         v-for="value in countUnitConditions"
         :key="value"
         class="badge badge-sm cursor-pointer select-none"
         :class="modelValue?.unit === value ? 'badge-secondary' : 'badge-ghost'"
+        :aria-pressed="modelValue?.unit === value"
         @click="updateField('unit', value)"
       >
         {{ t(`mapText.countUnit.${value}.label`) }}
-      </span>
+      </button>
     </div>
 
     <div class="flex flex-wrap gap-2">
@@ -36,7 +38,7 @@
       <input
         type="number"
         :value="modelValue?.value"
-        @input="updateField('value', ($event.target as HTMLInputElement).value)"
+        @change="onValueChange"
         min="0"
         class="input input-sm flex-1"
         :placeholder="t('triggerCount.placeholder')"
@@ -46,6 +48,7 @@
 </template>
 
 <script setup lang="ts">
+  import { normalizeNumberInput } from '@/editor/events/normalizeNumberInput'
   import { useI18n } from 'vue-i18n'
   import SettingItem from '@/editor/parts/SettingItem.vue'
   import { countComparisonConditions, countUnitConditions } from '@/types/engine/trigger/CountCondition'
@@ -60,6 +63,10 @@
   const emit = defineEmits<{
     'update:modelValue': [value: CountConditionType]
   }>()
+
+  const onValueChange = (event: Event) => {
+    updateField('value', String(normalizeNumberInput(event, props.modelValue?.value ?? 1)))
+  }
 
   const updateField = (field: keyof CountConditionType, value: string) => {
     emit('update:modelValue', {

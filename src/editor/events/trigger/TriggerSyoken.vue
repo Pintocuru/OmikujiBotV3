@@ -8,15 +8,17 @@
     :infoUrl="TRIGGER_CHECKER_SYOKEN_HELP_URL"
   >
     <div class="flex flex-wrap gap-2">
-      <span
+      <button
+        type="button"
         v-for="option in syokenConditions"
         :key="option"
         class="badge badge-sm cursor-pointer select-none"
         :class="modelValue.includes(option) ? 'badge-secondary' : 'badge-ghost'"
+        :aria-pressed="modelValue.includes(option)"
         @click="toggleOption(option)"
       >
         {{ t(`mapText.syokenCondition.${option}.label`) }}
-      </span>
+      </button>
     </div>
   </SettingItem>
 </template>

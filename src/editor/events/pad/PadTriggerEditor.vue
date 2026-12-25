@@ -7,7 +7,11 @@
 
   <SettingItem icon="LayoutGrid" labelKey="padTrigger.padLabel" descriptionKey="padTrigger.padDescription">
     <!-- グリッドサイズ切り替えタブ -->
-    <div role="tablist" aria-label="グリッドサイズ" class="mb-2 flex w-fit gap-1 border-b border-base-300">
+    <div
+      role="tablist"
+      :aria-label="t('padTrigger.gridSizeLabel')"
+      class="mb-2 flex w-fit gap-1 border-b border-base-300"
+    >
       <button
         v-for="size in gridSizes"
         :key="size"

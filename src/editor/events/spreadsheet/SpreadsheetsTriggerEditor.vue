@@ -38,7 +38,7 @@
           max="200"
           class="input input-sm w-24"
           :value="modelValue[key]"
-          @change="set(key, Number(($event.target as HTMLInputElement).value))"
+          @change="set(key, normalizeNumberInput($event, modelValue[key], 0, 200))"
         />
       </label>
     </div>
@@ -55,6 +55,7 @@
 </template>
 
 <script setup lang="ts">
+  import { normalizeNumberInput } from '@/editor/events/normalizeNumberInput'
   import { ref, watch } from 'vue'
   import { useI18n } from 'vue-i18n'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
@@ -80,25 +81,31 @@
   const testing = ref(false)
   const result = ref<{ ok: boolean; text: string } | null>(null)
 
-  // 別のイベントや設定に変えたら、前の結果は消す
+  // 別のイベントや設定に変えたら、前の結果は消し、実行中のテストの結果も捨てる
+  let testId = 0
   watch([() => props.selectedItemKey, () => props.modelValue.url, () => props.modelValue.sheetName], () => {
+    testId++
+    testing.value = false
     result.value = null
   })
 
   const test = async () => {
     const source = { url: props.modelValue.url, sheetName: props.modelValue.sheetName }
+    const id = ++testId
     testing.value = true
     result.value = null
     try {
       const rows = await fetchSheetRows(source)
+      if (id !== testId) return
       const last = rows.at(-1)?.join(' | ') ?? '-'
       result.value = { ok: true, text: t('spreadsheetsTrigger.testSuccess', { count: rows.length, last }) }
     } catch (error) {
+      if (id !== testId) return
       const reason = error instanceof SheetError ? error.reason : 'response'
       const detail = error instanceof SheetError ? error.detail : String(error)
       result.value = { ok: false, text: `${t(`spreadsheetsTrigger.error_${reason}`)}\n${detail}` }
     } finally {
-      testing.value = false
+      if (id === testId) testing.value = false
     }
   }
 </script>

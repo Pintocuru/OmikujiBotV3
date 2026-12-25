@@ -10,34 +10,33 @@
     <!-- ギフトの種類(空 = 種類を問わない) -->
     <p class="mb-1 text-xs opacity-70">{{ t('triggerGift.kindsLabel') }}</p>
     <div class="mb-3 flex flex-wrap gap-2">
-      <label v-for="kind in giftKinds" :key="kind" class="cursor-pointer">
-        <input type="checkbox" class="hidden" :checked="(kinds ?? []).includes(kind)" @change="toggleKind(kind)" />
-        <span
-          class="badge badge-sm select-none"
-          :class="(kinds ?? []).includes(kind) ? 'badge-primary' : 'badge-ghost'"
-        >
-          {{ t(`triggerGift.kinds.${kind}.label`) }}
-        </span>
-      </label>
+      <button
+        v-for="kind in giftKinds"
+        :key="kind"
+        type="button"
+        :aria-pressed="(kinds ?? []).includes(kind)"
+        @click="toggleKind(kind)"
+        class="badge cursor-pointer badge-sm select-none"
+        :class="(kinds ?? []).includes(kind) ? 'badge-primary' : 'badge-ghost'"
+      >
+        {{ t(`triggerGift.kinds.${kind}.label`) }}
+      </button>
     </div>
 
     <!-- 金額の段階(有料ギフトにだけ効く) -->
     <p class="mb-1 text-xs opacity-70">{{ t('triggerGift.tiersLabel') }}</p>
     <div class="flex flex-wrap gap-2">
-      <label v-for="condition in giftConditions" :key="condition" class="cursor-pointer">
-        <input
-          type="checkbox"
-          class="hidden"
-          :checked="(modelValue ?? []).includes(condition)"
-          @change="toggleOption(condition)"
-        />
-        <span
-          class="badge badge-sm select-none"
-          :class="(modelValue ?? []).includes(condition) ? 'badge-secondary' : 'badge-ghost'"
-        >
-          {{ condition === 'all' ? t('triggerGift.conditions.all.label') : giftConditionMap[condition] }}
-        </span>
-      </label>
+      <button
+        v-for="condition in giftConditions"
+        :key="condition"
+        type="button"
+        :aria-pressed="(modelValue ?? []).includes(condition)"
+        @click="toggleOption(condition)"
+        class="badge cursor-pointer badge-sm select-none"
+        :class="(modelValue ?? []).includes(condition) ? 'badge-secondary' : 'badge-ghost'"
+      >
+        {{ condition === 'all' ? t('triggerGift.conditions.all.label') : giftConditionMap[condition] }}
+      </button>
     </div>
   </SettingItem>
 </template>

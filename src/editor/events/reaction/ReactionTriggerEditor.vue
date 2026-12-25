@@ -12,12 +12,17 @@
     descriptionKey="reactionTrigger.targetDescription"
   >
     <div class="flex flex-wrap gap-2">
-      <label v-for="(label, key) in reactionMap.youtube" :key="key" class="cursor-pointer">
-        <input type="checkbox" class="hidden" :checked="reactions.includes(key)" @change="toggleReaction(key)" />
-        <span class="badge badge-lg select-none" :class="reactions.includes(key) ? 'badge-primary' : 'badge-ghost'">
-          {{ label }}
-        </span>
-      </label>
+      <button
+        v-for="(label, key) in reactionMap.youtube"
+        :key="key"
+        type="button"
+        :aria-pressed="reactions.includes(key)"
+        @click="toggleReaction(key)"
+        class="badge cursor-pointer badge-lg select-none"
+        :class="reactions.includes(key) ? 'badge-primary' : 'badge-ghost'"
+      >
+        {{ label }}
+      </button>
     </div>
   </SettingItem>
 
@@ -46,7 +51,9 @@
       type="number"
       min="0"
       class="input input-sm w-full"
-      v-model.number="value"
+      step="1"
+      :value="value"
+      @change="value = normalizeNumberInput($event, value)"
       :placeholder="t('reactionTrigger.countPlaceholder')"
     />
   </SettingItem>
@@ -68,6 +75,7 @@
 </template>
 
 <script setup lang="ts">
+  import { normalizeNumberInput } from '@/editor/events/normalizeNumberInput'
   import { useI18n } from 'vue-i18n'
   import { computed } from 'vue'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'

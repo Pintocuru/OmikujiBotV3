@@ -2,20 +2,17 @@
 <template>
   <SettingItem icon="UserSquare" labelKey="triggerAccess.label" descriptionKey="triggerAccess.description">
     <div class="flex flex-wrap gap-2">
-      <label v-for="condition in accessConditions" :key="condition" class="cursor-pointer">
-        <input
-          type="checkbox"
-          class="hidden"
-          :checked="(modelValue ?? []).includes(condition)"
-          @change="toggleOption(condition)"
-        />
-        <span
-          class="badge badge-sm select-none"
-          :class="(modelValue ?? []).includes(condition) ? 'badge-secondary' : 'badge-ghost'"
-        >
-          {{ t(`triggerAccess.conditions.${condition}.label`) }}
-        </span>
-      </label>
+      <button
+        v-for="condition in accessConditions"
+        :key="condition"
+        type="button"
+        :aria-pressed="(modelValue ?? []).includes(condition)"
+        @click="toggleOption(condition)"
+        class="badge cursor-pointer badge-sm select-none"
+        :class="(modelValue ?? []).includes(condition) ? 'badge-secondary' : 'badge-ghost'"
+      >
+        {{ t(`triggerAccess.conditions.${condition}.label`) }}
+      </button>
     </div>
   </SettingItem>
 </template>

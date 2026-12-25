@@ -7,5 +7,6 @@ export const padEditorMessages = {
     padLabel: 'ボタン',
     padDescription: '対象のポン出しボタンを選択',
     padName: 'ボタン {n}',
+    gridSizeLabel: 'グリッドサイズ',
   },
 } as const
