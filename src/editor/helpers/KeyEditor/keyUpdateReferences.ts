@@ -119,10 +119,25 @@ function updateMikujiStepKeys(oldKey: string, newKey: string): void {
 }
 
 /**
+ * 直接接続イベントの scenarioKey 更新
+ */
+function updateEventScenarioKeys(oldKey: string, newKey: string): void {
+  const { updateEvent } = useOmikujiStore()
+  const { getEvents } = useGetEventData()
+
+  eventCategory.forEach((category) => {
+    getEvents(category).forEach((event) => {
+      if (event.scenarioKey === oldKey) updateEvent(category, event.id, { scenarioKey: newKey })
+    })
+  })
+}
+
+/**
  * scenario（scenarioCall）参照の更新
  */
 export function updateScenarioReferences(oldKey: string, newKey: string): void {
   updateMikujiStepKeys(oldKey, newKey)
+  updateEventScenarioKeys(oldKey, newKey)
   updateAllSteps((step) => {
     if (step.kind !== 'scenarioCall') return step
 

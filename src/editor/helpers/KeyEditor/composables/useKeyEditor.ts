@@ -3,7 +3,7 @@ import { ref, computed, readonly, watch } from 'vue'
 import { validateKey as validateKeyUtil } from '../keyEditorValidation'
 import { updateStrategies } from '../keyUpdateStrategies'
 import { CharacterUsage, UpdateResult } from '../types'
-import { eventCategory, AssetCategoryType } from '@/types/OmikujiData'
+import { eventCategory, getEventTarget, AssetCategoryType } from '@/types/OmikujiData'
 import { useGetEventData } from '@/editor/stores/useGetEventData'
 import { useGetAssetData } from '@/editor/stores/useGetAssetData'
 import { useNavigationStore } from '@/editor/stores/useNavigationStore'
@@ -38,7 +38,7 @@ export function useKeyEditor() {
 
   /**
    * キャラクター使用箇所の取得
-   * event → mikujiKey → mikuji → steps の message を辿る
+   * event → 接続先(みくじ箱 / シナリオ) → steps の message を辿る
    */
   function getCharacterUsage(characterKey: string): CharacterUsage {
     const usage: CharacterUsage = {
@@ -56,12 +56,16 @@ export function useKeyEditor() {
 
     eventCategory.forEach((category) => {
       getEvents(category).forEach((event) => {
-        const mikuji = getAsset('mikuji', event.mikujiKey)
-        if (!mikuji) return
+        const target = getEventTarget(event)
+        const scenarioKeys =
+          target.kind === 'scenario'
+            ? [target.key]
+            : (getAsset('mikuji', target.key)?.omikuji ?? []).flatMap((item) =>
+                item.kind === 'scenario' ? [item.scenarioKey] : []
+              )
 
-        const hasUsage = mikuji.omikuji.some((item) => {
-          if (item.kind !== 'scenario') return false
-          const scenario = getAsset('scenarios', item.scenarioKey)
+        const hasUsage = scenarioKeys.some((scenarioKey) => {
+          const scenario = getAsset('scenarios', scenarioKey)
           if (!scenario) return false
           return Object.values(scenario.steps).some(
             (step) => (step.kind === 'message' || step.kind === 'post') && step.characterKey === characterKey

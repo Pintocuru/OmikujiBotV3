@@ -1,6 +1,6 @@
 // src/editor/presets/surveys.ts
 import { SurveyTriggerSchema } from '@/types/OmikujiData/'
-import { buildSimpleMikuji, message } from './helpers'
+import { buildSimpleScenario, message } from './helpers'
 import type { PresetDefinition } from './types'
 
 /** 開始で告知し、終了で結果を発表する */
@@ -8,15 +8,15 @@ const surveyAnnounce: PresetDefinition<'surveys'> = {
   id: 'surveyAnnounce',
   category: 'surveys',
   build: () => {
-    const start = buildSimpleMikuji('アンケート開始', [message('アンケート開始！「<<surveyTitle>>」')])
-    const finish = buildSimpleMikuji('アンケート結果', [
+    const start = buildSimpleScenario('アンケート開始', [message('アンケート開始！「<<surveyTitle>>」')])
+    const finish = buildSimpleScenario('アンケート結果', [
       message('「<<surveyTitle>>」の結果: <<surveyResult>>(<<surveyTotal>>票)'),
     ])
     return {
-      assets: { mikuji: [start.mikuji, finish.mikuji], scenarios: [...start.scenarios, ...finish.scenarios] },
+      assets: { scenarios: [...start.scenarios, ...finish.scenarios] },
       events: [
-        { name: 'アンケート開始', mikujiKey: start.key, trigger: SurveyTriggerSchema.parse({ timing: 'start' }) },
-        { name: 'アンケート終了', mikujiKey: finish.key, trigger: SurveyTriggerSchema.parse({ timing: 'finish' }) },
+        { name: 'アンケート開始', scenarioKey: start.key, trigger: SurveyTriggerSchema.parse({ timing: 'start' }) },
+        { name: 'アンケート終了', scenarioKey: finish.key, trigger: SurveyTriggerSchema.parse({ timing: 'finish' }) },
       ],
     }
   },

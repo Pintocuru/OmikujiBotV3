@@ -1,7 +1,7 @@
 // src/editor/helpers/referenceGraph/useReferenceGraph.ts
 import { effectScope, ref, shallowRef, watch } from 'vue'
 import { getActivePinia, storeToRefs, type Pinia } from 'pinia'
-import { eventCategory, hasScenarioStepMessage, type OmikujiDataType } from '@/types/OmikujiData/'
+import { eventCategory, getEventTarget, hasScenarioStepMessage, type OmikujiDataType } from '@/types/OmikujiData/'
 import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
 import type { LinkItem } from './types'
 import { addEdge, cyclicNodes, findCycle, reachable, type Edges } from './graphUtils'
@@ -72,14 +72,17 @@ const buildReferenceGraph = (data: OmikujiDataType) => {
     }
   }
 
-  // みくじ箱 → それを使うイベント
+  // みくじ箱 → それを使うイベント / シナリオ → 直接接続しているイベント
   const boxEvents = new Map<string, LinkItem[]>()
+  const scenarioEvents = new Map<string, LinkItem[]>()
   for (const category of eventCategory) {
     for (const event of data.events[category]) {
-      if (!event.mikujiKey) continue
-      const list = boxEvents.get(event.mikujiKey) ?? []
+      const target = getEventTarget(event)
+      if (target.kind === 'none') continue
+      const map = target.kind === 'mikuji' ? boxEvents : scenarioEvents
+      const list = map.get(target.key) ?? []
       list.push({ category, key: event.id, name: event.name || event.id })
-      boxEvents.set(event.mikujiKey, list)
+      map.set(target.key, list)
     }
   }
 
@@ -95,6 +98,7 @@ const buildReferenceGraph = (data: OmikujiDataType) => {
     scenarioBoxes,
     scenarioItemCounts,
     boxEvents,
+    scenarioEvents,
     // 存在するシナリオのキー。みくじ箱の scenarioKey / scenarioCall の callKeys はシナリオ削除後も残るため、存在確認に使う
     scenarioKeys: new Set(Object.keys(scenarios)),
     mikujiKeys: new Set(Object.keys(mikuji)), // イベントの mikujiKey の存在確認に使う
@@ -124,6 +128,7 @@ const createEmptyGraph = (): ReferenceGraph => {
     scenarioBoxes: new Map(),
     scenarioItemCounts: new Map(),
     boxEvents: new Map(),
+    scenarioEvents: new Map(),
     scenarioKeys: new Set(),
     mikujiKeys: new Set(),
     names: { scenarios: identity, placeholders: identity, mikuji: identity, characters: identity },
@@ -200,10 +205,11 @@ export function useReferenceGraph() {
 
   /** キャラクターを使うイベント。scenarioCall の呼び出し元も辿る(循環があっても 1 度ずつ) */
   const eventsUsingCharacter = (characterKey: string): LinkItem[] => {
-    const { characterScenarios, scenarioCallers, scenarioBoxes, boxEvents } = graph.value
+    const { characterScenarios, scenarioCallers, scenarioBoxes, boxEvents, scenarioEvents } = graph.value
     const scenarioKeys = reachable(scenarioCallers, characterScenarios.get(characterKey) ?? [])
     const events = new Map<string, LinkItem>()
     for (const scenarioKey of scenarioKeys) {
+      for (const event of scenarioEvents.get(scenarioKey) ?? []) events.set(`${event.category}:${event.key}`, event)
       for (const boxKey of scenarioBoxes.get(scenarioKey) ?? []) {
         for (const event of boxEvents.get(boxKey) ?? []) events.set(`${event.category}:${event.key}`, event)
       }
@@ -217,11 +223,15 @@ export function useReferenceGraph() {
   /** みくじ箱が直接実行するシナリオ(kind === 'scenario' の scenarioKey) */
   const scenariosOfBox = (boxKey: string): LinkItem[] => toLinkItems(graph.value.boxScenarios.get(boxKey), 'scenarios')
 
-  /** シナリオの参照元(みくじ箱 → 他のシナリオの順。複数から参照される場合もあり、自己呼び出しは除く) */
+  /** シナリオの参照元(直接接続のイベント → みくじ箱 → 他のシナリオの順。複数から参照される場合もあり、自己呼び出しは除く) */
   const sourcesOfScenario = (scenarioKey: string): LinkItem[] => {
-    const { scenarioBoxes, scenarioCallers } = graph.value
+    const { scenarioBoxes, scenarioCallers, scenarioEvents } = graph.value
     const callers = [...(scenarioCallers.get(scenarioKey) ?? [])].filter((key) => key !== scenarioKey)
-    return [...toLinkItems(scenarioBoxes.get(scenarioKey), 'mikuji'), ...toLinkItems(callers, 'scenarios')]
+    return [
+      ...(scenarioEvents.get(scenarioKey) ?? []),
+      ...toLinkItems(scenarioBoxes.get(scenarioKey), 'mikuji'),
+      ...toLinkItems(callers, 'scenarios'),
+    ]
   }
 
   /** シナリオから呼び出されるシナリオ(自身を含む。循環参照は重複排除) */
@@ -261,13 +271,14 @@ export function useReferenceGraph() {
 
   /**
    * イベントから辿れる(= 使用中の)みくじ箱・シナリオ・プレースホルダー・キャラクターのキー(存在するものだけ)。
-   * 起点はイベントの mikujiKey。辿った先(みくじ箱 → シナリオ → シナリオ / キャラクター / プレースホルダー)も使用中とする。
+   * 起点はイベントの接続先(みくじ箱 / シナリオ)。辿った先(みくじ箱 → シナリオ → シナリオ / キャラクター / プレースホルダー)も使用中とする。
    * プレースホルダーは、グラフにない参照(おみくじの制御 variable、gameScript の queryString、イベントの条件式など)を
    * 取りこぼさないよう、使用中の項目の JSON 全体から `<<キー>>` を探す(削除の判断に使うので、使用中の側に倒す)。
    */
   const usedKeysFromEvents = () => {
     const {
       boxEvents,
+      scenarioEvents,
       boxScenarios,
       scenarioCalls,
       placeholderChildren,
@@ -278,7 +289,10 @@ export function useReferenceGraph() {
     const { events, assets } = data.value
 
     const mikuji = new Set([...boxEvents.keys()].filter((key) => mikujiKeys.has(key)))
-    const entryScenarios = [...mikuji].flatMap((boxKey) => [...(boxScenarios.get(boxKey) ?? [])])
+    const entryScenarios = [
+      ...scenarioEvents.keys(),
+      ...[...mikuji].flatMap((boxKey) => [...(boxScenarios.get(boxKey) ?? [])]),
+    ]
     const scenarios = new Set([...reachable(scenarioCalls, entryScenarios)].filter((key) => scenarioKeys.has(key)))
 
     const characters = new Set<string>()

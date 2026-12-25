@@ -3,6 +3,8 @@ import { z } from 'zod'
 import { normalizedArray } from '@/types/core/ParsedDefault'
 import {
   AccessConditionValueSchema,
+  CountConditionSchema,
+  SyokenConditionValueSchema,
   GiftConditionValueSchema,
   GiftKindValueSchema,
   removedGiftConditions,
@@ -19,6 +21,8 @@ export const commentTriggerConditions = [
   'access',
   'gift',
   'username',
+  'syoken',
+  'count',
   'expression',
   'server',
 ] as const satisfies readonly TriggerConditionType[]
@@ -38,6 +42,8 @@ export const commentConditionFields = (category: string) => ({
   giftKinds: normalizedArray(GiftKindValueSchema, `${category}.giftKinds`), // ギフトの種類(空 = 種類を問わない)
   comment: normalizedArray(z.string(), `${category}.comment`), // コメント内容のパターン
   expression: z.string().catch(''),
+  syoken: normalizedArray(SyokenConditionValueSchema, `${category}.syoken`),
+  count: CountConditionSchema.catch(() => CountConditionSchema.parse({})),
   server: z.boolean().default(true).catch(true), // サーバー接続条件の向き(true: 接続中のみ / false: 未接続のみ)
 })
 

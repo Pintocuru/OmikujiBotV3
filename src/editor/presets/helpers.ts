@@ -47,6 +47,12 @@ export const buildSimpleMikuji = (name: string, steps: StepsInput) => {
   return { key, mikuji, scenarios: [scenario] }
 }
 
+/** シナリオ直接接続のイベント用に、シナリオだけを作る(events の scenarioKey 用に key を返す) */
+export const buildSimpleScenario = (name: string, steps: StepsInput) => {
+  const scenario = buildScenario(name, steps)
+  return { key: scenario.key, scenarios: [scenario] }
+}
+
 /** 通常のメッセージ投稿 */
 export const message = (text: string) => ({ kind: 'message' as const, message: text })
 

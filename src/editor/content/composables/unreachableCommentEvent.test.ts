@@ -23,6 +23,13 @@ describe('findUnreachableCommentEventWarning', () => {
     })
   })
 
+  it('条件なしの直接接続イベントも、後ろを塞ぐ', () => {
+    const direct = { ...event('direct'), mikujiKey: '', scenarioKey: 'sc' } as CommentEventType
+    const events = [direct, event('second', ['comment'])]
+
+    expect(findUnreachableCommentEventWarning(direct, events, () => undefined)).toEqual({ kind: 'blocksLater' })
+  })
+
   it('最後の無条件イベントは警告しない', () => {
     const first = event('first', ['comment'])
     const last = event('last')

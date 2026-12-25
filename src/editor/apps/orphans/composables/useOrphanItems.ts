@@ -2,7 +2,7 @@
 // 孤立アイテム(イベントから辿れないもの)の検出。events を起点に、みくじ箱 → シナリオ → キャラクター / プレースホルダーと辿る
 import { computed } from 'vue'
 import { storeToRefs } from 'pinia'
-import { assetCategory, eventCategory, type DataCategoryType } from '@/types/OmikujiData'
+import { assetCategory, eventCategory, getEventTarget, type DataCategoryType } from '@/types/OmikujiData'
 import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
 import { useReferenceGraph } from '@/editor/helpers/referenceGraph/useReferenceGraph'
 
@@ -34,12 +34,15 @@ export function useOrphanItems() {
 
     const groups: OrphanGroup[] = []
 
-    // events: みくじ箱が未設定・存在しない・実行できるシナリオがない
+    // events: 未接続・接続先が存在しない・みくじ箱に実行できるシナリオがない
     for (const category of eventCategory) {
       const items = events[category]
-        .filter(
-          (event) => !event.mikujiKey || !mikujiKeys.has(event.mikujiKey) || boxesWithoutScenario.has(event.mikujiKey)
-        )
+        .filter((event) => {
+          const target = getEventTarget(event)
+          if (target.kind === 'none') return true
+          if (target.kind === 'scenario') return !scenarioKeys.has(target.key)
+          return !mikujiKeys.has(target.key) || boxesWithoutScenario.has(target.key)
+        })
         .map((event) => ({ category, key: event.id, name: event.name || event.id }))
       groups.push({ category, items })
     }

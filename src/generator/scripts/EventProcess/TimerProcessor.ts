@@ -121,7 +121,7 @@ export class EventTimerProcessor {
       if (!checkTimerExpression(event.expression)) return
 
       const appStore = useAppStore()
-      const messages = await this.omikujiProcessor.executeOmikuji(event.mikujiKey)
+      const messages = await this.omikujiProcessor.executeEvent(event)
       appStore.scheduleBotMessages(messages)
     } catch (error) {
       console.error(`Timer ${event.key} execution error:`, error)

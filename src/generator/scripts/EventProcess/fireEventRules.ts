@@ -1,4 +1,5 @@
 // src/generator/scripts/EventProcess/fireEventRules.ts
+import type { EventType } from '@/types/OmikujiData'
 import { useAppStore } from '@/generator/stores/useAppStore'
 import type { OmikujiProcessor } from '@/generator/scripts/EventProcess/OmikujiProcessor'
 import { describeError, showErrorNotice } from '@/generator/scripts/Notice/showNotice'
@@ -6,13 +7,13 @@ import { describeError, showErrorNotice } from '@/generator/scripts/Notice/showN
 /** ルールを順に実行して BotMessage をスケジュールする(1 件の失敗で、残りを止めない) */
 export async function fireEventRules(
   omikujiProcessor: OmikujiProcessor,
-  rules: readonly { name: string; mikujiKey: string }[],
+  rules: readonly EventType[],
   label: string
 ): Promise<void> {
   const store = useAppStore()
   for (const rule of rules) {
     try {
-      store.scheduleBotMessages(await omikujiProcessor.executeOmikuji(rule.mikujiKey))
+      store.scheduleBotMessages(await omikujiProcessor.executeEvent(rule))
     } catch (error) {
       console.error(`${label}「${rule.name}」の実行エラー:`, error)
       showErrorNotice(`${label}「${rule.name}」の実行エラー: ${describeError(error)}`)

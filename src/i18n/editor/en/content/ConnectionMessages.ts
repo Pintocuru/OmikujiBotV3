@@ -1,6 +1,10 @@
 // src/i18n/editor/en/content/ConnectionMessages.ts
 export const connectionMessages = {
   connections: {
+    convertToBox: 'Convert to mikuji box',
+    changeScenario: 'Change scenario',
+    noScenarioHint: 'Select or create a scenario',
+    chooseScenario: 'Choose a scenario',
     scenarioMissing: 'Scenario not found ({key})',
     boxMissing: '"{key}" does not exist',
     childPlaceholders: 'Nested placeholders',
@@ -21,7 +25,7 @@ export const connectionMessages = {
     linkedScenarios: 'Scenarios',
     noEvents: 'No connected events…',
     noScenarios: 'No connected scenarios…',
-    sources: 'Mikuji boxes',
+    sources: 'Sources',
     noSources: 'No sources…',
     connectOmikuji: 'Connect to fortune',
     eventOrderLabel: 'Firing order',

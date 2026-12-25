@@ -57,7 +57,7 @@ export class EventSurveyProcessor {
     for (const rule of filterSurveyEvents(Object.values(this.store.data.events.surveys), timing)) {
       // 1 件の失敗で、残りのルールを止めない
       try {
-        const messages = await this.omikujiProcessor.executeOmikuji(rule.mikujiKey)
+        const messages = await this.omikujiProcessor.executeEvent(rule)
         this.store.scheduleBotMessages(messages)
       } catch (error) {
         console.error(`[EventSurveyProcessor] "${rule.name}" の実行エラー:`, error)

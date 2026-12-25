@@ -1,5 +1,7 @@
 // src/generator/scripts/EventProcess/OmikujiProcessor.ts
 import {
+  getEventTarget,
+  type EventType,
   MikujiItemsType,
   OmikujiItemControlType,
   OmikujiItemStepsType,
@@ -18,6 +20,9 @@ import { OmikujiResultProcessor } from '@/engine/OmikujiResult/OmikujiResultProc
 import { buildDefaultPlaceholders } from '@/generator/scripts/EventProcess/DefaultPlaceholderBuilder'
 import { acquireCooldown, type CooldownBlock } from '@/generator/scripts/EventProcess/CooldownGate'
 import { showControlNotice, showCooldownBlockNotice, showErrorNotice } from '@/generator/scripts/Notice/showNotice'
+
+/** シナリオの実行に必要な情報(みくじ箱のアイテム、または直接接続のイベント) */
+export type ScenarioRunTarget = Pick<OmikujiItemStepsType, 'name' | 'key' | 'scenarioKey' | 'cooldownSeconds'>
 
 /** runSteps の結果 */
 export interface RunStepsResult {
@@ -43,6 +48,18 @@ export class OmikujiProcessor {
       this.store.scriptManager.playScript,
       this.store.placeholderVariable
     )
+  }
+
+  /**
+   * イベントの接続先を実行する(コメントイベント以外)。
+   * みくじ箱なら抽選、シナリオ直接接続なら抽選なしで実行する。
+   */
+  async executeEvent(event: EventType, omiken?: OmikenCommentType): Promise<BotMessageType[]> {
+    const target = getEventTarget(event)
+    if (target.kind !== 'scenario') return this.executeOmikuji(event.mikujiKey, omiken)
+
+    if (!this.tryAcquireCooldown(event, omiken)) return []
+    return (await this.runSteps(event, omiken)).messages
   }
 
   /**
@@ -77,7 +94,7 @@ export class OmikujiProcessor {
    * runSteps の直前に呼ぶこと (並列処理でも判定と記録が同期的に完結する)。
    * ブロックされたときは、コンソールに理由を出し、設定がオンならコメントしたユーザーを画面に通知する。
    */
-  tryAcquireCooldown(item: OmikujiItemStepsType, omiken?: OmikenCommentType): boolean {
+  tryAcquireCooldown(item: ScenarioRunTarget, omiken?: OmikenCommentType): boolean {
     const result = acquireCooldown(item.cooldownSeconds, this.cooldownLabel(item))
     if (result.allowed) return true
     this.reportCooldownBlock(item, result, omiken)
@@ -89,7 +106,7 @@ export class OmikujiProcessor {
    * - コンソール: 常に出す(設定時に原因を調べるため)
    * - 画面: コメントがきっかけのとき(ユーザー名があるとき)だけ。表示するかは設定(showCooldownNotice)に従う。タイマーなどは知らせても意味がない
    */
-  private reportCooldownBlock(item: OmikujiItemStepsType, block: CooldownBlock, omiken?: OmikenCommentType): void {
+  private reportCooldownBlock(item: ScenarioRunTarget, block: CooldownBlock, omiken?: OmikenCommentType): void {
     const { blockedBy, remainingSeconds } = block
     console.info(
       `[cooldown] "${this.cooldownLabel(item)}" をブロック: "${blockedBy.label}"(${blockedBy.seconds}秒)により、あと ${remainingSeconds.toFixed(1)} 秒`
@@ -98,7 +115,7 @@ export class OmikujiProcessor {
   }
 
   /** ログ用の名前: アイテム名 → シナリオ名 → key の順 */
-  private cooldownLabel(item: OmikujiItemStepsType): string {
+  private cooldownLabel(item: ScenarioRunTarget): string {
     return item.name || this.store.data.assets.scenarios[item.scenarioKey]?.name || item.key
   }
 
@@ -132,7 +149,7 @@ export class OmikujiProcessor {
    * 前の step (variable など) の結果に後の step が依存する可能性があるため、並列にはしない。
    * 遅延分の BotMessage は、各ステップの実行時刻に store へスケジュールする。
    */
-  async runSteps(item: OmikujiItemStepsType, omiken: OmikenCommentType | undefined): Promise<RunStepsResult> {
+  async runSteps(item: ScenarioRunTarget, omiken: OmikenCommentType | undefined): Promise<RunStepsResult> {
     const steps = this.resolveScenarioSteps(item)
     const defaultPlaceholders = this.getDefaultPlaceholders(omiken)
 
@@ -150,16 +167,16 @@ export class OmikujiProcessor {
    * scenarioKey から実行するシナリオの steps を取得する。
    * 空・存在しない key は実行時エラーとしてわんコメへ通知する(スキーマ側は '' を許容している)。
    */
-  private resolveScenarioSteps(item: OmikujiItemStepsType): ScenarioStepType[] {
+  private resolveScenarioSteps(item: ScenarioRunTarget): ScenarioStepType[] {
     const key = item.scenarioKey
     if (!key) {
-      this.reportError(`おみくじ「${item.name}」にシナリオが設定されていません`)
+      this.reportError(`「${item.name}」にシナリオが設定されていません`)
       return []
     }
 
     const scenario = this.store.data.assets.scenarios[key]
     if (!scenario) {
-      this.reportError(`おみくじ「${item.name}」のシナリオ "${key}" が見つかりません`)
+      this.reportError(`「${item.name}」のシナリオ "${key}" が見つかりません`)
       return []
     }
     return sortedStepsFromRecord(scenario.steps)

@@ -1,15 +1,16 @@
 // src/editor/content/composables/unreachableCommentEvent.ts
-import type { CommentEventType, MikujiItemsType } from '@/types/OmikujiData'
+import { getEventTarget, type CommentEventType, type MikujiItemsType } from '@/types/OmikujiData'
 
 /**
  * すべてのコメントで適用され、後ろのコメントイベントへ進ませないイベントか
  * - trigger 条件なし
- * - みくじ箱に追加条件のないおみくじがある
+ * - シナリオ直接接続、またはみくじ箱に追加条件のないおみくじがある
  */
 export const isUnconditionalCommentEvent = (event: CommentEventType, items: MikujiItemsType | undefined): boolean =>
   event.isEnabled &&
   event.trigger.conditions.length === 0 &&
-  !!items?.some((item) => !item.lottery.criteria || item.lottery.criteria.conditions.length === 0)
+  (getEventTarget(event).kind === 'scenario' ||
+    !!items?.some((item) => !item.lottery.criteria || item.lottery.criteria.conditions.length === 0))
 
 /**
  * 到達できないおみくじがある状態か

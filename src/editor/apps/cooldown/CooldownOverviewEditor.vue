@@ -95,7 +95,14 @@
     )
 
   // そのおみくじ(おみくじ箱の中の1件)を選択した状態で、おみくじ箱の画面へ移動する
+  // 直接接続の行は、そのイベントの画面へ移動する
   const goTo = (target: CooldownPeer) => {
+    if (target.eventCategory) {
+      navigation.selectCategory(target.eventCategory)
+      navigation.selectItem(target.itemId)
+      revealCategory(target.eventCategory)
+      return
+    }
     navigation.selectCategory('mikuji')
     navigation.selectItem(target.boxKey)
     selection.selectedIdByBox[target.boxKey] = target.itemId

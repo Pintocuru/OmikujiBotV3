@@ -24,6 +24,11 @@ describe('applyKeySuffix', () => {
     expect(result.assets.mikuji.boxSub.key).toBe('boxSub')
   })
 
+  it('直接接続の scenarioKey は変えない (scenarios の key に接尾辞を付けないため)', () => {
+    const direct = makeData({ events: { timers: [eventItem('t', { scenarioKey: 'sc' })] } })
+    expect(applyKeySuffix(direct, 'sub').events.timers[0].scenarioKey).toBe('sc')
+  })
+
   it('元のデータは書き換えない', () => {
     applyKeySuffix(data, 'sub')
     expect(data.events.comments[0].key).toBe('greet')

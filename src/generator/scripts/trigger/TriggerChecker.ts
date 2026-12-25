@@ -29,6 +29,9 @@ const COMMENT_ONLY_CONDITIONS: Record<Exclude<TriggerConditionType, 'server' | '
   expression: true,
 }
 
+/** コメント以外のイベントから引いた箱で、無視される条件かどうか */
+export const isCommentOnlyCondition = (condition: string): boolean => Object.hasOwn(COMMENT_ONLY_CONDITIONS, condition)
+
 /**
  * サーバー接続条件。server は条件の向き (true: 接続中のみ / false: 未接続のみ。既定は true)
  */
@@ -103,6 +106,6 @@ export function checkNonCommentCriteriaTriggers(criteria: CriteriaThresholdType,
   return criteria.conditions.every((condition) => {
     if (condition === 'server') return checkServer(criteria.server, isServerConnected)
     if (condition === 'timeRange') return checkTimeRange(criteria.timeRange.start, criteria.timeRange.end)
-    return Object.hasOwn(COMMENT_ONLY_CONDITIONS, condition)
+    return isCommentOnlyCondition(condition)
   })
 }

@@ -1,7 +1,10 @@
 <!-- src/editor/content/components/connections/EventLane.vue -->
-<!-- イベント: 発動順(upstream スロットに出す) → 自分 → みくじ箱(子)。孫にあたるシナリオは出さない(親・自分・子の3点で見る) -->
+<!-- イベント: 発動順(upstream スロットに出す) → 自分 → 接続先(子: みくじ箱 / シナリオ)。みくじ箱の先のシナリオは出さない(親・自分・子の3点で見る) -->
 <template>
-  <LaneLayout :upstreamLabel="t('connections.eventOrderLabel')" :downstreamLabel="t('categories.mikuji.label')">
+  <LaneLayout
+    :upstreamLabel="t('connections.eventOrderLabel')"
+    :downstreamLabel="t(`categories.${mode === 'mikuji' ? 'mikuji' : 'scenarios'}.label`)"
+  >
     <template #upstream>
       <!-- 発動順(カテゴリ内の並び順) -->
       <EventOrderControl />
@@ -15,44 +18,80 @@
     </template>
 
     <template #downstream>
-      <!-- みくじ箱の変更ボタン -->
-      <div class="tooltip tooltip-bottom" :data-tip="t('connections.changeBox')">
-        <button
-          class="btn btn-sm btn-ghost btn-square"
-          :aria-label="t('connections.changeBox')"
-          @click="pickerOpen = true"
-        >
+      <!-- 接続先の方式の切り替え(選ぶまでデータは変わらない) -->
+      <div class="join">
+        <button class="btn btn-xs join-item" :class="{ 'btn-active': mode === 'mikuji' }" @click="mode = 'mikuji'">
+          {{ t('categories.mikuji.label') }}
+        </button>
+        <button class="btn btn-xs join-item" :class="{ 'btn-active': mode === 'scenario' }" @click="mode = 'scenario'">
+          {{ t('categories.scenarios.label') }}
+        </button>
+      </div>
+
+      <!-- 接続先の変更ボタン -->
+      <div class="tooltip tooltip-bottom" :data-tip="changeLabel">
+        <button class="btn btn-sm btn-ghost btn-square" :aria-label="changeLabel" @click="pickerOpen = true">
           <ArrowLeftRight class="w-4 h-4" />
         </button>
       </div>
 
-      <LinkGroup v-if="box" :items="boxItems" :loading="false" />
+      <template v-if="connected">
+        <LinkGroup :items="targetItems" :loading="false" />
+        <!-- 直接接続 → みくじ箱(抽選や criteria を使いたくなったとき) -->
+        <button v-if="mode === 'scenario'" class="btn btn-sm btn-outline" @click="convertToBox">
+          {{ t('connections.convertToBox') }}
+        </button>
+        <!-- 直接接続のクールダウン(みくじ箱経由はアイテム側で設定する) -->
+        <label v-if="mode === 'scenario'" class="input input-sm flex w-44 items-center gap-1">
+          <span class="text-xs opacity-60">{{ t('cooldownOverview.columns.cooldown') }}</span>
+          <input
+            type="number"
+            class="min-w-0 grow"
+            step="0.1"
+            :value="event?.cooldownSeconds ?? 0"
+            :title="t('omikujiItem.header.cooldown.inputTitle')"
+            @change="updateCooldown(($event.target as HTMLInputElement).value)"
+          />
+          <span class="text-xs opacity-60">{{ t('omikujiItem.header.cooldown.unit') }}</span>
+        </label>
+      </template>
 
       <!-- 未接続 / 参照切れ -->
       <LaneNotice v-else>
-        <span v-if="mikujiKey" class="badge badge-warning">{{ t('connections.boxMissing', { key: mikujiKey }) }}</span>
-        <span class="text-sm">{{ t('connections.noBoxHint') }}</span>
-        <button class="btn btn-sm btn-neutral" @click="pickerOpen = true">{{ t('connections.chooseBox') }}</button>
+        <span v-if="missingKey" class="badge badge-warning">
+          {{ t(mode === 'mikuji' ? 'connections.boxMissing' : 'connections.scenarioMissing', { key: missingKey }) }}
+        </span>
+        <span class="text-sm">{{ t(mode === 'mikuji' ? 'connections.noBoxHint' : 'connections.noScenarioHint') }}</span>
+        <button class="btn btn-sm btn-neutral" @click="pickerOpen = true">
+          {{ t(mode === 'mikuji' ? 'connections.chooseBox' : 'connections.chooseScenario') }}
+        </button>
         <button class="btn btn-sm btn-outline" @click="createAndConnect">
-          {{ t('common.actions.createMikujiBox') }}
+          {{ t(mode === 'mikuji' ? 'common.actions.createMikujiBox' : 'omikujiItem.scenario.create') }}
         </button>
       </LaneNotice>
     </template>
 
-    <MikujiPickerDialog v-model:open="pickerOpen" :selectedKey="mikujiKey || undefined" @select="onSelectBox" />
+    <MikujiPickerDialog
+      v-if="mode === 'mikuji'"
+      v-model:open="pickerOpen"
+      :selectedKey="currentKey('mikuji')"
+      @select="onSelect"
+    />
+    <ScenarioPickerDialog v-else v-model:open="pickerOpen" :selectedKey="currentKey('scenario')" @select="onSelect" />
   </LaneLayout>
 </template>
 
 <script setup lang="ts">
-  import { computed, ref } from 'vue'
+  import { computed, ref, watch } from 'vue'
   import { storeToRefs } from 'pinia'
   import { useI18n } from 'vue-i18n'
   import { ArrowLeftRight, TriangleAlert } from '@lucide/vue'
-  import type { CommentEventType, EventCategoryType } from '@/types/OmikujiData'
+  import { getEventTarget, OmikujiItemSchema, type CommentEventType, type EventCategoryType } from '@/types/OmikujiData'
   import { useNavigationStore } from '@/editor/stores/useNavigationStore'
   import { useGetEventData } from '@/editor/stores/useGetEventData'
   import { useGetAssetData } from '@/editor/stores/useGetAssetData'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
+  import ScenarioPickerDialog from '@/editor/assets/mikuji/components/run/ScenarioPickerDialog.vue'
   import MikujiPickerDialog from './MikujiPickerDialog.vue'
   import LaneLayout from './LaneLayout.vue'
   import LaneNotice from './LaneNotice.vue'
@@ -74,10 +113,32 @@
       ? (getEvent(selectedCategory.value as EventCategoryType, selectedItemKey.value) ?? null)
       : null
   )
-  const mikujiKey = computed(() => event.value?.mikujiKey ?? '')
-  const box = computed(() => (mikujiKey.value ? (getAsset('mikuji', mikujiKey.value) ?? null) : null))
-  const boxItems = computed<LinkItem[]>(() =>
-    box.value ? [{ category: 'mikuji', key: box.value.key, name: box.value.name || box.value.key }] : []
+  const target = computed(() => getEventTarget(event.value ?? {}))
+
+  /** 表示中の方式。接続済みならその接続先に合わせ、切り替えはピッカーを選ぶためだけに使う */
+  const mode = ref<'mikuji' | 'scenario'>('mikuji')
+  watch(
+    () => [event.value?.id, target.value.kind] as const,
+    ([, kind]) => {
+      mode.value = kind === 'scenario' ? 'scenario' : 'mikuji'
+    },
+    { immediate: true }
+  )
+
+  /** 表示中の方式で接続しているキー */
+  const currentKey = (kind: 'mikuji' | 'scenario') => (target.value.kind === kind ? target.value.key : undefined)
+
+  const targetItems = computed<LinkItem[]>(() => {
+    const key = currentKey(mode.value)
+    if (!key) return []
+    const category = mode.value === 'mikuji' ? 'mikuji' : 'scenarios'
+    const asset = getAsset(category, key)
+    return asset ? [{ category, key, name: asset.name || key }] : []
+  })
+  const connected = computed(() => targetItems.value.length > 0)
+  const missingKey = computed(() => (connected.value ? undefined : currentKey(mode.value)))
+  const changeLabel = computed(() =>
+    t(mode.value === 'mikuji' ? 'connections.changeBox' : 'connections.changeScenario')
   )
 
   const unreachableWarning = computed(() => {
@@ -95,12 +156,43 @@
       : t('connections.unreachableOmikujiBlockedByEarlier', { name: warning.blockerName })
   })
 
-  /** イベントのみくじ箱を切り替える('' で接続解除) */
-  const onSelectBox = (key: string) => {
+  /** 表示中の方式で接続先を切り替える('' で接続解除)。もう一方のキーは必ず空にする */
+  const onSelect = (key: string) => {
     if (!event.value) return
-    updateEvent(selectedCategory.value as EventCategoryType, event.value.id, { mikujiKey: key })
+    updateEvent(selectedCategory.value as EventCategoryType, event.value.id, {
+      mikujiKey: mode.value === 'mikuji' ? key : '',
+      scenarioKey: mode.value === 'scenario' ? key : '',
+    })
   }
 
-  /** 新しいみくじ箱を作成して、すぐ接続する */
-  const createAndConnect = () => onSelectBox(addAsset('mikuji'))
+  /** 新しいみくじ箱 / シナリオを作成して、すぐ接続する */
+  const createAndConnect = () => onSelect(addAsset(mode.value === 'mikuji' ? 'mikuji' : 'scenarios'))
+
+  /** 直接接続を、同じシナリオとクールダウンを持つアイテム1件のみくじ箱に置き換える */
+  const convertToBox = () => {
+    const { kind, key } = target.value
+    if (!event.value || kind !== 'scenario') return
+    const name = event.value.name || getAsset('scenarios', key)?.name || ''
+    const item = OmikujiItemSchema.parse({
+      name,
+      kind: 'scenario',
+      scenarioKey: key,
+      cooldownSeconds: event.value.cooldownSeconds,
+    })
+    const boxKey = addAsset('mikuji', { name, omikuji: [item] })
+    updateEvent(selectedCategory.value as EventCategoryType, event.value.id, {
+      mikujiKey: boxKey,
+      scenarioKey: '',
+      cooldownSeconds: undefined,
+    })
+  }
+
+  /** 直接接続のクールダウン(空欄・数値でない入力は 0) */
+  const updateCooldown = (value: string) => {
+    if (!event.value) return
+    const num = parseFloat(value)
+    updateEvent(selectedCategory.value as EventCategoryType, event.value.id, {
+      cooldownSeconds: isNaN(num) ? 0 : num,
+    })
+  }
 </script>

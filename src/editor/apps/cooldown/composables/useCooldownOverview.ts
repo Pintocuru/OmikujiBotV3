@@ -1,6 +1,6 @@
 // src/editor/apps/cooldown/composables/useCooldownOverview.ts
 import { computed } from 'vue'
-import { eventCategory } from '@/types/OmikujiData'
+import { eventCategory, getEventTarget, type EventCategoryType } from '@/types/OmikujiData'
 import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
 import { useGetEventData } from '@/editor/stores/useGetEventData'
 import { useGetAssetData } from '@/editor/stores/useGetAssetData'
@@ -11,7 +11,14 @@ import type { LinkItem } from '@/editor/helpers/referenceGraph/types'
 export type CooldownEvent = { link: LinkItem; isEnabled: boolean }
 
 /** 止める / 止められる相手の最小限の情報 */
-export type CooldownPeer = { itemId: string; itemName: string; boxKey: string; cooldownSeconds: number }
+export type CooldownPeer = {
+  itemId: string
+  itemName: string
+  boxKey: string
+  cooldownSeconds: number
+  /** 直接接続イベントの行だけ持つ(このとき itemId はイベントの id、boxKey は空) */
+  eventCategory?: EventCategoryType
+}
 
 export type CooldownOverviewRow = CooldownPeer & {
   boxName: string
@@ -28,27 +35,49 @@ export type CooldownOverviewRow = CooldownPeer & {
 /**
  * 全おみくじのクールダウンを見渡すための集計と、値の更新。
  * イベントから使われているおみくじ箱の steps アイテムが対象(どのイベントからも使われないものは「使われていないアイテム」で扱う)。
+ * シナリオ直接接続のイベントは、イベント1件を1行として扱う。
  * 無効なイベントからだけ使われるものも一覧には出すが、止める・止められるの計算には含めない(有効にしたときに調整できるように)。
  * 止める・止められるの判定式は generator(canCooldownBlock)と共通。
  */
 export function useCooldownOverview() {
   const { updateAsset } = useOmikujiStore()
-  const { getEvents } = useGetEventData()
+  const { getEvents, getEvent } = useGetEventData()
+  const { updateEvent } = useOmikujiStore()
   const { getAsset } = useGetAssetData()
 
   const rows = computed<CooldownOverviewRow[]>(() => {
     // おみくじ箱 → それを使うイベント
     const eventsOfBox = new Map<string, CooldownEvent[]>()
+    const items: Omit<CooldownOverviewRow, 'blockedBy' | 'blocks'>[] = []
     for (const category of eventCategory) {
       for (const event of getEvents(category)) {
-        if (!event.mikujiKey) continue
-        const list = eventsOfBox.get(event.mikujiKey) ?? []
-        list.push({ link: { category, key: event.id, name: event.name }, isEnabled: event.isEnabled !== false })
-        eventsOfBox.set(event.mikujiKey, list)
+        const target = getEventTarget(event)
+        if (target.kind === 'none') continue
+        const isEnabled = event.isEnabled !== false
+        const link = { category, key: event.id, name: event.name }
+
+        if (target.kind === 'mikuji') {
+          const list = eventsOfBox.get(target.key) ?? []
+          list.push({ link, isEnabled })
+          eventsOfBox.set(target.key, list)
+          continue
+        }
+
+        const scenario = getAsset('scenarios', target.key)
+        if (!scenario) continue
+        items.push({
+          itemId: event.id,
+          itemName: event.name,
+          boxKey: '',
+          boxName: scenario.name,
+          cooldownSeconds: event.cooldownSeconds ?? 0,
+          eventCategory: category,
+          events: [{ link, isEnabled }],
+          isActive: isEnabled,
+        })
       }
     }
 
-    const items: Omit<CooldownOverviewRow, 'blockedBy' | 'blocks'>[] = []
     for (const [boxKey, events] of eventsOfBox) {
       const box = getAsset('mikuji', boxKey)
       if (!box) continue
@@ -67,11 +96,12 @@ export function useCooldownOverview() {
     }
 
     const active = items.filter((item) => item.isActive)
-    const toPeer = ({ itemId, itemName, boxKey, cooldownSeconds }: CooldownPeer): CooldownPeer => ({
+    const toPeer = ({ itemId, itemName, boxKey, cooldownSeconds, eventCategory }: CooldownPeer): CooldownPeer => ({
       itemId,
       itemName,
       boxKey,
       cooldownSeconds,
+      eventCategory,
     })
 
     // itemId は箱をまたいで重複しうる (箱の複製など) ため、同一判定は箱キーと合わせる
@@ -92,10 +122,14 @@ export function useCooldownOverview() {
 
   /** クールダウンを更新する(空欄・数値でない入力は 0。おみくじの編集画面の入力欄と同じ扱い) */
   const updateCooldown = (row: CooldownPeer, value: string) => {
-    const box = getAsset('mikuji', row.boxKey)
-    if (!box) return
     const num = parseFloat(value)
     const cooldownSeconds = isNaN(num) ? 0 : num
+    if (row.eventCategory) {
+      if (getEvent(row.eventCategory, row.itemId)) updateEvent(row.eventCategory, row.itemId, { cooldownSeconds })
+      return
+    }
+    const box = getAsset('mikuji', row.boxKey)
+    if (!box) return
     updateAsset('mikuji', row.boxKey, {
       ...box,
       omikuji: box.omikuji.map((item) =>

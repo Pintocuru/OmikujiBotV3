@@ -1,7 +1,7 @@
 // src/editor/content/composables/useCharacterTargets.ts
 import { computed } from 'vue'
 import { storeToRefs } from 'pinia'
-import type { ScenarioType } from '@/types/OmikujiData'
+import { getEventTarget, type ScenarioType } from '@/types/OmikujiData'
 import { useNavigationStore } from '@/editor/stores/useNavigationStore'
 import { useGetAssetData } from '@/editor/stores/useGetAssetData'
 import { useGetEventData } from '@/editor/stores/useGetEventData'
@@ -43,8 +43,11 @@ export const useCharacterTargets = () => {
     if (!key) return []
 
     if (isEventCategory(category)) {
-      const mikujiKey = getEvent(category, key)?.mikujiKey
-      return mikujiKey ? toScenarios(scenarioKeysFromBox(mikujiKey)) : []
+      const event = getEvent(category, key)
+      if (!event) return []
+      const target = getEventTarget(event)
+      if (target.kind === 'none') return []
+      return toScenarios(target.kind === 'mikuji' ? scenarioKeysFromBox(target.key) : withCalledKeys(target.key))
     }
     if (category === 'mikuji') return toScenarios(scenarioKeysFromBox(key))
     if (category === 'scenarios') return toScenarios(withCalledKeys(key))

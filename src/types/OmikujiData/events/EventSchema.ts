@@ -16,7 +16,10 @@ import { BaseRecordSchema } from '@/types/core'
  * Events 共通部分のスキーマ
  */
 export const BaseEventSchema = BaseRecordSchema.extend({
+  // 接続先はどちらか一方。両方ある異常値は mikujiKey を優先する (getEventTarget で判定する)
   mikujiKey: z.string().default('').catch(''),
+  scenarioKey: z.string().default('').catch(''), // シナリオへの直接接続
+  cooldownSeconds: z.number().optional().catch(undefined), // 直接接続のときだけ使う
 })
 export type BaseEventType = z.infer<typeof BaseEventSchema>
 

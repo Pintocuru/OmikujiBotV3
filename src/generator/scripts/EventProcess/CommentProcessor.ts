@@ -1,5 +1,5 @@
 // src/generator/scripts/EventProcess/CommentProcessor.ts
-import { CommentEventType, MikujiItemsType } from '@/types/OmikujiData/'
+import { CommentEventType, getEventTarget, MikujiItemsType } from '@/types/OmikujiData/'
 import { OmikenCommentType } from '@/types/OmikenComment'
 import { BotMessageSchema, BotMessageType } from '@/types/generator'
 
@@ -74,6 +74,13 @@ export class EventCommentProcessor {
 
     // コメントイベントの条件チェック
     if (!checkAllTriggers(omiken, event.trigger, this.managerStore.isServerConnected)) return NOT_HANDLED
+
+    // シナリオ直接接続: 抽選せずに実行する。handled とクールダウンの扱いは、みくじ箱経由と同じ
+    if (getEventTarget(event).kind === 'scenario') {
+      const processor = new OmikujiProcessor()
+      if (!processor.tryAcquireCooldown(event, omiken)) return stopFollowingRules()
+      return processor.runSteps(event, omiken)
+    }
 
     // criteria フィルタ適用後に抽選
     const mikujiBox = data.assets.mikuji[event.mikujiKey]

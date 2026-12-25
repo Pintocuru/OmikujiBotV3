@@ -1,7 +1,7 @@
 // src/types/OmikujiData/events/CommentCriteriaSchema.ts
 import { z } from 'zod'
 import { normalizedArray } from '@/types/core/ParsedDefault'
-import { CountConditionSchema, SyokenConditionValueSchema, type TriggerConditionType } from '@/types/engine'
+import type { TriggerConditionType } from '@/types/engine'
 import { commentConditionFields } from '@/types/OmikujiData/events/CommentTriggerSchema'
 
 /** 時間帯条件(開始時刻を含み、終了時刻を含まない) */
@@ -38,8 +38,6 @@ export const CriteriaThresholdSchema = z.object({
   // enum にすると、1つ未知の値があるだけで配列ごと [] になり、全員に発火してしまう
   conditions: z.array(z.string()).catch([]),
   ...commentConditionFields('assets.mikuji.items.criteria'),
-  syoken: normalizedArray(SyokenConditionValueSchema, 'assets.mikuji.items.criteria.syoken'),
-  count: CountConditionSchema.catch(() => CountConditionSchema.parse({})),
   timeRange: CriteriaTimeRangeSchema,
 })
 export type CriteriaThresholdType = z.infer<typeof CriteriaThresholdSchema>

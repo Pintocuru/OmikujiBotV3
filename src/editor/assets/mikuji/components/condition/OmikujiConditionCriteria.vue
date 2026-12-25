@@ -16,6 +16,11 @@
     />
   </SettingItem>
 
+  <!-- コメント以外のイベントから使う箱では、無視される条件を知らせる -->
+  <div v-if="showIgnoredWarning" role="alert" class="alert alert-warning alert-soft text-sm">
+    {{ t('omikujiItem.criteria.help.ignoredOutsideComment') }}
+  </div>
+
   <!-- ユーザーネーム条件 -->
   <TriggerUsername
     v-if="activeConditions.has('username')"
@@ -94,6 +99,9 @@
     CriteriaThresholdCondition,
     OmikujiItemType,
   } from '@/types/OmikujiData'
+  import { isCommentOnlyCondition } from '@/generator/scripts/trigger/TriggerChecker'
+  import { useReferenceGraph } from '@/editor/helpers/referenceGraph/useReferenceGraph'
+  import { useNavigationStore } from '@/editor/stores/useNavigationStore'
   import { useOmikujiLottery } from '../../composables/useOmikujiLottery'
 
   import TriggerComment from '@/editor/events/trigger/TriggerComment.vue'
@@ -130,6 +138,14 @@
 
   // アクティブな条件
   const activeConditions = computed(() => new Set(criteria.value.conditions))
+
+  const navigation = useNavigationStore()
+  const { eventsOfBox } = useReferenceGraph()
+  const showIgnoredWarning = computed(
+    () =>
+      criteria.value.conditions.some(isCommentOnlyCondition) &&
+      eventsOfBox(navigation.selectedItemKey ?? '').some((event) => event.category !== 'comments')
+  )
 
   // IconCheckGroup 用の v-model(配列)
   // この版で扱えない条件(新しい版のデータなど)は表示せず、そのまま残す

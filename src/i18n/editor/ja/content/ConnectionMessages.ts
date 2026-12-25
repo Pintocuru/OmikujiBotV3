@@ -1,6 +1,10 @@
 // src/i18n/editor/ja/content/ConnectionMessages.ts
 export const connectionMessages = {
   connections: {
+    convertToBox: 'みくじ箱に変換',
+    changeScenario: 'シナリオを変更',
+    noScenarioHint: 'シナリオを選択、または新規作成',
+    chooseScenario: 'シナリオを選ぶ',
     scenarioMissing: 'シナリオが見つかりません（{key}）',
     boxMissing: '「{key}」は存在しません',
     childPlaceholders: '入れ子のプレースホルダー',
@@ -24,7 +28,7 @@ export const connectionMessages = {
     linkedScenarios: 'シナリオ',
     noEvents: '接続されたイベントはありません…',
     noScenarios: '接続されたシナリオはありません…',
-    sources: 'みくじ箱',
+    sources: '参照元',
     noSources: '参照元がありません…',
     connectOmikuji: 'おみくじと接続する',
     eventOrderLabel: '発動順',

@@ -1,7 +1,7 @@
 // src/editor/presets/comments.ts
 import { CommentTriggerSchema, OmikujiItemSchema } from '@/types/OmikujiData/'
 import { generateId } from '@/types/core'
-import { buildFortune, buildSimpleMikuji, buildWeightedMikuji, message } from './helpers'
+import { buildFortune, buildSimpleScenario, buildWeightedMikuji, message } from './helpers'
 import type { PresetDefinition } from './types'
 
 /** おみくじ: 「おみくじ」コメントで結果をランダム表示 */
@@ -120,15 +120,15 @@ const dice: PresetDefinition<'comments'> = {
   id: 'dice',
   category: 'comments',
   build: () => {
-    const { key, mikuji, scenarios } = buildSimpleMikuji('ダイス', [
+    const { key, scenarios } = buildSimpleScenario('ダイス', [
       message("<<user>> さんの出目は <<'1','2','3','4','5','6'>> です"),
     ])
     return {
-      assets: { mikuji: [mikuji], scenarios },
+      assets: { scenarios },
       events: [
         {
           name: 'ダイス',
-          mikujiKey: key,
+          scenarioKey: key,
           trigger: CommentTriggerSchema.parse({ conditions: ['comment'], comment: ['ダイス'] }),
         },
       ],

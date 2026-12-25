@@ -28,6 +28,12 @@
   <!-- ユーザーネーム条件 -->
   <TriggerUsername v-if="conditions.includes('username')" v-model="usernames" />
 
+  <!-- 初見条件 -->
+  <TriggerSyoken v-if="conditions.includes('syoken')" v-model="syoken" />
+
+  <!-- カウント条件 -->
+  <TriggerCount v-if="conditions.includes('count')" v-model="count" />
+
   <!-- 判定式条件 -->
   <TriggerExpression v-if="conditions.includes('expression')" v-model="expression" />
 
@@ -54,6 +60,8 @@
   import TriggerAccess from '@/editor/events/trigger/TriggerAccess.vue'
   import TriggerGift from '@/editor/events/trigger/TriggerGift.vue'
   import TriggerUsername from '@/editor/events/trigger/TriggerUsername.vue'
+  import TriggerSyoken from '@/editor/events/trigger/TriggerSyoken.vue'
+  import TriggerCount from '@/editor/events/trigger/TriggerCount.vue'
   import TriggerExpression from '@/editor/events/trigger/TriggerExpression.vue'
   import TriggerServer from '@/editor/events/trigger/TriggerServer.vue'
 
@@ -98,6 +106,8 @@
   const gift = createComputed('gift')
   const giftKinds = createComputed('giftKinds')
   const usernames = createComputed('usernames')
+  const syoken = createComputed('syoken')
+  const count = createComputed('count')
   const expression = createComputed('expression')
   const server = createComputed('server')
 </script>

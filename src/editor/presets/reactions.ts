@@ -1,6 +1,6 @@
 // src/editor/presets/reactions.ts
 import { ReactionTriggerSchema } from '@/types/OmikujiData/'
-import { buildSimpleMikuji, message } from './helpers'
+import { buildSimpleScenario, message } from './helpers'
 import type { PresetDefinition } from './types'
 
 /** 直近で大きく盛り上がったときに伝える */
@@ -8,13 +8,13 @@ const reactionSurge: PresetDefinition<'reactions'> = {
   id: 'reactionSurge',
   category: 'reactions',
   build: () => {
-    const { key, mikuji, scenarios } = buildSimpleMikuji('盛り上がってる', [message('盛り上がってる～')])
+    const { key, scenarios } = buildSimpleScenario('盛り上がってる', [message('盛り上がってる～')])
     return {
-      assets: { mikuji: [mikuji], scenarios },
+      assets: { scenarios },
       events: [
         {
           name: 'リアクション盛り上がり',
-          mikujiKey: key,
+          scenarioKey: key,
           trigger: ReactionTriggerSchema.parse({ comparison: 'windowReach', value: 50, windowSeconds: 10 }),
         },
       ],
@@ -27,13 +27,13 @@ const heartSurge: PresetDefinition<'reactions'> = {
   id: 'heartSurge',
   category: 'reactions',
   build: () => {
-    const { key, mikuji, scenarios } = buildSimpleMikuji('ハートありがとう', [message('ハートありがとう！')])
+    const { key, scenarios } = buildSimpleScenario('ハートありがとう', [message('ハートありがとう！')])
     return {
-      assets: { mikuji: [mikuji], scenarios },
+      assets: { scenarios },
       events: [
         {
           name: 'ハート盛り上がり',
-          mikujiKey: key,
+          scenarioKey: key,
           trigger: ReactionTriggerSchema.parse({
             reactions: ['heart'],
             comparison: 'windowReach',
