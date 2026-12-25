@@ -47,6 +47,8 @@ export function useItemActions() {
     removeWith(key, name, () => omikujiStore.removeAsset('characters', key))
 
   // assets(characters 以外も対象)
+  const duplicateAssetItem = (category: AssetCategoryType, key: string) =>
+    duplicateWith(() => omikujiStore.duplicateAsset(category, key))
   const removeAssetItem = (category: AssetCategoryType, key: string, name?: string) =>
     removeWith(key, name, () => omikujiStore.removeAsset(category, key))
 
@@ -56,5 +58,5 @@ export function useItemActions() {
   const removeEventItem = (category: EventCategoryType, id: string, name?: string) =>
     removeWith(id, name, () => omikujiStore.removeEvent(category, id))
 
-  return { goToItem, duplicateCharacter, removeCharacter, removeAssetItem, duplicateEventItem, removeEventItem }
+  return { goToItem, duplicateCharacter, removeCharacter, duplicateAssetItem, removeAssetItem, duplicateEventItem, removeEventItem }
 }

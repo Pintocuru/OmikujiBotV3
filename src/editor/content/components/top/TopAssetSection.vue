@@ -28,31 +28,22 @@
       <div
         v-for="item in items"
         :key="item.key"
-        class="group rounded-lg bg-base-100 p-2 text-left hover:bg-primary hover:text-primary-content transition-colors min-w-0 cursor-pointer"
+        class="group flex items-start gap-1 rounded-lg bg-base-200 p-2 text-left hover:bg-primary hover:text-primary-content transition-colors min-w-0 cursor-pointer"
         :class="{ 'opacity-40': isDimmed(item) }"
-        @click="emit('edit', category, item.key)"
+        @click="goToItem(category, item.key)"
       >
-        <div class="text-lg font-bold truncate">{{ item.name || item.key }}</div>
-        <div v-if="item.description" class="text-xs text-base-content/60 group-hover:text-primary-content truncate">
-          {{ item.description }}
+        <div class="min-w-0 flex-1">
+          <div class="text-lg font-bold truncate">{{ item.name || item.key }}</div>
+          <div v-if="item.description" class="text-xs text-base-content/60 group-hover:text-primary-content truncate">
+            {{ item.description }}
+          </div>
+          <TopTagChips :tags="item.tags" />
         </div>
-        <!-- タグ(押すとサイドバーの絞り込みにセット。選択中をもう一度押すと解除) -->
-        <div class="flex flex-wrap gap-1 pt-1">
-          <button
-            v-for="tag in item.tags"
-            :key="tag"
-            type="button"
-            class="badge badge-sm cursor-pointer"
-            :class="selectedTag === tag ? 'badge-primary' : 'badge-outline'"
-            :title="selectedTag === tag ? t('navigation.tagFilter.clearTip') : tag"
-            @click.stop="selectedTag === tag ? clearTag() : setTag(tag)"
-          >
-            {{ tag }}
-          </button>
-          <span v-if="item.tags.length === 0" class="badge badge-sm badge-ghost opacity-60">
-            {{ t('navigation.tagFilter.untagged') }}
-          </span>
-        </div>
+        <ItemMenu
+          @edit="emit('edit', category, item.key)"
+          @duplicate="duplicateAssetItem(category, item.key)"
+          @remove="removeAssetItem(category, item.key, item.name)"
+        />
       </div>
     </div>
   </section>
@@ -69,6 +60,9 @@
   import { useGetAssetData } from '@/editor/stores/useGetAssetData'
   import { useTagFilter } from '@/editor/sidebar/composables/useTagFilter'
   import TopCategoryHeader from '@/editor/parts/TopCategoryHeader.vue'
+  import { useItemActions } from '@/editor/helpers/useItemActions'
+  import ItemMenu from './ItemMenu.vue'
+  import TopTagChips from './TopTagChips.vue'
 
   const props = defineProps<{
     category: Exclude<AssetCategoryType, 'characters'>
@@ -80,7 +74,8 @@
 
   const { t } = useI18n()
   const { getAssets } = useGetAssetData()
-  const { selectedTag, isDimmed, setTag, clearTag } = useTagFilter()
+  const { isDimmed } = useTagFilter()
+  const { goToItem, duplicateAssetItem, removeAssetItem } = useItemActions()
 
   // 開閉は保存しない(毎回閉じた状態から始まる)
   const expanded = ref(false)

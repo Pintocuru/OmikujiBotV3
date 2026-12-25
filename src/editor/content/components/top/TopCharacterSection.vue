@@ -14,6 +14,7 @@
         v-for="{ character, layers } in characterCards"
         :key="character.key"
         class="group flex items-center gap-2 rounded-lg bg-base-200 p-2 text-left hover:bg-primary hover:text-primary-content transition-colors min-w-0 cursor-pointer"
+        :class="{ 'opacity-40': isDimmed(character) }"
         @click="goToItem('characters', character.key)"
       >
         <div class="w-10 h-10 shrink-0 rounded-md overflow-hidden bg-base-300">
@@ -27,6 +28,7 @@
           <div class="text-xs text-base-content/60 group-hover:text-primary-content truncate">
             {{ character.description }}
           </div>
+          <TopTagChips :tags="character.tags" />
         </div>
         <ItemMenu
           @edit="emit('edit', 'characters', character.key)"
@@ -49,6 +51,8 @@
   import { useItemActions } from '@/editor/helpers/useItemActions'
   import ItemMenu from './ItemMenu.vue'
   import TopCategoryHeader from '@/editor/parts/TopCategoryHeader.vue'
+  import { useTagFilter } from '@/editor/sidebar/composables/useTagFilter'
+  import TopTagChips from './TopTagChips.vue'
 
   const emit = defineEmits<{
     edit: [category: CategoryType, key: string]
@@ -57,6 +61,7 @@
   const { t } = useI18n()
   const { getAssets } = useGetAssetData()
   const { goToItem, duplicateCharacter, removeCharacter } = useItemActions()
+  const { isDimmed } = useTagFilter()
 
   // キャラクター画像: image の先頭エントリのレイヤーを使う
   const characterImage = (character: CharacterType): string[] => {

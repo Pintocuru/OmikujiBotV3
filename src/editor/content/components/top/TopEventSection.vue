@@ -26,7 +26,7 @@
         v-for="(event, index) in items"
         :key="event.id"
         class="group flex items-center gap-1 rounded-lg bg-base-200 p-2 text-left hover:bg-primary hover:text-primary-content transition-colors min-w-0 cursor-pointer"
-        :class="{ 'opacity-50': event.isEnabled === false }"
+        :class="{ 'opacity-50': event.isEnabled === false || isDimmed(event) }"
         @click="goToItem(category, event.id)"
       >
         <!-- ドラッグハンドル -->
@@ -42,6 +42,7 @@
           <div class="text-xs text-base-content/60 group-hover:text-primary-content truncate">
             {{ event.description }}
           </div>
+          <TopTagChips :tags="event.tags" />
         </div>
         <ItemMenu
           @edit="emit('edit', category, event.id)"
@@ -67,6 +68,8 @@
   import ItemMenu from './ItemMenu.vue'
   import TopCategoryHeader from '@/editor/parts/TopCategoryHeader.vue'
   import TopEventOrderHelp from './TopEventOrderHelp.vue'
+  import { useTagFilter } from '@/editor/sidebar/composables/useTagFilter'
+  import TopTagChips from './TopTagChips.vue'
 
   const props = defineProps<{
     category: EventCategoryType
@@ -80,6 +83,7 @@
   const omikujiStore = useOmikujiStore()
   const { getEvents } = useGetEventData()
   const { goToItem, duplicateEventItem, removeEventItem } = useItemActions()
+  const { isDimmed } = useTagFilter()
 
   // events は「配列の並び」が正(サイドバーと同じ)
   const items = computed<BaseRecordType[]>(() => [...getEvents(props.category)])
