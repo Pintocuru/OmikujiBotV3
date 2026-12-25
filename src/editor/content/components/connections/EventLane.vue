@@ -58,7 +58,7 @@
           </button>
         </div>
         <!-- 直接接続のクールダウン(みくじ箱経由はアイテム側で設定する) -->
-        <label v-if="mode === 'scenario'" class="input input-xs flex w-36 items-center gap-1">
+        <label v-if="mode === 'scenario'" class="input input-xs flex w-42 items-center gap-1">
           <span class="text-xs opacity-60">{{ t('cooldownOverview.columns.cooldown') }}</span>
           <input
             type="number"
