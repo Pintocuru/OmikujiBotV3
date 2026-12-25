@@ -3,7 +3,7 @@
 <template>
   <!-- タグが1つも使われていないデータでは、入口自体を出さない -->
   <div v-if="allTags.length > 0" class="px-3 pb-1">
-    <div class="text-[10px] font-semibold tracking-wider opacity-50 select-none">
+    <div class="text-xs font-semibold tracking-wider opacity-50 select-none">
       {{ t('navigation.tagFilter.label') }}
     </div>
 
