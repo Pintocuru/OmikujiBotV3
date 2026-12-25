@@ -85,10 +85,12 @@ export const eventTriggersMessages = {
   timerInterval: {
     modeLabel: 'モード',
     modeDescription: '実行タイプ',
-    onStart: '起動時のみ',
-    interval: '継続実行',
-    range: 'ランダム間隔',
-    intervalLabel: '実行間隔(30秒～1時間)',
+    mode: {
+      onStart: { label: '起動時のみ', description: '起動時に1回だけ実行' },
+      interval: { label: '継続実行', description: '一定間隔で繰り返し実行' },
+      range: { label: 'ランダム間隔', description: '1〜60秒のランダムな間隔で繰り返し実行' },
+    },
+    intervalLabel: '実行間隔(1～60分)',
     intervalDescription: '設定した間隔でおみくじを自動実行',
     baseZeroLabel: '基準時刻を0分0秒に固定',
     baseZeroDescription: '時報などに使用',

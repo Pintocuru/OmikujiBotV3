@@ -2,48 +2,24 @@
 <template>
   <!-- 動作モード（起動時のみ / 一定間隔 / ランダム間隔） -->
   <SettingItem icon="ToggleRight" labelKey="timerInterval.modeLabel" descriptionKey="timerInterval.modeDescription">
-    <div class="flex gap-2">
-      <!-- 起動時のみ実行 -->
-      <div
-        class="badge badge-lg cursor-pointer"
-        :class="modelValue.mode === 'onStart' ? 'badge-primary' : 'badge-outline'"
-        @click="updateField('mode', 'onStart')"
-      >
-        {{ t('timerInterval.onStart') }}
-      </div>
-
-      <!-- 通常の間隔タイマー -->
-      <div
-        class="badge badge-lg cursor-pointer"
-        :class="modelValue.mode === 'interval' ? 'badge-primary' : 'badge-outline'"
-        @click="updateField('mode', 'interval')"
-      >
-        {{ t('timerInterval.interval') }}
-      </div>
-
-      <!-- ランダム間隔 (ランジ) -->
-      <div
-        class="badge badge-lg cursor-pointer"
-        :class="modelValue.mode === 'range' ? 'badge-primary' : 'badge-outline'"
-        @click="updateField('mode', 'range')"
-      >
-        {{ t('timerInterval.range') }}
-      </div>
-    </div>
+    <IconRadioGroup v-model="mode" i18n-prefix="timerInterval.mode" :icons="modeIcons" :keys="timerModes" />
   </SettingItem>
 
   <template v-if="modelValue.mode === 'interval'">
-    <!-- プリセット選択 -->
+    <!-- 実行間隔: 1〜60分スライダー(30秒以下はランダム間隔で代替) -->
     <SettingItem icon="Timer" labelKey="timerInterval.intervalLabel" descriptionKey="timerInterval.intervalDescription">
-      <select
-        :value="modelValue.intervalSeconds"
-        @change="updateField('intervalSeconds', Number(($event.target as HTMLSelectElement).value))"
-        class="select w-full"
-      >
-        <option v-for="preset in intervalPresets" :key="preset.value" :value="preset.value">
-          {{ preset.label }}
-        </option>
-      </select>
+      <div class="flex items-center gap-3">
+        <input
+          type="range"
+          class="range range-primary grow"
+          min="1"
+          max="60"
+          step="1"
+          :value="intervalMinutes"
+          @input="updateField('intervalSeconds', Number(($event.target as HTMLInputElement).value) * 60)"
+        />
+        <span class="w-20 shrink-0 text-right tabular-nums">{{ formatDuration(modelValue.intervalSeconds, locale) }}</span>
+      </div>
     </SettingItem>
 
     <!-- isBaseZero トグル -->
@@ -121,6 +97,8 @@
   import { useI18n } from 'vue-i18n'
   import { computed } from 'vue'
   import SettingItem from '@/editor/parts/SettingItem.vue'
+  import IconRadioGroup from '@/editor/parts/IconRadioGroup.vue'
+  import type { LucideIconName } from '@/common/LucideIcon/useLucideIcon'
   import { TimerEventType } from '@/types/OmikujiData'
   import { TIMER_CONDITION_HELP_URL } from '@/editor/constants/docsUrl'
   import { formatDuration } from '@/common/formatDuration'
@@ -150,12 +128,21 @@
 
   const exampleExpression = 'fireworks_on == 1'
 
-  const intervalPresets = computed(() =>
-    [30, 60, 120, 180, 300, 600, 900, 1800, 3600].map((value) => ({
-      label: formatDuration(value, locale.value),
-      value,
-    }))
-  )
+  const timerModes = ['onStart', 'interval', 'range'] as const
+  const modeIcons: Record<(typeof timerModes)[number], LucideIconName> = {
+    onStart: 'Play',
+    interval: 'Repeat',
+    range: 'Shuffle',
+  }
+  const mode = computed<(typeof timerModes)[number] | ''>({
+    get: () => props.modelValue.mode,
+    set: (value) => {
+      if (value !== '') updateField('mode', value)
+    },
+  })
+
+  /** スライダー位置(分)。既存の30秒データ等は1分に寄せて表示し、触るまで値は変えない */
+  const intervalMinutes = computed(() => Math.min(60, Math.max(1, Math.round(props.modelValue.intervalSeconds / 60))))
 
   /** 汎用的なプロパティ更新ヘルパー */
   function updateField<K extends keyof TimerIntervalModel>(key: K, value: TimerIntervalModel[K]) {
