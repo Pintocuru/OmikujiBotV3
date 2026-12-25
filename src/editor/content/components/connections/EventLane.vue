@@ -18,8 +18,8 @@
     </template>
 
     <template #downstream>
-      <!-- 接続先の方式の切り替え(選ぶまでデータは変わらない) -->
-      <div class="join">
+      <!-- 接続先の方式の切り替え(未接続のときだけ。接続済みはチップのアイコンで分かる) -->
+      <div v-if="!connected" class="join">
         <button class="btn btn-xs join-item" :class="{ 'btn-active': mode === 'mikuji' }" @click="mode = 'mikuji'">
           {{ t('categories.mikuji.label') }}
         </button>
@@ -28,9 +28,9 @@
         </button>
       </div>
 
-      <!-- 接続先の変更ボタン -->
-      <div class="tooltip tooltip-bottom" :data-tip="changeLabel">
-        <button class="btn btn-sm btn-ghost btn-square" :aria-label="changeLabel" @click="pickerOpen = true">
+      <!-- 接続先の変更ボタン(接続済みのときだけ。未接続は下の選択ボタンで足りる) -->
+      <div v-if="connected" class="tooltip tooltip-bottom" :data-tip="changeLabel">
+        <button class="btn btn-xs btn-ghost btn-square" :aria-label="changeLabel" @click="pickerOpen = true">
           <ArrowLeftRight class="w-4 h-4" />
         </button>
       </div>
@@ -38,11 +38,17 @@
       <template v-if="connected">
         <LinkGroup :items="targetItems" :loading="false" />
         <!-- 直接接続 → みくじ箱(抽選や criteria を使いたくなったとき) -->
-        <button v-if="mode === 'scenario'" class="btn btn-sm btn-outline" @click="convertToBox">
-          {{ t('connections.convertToBox') }}
-        </button>
+        <div v-if="mode === 'scenario'" class="tooltip tooltip-bottom" :data-tip="t('connections.convertToBox')">
+          <button
+            class="btn btn-xs btn-ghost btn-square"
+            :aria-label="t('connections.convertToBox')"
+            @click="convertToBox"
+          >
+            <PackagePlus class="w-4 h-4" />
+          </button>
+        </div>
         <!-- 直接接続のクールダウン(みくじ箱経由はアイテム側で設定する) -->
-        <label v-if="mode === 'scenario'" class="input input-sm flex w-44 items-center gap-1">
+        <label v-if="mode === 'scenario'" class="input input-xs flex w-36 items-center gap-1">
           <span class="text-xs opacity-60">{{ t('cooldownOverview.columns.cooldown') }}</span>
           <input
             type="number"
@@ -85,7 +91,7 @@
   import { computed, ref, watch } from 'vue'
   import { storeToRefs } from 'pinia'
   import { useI18n } from 'vue-i18n'
-  import { ArrowLeftRight, TriangleAlert } from '@lucide/vue'
+  import { ArrowLeftRight, PackagePlus, TriangleAlert } from '@lucide/vue'
   import { getEventTarget, OmikujiItemSchema, type CommentEventType, type EventCategoryType } from '@/types/OmikujiData'
   import { useNavigationStore } from '@/editor/stores/useNavigationStore'
   import { useGetEventData } from '@/editor/stores/useGetEventData'
