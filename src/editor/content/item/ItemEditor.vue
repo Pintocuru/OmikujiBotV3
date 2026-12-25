@@ -11,7 +11,7 @@
       <component :is="content.component" v-bind="bindings" />
     </SubSection>
 
-    <!-- 無効のときのメッセージ(isEnabled を持つのは events だけ) -->
+    <!-- 無効のときのメッセージ(events のみ) -->
     <DisabledEventNotice v-else />
   </template>
 </template>

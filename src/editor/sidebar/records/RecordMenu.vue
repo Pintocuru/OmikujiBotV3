@@ -9,8 +9,8 @@
       tabindex="0"
       class="dropdown-content menu z-50 w-32 rounded-md border border-base-300 bg-base-200 text-base-content shadow-lg p-1"
     >
-      <!-- 有効/無効 -->
-      <li>
+      <!-- 有効/無効 (events のみ) -->
+      <li v-if="isEventCategory(category)">
         <button class="flex items-center gap-2 text-xs" @click="handleToggle">
           <component :is="item.isEnabled === false ? Eye : EyeOff" class="w-3 h-3" />
           {{ item.isEnabled === false ? t('navigation.menu.enable') : t('navigation.menu.disable') }}
@@ -94,17 +94,12 @@
   const { isEventCategory } = useGetEventData()
 
   const handleToggle = () => {
-    if (isEventCategory(props.category)) {
-      omikujiStore.updateEvent(props.category, props.item.id, {
-        ...props.item,
-        isEnabled: !Boolean(props.item.isEnabled),
-      })
-    } else {
-      omikujiStore.updateAsset(props.category, props.item.key, {
-        ...props.item,
-        isEnabled: !Boolean(props.item.isEnabled),
-      })
-    }
+    if (!isEventCategory(props.category)) return
+
+    omikujiStore.updateEvent(props.category, props.item.id, {
+      ...props.item,
+      isEnabled: !props.item.isEnabled,
+    })
 
     notify.success(t('navigation.menu.toggleSuccess'))
     close()

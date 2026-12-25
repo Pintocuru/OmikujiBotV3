@@ -26,15 +26,15 @@ export const useNavigationStore = defineStore('navigation', () => {
   // Events/Assets どちらかに属するカテゴリかどうか
   const isDataCategory = (category: CategoryType): boolean => isEventCategory(category) || isAssetCategory(category)
 
-  // カテゴリの一覧を、key/order を持つ配列に正規化して返す(データカテゴリ以外は undefined)
+  // カテゴリの一覧を、共通の形の配列に正規化して返す(データカテゴリ以外は undefined)
   const buildNavigableItems = (category: CategoryType): NavigableItem[] | undefined => {
-    // events の発動順は配列の並びが正(order プロパティでは並べ直さない)
+    // events の発動順は配列の並びが正
     if (isEventCategory(category)) {
-      return getEvents(category).map(({ id, name, isEnabled, order }) => ({ key: id, name, isEnabled, order }))
+      return getEvents(category).map(({ id, name, isEnabled }) => ({ key: id, name, isEnabled }))
     }
     if (isAssetCategory(category)) {
       return sortByOrder(
-        Object.values(getAssets(category)).map(({ key, name, isEnabled, order }) => ({ key, name, isEnabled, order }))
+        Object.values(getAssets(category)).map(({ key, name, order }) => ({ key, name, order }))
       )
     }
     return undefined

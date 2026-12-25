@@ -28,4 +28,4 @@ export const makeData = (
   } as unknown as OmikujiDataType
 }
 
-export const eventItem = (key: string, extra: Loose = {}) => ({ key, order: 0, ...extra })
+export const eventItem = (key: string, extra: Loose = {}) => ({ key, ...extra })

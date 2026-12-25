@@ -1,18 +1,14 @@
 // src/common/JsonMerge/transforms.ts
-import { assetCategory, eventCategory } from '@/types/OmikujiData'
+import { assetCategory } from '@/types/OmikujiData'
 import type { OmikujiDataType } from '@/types/OmikujiData/'
 
 type Ordered = { order: number }
 
 /**
- * events(配列)と assets(Record)内のすべてのアイテムの order にオフセットを加算
+ * assets(Record)内のすべてのアイテムの order にオフセットを加算 (events は配列順が正)
  */
 export function applyOrderOffset(data: OmikujiDataType, offset: number): OmikujiDataType {
   const shift = <T extends Ordered>(item: T): T => ({ ...item, order: (item.order ?? 0) + offset })
-
-  const events = Object.fromEntries(
-    eventCategory.map((category) => [category, (data.events?.[category] ?? []).map(shift)])
-  ) as OmikujiDataType['events']
 
   const assets = Object.fromEntries(
     assetCategory.map((category) => [
@@ -21,5 +17,5 @@ export function applyOrderOffset(data: OmikujiDataType, offset: number): Omikuji
     ])
   ) as OmikujiDataType['assets']
 
-  return { ...data, events, assets }
+  return { ...data, assets }
 }

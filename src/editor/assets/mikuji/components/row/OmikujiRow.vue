@@ -25,7 +25,6 @@
         <BaseEditor
           :modelValue="baseModel"
           :category="null"
-          :showEnabledToggle="false"
           :showTags="false"
           @update:modelValue="updateBase"
         />
@@ -67,7 +66,7 @@
 <script setup lang="ts">
   import { computed, ref } from 'vue'
   import { useI18n } from 'vue-i18n'
-  import { BaseRecordSchema, type BaseRecordType } from '@/types/core'
+  import { BaseSchema, type BaseRecordType } from '@/types/core'
   import type { OmikujiItemType } from '@/types/OmikujiData/'
   import BaseDialog from '@/editor/parts/BaseDialog.vue'
   import BaseEditor from '@/editor/apps/BaseSettings/BaseEditor.vue'
@@ -102,9 +101,8 @@
     opened.value = null
   }
 
-  // BaseEditor は BaseRecordType(order / isEnabled / tags など UI 用の項目つき)を要求する。
-  // おみくじアイテムは BaseSchema ベースでそれらを持たないので、parse で既定値を補って渡す
-  const baseModel = computed<BaseRecordType>(() => BaseRecordSchema.parse(props.item))
+  // BaseEditor は BaseRecordType を要求する。おみくじアイテムは tags を持たないので空で補う
+  const baseModel = computed<BaseRecordType>(() => ({ ...BaseSchema.parse(props.item), tags: [] }))
 
   // 編集するのは名前と説明だけ。UI 用の補完値はアイテムに書き戻さない
   const updateBase = (value: BaseRecordType) => {

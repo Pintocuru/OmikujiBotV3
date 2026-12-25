@@ -33,7 +33,7 @@ export const useSidebarDrag = () => {
     if (isEventCategory(category)) {
       return getEvents(category).map((item) => toDraggable(item.id, item))
     }
-    // assets は Record なので、BaseRecordSchema.order の昇順で並べる(同値は元の順を維持)
+    // assets は Record なので、order の昇順で並べる(同値は元の順を維持)
     return Object.values(getAssets(category))
       .sort((a, b) => a.order - b.order)
       .map((item) => toDraggable(item.key, item))

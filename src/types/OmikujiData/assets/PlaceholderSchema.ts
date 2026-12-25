@@ -1,6 +1,6 @@
 // src/types/OmikujiData/assets/PlaceholderSchema.ts
 import { z } from 'zod'
-import { BaseRecordSchema } from '@/types/core'
+import { AssetRecordSchema } from '@/types/core'
 import { normalizedArray } from '@/types/core/ParsedDefault'
 
 /**
@@ -35,7 +35,7 @@ export type WeightValuesArrayType = z.infer<typeof WeightValuesArraySchema>
 /**
  * PlaceholderSchema
  */
-export const PlaceholderSchema = BaseRecordSchema.extend({
+export const PlaceholderSchema = AssetRecordSchema.extend({
   values: WeightValuesArraySchema,
 })
 export type PlaceholderType = z.infer<typeof PlaceholderSchema>

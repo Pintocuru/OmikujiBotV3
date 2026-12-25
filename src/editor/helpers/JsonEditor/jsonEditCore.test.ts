@@ -44,12 +44,12 @@ describe('validateCategoryJson', () => {
     expect(r.ok).toBe(false)
   })
 
-  it('id・createdAt・updatedAt・order・isEnabled・tagColor は省略でき、既定値になる', () => {
+  it('id・createdAt・updatedAt・order は省略でき、既定値になる', () => {
     const r = validateCategoryJson('placeholders', JSON.stringify({ a: { name: 'A' } }), makeData())
     expect(r.ok).toBe(true)
     if (r.ok) {
       const a = (r.value as Record<string, Record<string, unknown>>).a
-      expect(a).toMatchObject({ order: 0, isEnabled: true, tagColor: 'primary' })
+      expect(a).toMatchObject({ order: 0 })
       expect(typeof a.id).toBe('string')
       expect(typeof a.createdAt).toBe('string')
       expect(typeof a.updatedAt).toBe('string')

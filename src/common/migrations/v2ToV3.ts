@@ -29,7 +29,7 @@ function sortedEntries(record: unknown): [string, Obj][] {
     .sort((a, b) => (Number(a[1].order) || 0) - (Number(b[1].order) || 0))
 }
 
-/** BaseRecordSchema 相当の共通項目（daisyColor -> tagColor） */
+/** assets / events の共通項目 */
 function baseRecord(old: Obj): Obj {
   return {
     id: old.id,
@@ -38,12 +38,12 @@ function baseRecord(old: Obj): Obj {
     description: old.description,
     createdAt: old.createdAt,
     updatedAt: old.updatedAt,
-    order: old.order,
-    isEnabled: old.isEnabled,
     tags: old.tags,
-    tagColor: old.tagColor ?? old.daisyColor,
   }
 }
+
+const assetRecord = (old: Obj): Obj => ({ ...baseRecord(old), order: old.order })
+const eventRecord = (old: Obj): Obj => ({ ...baseRecord(old), isEnabled: old.isEnabled })
 
 // ---------------------------------------------------------------------------
 // ScenarioStep
@@ -249,7 +249,7 @@ function migrateEvents(old: Obj, mikuji: Obj, scenarios: Obj): Obj {
       usedKeys.add(boxKey)
 
       mikuji[boxKey] = {
-        ...baseRecord(ev),
+        ...assetRecord(ev),
         id: undefined, // みくじ箱は新規ID
         key: boxKey,
         omikuji: arr(ev.omikuji).map((item, i) =>
@@ -259,7 +259,7 @@ function migrateEvents(old: Obj, mikuji: Obj, scenarios: Obj): Obj {
       }
 
       const trigger = migrateTrigger(from, ev.trigger)
-      const event: Obj = { ...baseRecord(ev), kind, destination: { kind: 'mikuji', key: boxKey } }
+      const event: Obj = { ...eventRecord(ev), kind, destination: { kind: 'mikuji', key: boxKey } }
       if (trigger) event.trigger = trigger
       if (from === 'timers') {
         event.mode = ev.mode
@@ -309,7 +309,7 @@ function migrateCharacter(key: string, c: Obj): Obj {
   const color = obj(c.color)
   const display = obj(c.displayOption)
   return {
-    ...baseRecord(c),
+    ...assetRecord(c),
     key,
     displayName: c.displayName,
     // nameColor / textColor / backgroundColor -> name / text / background（accent は既定値）
@@ -386,7 +386,7 @@ export function migrateV2ToV3(data: unknown): Obj {
   const mikuji: Obj = {}
   // actionSets 由来のシナリオを先に作り、おみくじアイテムのインライン steps はそこへ追加する(scenarioKey 方式)
   const scenarios = migrateRecord(old.actionSets, (key, a) => ({
-    ...baseRecord(a),
+    ...assetRecord(a),
     key,
     steps: stepsToRecord(migrateSteps(a)),
   }))
@@ -398,7 +398,7 @@ export function migrateV2ToV3(data: unknown): Obj {
     assets: {
       mikuji,
       scenarios,
-      placeholders: migrateRecord(old.placeholders, (key, p) => ({ ...baseRecord(p), key, values: p.values })),
+      placeholders: migrateRecord(old.placeholders, (key, p) => ({ ...assetRecord(p), key, values: p.values })),
       characters: migrateRecord(old.characters, migrateCharacter),
     },
     ui: migrateUi(old.components),

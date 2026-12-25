@@ -1,14 +1,8 @@
 // src/games/types/GameScriptTypes.ts
-import { BaseRecordType } from '@/types/core'
 import { OmikenCommentType } from '@/types/OmikenComment'
 import { ScenarioStepType } from '@/types/OmikujiData'
 import { GameStateType } from '@/types/api'
 import type { GameLocaleType } from '@/types/OmikujiData'
-
-// スクリプトプリセット
-export interface ScriptPreset extends BaseRecordType {
-  execute: ScriptClass // メイン実行クラス
-}
 
 // ran実行時の返り値
 export interface ScriptResult {

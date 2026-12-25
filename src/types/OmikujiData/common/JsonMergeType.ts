@@ -1,6 +1,6 @@
 // src/types/OmikujiData/common/JsonMergeType.ts
 import { z } from 'zod'
-import { BaseRecordSchema } from '@/types/core'
+import { BaseSchema } from '@/types/core'
 import { normalizedArray } from '@/types/core/ParsedDefault'
 
 /**
@@ -38,7 +38,7 @@ function migrateLegacyRemaps(raw: unknown): unknown {
   return { ...rest, characterMap, iconRemaps }
 }
 
-const JsonMergeItemBaseSchema = BaseRecordSchema.extend({
+const JsonMergeItemBaseSchema = BaseSchema.extend({
   sourceFile: z.string().default('').catch(''),
   keySuffix: z.string().default('').catch(''),
   // キャラクターキーの置き換え (元キー → 新キー。元キーは jsonMergeSourceCharacterKeys から選ぶ)

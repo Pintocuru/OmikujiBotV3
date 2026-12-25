@@ -98,7 +98,7 @@ export const summarizeChange = (current: JsonEditValue, next: JsonEditValue): Js
 /**
  * 生成AIが省きがちな値を補う(入力は書き換えない)
  * - Assets: key が無い項目は、Record のキーを key にする
- * (id・createdAt・updatedAt・order・isEnabled・tagColor は、省略するとスキーマの既定値になる)
+ * (id・createdAt・updatedAt・order(assets)・isEnabled(events) は、省略するとスキーマの既定値になる)
  */
 const prefillAssets = (raw: Record<string, unknown>): Record<string, unknown> => {
   const out: Record<string, unknown> = {}

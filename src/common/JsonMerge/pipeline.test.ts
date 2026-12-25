@@ -32,12 +32,12 @@ describe('processMerge', () => {
 
   it('マージ元ごとに order をずらす (1 つ目 +100、2 つ目 +200)', async () => {
     const main = withMerge(['a.json', 'b.json'])
-    const a = makeData({ events: { comments: [eventItem('a', { order: 1 })] } })
-    const b = makeData({ events: { comments: [eventItem('b', { order: 1 })] } })
+    const a = makeData({ assets: { mikuji: { a: { key: 'a', order: 1 } } } })
+    const b = makeData({ assets: { mikuji: { b: { key: 'b', order: 1 } } } })
 
     const merged = await processMerge(main, loaderOf({ 'a.json': a, 'b.json': b }))
 
-    const orderOf = (key: string) => merged.events.comments.find((e) => e.key === key)?.order
+    const orderOf = (key: string) => merged.assets.mikuji[key]?.order
     expect(orderOf('a')).toBe(101)
     expect(orderOf('b')).toBe(201)
   })

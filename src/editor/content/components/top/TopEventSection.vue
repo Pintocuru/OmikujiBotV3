@@ -81,8 +81,7 @@
   const { getEvents } = useGetEventData()
   const { goToItem, duplicateEventItem, removeEventItem } = useItemActions()
 
-  // events は「配列の並び」が正(サイドバーと同じ)。order プロパティでは並び替えない
-  // (order で並べ直すと、reorderEvents の結果が打ち消されてドラッグが元に戻る)
+  // events は「配列の並び」が正(サイドバーと同じ)
   const items = computed<BaseRecordType[]>(() => [...getEvents(props.category)])
 
   // ドラッグ後の並び順を配列に反映

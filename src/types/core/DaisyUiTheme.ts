@@ -53,5 +53,4 @@ export const daisyUIColor = [
   'warning',
   'error',
 ] as const
-export const DaisyUIColorSchema = z.enum(daisyUIColor).default('primary').catch('primary')
 export type DaisyUIColorType = (typeof daisyUIColor)[number]

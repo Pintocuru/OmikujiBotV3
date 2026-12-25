@@ -18,12 +18,11 @@ export function useAssetCRUD(data: Ref<OmikujiDataType>, hasChanged: Ref<boolean
       delete parseItem.key
     }
 
-    // order値を自動設定(追加も複製も、末尾の有効なアセットとして作る)
+    // order値を自動設定(追加も複製も、末尾に作る)
     const existingItems = Object.values(data.value.assets[category])
     const maxOrder = Math.max(0, ...existingItems.map((item) => item.order ?? 0))
 
     parseItem.order = maxOrder + 1
-    parseItem.isEnabled = true
 
     const newItem = schema.parse(parseItem) as AssetCategoryDataMap[C]
 

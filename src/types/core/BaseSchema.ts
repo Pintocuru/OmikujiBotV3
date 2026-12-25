@@ -1,6 +1,5 @@
 // src/types/core/BaseSchema.ts
 import { z } from 'zod'
-import { DaisyUIColorSchema } from '@/types/core/DaisyUiTheme'
 import { nanoid } from 'nanoid'
 
 /**
@@ -27,12 +26,24 @@ export const BaseSchema = z.object({
 export type BaseTypes = z.infer<typeof BaseSchema>
 
 /**
- * UI付きのBase
+ * assets 共通
  */
-export const BaseRecordSchema = BaseSchema.extend({
-  order: z.number().min(0).default(0).catch(0), // UI表示時の並び順
-  isEnabled: z.boolean().default(true).catch(true), // 有効か(undefinedなら有効)
-  tagColor: DaisyUIColorSchema.default('primary').catch('primary'), // 新タグカラー
+export const AssetRecordSchema = BaseSchema.extend({
+  order: z.number().min(0).default(0).catch(0), // UI表示時の並び順 (Record は順序を保証しないため)
   tags: z.array(z.string()).default([]).catch([]), // タグ
 })
-export type BaseRecordType = z.infer<typeof BaseRecordSchema>
+
+/**
+ * events 共通 (並び順は配列が正)
+ */
+export const EventRecordSchema = BaseSchema.extend({
+  isEnabled: z.boolean().default(true).catch(true), // 有効か(undefinedなら有効)
+  tags: z.array(z.string()).default([]).catch([]), // タグ
+})
+
+/** エディターで assets / events を共通に扱うための型 */
+export type BaseRecordType = BaseTypes & {
+  tags: string[]
+  order?: number // assets のみ
+  isEnabled?: boolean // events のみ
+}

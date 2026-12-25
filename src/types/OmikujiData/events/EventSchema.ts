@@ -10,7 +10,7 @@ import { PlatformEventsTriggerSchema } from '@/types/OmikujiData/events/Platform
 import { WaitingListTriggerSchema } from '@/types/OmikujiData/events/WaitingListTriggerSchema'
 import { SetListTriggerSchema } from '@/types/OmikujiData/events/SetListTriggerSchema'
 import { SpreadsheetsTriggerSchema } from '@/types/OmikujiData/events/SpreadsheetsTriggerSchema'
-import { BaseRecordSchema } from '@/types/core'
+import { EventRecordSchema } from '@/types/core'
 
 /**
  * イベントの接続先。null は未接続
@@ -29,7 +29,7 @@ export type EventDestinationType = z.infer<typeof EventDestinationSchema>
 /**
  * Events 共通部分のスキーマ
  */
-export const BaseEventSchema = BaseRecordSchema.extend({
+export const BaseEventSchema = EventRecordSchema.extend({
   destination: EventDestinationSchema,
 })
 export type BaseEventType = z.infer<typeof BaseEventSchema>

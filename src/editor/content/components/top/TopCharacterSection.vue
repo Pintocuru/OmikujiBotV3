@@ -14,7 +14,6 @@
         v-for="{ character, layers } in characterCards"
         :key="character.key"
         class="group flex items-center gap-2 rounded-lg bg-base-200 p-2 text-left hover:bg-primary hover:text-primary-content transition-colors min-w-0 cursor-pointer"
-        :class="{ 'opacity-50': character.isEnabled === false }"
         @click="goToItem('characters', character.key)"
       >
         <div class="w-10 h-10 shrink-0 rounded-md overflow-hidden bg-base-300">

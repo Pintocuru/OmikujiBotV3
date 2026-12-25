@@ -83,7 +83,7 @@ export class EventPadProcessor {
   }
 
   /**
-   * padId に反応する、有効な pads イベントを order 順に実行して BotMessage をスケジュールする
+   * padId に反応する、有効な pads イベントを配列順に実行して BotMessage をスケジュールする
    */
   private async fire(padId: PadIdType): Promise<void> {
     const events = Object.values(this.store.data.events.pads).filter(

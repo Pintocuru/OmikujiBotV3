@@ -1,6 +1,6 @@
 // src/types/OmikujiData/assets/CharacterSchema.ts
 import { z } from 'zod'
-import { BaseRecordSchema } from '@/types/core'
+import { AssetRecordSchema } from '@/types/core'
 import { normalizedObject, normalizedRecord } from '@/types/core/ParsedDefault'
 import { LoopMotionSchema } from '@/types/OmikujiData/assets/LoopMotionSchema'
 import { DisplayModeSchema } from '@/types/OmikujiData/assets/DisplayModeSchema'
@@ -53,7 +53,7 @@ export type DisplayOptionType = z.infer<typeof DisplayOptionSchema>
 /**
  * CharacterSchema
  */
-export const CharacterSchema = BaseRecordSchema.extend({
+export const CharacterSchema = AssetRecordSchema.extend({
   displayName: z.string().default('').catch(''),
   color: normalizedObject(CharacterColorSchema, 'assets.characters.color'),
   image: normalizedRecord(CharacterImageSchema, 'assets.characters.image'),

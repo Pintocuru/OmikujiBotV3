@@ -4,7 +4,7 @@ import { AssetCategoryType, OmikujiDataType } from '@/types/OmikujiData'
 
 /**
  * アセット(Record型)の並び替え機能を提供
- * Record 自体は順序を保証しないため、BaseRecordSchema.order を並び順として使う
+ * Record 自体は順序を保証しないため、order を並び順として使う
  */
 export function useAssetSort(data: Ref<OmikujiDataType>, hasChanged: Ref<boolean>) {
   const reorderAssets = (category: AssetCategoryType, orderedKeys: string[]) => {

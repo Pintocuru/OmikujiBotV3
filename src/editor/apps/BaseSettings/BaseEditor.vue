@@ -17,7 +17,7 @@
   </SettingItem>
 
   <!-- 有効・無効の切り替えボタン -->
-  <SettingItem icon="ToggleRight" v-if="showEnabledToggle" labelKey="baseSettings.isEnabled.label">
+  <SettingItem icon="ToggleRight" v-if="modelValue.isEnabled !== undefined" labelKey="baseSettings.isEnabled.label">
     <input type="checkbox" v-model="isEnabled" class="toggle toggle-primary" />
   </SettingItem>
 
@@ -47,12 +47,10 @@
     defineProps<{
       modelValue: BaseRecordType
       category: DataCategoryType | null
-      showEnabledToggle?: boolean
       isDescription?: boolean
       showTags?: boolean
     }>(),
     {
-      showEnabledToggle: true,
       isDescription: true,
       showTags: true,
     }
