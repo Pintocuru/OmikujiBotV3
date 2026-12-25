@@ -1,20 +1,20 @@
 # Editor i18n 使用状況レポート
 
-## 検証強化レポート: 2026-12-25T07:50:54.205Z
+## 検証強化レポート: 2026-12-25T09:58:05.430Z
 
 - Product サブモジュール: 取得済み
-- 本体辞書の葉キー数: 1584
+- 本体辞書の葉キー数: 1583
 - Product 辞書の葉キー数: 455
-- 合成後のユニーク葉キー数: 2039
-- main 葉キー数(比較元): 1584
+- 合成後のユニーク葉キー数: 2038
+- main 葉キー数(比較元): 1583
 - main → 現ブランチ差: +0
-- 参照あり(静的・動的): 2037
-- 参照ゼロ候補: 2
+- 参照あり(静的・動的): 2038
+- 参照ゼロ候補: 0
 - Product コードから直接参照されないキー(本体コード経由の参照を含む): 159
-- 参照状況: 本体コードのみ 1721 / Product コードのみ 296 / 両方 20 / どこからも参照されない 2
+- 参照状況: 本体コードのみ 1722 / Product コードのみ 296 / 両方 20 / どこからも参照されない 0
 - 本体/Product キー衝突: 0（同値 0 / 値違い 0 / 型違い 0）
 - 動的参照でのみ到達: 608
-- 解決できない動的参照: 1
+- 解決できない動的参照: 0
 - 参照先なし: 0
 - 要手動確認(t(variable)): 0
 
@@ -46,8 +46,6 @@
 - src/editor/parts/IconButton.vue
 
 ### 参照ゼロ候補
-- reactionTrigger.windowPlaceholder [本体]
-- uiSettings.editorSections.common.description [本体]
 
 ### Product コードから直接参照されないキー(本体コード経由の参照を含む)
 - mapText.gameMeta.BomberSpin.label [Product]
@@ -821,4 +819,3 @@
 - uiSettings.flashBanner.scrollReturnMode.fade.description [Product]
 
 ### 解決できない動的参照
-- stepChoiceI18nBase(stepToChoice(row.step)) (dynamic call: unresolved function interpolation; src/editor/apps/scenarioEffects/ScenarioEffectsOverviewEditor.vue)
