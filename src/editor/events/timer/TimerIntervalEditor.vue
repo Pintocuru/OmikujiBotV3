@@ -18,7 +18,7 @@
           :value="intervalMinutes"
           @input="updateField('intervalSeconds', Number(($event.target as HTMLInputElement).value) * 60)"
         />
-        <span class="w-20 shrink-0 text-right tabular-nums">{{ formatDuration(modelValue.intervalSeconds, locale) }}</span>
+        <span class="w-20 shrink-0 text-right tabular-nums">{{ intervalMinutes }}{{ t('timerInterval.minuteUnit') }}</span>
       </div>
     </SettingItem>
 
@@ -101,9 +101,8 @@
   import type { LucideIconName } from '@/common/LucideIcon/useLucideIcon'
   import { TimerEventType } from '@/types/OmikujiData'
   import { TIMER_CONDITION_HELP_URL } from '@/editor/constants/docsUrl'
-  import { formatDuration } from '@/common/formatDuration'
 
-  const { t, locale } = useI18n()
+  const { t } = useI18n()
 
   type TimerIntervalModel = {
     mode: TimerEventType['mode']

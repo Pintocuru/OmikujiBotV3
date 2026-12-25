@@ -91,6 +91,7 @@ export const eventTriggersMessages = {
       range: { label: 'ランダム間隔', description: '1〜60秒のランダムな間隔で繰り返し実行' },
     },
     intervalLabel: '実行間隔(1～60分)',
+    minuteUnit: '分',
     intervalDescription: '設定した間隔でおみくじを自動実行',
     baseZeroLabel: '基準時刻を0分0秒に固定',
     baseZeroDescription: '時報などに使用',

@@ -87,6 +87,7 @@ export const eventTriggersMessages = {
       range: { label: 'Random interval', description: 'Repeat at a random interval of 1–60 seconds' },
     },
     intervalLabel: 'Interval (1–60 min)',
+    minuteUnit: 'min',
     intervalDescription: 'Auto-run fortune at this interval',
     baseZeroLabel: 'Fix base time to 0:00',
     baseZeroDescription: 'For hourly chimes etc.',
