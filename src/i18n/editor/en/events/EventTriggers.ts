@@ -13,7 +13,11 @@ export const eventTriggersMessages = {
   },
   serviceTrigger: {
     conditionLabel: 'Trigger conditions',
-    conditions: { upVote: '👍 Likes', viewer: '👀 Viewers', follower: '⭐ Subscribers' },
+    conditions: {
+      upVote: { label: 'Likes', description: 'Watch changes in like count' },
+      viewer: { label: 'Viewers', description: 'Watch changes in viewer count' },
+      follower: { label: 'Subscribers', description: 'Fire when subscriber count increases' },
+    },
     conditionDescription: 'Metadata to watch',
     upVoteLabel: 'Likes',
     upVoteDescription: 'Watch changes in like count',

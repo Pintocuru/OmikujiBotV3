@@ -6,14 +6,7 @@
     labelKey="serviceTrigger.conditionLabel"
     descriptionKey="serviceTrigger.conditionDescription"
   >
-    <div class="flex flex-wrap gap-2">
-      <label v-for="key in serviceTriggerConditions" :key="key" class="cursor-pointer">
-        <input type="radio" class="hidden" :checked="selectedCondition === key" @change="setCondition(key)" />
-        <span class="badge badge-lg select-none" :class="selectedCondition === key ? 'badge-primary' : 'badge-ghost'">
-          {{ t(`serviceTrigger.conditions.${key}`) }}
-        </span>
-      </label>
-    </div>
+    <IconRadioGroup v-model="condition" i18n-prefix="serviceTrigger.conditions" :icons="conditionIcons" :keys="serviceTriggerConditions" />
   </SettingItem>
 
   <!-- 高評価条件 -->
@@ -61,6 +54,8 @@
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
   import SettingItem from '@/editor/parts/SettingItem.vue'
   import InformationCard from '@/editor/parts/InformationCard.vue'
+  import IconRadioGroup from '@/editor/parts/IconRadioGroup.vue'
+  import type { LucideIconName } from '@/common/LucideIcon/useLucideIcon'
 
   const { t } = useI18n()
   const props = defineProps<{
@@ -78,6 +73,17 @@
 
   // 単一 condition
   const selectedCondition = computed(() => props.modelValue.condition)
+  const conditionIcons: Record<ServiceTriggerConditionType, LucideIconName> = {
+    upVote: 'ThumbsUp',
+    viewer: 'Users',
+    follower: 'Star',
+  }
+  const condition = computed<ServiceTriggerConditionType | ''>({
+    get: () => props.modelValue.condition,
+    set: (value) => {
+      if (value !== '' && value !== props.modelValue.condition) setCondition(value)
+    },
+  })
 
   // 各条件の値(選ばれている condition のときだけ値を持つ)
   const upVote = computed({
