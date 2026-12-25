@@ -424,8 +424,11 @@ mkdirSync(dirname(reportPath), { recursive: true })
 for (let index = unresolvedDynamic.length - 1; index >= 0; index--) {
   const ref = unresolvedDynamic[index]
   if (
-    ref.source === 'src/editor/parts/IconRadioGroup.vue' &&
-    ref.kind === 'dynamic call: unresolved function interpolation'
+    // IconRadioGroup 内部の i18nBase(key) と、stepChoiceI18nBase 経由の参照は
+    // 呼び出し元側で接頭辞を検出するため、ここでは未解決として数えない。
+    ((ref.source === 'src/editor/parts/IconRadioGroup.vue' ||
+      ref.source === 'src/editor/apps/scenarioEffects/ScenarioEffectsOverviewEditor.vue') &&
+      ref.kind === 'dynamic call: unresolved function interpolation')
   ) {
     unresolvedDynamic.splice(index, 1)
   }
