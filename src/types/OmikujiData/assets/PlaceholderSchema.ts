@@ -46,6 +46,6 @@ export type PlaceholderType = z.infer<typeof PlaceholderSchema>
 export function handleNormalizedValues(values: WeightValuesArrayType): WeightValueType[] {
   return values.map((item) => {
     if (typeof item === 'string') return { content: item, weight: 1 }
-    else return item
+    else return { ...item, weight: item.weight ?? 1 }
   })
 }

@@ -207,7 +207,7 @@ export class ContentPlaceholder {
     const hasCondition = !this.options.ignoreConditions && items.some((item) => item.condition?.trim())
     if (!hasCondition) {
       const drawnValue = drawByWeight(items)
-      return drawnValue?.content || items[0].content || ''
+      return drawnValue?.content ?? ''
     }
 
     const engine = (this.conditionEngine ??= new ExpressionEngine())
@@ -231,7 +231,7 @@ export class ContentPlaceholder {
     }
 
     const drawnValue = drawByWeight(candidates)
-    return drawnValue?.content || candidates[0].content || ''
+    return drawnValue?.content ?? ''
   }
 
   /**
