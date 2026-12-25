@@ -28,12 +28,12 @@
       <div
         v-for="item in items"
         :key="item.key"
-        class="group flex items-start gap-1 rounded-lg bg-base-200 p-2 text-left hover:bg-primary hover:text-primary-content transition-colors min-w-0 cursor-pointer"
+        class="group relative flex items-start gap-1 rounded-lg border border-base-300 bg-base-100 p-2 text-left hover:bg-primary hover:text-primary-content transition-colors min-w-0 cursor-pointer"
         :class="{ 'opacity-40': isDimmed(item) }"
         @click="goToItem(category, item.key)"
       >
         <div class="min-w-0 flex-1">
-          <div class="text-lg font-bold truncate">{{ item.name || item.key }}</div>
+          <div class="text-base font-bold truncate">{{ item.name || item.key }}</div>
           <div v-if="item.description" class="text-xs text-base-content/60 group-hover:text-primary-content truncate">
             {{ item.description }}
           </div>

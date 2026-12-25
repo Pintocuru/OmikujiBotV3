@@ -13,7 +13,7 @@
       <span class="flex h-6 w-6 items-center justify-center">
         <component :is="resolveLucideIcon(icon)" class="h-6 w-6" />
       </span>
-      <span v-if="!compact" class="text-xs break-words">{{ label }}</span>
+      <span v-if="!compact" class="text-xs wrap-break-word">{{ label }}</span>
     </button>
   </div>
 </template>

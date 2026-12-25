@@ -13,7 +13,7 @@
       <div
         v-for="{ character, layers } in characterCards"
         :key="character.key"
-        class="group flex items-center gap-2 rounded-lg bg-base-200 p-2 text-left hover:bg-primary hover:text-primary-content transition-colors min-w-0 cursor-pointer"
+        class="group relative flex items-center gap-2 rounded-lg border border-base-300 bg-base-100 p-2 text-left hover:bg-primary hover:text-primary-content transition-colors min-w-0 cursor-pointer"
         :class="{ 'opacity-40': isDimmed(character) }"
         @click="goToItem('characters', character.key)"
       >
@@ -21,7 +21,7 @@
           <LayerImage v-if="layers.length > 0" :layers="layers" size="100%" />
         </div>
         <div class="min-w-0 flex-1">
-          <div class="text-lg font-bold truncate">
+          <div class="text-base font-bold truncate">
             {{ character.name || character.key }}
             <span class="text-sm"> {{ character.displayName ? `(表示名:${character.displayName})` : '' }}</span>
           </div>

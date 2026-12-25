@@ -25,24 +25,29 @@
       <div
         v-for="(event, index) in items"
         :key="event.id"
-        class="group flex items-center gap-1 rounded-lg bg-base-200 p-2 text-left hover:bg-primary hover:text-primary-content transition-colors min-w-0 cursor-pointer"
+        class="group relative flex items-center gap-1 rounded-lg border border-base-300 bg-base-100 p-2 text-left hover:bg-primary hover:text-primary-content transition-colors min-w-0 cursor-pointer"
         :class="{ 'opacity-50': event.isEnabled === false || isDimmed(event) }"
         @click="goToItem(category, event.id)"
       >
-        <!-- ドラッグハンドル -->
-        <div class="top-drag-handle cursor-move shrink-0" @click.stop>
-          <GripVertical class="w-4 h-4 text-base-content/60 hover:text-base-content" />
+        <!-- 判定の順番(配列の先頭から順に判定する)。ホバーでつまみに変わり、ドラッグで並び替え -->
+        <div
+          class="top-drag-handle group/handle flex h-6 min-w-6 shrink-0 cursor-move items-center justify-center rounded bg-neutral text-xs text-neutral-content"
+          @click.stop
+        >
+          <span class="group-hover/handle:hidden">{{ index + 1 }}</span>
+          <GripVertical class="hidden h-4 w-4 group-hover/handle:block" />
         </div>
-        <!-- 判定の順番(配列の先頭から順に判定する) -->
-        <span class="badge badge-xs badge-neutral">{{ index + 1 }}</span>
 
         <!-- イベント名と説明 -->
         <div class="min-w-0 flex-1">
-          <div class="text-lg font-bold truncate">{{ event.name || event.id }}</div>
+          <div class="flex min-w-0 items-center gap-1">
+            <span class="text-base font-bold truncate">{{ event.name || event.id }}</span>
+            <span v-if="event.isEnabled === false" class="badge badge-xs badge-neutral shrink-0">OFF</span>
+          </div>
           <div class="text-xs text-base-content/60 group-hover:text-primary-content truncate">
             {{ event.description }}
           </div>
-          <TopTagChips :tags="event.tags" />
+          <TopTagChips :tags="event.tags" hide-untagged />
         </div>
         <ItemMenu
           @edit="emit('edit', category, event.id)"

@@ -1,11 +1,11 @@
 <!-- src/editor/content/components/top/ItemMenu.vue -->
 <!-- TOPページのアイテム右端のハンバーガーメニュー。編集・複製・削除を emit する(実処理は親側) -->
 <template>
-  <div class="dropdown dropdown-end shrink-0" @click.stop>
+  <div class="dropdown dropdown-end absolute right-1 top-1" @click.stop>
     <button
       tabindex="0"
       type="button"
-      class="btn btn-sm btn-ghost btn-square tooltip tooltip-top opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity"
+      class="btn btn-xs btn-square tooltip tooltip-top opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity"
       :data-tip="t('topPage.itemMenu.open')"
       :aria-label="t('topPage.itemMenu.open')"
     >
