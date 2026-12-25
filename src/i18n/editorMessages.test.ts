@@ -96,6 +96,7 @@ const untranslatedAllowlist: Array<{ key: string; reason: string }> = [
   { key: 'navigation.groups.ui', reason: '略語 UI は両言語で同一表記' },
   { key: 'shell.issues.categoryCount', reason: 'プレースホルダのみ（{category}: {count}）で翻訳対象の文字がない' },
   { key: 'dialog.ok', reason: 'OK は両言語で同一表記' },
+  { key: 'platformEventsTrigger.twitch', reason: '固有名詞 Twitch は両言語で同一表記' },
   { key: 'uiSettings.common.buildMismatch.types.ui', reason: 'UI: {key} は両言語で同一表記' },
 ]
 

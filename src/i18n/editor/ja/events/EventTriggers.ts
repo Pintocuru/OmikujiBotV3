@@ -52,7 +52,6 @@ export const eventTriggersMessages = {
     secondUnit: '秒',
     windowLabel: '直近の秒数',
     windowDescription: 'この秒数以内に押された回数で判定',
-    windowPlaceholder: '例：10',
   },
   surveyTrigger: {
     timingLabel: 'タイミング',
