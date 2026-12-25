@@ -2,6 +2,9 @@
 <!-- DataCategoryType（Events + Assets）を扱う。新規作成・プリセット・ドラッグ並び替えを持つ -->
 <template>
   <div class="flex flex-col gap-0.5 px-2 pt-2">
+    <!-- タグ絞り込み(全カテゴリ共通・1タグのみ) -->
+    <TagFilterBar />
+
     <template v-for="(group, groupIndex) in dataCategoryGroups" :key="group.id">
       <!-- グループのサブラベル -->
       <div class="flex items-center justify-between px-3 pb-0.5" :class="groupIndex > 0 ? 'pt-3' : 'pt-1'">
@@ -92,6 +95,7 @@
   import CategoryButton from './CategoryButton.vue'
   import { useJsonEditEntry } from '@/editor/helpers/JsonEditor/useJsonEditEntry'
   import RecordList from '../records/RecordList.vue'
+  import TagFilterBar from '../TagFilterBar.vue'
 
   const { t } = useI18n()
 

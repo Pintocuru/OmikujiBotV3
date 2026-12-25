@@ -33,6 +33,7 @@
         :label="item.label ?? ''"
         :isEnabled="item.isEnabled"
         :isSelected="selectedCategory === category && selectedItemKey === item.key"
+        :isDimmed="isDimmed(item.rawItem)"
         draggable
         @select="navigationStore.openItem(category, item.key)"
       >
@@ -57,6 +58,7 @@
   import PresetDialog from './PresetDialog.vue'
   import { useSidebarCreate } from '../composables/useSidebarCreate'
   import { useSidebarPreset } from '../composables/useSidebarPreset'
+  import { useTagFilter } from '../composables/useTagFilter'
   import { Menu, Plus } from '@lucide/vue'
 
   const props = defineProps<{
@@ -71,6 +73,9 @@
 
   const { t } = useI18n()
   const { categoryLabel, createItem } = useSidebarCreate()
+
+  // タグ絞り込み: 該当しない項目は薄表示(操作は通常どおり)
+  const { isDimmed } = useTagFilter()
 
   const { presetsOf } = useSidebarPreset()
   const presets = computed(() => presetsOf(props.category))

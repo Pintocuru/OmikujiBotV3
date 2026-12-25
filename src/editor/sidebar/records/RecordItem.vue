@@ -2,7 +2,7 @@
 <template>
   <div
     class="group flex items-center gap-1 pl-4 pr-1 rounded hover:bg-neutral-content hover:text-neutral cursor-pointer"
-    :class="isSelected ? `bg-neutral text-neutral-content` : ''"
+    :class="[isSelected ? `bg-neutral text-neutral-content` : '', isDimmed ? 'opacity-40' : '']"
     @click="emit('select')"
   >
     <GripVertical v-if="draggable" class="drag-handle w-3 h-3 shrink-0 opacity-0 group-hover:opacity-30 cursor-grab" />
@@ -28,6 +28,8 @@
       isEnabled?: boolean
       draggable?: boolean
       isSelected: boolean
+      /** タグ絞り込みで該当しない項目(薄表示・操作は通常どおり) */
+      isDimmed?: boolean
     }>(),
     { isEnabled: undefined }
   )

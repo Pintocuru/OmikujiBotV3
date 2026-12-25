@@ -12,6 +12,13 @@ export const navigationSidebarNavigationMessages = {
       hidden: 'Hidden categories: {count}',
       hiddenEvents: '({count} events)',
     },
+    tagFilter: {
+      label: 'Filter by tag',
+      untagged: 'No tag',
+      untaggedTip: 'Show only items without tags',
+      count: '{matched} of {total} match',
+      clearTip: 'Clear selection',
+    },
     create: {
       button: 'New',
       buttonTip: 'Create a new "{category}"',

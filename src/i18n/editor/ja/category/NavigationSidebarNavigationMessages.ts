@@ -18,6 +18,13 @@ export const navigationSidebarNavigationMessages = {
       hidden: '非表示中（{count}カテゴリ）',
       hiddenEvents: '・イベント{count}件',
     },
+    tagFilter: {
+      label: 'タグで絞り込み',
+      untagged: 'タグなし',
+      untaggedTip: 'タグが付いていない項目だけを通常表示',
+      count: '{matched} / {total} 件が該当',
+      clearTip: '選択を解除',
+    },
     create: {
       button: '新規作成',
       buttonTip: '「{category}」を新しく作成します',
