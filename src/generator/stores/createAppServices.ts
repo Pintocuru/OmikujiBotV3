@@ -4,6 +4,7 @@ import { UserStatsManager } from '@/common/UserStats/UserStatsManager'
 import { UserStatsControlSync } from './UserStats/UserStatsControlSync'
 import { ServiceMetaStore } from './MetaState/MetaStateService'
 import { StreamStatsManager } from './StreamStats/StreamStatsManager'
+import { StatsRecorder } from './StreamStats/StatsRecorder'
 import { SurveyStateManager } from './Survey/SurveyStateManager'
 import { ExternalEventState } from './ExternalEvent/ExternalEventState'
 import { ReactionStatsManager } from './ReactionManager/ReactionStatsManager'
@@ -34,10 +35,25 @@ export function createAppServices(getGameLocale?: () => GameLocaleType) {
   const surveyState = new SurveyStateManager()
   const externalEventState = new ExternalEventState()
 
+  // 名簿と配信統計への記録 (配信開始時刻より前のコメントは入れない)
+  const statsRecorder = new StatsRecorder({
+    getMeta: () => serviceMetaStore.getCurrent(),
+    record: (omiken) => {
+      streamStats.record(omiken)
+      userStats.recordComment(omiken)
+    },
+    reset: () => {
+      streamStats.reset()
+      userStats.reset()
+      userStatsSync.restoreManualUsers()
+    },
+  })
+
   // 配信単位のデータ(配信統計・ユーザー統計)をまとめてリセットする
-  // 配信開始時、わんコメ側のコメントがリセットされたとき、エディターのセッションリセットで使う。
+  // わんコメ側のコメントがリセットされたとき、エディターのセッションリセットで使う。
   // (リアクション統計はリアクション購読の開始・停止に合わせてリセットする。評価ブロックの変数は配信が変わっても残す)
   const resetStreamData = () => {
+    statsRecorder.clear()
     streamStats.reset()
     userStats.reset()
     recentComments.reset()
@@ -46,10 +62,12 @@ export function createAppServices(getGameLocale?: () => GameLocaleType) {
   // 配信開始時に各種データリセット
   // previous が null の最初の通知は、遷移ではなく「最初の観測」。配信中にジェネレーターを開き直しても、統計を消さない
   serviceMetaStore.subscribe((event) => {
-    if (event.previous === null) return
-    const prev = event.previous.isLive
-    const curr = event.current.isLive
-    if (!prev && curr) resetStreamData()
+    if (event.previous !== null && !event.previous.isLive && event.current.isLive) {
+      recentComments.reset()
+      statsRecorder.restart()
+    } else {
+      statsRecorder.sync()
+    }
   })
 
   return {
@@ -64,5 +82,6 @@ export function createAppServices(getGameLocale?: () => GameLocaleType) {
     surveyState,
     externalEventState,
     resetStreamData,
+    statsRecorder,
   }
 }

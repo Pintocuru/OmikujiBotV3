@@ -179,8 +179,7 @@ function recordStats(omikens: OmikenCommentType[]) {
   for (const omiken of omikens) {
     // 1 件の失敗で、残りのコメントの記録を止めない
     try {
-      appStore.streamStats.record(omiken)
-      appStore.userStats.recordComment(omiken)
+      appStore.statsRecorder.record(omiken)
     } catch (error) {
       console.error('[useAppInitializer] 統計の記録エラー:', error)
     }
