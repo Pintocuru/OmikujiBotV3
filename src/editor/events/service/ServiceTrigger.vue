@@ -6,7 +6,12 @@
     labelKey="serviceTrigger.conditionLabel"
     descriptionKey="serviceTrigger.conditionDescription"
   >
-    <IconRadioGroup v-model="condition" i18n-prefix="serviceTrigger.conditions" :icons="conditionIcons" :keys="serviceTriggerConditions" />
+    <IconRadioGroup
+      v-model="condition"
+      i18n-prefix="serviceTrigger.conditions"
+      :icons="conditionIcons"
+      :keys="serviceTriggerConditions"
+    />
   </SettingItem>
 
   <!-- 高評価条件 -->

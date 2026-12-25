@@ -1,20 +1,20 @@
 # Editor i18n 使用状況レポート
 
-## 検証強化レポート: 2026-12-22T06:08:07.629Z
+## 検証強化レポート: 2026-12-25T07:50:54.205Z
 
 - Product サブモジュール: 取得済み
-- 本体辞書の葉キー数: 1410
+- 本体辞書の葉キー数: 1584
 - Product 辞書の葉キー数: 455
-- 合成後のユニーク葉キー数: 1865
-- main 葉キー数(比較元): 1410
+- 合成後のユニーク葉キー数: 2039
+- main 葉キー数(比較元): 1584
 - main → 現ブランチ差: +0
-- 参照あり(静的・動的): 1864
-- 参照ゼロ候補: 1
+- 参照あり(静的・動的): 2037
+- 参照ゼロ候補: 2
 - Product コードから直接参照されないキー(本体コード経由の参照を含む): 159
-- 参照状況: 本体コードのみ 1548 / Product コードのみ 296 / 両方 20 / どこからも参照されない 1
+- 参照状況: 本体コードのみ 1721 / Product コードのみ 296 / 両方 20 / どこからも参照されない 2
 - 本体/Product キー衝突: 0（同値 0 / 値違い 0 / 型違い 0）
-- 動的参照でのみ到達: 565
-- 解決できない動的参照: 0
+- 動的参照でのみ到達: 608
+- 解決できない動的参照: 1
 - 参照先なし: 0
 - 要手動確認(t(variable)): 0
 
@@ -46,6 +46,7 @@
 - src/editor/parts/IconButton.vue
 
 ### 参照ゼロ候補
+- reactionTrigger.windowPlaceholder [本体]
 - uiSettings.editorSections.common.description [本体]
 
 ### Product コードから直接参照されないキー(本体コード経由の参照を含む)
@@ -214,11 +215,16 @@
 - categories.timers.label [本体]
 - categories.services.label [本体]
 - categories.reactions.label [本体]
+- categories.surveys.label [本体]
+- categories.platformEvents.label [本体]
+- categories.waitingList.label [本体]
+- categories.setList.label [本体]
+- categories.spreadsheets.label [本体]
 - categories.pads.label [本体]
-- categories.scenarios.label [本体]
 - categories.placeholders.label [本体]
 - categories.orphans.label [本体]
 - categories.cooldown.label [本体]
+- categories.scenarioEffects.label [本体]
 - categories.appInfo.label [本体]
 - presets.comments.omikuji.label [本体]
 - presets.comments.fortune.label [本体]
@@ -233,6 +239,11 @@
 - presets.services.followerUp.label [本体]
 - presets.reactions.reactionSurge.label [本体]
 - presets.reactions.heartSurge.label [本体]
+- presets.surveys.surveyAnnounce.label [本体]
+- presets.platformEvents.raidThanks.label [本体]
+- presets.waitingList.turnNotice.label [本体]
+- presets.setList.requestThanks.label [本体]
+- presets.spreadsheets.formArrived.label [本体]
 - presets.mikuji.omikuji5.label [本体]
 - presets.mikuji.fortune.label [本体]
 - presets.mikuji.coinToss.label [本体]
@@ -257,6 +268,11 @@
 - presets.services.followerUp.description [本体]
 - presets.reactions.reactionSurge.description [本体]
 - presets.reactions.heartSurge.description [本体]
+- presets.surveys.surveyAnnounce.description [本体]
+- presets.platformEvents.raidThanks.description [本体]
+- presets.waitingList.turnNotice.description [本体]
+- presets.setList.requestThanks.description [本体]
+- presets.spreadsheets.formArrived.description [本体]
 - presets.mikuji.omikuji5.description [本体]
 - presets.mikuji.fortune.description [本体]
 - presets.mikuji.coinToss.description [本体]
@@ -279,6 +295,24 @@
 - mapText.defaultPlaceholder.userId.label [本体]
 - mapText.defaultPlaceholder.price.label [本体]
 - mapText.defaultPlaceholder.giftCount.label [本体]
+- mapText.defaultPlaceholder.surveyTitle.label [本体]
+- mapText.defaultPlaceholder.surveyTotal.label [本体]
+- mapText.defaultPlaceholder.surveyResult.label [本体]
+- mapText.defaultPlaceholder.sheet1.label [本体]
+- mapText.defaultPlaceholder.sheet2.label [本体]
+- mapText.defaultPlaceholder.sheet3.label [本体]
+- mapText.defaultPlaceholder.sheet4.label [本体]
+- mapText.defaultPlaceholder.sheet5.label [本体]
+- mapText.defaultPlaceholder.setListTitle.label [本体]
+- mapText.defaultPlaceholder.setListName.label [本体]
+- mapText.defaultPlaceholder.setListTiming.label [本体]
+- mapText.defaultPlaceholder.waitingName.label [本体]
+- mapText.defaultPlaceholder.waitingTiming.label [本体]
+- mapText.defaultPlaceholder.waitingCount.label [本体]
+- mapText.defaultPlaceholder.eventKind.label [本体]
+- mapText.defaultPlaceholder.eventPhase.label [本体]
+- mapText.defaultPlaceholder.eventMessage.label [本体]
+- mapText.defaultPlaceholder.eventUser.label [本体]
 - mapText.defaultPlaceholder.viewer.short [本体]
 - mapText.defaultPlaceholder.upVote.short [本体]
 - mapText.defaultPlaceholder.follower.short [本体]
@@ -290,6 +324,24 @@
 - mapText.defaultPlaceholder.userId.short [本体]
 - mapText.defaultPlaceholder.price.short [本体]
 - mapText.defaultPlaceholder.giftCount.short [本体]
+- mapText.defaultPlaceholder.surveyTitle.short [本体]
+- mapText.defaultPlaceholder.surveyTotal.short [本体]
+- mapText.defaultPlaceholder.surveyResult.short [本体]
+- mapText.defaultPlaceholder.sheet1.short [本体]
+- mapText.defaultPlaceholder.sheet2.short [本体]
+- mapText.defaultPlaceholder.sheet3.short [本体]
+- mapText.defaultPlaceholder.sheet4.short [本体]
+- mapText.defaultPlaceholder.sheet5.short [本体]
+- mapText.defaultPlaceholder.setListTitle.short [本体]
+- mapText.defaultPlaceholder.setListName.short [本体]
+- mapText.defaultPlaceholder.setListTiming.short [本体]
+- mapText.defaultPlaceholder.waitingName.short [本体]
+- mapText.defaultPlaceholder.waitingTiming.short [本体]
+- mapText.defaultPlaceholder.waitingCount.short [本体]
+- mapText.defaultPlaceholder.eventKind.short [本体]
+- mapText.defaultPlaceholder.eventPhase.short [本体]
+- mapText.defaultPlaceholder.eventMessage.short [本体]
+- mapText.defaultPlaceholder.eventUser.short [本体]
 - uiSettings.gameRanking.sortOrder.options.new [本体]
 - uiSettings.gameRanking.sortOrder.options.high [本体]
 - uiSettings.gameRanking.sortOrder.options.low [本体]
@@ -382,12 +434,18 @@
 - categories.timers.description [本体]
 - categories.services.description [本体]
 - categories.reactions.description [本体]
+- categories.surveys.description [本体]
+- categories.platformEvents.description [本体]
+- categories.waitingList.description [本体]
+- categories.setList.description [本体]
+- categories.spreadsheets.description [本体]
 - categories.pads.description [本体]
 - categories.mikuji.description [本体]
 - categories.scenarios.description [本体]
 - categories.placeholders.description [本体]
 - categories.orphans.description [本体]
 - categories.cooldown.description [本体]
+- categories.scenarioEffects.description [本体]
 - categories.appInfo.description [本体]
 - navigation.groups.events [本体]
 - navigation.groups.assets [本体]
@@ -417,6 +475,11 @@
 - keyEditor.usage.events.timers [本体]
 - keyEditor.usage.events.services [本体]
 - keyEditor.usage.events.reactions [本体]
+- keyEditor.usage.events.surveys [本体]
+- keyEditor.usage.events.platformEvents [本体]
+- keyEditor.usage.events.waitingList [本体]
+- keyEditor.usage.events.setList [本体]
+- keyEditor.usage.events.spreadsheets [本体]
 - keyEditor.usage.events.pads [本体]
 - keyEditor.warning.notes.mikuji [本体]
 - keyEditor.warning.notes.scenarios [本体]
@@ -444,31 +507,12 @@
 - mapText.syokenCondition.syoken.label [本体]
 - mapText.syokenCondition.again.label [本体]
 - mapText.syokenCondition.firstVisit.label [本体]
-- serviceTrigger.conditions.upVote [本体]
-- serviceTrigger.conditions.viewer [本体]
-- serviceTrigger.conditions.follower [本体]
-- mapText.serviceCondition.changed.label [本体]
-- mapText.serviceCondition.increased.label [本体]
-- mapText.serviceCondition.decreased.label [本体]
-- mapText.serviceCondition.greaterThanPeak.label [本体]
-- mapText.serviceCondition.lowerBound.label [本体]
-- mapText.serviceCondition.upperBound.label [本体]
-- mapText.serviceCondition.equal.label [本体]
-- mapText.serviceCondition.loop.label [本体]
-- mapText.serviceCondition.changed.description [本体]
-- mapText.serviceCondition.increased.description [本体]
-- mapText.serviceCondition.decreased.description [本体]
-- mapText.serviceCondition.greaterThanPeak.description [本体]
-- mapText.serviceCondition.lowerBound.description [本体]
-- mapText.serviceCondition.upperBound.description [本体]
-- mapText.serviceCondition.equal.description [本体]
-- mapText.serviceCondition.loop.description [本体]
-- mapText.reactionCondition.milestone.label [本体]
-- mapText.reactionCondition.equal.label [本体]
-- mapText.reactionCondition.windowReach.label [本体]
-- mapText.reactionCondition.milestone.description [本体]
-- mapText.reactionCondition.equal.description [本体]
-- mapText.reactionCondition.windowReach.description [本体]
+- spreadsheetsTrigger.error_url [本体]
+- spreadsheetsTrigger.error_access [本体]
+- spreadsheetsTrigger.error_response [本体]
+- reactionTrigger.countDescription.milestone [本体]
+- reactionTrigger.countDescription.equal [本体]
+- reactionTrigger.countDescription.windowReach [本体]
 - scenarioStep.wordParty.fixed [本体]
 - scenarioStep.wordParty.viewer [本体]
 - scenarioStep.wordParty.upVote [本体]
@@ -777,3 +821,4 @@
 - uiSettings.flashBanner.scrollReturnMode.fade.description [Product]
 
 ### 解決できない動的参照
+- stepChoiceI18nBase(stepToChoice(row.step)) (dynamic call: unresolved function interpolation; src/editor/apps/scenarioEffects/ScenarioEffectsOverviewEditor.vue)

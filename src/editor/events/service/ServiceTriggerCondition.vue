@@ -3,7 +3,12 @@
   <SettingItem :icon="icon" :label="label" :description="description">
     <!-- 比較方法 -->
     <div class="pb-2">
-      <IconRadioGroup v-model="comparison" i18n-prefix="mapText.serviceCondition" :icons="comparisonIcons" :keys="comparisonOptions" />
+      <IconRadioGroup
+        v-model="comparison"
+        i18n-prefix="mapText.serviceCondition"
+        :icons="comparisonIcons"
+        :keys="comparisonOptions"
+      />
     </div>
 
     <!-- 数値入力（特定の比較方法のみ） -->
@@ -17,7 +22,6 @@
         :placeholder="valuePlaceholder"
       />
     </div>
-
   </SettingItem>
 </template>
 
@@ -78,7 +82,6 @@
         return t('serviceTrigger.placeholder.default')
     }
   })
-
 
   const comparisonIcons: Record<ServiceComparisonConditionType, LucideIconName> = {
     changed: 'RefreshCw',

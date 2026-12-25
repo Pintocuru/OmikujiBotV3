@@ -27,7 +27,12 @@
     labelKey="reactionTrigger.conditionLabel"
     descriptionKey="reactionTrigger.conditionDescription"
   >
-    <IconRadioGroup v-model="comparisonModel" i18n-prefix="mapText.reactionCondition" :icons="conditionIcons" :keys="reactionConditions" />
+    <IconRadioGroup
+      v-model="comparisonModel"
+      i18n-prefix="mapText.reactionCondition"
+      :icons="conditionIcons"
+      :keys="reactionConditions"
+    />
   </SettingItem>
 
   <!-- 数値指定 -->
@@ -55,7 +60,9 @@
   >
     <div class="flex items-center gap-3">
       <input type="range" class="range range-primary grow" min="5" max="60" step="5" v-model.number="windowSeconds" />
-      <span class="w-20 shrink-0 text-right tabular-nums">{{ windowSeconds }}{{ t('reactionTrigger.secondUnit') }}</span>
+      <span class="w-20 shrink-0 text-right tabular-nums"
+        >{{ windowSeconds }}{{ t('reactionTrigger.secondUnit') }}</span
+      >
     </div>
   </SettingItem>
 </template>

@@ -1,3 +1,4 @@
+// src/generator/stores/StreamStats/StatsRecorder.test.ts
 import { describe, expect, it } from 'vitest'
 import { StatsRecorder, isBeforeStreamStart, streamStartMsOf } from './StatsRecorder'
 import type { NormalizedMeta } from '@/types/generator'

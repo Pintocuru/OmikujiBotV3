@@ -9,7 +9,12 @@
     <div class="flex flex-col gap-3">
       <div v-for="group in kindGroups" :key="group.labelKey">
         <div class="mb-1 text-xs font-bold opacity-70">{{ t(group.labelKey) }}</div>
-        <IconCheckGroup v-model="kinds" i18n-prefix="mapText.platformEventKind" :icons="kindIcons" :keys="group.kinds" />
+        <IconCheckGroup
+          v-model="kinds"
+          i18n-prefix="mapText.platformEventKind"
+          :icons="kindIcons"
+          :keys="group.kinds"
+        />
       </div>
     </div>
   </SettingItem>

@@ -18,7 +18,9 @@
           :value="intervalMinutes"
           @input="updateField('intervalSeconds', Number(($event.target as HTMLInputElement).value) * 60)"
         />
-        <span class="w-20 shrink-0 text-right tabular-nums">{{ intervalMinutes }}{{ t('timerInterval.minuteUnit') }}</span>
+        <span class="w-20 shrink-0 text-right tabular-nums"
+          >{{ intervalMinutes }}{{ t('timerInterval.minuteUnit') }}</span
+        >
       </div>
     </SettingItem>
 

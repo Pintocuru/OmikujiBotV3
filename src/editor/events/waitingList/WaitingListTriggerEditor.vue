@@ -1,7 +1,12 @@
 <!-- src/editor/events/waitingList/WaitingListTriggerEditor.vue -->
 <template>
   <SettingItem icon="Clock" labelKey="waitingListTrigger.label" descriptionKey="waitingListTrigger.description">
-    <IconCheckGroup v-model="timings" i18n-prefix="mapText.waitingListTiming" :icons="timingIcons" :keys="waitingListTimings" />
+    <IconCheckGroup
+      v-model="timings"
+      i18n-prefix="mapText.waitingListTiming"
+      :icons="timingIcons"
+      :keys="waitingListTimings"
+    />
   </SettingItem>
 </template>
 

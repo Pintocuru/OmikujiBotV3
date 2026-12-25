@@ -1,3 +1,4 @@
+// src/types/OmikujiData/events/eventTarget.test.ts
 import { describe, expect, it } from 'vitest'
 import { getEventTarget } from './eventTarget'
 import { TimerEventSchema } from './EventSchema'

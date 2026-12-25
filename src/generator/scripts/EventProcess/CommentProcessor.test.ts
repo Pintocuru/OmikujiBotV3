@@ -1,3 +1,4 @@
+// src/generator/scripts/EventProcess/CommentProcessor.test.ts
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { EventCommentProcessor } from './CommentProcessor'
 

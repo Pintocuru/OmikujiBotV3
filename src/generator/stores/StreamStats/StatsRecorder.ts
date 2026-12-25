@@ -1,3 +1,4 @@
+// src/generator/stores/StreamStats/StatsRecorder.ts
 // 名簿と配信統計への記録の入口。配信開始時刻より前のコメントは記録しない。
 // 開始時刻が分かる前(meta 未着・配信外)に記録した分は、分かった時点で作り直して取り除く。
 import type { OmikenCommentType } from '@/types/OmikenComment'

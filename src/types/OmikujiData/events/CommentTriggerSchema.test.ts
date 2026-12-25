@@ -1,3 +1,4 @@
+// src/types/OmikujiData/events/CommentTriggerSchema.test.ts
 import { describe, expect, it } from 'vitest'
 import { CommentTriggerSchema, isCommentTriggerCondition } from './CommentTriggerSchema'
 
