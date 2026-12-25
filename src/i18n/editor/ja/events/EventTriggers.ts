@@ -87,8 +87,8 @@ export const eventTriggersMessages = {
     modeDescription: '実行タイプ',
     mode: {
       onStart: { label: '起動時のみ', description: '起動時に1回だけ実行' },
-      interval: { label: '継続実行', description: '一定間隔で繰り返し実行' },
-      range: { label: 'ランダム間隔', description: '1〜60秒のランダムな間隔で繰り返し実行' },
+      interval: { label: '継続実行', description: '1〜60分の間隔で繰り返し実行' },
+      range: { label: 'ランダム間隔', description: '5〜60秒のランダムな間隔で繰り返し実行' },
     },
     intervalLabel: '実行間隔(1～60分)',
     minuteUnit: '分',
