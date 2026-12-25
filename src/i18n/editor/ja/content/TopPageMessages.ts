@@ -3,6 +3,7 @@ export const topPageMessages = {
   topPage: {
     label: 'TOPページ',
     count: '{count}件',
+    untaggedCount: 'タグなし {count}件',
     itemMenu: {
       open: 'アイテムメニューを開く',
       edit: '基本設定を編集',

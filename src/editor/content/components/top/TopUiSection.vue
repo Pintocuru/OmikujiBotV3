@@ -1,7 +1,7 @@
 <!-- src/editor/content/components/top/TopUiSection.vue -->
 <!-- TOPページ: 選択中レイアウトで使われる UI の一覧(並び替え不可) -->
 <template>
-  <section v-if="uiItems.length > 0" class="space-y-1.5">
+  <section v-if="uiItems.length > 0" class="card bg-base-200 p-4 space-y-1.5">
     <TopCategoryHeader
       :icon="categoryContentMap.ui.icon"
       :title="t('categories.ui.label')"

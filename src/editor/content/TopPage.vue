@@ -1,9 +1,9 @@
 <!-- src/editor/content/TopPage.vue -->
 <!-- TOPページの殻。各セクションは top/ 配下、共通の操作は helpers/useItemActions に分けている -->
 <template>
-  <div class="card bg-base-200 p-4 space-y-4">
+  <div class="space-y-4">
     <!-- jsonMerge -->
-    <section v-if="isDev && jsonMergeItems.length > 0" class="space-y-1.5">
+    <section v-if="isDev && jsonMergeItems.length > 0" class="card bg-base-200 p-4 space-y-1.5">
       <TopCategoryHeader
         :icon="categoryContentMap.jsonMerge.icon"
         :title="t('categories.jsonMerge.label')"
@@ -26,14 +26,19 @@
       </div>
     </section>
 
-    <!-- events -->
-    <TopEventSection v-for="category in visibleEventCategories" :key="category" :category="category" @edit="openEdit" />
+    <!-- events(まとめて1つのカード) -->
+    <div v-if="visibleEventCategories.length > 0" class="card bg-base-200 p-4 space-y-4">
+      <TopEventSection v-for="category in visibleEventCategories" :key="category" :category="category" @edit="openEdit" />
+    </div>
 
-    <!-- ui -->
+    <!-- ui / character(それぞれ別カード) -->
     <TopUiSection />
-
-    <!-- character -->
     <TopCharacterSection @edit="openEdit" />
+
+    <!-- mikuji / scenarios / placeholders(各カード、普段は折りたたみ) -->
+    <TopAssetSection category="mikuji" @edit="openEdit" />
+    <TopAssetSection category="scenarios" @edit="openEdit" />
+    <TopAssetSection category="placeholders" @edit="openEdit" />
 
     <!-- 基本設定の編集ダイアログ(対象アイテムを一時選択して開く) -->
     <ItemEditDialog v-model:open="editOpen" />
@@ -56,6 +61,7 @@
   import TopUiSection from './components/top/TopUiSection.vue'
   import TopCharacterSection from './components/top/TopCharacterSection.vue'
   import TopEventSection from './components/top/TopEventSection.vue'
+  import TopAssetSection from './components/top/TopAssetSection.vue'
 
   const { selectedCategory, selectedItemKey } = storeToRefs(useNavigationStore())
   const { getEventCount } = useGetEventData()

@@ -3,6 +3,7 @@ export const topPageMessages = {
   topPage: {
     label: 'Top page',
     count: '{count} items',
+    untaggedCount: '{count} untagged',
     itemMenu: {
       open: 'Open item menu',
       edit: 'Edit basic settings',

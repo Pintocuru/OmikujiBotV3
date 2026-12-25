@@ -1,7 +1,7 @@
 <!-- src/editor/content/components/top/TopCharacterSection.vue -->
 <!-- TOPページ: キャラクター一覧(画像つき。並び替え不可) -->
 <template>
-  <section v-if="characterCards.length > 0" class="space-y-1.5">
+  <section v-if="characterCards.length > 0" class="card bg-base-200 p-4 space-y-1.5">
     <TopCategoryHeader
       :icon="categoryContentMap.characters.icon"
       :title="t('categories.characters.label')"
