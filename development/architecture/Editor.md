@@ -14,6 +14,10 @@ Generator が使用する設定データを GUI で作成・編集するアプ�
 
 パッケージの `editor.ts` は `startEditor(manifest, App)` を呼び出します。Editor 定義は Manifest のレイアウトが使う UI から導出します。添付が未登録の UI がある場合は、起動エラーを画面に表示します。
 
+## 機能の意図
+
+設定データの役割と、利用者への説明方針は [src/editor/SPEC.md](../../src/editor/SPEC.md) を参照してください。
+
 ## データ管理
 
 `useOmikujiStore` が設定データの状態を保持します。データ入出力、マージ、イベント・アセットの CRUD、プロパティ操作、並び替え、設定操作などを composable に分けて管理します。

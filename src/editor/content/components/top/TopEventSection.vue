@@ -5,13 +5,10 @@
     <TopCategoryHeader
       :icon="categoryContentMap[category].icon"
       :title="t(`categories.${category}.label`)"
-      :description="t(`categories.${category}.description`)"
+      :description="t(`topPage.guide.${category}`)"
       :count="items.length"
-    >
-      <template #help>
-        <TopEventOrderHelp :category="category" />
-      </template>
-    </TopCategoryHeader>
+      :help-topic="category"
+    />
 
     <!-- ドロップ後、並び順を reorderEvents で配列に反映(サイドバーのドラッグと同じ) -->
     <VueDraggable
@@ -72,7 +69,6 @@
   import { useItemActions } from '@/editor/helpers/useItemActions'
   import ItemMenu from './ItemMenu.vue'
   import TopCategoryHeader from '@/editor/parts/TopCategoryHeader.vue'
-  import TopEventOrderHelp from './TopEventOrderHelp.vue'
   import { useTagFilter } from '@/editor/sidebar/composables/useTagFilter'
   import TopTagChips from './TopTagChips.vue'
 

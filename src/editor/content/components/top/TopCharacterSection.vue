@@ -5,8 +5,9 @@
     <TopCategoryHeader
       :icon="categoryContentMap.characters.icon"
       :title="t('categories.characters.label')"
-      :description="t('categories.characters.description')"
+      :description="t('topPage.guide.characters')"
       :count="characterCards.length"
+      help-topic="characters"
     />
 
     <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-1.5">

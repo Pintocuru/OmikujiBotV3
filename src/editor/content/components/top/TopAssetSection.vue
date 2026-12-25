@@ -3,25 +3,30 @@
 <template>
   <section v-if="items.length > 0" class="card bg-base-200 p-4 space-y-2">
     <!-- 見出し(押すと開閉)。折りたたんだままでも件数とタグなし件数が分かる -->
-    <button
-      type="button"
+    <!-- 中に はてなボタンを置くため、button ではなく div にする -->
+    <div
+      role="button"
+      tabindex="0"
       class="flex w-full items-center gap-2 text-left cursor-pointer"
       :aria-expanded="expanded"
       @click="expanded = !expanded"
+      @keydown.enter.self="expanded = !expanded"
+      @keydown.space.self.prevent="expanded = !expanded"
     >
       <ChevronRight class="w-4 h-4 shrink-0 transition-transform" :class="{ 'rotate-90': expanded }" />
       <div class="min-w-0 flex-1">
         <TopCategoryHeader
           :icon="categoryContentMap[category].icon"
           :title="t(`categories.${category}.label`)"
-          :description="t(`categories.${category}.description`)"
+          :description="t(`topPage.guide.${category}`)"
           :count="items.length"
+          :help-topic="category"
         />
       </div>
       <span v-if="untaggedCount > 0" class="badge badge-warning badge-sm shrink-0">
         {{ t('topPage.untaggedCount', { count: untaggedCount }) }}
       </span>
-    </button>
+    </div>
 
     <!-- 一覧(タグ絞り込み中は該当しないものを薄表示。操作は制限しない) -->
     <div v-if="expanded" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-1.5">

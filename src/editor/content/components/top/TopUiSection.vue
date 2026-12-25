@@ -5,8 +5,9 @@
     <TopCategoryHeader
       :icon="categoryContentMap.ui.icon"
       :title="t('categories.ui.label')"
-      :description="t('categories.ui.description')"
+      :description="t('topPage.guide.ui')"
       :count="uiItems.length"
+      help-topic="ui"
     />
 
     <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-1.5">
