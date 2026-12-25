@@ -22,9 +22,17 @@
           <LayerImage v-if="layers.length > 0" :layers="layers" size="100%" />
         </div>
         <div class="min-w-0 flex-1">
-          <div class="text-base font-bold truncate">
-            {{ character.name || character.key }}
-            <span class="text-sm"> {{ character.displayName ? `(表示名:${character.displayName})` : '' }}</span>
+          <div class="flex min-w-0 items-center gap-1.5 text-base font-bold">
+            <span class="min-w-0 truncate">{{ character.name || character.key }}</span>
+            <!-- 表示名は名前と違うときだけ、アイコンつきで添える(意味はツールチップで補う) -->
+            <span
+              v-if="character.displayName && character.displayName !== character.name"
+              class="flex min-w-0 items-center gap-0.5 text-sm font-normal opacity-70"
+              :title="t('characterService.cards.displayName')"
+            >
+              <UserRound class="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span class="truncate">{{ character.displayName }}</span>
+            </span>
           </div>
           <div class="text-xs text-base-content/60 group-hover:text-primary-content truncate">
             {{ character.description }}
@@ -44,6 +52,7 @@
 <script setup lang="ts">
   import { computed } from 'vue'
   import { useI18n } from 'vue-i18n'
+  import { UserRound } from '@lucide/vue'
   import type { CategoryType, CharacterType } from '@/types/OmikujiData'
   import { categoryContentMap } from '@/editor/maps/category/CategoryContentMap'
   import LayerImage from '@/common/LayerImage/LayerImage.vue'
