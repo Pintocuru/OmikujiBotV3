@@ -9,18 +9,14 @@
   >
     <!-- ギフトの種類(空 = 種類を問わない) -->
     <p class="mb-1 text-xs opacity-70">{{ t('triggerGift.kindsLabel') }}</p>
-    <div class="mb-3 flex flex-wrap gap-2">
-      <button
-        v-for="kind in giftKinds"
-        :key="kind"
-        type="button"
-        :aria-pressed="(kinds ?? []).includes(kind)"
-        @click="toggleKind(kind)"
-        class="badge cursor-pointer badge-sm select-none"
-        :class="(kinds ?? []).includes(kind) ? 'badge-primary' : 'badge-ghost'"
-      >
-        {{ t(`triggerGift.kinds.${kind}.label`) }}
-      </button>
+    <div class="mb-3">
+      <IconCheckGroup
+        v-model="selectedKinds"
+        i18n-prefix="triggerGift.kinds"
+        :icons="giftKindIcons"
+        :keys="giftKinds"
+        color="secondary"
+      />
     </div>
 
     <!-- 金額の段階(有料ギフトにだけ効く) -->
@@ -42,10 +38,13 @@
 </template>
 
 <script setup lang="ts">
+  import { computed } from 'vue'
   import { useI18n } from 'vue-i18n'
   import { GiftConditionType, GiftKindType, giftConditions, giftKinds } from '@/types/engine/trigger'
   import { giftConditionMap } from '@/maps/engine/trigger'
+  import type { LucideIconName } from '@/common/LucideIcon/useLucideIcon'
   import SettingItem from '@/editor/parts/SettingItem.vue'
+  import IconCheckGroup from '@/editor/parts/IconCheckGroup.vue'
   import { TRIGGER_CHECKER_GIFT_HELP_URL } from '@/editor/constants/docsUrl'
 
   const { t } = useI18n()
@@ -60,10 +59,23 @@
     'update:kinds': [value: GiftKindType[]]
   }>()
 
-  // 配列の要素の切り替え
-  const toggle = <T,>(current: T[], value: T): T[] =>
-    current.includes(value) ? current.filter((v) => v !== value) : [...current, value]
+  const giftKindIcons: Record<GiftKindType, LucideIconName> = {
+    paid: 'Coins',
+    free: 'Gift',
+    member: 'Star',
+  }
 
-  const toggleOption = (value: GiftConditionType) => emit('update:modelValue', toggle(props.modelValue ?? [], value))
-  const toggleKind = (value: GiftKindType) => emit('update:kinds', toggle(props.kinds ?? [], value))
+  const selectedKinds = computed<GiftKindType[]>({
+    get: () => props.kinds ?? [],
+    set: (value) => emit('update:kinds', value),
+  })
+
+  // 金額の段階の切り替え
+  const toggleOption = (value: GiftConditionType) => {
+    const current = props.modelValue ?? []
+    emit(
+      'update:modelValue',
+      current.includes(value) ? current.filter((v) => v !== value) : [...current, value]
+    )
+  }
 </script>

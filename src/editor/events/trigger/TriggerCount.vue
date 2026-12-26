@@ -8,18 +8,14 @@
     :infoUrl="TRIGGER_CHECKER_COUNT_HELP_URL"
   >
     <!-- 対象の値 -->
-    <div class="flex flex-wrap gap-2 pb-2">
-      <button
-        type="button"
-        v-for="value in countUnitConditions"
-        :key="value"
-        class="badge badge-sm cursor-pointer select-none"
-        :class="modelValue?.unit === value ? 'badge-secondary' : 'badge-ghost'"
-        :aria-pressed="modelValue?.unit === value"
-        @click="updateField('unit', value)"
-      >
-        {{ t(`mapText.countUnit.${value}.label`) }}
-      </button>
+    <div class="pb-2">
+      <IconRadioGroup
+        v-model="unit"
+        i18n-prefix="mapText.countUnit"
+        :icons="countUnitIcons"
+        :keys="countUnitConditions"
+        color="secondary"
+      />
     </div>
 
     <div class="flex flex-wrap gap-2">
@@ -48,10 +44,17 @@
 </template>
 
 <script setup lang="ts">
+  import { computed } from 'vue'
   import { normalizeNumberInput } from '@/editor/events/normalizeNumberInput'
   import { useI18n } from 'vue-i18n'
   import SettingItem from '@/editor/parts/SettingItem.vue'
-  import { countComparisonConditions, countUnitConditions } from '@/types/engine/trigger/CountCondition'
+  import IconRadioGroup from '@/editor/parts/IconRadioGroup.vue'
+  import type { LucideIconName } from '@/common/LucideIcon/useLucideIcon'
+  import {
+    countComparisonConditions,
+    countUnitConditions,
+    CountUnitCondition,
+  } from '@/types/engine/trigger/CountCondition'
   import { CountConditionType } from '@/types/engine/trigger'
   import { TRIGGER_CHECKER_COUNT_HELP_URL } from '@/editor/constants/docsUrl'
 
@@ -63,6 +66,19 @@
   const emit = defineEmits<{
     'update:modelValue': [value: CountConditionType]
   }>()
+
+  const countUnitIcons: Record<CountUnitCondition, LucideIconName> = {
+    lc: 'MessagesSquare',
+    tc: 'MessageSquare',
+  }
+
+  const unit = computed<CountUnitCondition | ''>({
+    get: () => props.modelValue?.unit ?? '',
+    set: (value) => {
+      if (value === '') return
+      updateField('unit', value)
+    },
+  })
 
   const onValueChange = (event: Event) => {
     updateField('value', String(normalizeNumberInput(event, props.modelValue?.value ?? 1)))

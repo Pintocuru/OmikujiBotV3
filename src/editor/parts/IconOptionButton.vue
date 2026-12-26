@@ -7,7 +7,7 @@
       :aria-checked="selected"
       :aria-label="label"
       class="flex w-full cursor-pointer flex-col items-center gap-1 rounded-lg p-1 py-2 transition"
-      :class="selected ? 'bg-primary text-primary-content' : 'border-2 border-base-300 hover:border-primary'"
+      :class="selectedClass"
       @click="$emit('click')"
     >
       <span class="flex h-6 w-6 items-center justify-center">
@@ -19,9 +19,10 @@
 </template>
 
 <script setup lang="ts">
+  import { computed } from 'vue'
   import { resolveLucideIcon, type LucideIconName } from '@/common/LucideIcon/useLucideIcon'
 
-  withDefaults(
+  const props = withDefaults(
     defineProps<{
       icon?: LucideIconName
       label: string
@@ -29,9 +30,18 @@
       selected: boolean
       role: 'checkbox' | 'radio'
       compact?: boolean
+      /** 選択時の色。詳細設定など一段下の選択では secondary を使う */
+      color?: 'primary' | 'secondary'
     }>(),
-    { compact: false }
+    { compact: false, color: 'primary' }
   )
+
+  const selectedClass = computed(() => {
+    if (props.color === 'secondary') {
+      return props.selected ? 'bg-secondary text-secondary-content' : 'border-2 border-base-300 hover:border-secondary'
+    }
+    return props.selected ? 'bg-primary text-primary-content' : 'border-2 border-base-300 hover:border-primary'
+  })
 
   defineEmits<{ click: [] }>()
 </script>

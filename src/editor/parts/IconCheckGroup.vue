@@ -9,6 +9,7 @@
       :label="t(`${i18nPrefix}.${key}.label`)"
       :description="t(`${i18nPrefix}.${key}.description`)"
       :selected="modelValue.includes(key)"
+      :color="color"
       @click="toggle(key)"
     />
   </div>
@@ -19,12 +20,17 @@
   import type { LucideIconName } from '@/common/LucideIcon/useLucideIcon'
   import IconOptionButton from '@/editor/parts/IconOptionButton.vue'
 
-  defineProps<{
-    i18nPrefix: string
-    icons: Record<K, LucideIconName>
-    keys: readonly K[]
-    ariaLabel?: string
-  }>()
+  withDefaults(
+    defineProps<{
+      i18nPrefix: string
+      icons: Record<K, LucideIconName>
+      keys: readonly K[]
+      ariaLabel?: string
+      /** 選択時の色(IconOptionButton へ素通し) */
+      color?: 'primary' | 'secondary'
+    }>(),
+    { color: 'primary' }
+  )
 
   const { t } = useI18n()
   const modelValue = defineModel<K[]>({ required: true })

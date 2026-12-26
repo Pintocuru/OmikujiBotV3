@@ -8,6 +8,7 @@
       :label="emptyLabel ?? t('common.none')"
       :selected="modelValue === ''"
       :compact="compact"
+      :color="color"
       @click="modelValue = ''"
     />
     <IconOptionButton
@@ -19,6 +20,7 @@
       :description="t(`${i18nBase(key)}.description`)"
       :selected="modelValue === key"
       :compact="compact"
+      :color="color"
       @click="modelValue = key"
     />
   </div>
@@ -45,8 +47,10 @@
       emptyLabel?: string
       /** この数(表示ボタン総数)を超えたら compact モード */
       compactThreshold?: number
+      /** 選択時の色(IconOptionButton へ素通し) */
+      color?: 'primary' | 'secondary'
     }>(),
-    { allowEmpty: false, compactThreshold: 8 }
+    { allowEmpty: false, compactThreshold: 8, color: 'primary' }
   )
 
   const { t } = useI18n()
