@@ -70,10 +70,6 @@ export const uiSettingsCore = {
       },
     },
     characterStage: {
-      noSettings: {
-        line1: 'シナリオで個別に編集するものです。',
-        line2: '設定できる項目がありません。',
-      },
       preview: {
         noImageCharacter: '画像のあるキャラクターがありません',
         spawn: '登場',

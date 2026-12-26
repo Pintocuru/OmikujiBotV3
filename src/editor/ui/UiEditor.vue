@@ -60,7 +60,7 @@
       icon: entry.icon,
       labelKey: `mapText.uiKind.${kind}.label`,
       descriptionKey: `mapText.uiKind.${kind}.description`,
-      component: entry.component,
+      component: entry.component!, // useVisibleUiKinds が設定画面のある UI だけに絞っている
     })),
     {
       section: 'commonStyle',

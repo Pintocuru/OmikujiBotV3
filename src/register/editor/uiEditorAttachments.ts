@@ -11,7 +11,7 @@ import type { UiKind } from '@/types/OmikujiData'
 /** 本体の既知 UI のエディター添付。Product 固有 UI は registerUiEditorAttachment() で追加する */
 const attachments: Partial<Record<UiKind, UiEditorEntry>> = {
   characterStage: {
-    editor: () => import('@/ui/bot/CharacterStage/editor/CharacterStageEditor.vue'),
+    // 設定項目がないため editor はなし。シナリオ側の slotsEditor と preview だけ
     slotsEditor: () => import('@/ui/bot/CharacterStage/editor/CharacterStageSlotsEditor.vue'),
     preview: () => import('@/ui/bot/CharacterStage/editor/CharacterStagePreview.vue'),
   },

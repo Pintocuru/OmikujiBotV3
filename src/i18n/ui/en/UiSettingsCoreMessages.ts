@@ -60,10 +60,6 @@ export const uiSettingsCore = {
       },
     },
     characterStage: {
-      noSettings: {
-        line1: 'Edited per scenario.',
-        line2: 'No settings available here.',
-      },
       preview: {
         noImageCharacter: 'No character with an image',
         spawn: 'Spawn',
