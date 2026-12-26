@@ -76,22 +76,35 @@
         {{ t('uiSettings.slots.characterStage.anchor.title') }}
         <span class="ml-2 text-xs opacity-60">{{ t('uiSettings.characterStage.slots.anchorHint') }}</span>
       </p>
-      <select
-        class="select select-sm w-full max-w-xs"
-        :value="getRaw('anchor')"
-        @change="setRaw('anchor', ($event.target as HTMLSelectElement).value)"
-      >
-        <option value="">
-          {{
-            t('uiSettings.common.defaultOption', {
-              value: t(`uiSettings.characterStage.slots.anchors.${defaults.anchor}`),
-            })
-          }}
-        </option>
-        <option v-for="k in stageAnchors" :key="k" :value="k">
-          {{ t(`uiSettings.characterStage.slots.anchors.${k}`) }}
-        </option>
-      </select>
+      <div class="flex items-center gap-3">
+        <!-- 3×3 グリッド(未設定の間は既定値を薄く表示) -->
+        <div class="grid w-24 grid-cols-3 gap-1" role="radiogroup">
+          <button
+            v-for="k in stageAnchors"
+            :key="k"
+            type="button"
+            role="radio"
+            :aria-checked="effectiveAnchor === k"
+            class="flex h-7 items-center justify-center rounded border transition"
+            :class="
+              effectiveAnchor === k
+                ? getRaw('anchor') !== ''
+                  ? 'border-primary bg-primary text-primary-content'
+                  : 'border-primary bg-primary/40 text-primary-content'
+                : 'border-base-300 hover:border-primary'
+            "
+            :title="t(`uiSettings.characterStage.slots.anchors.${k}`)"
+            :aria-label="t(`uiSettings.characterStage.slots.anchors.${k}`)"
+            @click="setRaw('anchor', k)"
+          >
+            <span class="h-1.5 w-1.5 rounded-full bg-current" />
+          </button>
+        </div>
+        <span class="text-sm">{{ t(`uiSettings.characterStage.slots.anchors.${effectiveAnchor}`) }}</span>
+        <button v-if="getRaw('anchor') !== ''" class="btn btn-ghost btn-xs" @click="clear('anchor')">
+          {{ t('uiSettings.common.resetToDefault') }}
+        </button>
+      </div>
     </div>
 
     <!-- サイズ倍率 -->
@@ -99,11 +112,21 @@
       <p class="mb-1 text-sm font-medium">{{ t('uiSettings.slots.characterStage.scale.title') }}</p>
       <div class="flex items-center gap-2">
         <input
+          type="range"
+          min="0.5"
+          max="3"
+          step="0.1"
+          class="range range-primary range-sm min-w-24 flex-1"
+          :class="{ 'opacity-50': getRaw('scale') === '' }"
+          :value="sliderValue('scale')"
+          @input="setRaw('scale', ($event.target as HTMLInputElement).value)"
+        />
+        <input
           type="number"
           min="0.1"
           max="10"
           step="0.1"
-          class="input input-sm w-28"
+          class="input input-sm w-24"
           placeholder="1"
           :value="getRaw('scale')"
           @change="setNumber('scale', $event, { min: 0.1 })"
@@ -135,11 +158,21 @@
       <p class="mb-1 text-sm font-medium">{{ t('uiSettings.slots.characterStage.motionDuration.title') }}</p>
       <div class="flex items-center gap-2">
         <input
+          type="range"
+          min="0.5"
+          max="3"
+          step="0.1"
+          class="range range-primary range-sm min-w-24 flex-1"
+          :class="{ 'opacity-50': getRaw('motionDuration') === '' }"
+          :value="sliderValue('motionDuration')"
+          @input="setRaw('motionDuration', ($event.target as HTMLInputElement).value)"
+        />
+        <input
           type="number"
           min="0.4"
           max="5"
           step="0.2"
-          class="input input-sm w-28"
+          class="input input-sm w-24"
           placeholder="1"
           :value="getRaw('motionDuration')"
           @change="setNumber('motionDuration', $event, { min: 0.4, max: 5 })"
@@ -196,6 +229,17 @@
   const effective = (key: 'xMin' | 'xMax' | 'yMin' | 'yMax'): number => {
     const n = Number(getRaw(key))
     return getRaw(key) !== '' && Number.isFinite(n) ? Math.min(100, Math.max(0, n)) : defaults[key]
+  }
+
+  // 基準点の実効値(未設定・不正値は既定値)
+  const effectiveAnchor = computed(() =>
+    (stageAnchors as readonly string[]).includes(getRaw('anchor')) ? getRaw('anchor') : defaults.anchor
+  )
+
+  // サイズ / 速度スライダーの表示値(0.5〜3。範囲外の入力値は端に寄せて表示だけし、値は保持する)
+  const sliderValue = (key: 'scale' | 'motionDuration'): number => {
+    const n = Number(getRaw(key))
+    return getRaw(key) !== '' && Number.isFinite(n) ? Math.min(3, Math.max(0.5, n)) : 1
   }
 
   // 空文字はキーごと削除して保存する(空 = 既定値)
