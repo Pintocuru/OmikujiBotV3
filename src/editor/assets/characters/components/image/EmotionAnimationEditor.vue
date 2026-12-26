@@ -22,7 +22,7 @@
     <template v-if="localAnimation.type !== 'none'">
       <div class="space-y-1">
         <div class="flex justify-between">
-          <label class="text-xs text-base-content/60">{{ t('uiSettings.characterStageSlots.motionDuration.title') }}</label>
+          <label class="text-xs text-base-content/60">{{ t('uiSettings.slots.characterStage.motionDuration.title') }}</label>
           <span class="text-xs font-mono">{{ localAnimation.durationSeconds }}s</span>
         </div>
         <input
