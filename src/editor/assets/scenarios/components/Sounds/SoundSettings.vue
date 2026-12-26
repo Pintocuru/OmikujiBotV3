@@ -1,11 +1,6 @@
 <!-- src/editor/assets/scenarios/components/Sounds/SoundSettings.vue -->
 <template>
-  <SettingItem
-    layout="vertical"
-    icon="Volume2"
-    labelKey="scenarioStep.sound.label"
-    descriptionKey="scenarioStep.sound.desc"
-  >
+  <SettingItem icon="Volume2" labelKey="scenarioStep.sound.label" descriptionKey="scenarioStep.sound.desc">
     <div class="space-y-2">
       <!-- プリセット選択(ポップアップを開く) -->
       <button type="button" class="btn btn-sm w-full justify-between" @click="pickerOpen = true">
