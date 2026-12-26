@@ -30,7 +30,7 @@
       </div>
     </div>
 
-    <!-- サウンド選択ポップアップ(ホバーで試聴、クリックで選択) -->
+    <!-- サウンド選択ポップアップ(再生ボタンで試聴、クリックで選択) -->
     <BaseDialog v-model:open="pickerOpen" :title="t('scenarioStep.sound.label')" icon="Volume2" size="3xl">
       <div class="space-y-4">
         <button
@@ -50,23 +50,34 @@
         <section v-for="category in soundCategories" :key="category.key">
           <h4 class="mb-1 text-xs font-bold opacity-70">{{ t(`scenarioStep.sound.categories.${category.key}`) }}</h4>
           <div class="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
-            <button
+            <div
               v-for="key in category.sounds"
               :key="key"
-              type="button"
-              class="flex items-center gap-2 rounded-lg border-2 p-2 text-left transition"
+              class="flex items-stretch rounded-lg border-2 transition"
               :class="
                 step.sound === key
                   ? 'border-primary bg-primary text-primary-content'
                   : 'border-base-300 hover:border-primary'
               "
-              @mouseenter="preview(key)"
-              @focus="preview(key)"
-              @click="selectSound(key)"
             >
-              <component :is="soundIcons[key]" class="h-5 w-5 shrink-0" />
-              <span class="truncate font-mono text-sm">{{ key }}</span>
-            </button>
+              <button
+                type="button"
+                class="flex min-w-0 flex-1 items-center gap-2 p-2 text-left"
+                @click="selectSound(key)"
+              >
+                <component :is="soundIcons[key]" class="h-5 w-5 shrink-0" />
+                <span class="truncate font-mono text-sm">{{ key }}</span>
+              </button>
+              <button
+                type="button"
+                class="shrink-0 px-2 opacity-70 transition hover:opacity-100"
+                :title="t('scenarioStep.tests.sound')"
+                :aria-label="t('scenarioStep.tests.sound')"
+                @click="preview(key)"
+              >
+                <Play class="h-4 w-4" />
+              </button>
+            </div>
           </div>
         </section>
       </div>
@@ -96,6 +107,7 @@
     Newspaper,
     PackageOpen,
     PartyPopper,
+    Play,
     Sparkles,
     ThumbsDown,
     TrendingUp,
@@ -178,7 +190,7 @@
     emit('update:step', updatedStep)
   }
 
-  // ホバー / フォーカスで試聴
+  // 再生ボタンで試聴
   const preview = (key: SoundKeyType) => playSoundResolved(key)
 
   // プリセット選択時は soundPath をクリア(「なし」も同様)
