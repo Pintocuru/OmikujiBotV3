@@ -118,6 +118,9 @@ export const scenarioStepMessages = {
       dropSlotsTitle: 'この表示先に切り替えますか？',
       dropSlotsText: '切り替え先の表示先にない次の項目の値は削除されます。元には戻せません。',
       dropSlotsConfirm: '切り替える',
+      chooseVisibleTypes: '表示するステップタイプを選ぶ',
+      visibleTypesNote:
+        'チェックした項目だけがステップタイプに表示されます。現在のステップのタイプは、チェックがなくても表示されます。',
     },
     stepPreview: {
       sound: 'サウンド',

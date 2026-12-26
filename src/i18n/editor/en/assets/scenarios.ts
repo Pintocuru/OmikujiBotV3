@@ -110,6 +110,9 @@ export const scenarioStepMessages = {
       dropSlotsText:
         'Values of the following items are not used by the new target and will be deleted. This cannot be undone.',
       dropSlotsConfirm: 'Switch',
+      chooseVisibleTypes: 'Choose step types to show',
+      visibleTypesNote:
+        'Only checked types appear in the step type list. The current step type is always shown.',
     },
     stepPreview: {
       sound: 'Sound',
