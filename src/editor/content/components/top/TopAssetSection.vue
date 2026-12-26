@@ -23,7 +23,8 @@
           :help-topic="category"
         />
       </div>
-      <TopUntaggedBadge :count="untaggedCount" />
+      <TopUntaggedBadge :count="untaggedCount" @select="selectUntagged" />
+      <TopSelectButton :category="category" @start="expanded = true" />
     </div>
 
     <!-- 一覧(タグ絞り込み中は該当しないものを薄表示。操作は制限しない) -->
@@ -35,17 +36,27 @@
       class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-1.5"
       :animation="150"
       handle=".top-drag-handle"
+      :disabled="selecting"
       @update:model-value="onDrag"
     >
       <div
         v-for="item in items"
         :key="item.key"
         class="group relative flex items-start gap-1 rounded-lg border border-base-300 bg-base-100 p-2 text-left hover:bg-primary hover:text-primary-content transition-colors min-w-0 cursor-pointer"
-        :class="{ 'opacity-40': isDimmed(item) }"
-        @click="goToItem(category, item.key)"
+        :class="{ 'opacity-40': isDimmed(item), 'ring-2 ring-primary': selecting && isSelected(item.key) }"
+        @click="selecting ? toggle(item.key) : goToItem(category, item.key)"
       >
         <!-- 並び替えハンドル -->
-        <div class="top-drag-handle shrink-0 cursor-move pt-1 opacity-40 group-hover:opacity-80" @click.stop>
+        <input
+          v-if="selecting"
+          type="checkbox"
+          class="checkbox checkbox-sm shrink-0 bg-base-100 text-base-content"
+          :checked="isSelected(item.key)"
+          :aria-label="item.name || item.key"
+          @click.stop
+          @change="toggle(item.key)"
+        />
+        <div v-else class="top-drag-handle shrink-0 cursor-move pt-1 opacity-40 group-hover:opacity-80" @click.stop>
           <GripVertical class="w-4 h-4" />
         </div>
         <div class="min-w-0 flex-1">
@@ -65,17 +76,24 @@
           <TopTagChips :tags="item.tags" />
         </div>
         <ItemMenu
+          v-if="!selecting"
           @edit="emit('edit', category, item.key)"
           @duplicate="duplicateAssetItem(category, item.key)"
           @remove="removeAssetItem(category, item.key, item.name)"
         />
       </div>
     </VueDraggable>
+
+    <TopSelectionBar
+      v-if="expanded && selecting"
+      :category="category"
+      :items="items.map((item) => ({ id: item.key, tags: item.tags }))"
+    />
   </section>
 </template>
 
 <script setup lang="ts">
-  import { computed, ref } from 'vue'
+  import { computed, ref, watch } from 'vue'
   import { useI18n } from 'vue-i18n'
   import { VueDraggable } from 'vue-draggable-plus'
   import { ChevronRight, GripVertical, Key } from '@lucide/vue'
@@ -91,6 +109,9 @@
   import ItemMenu from './ItemMenu.vue'
   import TopTagChips from './TopTagChips.vue'
   import TopUntaggedBadge from './TopUntaggedBadge.vue'
+  import TopSelectButton from './TopSelectButton.vue'
+  import TopSelectionBar from './TopSelectionBar.vue'
+  import { useTopSelection } from './useTopSelection'
 
   const props = defineProps<{
     category: Exclude<AssetCategoryType, 'characters'>
@@ -113,6 +134,21 @@
   const items = computed<BaseRecordType[]>(() => sortByOrder(Object.values(getAssets(props.category))))
 
   const untaggedCount = computed(() => items.value.filter((item) => item.tags.length === 0).length)
+
+  const { isSelecting, isSelected, toggle, start, exit } = useTopSelection()
+  const selecting = computed(() => isSelecting(props.category))
+  const selectUntagged = () => {
+    start(
+      props.category,
+      items.value.filter((item) => item.tags.length === 0).map((item) => item.key),
+      true
+    )
+    expanded.value = true
+  }
+  // 閉じたら選択モードも終える(見えない選択を残さない)
+  watch(expanded, (value) => {
+    if (!value && selecting.value) exit()
+  })
 
   // ドラッグ後の並び順を order に反映
   const onDrag = (ordered: BaseRecordType[]) => {

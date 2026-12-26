@@ -51,7 +51,7 @@
 </template>
 
 <script setup lang="ts">
-  import { computed, ref } from 'vue'
+  import { computed, onUnmounted, ref } from 'vue'
   import { storeToRefs } from 'pinia'
   import { eventCategory, type CategoryType } from '@/types/OmikujiData'
   import { useNavigationStore } from '@/editor/stores/useNavigationStore'
@@ -67,6 +67,7 @@
   import TopCharacterSection from './components/top/TopCharacterSection.vue'
   import TopEventSection from './components/top/TopEventSection.vue'
   import TopAssetSection from './components/top/TopAssetSection.vue'
+  import { useTopSelection } from './components/top/useTopSelection'
 
   const { selectedCategory, selectedItemKey } = storeToRefs(useNavigationStore())
   const { getEventCount } = useGetEventData()
@@ -83,6 +84,9 @@
       return count > 0 && isCategoryVisible(category, count)
     })
   )
+
+  // TOPページを離れたら選択モードを終える
+  onUnmounted(useTopSelection().exit)
 
   // 編集(ItemEditDialog):対象を一時選択してから開く(TOPページからは移動しない)
   const editOpen = ref(false)

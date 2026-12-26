@@ -3,7 +3,19 @@ export const topPageMessages = {
   topPage: {
     label: 'TOPページ',
     count: '{count}件',
-    untaggedCount: 'タグなし {count}件',
+    bulkTag: {
+      select: '選択',
+      exit: '選択を終了',
+      selected: '選択中 {count}件',
+      selectAll: '全選択',
+      clearAll: '全解除',
+      selectUntagged: 'タグなしを選択',
+      selectUntaggedTip: 'タグなし {count}件を選択',
+      add: 'タグを追加',
+      remove: 'タグを外す',
+      addTip: '{count}件に追加',
+      removeTip: '{count}件から外す',
+    },
     itemMenu: {
       open: 'アイテムメニューを開く',
       edit: '基本設定を編集',

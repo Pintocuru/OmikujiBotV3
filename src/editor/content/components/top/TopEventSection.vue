@@ -12,7 +12,8 @@
           :help-topic="category"
         />
       </div>
-      <TopUntaggedBadge :count="untaggedCount" />
+      <TopUntaggedBadge :count="untaggedCount" @select="selectUntagged" />
+      <TopSelectButton :category="category" />
     </div>
 
     <!-- ドロップ後、並び順を reorderEvents で配列に反映(サイドバーのドラッグと同じ) -->
@@ -22,22 +23,36 @@
       class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-1.5"
       :animation="150"
       handle=".top-drag-handle"
+      :disabled="selecting"
       @update:model-value="onDrag"
     >
       <div
         v-for="(event, index) in items"
         :key="event.id"
         class="group relative flex items-center gap-1 rounded-lg border border-base-300 bg-base-100 p-2 text-left hover:bg-primary hover:text-primary-content transition-colors min-w-0 cursor-pointer"
-        :class="{ 'opacity-50': event.isEnabled === false || isDimmed(event) }"
-        @click="goToItem(category, event.id)"
+        :class="{
+          'opacity-50': event.isEnabled === false || isDimmed(event),
+          'ring-2 ring-primary': selecting && isSelected(event.id),
+        }"
+        @click="selecting ? toggle(event.id) : goToItem(category, event.id)"
       >
         <!-- 判定の順番(配列の先頭から順に判定する)。ホバーでつまみに変わり、ドラッグで並び替え -->
-        <div
-          class="top-drag-handle group/handle flex h-6 min-w-6 shrink-0 cursor-move items-center justify-center rounded bg-neutral text-xs text-neutral-content"
+        <input
+          v-if="selecting"
+          type="checkbox"
+          class="checkbox checkbox-sm shrink-0 bg-base-100 text-base-content"
+          :checked="isSelected(event.id)"
+          :aria-label="event.name || event.id"
           @click.stop
+          @change="toggle(event.id)"
+        />
+        <div
+          class="top-drag-handle group/handle flex h-6 min-w-6 shrink-0 items-center justify-center rounded bg-neutral text-xs text-neutral-content"
+          :class="{ 'cursor-move': !selecting }"
+          @click="selecting || $event.stopPropagation()"
         >
-          <span class="group-hover/handle:hidden">{{ index + 1 }}</span>
-          <GripVertical class="hidden h-4 w-4 group-hover/handle:block" />
+          <span :class="{ 'group-hover/handle:hidden': !selecting }">{{ index + 1 }}</span>
+          <GripVertical v-if="!selecting" class="hidden h-4 w-4 group-hover/handle:block" />
         </div>
 
         <!-- イベント名と説明 -->
@@ -52,12 +67,15 @@
           <TopTagChips :tags="event.tags" />
         </div>
         <ItemMenu
+          v-if="!selecting"
           @edit="emit('edit', category, event.id)"
           @duplicate="duplicateEventItem(category, event.id)"
           @remove="removeEventItem(category, event.id, event.name)"
         />
       </div>
     </VueDraggable>
+
+    <TopSelectionBar v-if="selecting" :category="category" :items="items" />
   </section>
 </template>
 
@@ -77,6 +95,9 @@
   import { useTagFilter } from '@/editor/sidebar/composables/useTagFilter'
   import TopTagChips from './TopTagChips.vue'
   import TopUntaggedBadge from './TopUntaggedBadge.vue'
+  import TopSelectButton from './TopSelectButton.vue'
+  import TopSelectionBar from './TopSelectionBar.vue'
+  import { useTopSelection } from './useTopSelection'
 
   const props = defineProps<{
     category: EventCategoryType
@@ -96,6 +117,15 @@
   const items = computed<BaseRecordType[]>(() => [...getEvents(props.category)])
 
   const untaggedCount = computed(() => items.value.filter((item) => item.tags.length === 0).length)
+
+  const { isSelecting, isSelected, toggle, start } = useTopSelection()
+  const selecting = computed(() => isSelecting(props.category))
+  const selectUntagged = () =>
+    start(
+      props.category,
+      items.value.filter((item) => item.tags.length === 0).map((item) => item.id),
+      true
+    )
 
   // ドラッグ後の並び順を配列に反映
   const onDrag = (ordered: BaseRecordType[]) => {

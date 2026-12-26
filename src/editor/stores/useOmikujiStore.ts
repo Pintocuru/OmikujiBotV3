@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import { defineStore } from 'pinia'
 import { OmikujiDataSchema, OmikujiDataType } from '@/types/OmikujiData/'
+import { useBulkTags } from './composables/useBulkTags'
 import { useDataHistory } from './composables/useDataHistory'
 import { useDataIO } from './composables/useDataIO'
 import { useDataMerge } from './composables/useDataMerge'
@@ -47,6 +48,9 @@ export const useOmikujiStore = defineStore('omikuji', () => {
   // 並び替え
   const eventSort = useEventSort(data, hasChanged)
   const assetSort = useAssetSort(data, hasChanged)
+
+  // タグの一括編集
+  const bulkTags = useBulkTags(data, hasChanged)
 
   // 設定操作
   const settingsOps = useSettingsOperations(data, hasChanged)
@@ -99,5 +103,6 @@ export const useOmikujiStore = defineStore('omikuji', () => {
     duplicateAsset: step(assetCRUD.duplicateAsset) as typeof assetCRUD.duplicateAsset,
     reorderEvents: step(eventSort.reorderEvents),
     reorderAssets: step(assetSort.reorderAssets),
+    bulkEditTags: step(bulkTags.bulkEditTags),
   }
 })

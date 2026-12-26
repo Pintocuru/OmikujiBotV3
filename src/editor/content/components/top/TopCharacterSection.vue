@@ -12,7 +12,8 @@
           help-topic="characters"
         />
       </div>
-      <TopUntaggedBadge :count="untaggedCount" />
+      <TopUntaggedBadge :count="untaggedCount" @select="selectUntagged" />
+      <TopSelectButton category="characters" />
     </div>
 
     <!-- ドロップ後、並び順を reorderAssets で order に反映(サイドバーのドラッグと同じ) -->
@@ -22,17 +23,27 @@
       class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-1.5"
       :animation="150"
       handle=".top-drag-handle"
+      :disabled="selecting"
       @update:model-value="onDrag"
     >
       <div
         v-for="{ character, layers } in characterCards"
         :key="character.key"
         class="group relative flex items-center gap-2 rounded-lg border border-base-300 bg-base-100 p-2 text-left hover:bg-primary hover:text-primary-content transition-colors min-w-0 cursor-pointer"
-        :class="{ 'opacity-40': isDimmed(character) }"
-        @click="goToItem('characters', character.key)"
+        :class="{ 'opacity-40': isDimmed(character), 'ring-2 ring-primary': selecting && isSelected(character.key) }"
+        @click="selecting ? toggle(character.key) : goToItem('characters', character.key)"
       >
         <!-- 並び替えハンドル -->
-        <div class="top-drag-handle shrink-0 cursor-move opacity-40 group-hover:opacity-80" @click.stop>
+        <input
+          v-if="selecting"
+          type="checkbox"
+          class="checkbox checkbox-sm shrink-0 bg-base-100 text-base-content"
+          :checked="isSelected(character.key)"
+          :aria-label="character.name || character.key"
+          @click.stop
+          @change="toggle(character.key)"
+        />
+        <div v-else class="top-drag-handle shrink-0 cursor-move opacity-40 group-hover:opacity-80" @click.stop>
           <GripVertical class="w-4 h-4" />
         </div>
         <div class="w-10 h-10 shrink-0 rounded-md overflow-hidden bg-base-300">
@@ -57,12 +68,19 @@
           <TopTagChips :tags="character.tags" />
         </div>
         <ItemMenu
+          v-if="!selecting"
           @edit="emit('edit', 'characters', character.key)"
           @duplicate="duplicateCharacter(character.key)"
           @remove="removeCharacter(character.key, character.displayName || character.name)"
         />
       </div>
     </VueDraggable>
+
+    <TopSelectionBar
+      v-if="selecting"
+      category="characters"
+      :items="characterCards.map(({ character }) => ({ id: character.key, tags: character.tags }))"
+    />
   </section>
 </template>
 
@@ -83,6 +101,9 @@
   import { useTagFilter } from '@/editor/sidebar/composables/useTagFilter'
   import TopTagChips from './TopTagChips.vue'
   import TopUntaggedBadge from './TopUntaggedBadge.vue'
+  import TopSelectButton from './TopSelectButton.vue'
+  import TopSelectionBar from './TopSelectionBar.vue'
+  import { useTopSelection } from './useTopSelection'
 
   const emit = defineEmits<{
     edit: [category: CategoryType, key: string]
@@ -111,6 +132,15 @@
   const untaggedCount = computed(
     () => characterCards.value.filter(({ character }) => character.tags.length === 0).length
   )
+
+  const { isSelecting, isSelected, toggle, start } = useTopSelection()
+  const selecting = computed(() => isSelecting('characters'))
+  const selectUntagged = () =>
+    start(
+      'characters',
+      characterCards.value.filter(({ character }) => character.tags.length === 0).map(({ character }) => character.key),
+      true
+    )
 
   // ドラッグ後の並び順を order に反映
   const onDrag = (ordered: typeof characterCards.value) => {

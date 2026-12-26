@@ -3,7 +3,19 @@ export const topPageMessages = {
   topPage: {
     label: 'Top page',
     count: '{count} items',
-    untaggedCount: '{count} untagged',
+    bulkTag: {
+      select: 'Select',
+      exit: 'Done',
+      selected: '{count} selected',
+      selectAll: 'Select all',
+      clearAll: 'Clear',
+      selectUntagged: 'Select untagged',
+      selectUntaggedTip: 'Select {count} untagged',
+      add: 'Add tag',
+      remove: 'Remove tag',
+      addTip: 'Add to {count}',
+      removeTip: 'Remove from {count}',
+    },
     itemMenu: {
       open: 'Open item menu',
       edit: 'Edit basic settings',
