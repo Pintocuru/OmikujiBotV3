@@ -5,7 +5,6 @@ import {
   type EventType,
   MikujiItemsType,
   OmikujiItemControlType,
-  OmikujiItemStepsType,
   OmikujiItemType,
   ScenarioStepType,
   sortedStepsFromRecord,
