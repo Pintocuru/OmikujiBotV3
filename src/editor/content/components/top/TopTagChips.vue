@@ -3,7 +3,6 @@
 <template>
   <div class="flex flex-wrap items-center gap-1 pt-1">
     <!-- タグあり: 行頭アイコン + チップ -->
-    <Tags v-if="tags.length > 0" class="w-3.5 h-3.5 shrink-0 opacity-50" aria-hidden="true" />
     <button
       v-for="tag in tags"
       :key="tag"
@@ -13,17 +12,18 @@
       :title="selectedTag === tag ? t('navigation.tagFilter.clearTip') : tag"
       @click.stop="selectedTag === tag ? clearTag() : setTag(tag)"
     >
+      <Tags v-if="tags.length > 0" class="w-3 h-3 shrink-0 opacity-50" aria-hidden="true" />
       {{ tag }}
     </button>
     <!-- タグなし: アイコンだけで示し、意味はツールチップで補う -->
     <span
       v-if="tags.length === 0"
-      class="inline-flex items-center text-warning"
+      class="inline-flex items-center"
       role="img"
       :title="t('navigation.tagFilter.untagged')"
       :aria-label="t('navigation.tagFilter.untagged')"
     >
-      <TagX class="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+      <TagX class="w-3 h-3 shrink-0 opacity-50" aria-hidden="true" />
     </span>
   </div>
 </template>
