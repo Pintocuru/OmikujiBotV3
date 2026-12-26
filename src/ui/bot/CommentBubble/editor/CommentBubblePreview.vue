@@ -80,7 +80,7 @@
       timestamp: Date.now(),
       delaySeconds: 0,
       uiKey: 'commentBubble',
-      name: props.character?.displayName ?? t('uiSettings.commentBubble.preview.userName'),
+      name: props.character?.displayName || props.character?.name || t('uiSettings.commentBubble.preview.userName'),
       characterKey: props.characterKey ?? '',
       iconKey: 'default',
       slots: { message: preset.text },

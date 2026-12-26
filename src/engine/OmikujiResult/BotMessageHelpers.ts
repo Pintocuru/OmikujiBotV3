@@ -24,7 +24,7 @@ export function createBotMessagesFromStep(
       uiKey: step.uiKey,
       delaySeconds,
       user,
-      name: character?.displayName || '',
+      name: character?.displayName || character?.name || '',
       characterKey: resolved?.characterKey,
       iconKey: resolved?.iconKey,
       slots: step.slots as BotMessageSlotsType,

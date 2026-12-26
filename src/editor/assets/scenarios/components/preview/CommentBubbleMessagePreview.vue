@@ -3,7 +3,7 @@
   <div class="w-full space-y-8 flex flex-col items-center">
     <CommentBubbleItem
       :key="bubbleKey"
-      :botName="character ? character.displayName : null"
+      :botName="character ? character.displayName || character.name : null"
       :message="message ?? ''"
       :color="character ? character.color : defaultColor"
       class="cursor-pointer"

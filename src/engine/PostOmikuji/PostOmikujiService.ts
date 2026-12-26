@@ -91,7 +91,13 @@ export class PostOmikujiService {
     if (displayOption.mode === 'comment') {
       const frameId = await this.resolveFrameId(character)
       if (frameId) {
-        this.postAsComment(text, character?.displayName, delaySeconds, frameId, displayOption.imageBase64)
+        this.postAsComment(
+          text,
+          character.displayName || character.name,
+          delaySeconds,
+          frameId,
+          displayOption.imageBase64
+        )
       } else {
         postSpeech(text, this.withBasicDelay(delaySeconds)).catch(notifyPostError)
       }

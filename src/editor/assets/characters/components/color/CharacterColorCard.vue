@@ -10,7 +10,7 @@
   >
     <div class="flex flex-col gap-4 p-2">
       <!-- 色見本 -->
-      <ul class="flex gap-x-4 gap-y-2 text-sm">
+      <ul class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
         <li v-for="field in colorFields" :key="field" class="flex items-center gap-2">
           <span
             class="h-5 w-5 shrink-0 rounded border border-base-content/60"

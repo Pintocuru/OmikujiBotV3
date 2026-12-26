@@ -9,39 +9,29 @@
       description-key="categorySections.characterStyle.description"
     >
       <!-- 表示するキャラクター名 -->
-      <SettingItem
-        icon="UserRound"
-        labelKey="characterService.cards.displayName"
-      >
+      <SettingItem icon="UserRound" labelKey="characterService.cards.displayName">
         <input
           id="character-display-name"
           class="input input-sm w-full"
           :value="selectedItem.displayName"
-          @input="
-            (event) =>
-              updateAssetProperty(
-                'characters',
-                selectedItemKey!,
-                'displayName',
-                (event.target as HTMLInputElement).value
-              )
-          "
+          :placeholder="selectedItem.name"
+          @input="update('displayName', ($event.target as HTMLInputElement).value)"
         />
       </SettingItem>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 items-start gap-2">
         <!-- キャラクターカラー -->
         <CharacterColorCard
-          :botName="selectedItem.displayName === '' ? selectedItem.name : selectedItem.displayName"
+          :botName="selectedItem.displayName || selectedItem.name"
           :modelValue="selectedItem.color"
-          @update:modelValue="(value) => updateAssetProperty('characters', selectedItemKey!, 'color', value)"
+          @update:modelValue="update('color', $event)"
         />
 
         <!-- わんコメへの投稿方法 -->
         <CommentVoiceCard
           :modelValue="selectedItem.displayOption"
           :backgroundColor="selectedItem.color.background"
-          @update:modelValue="(value) => updateAssetProperty('characters', selectedItemKey!, 'displayOption', value)"
+          @update:modelValue="update('displayOption', $event)"
         />
       </div>
     </SubSection>
@@ -55,6 +45,7 @@
 
 <script setup lang="ts">
   import { computed } from 'vue'
+  import type { CharacterType } from '@/types/OmikujiData'
   import { storeToRefs } from 'pinia'
   import CharacterImageSettings from './components/image/CharacterImageSettings.vue'
   import CharacterColorCard from './components/color/CharacterColorCard.vue'
@@ -70,17 +61,12 @@
 
   // Pinia store
   const { getAsset } = useGetAssetData()
-  const { updateAsset, updateAssetProperty } = useOmikujiStore()
+  const { updateAssetProperty } = useOmikujiStore()
 
   // 選択されたキャラクターを取得
-  const selectedItem = computed({
-    get: () => {
-      if (!selectedItemKey.value) return null
-      return getAsset('characters', selectedItemKey.value)
-    },
-    set: (value) => {
-      if (!selectedItemKey.value || !value) return
-      updateAsset('characters', selectedItemKey.value, value)
-    },
-  })
+  const selectedItem = computed(() => (selectedItemKey.value ? getAsset('characters', selectedItemKey.value) : null))
+
+  const update = <K extends 'displayName' | 'color' | 'displayOption'>(property: K, value: CharacterType[K]) => {
+    if (selectedItemKey.value) updateAssetProperty('characters', selectedItemKey.value, property, value)
+  }
 </script>

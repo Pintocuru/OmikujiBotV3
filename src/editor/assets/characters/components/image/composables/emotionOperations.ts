@@ -9,6 +9,14 @@ const PATH_SEPARATOR_PATTERN = /[\\/]/
 
 export type EmotionKeyError = 'empty' | 'numeric' | 'invalidChar' | 'duplicate'
 
+/** 検証エラーごとの文言の i18n キー */
+export const KEY_ERROR_MESSAGES: Record<EmotionKeyError, string> = {
+  empty: 'characterImage.item.keyEmpty',
+  numeric: 'characterImage.numericKeyError',
+  invalidChar: 'characterImage.item.keyInvalidChar',
+  duplicate: 'characterImage.item.keyDuplicate',
+}
+
 /**
  * 編集ダイアログで入力されたキーの検証。問題なければ null。
  * 元のキーのままなら常に有効(過去のデータに残っているキーを、変更しないまま保存できなくしない)

@@ -11,7 +11,7 @@
       <input
         ref="fileInput"
         type="file"
-        class="file-input file- file-input-primary w-full"
+        class="file-input file-input-primary w-full"
         accept="image/*"
         @change="handleImageSelect"
       />
@@ -91,12 +91,13 @@
         canvas.width = imageSize
         canvas.height = imageSize
 
-        // 白背景を描画(透明部分対策)
+        // 透明部分は背景色で塗る
         ctx.fillStyle = props.backgroundColor ?? '#ccc'
         ctx.fillRect(0, 0, imageSize, imageSize)
 
-        // 画像を指定サイズにリサイズして描画
-        ctx.drawImage(img, 0, 0, imageSize, imageSize)
+        // 歪まないように、中央を正方形に切り抜いて縮小する
+        const side = Math.min(img.width, img.height)
+        ctx.drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, imageSize, imageSize)
 
         props.onUpdate({
           ...props.modelValue,

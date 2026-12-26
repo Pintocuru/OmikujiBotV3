@@ -41,7 +41,7 @@
   import { useI18n } from 'vue-i18n'
   import { ref, watch } from 'vue'
   import { Key, Tag } from '@lucide/vue'
-  import type { EmotionKeyError } from './composables/emotionOperations'
+  import { KEY_ERROR_MESSAGES, type EmotionKeyError } from './composables/emotionOperations'
 
   const { t } = useI18n()
 
@@ -60,13 +60,6 @@
     'update:label': [label: string]
     rename: [key: string]
   }>()
-
-  const KEY_ERROR_MESSAGES: Record<EmotionKeyError, string> = {
-    empty: 'characterImage.item.keyEmpty',
-    numeric: 'characterImage.numericKeyError',
-    invalidChar: 'characterImage.item.keyInvalidChar',
-    duplicate: 'characterImage.item.keyDuplicate',
-  }
 
   const localName = ref(props.label)
 

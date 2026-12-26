@@ -3,19 +3,15 @@
 <template>
   <SettingItem icon="Send" layout="vertical" labelKey="characterService.voice.label" show-edit @edit="editOpen = true">
     <div class="flex flex-col gap-4 p-2">
-      <div class="flex gap-2">
+      <div class="flex flex-wrap items-center gap-2">
         <span class="badge badge-primary">{{ t(`mapText.displayMode.${currentOption.mode}.label`) }}</span>
 
         <!-- 枠と画像は、わんコメへ投稿するときだけ意味がある -->
         <template v-if="currentOption.mode === 'comment'">
-          <span class="flex items-center gap-2 text-sm">
-            <img
-              v-if="currentOption.imageBase64"
-              :src="currentOption.imageBase64"
-              alt=""
-              class="h-6 w-6 rounded object-cover"
-            />
+          <span v-if="currentOption.frameId" class="min-w-0 truncate text-xs text-base-content/60">
+            {{ t('characterService.voice.frameLabel') }}: <span class="font-mono">{{ currentOption.frameId }}</span>
           </span>
+          <img v-if="currentOption.imageBase64" :src="currentOption.imageBase64" alt="" class="h-6 w-6 rounded" />
         </template>
       </div>
     </div>

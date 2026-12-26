@@ -4,19 +4,20 @@
     <input
       type="text"
       class="input input-sm"
-      :class="{ 'input-error': isNumericKey }"
+      :class="{ 'input-error': newKeyError }"
       :placeholder="t('characterImage.newEmotionPlaceholder')"
       v-model="newEmotionKey"
+      @keydown.enter="handleEnter"
     />
     <IconButton
       action="add"
       size="sm"
       variant="secondary"
       @click="handleAddEmotion"
-      :disabled="!newEmotionKey.trim() || isNumericKey"
+      :disabled="!newEmotionKey.trim() || !!newKeyError"
     />
   </div>
-  <p v-if="isNumericKey" class="text-error text-xs mb-2">{{ t('characterImage.numericKeyError') }}</p>
+  <p v-if="newKeyError" class="text-error text-xs mb-2">{{ t(KEY_ERROR_MESSAGES[newKeyError]) }}</p>
 
   <EmotionPresetButtons :existing-keys="Object.keys(currentImages)" @add="handleAddPreset" />
 
@@ -47,7 +48,12 @@
   import IconButton from '@/editor/parts/IconButton.vue'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
   import { dialog } from '@/common/Dialog/dialogState'
-  import { NUMERIC_KEY_PATTERN, duplicateEmotion, renameEmotion } from './composables/emotionOperations'
+  import {
+    KEY_ERROR_MESSAGES,
+    duplicateEmotion,
+    renameEmotion,
+    validateEmotionKey,
+  } from './composables/emotionOperations'
 
   const { t } = useI18n()
 
@@ -60,11 +66,13 @@
   const editModalRef = ref<InstanceType<typeof EmotionEditModal> | null>(null)
   const newEmotionKey = ref('')
 
-  // 数字だけのキーは並び順を保存できないため追加させない(NUMERIC_KEY_PATTERN の説明を参照)
-  const isNumericKey = computed(() => NUMERIC_KEY_PATTERN.test(newEmotionKey.value.trim()))
-
   // 現在の画像データ
   const currentImages = computed(() => props.modelValue ?? CharacterImageSetSchema.parse({}))
+
+  // 追加するキーの検証(改名と同じ条件)。未入力の間はエラーを出さない
+  const newKeyError = computed(() =>
+    newEmotionKey.value.trim() ? validateEmotionKey(currentImages.value, '', newEmotionKey.value) : null
+  )
 
   // Store への書き込み
   const pushImages = (newImages: CharacterImageSetType) => {
@@ -92,11 +100,16 @@
 
   const handleAddEmotion = async () => {
     const key = newEmotionKey.value.trim()
-    if (!key || NUMERIC_KEY_PATTERN.test(key) || key in currentImages.value) return
+    if (!key || newKeyError.value) return
     pushImages({ ...currentImages.value, [key]: { label: key, src: [''] } }) // 空の1枚目 (ダイアログを開くと自動検出する)
     newEmotionKey.value = ''
     await nextTick()
     editModalRef.value?.showModal(key)
+  }
+
+  // IME の変換確定の Enter では追加しない
+  const handleEnter = (event: KeyboardEvent) => {
+    if (!event.isComposing) void handleAddEmotion()
   }
 
   // 感情の削除(一覧側の即時操作。確認してから消す)
