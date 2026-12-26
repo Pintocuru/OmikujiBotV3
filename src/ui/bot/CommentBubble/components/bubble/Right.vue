@@ -8,7 +8,8 @@
       <CommentDisplay
         :displayed-comments="displayedComments.slice(0, 1)"
         :remove-comment="removeComment"
-        :motion="settings.bubbleMotion"
+        :motion="settings.enterMotion"
+        :leave-motion="settings.leaveMotion"
         auto-height
         align="end"
         arrow="right"

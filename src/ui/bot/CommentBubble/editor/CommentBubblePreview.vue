@@ -115,5 +115,5 @@
   }
 
   onMounted(replay)
-  watch(() => [props.settings.component, props.settings.bubbleMotion], replay)
+  watch(() => [props.settings.component, props.settings.enterMotion, props.settings.leaveMotion], replay)
 </script>

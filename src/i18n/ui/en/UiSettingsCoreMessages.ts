@@ -4,12 +4,14 @@ export const uiSettingsCore = {
     common: {
       characterSlots: { summary: 'Configured {count} / {total}', edit: 'Edit', close: 'Close' },
       color: { label: 'Color settings' },
-      bubbleMotion: { label: 'Bubble animation' },
+      enterMotion: { label: 'Enter motion' },
+      leaveMotion: { label: 'Leave motion' },
       displayStyle: { label: 'Display style' },
       unregistered: 'Unregistered: {id}',
       resetToDefault: 'Reset to default',
       defaultOption: '(Default: {value})',
       defaultOnly: '(Default)',
+      sameAsEnterMotion: 'Same as enter',
       loadError: {
         unregistered: 'Unregistered display type: {id}',
         loadFailed: 'Failed to load display type "{id}"',
@@ -113,7 +115,8 @@ export const uiSettingsCore = {
       characterStage: {
         seconds: { title: 'Display seconds' },
         scale: { title: 'Scale' },
-        motion: { title: 'Enter / exit motion' },
+        enterMotion: { title: 'Enter motion' },
+        leaveMotion: { title: 'Leave motion' },
         clearPrevious: { title: 'Clear previous' },
         motionDuration: { title: 'Animation speed' },
         anchor: { title: 'Anchor' },

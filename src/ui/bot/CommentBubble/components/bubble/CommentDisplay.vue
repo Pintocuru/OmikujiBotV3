@@ -10,7 +10,7 @@
       <MotionWrapper
         v-model:visible="item.display.visible"
         :motion="motion"
-        :leave-motion="motion"
+        :leave-motion="leaveMotion ?? motion"
         :auto-hide="false"
         @after-leave="() => removeComment(item.id)"
       >
@@ -45,7 +45,8 @@
     defineProps<{
       displayedComments: DisplayedBotMessage[]
       removeComment: (id: string) => void
-      motion?: EnterMotionType // 登場・退場のアニメーション
+      motion?: EnterMotionType // 登場のアニメーション
+      leaveMotion?: EnterMotionType // 未指定なら motion と同じ
       align?: 'start' | 'center' | 'end' // 吹き出しの横位置
       arrow?: 'down' | 'left' | 'right' | 'none' // 矢印の向き
       autoHeight?: boolean // 件数に合わせて高さを確保する(各行は absolute 配置のため、親に高さが必要なとき)
@@ -53,6 +54,7 @@
     {
       removeComment: () => undefined,
       motion: 'slideUp',
+      leaveMotion: undefined,
       align: 'center',
       arrow: 'down',
       autoHeight: false,

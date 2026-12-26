@@ -50,13 +50,27 @@
     </div>
   </SettingItem>
 
-  <!-- フキダシアニメーション -->
-  <SettingItem labelKey="uiSettings.common.bubbleMotion.label" :showReset="true" @reset="resetField('bubbleMotion')">
+  <!-- 登場モーション -->
+  <SettingItem labelKey="uiSettings.common.enterMotion.label" :showReset="true" @reset="resetField('enterMotion')">
     <select
-      :value="bubble.bubbleMotion"
-      @change="(e) => update('bubbleMotion', (e.target as HTMLSelectElement).value as EnterMotionType)"
+      :value="bubble.enterMotion"
+      @change="(e) => update('enterMotion', (e.target as HTMLSelectElement).value as EnterMotionType)"
       class="select w-full max-w-xs"
     >
+      <option v-for="key in enterMotions" :key="key" :value="key">
+        {{ t(`mapText.enterMotion.${key}.label`) }}
+      </option>
+    </select>
+  </SettingItem>
+
+  <!-- 退場モーション -->
+  <SettingItem labelKey="uiSettings.common.leaveMotion.label" :showReset="true" @reset="resetField('leaveMotion')">
+    <select
+      :value="bubble.leaveMotion ?? ''"
+      @change="(e) => update('leaveMotion', ((e.target as HTMLSelectElement).value || undefined) as EnterMotionType)"
+      class="select w-full max-w-xs"
+    >
+      <option value="">{{ t('uiSettings.common.sameAsEnterMotion') }}</option>
       <option v-for="key in enterMotions" :key="key" :value="key">
         {{ t(`mapText.enterMotion.${key}.label`) }}
       </option>

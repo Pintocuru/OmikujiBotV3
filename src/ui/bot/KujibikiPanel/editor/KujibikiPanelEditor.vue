@@ -11,13 +11,27 @@
     @update:modelValue="(val) => updateField('component', val)"
   />
 
-  <!-- フキダシアニメーション -->
-  <SettingItem labelKey="uiSettings.common.bubbleMotion.label">
+  <!-- 登場モーション -->
+  <SettingItem labelKey="uiSettings.common.enterMotion.label">
     <select
-      :value="kujibikiPanel.animation"
-      @change="updateField('animation', ($event.target as HTMLSelectElement).value)"
+      :value="kujibikiPanel.enterMotion"
+      @change="updateField('enterMotion', ($event.target as HTMLSelectElement).value)"
       class="select w-full max-w-xs"
     >
+      <option v-for="key in enterMotions" :key="key" :value="key">
+        {{ t(`mapText.enterMotion.${key}.label`) }}
+      </option>
+    </select>
+  </SettingItem>
+
+  <!-- 退場モーション -->
+  <SettingItem labelKey="uiSettings.common.leaveMotion.label">
+    <select
+      :value="kujibikiPanel.leaveMotion ?? ''"
+      @change="updateField('leaveMotion', ($event.target as HTMLSelectElement).value || undefined)"
+      class="select w-full max-w-xs"
+    >
+      <option value="">{{ t('uiSettings.common.sameAsEnterMotion') }}</option>
       <option v-for="key in enterMotions" :key="key" :value="key">
         {{ t(`mapText.enterMotion.${key}.label`) }}
       </option>

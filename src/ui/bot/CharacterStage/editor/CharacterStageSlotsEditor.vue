@@ -141,17 +141,30 @@
       </div>
     </div>
 
-    <!-- モーション -->
+    <!-- 登場モーション -->
     <div class="mb-3">
-      <p class="mb-1 text-sm font-medium">{{ t('uiSettings.slots.characterStage.motion.title') }}</p>
+      <p class="mb-1 text-sm font-medium">{{ t('uiSettings.slots.characterStage.enterMotion.title') }}</p>
       <select
         class="select select-sm w-full max-w-xs"
-        :value="getRaw('motion')"
-        @change="setRaw('motion', ($event.target as HTMLSelectElement).value)"
+        :value="getRaw('enterMotion')"
+        @change="setRaw('enterMotion', ($event.target as HTMLSelectElement).value)"
       >
         <option value="">
-          {{ t('uiSettings.common.defaultOption', { value: t(`mapText.enterMotion.${defaults.motion}.label`) }) }}
+          {{ t('uiSettings.common.defaultOption', { value: t(`mapText.enterMotion.${defaults.enterMotion}.label`) }) }}
         </option>
+        <option v-for="k in enterMotions" :key="k" :value="k">{{ t(`mapText.enterMotion.${k}.label`) }}</option>
+      </select>
+    </div>
+
+    <!-- 退場モーション -->
+    <div class="mb-3">
+      <p class="mb-1 text-sm font-medium">{{ t('uiSettings.slots.characterStage.leaveMotion.title') }}</p>
+      <select
+        class="select select-sm w-full max-w-xs"
+        :value="getRaw('leaveMotion')"
+        @change="setRaw('leaveMotion', ($event.target as HTMLSelectElement).value)"
+      >
+        <option value="">{{ t('uiSettings.common.sameAsEnterMotion') }}</option>
         <option v-for="k in enterMotions" :key="k" :value="k">{{ t(`mapText.enterMotion.${k}.label`) }}</option>
       </select>
     </div>

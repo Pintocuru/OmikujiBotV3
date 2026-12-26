@@ -12,7 +12,8 @@ export type StageSpec = {
   yMax: number
   anchor: StageAnchorType // xMin〜yMax の位置に置く、キャラ画像上の点
   scale: number
-  motion: EnterMotionType
+  enterMotion: EnterMotionType
+  leaveMotion: EnterMotionType // 未指定なら enterMotion と同じ
   clearPrevious: boolean
   motionDuration: number // 秒。登場・退場のモーションに共通
 }
@@ -25,7 +26,7 @@ export const STAGE_DEFAULTS = {
   xMax: 80,
   yMin: 100,
   yMax: 100,
-  motion: 'fade',
+  enterMotion: 'fade',
   anchor: 'bottom',
 } as const satisfies {
   characterSize: number
@@ -34,7 +35,7 @@ export const STAGE_DEFAULTS = {
   xMax: number
   yMin: number
   yMax: number
-  motion: EnterMotionType
+  enterMotion: EnterMotionType
   anchor: StageAnchorType
 }
 
@@ -55,6 +56,11 @@ const toBoolean = (v: SlotValue): boolean => {
   if (typeof v === 'number') return v === 1
   if (typeof v === 'string') return ['true', '1'].includes(v.trim().toLowerCase())
   return false
+}
+
+const toMotion = (v: SlotValue): EnterMotionType | undefined => {
+  const key = typeof v === 'string' ? v.trim() : ''
+  return (enterMotions as readonly string[]).includes(key) ? (key as EnterMotionType) : undefined
 }
 
 const clampPercent = (n: number) => Math.min(100, Math.max(0, n))
@@ -86,7 +92,7 @@ export const resolveStageSlots = (slots: BotMessageSlotsType | undefined): Stage
   )
   const scale = toNumber(s.scale)
   const anchorKey = typeof s.anchor === 'string' ? s.anchor.trim() : ''
-  const motionKey = typeof s.motion === 'string' ? s.motion.trim() : ''
+  const enterMotion = toMotion(s.enterMotion) ?? defaults.enterMotion
   const motionDuration = toNumber(s.motionDuration)
 
   return {
@@ -97,7 +103,8 @@ export const resolveStageSlots = (slots: BotMessageSlotsType | undefined): Stage
     yMax,
     anchor: (stageAnchors as readonly string[]).includes(anchorKey) ? (anchorKey as StageAnchorType) : defaults.anchor,
     scale: scale !== undefined && scale > 0 ? scale : 1,
-    motion: (enterMotions as readonly string[]).includes(motionKey) ? (motionKey as EnterMotionType) : defaults.motion,
+    enterMotion,
+    leaveMotion: toMotion(s.leaveMotion) ?? enterMotion,
     clearPrevious: toBoolean(s.clearPrevious),
     motionDuration: motionDuration !== undefined ? clampDuration(motionDuration) : DEFAULT_MOTION_DURATION,
   }

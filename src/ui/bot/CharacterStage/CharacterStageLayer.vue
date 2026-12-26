@@ -9,8 +9,8 @@
   >
     <MotionWrapper
       v-model:visible="item.display.visible"
-      :motion="item.motion"
-      :leave-motion="item.motion"
+      :motion="item.enterMotion"
+      :leave-motion="item.leaveMotion"
       :duration="item.motionDuration"
       :auto-hide="false"
       @after-leave="() => emit('remove', item.id)"

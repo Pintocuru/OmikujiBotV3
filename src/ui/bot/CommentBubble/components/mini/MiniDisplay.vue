@@ -5,7 +5,7 @@
     <MotionWrapper
       v-model:visible="item.display.visible"
       :motion="motion"
-      :leave-motion="motion"
+      :leave-motion="leaveMotion ?? motion"
       :auto-hide="false"
       @after-leave="() => removeComment(item.id)"
     >
@@ -33,6 +33,7 @@
       displayedComments: DisplayedBotMessage[]
       removeComment: (id: string) => void
       motion?: EnterMotionType
+      leaveMotion?: EnterMotionType // 未指定なら motion と同じ
       align?: 'start' | 'end'
       arrow?: 'left' | 'right'
       arrowOffset?: number
@@ -40,6 +41,7 @@
     {
       removeComment: () => undefined,
       motion: 'slideUp',
+      leaveMotion: undefined,
       align: 'start',
       arrow: 'left',
       arrowOffset: 64,

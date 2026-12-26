@@ -5,7 +5,8 @@
     <MiniDisplay
       :displayed-comments="displayedComments"
       :remove-comment="removeComment"
-      :motion="settings.bubbleMotion"
+      :motion="settings.enterMotion"
+      :leave-motion="settings.leaveMotion"
       :arrow-offset="settings.characterSize / 2"
       align="end"
       arrow="right"

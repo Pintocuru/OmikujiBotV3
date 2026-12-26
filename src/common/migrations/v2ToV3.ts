@@ -350,7 +350,7 @@ function migrateUi(components: unknown): Obj {
       commentBubble: {
         persistentCharacter,
         characterSize: bubble.characterSize,
-        bubbleMotion: bubble.bubbleMotionEnter, // bubbleMotionEnter -> bubbleMotion
+        enterMotion: bubble.bubbleMotionEnter, // bubbleMotionEnter -> enterMotion
       },
     },
   }

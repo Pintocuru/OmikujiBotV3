@@ -4,8 +4,8 @@
     v-if="hasMessage && currentComponent"
     :key="currentKey"
     :visible="isVisible"
-    :motion="settings.animation"
-    :leave-motion="settings.animation"
+    :motion="settings.enterMotion"
+    :leave-motion="settings.leaveMotion ?? settings.enterMotion"
     class="w-full"
   >
     <component :is="currentComponent" :messages="messages" v-bind="visualProps" />
@@ -80,5 +80,5 @@
     props.messages.some((message) => message.slots && Object.values(message.slots).some((value) => value !== ''))
   )
   const isVisible = computed(() => props.messages[0]?.display.visible ?? true)
-  const currentKey = computed(() => `${props.messages[0]?.id ?? ''}-${props.settings.animation}`)
+  const currentKey = computed(() => `${props.messages[0]?.id ?? ''}-${props.settings.enterMotion}`)
 </script>

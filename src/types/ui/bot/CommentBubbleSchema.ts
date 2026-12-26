@@ -32,7 +32,8 @@ export const CommentBubbleSchema = z.object({
   component: z.string().min(1).default('standard').catch('standard'), // 保存データは文字列(未同梱の ID も保持する。空文字は standard に戻す)
   persistentCharacter: z.string().catch(''), // 常時表示キャラ(空ならコメントが来るまで非表示)
   characterSize: z.number().default(128).catch(128), // キャラクターの横幅
-  bubbleMotion: z.enum(enterMotions).default('slideUp').catch('slideUp'), // フキダシのアニメーション
+  enterMotion: z.enum(enterMotions).default('slideUp').catch('slideUp'), // 登場モーション
+  leaveMotion: z.enum(enterMotions).optional().catch(undefined), // 退場モーション(未設定は登場と同じ)
   autoHide: z.boolean().default(true).catch(true), // 自動非表示(false なら次のコメントで置き換わるまで表示し続ける)
 })
 export type CommentBubbleType = z.infer<typeof CommentBubbleSchema>

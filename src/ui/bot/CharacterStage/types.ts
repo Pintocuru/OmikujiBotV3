@@ -11,7 +11,8 @@ export type StageItem = {
   x: number // % (anchor の点が来る位置)。表示開始時に 1 回だけ抽選
   y: number // % (anchor の点が来る位置)。表示開始時に 1 回だけ抽選
   anchor: StageAnchorType // x・y に置くキャラ画像上の点
-  motion: EnterMotionType
+  enterMotion: EnterMotionType
+  leaveMotion: EnterMotionType
   motionDuration: number // 秒。登場・退場に共通
   z: number // 後から出たものほど大きい(前面)
   display: BotDisplayState

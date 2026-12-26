@@ -7,8 +7,11 @@ export const uiSettingsCore = {
       color: {
         label: 'カラー設定',
       },
-      bubbleMotion: {
-        label: 'フキダシアニメーション',
+      enterMotion: {
+        label: '登場モーション',
+      },
+      leaveMotion: {
+        label: '退場モーション',
       },
       displayStyle: {
         label: '表示スタイル',
@@ -17,6 +20,7 @@ export const uiSettingsCore = {
       resetToDefault: '既定に戻す',
       defaultOption: '(既定: {value})',
       defaultOnly: '(既定)',
+      sameAsEnterMotion: '登場と同じ',
       loadError: {
         unregistered: '未登録の表示タイプ: {id}',
         loadFailed: '表示タイプ「{id}」の読み込みに失敗しました',
@@ -152,8 +156,11 @@ export const uiSettingsCore = {
         scale: {
           title: 'サイズ倍率',
         },
-        motion: {
-          title: '登場・退場モーション',
+        enterMotion: {
+          title: '登場モーション',
+        },
+        leaveMotion: {
+          title: '退場モーション',
         },
         clearPrevious: {
           title: '前の表示を消す',
