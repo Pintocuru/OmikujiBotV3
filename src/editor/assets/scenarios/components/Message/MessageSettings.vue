@@ -65,13 +65,6 @@
       {{ t(`scenarioStep.postSettings.${invalidReason}`) }}
     </div>
 
-    <!-- 投稿stepの追加(表示と投稿が一体ではない UI) -->
-    <div v-if="showPostStepButtons" class="flex gap-2">
-      <button type="button" class="btn btn-sm btn-outline" @click="emit('add-post-step')">
-        {{ t('scenarioStep.postSettings.addPostStep') }}
-      </button>
-    </div>
-
     <!-- 投稿を受け取らない UI (データ不整合の保険) -->
     <p v-if="slotKeys.length === 0 && !spec?.acceptsEmptyMessage" class="text-sm opacity-60">
       {{ t('scenarioStep.messageSettings.noPost') }}
@@ -101,7 +94,7 @@
   import UnregisteredUiNotice from '../preview/UnregisteredUiNotice.vue'
 
   import { useCharacterLookup } from '@/editor/helpers/useCharacterLookup'
-  import { canAddPostStep, slotVariableReference } from '../items/postStep'
+  import { slotVariableReference } from '../items/postStep'
 
   const { t, te } = useI18n()
 
@@ -123,7 +116,6 @@
   const slotKeys = computed<readonly string[]>(() => spec.value?.slots ?? [])
   // step.slots にあるが、この UI の項目名にないキー(専用エディターの UI でも出す)
   const unknownSlotKeys = computed(() => Object.keys(props.step.slots).filter((k) => !slotKeys.value.includes(k)))
-  const showPostStepButtons = computed(() => canAddPostStep(props.step))
 
   const updateStep = (updates: Partial<ScenarioStepMessageType>) => {
     emit('update:step', { ...props.step, ...updates })
