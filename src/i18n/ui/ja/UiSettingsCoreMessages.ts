@@ -21,6 +21,13 @@ export const uiSettingsCore = {
       defaultOption: '(既定: {value})',
       defaultOnly: '(既定)',
       sameAsEnterMotion: '登場と同じ',
+      motionCategories: {
+        slide: 'スライド系',
+        flip: '回転・フリップ系',
+        zoom: '拡大系',
+        bounce: '弾む系',
+        other: 'その他',
+      },
       loadError: {
         unregistered: '未登録の表示タイプ: {id}',
         loadFailed: '表示タイプ「{id}」の読み込みに失敗しました',

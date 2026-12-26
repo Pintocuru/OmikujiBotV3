@@ -144,29 +144,25 @@
     <!-- 登場モーション -->
     <div class="mb-3">
       <p class="mb-1 text-sm font-medium">{{ t('uiSettings.slots.characterStage.enterMotion.title') }}</p>
-      <select
-        class="select select-sm w-full max-w-xs"
-        :value="getRaw('enterMotion')"
-        @change="setRaw('enterMotion', ($event.target as HTMLSelectElement).value)"
-      >
-        <option value="">
-          {{ t('uiSettings.common.defaultOption', { value: t(`mapText.enterMotion.${defaults.enterMotion}.label`) }) }}
-        </option>
-        <option v-for="k in enterMotions" :key="k" :value="k">{{ t(`mapText.enterMotion.${k}.label`) }}</option>
-      </select>
+      <MotionPicker
+        :model-value="getRaw('enterMotion')"
+        :title="t('uiSettings.slots.characterStage.enterMotion.title')"
+        :empty-label="
+          t('uiSettings.common.defaultOption', { value: t(`mapText.enterMotion.${defaults.enterMotion}.label`) })
+        "
+        @update:model-value="setRaw('enterMotion', $event)"
+      />
     </div>
 
     <!-- 退場モーション -->
     <div class="mb-3">
       <p class="mb-1 text-sm font-medium">{{ t('uiSettings.slots.characterStage.leaveMotion.title') }}</p>
-      <select
-        class="select select-sm w-full max-w-xs"
-        :value="getRaw('leaveMotion')"
-        @change="setRaw('leaveMotion', ($event.target as HTMLSelectElement).value)"
-      >
-        <option value="">{{ t('uiSettings.common.sameAsEnterMotion') }}</option>
-        <option v-for="k in enterMotions" :key="k" :value="k">{{ t(`mapText.enterMotion.${k}.label`) }}</option>
-      </select>
+      <MotionPicker
+        :model-value="getRaw('leaveMotion')"
+        :title="t('uiSettings.slots.characterStage.leaveMotion.title')"
+        :empty-label="t('uiSettings.common.sameAsEnterMotion')"
+        @update:model-value="setRaw('leaveMotion', $event)"
+      />
     </div>
 
     <!-- アニメーション速度(登場・退場とも) -->
@@ -220,8 +216,8 @@
   import { computed } from 'vue'
   import SettingItem from '@/editor/parts/SettingItem.vue'
   import RangeSlider from '@/editor/parts/RangeSlider.vue'
+  import MotionPicker from '@/editor/parts/MotionPicker.vue'
   import { STAGE_DEFAULTS } from '@/ui/bot/CharacterStage/resolveStageSlots'
-  import { enterMotions } from '@/types/OmikujiData'
   import { stageAnchors } from '@/types/ui'
   import { useI18n } from 'vue-i18n'
   import type { CharacterStageSlotKey } from '@/types/generator'

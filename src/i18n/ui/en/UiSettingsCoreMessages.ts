@@ -12,6 +12,13 @@ export const uiSettingsCore = {
       defaultOption: '(Default: {value})',
       defaultOnly: '(Default)',
       sameAsEnterMotion: 'Same as enter',
+      motionCategories: {
+        slide: 'Slide',
+        flip: 'Flip & rotate',
+        zoom: 'Zoom',
+        bounce: 'Bounce',
+        other: 'Other',
+      },
       loadError: {
         unregistered: 'Unregistered display type: {id}',
         loadFailed: 'Failed to load display type "{id}"',
