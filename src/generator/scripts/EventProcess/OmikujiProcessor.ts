@@ -1,11 +1,10 @@
 // src/generator/scripts/EventProcess/OmikujiProcessor.ts
-import { toScenarioRunTarget } from './toScenarioRunTarget'
+import { toScenarioRunTarget, type ScenarioRunTarget } from './toScenarioRunTarget'
 import {
   getEventTarget,
   type EventType,
   MikujiItemsType,
   OmikujiItemControlType,
-  OmikujiItemStepsType,
   OmikujiItemType,
   ScenarioStepType,
   sortedStepsFromRecord,
@@ -21,9 +20,6 @@ import { OmikujiResultProcessor } from '@/engine/OmikujiResult/OmikujiResultProc
 import { buildDefaultPlaceholders } from '@/generator/scripts/EventProcess/DefaultPlaceholderBuilder'
 import { acquireCooldown, type CooldownBlock } from '@/generator/scripts/EventProcess/CooldownGate'
 import { showControlNotice, showCooldownBlockNotice, showErrorNotice } from '@/generator/scripts/Notice/showNotice'
-
-/** シナリオの実行に必要な情報(みくじ箱のアイテム、または直接接続のイベント) */
-export type ScenarioRunTarget = Pick<OmikujiItemStepsType, 'name' | 'key' | 'scenarioKey' | 'cooldownSeconds'>
 
 /** runSteps の結果 */
 export interface RunStepsResult {
