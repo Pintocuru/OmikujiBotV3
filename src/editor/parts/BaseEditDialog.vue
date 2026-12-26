@@ -7,10 +7,11 @@
     :icon="icon"
     :size="size"
     :persistent="persistent"
+    :help-title="helpTitle"
     @update:open="onUpdateOpen"
   >
-    <template v-if="$slots['title-actions']" #title-actions>
-      <slot name="title-actions" />
+    <template v-if="$slots.help" #help>
+      <slot name="help" />
     </template>
 
     <!-- 本体: 左サイドバー・メイン・右サイドバー。高さは bodyClass で呼び出し側が決める -->
@@ -71,8 +72,9 @@
       bodyClass?: string // 本体の高さ等(Tailwind クラスは完全な文字列で渡す)
       alwaysShowRightSidebar?: boolean // true なら右サイドバーを lg 未満でも表示
       persistent?: boolean // true の間は、外側のクリックと Esc で閉じない(編集中の内容を守る。キャンセル・×は有効)
+      helpTitle?: string // 渡すとタイトル右にはてなボタンが出る。説明の中身は #help スロットに書く
     }>(),
-    { saveDisabled: false, size: '3xl', bodyClass: 'h-[70vh]', alwaysShowRightSidebar: false, persistent: false }
+    { saveDisabled: false, size: '3xl', bodyClass: 'h-[70vh]', alwaysShowRightSidebar: false, persistent: false, helpTitle: undefined }
   )
 
   const emit = defineEmits<{
