@@ -50,6 +50,15 @@
         </div>
         <div class="min-w-0 flex-1">
           <div class="text-base font-bold truncate">{{ item.name || item.key }}</div>
+          <!-- placeholders は <<key>> として使うため、key の表示が大事(名前が無いときはタイトルが key なので出さない) -->
+          <div
+            v-if="category === 'placeholders' && item.name"
+            class="flex items-center gap-1 text-xs text-base-content/60 group-hover:text-primary-content"
+            :title="t('keyEditor.currentKey')"
+          >
+            <Key class="h-3.5 w-3.5 shrink-0" />
+            <span class="truncate font-mono">{{ item.key }}</span>
+          </div>
           <div v-if="item.description" class="text-xs text-base-content/60 group-hover:text-primary-content truncate">
             {{ item.description }}
           </div>
@@ -69,7 +78,7 @@
   import { computed, ref } from 'vue'
   import { useI18n } from 'vue-i18n'
   import { VueDraggable } from 'vue-draggable-plus'
-  import { ChevronRight, GripVertical } from '@lucide/vue'
+  import { ChevronRight, GripVertical, Key } from '@lucide/vue'
   import type { AssetCategoryType, CategoryType } from '@/types/OmikujiData'
   import type { BaseRecordType } from '@/types/core'
   import { categoryContentMap } from '@/editor/maps/category/CategoryContentMap'
