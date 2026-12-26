@@ -14,6 +14,7 @@
   <!-- 登場モーション -->
   <SettingItem labelKey="uiSettings.common.enterMotion.label">
     <MotionPicker
+      :categories="enterMotionCategories(t)"
       :model-value="kujibikiPanel.enterMotion"
       :title="t('uiSettings.common.enterMotion.label')"
       @update:model-value="updateField('enterMotion', $event)"
@@ -23,6 +24,7 @@
   <!-- 退場モーション -->
   <SettingItem labelKey="uiSettings.common.leaveMotion.label">
     <MotionPicker
+      :categories="enterMotionCategories(t)"
       :model-value="kujibikiPanel.leaveMotion ?? ''"
       :title="t('uiSettings.common.leaveMotion.label')"
       :empty-label="t('uiSettings.common.sameAsEnterMotion')"
@@ -89,6 +91,7 @@
   import KujibikiPanelPreview from './KujibikiPanelPreview.vue'
   import SettingItem from '@/editor/parts/SettingItem.vue'
   import MotionPicker from '@/editor/parts/MotionPicker.vue'
+  import { enterMotionCategories } from '@/editor/parts/motionPickerOptions'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
   import DisplayStyleSelector from '@/ui/common/DisplayStyleSelector.vue'
   import CharacterSlotsDialog from '@/ui/common/CharacterSlotsDialog.vue'

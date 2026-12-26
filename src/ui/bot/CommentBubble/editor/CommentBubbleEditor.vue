@@ -53,6 +53,7 @@
   <!-- 登場モーション -->
   <SettingItem labelKey="uiSettings.common.enterMotion.label" :showReset="true" @reset="resetField('enterMotion')">
     <MotionPicker
+      :categories="enterMotionCategories(t)"
       :model-value="bubble.enterMotion"
       :title="t('uiSettings.common.enterMotion.label')"
       @update:model-value="update('enterMotion', $event as EnterMotionType)"
@@ -62,6 +63,7 @@
   <!-- 退場モーション -->
   <SettingItem labelKey="uiSettings.common.leaveMotion.label" :showReset="true" @reset="resetField('leaveMotion')">
     <MotionPicker
+      :categories="enterMotionCategories(t)"
       :model-value="bubble.leaveMotion ?? ''"
       :title="t('uiSettings.common.leaveMotion.label')"
       :empty-label="t('uiSettings.common.sameAsEnterMotion')"
@@ -98,6 +100,7 @@
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
   import SettingItem from '@/editor/parts/SettingItem.vue'
   import MotionPicker from '@/editor/parts/MotionPicker.vue'
+  import { enterMotionCategories } from '@/editor/parts/motionPickerOptions'
   import CharacterIconPicker from '@/editor/parts/CharacterPicker/CharacterIconPicker.vue'
   import { useCharacterLookup } from '@/editor/helpers/useCharacterLookup'
 

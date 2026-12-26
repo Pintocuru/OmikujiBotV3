@@ -17,6 +17,9 @@ export const uiSettingsCore = {
         flip: 'Flip & rotate',
         zoom: 'Zoom',
         bounce: 'Bounce',
+        sway: 'Sway',
+        rotate: 'Rotate',
+        effect: 'Effects',
         other: 'Other',
       },
       loadError: {

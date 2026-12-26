@@ -1,10 +1,11 @@
 <!-- src/editor/parts/MotionPicker.vue -->
-<!-- 登場・退場モーションの選択(15種あるため、ボタン→ポップアップの格子選択にする) -->
+<!-- モーションの選択(種類が多いため、ボタン→ポップアップの格子選択にする)。
+     選択肢は motionPickerOptions.ts の enterMotionCategories / loopMotionCategories で作る -->
 <template>
   <button type="button" class="btn w-full max-w-xs justify-between" @click="open = true">
     <span class="flex items-center gap-2">
-      <component :is="currentIcon" class="h-5 w-5" />
-      {{ currentLabel }}
+      <component :is="currentItem?.icon ?? Equal" class="h-5 w-5" />
+      {{ currentItem?.label ?? emptyLabel ?? '' }}
     </span>
     <ChevronDown class="h-4 w-4 opacity-60" />
   </button>
@@ -27,25 +28,23 @@
         <span class="text-sm font-medium">{{ emptyLabel }}</span>
       </button>
 
-      <div v-for="category in motionCategories" :key="category.key">
-        <p class="mb-2 text-sm font-medium opacity-70">
-          {{ t(`uiSettings.common.motionCategories.${category.key}`) }}
-        </p>
+      <div v-for="category in categories" :key="category.label">
+        <p class="mb-2 text-sm font-medium opacity-70">{{ category.label }}</p>
         <div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
           <button
-            v-for="key in category.motions"
-            :key="key"
+            v-for="item in category.items"
+            :key="item.value"
             type="button"
             class="flex items-center gap-2 rounded-md border p-3 text-left transition"
             :class="
-              modelValue === key
+              modelValue === item.value
                 ? 'border-primary bg-primary text-primary-content'
                 : 'border-base-300 hover:border-primary'
             "
-            @click="select(key)"
+            @click="select(item.value)"
           >
-            <component :is="motionIcons[key]" class="h-5 w-5 shrink-0" />
-            <span class="text-sm font-medium">{{ t(`mapText.enterMotion.${key}.label`) }}</span>
+            <component :is="item.icon" class="h-5 w-5 shrink-0" />
+            <span class="text-sm font-medium">{{ item.label }}</span>
           </button>
         </div>
       </div>
@@ -54,78 +53,27 @@
 </template>
 
 <script setup lang="ts">
-  import { computed, ref, type Component } from 'vue'
-  import { useI18n } from 'vue-i18n'
-  import {
-    ArrowDown,
-    ArrowDownFromLine,
-    ArrowLeft,
-    ArrowRight,
-    ArrowUp,
-    ArrowUpFromLine,
-    Ban,
-    Blend,
-    ChevronDown,
-    ChevronsDown,
-    ChevronsUp,
-    Equal,
-    FlipHorizontal2,
-    FlipVertical2,
-    RotateCw,
-    Volleyball,
-    ZoomIn,
-  } from '@lucide/vue'
+  import { computed, ref } from 'vue'
+  import { ChevronDown, Equal } from '@lucide/vue'
   import BaseDialog from '@/editor/parts/BaseDialog.vue'
-  import type { EnterMotionType } from '@/types/OmikujiData'
+  import type { MotionPickerCategory } from './motionPickerOptions'
 
   const props = defineProps<{
     /** 選択中のモーション。空文字は「登場と同じ」「既定値」などの空値 */
     modelValue: string
-    /** ダイアログのタイトル(登場モーション / 退場モーション) */
+    /** ダイアログのタイトル(登場モーション / 退場モーション / アニメーション) */
     title: string
+    /** カテゴリ別の選択肢(motionPickerOptions.ts で作る) */
+    categories: MotionPickerCategory[]
     /** 空値の選択肢の文言。渡したときだけ空値の選択肢を出す */
     emptyLabel?: string
   }>()
 
   const emit = defineEmits<{ 'update:modelValue': [value: string] }>()
 
-  const { t } = useI18n()
   const open = ref(false)
-
-  const motionIcons: Record<EnterMotionType, Component> = {
-    none: Ban,
-    slideUp: ArrowUp,
-    slideDown: ArrowDown,
-    slideLeft: ArrowLeft,
-    slideRight: ArrowRight,
-    flipInY: FlipHorizontal2,
-    flipX: FlipVertical2,
-    rotateIn: RotateCw,
-    zoomIn: ZoomIn,
-    zoomInUp: ArrowUpFromLine,
-    zoomInDown: ArrowDownFromLine,
-    backInUp: ChevronsUp,
-    backInDown: ChevronsDown,
-    bounce: Volleyball,
-    fade: Blend,
-  }
-
-  // EnterMotionMap の分類に合わせる。分類漏れは型で検出する
-  const motionCategories = [
-    { key: 'slide', motions: ['slideUp', 'slideDown', 'slideLeft', 'slideRight'] },
-    { key: 'flip', motions: ['flipInY', 'flipX', 'rotateIn'] },
-    { key: 'zoom', motions: ['zoomIn', 'zoomInUp', 'zoomInDown'] },
-    { key: 'bounce', motions: ['backInUp', 'backInDown', 'bounce'] },
-    { key: 'other', motions: ['fade', 'none'] },
-  ] as const satisfies readonly { key: string; motions: readonly EnterMotionType[] }[]
-
-  type CategorizedMotion = (typeof motionCategories)[number]['motions'][number]
-  const _allMotionsCategorized: Record<Exclude<EnterMotionType, CategorizedMotion>, never> = {}
-
-  const isMotion = (value: string): value is EnterMotionType => value in motionIcons
-  const currentIcon = computed(() => (isMotion(props.modelValue) ? motionIcons[props.modelValue] : Equal))
-  const currentLabel = computed(() =>
-    isMotion(props.modelValue) ? t(`mapText.enterMotion.${props.modelValue}.label`) : (props.emptyLabel ?? '')
+  const currentItem = computed(() =>
+    props.categories.flatMap((category) => category.items).find((item) => item.value === props.modelValue)
   )
 
   const select = (value: string) => {

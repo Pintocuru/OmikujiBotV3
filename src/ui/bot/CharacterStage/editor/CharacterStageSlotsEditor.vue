@@ -145,6 +145,7 @@
     <div class="mb-3">
       <p class="mb-1 text-sm font-medium">{{ t('uiSettings.slots.characterStage.enterMotion.title') }}</p>
       <MotionPicker
+        :categories="enterMotionCategories(t)"
         :model-value="getRaw('enterMotion')"
         :title="t('uiSettings.slots.characterStage.enterMotion.title')"
         :empty-label="
@@ -158,6 +159,7 @@
     <div class="mb-3">
       <p class="mb-1 text-sm font-medium">{{ t('uiSettings.slots.characterStage.leaveMotion.title') }}</p>
       <MotionPicker
+        :categories="enterMotionCategories(t)"
         :model-value="getRaw('leaveMotion')"
         :title="t('uiSettings.slots.characterStage.leaveMotion.title')"
         :empty-label="t('uiSettings.common.sameAsEnterMotion')"
@@ -217,6 +219,7 @@
   import SettingItem from '@/editor/parts/SettingItem.vue'
   import RangeSlider from '@/editor/parts/RangeSlider.vue'
   import MotionPicker from '@/editor/parts/MotionPicker.vue'
+  import { enterMotionCategories } from '@/editor/parts/motionPickerOptions'
   import { STAGE_DEFAULTS } from '@/ui/bot/CharacterStage/resolveStageSlots'
   import { stageAnchors } from '@/types/ui'
   import { useI18n } from 'vue-i18n'

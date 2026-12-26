@@ -26,6 +26,9 @@ export const uiSettingsCore = {
         flip: '回転・フリップ系',
         zoom: '拡大系',
         bounce: '弾む系',
+        sway: '揺れ系',
+        rotate: '回転系',
+        effect: '演出系',
         other: 'その他',
       },
       loadError: {
