@@ -1,6 +1,8 @@
 // src/generator/scripts/EventProcess/toScenarioRunTarget.ts
-import type { EventType } from '@/types/OmikujiData'
-import type { ScenarioRunTarget } from './OmikujiProcessor'
+import type { EventType, OmikujiItemStepsType } from '@/types/OmikujiData'
+
+/** シナリオの実行に必要な情報(みくじ箱のアイテム、または直接接続のイベント) */
+export type ScenarioRunTarget = Pick<OmikujiItemStepsType, 'name' | 'key' | 'scenarioKey' | 'cooldownSeconds'>
 
 /** 直接接続のイベントを、シナリオ実行の対象に変換する */
 export const toScenarioRunTarget = ({ name, key, destination }: EventType): ScenarioRunTarget => ({
