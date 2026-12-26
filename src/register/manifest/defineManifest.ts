@@ -1,7 +1,6 @@
 // src/register/manifest/defineManifest.ts
 import type { LayoutDefinition } from '@/register/define/defineLayout'
 import type { GameScriptDefinition } from '@/register/define/defineGameScript'
-import type { UiKind } from '@/types/OmikujiData'
 
 /**
  * パッケージ 1 つぶんの「何を使うか」の定義(ここに書いたものだけが登録・同梱される)。
