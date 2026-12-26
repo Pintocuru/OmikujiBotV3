@@ -2,7 +2,7 @@
   "name": "omikuji-bot",
   "version": "3.0.0-beta22",
   "change_counter": 3.0000002022002,
-  "data_version": 3.000005,
+  "data_version": 3.000006,
   "api_version": 3.000006,
   "description": "わんコメ向け配信BOTエンジン(Generator・Editor・Console・Plugin)",
   "scripts": {
