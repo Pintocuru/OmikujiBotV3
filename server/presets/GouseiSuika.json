@@ -420,16 +420,12 @@
         "steps": {
           "ec274c7a-46ab-4c61-8bb0-485086b32d10": {
             "delaySeconds": 0,
-            "kind": "message",
-            "uiKey": "commentBubble",
-            "slots": {
-              "message": "<<user>>さんは10回を超えているよ。また明日遊んでね。"
-            },
+            "kind": "post",
             "characterKey": "omiken",
             "iconKey": "default",
             "sound": "warn",
             "soundPath": "",
-            "post": true,
+            "message": "<<user>>さんは10回を超えているよ。また明日遊んでね。",
             "id": "ec274c7a-46ab-4c61-8bb0-485086b32d10"
           }
         }
@@ -474,16 +470,12 @@
           },
           "Sa2VQ5cXSRQ_KOuPPsXkH": {
             "delaySeconds": 3.5,
-            "kind": "message",
-            "uiKey": "commentBubble",
-            "slots": {
-              "message": "[[gouseisuika_message_<<userId>>]]"
-            },
+            "kind": "post",
             "characterKey": "omiken",
             "iconKey": "default",
             "sound": "decision",
             "soundPath": "",
-            "post": true,
+            "message": "[[gouseisuika_message_<<userId>>]]",
             "id": "Sa2VQ5cXSRQ_KOuPPsXkH"
           }
         }
@@ -528,16 +520,12 @@
           },
           "dMNrkP-5ggEiGp6e7oeUb": {
             "delaySeconds": 3.5,
-            "kind": "message",
-            "uiKey": "commentBubble",
-            "slots": {
-              "message": "[[gouseisuika_message_<<userId>>]]"
-            },
+            "kind": "post",
             "characterKey": "omiken",
             "iconKey": "default",
             "sound": "decision",
             "soundPath": "",
-            "post": true,
+            "message": "[[gouseisuika_message_<<userId>>]]",
             "id": "dMNrkP-5ggEiGp6e7oeUb"
           }
         }

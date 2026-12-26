@@ -43,6 +43,7 @@ export const scenarioStepMessages = {
     },
     messageSettings: {
       post: 'Post / read aloud via OneComme',
+      postInfo: 'Reads aloud and shows the comment in OneComme',
       message: 'Message',
       slots: 'Display slots',
       noPost: 'This UI has no post message',
