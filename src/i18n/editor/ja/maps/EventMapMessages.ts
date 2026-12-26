@@ -155,13 +155,16 @@ export const eventMapMessages = {
       loop: { label: 'ループ' },
     },
     countUnit: {
-      lc: { label: '配信枠のコメント数' },
-      tc: { label: '個人コメント数（総数）' },
+      lc: { label: '配信枠のコメント数', description: 'この配信枠全体のコメント数' },
+      tc: { label: '個人コメント数（総数）', description: 'そのユーザーの累計コメント数' },
     },
     syokenCondition: {
-      syoken: { label: '初見' },
-      again: { label: '7日以上経過' },
-      firstVisit: { label: '配信枠での初回' },
+      syoken: { label: '初見', description: '初めてコメントしたユーザー' },
+      again: { label: '7日以上経過', description: '前回のコメントから7日以上空いたユーザー' },
+      firstVisit: {
+        label: '配信枠での初回',
+        description: '初見・久しぶりではなく、この配信枠で初めてコメントしたユーザー',
+      },
     },
   },
 } as const

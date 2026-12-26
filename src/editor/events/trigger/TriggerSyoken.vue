@@ -7,25 +7,21 @@
     infoKey="triggerSyoken.info"
     :infoUrl="TRIGGER_CHECKER_SYOKEN_HELP_URL"
   >
-    <div class="flex flex-wrap gap-2">
-      <button
-        type="button"
-        v-for="option in syokenConditions"
-        :key="option"
-        class="badge badge-sm cursor-pointer select-none"
-        :class="modelValue.includes(option) ? 'badge-secondary' : 'badge-ghost'"
-        :aria-pressed="modelValue.includes(option)"
-        @click="toggleOption(option)"
-      >
-        {{ t(`mapText.syokenCondition.${option}.label`) }}
-      </button>
-    </div>
+    <IconCheckGroup
+      v-model="selected"
+      i18n-prefix="mapText.syokenCondition"
+      :icons="syokenIcons"
+      :keys="syokenConditions"
+      color="secondary"
+    />
   </SettingItem>
 </template>
 
 <script setup lang="ts">
-  import { useI18n } from 'vue-i18n'
+  import { computed } from 'vue'
   import SettingItem from '@/editor/parts/SettingItem.vue'
+  import IconCheckGroup from '@/editor/parts/IconCheckGroup.vue'
+  import type { LucideIconName } from '@/common/LucideIcon/useLucideIcon'
   import { syokenConditions } from '@/types/engine/trigger/SyokenCondition'
   import { SyokenConditionType } from '@/types/engine/trigger'
   import { TRIGGER_CHECKER_SYOKEN_HELP_URL } from '@/editor/constants/docsUrl'
@@ -34,16 +30,18 @@
     modelValue: SyokenConditionType[]
   }>()
 
-  const { t } = useI18n()
   const emit = defineEmits<{
     'update:modelValue': [value: SyokenConditionType[]]
   }>()
 
-  // オプションの切り替え
-  const toggleOption = (value: SyokenConditionType) => {
-    const index = props.modelValue.indexOf(value)
-    const newValue = index > -1 ? props.modelValue.filter((_, i) => i !== index) : [...props.modelValue, value]
-
-    emit('update:modelValue', newValue)
+  const syokenIcons: Record<SyokenConditionType, LucideIconName> = {
+    syoken: 'UserPlus',
+    again: 'History',
+    firstVisit: 'Flag',
   }
+
+  const selected = computed<SyokenConditionType[]>({
+    get: () => props.modelValue,
+    set: (value) => emit('update:modelValue', value),
+  })
 </script>

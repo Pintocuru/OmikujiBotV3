@@ -17,6 +17,7 @@ export const lucideIconMap = {
   MessagesSquare: L.MessagesSquare,
   Timer: L.Timer,
   Clock: L.Clock,
+  History: L.History,
   Hourglass: L.Hourglass,
   Activity: L.Activity,
   Zap: L.Zap,
@@ -58,6 +59,7 @@ export const lucideIconMap = {
   UserPlus: L.UserPlus,
   Users: L.Users,
   Crown: L.Crown,
+  VenetianMask: L.VenetianMask,
   Bot: L.Bot,
 
   // ── 設定・調整 ──
@@ -108,6 +110,8 @@ export const lucideIconMap = {
   TriangleAlert: L.TriangleAlert,
   Shield: L.Shield,
   Ban: L.Ban,
+  Power: L.Power,
+  PowerOff: L.PowerOff,
 
   // ── 演出・装飾(ゲーム・キャラ・遊び心) ──
   Trophy: L.Trophy,

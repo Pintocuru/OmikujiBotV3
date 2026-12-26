@@ -127,11 +127,17 @@ export const eventMapMessages = {
       equal: { label: 'Equal' },
       loop: { label: 'Loop' },
     },
-    countUnit: { lc: { label: 'Stream comment count' }, tc: { label: 'Personal comment total' } },
+    countUnit: {
+      lc: { label: 'Stream comment count', description: 'Total comments in this stream' },
+      tc: { label: 'Personal comment total', description: "That user's cumulative comment count" },
+    },
     syokenCondition: {
-      syoken: { label: 'First-time' },
-      again: { label: 'After 7+ days' },
-      firstVisit: { label: 'First in this stream' },
+      syoken: { label: 'First-time', description: 'A user commenting for the first time' },
+      again: { label: 'After 7+ days', description: 'A user whose last comment was 7+ days ago' },
+      firstVisit: {
+        label: 'First in this stream',
+        description: 'Not first-time or returning, but commenting for the first time in this stream',
+      },
     },
   },
 } as const
