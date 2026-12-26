@@ -6,14 +6,15 @@
   </SettingItem>
 
   <!-- 投稿文 -->
+  <!-- TODO:i18n対応にして -->
   <SettingItem
     icon="Megaphone"
-    layout="vertical"
     labelKey="scenarioStep.postSettings.message"
     infoKey="scenarioStep.postSettings.messageInfo"
+    description="わんコメへ投稿・読み上げをする内容"
     :infoUrl="CONTENT_PLACEHOLDER_HELP_URL"
   >
-    <MessageTextDialog v-model="message" />
+    <MessageTextDialog v-model="message" singleLine />
   </SettingItem>
 
   <!-- 投稿が無効になる設定のときだけ警告する(投稿される場合は何も出さない) -->

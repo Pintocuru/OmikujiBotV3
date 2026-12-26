@@ -21,6 +21,7 @@
       <div class="flex shrink-0 items-center gap-2 self-center">
         <component :is="IconComponent" v-if="IconComponent" class="h-5 w-5 shrink-0" />
         <span class="whitespace-nowrap text-lg font-bold">{{ label }}</span>
+        <span v-if="isTopPage"> <TopGuideHelp topic="overview" /></span>
       </div>
       <span
         v-if="description"
@@ -64,6 +65,7 @@
   import { useNavigationStore } from '@/editor/stores/useNavigationStore'
   import { categoryContentMap } from '@/editor/maps/category/CategoryContentMap'
   import { resolveLucideIcon } from '@/common/LucideIcon/useLucideIcon'
+  import TopGuideHelp from '@/editor/content/components/top/TopGuideHelp.vue'
 
   const { t } = useI18n()
   const navigationStore = useNavigationStore()

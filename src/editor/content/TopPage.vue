@@ -2,16 +2,6 @@
 <!-- TOPページの殻。各セクションは top/ 配下、共通の操作は helpers/useItemActions に分けている -->
 <template>
   <div class="space-y-4">
-    <!-- 全体の説明(初めて開いた人向け) -->
-    <section class="card bg-base-200 p-4 text-sm">
-      <div class="flex items-center gap-1">
-        <p>{{ t('topPage.intro.summary') }}</p>
-        <TopGuideHelp topic="overview" />
-      </div>
-      <p class="font-bold">{{ t('topPage.intro.flow') }}</p>
-      <p class="text-base-content/60">{{ t('topPage.intro.direct') }}</p>
-    </section>
-
     <!-- jsonMerge -->
     <section v-if="isDev && jsonMergeItems.length > 0" class="card bg-base-200 p-4 space-y-1.5">
       <TopCategoryHeader
@@ -73,7 +63,6 @@
   import { categoryContentMap } from '@/editor/maps/category/CategoryContentMap'
   import TopCategoryHeader from '@/editor/parts/TopCategoryHeader.vue'
   import ItemEditDialog from './components/summary/ItemEditDialog.vue'
-  import TopGuideHelp from './components/top/TopGuideHelp.vue'
   import TopUiSection from './components/top/TopUiSection.vue'
   import TopCharacterSection from './components/top/TopCharacterSection.vue'
   import TopEventSection from './components/top/TopEventSection.vue'

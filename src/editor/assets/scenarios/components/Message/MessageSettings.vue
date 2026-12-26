@@ -28,16 +28,9 @@
 
         <!-- 本文の slot は、複数行とプレースホルダーを扱えるダイアログで編集する -->
         <MessageTextDialog
-          v-if="key === 'message'"
+          singleLine
           :modelValue="step.slots[key] ?? ''"
           @update:modelValue="updateSlot(key, $event)"
-        />
-        <input
-          v-else
-          type="text"
-          class="input input-sm w-full"
-          :value="step.slots[key] ?? ''"
-          @input="updateSlot(key, ($event.target as HTMLInputElement).value)"
         />
       </div>
     </SettingItem>

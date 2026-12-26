@@ -3,13 +3,7 @@
   <!-- 1行インライン表示 -->
   <div class="flex gap-2 items-center w-full" v-bind="$attrs">
     <!-- singleLine モード:input(高さ 1 行固定) -->
-    <input
-      v-if="singleLine"
-      type="text"
-      v-model="displayValue"
-      class="input input-sm w-full"
-      :placeholder="t('scenarioStep.messageDialog.inlinePlaceholder', { ph: '<<userName>>' })"
-    />
+    <input v-if="singleLine" type="text" v-model="displayValue" class="input input-sm w-full" />
     <!-- textarea -->
     <textarea
       v-else
