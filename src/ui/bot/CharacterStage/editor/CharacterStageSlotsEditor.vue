@@ -30,11 +30,21 @@
         <span class="ml-2 text-xs opacity-60">{{ t(`uiSettings.characterStage.slots.${axis.key}.description`) }}</span>
       </p>
       <div class="flex items-center gap-2">
+        <RangeSlider
+          class="min-w-24 flex-1"
+          :min-value="effective(axis.min)"
+          :max-value="effective(axis.max)"
+          :dimmed="getRaw(axis.min) === '' && getRaw(axis.max) === ''"
+          :min-label="t(`uiSettings.characterStage.slots.${axis.key}.label`)"
+          :max-label="t(`uiSettings.characterStage.slots.${axis.key}.label`)"
+          @update:min-value="setRaw(axis.min, String($event))"
+          @update:max-value="setRaw(axis.max, String($event))"
+        />
         <input
           type="number"
           min="0"
           max="100"
-          class="input input-sm w-24"
+          class="input input-sm w-20"
           :placeholder="String(defaults[axis.min])"
           :value="getRaw(axis.min)"
           @change="setRange(axis.min, axis.max, 'min', $event)"
@@ -44,7 +54,7 @@
           type="number"
           min="0"
           max="100"
-          class="input input-sm w-24"
+          class="input input-sm w-20"
           :placeholder="String(defaults[axis.max])"
           :value="getRaw(axis.max)"
           @change="setRange(axis.min, axis.max, 'max', $event)"
@@ -160,6 +170,7 @@
 <script setup lang="ts">
   import { computed } from 'vue'
   import SettingItem from '@/editor/parts/SettingItem.vue'
+  import RangeSlider from '@/editor/parts/RangeSlider.vue'
   import { STAGE_DEFAULTS } from '@/ui/bot/CharacterStage/resolveStageSlots'
   import { enterMotions } from '@/types/OmikujiData'
   import { stageAnchors } from '@/types/ui'
@@ -180,6 +191,12 @@
   ] as const
 
   const getRaw = (key: CharacterStageSlotKey): string => props.slots[key] ?? ''
+
+  // スライダー表示用の実効値(未設定・不正値は既定値)
+  const effective = (key: 'xMin' | 'xMax' | 'yMin' | 'yMax'): number => {
+    const n = Number(getRaw(key))
+    return getRaw(key) !== '' && Number.isFinite(n) ? Math.min(100, Math.max(0, n)) : defaults[key]
+  }
 
   // 空文字はキーごと削除して保存する(空 = 既定値)
   const patch = (entries: Partial<Record<CharacterStageSlotKey, string>>) => {
