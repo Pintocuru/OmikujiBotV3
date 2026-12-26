@@ -14,7 +14,7 @@ import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from '
 import { join, relative, resolve } from 'node:path'
 
 /** 変換後の dataVersion (package.json の data_version と同じ値) */
-const NEW_DATA_VERSION = 3.000005
+const NEW_DATA_VERSION = 3.000006
 
 type Obj = Record<string, unknown>
 const isObj = (v: unknown): v is Obj => !!v && typeof v === 'object' && !Array.isArray(v)
