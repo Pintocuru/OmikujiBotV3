@@ -9,11 +9,10 @@
     </div>
 
     <!-- タイプ選択 -->
-    <div class="space-y-1">
-      <label class="text-xs text-base-content/60">{{ t('characterImage.animation.type') }}</label>
+    <div>
       <MotionPicker
         :model-value="localAnimation.type"
-        :title="t('characterImage.animation.type')"
+        :title="t('characterImage.animation.title')"
         :categories="loopMotionCategories(t)"
         @update:model-value="selectType"
       />
@@ -23,7 +22,7 @@
     <template v-if="localAnimation.type !== 'none'">
       <div class="space-y-1">
         <div class="flex justify-between">
-          <label class="text-xs text-base-content/60">{{ t('characterImage.animation.speed') }}</label>
+          <label class="text-xs text-base-content/60">{{ t('uiSettings.characterStageSlots.motionDuration.title') }}</label>
           <span class="text-xs font-mono">{{ localAnimation.durationSeconds }}s</span>
         </div>
         <input
@@ -35,9 +34,6 @@
           v-model.number="localAnimation.durationSeconds"
           @change="applyAnimation"
         />
-        <div class="flex justify-between text-xs text-base-content/60">
-          <span>{{ t('characterImage.animation.fast') }}</span><span>{{ t('characterImage.animation.slow') }}</span>
-        </div>
       </div>
 
       <div class="flex items-center gap-2">
@@ -48,12 +44,10 @@
           @change="applyAnimation"
         />
         <label class="text-xs text-base-content/60">
-          {{ localAnimation.loop ? t('characterImage.animation.loop') : t('characterImage.animation.once') }}
+          {{ t('characterImage.animation.loop') }}
         </label>
       </div>
     </template>
-
-    <div v-else class="text-xs text-base-content/60 text-center py-4">{{ t('characterImage.animation.none') }}</div>
   </div>
 </template>
 

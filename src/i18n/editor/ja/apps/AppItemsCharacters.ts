@@ -8,13 +8,7 @@ export const appItemsCharactersMessages = {
     numericKeyError: '数字だけのキーは使えません。英字を含めてください。',
     animation: {
       title: 'アニメーション・プレビュー',
-      type: '動作タイプ',
-      speed: 'アニメーション速度(秒)',
-      fast: '速い',
-      slow: '遅い',
       loop: 'ループ再生',
-      once: '1回のみ再生',
-      none: 'アニメーションなし',
     },
     editModal: {
       title: 'エモート画像の編集',

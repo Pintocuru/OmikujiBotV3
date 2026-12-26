@@ -6,13 +6,7 @@ export const appItemsCharactersMessages = {
     numericKeyError: 'Numeric-only keys are not allowed. Include letters.',
     animation: {
       title: 'Animation preview',
-      type: 'Motion type',
-      speed: 'Animation speed (sec)',
-      fast: 'Fast',
-      slow: 'Slow',
       loop: 'Loop',
-      once: 'Play once',
-      none: 'No animation',
     },
     editModal: {
       title: 'Edit emote image',
