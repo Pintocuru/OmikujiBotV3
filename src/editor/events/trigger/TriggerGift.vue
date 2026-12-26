@@ -73,9 +73,6 @@
   // 金額の段階の切り替え
   const toggleOption = (value: GiftConditionType) => {
     const current = props.modelValue ?? []
-    emit(
-      'update:modelValue',
-      current.includes(value) ? current.filter((v) => v !== value) : [...current, value]
-    )
+    emit('update:modelValue', current.includes(value) ? current.filter((v) => v !== value) : [...current, value])
   }
 </script>

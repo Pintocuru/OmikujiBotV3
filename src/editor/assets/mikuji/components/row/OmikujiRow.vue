@@ -22,12 +22,7 @@
         size="xl"
         @update:open="close"
       >
-        <BaseEditor
-          :modelValue="baseModel"
-          :category="null"
-          :showTags="false"
-          @update:modelValue="updateBase"
-        />
+        <BaseEditor :modelValue="baseModel" :category="null" :showTags="false" @update:modelValue="updateBase" />
       </BaseDialog>
 
       <BaseDialog

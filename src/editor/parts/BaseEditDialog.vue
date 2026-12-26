@@ -74,7 +74,14 @@
       persistent?: boolean // true の間は、外側のクリックと Esc で閉じない(編集中の内容を守る。キャンセル・×は有効)
       helpTitle?: string // 渡すとタイトル右にはてなボタンが出る。説明の中身は #help スロットに書く
     }>(),
-    { saveDisabled: false, size: '3xl', bodyClass: 'h-[70vh]', alwaysShowRightSidebar: false, persistent: false, helpTitle: undefined }
+    {
+      saveDisabled: false,
+      size: '3xl',
+      bodyClass: 'h-[70vh]',
+      alwaysShowRightSidebar: false,
+      persistent: false,
+      helpTitle: undefined,
+    }
   )
 
   const emit = defineEmits<{

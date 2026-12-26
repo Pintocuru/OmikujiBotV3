@@ -33,9 +33,7 @@ export const useNavigationStore = defineStore('navigation', () => {
       return getEvents(category).map(({ id, name, isEnabled }) => ({ key: id, name, isEnabled }))
     }
     if (isAssetCategory(category)) {
-      return sortByOrder(
-        Object.values(getAssets(category)).map(({ key, name, order }) => ({ key, name, order }))
-      )
+      return sortByOrder(Object.values(getAssets(category)).map(({ key, name, order }) => ({ key, name, order })))
     }
     return undefined
   }

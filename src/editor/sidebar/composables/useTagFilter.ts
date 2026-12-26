@@ -38,10 +38,13 @@ export const useTagFilter = () => {
   })
 
   const totalCount = computed(() => allRecords.value.length)
-  const matchedCount = computed(() => allRecords.value.filter((item) => matchesTagFilter(selectedTag.value, item.tags)).length)
+  const matchedCount = computed(
+    () => allRecords.value.filter((item) => matchesTagFilter(selectedTag.value, item.tags)).length
+  )
 
   /** 薄表示にする項目か(操作は通常どおり行える) */
-  const isDimmed = (item: { tags?: string[] }) => selectedTag.value !== null && !matchesTagFilter(selectedTag.value, item.tags)
+  const isDimmed = (item: { tags?: string[] }) =>
+    selectedTag.value !== null && !matchesTagFilter(selectedTag.value, item.tags)
 
   const setTag = (tag: string) => {
     selectedTag.value = tag

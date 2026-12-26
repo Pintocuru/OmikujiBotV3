@@ -18,9 +18,7 @@
         type="button"
         class="flex w-full items-center gap-2 rounded-md border p-3 text-left transition"
         :class="
-          modelValue === ''
-            ? 'border-primary bg-primary text-primary-content'
-            : 'border-base-300 hover:border-primary'
+          modelValue === '' ? 'border-primary bg-primary text-primary-content' : 'border-base-300 hover:border-primary'
         "
         @click="select('')"
       >

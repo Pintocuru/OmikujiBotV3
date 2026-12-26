@@ -18,10 +18,7 @@ type Overrides = Partial<Record<OptionalStepKind, boolean>>
 
 const readOverrides = (): Overrides => {
   try {
-    const parsed = JSON.parse(localStorage.getItem(STEP_KIND_VISIBILITY_STORAGE_KEY) ?? '{}') as Record<
-      string,
-      unknown
-    >
+    const parsed = JSON.parse(localStorage.getItem(STEP_KIND_VISIBILITY_STORAGE_KEY) ?? '{}') as Record<string, unknown>
     return Object.fromEntries(
       optionalStepKinds.filter((k) => typeof parsed?.[k] === 'boolean').map((k) => [k, parsed[k] as boolean])
     )

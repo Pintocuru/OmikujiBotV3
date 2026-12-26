@@ -58,5 +58,13 @@ export function useItemActions() {
   const removeEventItem = (category: EventCategoryType, id: string, name?: string) =>
     removeWith(id, name, () => omikujiStore.removeEvent(category, id))
 
-  return { goToItem, duplicateCharacter, removeCharacter, duplicateAssetItem, removeAssetItem, duplicateEventItem, removeEventItem }
+  return {
+    goToItem,
+    duplicateCharacter,
+    removeCharacter,
+    duplicateAssetItem,
+    removeAssetItem,
+    duplicateEventItem,
+    removeEventItem,
+  }
 }
