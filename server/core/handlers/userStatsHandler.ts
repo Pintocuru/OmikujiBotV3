@@ -104,7 +104,7 @@ export async function updateTeamScores(body: unknown): Promise<ApiResult> {
 export async function declareWinner(body: unknown): Promise<ApiResult> {
   const parsed = parseWith(DeclareWinnerRequestSchema, body)
   if (!parsed.ok) return badRequest(parsed.error)
-  const { team, userId } = parsed.data
+  const { userId } = parsed.data
 
   return withLock(LOCK_KEY, () =>
     guard<unknown>('Declare winner', 'Failed to declare winner', async () => {
