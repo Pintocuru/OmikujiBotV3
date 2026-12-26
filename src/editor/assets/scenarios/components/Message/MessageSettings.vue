@@ -5,7 +5,13 @@
 
   <template v-else>
     <!-- キャラクターを使う UI: キャラ・アイコン -->
-    <SettingItem v-if="spec?.usesCharacter" layout="vertical" icon="User" labelKey="scenarioStep.common.character">
+    <!-- TODO:i18nにして -->
+    <SettingItem
+      v-if="spec?.usesCharacter"
+      icon="User"
+      labelKey="scenarioStep.common.character"
+      description="使用する画像・カラーを選択"
+    >
       <CharacterIconPicker :character-key="step.characterKey ?? ''" :icon-key="step.iconKey" @select="updateStep" />
     </SettingItem>
 

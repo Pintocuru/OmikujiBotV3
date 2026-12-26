@@ -162,9 +162,9 @@
       <div class="flex items-center gap-2">
         <input
           type="range"
-          min="0.5"
-          max="3"
-          step="0.1"
+          min="0.4"
+          max="5"
+          step="0.2"
           class="range range-primary range-sm min-w-24 flex-1"
           :class="{ 'opacity-50': getRaw('motionDuration') === '' }"
           :value="sliderValue('motionDuration')"
