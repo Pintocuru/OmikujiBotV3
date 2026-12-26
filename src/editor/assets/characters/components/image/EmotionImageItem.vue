@@ -1,22 +1,23 @@
 <!-- src/editor/assets/characters/components/image/EmotionImageItem.vue -->
 <template>
-  <div class="flex items-center gap-2">
-    <div class="flex-1">
-      <div class="flex items-center gap-2">
-        <label class="text-sm text-base-content/60 shrink-0">{{ t('characterImage.item.name') }}</label>
+  <div class="flex flex-col gap-1">
+    <div class="flex items-center gap-2">
+      <div class="flex flex-1 min-w-0 items-center gap-2">
+        <Tag class="w-4 h-4 shrink-0 text-base-content/60" />
         <input
           type="text"
-          class="input input-xs flex-1"
+          class="input input-xs flex-1 min-w-0"
           :placeholder="emotionKey"
           v-model="localName"
           @blur="emit('update:label', localName)"
         />
       </div>
-      <div class="flex items-center gap-2 mt-1">
-        <label class="text-sm text-base-content/60 shrink-0">{{ t('characterImage.item.keyLabel') }}</label>
+
+      <div class="flex flex-1 min-w-0 items-center gap-2">
+        <Key class="w-4 h-4 shrink-0 text-base-content/60" />
         <input
           type="text"
-          class="input input-xs flex-1 font-mono"
+          class="input input-xs flex-1 min-w-0 font-mono"
           :class="{ 'input-error': keyError }"
           :disabled="keyLocked"
           v-model="localKey"
@@ -24,14 +25,18 @@
           @blur="handleKeyBlur"
         />
       </div>
-      <p v-if="keyError" class="text-xs text-error mt-1">{{ t(KEY_ERROR_MESSAGES[keyError]) }}</p>
     </div>
+
+    <p v-if="keyError" class="text-xs text-error">
+      {{ t(KEY_ERROR_MESSAGES[keyError]) }}
+    </p>
   </div>
 </template>
 
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
   import { ref, watch } from 'vue'
+  import { Key, Tag } from '@lucide/vue'
   import type { EmotionKeyError } from './composables/emotionOperations'
 
   const { t } = useI18n()

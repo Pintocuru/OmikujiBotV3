@@ -13,29 +13,23 @@
 
   <!-- 登場モーション -->
   <SettingItem labelKey="uiSettings.common.enterMotion.label">
-    <select
-      :value="kujibikiPanel.enterMotion"
-      @change="updateField('enterMotion', ($event.target as HTMLSelectElement).value)"
-      class="select w-full max-w-xs"
-    >
-      <option v-for="key in enterMotions" :key="key" :value="key">
-        {{ t(`mapText.enterMotion.${key}.label`) }}
-      </option>
-    </select>
+    <MotionPicker
+      :categories="enterMotionCategories(t)"
+      :model-value="kujibikiPanel.enterMotion"
+      :title="t('uiSettings.common.enterMotion.label')"
+      @update:model-value="updateField('enterMotion', $event)"
+    />
   </SettingItem>
 
   <!-- 退場モーション -->
   <SettingItem labelKey="uiSettings.common.leaveMotion.label">
-    <select
-      :value="kujibikiPanel.leaveMotion ?? ''"
-      @change="updateField('leaveMotion', ($event.target as HTMLSelectElement).value || undefined)"
-      class="select w-full max-w-xs"
-    >
-      <option value="">{{ t('uiSettings.common.sameAsEnterMotion') }}</option>
-      <option v-for="key in enterMotions" :key="key" :value="key">
-        {{ t(`mapText.enterMotion.${key}.label`) }}
-      </option>
-    </select>
+    <MotionPicker
+      :categories="enterMotionCategories(t)"
+      :model-value="kujibikiPanel.leaveMotion ?? ''"
+      :title="t('uiSettings.common.leaveMotion.label')"
+      :empty-label="t('uiSettings.common.sameAsEnterMotion')"
+      @update:model-value="updateField('leaveMotion', $event || undefined)"
+    />
   </SettingItem>
 
   <!-- 表示時間 -->
@@ -96,10 +90,11 @@
   } from '@/ui/bot/KujibikiPanel/KujibikiPanelRegistry'
   import KujibikiPanelPreview from './KujibikiPanelPreview.vue'
   import SettingItem from '@/editor/parts/SettingItem.vue'
+  import MotionPicker from '@/editor/parts/MotionPicker.vue'
+  import { enterMotionCategories } from '@/editor/parts/motionPickerOptions'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
   import DisplayStyleSelector from '@/ui/common/DisplayStyleSelector.vue'
   import CharacterSlotsDialog from '@/ui/common/CharacterSlotsDialog.vue'
-  import { enterMotions } from '@/types/OmikujiData'
 
   const { t } = useI18n()
 

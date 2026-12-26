@@ -3,9 +3,6 @@
   <div class="space-y-2">
     <div class="flex items-center gap-1 mb-1">
       <div class="text-xs font-medium text-base-content/60">{{ t('characterImage.layer.title') }}</div>
-      <HelpButton :title="t('characterImage.help.title')">
-        <ImageSettingsInfo />
-      </HelpButton>
     </div>
 
     <button type="button" class="btn btn-sm btn-secondary gap-2 w-full" @click="handleAddLayer">
@@ -35,9 +32,7 @@
   import { useI18n } from 'vue-i18n'
   import { computed, onMounted, ref, watch } from 'vue'
   import { Plus } from '@lucide/vue'
-  import HelpButton from '@/editor/parts/HelpButton.vue'
   import EmotionLayerRow from './EmotionLayerRow.vue'
-  import ImageSettingsInfo from './ImageSettingsInfo.vue'
   import { detectImagePath } from './composables/detectImagePath'
 
   const { t } = useI18n()

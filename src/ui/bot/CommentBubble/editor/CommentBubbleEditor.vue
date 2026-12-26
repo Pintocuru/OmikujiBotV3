@@ -52,29 +52,23 @@
 
   <!-- 登場モーション -->
   <SettingItem labelKey="uiSettings.common.enterMotion.label" :showReset="true" @reset="resetField('enterMotion')">
-    <select
-      :value="bubble.enterMotion"
-      @change="(e) => update('enterMotion', (e.target as HTMLSelectElement).value as EnterMotionType)"
-      class="select w-full max-w-xs"
-    >
-      <option v-for="key in enterMotions" :key="key" :value="key">
-        {{ t(`mapText.enterMotion.${key}.label`) }}
-      </option>
-    </select>
+    <MotionPicker
+      :categories="enterMotionCategories(t)"
+      :model-value="bubble.enterMotion"
+      :title="t('uiSettings.common.enterMotion.label')"
+      @update:model-value="update('enterMotion', $event as EnterMotionType)"
+    />
   </SettingItem>
 
   <!-- 退場モーション -->
   <SettingItem labelKey="uiSettings.common.leaveMotion.label" :showReset="true" @reset="resetField('leaveMotion')">
-    <select
-      :value="bubble.leaveMotion ?? ''"
-      @change="(e) => update('leaveMotion', ((e.target as HTMLSelectElement).value || undefined) as EnterMotionType)"
-      class="select w-full max-w-xs"
-    >
-      <option value="">{{ t('uiSettings.common.sameAsEnterMotion') }}</option>
-      <option v-for="key in enterMotions" :key="key" :value="key">
-        {{ t(`mapText.enterMotion.${key}.label`) }}
-      </option>
-    </select>
+    <MotionPicker
+      :categories="enterMotionCategories(t)"
+      :model-value="bubble.leaveMotion ?? ''"
+      :title="t('uiSettings.common.leaveMotion.label')"
+      :empty-label="t('uiSettings.common.sameAsEnterMotion')"
+      @update:model-value="update('leaveMotion', ($event || undefined) as EnterMotionType)"
+    />
   </SettingItem>
 
   <!-- 自動非表示 -->
@@ -95,7 +89,7 @@
   import { computed } from 'vue'
   import { useI18n } from 'vue-i18n'
   import { storeToRefs } from 'pinia'
-  import { enterMotions, EnterMotionType } from '@/types/OmikujiData'
+  import type { EnterMotionType } from '@/types/OmikujiData'
   import { CommentBubbleSchema, CommentBubbleType } from '@/types/ui'
   import {
     getCommentBubbleComponent,
@@ -105,6 +99,8 @@
   import CommentBubblePreview from './CommentBubblePreview.vue'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
   import SettingItem from '@/editor/parts/SettingItem.vue'
+  import MotionPicker from '@/editor/parts/MotionPicker.vue'
+  import { enterMotionCategories } from '@/editor/parts/motionPickerOptions'
   import CharacterIconPicker from '@/editor/parts/CharacterPicker/CharacterIconPicker.vue'
   import { useCharacterLookup } from '@/editor/helpers/useCharacterLookup'
 

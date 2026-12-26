@@ -1,6 +1,15 @@
 <!-- src/editor/assets/characters/components/image/EmotionEditModal.vue -->
 <template>
-  <BaseEditDialog ref="baseDialog" :title="t('characterImage.editModal.title')" icon="Info" @save="handleSave">
+  <BaseEditDialog
+    ref="baseDialog"
+    :title="t('characterImage.editModal.title')"
+    icon="Info"
+    :help-title="t('characterImage.help.title')"
+    @save="handleSave"
+  >
+    <template #help>
+      <ImageSettingsInfo />
+    </template>
     <div v-if="draftKey && draftItem" class="space-y-2">
       <EmotionImageItem
         :emotion-key="draftKey"
@@ -40,6 +49,7 @@
   import EmotionLayerEditor from './EmotionLayerEditor.vue'
   import EmotionAnimationEditor from './EmotionAnimationEditor.vue'
   import BaseEditDialog from '@/editor/parts/BaseEditDialog.vue'
+  import ImageSettingsInfo from './ImageSettingsInfo.vue'
   import { useEmotionDraft } from './composables/useEmotionDraft'
   import { validateEmotionKey } from './composables/emotionOperations'
 

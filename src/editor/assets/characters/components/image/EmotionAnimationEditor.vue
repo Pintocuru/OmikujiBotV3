@@ -9,20 +9,20 @@
     </div>
 
     <!-- タイプ選択 -->
-    <div class="space-y-1">
-      <label class="text-xs text-base-content/60">{{ t('characterImage.animation.type') }}</label>
-      <select class="select select-xs w-full" v-model="localAnimation.type" @change="applyAnimation">
-        <option v-for="(_, key) in loopMotionMap" :key="key" :value="key">
-          {{ t(`mapText.loopMotion.${key}.label`) }}
-        </option>
-      </select>
+    <div>
+      <MotionPicker
+        :model-value="localAnimation.type"
+        :title="t('characterImage.animation.title')"
+        :categories="loopMotionCategories(t)"
+        @update:model-value="selectType"
+      />
     </div>
 
     <!-- アニメーション速度(秒) -->
     <template v-if="localAnimation.type !== 'none'">
       <div class="space-y-1">
         <div class="flex justify-between">
-          <label class="text-xs text-base-content/60">{{ t('characterImage.animation.speed') }}</label>
+          <label class="text-xs text-base-content/60">{{ t('uiSettings.slots.characterStage.motionDuration.title') }}</label>
           <span class="text-xs font-mono">{{ localAnimation.durationSeconds }}s</span>
         </div>
         <input
@@ -34,9 +34,6 @@
           v-model.number="localAnimation.durationSeconds"
           @change="applyAnimation"
         />
-        <div class="flex justify-between text-xs text-base-content/60">
-          <span>{{ t('characterImage.animation.fast') }}</span><span>{{ t('characterImage.animation.slow') }}</span>
-        </div>
       </div>
 
       <div class="flex items-center gap-2">
@@ -47,12 +44,10 @@
           @change="applyAnimation"
         />
         <label class="text-xs text-base-content/60">
-          {{ localAnimation.loop ? t('characterImage.animation.loop') : t('characterImage.animation.once') }}
+          {{ t('characterImage.animation.loop') }}
         </label>
       </div>
     </template>
-
-    <div v-else class="text-xs text-base-content/60 text-center py-4">{{ t('characterImage.animation.none') }}</div>
   </div>
 </template>
 
@@ -61,7 +56,9 @@
   import { ref, watch, computed } from 'vue'
   import type { CharacterAnimationType } from '@/types/OmikujiData'
   import ImagePreview from '@/common/LayerImage/ImagePreview.vue'
-  import { loopMotionMap } from '@/maps/OmikujiData'
+  import MotionPicker from '@/editor/parts/MotionPicker.vue'
+  import { loopMotionCategories } from '@/editor/parts/motionPickerOptions'
+  import type { LoopMotionType } from '@/types/OmikujiData'
 
   const { t } = useI18n()
 
@@ -87,6 +84,11 @@
     () =>
       `${props.emotionKey}-${localAnimation.value.type}-${localAnimation.value.durationSeconds}-${localAnimation.value.loop}`
   )
+
+  const selectType = (value: string) => {
+    localAnimation.value.type = value as LoopMotionType
+    applyAnimation()
+  }
 
   const applyAnimation = () => {
     const payload = localAnimation.value.type === 'none' ? undefined : { ...localAnimation.value }
