@@ -12,11 +12,14 @@ export const appItemsCharactersMessages = {
     },
     editModal: {
       title: 'エモート画像の編集',
-      noneSelected: 'エモートが選択されていません',
       confirmDelete: '「{name}」を削除しますか？',
     },
     item: {
       copyLabel: '{label}(コピー)',
+      label: '表示名',
+      key: 'キー',
+      keyLocked: 'default のキーは変更できません。',
+      keyRenamed: 'キーを変えても、シナリオで指定した参照先は自動では書き換わりません。',
       keyEmpty: 'キーを入力',
       keyInvalidChar: 'キーに / と \\ は使えません',
       keyDuplicate: 'このキーはすでに使用されています',

@@ -1,9 +1,10 @@
 <!-- src/editor/assets/characters/components/image/EmotionImageItem.vue -->
 <template>
   <div class="flex flex-col gap-1">
-    <div class="flex items-center gap-2">
-      <div class="flex flex-1 min-w-0 items-center gap-2">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+      <label class="flex min-w-0 items-center gap-2">
         <Tag class="w-4 h-4 shrink-0 text-base-content/60" />
+        <span class="shrink-0 text-xs text-base-content/60">{{ t('characterImage.item.label') }}</span>
         <input
           type="text"
           class="input input-xs flex-1 min-w-0"
@@ -11,10 +12,11 @@
           v-model="localName"
           @blur="emit('update:label', localName)"
         />
-      </div>
+      </label>
 
-      <div class="flex flex-1 min-w-0 items-center gap-2">
+      <label class="flex min-w-0 items-center gap-2">
         <Key class="w-4 h-4 shrink-0 text-base-content/60" />
+        <span class="shrink-0 text-xs text-base-content/60">{{ t('characterImage.item.key') }}</span>
         <input
           type="text"
           class="input input-xs flex-1 min-w-0 font-mono"
@@ -24,12 +26,14 @@
           @input="handleKeyInput"
           @blur="handleKeyBlur"
         />
-      </div>
+      </label>
     </div>
 
     <p v-if="keyError" class="text-xs text-error">
       {{ t(KEY_ERROR_MESSAGES[keyError]) }}
     </p>
+    <p v-else-if="keyLocked" class="text-xs text-base-content/60">{{ t('characterImage.item.keyLocked') }}</p>
+    <p v-else-if="renamed" class="text-xs text-warning">{{ t('characterImage.item.keyRenamed') }}</p>
   </div>
 </template>
 
@@ -44,9 +48,10 @@
   const props = defineProps<{
     emotionKey: string
     label: string
-    isDefaultWarning?: boolean
     /** キーを変更できないか (default は固定) */
     keyLocked?: boolean
+    /** 保存すると、キーが変わるか */
+    renamed?: boolean
     /** 入力されたキーの検証。問題なければ null */
     validateKey?: (key: string) => EmotionKeyError | null
   }>()

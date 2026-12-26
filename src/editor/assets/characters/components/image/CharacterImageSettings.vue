@@ -32,7 +32,6 @@
     ref="editModalRef"
     :model-value="currentImages"
     :selected-item-key="selectedItemKey"
-    :is-default-filled="isDefaultFilled"
     @update="handleUpdateEmotion"
   />
 </template>
@@ -66,8 +65,6 @@
 
   // 現在の画像データ
   const currentImages = computed(() => props.modelValue ?? CharacterImageSetSchema.parse({}))
-
-  const isDefaultFilled = computed(() => currentImages.value['default']?.src.some((v) => v.trim() !== '') ?? false)
 
   // Store への書き込み
   const pushImages = (newImages: CharacterImageSetType) => {

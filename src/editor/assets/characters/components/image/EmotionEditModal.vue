@@ -3,40 +3,40 @@
   <BaseEditDialog
     ref="baseDialog"
     :title="t('characterImage.editModal.title')"
-    icon="Info"
+    icon="Smile"
+    persistent
     :help-title="t('characterImage.help.title')"
     @save="handleSave"
   >
     <template #help>
       <ImageSettingsInfo />
     </template>
-    <div v-if="draftKey && draftItem" class="space-y-2">
+    <div v-if="draftKey && draftItem" class="flex-1 min-h-0 overflow-y-auto space-y-3 pr-1">
       <EmotionImageItem
         :emotion-key="draftKey"
         :label="draftItem.label ?? ''"
-        :is-default-warning="draftKey === 'default' && !props.isDefaultFilled"
         :key-locked="originalKey === 'default'"
+        :renamed="draftKey !== originalKey"
         :validate-key="validateKey"
         @update:label="updateLabel"
         @rename="updateKey"
       />
-      <div class="grid grid-cols-2 gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <EmotionLayerEditor
           :src="draftItem.src"
           :emotion-key="draftKey"
-          :selected-item-key="selectedItemKey ?? 'default'"
+          :selected-item-key="selectedItemKey ?? ''"
           @update:src="updateSrc"
         />
+        <!-- レイヤーが増えても、合成プレビューを見ながら調整できるように固定する -->
         <EmotionAnimationEditor
+          class="sm:sticky sm:top-0 sm:self-start"
           :emotion-key="draftKey"
           :src="draftItem.src"
           :animation="draftItem.animation"
           @update:animation="updateAnimation"
         />
       </div>
-    </div>
-    <div v-else class="flex items-center justify-center h-32 text-base-content/60 text-sm">
-      {{ t('characterImage.editModal.noneSelected') }}
     </div>
   </BaseEditDialog>
 </template>
@@ -58,7 +58,6 @@
   const props = defineProps<{
     modelValue: CharacterImageSetType
     selectedItemKey: string | null
-    isDefaultFilled: boolean
   }>()
 
   // 保存は編集した1キーぶんだけ(キーを変えたときは oldKey → newKey の付け替え)。追加・削除・複製は一覧側(EmotionGrid)の即時操作
@@ -76,7 +75,6 @@
   const handleSave = () => {
     if (!originalKey.value || !draftKey.value || !draftItem.value) return
     emit('update', originalKey.value, draftKey.value, { ...draftItem.value })
-    originalKey.value = draftKey.value // ダイアログが開いたままでも、次の保存が新しいキーを指すように
   }
 
   const showModal = (key: string) => {
@@ -84,7 +82,5 @@
     baseDialog.value?.showModal()
   }
 
-  const closeModal = () => baseDialog.value?.close()
-
-  defineExpose({ showModal, closeModal })
+  defineExpose({ showModal })
 </script>

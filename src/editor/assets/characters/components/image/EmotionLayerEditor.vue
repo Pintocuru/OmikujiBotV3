@@ -1,14 +1,7 @@
 <!-- src/editor/assets/characters/components/image/EmotionLayerEditor.vue -->
 <template>
   <div class="space-y-2">
-    <div class="flex items-center gap-1 mb-1">
-      <div class="text-xs font-medium text-base-content/60">{{ t('characterImage.layer.title') }}</div>
-    </div>
-
-    <button type="button" class="btn btn-sm btn-secondary gap-2 w-full" @click="handleAddLayer">
-      <Plus class="w-4 h-4" />
-      {{ t('characterImage.layer.add') }}
-    </button>
+    <div class="text-xs font-medium text-base-content/60">{{ t('characterImage.layer.title') }}</div>
 
     <EmotionLayerRow
       v-for="(layer, index) in layers"
@@ -25,6 +18,11 @@
       @move-down="handleMoveDown(index)"
       @remove="handleRemoveLayer(index)"
     />
+
+    <button type="button" class="btn btn-sm btn-outline gap-2 w-full" @click="handleAddLayer">
+      <Plus class="w-4 h-4" />
+      {{ t('characterImage.layer.add') }}
+    </button>
   </div>
 </template>
 

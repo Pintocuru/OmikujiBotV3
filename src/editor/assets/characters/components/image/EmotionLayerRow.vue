@@ -35,7 +35,10 @@
       />
     </div>
 
-    <div class="flex items-center gap-1">
+    <div class="flex items-center gap-2">
+      <div class="shrink-0">
+        <ImagePreview :layers="path" :width="64" />
+      </div>
       <input
         type="text"
         class="input input-xs flex-1 min-w-0"
@@ -58,8 +61,6 @@
       <TriangleAlert class="w-3.5 h-3.5 shrink-0 mt-0.5" />
       {{ warning }}
     </p>
-
-    <ImagePreview :layers="path" :width="128" />
   </div>
 </template>
 

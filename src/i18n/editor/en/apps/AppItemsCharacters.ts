@@ -10,11 +10,14 @@ export const appItemsCharactersMessages = {
     },
     editModal: {
       title: 'Edit emote image',
-      noneSelected: 'No emote selected',
       confirmDelete: 'Delete "{name}"?',
     },
     item: {
       copyLabel: '{label} (copy)',
+      label: 'Name',
+      key: 'Key',
+      keyLocked: 'The default key cannot be changed.',
+      keyRenamed: 'Renaming the key does not update references in scenarios.',
       keyEmpty: 'Enter a key',
       keyInvalidChar: 'Key cannot contain / or \\',
       keyDuplicate: 'This key is already in use',
