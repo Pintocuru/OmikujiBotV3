@@ -56,7 +56,7 @@
             class="flex items-center gap-1 text-xs text-base-content/60 group-hover:text-primary-content"
             :title="t('keyEditor.currentKey')"
           >
-            <Key class="h-3.5 w-3.5 shrink-0" />
+            <Key class="h-3 w-3 shrink-0" />
             <span class="truncate font-mono">{{ item.key }}</span>
           </div>
           <div v-if="item.description" class="text-xs text-base-content/60 group-hover:text-primary-content truncate">

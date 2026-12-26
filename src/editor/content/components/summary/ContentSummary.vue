@@ -14,9 +14,9 @@
         <!-- キー名(placeholders / characters は key で参照するため表示する) -->
         <div
           v-if="selectedCategory === 'placeholders' || selectedCategory === 'characters'"
-          class="flex items-center gap-1 text-sm text-base-content/60"
+          class="flex items-center gap-1 text-xs text-base-content/60"
         >
-          <Key class="h-4 w-4 shrink-0" />
+          <Key class="h-3 w-3 shrink-0" />
           <span class="truncate font-mono">{{ selectedRecord.key }}</span>
         </div>
 
@@ -26,7 +26,10 @@
 
         <!-- タグ -->
         <div v-if="selectedRecord.tags?.length" class="flex gap-1">
-          <span v-for="tag in selectedRecord.tags" :key="tag" class="badge badge-sm badge-outline">{{ tag }}</span>
+          <span v-for="tag in selectedRecord.tags" :key="tag" class="badge badge-sm">
+            <Tags class="w-3 h-3 shrink-0 opacity-50" aria-hidden="true" />
+            {{ tag }}</span
+          >
         </div>
       </section>
     </SettingItem>
@@ -46,6 +49,7 @@
   import CharacterSummary from './CharacterSummary.vue'
   import SettingItem from '@/editor/parts/SettingItem.vue'
   import { useSelectedRecord } from '../../composables/useSelectedRecord'
+  import { Tags } from '@lucide/vue'
 
   const { selectedCategory, selectedItemKey } = storeToRefs(useNavigationStore())
   const { selectedRecord } = useSelectedRecord()
