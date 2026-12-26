@@ -52,8 +52,8 @@ export const commentTriggerMessages = {
     label: 'プラグイン稼働',
     description: 'おみくじBOTプラグインV3が稼働しているかどうか',
     options: {
-      connected: '稼働中のみ',
-      offline: '未稼働のみ',
+      connected: { label: '稼働中', description: 'プラグインが稼働しているときだけ発動' },
+      offline: { label: '未稼働', description: 'プラグインが稼働していないときだけ発動' },
     },
   },
   triggerTimeRange: {

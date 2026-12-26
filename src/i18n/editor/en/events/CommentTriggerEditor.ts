@@ -23,8 +23,8 @@ export const commentTriggerMessages = {
     label: 'Server condition',
     description: 'Choose which state triggers',
     options: {
-      connected: 'Connected only',
-      offline: 'Offline only',
+      connected: { label: 'Connected', description: 'Only when connected' },
+      offline: { label: 'Offline', description: 'Only when offline' },
     },
   },
   triggerTimeRange: {

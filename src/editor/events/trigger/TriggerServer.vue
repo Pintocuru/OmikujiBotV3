@@ -1,33 +1,44 @@
 <!-- src/editor/events/trigger/TriggerServer.vue -->
 <template>
   <SettingItem icon="Activity" labelKey="triggerServer.label" descriptionKey="triggerServer.description">
-    <div class="flex flex-wrap gap-2">
-      <button
-        type="button"
-        v-for="option in options"
-        :key="String(option)"
-        class="badge badge-sm cursor-pointer select-none"
-        :class="modelValue === option ? 'badge-secondary' : 'badge-ghost'"
-        :aria-pressed="modelValue === option"
-        @click="emit('update:modelValue', option)"
-      >
-        {{ t(`triggerServer.options.${option ? 'connected' : 'offline'}`) }}
-      </button>
-    </div>
+    <IconRadioGroup
+      v-model="selected"
+      i18n-prefix="triggerServer.options"
+      :icons="serverIcons"
+      :keys="serverOptions"
+      color="secondary"
+    />
   </SettingItem>
 </template>
 
 <script setup lang="ts">
-  import { useI18n } from 'vue-i18n'
+  import { computed } from 'vue'
   import SettingItem from '@/editor/parts/SettingItem.vue'
+  import IconRadioGroup from '@/editor/parts/IconRadioGroup.vue'
+  import type { LucideIconName } from '@/common/LucideIcon/useLucideIcon'
 
-  defineProps<{
+  const props = defineProps<{
     modelValue: boolean
   }>()
 
-  const { t } = useI18n()
-  const options = [true, false] as const
   const emit = defineEmits<{
     'update:modelValue': [value: boolean]
   }>()
+
+  const serverOptions = ['connected', 'offline'] as const
+  type ServerOption = (typeof serverOptions)[number]
+
+  const serverIcons: Record<ServerOption, LucideIconName> = {
+    connected: 'Power',
+    offline: 'PowerOff',
+  }
+
+  // 保存形式は boolean のまま、選択UIのキーと相互変換する
+  const selected = computed<ServerOption | ''>({
+    get: () => (props.modelValue ? 'connected' : 'offline'),
+    set: (value) => {
+      if (value === '') return
+      emit('update:modelValue', value === 'connected')
+    },
+  })
 </script>

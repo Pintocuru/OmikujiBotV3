@@ -110,6 +110,8 @@ export const lucideIconMap = {
   TriangleAlert: L.TriangleAlert,
   Shield: L.Shield,
   Ban: L.Ban,
+  Power: L.Power,
+  PowerOff: L.PowerOff,
 
   // ── 演出・装飾(ゲーム・キャラ・遊び心) ──
   Trophy: L.Trophy,
