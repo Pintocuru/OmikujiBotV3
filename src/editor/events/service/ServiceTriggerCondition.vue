@@ -8,6 +8,7 @@
         i18n-prefix="mapText.serviceCondition"
         :icons="comparisonIcons"
         :keys="comparisonOptions"
+        color="secondary"
       />
     </div>
 
