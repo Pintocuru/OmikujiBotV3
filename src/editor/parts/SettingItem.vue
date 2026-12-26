@@ -13,6 +13,15 @@
 
         <span>{{ label }}</span>
 
+        <!-- vertical のときはラベルの右隣に description(長い場合は省略し、ボタン類は右端に残す) -->
+        <span
+          v-if="description && isVertical"
+          class="min-w-0 flex-1 truncate text-xs font-normal text-base-content/60"
+          :title="description"
+        >
+          {{ description }}
+        </span>
+
         <span v-if="showWarning" :title="t('appInfoEditor.settings.common.warning')">
           <AlertTriangle class="w-4 h-4 text-error" />
         </span>
@@ -34,7 +43,8 @@
         <IconButton v-if="showEdit" action="edit" size="sm" variant="secondary" @click="$emit('edit')" />
       </div>
 
-      <span v-if="description" class="text-xs line-clamp-3 wrap-break-word" :title="description">
+      <!-- horizontal のときは従来どおりラベルの下に description -->
+      <span v-if="description && !isVertical" class="text-xs line-clamp-3 wrap-break-word" :title="description">
         {{ description }}
       </span>
     </div>
