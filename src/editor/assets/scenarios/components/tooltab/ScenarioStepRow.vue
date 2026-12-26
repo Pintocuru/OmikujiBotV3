@@ -45,7 +45,7 @@
       case 'variable':
         return oneLine(step.message)
       case 'sound':
-        return step.soundPath || (step.sound ? t(`mapText.sound.${step.sound}`) : '')
+        return step.soundPath || step.sound || ''
       case 'wordParty':
         return step.wordPartyId
       case 'gameScript': {

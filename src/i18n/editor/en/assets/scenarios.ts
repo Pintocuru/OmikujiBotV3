@@ -65,6 +65,12 @@ export const scenarioStepMessages = {
       customLabel: 'Custom sound',
       customDesc: 'Path relative to sounds/',
       customPlaceholder: 'e.g. MySounds/custom.mp3',
+      categories: {
+        pop: 'Pop',
+        notice: 'Notices & decisions',
+        celebrate: 'Celebration',
+        fail: 'Failure & warnings',
+      },
     },
     wordParty: {
       idDesc: 'WordParty ID',

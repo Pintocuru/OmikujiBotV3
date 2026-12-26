@@ -171,7 +171,7 @@
         summary = oneLine(step.message)
         break
       case 'sound':
-        summary = step.soundPath || (step.sound ? t(`mapText.sound.${step.sound}`) : '')
+        summary = step.soundPath || step.sound || ''
         break
       case 'wordParty':
         summary = step.wordPartyId || t('scenarioEffects.wordPartyUnset')

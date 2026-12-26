@@ -74,6 +74,12 @@ export const scenarioStepMessages = {
       customLabel: 'カスタムサウンド',
       customDesc: 'sounds/ からの相対パス',
       customPlaceholder: '例: MySounds/custom.mp3',
+      categories: {
+        pop: 'ポップ系',
+        notice: 'お知らせ・決定系',
+        celebrate: 'お祝い系',
+        fail: '失敗・警告系',
+      },
     },
     wordParty: {
       idDesc: 'WordPartyのID',
