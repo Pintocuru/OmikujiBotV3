@@ -1,16 +1,29 @@
 <!-- src/editor/content/components/top/TopCharacterSection.vue -->
-<!-- TOPページ: キャラクター一覧(画像つき。並び替え不可) -->
+<!-- TOPページ: キャラクター一覧(画像つき。ドラッグハンドルで並び替え可能) -->
 <template>
   <section v-if="characterCards.length > 0" class="card bg-base-200 p-4 space-y-1.5">
-    <TopCategoryHeader
-      :icon="categoryContentMap.characters.icon"
-      :title="t('categories.characters.label')"
-      :description="t('topPage.guide.characters')"
-      :count="characterCards.length"
-      help-topic="characters"
-    />
+    <div class="flex items-start gap-2">
+      <div class="min-w-0 flex-1">
+        <TopCategoryHeader
+          :icon="categoryContentMap.characters.icon"
+          :title="t('categories.characters.label')"
+          :description="t('topPage.guide.characters')"
+          :count="characterCards.length"
+          help-topic="characters"
+        />
+      </div>
+      <TopUntaggedBadge :count="untaggedCount" />
+    </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-1.5">
+    <!-- ドロップ後、並び順を reorderAssets で order に反映(サイドバーのドラッグと同じ) -->
+    <VueDraggable
+      :model-value="characterCards"
+      tag="div"
+      class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-1.5"
+      :animation="150"
+      handle=".top-drag-handle"
+      @update:model-value="onDrag"
+    >
       <div
         v-for="{ character, layers } in characterCards"
         :key="character.key"
@@ -18,6 +31,10 @@
         :class="{ 'opacity-40': isDimmed(character) }"
         @click="goToItem('characters', character.key)"
       >
+        <!-- 並び替えハンドル -->
+        <div class="top-drag-handle shrink-0 cursor-move opacity-40 group-hover:opacity-80" @click.stop>
+          <GripVertical class="w-4 h-4" />
+        </div>
         <div class="w-10 h-10 shrink-0 rounded-md overflow-hidden bg-base-300">
           <LayerImage v-if="layers.length > 0" :layers="layers" size="100%" />
         </div>
@@ -45,30 +62,34 @@
           @remove="removeCharacter(character.key, character.displayName || character.name)"
         />
       </div>
-    </div>
+    </VueDraggable>
   </section>
 </template>
 
 <script setup lang="ts">
   import { computed } from 'vue'
   import { useI18n } from 'vue-i18n'
-  import { UserRound } from '@lucide/vue'
+  import { VueDraggable } from 'vue-draggable-plus'
+  import { GripVertical, UserRound } from '@lucide/vue'
   import type { CategoryType, CharacterType } from '@/types/OmikujiData'
   import { categoryContentMap } from '@/editor/maps/category/CategoryContentMap'
   import LayerImage from '@/common/LayerImage/LayerImage.vue'
   import { sortByOrder } from '@/editor/helpers/sortByOrder'
   import { useGetAssetData } from '@/editor/stores/useGetAssetData'
+  import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
   import { useItemActions } from '@/editor/helpers/useItemActions'
   import ItemMenu from './ItemMenu.vue'
   import TopCategoryHeader from '@/editor/parts/TopCategoryHeader.vue'
   import { useTagFilter } from '@/editor/sidebar/composables/useTagFilter'
   import TopTagChips from './TopTagChips.vue'
+  import TopUntaggedBadge from './TopUntaggedBadge.vue'
 
   const emit = defineEmits<{
     edit: [category: CategoryType, key: string]
   }>()
 
   const { t } = useI18n()
+  const omikujiStore = useOmikujiStore()
   const { getAssets } = useGetAssetData()
   const { goToItem, duplicateCharacter, removeCharacter } = useItemActions()
   const { isDimmed } = useTagFilter()
@@ -86,4 +107,16 @@
       layers: characterImage(character),
     }))
   )
+
+  const untaggedCount = computed(
+    () => characterCards.value.filter(({ character }) => character.tags.length === 0).length
+  )
+
+  // ドラッグ後の並び順を order に反映
+  const onDrag = (ordered: typeof characterCards.value) => {
+    omikujiStore.reorderAssets(
+      'characters',
+      ordered.map(({ character }) => character.key)
+    )
+  }
 </script>

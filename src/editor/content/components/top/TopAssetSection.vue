@@ -1,5 +1,5 @@
 <!-- src/editor/content/components/top/TopAssetSection.vue -->
-<!-- TOPページ: assets の1カテゴリ分(mikuji / scenarios / placeholders)。普段は折りたたみ、タグの付け忘れ点検用 -->
+<!-- TOPページ: assets の1カテゴリ分(mikuji / scenarios / placeholders)。普段は折りたたみ、タグの付け忘れ点検用。ドラッグハンドルで並び替え可能 -->
 <template>
   <section v-if="items.length > 0" class="card bg-base-200 p-4 space-y-2">
     <!-- 見出し(押すと開閉)。折りたたんだままでも件数とタグなし件数が分かる -->
@@ -23,13 +23,20 @@
           :help-topic="category"
         />
       </div>
-      <span v-if="untaggedCount > 0" class="badge badge-warning badge-sm shrink-0">
-        {{ t('topPage.untaggedCount', { count: untaggedCount }) }}
-      </span>
+      <TopUntaggedBadge :count="untaggedCount" />
     </div>
 
     <!-- 一覧(タグ絞り込み中は該当しないものを薄表示。操作は制限しない) -->
-    <div v-if="expanded" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-1.5">
+    <!-- ドロップ後、並び順を reorderAssets で order に反映(サイドバーのドラッグと同じ) -->
+    <VueDraggable
+      v-if="expanded"
+      :model-value="items"
+      tag="div"
+      class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-1.5"
+      :animation="150"
+      handle=".top-drag-handle"
+      @update:model-value="onDrag"
+    >
       <div
         v-for="item in items"
         :key="item.key"
@@ -37,6 +44,10 @@
         :class="{ 'opacity-40': isDimmed(item) }"
         @click="goToItem(category, item.key)"
       >
+        <!-- 並び替えハンドル -->
+        <div class="top-drag-handle shrink-0 cursor-move pt-1 opacity-40 group-hover:opacity-80" @click.stop>
+          <GripVertical class="w-4 h-4" />
+        </div>
         <div class="min-w-0 flex-1">
           <div class="text-base font-bold truncate">{{ item.name || item.key }}</div>
           <div v-if="item.description" class="text-xs text-base-content/60 group-hover:text-primary-content truncate">
@@ -50,24 +61,27 @@
           @remove="removeAssetItem(category, item.key, item.name)"
         />
       </div>
-    </div>
+    </VueDraggable>
   </section>
 </template>
 
 <script setup lang="ts">
   import { computed, ref } from 'vue'
   import { useI18n } from 'vue-i18n'
-  import { ChevronRight } from '@lucide/vue'
+  import { VueDraggable } from 'vue-draggable-plus'
+  import { ChevronRight, GripVertical } from '@lucide/vue'
   import type { AssetCategoryType, CategoryType } from '@/types/OmikujiData'
   import type { BaseRecordType } from '@/types/core'
   import { categoryContentMap } from '@/editor/maps/category/CategoryContentMap'
   import { sortByOrder } from '@/editor/helpers/sortByOrder'
   import { useGetAssetData } from '@/editor/stores/useGetAssetData'
+  import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
   import { useTagFilter } from '@/editor/sidebar/composables/useTagFilter'
   import TopCategoryHeader from '@/editor/parts/TopCategoryHeader.vue'
   import { useItemActions } from '@/editor/helpers/useItemActions'
   import ItemMenu from './ItemMenu.vue'
   import TopTagChips from './TopTagChips.vue'
+  import TopUntaggedBadge from './TopUntaggedBadge.vue'
 
   const props = defineProps<{
     category: Exclude<AssetCategoryType, 'characters'>
@@ -78,6 +92,7 @@
   }>()
 
   const { t } = useI18n()
+  const omikujiStore = useOmikujiStore()
   const { getAssets } = useGetAssetData()
   const { isDimmed } = useTagFilter()
   const { goToItem, duplicateAssetItem, removeAssetItem } = useItemActions()
@@ -89,4 +104,12 @@
   const items = computed<BaseRecordType[]>(() => sortByOrder(Object.values(getAssets(props.category))))
 
   const untaggedCount = computed(() => items.value.filter((item) => item.tags.length === 0).length)
+
+  // ドラッグ後の並び順を order に反映
+  const onDrag = (ordered: BaseRecordType[]) => {
+    omikujiStore.reorderAssets(
+      props.category,
+      ordered.map((item) => item.key)
+    )
+  }
 </script>

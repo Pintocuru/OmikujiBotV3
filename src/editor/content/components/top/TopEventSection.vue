@@ -2,13 +2,18 @@
 <!-- TOPページ: events の1カテゴリ分。番号=判定の順番。ドラッグハンドルで並び替え可能 -->
 <template>
   <section class="space-y-2">
-    <TopCategoryHeader
-      :icon="categoryContentMap[category].icon"
-      :title="t(`categories.${category}.label`)"
-      :description="t(`topPage.guide.${category}`)"
-      :count="items.length"
-      :help-topic="category"
-    />
+    <div class="flex items-start gap-2">
+      <div class="min-w-0 flex-1">
+        <TopCategoryHeader
+          :icon="categoryContentMap[category].icon"
+          :title="t(`categories.${category}.label`)"
+          :description="t(`topPage.guide.${category}`)"
+          :count="items.length"
+          :help-topic="category"
+        />
+      </div>
+      <TopUntaggedBadge :count="untaggedCount" />
+    </div>
 
     <!-- ドロップ後、並び順を reorderEvents で配列に反映(サイドバーのドラッグと同じ) -->
     <VueDraggable
@@ -44,7 +49,7 @@
           <div class="text-xs text-base-content/60 group-hover:text-primary-content truncate">
             {{ event.description }}
           </div>
-          <TopTagChips :tags="event.tags" hide-untagged />
+          <TopTagChips :tags="event.tags" />
         </div>
         <ItemMenu
           @edit="emit('edit', category, event.id)"
@@ -71,6 +76,7 @@
   import TopCategoryHeader from '@/editor/parts/TopCategoryHeader.vue'
   import { useTagFilter } from '@/editor/sidebar/composables/useTagFilter'
   import TopTagChips from './TopTagChips.vue'
+  import TopUntaggedBadge from './TopUntaggedBadge.vue'
 
   const props = defineProps<{
     category: EventCategoryType
@@ -88,6 +94,8 @@
 
   // events は「配列の並び」が正(サイドバーと同じ)
   const items = computed<BaseRecordType[]>(() => [...getEvents(props.category)])
+
+  const untaggedCount = computed(() => items.value.filter((item) => item.tags.length === 0).length)
 
   // ドラッグ後の並び順を配列に反映
   const onDrag = (ordered: BaseRecordType[]) => {
