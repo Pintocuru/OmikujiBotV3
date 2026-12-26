@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import { defineStore } from 'pinia'
 import { OmikujiDataSchema, OmikujiDataType } from '@/types/OmikujiData/'
+import { useDataHistory } from './composables/useDataHistory'
 import { useDataIO } from './composables/useDataIO'
 import { useDataMerge } from './composables/useDataMerge'
 import { useAssetCRUD } from './composables/useAssetCRUD'
@@ -26,10 +27,8 @@ export const useOmikujiStore = defineStore('omikuji', () => {
   const hasChanged = ref(false)
   // 読み込み時に除外した要素・既定値に戻したフィールド。保存すると除外分は消えるため、保存済みになったら空にする
   const loadIssues = ref<ParseIssue[]>([])
-  const resetChangeState = () => {
-    hasChanged.value = false
-    loadIssues.value = []
-  }
+  // Undo / Redo
+  const history = useDataHistory(data, hasChanged, loadIssues)
 
   // 読み込んだデータの種類
   const dataSource = ref<DataSource>('unknown')
@@ -55,11 +54,17 @@ export const useOmikujiStore = defineStore('omikuji', () => {
   // カテゴリ単位の置き換え(JSON直接編集)
   const categoryReplace = useCategoryReplace(data, hasChanged)
 
+  const { step, resetting } = history
+
   return {
     // コアデータ
     data,
     hasChanged,
-    resetChangeState,
+    resetChangeState: history.markSaved,
+    undo: history.undo,
+    redo: history.redo,
+    canUndo: history.canUndo,
+    canRedo: history.canRedo,
     loadIssues,
     dataSource,
 
@@ -80,5 +85,19 @@ export const useOmikujiStore = defineStore('omikuji', () => {
     ...assetSort,
     ...settingsOps,
     ...categoryReplace,
+
+    // 以下は上の定義を上書きして、履歴の区切りを付ける
+    loadData: resetting(dataIO.loadData),
+    openLocalOmikujiData: resetting(dataIO.openLocalOmikujiData),
+    mergeDataSets: step(dataMerge.mergeDataSets),
+    replaceCategory: step(categoryReplace.replaceCategory),
+    addEvent: step(eventCRUD.addEvent) as typeof eventCRUD.addEvent,
+    removeEvent: step(eventCRUD.removeEvent) as typeof eventCRUD.removeEvent,
+    duplicateEvent: step(eventCRUD.duplicateEvent) as typeof eventCRUD.duplicateEvent,
+    addAsset: step(assetCRUD.addAsset) as typeof assetCRUD.addAsset,
+    removeAsset: step(assetCRUD.removeAsset) as typeof assetCRUD.removeAsset,
+    duplicateAsset: step(assetCRUD.duplicateAsset) as typeof assetCRUD.duplicateAsset,
+    reorderEvents: step(eventSort.reorderEvents),
+    reorderAssets: step(assetSort.reorderAssets),
   }
 })

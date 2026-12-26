@@ -36,6 +36,27 @@
       <button
         type="button"
         class="btn btn-sm btn-square btn-ghost"
+        :disabled="!canUndo"
+        :title="t('shell.navigation.undo')"
+        :aria-label="t('shell.navigation.undo')"
+        @click="omikujiStore.undo()"
+      >
+        <Undo2 class="h-4 w-4" />
+      </button>
+      <button
+        type="button"
+        class="btn btn-sm btn-square btn-ghost"
+        :disabled="!canRedo"
+        :title="t('shell.navigation.redo')"
+        :aria-label="t('shell.navigation.redo')"
+        @click="omikujiStore.redo()"
+      >
+        <Redo2 class="h-4 w-4" />
+      </button>
+      <div class="mx-1 h-5 w-px bg-base-300" aria-hidden="true"></div>
+      <button
+        type="button"
+        class="btn btn-sm btn-square btn-ghost"
         :disabled="!canGoBack"
         :title="t('shell.navigation.back')"
         :aria-label="t('shell.navigation.back')"
@@ -61,15 +82,21 @@
   import { computed } from 'vue'
   import { storeToRefs } from 'pinia'
   import { useI18n } from 'vue-i18n'
-  import { ArrowLeft, ArrowRight, ChevronRight, Home } from '@lucide/vue'
+  import { ArrowLeft, ArrowRight, ChevronRight, Home, Redo2, Undo2 } from '@lucide/vue'
   import { useNavigationStore } from '@/editor/stores/useNavigationStore'
   import { categoryContentMap } from '@/editor/maps/category/CategoryContentMap'
   import { resolveLucideIcon } from '@/common/LucideIcon/useLucideIcon'
+  import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
+  import { useUndoShortcuts } from './useUndoShortcuts'
   import TopGuideHelp from '@/editor/content/components/top/TopGuideHelp.vue'
 
   const { t } = useI18n()
   const navigationStore = useNavigationStore()
   const { canGoBack, canGoForward, isTopPage, selectedCategory } = storeToRefs(navigationStore)
+
+  const omikujiStore = useOmikujiStore()
+  const { canUndo, canRedo } = storeToRefs(omikujiStore)
+  useUndoShortcuts(omikujiStore.undo, omikujiStore.redo)
 
   const label = computed(() => (isTopPage.value ? t('topPage.label') : t(`categories.${selectedCategory.value}.label`)))
   const description = computed(() => (isTopPage.value ? '' : t(`categories.${selectedCategory.value}.description`)))

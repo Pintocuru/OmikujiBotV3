@@ -9,7 +9,7 @@ import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
 import { useNavigationStore } from '@/editor/stores/useNavigationStore'
 import { formatJson, getCategoryValue, hasCategoryItem, reissueIds, validateCategoryJson } from './jsonEditCore'
 
-type Backup = { category: DataCategoryType; json: string; hadChanged: boolean }
+type Backup = { category: DataCategoryType; json: string }
 
 export const useJsonEditSession = (category: Ref<DataCategoryType | null>) => {
   const { t } = useI18n()
@@ -69,7 +69,6 @@ export const useJsonEditSession = (category: Ref<DataCategoryType | null>) => {
     backup.value = {
       category: cat,
       json: JSON.stringify(getCategoryValue(data.value, cat)),
-      hadChanged: omikujiStore.hasChanged,
     }
     const value = reissueIds(r.value)
     omikujiStore.replaceCategory(cat, value)
@@ -82,7 +81,6 @@ export const useJsonEditSession = (category: Ref<DataCategoryType | null>) => {
     const b = backup.value
     if (!b) return
     omikujiStore.replaceCategory(b.category, JSON.parse(b.json))
-    omikujiStore.hasChanged = b.hadChanged
     fixSelection(b.category)
     text.value = baseText.value = formatJson(getCategoryValue(data.value, b.category))
     backup.value = null

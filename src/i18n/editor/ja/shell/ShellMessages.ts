@@ -1,7 +1,14 @@
 // src/i18n/editor/ja/shell/ShellMessages.ts
 export const shellMessages = {
   shell: {
-    navigation: { label: 'エディター内ナビゲーション', back: '戻る', forward: '進む', top: 'TOPページへ戻る' },
+    navigation: {
+      label: 'エディター内ナビゲーション',
+      back: '戻る',
+      forward: '進む',
+      top: 'TOPページへ戻る',
+      undo: '元に戻す（Ctrl+Z）',
+      redo: 'やり直す（Ctrl+Shift+Z）',
+    },
     contentTabs: { dev: '開発' },
     topBar: {
       language: '言語(Language)',
