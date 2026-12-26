@@ -1,8 +1,11 @@
 <!-- src/ui/bot/CharacterStage/editor/CharacterStageSlotsEditor.vue -->
 <template>
-  <SettingItem layout="vertical" icon="MessageSquare" labelKey="scenarioStep.messageSettings.slots">
-    <p class="mb-2 text-xs opacity-60">{{ t('uiSettings.characterStage.slots.hint') }}</p>
-
+  <SettingItem
+    layout="vertical"
+    icon="MessageSquare"
+    labelKey="scenarioStep.messageSettings.slots"
+    description-key="uiSettings.characterStage.slots.hint"
+  >
     <!-- 表示秒数 -->
     <div class="mb-3">
       <p class="mb-1 text-sm font-medium">{{ t('uiSettings.slots.characterStage.seconds.title') }}</p>
