@@ -8,7 +8,7 @@
           <h3 class="text-lg font-bold flex items-center gap-2">
             <component :is="IconComponent" v-if="IconComponent" class="w-5 h-5" />
             {{ title }}
-            <!-- タイトルの右側に置くもの(ヘルプボタンなど) -->
+            <!-- タイトルの右側。はてな(ヘルプ)かインフォのどちらか一方だけを置く -->
             <slot name="title-actions" />
           </h3>
           <button
