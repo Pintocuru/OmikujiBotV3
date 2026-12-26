@@ -13,25 +13,23 @@
     <LayerImage :layers="layers" :width="width" :animation="animation" />
   </div>
 
-  <!-- 祖先の transform / overflow の影響を受けないよう、body 直下に出す -->
+  <!-- native dialog で開く。親が dialog(top layer)の中でも、その上に重なる。
+       body へ Teleport した通常要素は z-index を上げても top layer に勝てない -->
   <Teleport to="body">
-    <Transition name="fade">
-      <div
-        v-if="showPreview"
-        ref="overlayRef"
-        role="dialog"
-        aria-modal="true"
-        tabindex="-1"
-        :aria-label="t('common.actions.enlargeImage')"
-        class="fixed inset-0 bg-black/60 flex items-center justify-center z-50 outline-none"
-        @click.self="close"
-      >
-        <div class="relative bg-white rounded overflow-hidden">
+    <dialog
+      ref="dialogRef"
+      :aria-label="t('common.actions.enlargeImage')"
+      class="fixed inset-0 m-0 h-full max-h-none w-full max-w-none bg-black/60 p-0 outline-none backdrop:bg-transparent"
+      @click.self="close"
+      @close="showPreview = false"
+    >
+      <div v-if="showPreview" class="flex h-full items-center justify-center" @click.self="close">
+        <div class="relative overflow-hidden rounded bg-white">
           <!-- 正方形コンテナに object-contain で収め、縦横比を維持したまま潰れないようにする -->
           <LayerImage :layers="layers" :size="256" />
         </div>
       </div>
-    </Transition>
+    </dialog>
   </Teleport>
 </template>
 
@@ -51,7 +49,7 @@
 
   const showPreview = ref(false)
   const triggerRef = ref<HTMLElement | null>(null)
-  const overlayRef = ref<HTMLElement | null>(null)
+  const dialogRef = ref<HTMLDialogElement | null>(null)
 
   const open = () => {
     showPreview.value = true
@@ -60,31 +58,18 @@
     showPreview.value = false
   }
 
-  const onKeyDown = (e: KeyboardEvent) => {
-    if (e.key === 'Escape') close()
-  }
-
+  // Esc は native dialog が処理する(最前面のダイアログだけが閉じる)
   watch(showPreview, async (v) => {
+    await nextTick()
     if (v) {
-      window.addEventListener('keydown', onKeyDown)
-      // キーボード操作で開いたとき、フォーカスをダイアログへ移す(閉じたら、開いた要素へ戻す)
-      await nextTick()
-      overlayRef.value?.focus()
+      if (!dialogRef.value?.open) dialogRef.value?.showModal()
     } else {
-      window.removeEventListener('keydown', onKeyDown)
+      if (dialogRef.value?.open) dialogRef.value.close()
       triggerRef.value?.focus()
     }
   })
-  onBeforeUnmount(() => window.removeEventListener('keydown', onKeyDown))
+  onBeforeUnmount(() => {
+    if (dialogRef.value?.open) dialogRef.value.close()
+  })
 </script>
 
-<style scoped>
-  .fade-enter-active,
-  .fade-leave-active {
-    transition: opacity 0.2s;
-  }
-  .fade-enter-from,
-  .fade-leave-to {
-    opacity: 0;
-  }
-</style>
