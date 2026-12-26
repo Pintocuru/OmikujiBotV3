@@ -7,13 +7,19 @@
       layout="vertical"
       icon="DraftingCompass"
       :label="selectedRecord?.name ?? '—'"
-      :description="
-        selectedCategory === 'placeholders' || selectedCategory === 'characters' ? `key: ${selectedRecord?.key}` : ''
-      "
       show-edit
       @edit="editOpen = true"
     >
       <section v-if="selectedRecord" class="space-y-2">
+        <!-- キー名(placeholders / characters は key で参照するため表示する) -->
+        <div
+          v-if="selectedCategory === 'placeholders' || selectedCategory === 'characters'"
+          class="flex items-center gap-1 text-sm text-base-content/60"
+        >
+          <Key class="h-4 w-4 shrink-0" />
+          <span class="truncate font-mono">{{ selectedRecord.key }}</span>
+        </div>
+
         <div v-if="selectedRecord.description" class="text-sm text-base-content/60">
           {{ selectedRecord.description }}
         </div>
@@ -34,6 +40,7 @@
 <script setup lang="ts">
   import { computed, ref, watch } from 'vue'
   import { storeToRefs } from 'pinia'
+  import { Key } from '@lucide/vue'
   import { useNavigationStore } from '@/editor/stores/useNavigationStore'
   import ItemEditDialog from './ItemEditDialog.vue'
   import CharacterSummary from './CharacterSummary.vue'
