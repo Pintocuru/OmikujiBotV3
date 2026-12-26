@@ -9,6 +9,10 @@
     :persistent="persistent"
     @update:open="onUpdateOpen"
   >
+    <template v-if="$slots['title-actions']" #title-actions>
+      <slot name="title-actions" />
+    </template>
+
     <!-- 本体: 左サイドバー・メイン・右サイドバー。高さは bodyClass で呼び出し側が決める -->
     <div class="flex min-h-0 divide-x divide-base-300" :class="bodyClass">
       <div v-if="$slots['sidebar-left']" class="hidden md:flex w-60 shrink-0 flex-col bg-base-100">

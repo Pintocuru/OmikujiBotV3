@@ -12,7 +12,6 @@
       <SettingItem
         icon="UserRound"
         labelKey="characterService.cards.displayName"
-        descriptionKey="characterService.cards.displayNameDesc"
       >
         <input
           id="character-display-name"

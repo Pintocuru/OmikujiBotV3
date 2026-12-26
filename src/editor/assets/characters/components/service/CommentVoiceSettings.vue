@@ -1,7 +1,7 @@
 <!-- src/editor/assets/characters/components/service/CommentVoiceSettings.vue -->
 <template>
   <!-- BOTコメント表現方法  -->
-  <SettingItem icon="Megaphone" labelKey="characterService.voice.come" descriptionKey="characterService.voice.desc">
+  <SettingItem icon="Megaphone" labelKey="characterService.voice.come">
     <select
       :value="currentDisplayOption.mode"
       @change="updateDisplayField('mode', ($event.target as HTMLSelectElement).value)"
@@ -19,10 +19,7 @@
   <template v-if="currentDisplayOption.mode === 'comment'">
     <!-- 補足説明 -->
     <InformationCard>
-      {{ t('characterService.voice.note1') }}
-      <code class="label bg-accent text-accent-content">{{ t('characterService.voice.noteCode') }}</code>{{
-        t('characterService.voice.note2')
-      }}<br />
+      {{ t('characterService.voice.note1') }}<br />
       {{ t('characterService.voice.seeAlso') }}
       <a
         href="https://onecomme.com/docs/guide/speech"
@@ -32,7 +29,6 @@
       >
         {{ t('characterService.voice.link') }}
       </a>
-      {{ t('characterService.voice.readIt') }}
     </InformationCard>
 
     <!-- 枠のID名 -->

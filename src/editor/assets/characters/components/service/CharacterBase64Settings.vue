@@ -19,7 +19,7 @@
         <div v-if="modelValue.imageBase64" class="relative">
           <img
             :src="modelValue.imageBase64"
-            :alt="t('characterService.base64.alt')"
+            alt=""
             class="h-24 w-24 rounded border-2 border-primary bg-white object-cover"
           />
           <div class="tooltip tooltip-top absolute -top-1 -right-1" :data-tip="t('characterService.base64.reset')">

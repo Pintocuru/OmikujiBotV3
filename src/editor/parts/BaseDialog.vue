@@ -8,6 +8,8 @@
           <h3 class="text-lg font-bold flex items-center gap-2">
             <component :is="IconComponent" v-if="IconComponent" class="w-5 h-5" />
             {{ title }}
+            <!-- タイトルの右側に置くもの(ヘルプボタンなど) -->
+            <slot name="title-actions" />
           </h3>
           <button
             class="btn btn-sm btn-circle btn-ghost shrink-0"

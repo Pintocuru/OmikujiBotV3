@@ -3,7 +3,7 @@
   <div class="flex items-center gap-2">
     <div class="flex-1">
       <div class="flex items-center gap-2">
-        <label class="text-sm text-base-content/60 shrink-0">{{ t('characterImage.item.name') }}</label>
+        <Tag class="w-4 h-4 shrink-0 text-base-content/60" />
         <input
           type="text"
           class="input input-xs flex-1"
@@ -13,7 +13,7 @@
         />
       </div>
       <div class="flex items-center gap-2 mt-1">
-        <label class="text-sm text-base-content/60 shrink-0">{{ t('characterImage.item.keyLabel') }}</label>
+        <Key class="w-4 h-4 shrink-0 text-base-content/60" />
         <input
           type="text"
           class="input input-xs flex-1 font-mono"
@@ -32,6 +32,7 @@
 <script setup lang="ts">
   import { useI18n } from 'vue-i18n'
   import { ref, watch } from 'vue'
+  import { Key, Tag } from '@lucide/vue'
   import type { EmotionKeyError } from './composables/emotionOperations'
 
   const { t } = useI18n()

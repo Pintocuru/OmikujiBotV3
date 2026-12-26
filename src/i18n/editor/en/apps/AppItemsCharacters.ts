@@ -14,8 +14,6 @@ export const appItemsCharactersMessages = {
       confirmDelete: 'Delete "{name}"?',
     },
     item: {
-      name: 'Emotion name',
-      keyLabel: 'Key',
       copyLabel: '{label} (copy)',
       keyEmpty: 'Enter a key',
       keyInvalidChar: 'Key cannot contain / or \\',
@@ -34,9 +32,7 @@ export const appItemsCharactersMessages = {
     preset: { label: 'Preset:' },
     help: {
       title: 'Image setup help',
-      placePre: 'Place image files under',
-      placeCode: ' images/[character ID] ',
-      placePost: 'in advance (e.g. images/chocolate/default.webp)',
+      place: 'Place image files under {code} in advance (e.g. images/chocolate/default.webp)',
       detect:
         '"{button}" searches for the first image as "characterID/emotionKey.ext" and fills the path. Extension order: webp → png → gif → jpg → jpeg → svg → webm → mp4.',
       status:
@@ -49,19 +45,14 @@ export const appItemsCharactersMessages = {
     base64: {
       label: 'OneComme display image',
       desc: 'Stored as Base64',
-      alt: 'Base64 image preview',
       reset: 'Reset Base64 image',
     },
     voice: {
       label: 'OneComme Post',
       come: 'Post method',
-      desc: 'Type of Post',
       note1: 'Create a dedicated frame in OneComme to set readout options per character.',
-      noteCode: '',
-      note2: '',
       seeAlso: 'See also',
       link: 'Using readout',
-      readIt: '',
       frameLabel: 'Frame ID',
       frameDesc: 'Blank uses the topmost OneComme frame',
       voiceNote1: 'Uses the default OneComme readout engine voice.',
@@ -70,7 +61,6 @@ export const appItemsCharactersMessages = {
     cards: {
       edit: 'Edit colors',
       displayName: 'Display character name',
-      displayNameDesc: 'Shown in the Generator',
       colorSample: 'Hello! This is how the colors look',
       colorNames: { name: 'Name', text: 'Body', background: 'Background', accent: 'Accent' },
     },
