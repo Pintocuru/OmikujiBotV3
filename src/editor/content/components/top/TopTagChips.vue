@@ -10,7 +10,6 @@
       class="badge badge-xs cursor-pointer"
       :class="selectedTag === tag ? 'badge-primary' : 'badge-ghost'"
       :title="selectedTag === tag ? t('navigation.tagFilter.clearTip') : tag"
-      @click.stop="selectedTag === tag ? clearTag() : setTag(tag)"
     >
       <Tags v-if="tags.length > 0" class="w-3 h-3 shrink-0 opacity-50" aria-hidden="true" />
       {{ tag }}
@@ -38,5 +37,5 @@
   }>()
 
   const { t } = useI18n()
-  const { selectedTag, setTag, clearTag } = useTagFilter()
+  const { selectedTag } = useTagFilter()
 </script>
