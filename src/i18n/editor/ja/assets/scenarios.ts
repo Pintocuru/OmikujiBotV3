@@ -47,7 +47,8 @@ export const scenarioStepMessages = {
       insertKey: '{ph} を挿入',
     },
     messageSettings: {
-      post: 'わんコメへ投稿・読み上げする',
+      post: 'わんコメ投稿',
+      postInfo: 'わんコメで読み上げやコメントの表示を行います',
       message: 'メッセージ',
       slots: '表示内容の項目',
       noPost: 'このUIには投稿を表示するメッセージはありません',

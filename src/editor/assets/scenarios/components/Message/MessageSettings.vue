@@ -48,7 +48,12 @@
     </div>
 
     <!-- わんコメへの投稿 ON/OFF (postSlots を宣言した UI だけ) -->
-    <SettingItem v-if="spec?.postSlots?.length" icon="Megaphone" labelKey="scenarioStep.messageSettings.post">
+    <SettingItem
+      v-if="spec?.postSlots?.length"
+      icon="Megaphone"
+      labelKey="scenarioStep.messageSettings.post"
+      descriptionKey="scenarioStep.messageSettings.postInfo"
+    >
       <input
         type="checkbox"
         class="toggle toggle-primary"
