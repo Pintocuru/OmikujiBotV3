@@ -49,12 +49,9 @@ export const scenarioStepMessages = {
     messageSettings: {
       post: 'わんコメ投稿',
       postInfo: 'わんコメで読み上げやコメントの表示を行います',
-      message: 'メッセージ',
       slots: '表示内容の項目',
       noPost: 'このUIには投稿を表示するメッセージはありません',
       unknownSlots: 'このUIにない項目があります(無視されます): {keys}',
-      messageInfo:
-        "{'<<'}user>> などの予約語・定義済み・インラインランダムが使えます。\n変数の表示は [[変数名]]。詳細はドキュメントへ。",
     },
     postSettings: {
       message: '投稿文',

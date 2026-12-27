@@ -15,7 +15,6 @@ export const navigationSidebarNavigationMessages = {
     tagFilter: {
       label: 'Filter by tag',
       untagged: 'No tag',
-      untaggedTip: 'Show only items without tags',
       count: '{matched} of {total} match',
       clearTip: 'Clear selection',
       expandTip: 'Show remaining tags',

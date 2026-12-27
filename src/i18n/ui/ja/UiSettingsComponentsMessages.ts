@@ -95,7 +95,6 @@ export const uiSettingsComponents = {
     layout: {
       label: 'レイアウト',
       description: 'ジェネレーターで使用するレイアウト',
-      mismatch: 'データが不一致です: {details}',
     },
     unused: {
       label: '未使用UIの設定',
