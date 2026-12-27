@@ -10,12 +10,23 @@ vi.mock('@server/core/services/userStatsStore', () => ({
   getUserStatsTag: async (userId: string, key: string) => tags.get(`${userId}:${key}`),
 }))
 
-import { clearCommentFilters, runCommentFilters, setCommentFilterRules, COMMENT_FILTER_RULE_TTL_MS } from './commentFilters'
+import {
+  clearCommentFilters,
+  runCommentFilters,
+  setCommentFilterRules,
+  COMMENT_FILTER_RULE_TTL_MS,
+} from './commentFilters'
 
 function comment(): Comment {
   return {
     id: 'c1',
-    data: { comment: 'こんにちは', speechText: 'こんにちは', name: '元の名前', displayName: '元の名前', nickname: '元の名前' },
+    data: {
+      comment: 'こんにちは',
+      speechText: 'こんにちは',
+      name: '元の名前',
+      displayName: '元の名前',
+      nickname: '元の名前',
+    },
   } as Comment
 }
 
@@ -124,5 +135,150 @@ describe('setCommentFilterRules: 有効期間と所有者', () => {
     setCommentFilterRules('ownerB', [hideRule], 1000)
     tags.set('user1:contestRank', '映す価値なし')
     await expect(runCommentFilters(comment(), omiken(), 1000)).resolves.toBe(false)
+  })
+})
+
+describe('runCommentFilters: 条件 oneOf / atLeast', () => {
+  const oneOfRule: CommentFilterRuleType = {
+    when: { tagKey: 'madnessMountain', oneOf: ['七合目', '九合目', '山頂'] },
+    action: { type: 'appendText', text: 'てけり' },
+  }
+  const atLeastRule: CommentFilterRuleType = {
+    when: { tagKey: 'level', atLeast: 3 },
+    action: { type: 'hide' },
+  }
+
+  it('oneOf: 候補のどれかに一致したら実行する', async () => {
+    setCommentFilterRules('owner', [oneOfRule], 1000)
+    tags.set('user1:madnessMountain', '九合目')
+    const result = await runCommentFilters(comment(), omiken(), 1000)
+    if (result !== false) expect(result.data.comment).toBe('こんにちはてけり')
+  })
+
+  it('oneOf: 候補に無ければ素通しする', async () => {
+    setCommentFilterRules('owner', [oneOfRule], 1000)
+    tags.set('user1:madnessMountain', '五合目')
+    const input = comment()
+    await expect(runCommentFilters(input, omiken(), 1000)).resolves.toBe(input)
+    expect(input.data.comment).toBe('こんにちは')
+  })
+
+  it('atLeast: 数値タグが閾値以上なら実行する', async () => {
+    setCommentFilterRules('owner', [atLeastRule], 1000)
+    tags.set('user1:level', '3')
+    await expect(runCommentFilters(comment(), omiken(), 1000)).resolves.toBe(false)
+  })
+
+  it('atLeast: 閾値未満・数値でないタグは素通しする', async () => {
+    setCommentFilterRules('owner', [atLeastRule], 1000)
+    tags.set('user1:level', '2')
+    const input = comment()
+    await expect(runCommentFilters(input, omiken(), 1000)).resolves.toBe(input)
+    tags.set('user1:level', '七合目')
+    const input2 = comment()
+    await expect(runCommentFilters(input2, omiken(), 1000)).resolves.toBe(input2)
+  })
+})
+
+describe('runCommentFilters: 本文加工', () => {
+  const whenMad: CommentFilterRuleType['when'] = { tagKey: 'madnessMountain', equals: '七合目' }
+
+  beforeEach(() => {
+    tags.set('user1:madnessMountain', '七合目')
+  })
+
+  it('replaceText: 語彙置換を表示と読み上げの両方に適用する', async () => {
+    setCommentFilterRules(
+      'owner',
+      [{ when: whenMad, action: { type: 'replaceText', replacements: [{ from: 'こんにちは', to: '山が呼ぶ' }] } }],
+      1000
+    )
+    const result = await runCommentFilters(comment(), omiken(), 1000)
+    if (result !== false) {
+      expect(result.data.comment).toBe('山が呼ぶ')
+      expect(result.data.speechText).toBe('山が呼ぶ')
+    }
+  })
+
+  it('appendText: 末尾に足す。probability 0 では足さない', async () => {
+    setCommentFilterRules('owner', [{ when: whenMad, action: { type: 'appendText', text: '。てけり' } }], 1000)
+    const result = await runCommentFilters(comment(), omiken(), 1000)
+    if (result !== false) expect(result.data.comment).toBe('こんにちは。てけり')
+
+    setCommentFilterRules(
+      'owner',
+      [{ when: whenMad, action: { type: 'appendText', text: '。てけり', probability: 0 } }],
+      1000
+    )
+    const result2 = await runCommentFilters(comment(), omiken(), 1000, () => 0)
+    if (result2 !== false) expect(result2.data.comment).toBe('こんにちは')
+  })
+
+  it('repeatTail: 末尾の文字を繰り返す', async () => {
+    setCommentFilterRules('owner', [{ when: whenMad, action: { type: 'repeatTail', chars: 2, times: 2 } }], 1000)
+    const result = await runCommentFilters(comment(), omiken(), 1000)
+    if (result !== false) expect(result.data.comment).toBe('こんにちはちはちは')
+  })
+
+  it('erodeText: rate 1 で全文伏せ、rate 0 で素通し。空白は残す', async () => {
+    setCommentFilterRules('owner', [{ when: whenMad, action: { type: 'erodeText', rate: 1, replacement: '・' } }], 1000)
+    const input = comment()
+    input.data.comment = 'あ い'
+    input.data.speechText = 'あ い'
+    const result = await runCommentFilters(input, omiken(), 1000, () => 0)
+    if (result !== false) {
+      expect(result.data.comment).toBe('・ ・')
+      expect(result.data.speechText).toBe('・ ・')
+    }
+
+    setCommentFilterRules('owner', [{ when: whenMad, action: { type: 'erodeText', rate: 0, replacement: '・' } }], 1000)
+    const result2 = await runCommentFilters(comment(), omiken(), 1000, () => 0)
+    if (result2 !== false) expect(result2.data.comment).toBe('こんにちは')
+  })
+
+  it('erodeText: 乱数で文字ごとに判定する (注入した乱数で決定的)', async () => {
+    setCommentFilterRules(
+      'owner',
+      [{ when: whenMad, action: { type: 'erodeText', rate: 0.5, replacement: 'り' } }],
+      1000
+    )
+    const rolls = [0.1, 0.9, 0.1, 0.9, 0.1]
+    let index = 0
+    const result = await runCommentFilters(comment(), omiken(), 1000, () => rolls[index++ % rolls.length])
+    if (result !== false) {
+      expect(result.data.comment).toBe('りんりちり')
+      // 表示と読み上げの原文が同じなら加工結果も同じ
+      expect(result.data.speechText).toBe('りんりちり')
+    }
+  })
+
+  it('muteSpeech: 読み上げだけ空にし、表示は残す', async () => {
+    setCommentFilterRules('owner', [{ when: whenMad, action: { type: 'muteSpeech' } }], 1000)
+    const result = await runCommentFilters(comment(), omiken(), 1000)
+    if (result !== false) {
+      expect(result.data.comment).toBe('こんにちは')
+      expect(result.data.speechText).toBe('')
+    }
+  })
+
+  it('本文加工は重ねがけできる (置換→語尾追加)', async () => {
+    setCommentFilterRules(
+      'owner',
+      [
+        { when: whenMad, action: { type: 'replaceText', replacements: [{ from: 'こんにちは', to: '山' }] } },
+        { when: whenMad, action: { type: 'appendText', text: 'てけり・り' } },
+      ],
+      1000
+    )
+    const result = await runCommentFilters(comment(), omiken(), 1000)
+    if (result !== false) expect(result.data.comment).toBe('山てけり・り')
+  })
+
+  it('条件に当たらなければ本文加工もしない', async () => {
+    tags.set('user1:madnessMountain', 'ベースキャンプ')
+    setCommentFilterRules('owner', [{ when: whenMad, action: { type: 'erodeText', rate: 1, replacement: '・' } }], 1000)
+    const input = comment()
+    await expect(runCommentFilters(input, omiken(), 1000)).resolves.toBe(input)
+    expect(input.data.comment).toBe('こんにちは')
   })
 })

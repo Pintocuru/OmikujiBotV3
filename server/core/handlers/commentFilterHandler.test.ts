@@ -40,4 +40,45 @@ describe('setRules', () => {
     const result = await setRules({ rules: [] })
     expect(result.code).toBe(400)
   })
+
+  it('本文加工ルールを受け付ける', async () => {
+    const result = await setRules({
+      owner: 'madnessMountain',
+      rules: [
+        {
+          when: { tagKey: 'madnessMountain', oneOf: ['九合目', '山頂'] },
+          action: { type: 'erodeText', rate: 0.5, replacement: 'り' },
+        },
+        {
+          when: { tagKey: 'madnessMountain', equals: '五合目' },
+          action: { type: 'appendText', text: 'てけり', probability: 0.3 },
+        },
+      ],
+    })
+    expect(result.code).toBe(200)
+    expect((result.data as { ruleCount: number }).ruleCount).toBe(2)
+  })
+
+  it('範囲外の確率・侵食率はエラーになる', async () => {
+    const badRate = await setRules({
+      owner: 'madnessMountain',
+      rules: [
+        {
+          when: { tagKey: 'madnessMountain', equals: '山頂' },
+          action: { type: 'erodeText', rate: 2, replacement: 'り' },
+        },
+      ],
+    })
+    expect(badRate.code).toBe(400)
+    const badProbability = await setRules({
+      owner: 'madnessMountain',
+      rules: [
+        {
+          when: { tagKey: 'madnessMountain', equals: '五合目' },
+          action: { type: 'appendText', text: 'てけり', probability: -1 },
+        },
+      ],
+    })
+    expect(badProbability.code).toBe(400)
+  })
 })

@@ -1,24 +1,66 @@
 // src/types/api/commentFilter/CommentFilterApi.ts
 import { z } from 'zod'
 
+const tagKeySchema = z.string().min(1).max(100)
+const tagValueSchema = z.string().min(1).max(200)
+/** 確率 (0〜1)。省略時は必ず実行する */
+const probabilitySchema = z.number().min(0).max(1).optional()
+
 /**
  * コメントフィルタールール (データ定義)
  * プラグインは汎用エンジンで、商品固有の条件・動作は持たない。
  * 商品側の画面 (console など) が、開いている間だけルールを有効化する。
  *
- * 条件: ユーザーのタグ値が一致したとき
- * 動作:
+ * 条件 (when): ユーザーのタグ値で判定する。次のいずれか1つを指定する
+ * - equals: タグ値が一致したとき
+ * - oneOf: タグ値が候補のどれかに一致したとき (段階名のタグで「○○以上」を表すときなど)
+ * - atLeast: タグ値を数値として読み、閾値以上のとき (数値でないタグは不一致)
+ *
+ * 動作 (action):
  * - hide: コメントを消す (filterComment が false を返す)
  * - renameFromTag: 表示名を、指定タグの値に差し替える (タグが無ければ元の名前)
+ * - replaceText: 本文の語彙置換。置換ペアはルールデータで渡す (辞書は商品側が持つ)
+ * - appendText: 本文の末尾に文字列を足す (probability で確率指定可)
+ * - repeatTail: 本文末尾の数文字を繰り返す (probability で確率指定可)
+ * - erodeText: 本文の各文字を指定確率で置換文字に変える (rate 1 で全文伏せ)
+ * - muteSpeech: 読み上げだけ止める (表示は残す)
+ *
+ * 本文加工 (replaceText / appendText / repeatTail / erodeText) は
+ * 表示本文 (comment) と読み上げ文 (speechText) の両方に同じ加工を適用する。
  */
 export const CommentFilterRuleSchema = z.object({
-  when: z.object({
-    tagKey: z.string().min(1).max(100),
-    equals: z.string().min(1).max(200),
-  }),
+  when: z.union([
+    z.object({ tagKey: tagKeySchema, equals: tagValueSchema }),
+    z.object({ tagKey: tagKeySchema, oneOf: z.array(tagValueSchema).min(1).max(50) }),
+    z.object({ tagKey: tagKeySchema, atLeast: z.number() }),
+  ]),
   action: z.discriminatedUnion('type', [
     z.object({ type: z.literal('hide') }),
-    z.object({ type: z.literal('renameFromTag'), tagKey: z.string().min(1).max(100) }),
+    z.object({ type: z.literal('renameFromTag'), tagKey: tagKeySchema }),
+    z.object({
+      type: z.literal('replaceText'),
+      replacements: z
+        .array(z.object({ from: z.string().min(1).max(100), to: z.string().max(200) }))
+        .min(1)
+        .max(100),
+    }),
+    z.object({
+      type: z.literal('appendText'),
+      text: z.string().min(1).max(200),
+      probability: probabilitySchema,
+    }),
+    z.object({
+      type: z.literal('repeatTail'),
+      chars: z.number().int().min(1).max(10),
+      times: z.number().int().min(1).max(10),
+      probability: probabilitySchema,
+    }),
+    z.object({
+      type: z.literal('erodeText'),
+      rate: z.number().min(0).max(1),
+      replacement: z.string().min(1).max(10),
+    }),
+    z.object({ type: z.literal('muteSpeech') }),
   ]),
 })
 export type CommentFilterRuleType = z.infer<typeof CommentFilterRuleSchema>
