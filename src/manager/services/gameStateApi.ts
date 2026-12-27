@@ -12,7 +12,16 @@ import {
   StreamGameFileSchema,
   StreamGameFileType,
 } from '@/types/api'
+import { createOffAirStreamId } from '@/common/StreamId'
 import { BaseApiClient } from './baseApiClient'
+
+/**
+ * 旧プラグイン (beta17 以前) 互換のための streamId
+ * 旧プラグインは append-game-log(s) のリクエストに streamId が必須で、無いと 400 になる。
+ * 新しいサーバーは送られてきた streamId を捨てて自分で振り分けるので、送っても記録先は変わらない。
+ * 旧プラグインではこの値のファイル (その日の配信外ファイル) に記録される
+ */
+const compatStreamId = () => createOffAirStreamId()
 
 /**
  * 配信ごとのゲームステート (server/data/streams/<streamId>.json) の API
@@ -52,6 +61,7 @@ class GameStateApiService extends BaseApiClient {
     display?: GameDisplayType
   ): Promise<GameLogAppendResponseType> {
     const response = await this.post(API_ACTION.appendGameLog.action, {
+      streamId: compatStreamId(),
       eventKey,
       log,
       ...(profileImage ? { profileImage } : {}),
@@ -71,6 +81,7 @@ class GameStateApiService extends BaseApiClient {
     display?: GameDisplayType
   ): Promise<GameLogsAppendResponseType> {
     const response = await this.post(API_ACTION.appendGameLogs.action, {
+      streamId: compatStreamId(),
       eventKey,
       logs,
       ...(display ? { display } : {}),
