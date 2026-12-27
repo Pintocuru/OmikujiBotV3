@@ -34,6 +34,9 @@ export async function runVite(config: ViteBuildInput, outputSubDir: string, vend
   const vendorCss = fs.existsSync(vendorCssSrc) ? ['scripts/vendor.css'] : []
   if (vendorCss.length > 0) fs.copyFileSync(vendorCssSrc, path.join(scriptsDir, 'vendor.css'))
 
+  // 本体は Apache License 2.0。配布物には LICENSE のコピーを含める必要があるため scripts へ同梱する
+  fs.copyFileSync(path.join(config.packageRoot, 'LICENSE'), path.join(scriptsDir, 'LICENSE'))
+
   for (const [name, file] of Object.entries(config.entryPoints)) {
     await build(createViteBuildConfig(config, { name, file }, outDir))
 
