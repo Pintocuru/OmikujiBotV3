@@ -90,11 +90,109 @@ describe('runCommentFilters: renameFromTag', () => {
     }
   })
 
+  it('名前読み上げ設定では、読み上げ文の先頭の名前も差し替える', async () => {
+    setCommentFilterRules('owner', [renameRule], 1000)
+    tags.set('user1:contestRank', '三流')
+    tags.set('user1:zakoshiName', 'ざこし')
+    const input = comment()
+    input.data.speechText = '元の名前さん、こんにちは'
+    const result = await runCommentFilters(input, omiken(), 1000)
+    if (result !== false) expect(result.data.speechText).toBe('ざこしさん、こんにちは')
+  })
+
+  it('区切りがコロンや空白でも、読み上げ文の先頭の名前を差し替える', async () => {
+    setCommentFilterRules('owner', [renameRule], 1000)
+    tags.set('user1:contestRank', '三流')
+    tags.set('user1:zakoshiName', 'ざこし')
+    const input = comment()
+    input.data.speechText = '元の名前：こんにちは'
+    const result = await runCommentFilters(input, omiken(), 1000)
+    if (result !== false) expect(result.data.speechText).toBe('ざこし：こんにちは')
+  })
+
+  it('名前なし読み上げ設定では、読み上げ文を変更しない', async () => {
+    setCommentFilterRules('owner', [renameRule], 1000)
+    tags.set('user1:contestRank', '三流')
+    tags.set('user1:zakoshiName', 'ざこし')
+    const result = await runCommentFilters(comment(), omiken(), 1000)
+    if (result !== false) expect(result.data.speechText).toBe('こんにちは')
+  })
+
+  it('本文中に偶然含まれる名前は置き換えない', async () => {
+    setCommentFilterRules('owner', [renameRule], 1000)
+    tags.set('user1:contestRank', '三流')
+    tags.set('user1:zakoshiName', 'ざこし')
+    const input = comment()
+    input.data.comment = '元の名前って誰'
+    input.data.speechText = '元の名前って誰'
+    const result = await runCommentFilters(input, omiken(), 1000)
+    if (result !== false) expect(result.data.speechText).toBe('元の名前って誰')
+  })
+
+  it('表示名の候補が複数ある場合、読み上げ文に含まれるものを差し替える', async () => {
+    setCommentFilterRules('owner', [renameRule], 1000)
+    tags.set('user1:contestRank', '三流')
+    tags.set('user1:zakoshiName', 'ざこし')
+    const input = comment()
+    input.data.name = 'アカウント名'
+    input.data.displayName = '表示名'
+    input.data.nickname = 'あだ名'
+    input.data.speechText = 'あだ名、こんにちは'
+    const result = await runCommentFilters(input, omiken(), 1000)
+    if (result !== false) expect(result.data.speechText).toBe('ざこし、こんにちは')
+  })
+
   it('差し替え先タグが無ければ元の名前のまま', async () => {
     setCommentFilterRules('owner', [renameRule], 1000)
     tags.set('user1:contestRank', '三流')
     const result = await runCommentFilters(comment(), omiken(), 1000)
     if (result !== false) expect(result.data.name).toBe('元の名前')
+  })
+})
+
+describe('runCommentFilters: appendNameSuffix', () => {
+  const suffixRule = (rank: string, suffix: string): CommentFilterRuleType => ({
+    when: { tagKey: 'contestRank', equals: rank },
+    action: { type: 'appendNameSuffix', suffix },
+  })
+
+  it('表示名に敬称を付け、名前読み上げ設定では読み上げの名前部分にも付ける', async () => {
+    setCommentFilterRules('owner', [suffixRule('一流', '様')], 1000)
+    tags.set('user1:contestRank', '一流')
+    const input = comment()
+    input.data.speechText = '元の名前、こんにちは'
+    const result = await runCommentFilters(input, omiken(), 1000)
+    if (result !== false) {
+      expect(result.data.name).toBe('元の名前様')
+      expect(result.data.displayName).toBe('元の名前様')
+      expect(result.data.nickname).toBe('元の名前様')
+      expect(result.data.speechText).toBe('元の名前様、こんにちは')
+    }
+  })
+
+  it('名前なし読み上げ設定では、読み上げ文に付けない', async () => {
+    setCommentFilterRules('owner', [suffixRule('普通', 'さん')], 1000)
+    tags.set('user1:contestRank', '普通')
+    const result = await runCommentFilters(comment(), omiken(), 1000)
+    if (result !== false) {
+      expect(result.data.name).toBe('元の名前さん')
+      expect(result.data.speechText).toBe('こんにちは')
+    }
+  })
+
+  it('既に敬称が付いている名前には二重に付けない', async () => {
+    setCommentFilterRules('owner', [suffixRule('二流', 'ちゃん')], 1000)
+    tags.set('user1:contestRank', '二流')
+    const input = comment()
+    input.data.name = '元の名前さん'
+    input.data.displayName = '元の名前さん'
+    input.data.nickname = '元の名前さん'
+    input.data.speechText = '元の名前さん、こんにちは'
+    const result = await runCommentFilters(input, omiken(), 1000)
+    if (result !== false) {
+      expect(result.data.name).toBe('元の名前さん')
+      expect(result.data.speechText).toBe('元の名前さん、こんにちは')
+    }
   })
 })
 

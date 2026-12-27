@@ -98,12 +98,45 @@ function applyTextAction(text: string, action: TextAction, random: () => number)
   }
 }
 
+
+/**
+ * 読み上げ文の先頭にある名前部分だけを加工する。
+ * ユーザー名を読み上げるかはわんコメ側の設定次第で、speechText の形式も
+ * 設定で変わる (名前+区切り+本文 / 本文だけ)。そのため、先頭が元の名前で
+ * 始まり、直後が区切り (空白・句読点・敬称など) のときだけ名前部分とみなす。
+ * 本文中に偶然含まれる名前や、名前なし設定の speechText は変更しない。
+ * transform は名前部分と残りを受け取り、置き換え後の先頭部分を返す (null なら変更なし)。
+ */
+const SPEECH_HONORIFIC = /^(?:さん|様|さま|ちゃん|くん|君|氏)/
+const SPEECH_NAME_SEPARATOR = /^[\s:：、。，．・「」『』()（）【】\[\]<>＜＞|｜/／\\~〜…!！?？-]/
+function transformSpeechNamePrefix(
+  speechText: string,
+  originalNames: readonly (string | undefined)[],
+  transform: (matchedName: string, rest: string) => string | null
+): string {
+  const candidates = [...new Set(originalNames.filter((n): n is string => !!n))].sort((a, b) => b.length - a.length)
+  for (const original of candidates) {
+    if (!speechText.startsWith(original)) continue
+    const rest = speechText.slice(original.length)
+    if (rest === '' || SPEECH_NAME_SEPARATOR.test(rest) || SPEECH_HONORIFIC.test(rest)) {
+      return transform(original, rest) ?? speechText
+    }
+  }
+  return speechText
+}
+
+/** 既に敬称が付いている名前か (二重付け防止) */
+const NAME_HONORIFIC_SUFFIX = /(?:さん|様|さま|ちゃん|くん|君|氏)$/
+
 /**
  * 有効なルールを順に適用する。
  * - 条件に当たったルールの動作を、登録順に実行する (本文加工は重ねがけできる)
  * - hide に当たったら false を返し、後続ルールは実行しない
- * - renameFromTag は、指定タグの値があれば表示名を差し替える (無ければ元の名前)
+ * - renameFromTag は、指定タグの値があれば表示名を差し替える (無ければ元の名前)。
+ *   読み上げ文の先頭に元の名前がある場合 (名前読み上げ設定) は、その部分も差し替える
  * - 本文加工は表示本文と読み上げ文の両方へ同じ加工を適用する
+ * - appendNameSuffix は表示名に接尾辞 (敬称など) を付ける。既に敬称が付いていれば付けない。
+ *   読み上げ文も、先頭の名前部分がある場合だけ付ける
  * - muteSpeech は読み上げ文だけ空にする (表示は残す)
  */
 export async function runCommentFilters(
@@ -135,9 +168,36 @@ export async function runCommentFilters(
       case 'renameFromTag': {
         const name = await getTag(action.tagKey)
         if (name) {
+          const originalNames = [comment.data.displayName, comment.data.nickname, comment.data.name]
           comment.data.name = name
           comment.data.displayName = name
           comment.data.nickname = name
+          if (comment.data.speechText) {
+            comment.data.speechText = transformSpeechNamePrefix(
+              comment.data.speechText,
+              originalNames,
+              (_matched, rest) => name + rest
+            )
+          }
+        }
+        break
+      }
+      case 'appendNameSuffix': {
+        const originalNames = [comment.data.displayName, comment.data.nickname, comment.data.name]
+        const withSuffix = (value: string | undefined): string | undefined =>
+          value && !value.endsWith(action.suffix) && !NAME_HONORIFIC_SUFFIX.test(value) ? value + action.suffix : value
+        comment.data.name = withSuffix(comment.data.name) ?? comment.data.name
+        comment.data.displayName = withSuffix(comment.data.displayName)
+        comment.data.nickname = withSuffix(comment.data.nickname)
+        if (comment.data.speechText) {
+          comment.data.speechText = transformSpeechNamePrefix(
+            comment.data.speechText,
+            originalNames,
+            (matched, rest) =>
+              matched.endsWith(action.suffix) || NAME_HONORIFIC_SUFFIX.test(matched) || SPEECH_HONORIFIC.test(rest)
+                ? null
+                : matched + action.suffix + rest
+          )
         }
         break
       }
