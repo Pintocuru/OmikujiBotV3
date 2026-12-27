@@ -21,12 +21,23 @@ type ResetTargets = z.infer<typeof UserStatsResetRequestSchema>['targets']
  * 適用順序: set → setTag → addScore → removeBadges → addBadges (同じ userId の更新は配列の順)
  * setTag は set の後なので、set.tags と同じ更新に入っていても、置き換え後の tags にその key だけを上書きする
  */
-export function applyUserUpdates(state: StoreState, updates: Updates, now: number): StoreState | null {
+export function applyUserUpdates(
+  state: StoreState,
+  updates: Updates,
+  now: number,
+  identities: ReadonlyMap<string, Pick<UserStatsControlType, 'userName' | 'profileImage'>> = new Map()
+): StoreState | null {
   const revision = state.revision + 1
   const users = new Map(state.users)
 
   for (const { userId, set, setTag, addScore, removeBadges, addBadges } of updates) {
-    const next: UserStatsControlType = { ...users.get(userId), ...set, rev: revision, updatedAt: now }
+    const next: UserStatsControlType = {
+      ...users.get(userId),
+      ...identities.get(userId),
+      ...set,
+      rev: revision,
+      updatedAt: now,
+    }
     if (setTag) next.tags = { ...next.tags, [setTag.key]: setTag.value }
     if (addScore !== undefined) next.score = (next.score ?? 0) + addScore
     if (removeBadges?.length) next.badges = removeUserStatsBadges(next.badges ?? [], removeBadges)
