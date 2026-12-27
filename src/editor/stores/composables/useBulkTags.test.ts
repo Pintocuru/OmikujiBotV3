@@ -1,3 +1,4 @@
+// src/editor/stores/composables/useBulkTags.test.ts
 import { ref } from 'vue'
 import { describe, expect, it } from 'vitest'
 import { OmikujiDataSchema, OmikujiDataType } from '@/types/OmikujiData'
