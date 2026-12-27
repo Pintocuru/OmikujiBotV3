@@ -160,6 +160,8 @@ export const UserStatsControlSchema = UserStatsPatchSchema.extend({
   // 手動で追加したユーザー (コメントしない ROM 勢など)。コメント由来の記録がないため、名前もここで持つ
   isManual: z.boolean().optional(),
   userName: z.string().optional(),
+  // コメント由来ユーザーの表示情報。操作時点で名簿にいる場合にスナップショットとして保持する。
+  profileImage: z.string().optional(),
   // 手動ユーザーを削除した印。差分取得 (since) で削除を伝えるため、レコードは消さずに残す
   isRemoved: z.boolean().optional(),
 })

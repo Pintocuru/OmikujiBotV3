@@ -15,7 +15,7 @@ import { daisyUIColor, type DaisyUIColorType } from '@/types/core'
  * 記録するユーザー: チームに所属している、または得点があるユーザーだけ
  * - ユーザーリストにいる人に加えて、リストにいない人 (「ユーザーを空にする」のあと・まだコメントしていない人) も、
  *   操作結果に得点かチームがあれば含める。記録のあとの得点リセットは全員が対象なので、載せないと得点が記録されないまま消えるため
- * - リストにいない人は名前が分からないので userName は空 (画面では userId を表示する)。削除済みの手動ユーザーは含めない
+ * - リストにいない人は操作結果に保存した表示情報を使う。削除済みの手動ユーザーは含めない
  */
 export function buildRecordUsers(
   list: readonly UserListItemType[],
@@ -39,7 +39,13 @@ export function buildRecordUsers(
     const score = control.score ?? 0
     const team = control.team ?? null
     if (score === 0 && team === null) continue
-    users.push({ userId, userName: control.userName ?? '', profileImage: '', score, team })
+    users.push({
+      userId,
+      userName: control.userName ?? '',
+      profileImage: control.profileImage ?? '',
+      score,
+      team,
+    })
   }
   return users
 }
