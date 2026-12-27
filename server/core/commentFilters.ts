@@ -98,7 +98,6 @@ function applyTextAction(text: string, action: TextAction, random: () => number)
   }
 }
 
-
 /**
  * 読み上げ文の先頭にある名前部分だけを加工する。
  * ユーザー名を読み上げるかはわんコメ側の設定次第で、speechText の形式も

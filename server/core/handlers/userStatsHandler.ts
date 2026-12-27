@@ -69,7 +69,9 @@ export async function updateUserStats(body: unknown): Promise<ApiResult> {
       // 操作時点でコメント由来の名簿にいるユーザーは、表示情報も永続化する。
       // 名簿が後からクリアされても、記録保存時にこの情報を利用できる。
       const identities = new Map(
-        getCommentUsers().map((user) => [user.userId, { userName: user.userName, profileImage: user.profileImage }] as const)
+        getCommentUsers().map(
+          (user) => [user.userId, { userName: user.userName, profileImage: user.profileImage }] as const
+        )
       )
       const next = applyUserUpdates(state, parsed.data.updates, Date.now(), identities)
       if (!next) return badRequest('score is out of range')

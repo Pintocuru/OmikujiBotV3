@@ -150,7 +150,6 @@ describe('runCommentFilters: renameFromTag', () => {
   })
 })
 
-
 describe('setCommentFilterRules: 有効期間と所有者', () => {
   it('TTLを過ぎたら失効する', async () => {
     setCommentFilterRules('owner', [hideRule], 1000)
