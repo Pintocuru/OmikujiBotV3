@@ -125,9 +125,6 @@ function transformSpeechNamePrefix(
   return speechText
 }
 
-/** 既に敬称が付いている名前か (二重付け防止) */
-const NAME_HONORIFIC_SUFFIX = /(?:さん|様|さま|ちゃん|くん|君|氏)$/
-
 /**
  * 有効なルールを順に適用する。
  * - 条件に当たったルールの動作を、登録順に実行する (本文加工は重ねがけできる)
@@ -135,8 +132,6 @@ const NAME_HONORIFIC_SUFFIX = /(?:さん|様|さま|ちゃん|くん|君|氏)$/
  * - renameFromTag は、指定タグの値があれば表示名を差し替える (無ければ元の名前)。
  *   読み上げ文の先頭に元の名前がある場合 (名前読み上げ設定) は、その部分も差し替える
  * - 本文加工は表示本文と読み上げ文の両方へ同じ加工を適用する
- * - appendNameSuffix は表示名に接尾辞 (敬称など) を付ける。既に敬称が付いていれば付けない。
- *   読み上げ文も、先頭の名前部分がある場合だけ付ける
  * - muteSpeech は読み上げ文だけ空にする (表示は残す)
  */
 export async function runCommentFilters(
@@ -179,25 +174,6 @@ export async function runCommentFilters(
               (_matched, rest) => name + rest
             )
           }
-        }
-        break
-      }
-      case 'appendNameSuffix': {
-        const originalNames = [comment.data.displayName, comment.data.nickname, comment.data.name]
-        const withSuffix = (value: string | undefined): string | undefined =>
-          value && !value.endsWith(action.suffix) && !NAME_HONORIFIC_SUFFIX.test(value) ? value + action.suffix : value
-        comment.data.name = withSuffix(comment.data.name) ?? comment.data.name
-        comment.data.displayName = withSuffix(comment.data.displayName)
-        comment.data.nickname = withSuffix(comment.data.nickname)
-        if (comment.data.speechText) {
-          comment.data.speechText = transformSpeechNamePrefix(
-            comment.data.speechText,
-            originalNames,
-            (matched, rest) =>
-              matched.endsWith(action.suffix) || NAME_HONORIFIC_SUFFIX.test(matched) || SPEECH_HONORIFIC.test(rest)
-                ? null
-                : matched + action.suffix + rest
-          )
         }
         break
       }

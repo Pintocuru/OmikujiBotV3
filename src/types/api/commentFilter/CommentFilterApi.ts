@@ -24,8 +24,6 @@ const probabilitySchema = z.number().min(0).max(1).optional()
  * - appendText: 本文の末尾に文字列を足す (probability で確率指定可)
  * - repeatTail: 本文末尾の数文字を繰り返す (probability で確率指定可)
  * - erodeText: 本文の各文字を指定確率で置換文字に変える (rate 1 で全文伏せ)
- * - appendNameSuffix: 表示名に接尾辞 (敬称など) を付ける。既に敬称が付いていれば付けない。
- *   読み上げ文の先頭に元の名前がある場合 (名前読み上げ設定) は、その部分にも付ける
  * - muteSpeech: 読み上げだけ止める (表示は残す)
  *
  * 本文加工 (replaceText / appendText / repeatTail / erodeText) は
@@ -63,7 +61,6 @@ export const CommentFilterRuleSchema = z.object({
       rate: z.number().min(0).max(1),
       replacement: z.string().min(1).max(10),
     }),
-    z.object({ type: z.literal('appendNameSuffix'), suffix: z.string().min(1).max(20) }),
     z.object({ type: z.literal('muteSpeech') }),
   ]),
 })

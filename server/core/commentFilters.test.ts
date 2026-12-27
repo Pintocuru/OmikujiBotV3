@@ -150,51 +150,6 @@ describe('runCommentFilters: renameFromTag', () => {
   })
 })
 
-describe('runCommentFilters: appendNameSuffix', () => {
-  const suffixRule = (rank: string, suffix: string): CommentFilterRuleType => ({
-    when: { tagKey: 'contestRank', equals: rank },
-    action: { type: 'appendNameSuffix', suffix },
-  })
-
-  it('表示名に敬称を付け、名前読み上げ設定では読み上げの名前部分にも付ける', async () => {
-    setCommentFilterRules('owner', [suffixRule('一流', '様')], 1000)
-    tags.set('user1:contestRank', '一流')
-    const input = comment()
-    input.data.speechText = '元の名前、こんにちは'
-    const result = await runCommentFilters(input, omiken(), 1000)
-    if (result !== false) {
-      expect(result.data.name).toBe('元の名前様')
-      expect(result.data.displayName).toBe('元の名前様')
-      expect(result.data.nickname).toBe('元の名前様')
-      expect(result.data.speechText).toBe('元の名前様、こんにちは')
-    }
-  })
-
-  it('名前なし読み上げ設定では、読み上げ文に付けない', async () => {
-    setCommentFilterRules('owner', [suffixRule('普通', 'さん')], 1000)
-    tags.set('user1:contestRank', '普通')
-    const result = await runCommentFilters(comment(), omiken(), 1000)
-    if (result !== false) {
-      expect(result.data.name).toBe('元の名前さん')
-      expect(result.data.speechText).toBe('こんにちは')
-    }
-  })
-
-  it('既に敬称が付いている名前には二重に付けない', async () => {
-    setCommentFilterRules('owner', [suffixRule('二流', 'ちゃん')], 1000)
-    tags.set('user1:contestRank', '二流')
-    const input = comment()
-    input.data.name = '元の名前さん'
-    input.data.displayName = '元の名前さん'
-    input.data.nickname = '元の名前さん'
-    input.data.speechText = '元の名前さん、こんにちは'
-    const result = await runCommentFilters(input, omiken(), 1000)
-    if (result !== false) {
-      expect(result.data.name).toBe('元の名前さん')
-      expect(result.data.speechText).toBe('元の名前さん、こんにちは')
-    }
-  })
-})
 
 describe('setCommentFilterRules: 有効期間と所有者', () => {
   it('TTLを過ぎたら失効する', async () => {
