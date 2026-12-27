@@ -8,15 +8,14 @@ import { pluginRequest } from '@server/adapters/pluginAdapter'
 import { recordUserComment, resetCommentUsers } from '@server/core/services/userListService'
 import { recordServiceMeta } from '@server/core/services/streamActivityService'
 import { registerProductRoutesOnce } from '@server/core/productRoutes'
-import { registerProductCommentFiltersOnce, runCommentFilters } from '@server/core/commentFilters'
+import { runCommentFilters } from '@server/core/commentFilters'
 
-// Product独自のAPIルートとコメントフィルターを登録する。products/ が無いビルドでは glob が空になり、何も登録しない
+// Product独自のAPIルートを登録する。products/ が無いビルドでは glob が空になり、何も登録しない
+// コメントフィルターは関数登録ではなく、商品側画面がAPIで有効化するデータ定義ルール (commentFilters.ts)
 const productRoutes = import.meta.glob<{
   registerPrivateServerRoutes: () => void
-  registerPrivateCommentFilters?: () => void
 }>('../../products/server/registerPrivateRoutes.ts', { eager: true })
 registerProductRoutesOnce(Object.values(productRoutes).map((module) => module.registerPrivateServerRoutes))
-registerProductCommentFiltersOnce(Object.values(productRoutes).map((module) => module.registerPrivateCommentFilters))
 
 const plugin: OnePlugin = {
   name: `${PLUGIN_NAME}`,
@@ -46,7 +45,7 @@ const plugin: OnePlugin = {
     // 記録はフィルターより前なので、名簿には原文が残る
     recordUserComment(omiken)
 
-    // Product が登録したコメントフィルターを実行する (未登録ならそのまま返る)
+    // 有効化されているコメントフィルタールールを実行する (無ければそのまま返る)
     return runCommentFilters(comment, omiken)
   },
 

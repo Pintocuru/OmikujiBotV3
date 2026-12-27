@@ -110,6 +110,7 @@ const ERROR_MESSAGES: Record<ApiActionName, string> = {
   'seed-mock-users': 'テスト用ユーザーの追加に失敗しました',
   'load-pad-status': 'ポン出しの状態の取得に失敗しました',
   'trigger-pad': 'ポン出しの発火に失敗しました',
+  'set-comment-filter-rules': 'コメントフィルタールールの設定に失敗しました',
   'load-game-config': 'ゲームの設定の読み込みに失敗しました',
   'save-game-config': 'ゲームの設定の保存に失敗しました',
   'load-ai-settings': 'AI設定の読み込みに失敗しました',
