@@ -15,6 +15,7 @@
           :title="item.title"
           :icon="item.icon"
           :description="item.description"
+          :badges="item.badges"
           :is-enabled="true"
         />
       </div>
@@ -36,9 +37,10 @@
   import { uiKindIcons } from '@/maps/OmikujiData'
   import { gameIcons } from '@/maps/games'
   import { getRegisteredLayoutKeys, getUiLoader } from '@/ui/uiRegistry'
+  import { getLayoutUis } from '@/ui/uiLayoutMap'
   import type { LucideIconName } from '@/common/LucideIcon/useLucideIcon'
 
-  type FeatureItem = { key: string; title: string; icon: LucideIconName; description: string }
+  type FeatureItem = { key: string; title: string; icon: LucideIconName; description: string; badges?: string[] }
   type FeatureSection = { id: 'ui' | 'layout' | 'gameScript'; icon: LucideIconName; items: FeatureItem[] }
 
   const { t } = useI18n()
@@ -61,6 +63,7 @@
       title: t(`mapText.uiLayout.${key}.label`),
       icon: 'LayoutGrid',
       description: t(`mapText.uiLayout.${key}.description`),
+      badges: (getLayoutUis(key) ?? []).map((kind) => t(`mapText.uiKind.${kind}.label`)),
     }))
   )
 

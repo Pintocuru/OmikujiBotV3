@@ -10,6 +10,9 @@
         <div class="flex-1">
           <h4 class="font-bold">{{ title }}</h4>
           <p class="text-sm opacity-70 mt-1">{{ description }}</p>
+          <div v-if="badges?.length" class="flex flex-wrap gap-1 mt-2">
+            <span v-for="badge in badges" :key="badge" class="badge badge-sm badge-outline">{{ badge }}</span>
+          </div>
         </div>
       </div>
     </div>
@@ -25,6 +28,7 @@
     icon: LucideIconName
     isEnabled: boolean
     description: string
+    badges?: string[]
   }>()
 
   // アイコン名文字列 → Lucideコンポーネントに解決

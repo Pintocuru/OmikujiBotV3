@@ -23,7 +23,15 @@
         </section>
       </div>
       <!-- 未登録のレイアウトは翻訳キーを出さず、データ不一致を表示 -->
-      <p v-if="isLayoutAvailable" class="text-xs opacity-70 p-2">{{ t(`mapText.uiLayout.${layout}.description`) }}</p>
+      <template v-if="isLayoutAvailable">
+        <p class="text-xs opacity-70 p-2">{{ t(`mapText.uiLayout.${layout}.description`) }}</p>
+        <!-- このレイアウトに含まれる UI -->
+        <div v-if="layoutUiKinds.length" class="flex flex-wrap gap-1 px-2 pb-2">
+          <span v-for="kind in layoutUiKinds" :key="kind" class="badge badge-sm badge-outline">
+            {{ t(`mapText.uiKind.${kind}.label`) }}
+          </span>
+        </div>
+      </template>
       <p v-else class="text-xs text-error p-2">
         {{ t('uiSettings.layout.mismatch', { details: mismatchMessage }) }}
       </p>
@@ -37,6 +45,7 @@
   import { storeToRefs } from 'pinia'
   import type { UiLayoutType } from '@/types/OmikujiData'
   import { getRegisteredLayoutGroups, getRegisteredLayoutKeys } from '@/ui/uiRegistry'
+  import { getLayoutUis } from '@/ui/uiLayoutMap'
   import SettingItem from '@/editor/parts/SettingItem.vue'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
   import {
@@ -54,6 +63,7 @@
   const availableLayoutGroups = getRegisteredLayoutGroups()
   const availableLayouts = getRegisteredLayoutKeys()
   const isLayoutAvailable = computed(() => availableLayouts.some((key) => key === layout.value))
+  const layoutUiKinds = computed(() => getLayoutUis(layout.value) ?? [])
   const mismatchMessage = computed(() => formatBuildMismatchMessage([{ type: 'layout', key: layout.value }], translate))
 
   const updateLayout = (key: UiLayoutType) => omikujiStore.updateUi({ layout: key })
