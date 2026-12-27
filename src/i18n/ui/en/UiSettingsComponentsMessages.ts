@@ -88,7 +88,6 @@ export const uiSettingsComponents = {
     layout: {
       label: 'Layout',
       description: 'Layout used in the Generator',
-      mismatch: 'Data mismatch: {details}',
     },
     unused: {
       label: 'Unused UI settings',

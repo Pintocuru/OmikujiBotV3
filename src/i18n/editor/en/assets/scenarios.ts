@@ -44,12 +44,9 @@ export const scenarioStepMessages = {
     messageSettings: {
       post: 'Post / read aloud via OneComme',
       postInfo: 'Reads aloud and shows the comment in OneComme',
-      message: 'Message',
       slots: 'Display slots',
       noPost: 'This UI has no post message',
       unknownSlots: 'Items not used by this UI (ignored): {keys}',
-      messageInfo:
-        "Reserved words like {'<<'}user>>, defined placeholders, and inline random are available.\nShow variables with [[varName]]. See docs for details.",
     },
     postSettings: {
       message: 'Post text',

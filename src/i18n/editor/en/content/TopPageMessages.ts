@@ -22,9 +22,6 @@ export const topPageMessages = {
     },
     intro: {
       title: 'What this editor does',
-      summary: 'Set up effects and comments that react to what happens on your stream.',
-      flow: 'Event (when) → Mikuji box (draw) → Scenario (what happens)',
-      direct: 'Without a draw, an event can run a scenario directly.',
     },
     guide: {
       comments:

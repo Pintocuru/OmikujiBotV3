@@ -21,7 +21,6 @@ export const navigationSidebarNavigationMessages = {
     tagFilter: {
       label: 'タグで絞り込み',
       untagged: 'タグなし',
-      untaggedTip: 'タグが付いていない項目だけを通常表示',
       count: '{matched} / {total} 件が該当',
       clearTip: '選択を解除',
       expandTip: '残りのタグを表示',
