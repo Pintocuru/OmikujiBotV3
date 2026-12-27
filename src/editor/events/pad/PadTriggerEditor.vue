@@ -55,7 +55,7 @@
 <script setup lang="ts">
   import { computed, ref } from 'vue'
   import { useI18n } from 'vue-i18n'
-  import { padIds, type PadIdType, type PadTriggerType } from '@/types/OmikujiData'
+  import { padGridSize, padIds, padLayouts, type PadIdType, type PadTriggerType } from '@/types/OmikujiData'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
   import SettingItem from '@/editor/parts/SettingItem.vue'
   import InformationCard from '@/editor/parts/InformationCard.vue'
@@ -68,8 +68,8 @@
 
   const { updateEventProperty } = useOmikujiStore()
 
-  /** 選択可能なグリッドサイズ (縦横同一) */
-  const gridSizes = [2, 3, 4] as const
+  /** 選択可能なグリッドサイズ (縦横同一。構成の定義から導出する) */
+  const gridSizes = padLayouts.map((layout) => padGridSize[layout])
   type GridSize = (typeof gridSizes)[number]
 
   const gridSize = ref<GridSize>(4)

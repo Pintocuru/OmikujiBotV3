@@ -22,7 +22,7 @@ const loadLayout = (): PadLayoutType => {
 
 /**
  * ポン出し画面のデータ
- * - layout: ボタン構成 (4 / 9 / 16個)。CSS Grid の列数は gridSize から決める
+ * - layout: ボタン構成 (4 / 9 / 16 / 25個)。CSS Grid の列数は gridSize から決める
  * - press: ボタンが押されたことをサーバーに送る。OBS (Generator) が 0.5秒ごとのポーリングで受け取って発火する
  */
 export function useEventPads() {
