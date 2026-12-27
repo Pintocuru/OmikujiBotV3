@@ -1,19 +1,19 @@
 # Editor i18n 使用状況レポート
 
-## 検証強化レポート: 2026-12-27T07:40:13.391Z
+## 検証強化レポート: 2026-12-27T15:48:17.108Z
 
 - Product サブモジュール: 取得済み
-- 本体辞書の葉キー数: 1635
-- Product 辞書の葉キー数: 462
-- 合成後のユニーク葉キー数: 2097
-- main 葉キー数(比較元): 1635
-- main → 現ブランチ差: +0
-- 参照あり(静的・動的): 2091
-- 参照ゼロ候補: 6
+- 本体辞書の葉キー数: 1633
+- Product 辞書の葉キー数: 496
+- 合成後のユニーク葉キー数: 2129
+- main 葉キー数(比較元): 1640
+- main → 現ブランチ差: -7
+- 参照あり(静的・動的): 2129
+- 参照ゼロ候補: 0
 - Product コードから直接参照されないキー(本体コード経由の参照を含む): 159
-- 参照状況: 本体コードのみ 1769 / Product コードのみ 303 / 両方 19 / どこからも参照されない 6
+- 参照状況: 本体コードのみ 1773 / Product コードのみ 337 / 両方 19 / どこからも参照されない 0
 - 本体/Product キー衝突: 0（同値 0 / 値違い 0 / 型違い 0）
-- 動的参照でのみ到達: 617
+- 動的参照でのみ到達: 647
 - 解決できない動的参照: 0
 - 参照先なし: 0
 - 要手動確認(t(variable)): 0
@@ -46,12 +46,6 @@
 - src/editor/parts/IconButton.vue
 
 ### 参照ゼロ候補
-- scenarioStep.messageSettings.message [本体]
-- scenarioStep.messageSettings.messageInfo [本体]
-- navigation.tagFilter.untaggedTip [本体]
-- topPage.intro.summary [本体]
-- topPage.intro.flow [本体]
-- topPage.intro.direct [本体]
 
 ### Product コードから直接参照されないキー(本体コード経由の参照を含む)
 - mapText.gameMeta.BomberSpin.label [Product]
@@ -802,6 +796,36 @@
 - uiSettings.quizChoice.sample.choice2 [Product]
 - uiSettings.quizChoice.sample.choice3 [Product]
 - uiSettings.quizChoice.sample.choice4 [Product]
+- uiSettings.quizChoice.preview.questions.q1.question [Product]
+- uiSettings.quizChoice.preview.questions.q2.question [Product]
+- uiSettings.quizChoice.preview.questions.q3.question [Product]
+- uiSettings.quizChoice.preview.questions.q4.question [Product]
+- uiSettings.quizChoice.preview.questions.q5.question [Product]
+- uiSettings.quizChoice.preview.questions.q6.question [Product]
+- uiSettings.quizChoice.preview.questions.q1.choice1 [Product]
+- uiSettings.quizChoice.preview.questions.q1.choice2 [Product]
+- uiSettings.quizChoice.preview.questions.q1.choice3 [Product]
+- uiSettings.quizChoice.preview.questions.q1.choice4 [Product]
+- uiSettings.quizChoice.preview.questions.q2.choice1 [Product]
+- uiSettings.quizChoice.preview.questions.q2.choice2 [Product]
+- uiSettings.quizChoice.preview.questions.q2.choice3 [Product]
+- uiSettings.quizChoice.preview.questions.q2.choice4 [Product]
+- uiSettings.quizChoice.preview.questions.q3.choice1 [Product]
+- uiSettings.quizChoice.preview.questions.q3.choice2 [Product]
+- uiSettings.quizChoice.preview.questions.q3.choice3 [Product]
+- uiSettings.quizChoice.preview.questions.q3.choice4 [Product]
+- uiSettings.quizChoice.preview.questions.q4.choice1 [Product]
+- uiSettings.quizChoice.preview.questions.q4.choice2 [Product]
+- uiSettings.quizChoice.preview.questions.q4.choice3 [Product]
+- uiSettings.quizChoice.preview.questions.q4.choice4 [Product]
+- uiSettings.quizChoice.preview.questions.q5.choice1 [Product]
+- uiSettings.quizChoice.preview.questions.q5.choice2 [Product]
+- uiSettings.quizChoice.preview.questions.q5.choice3 [Product]
+- uiSettings.quizChoice.preview.questions.q5.choice4 [Product]
+- uiSettings.quizChoice.preview.questions.q6.choice1 [Product]
+- uiSettings.quizChoice.preview.questions.q6.choice2 [Product]
+- uiSettings.quizChoice.preview.questions.q6.choice3 [Product]
+- uiSettings.quizChoice.preview.questions.q6.choice4 [Product]
 - uiSettings.labelMaker.target.options.user [Product]
 - uiSettings.labelMaker.target.options.draw [Product]
 - uiSettings.flightSeat.statKey.userName [Product]
