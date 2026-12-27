@@ -90,6 +90,58 @@ describe('runCommentFilters: renameFromTag', () => {
     }
   })
 
+  it('名前読み上げ設定では、読み上げ文の先頭の名前も差し替える', async () => {
+    setCommentFilterRules('owner', [renameRule], 1000)
+    tags.set('user1:contestRank', '三流')
+    tags.set('user1:zakoshiName', 'ざこし')
+    const input = comment()
+    input.data.speechText = '元の名前さん、こんにちは'
+    const result = await runCommentFilters(input, omiken(), 1000)
+    if (result !== false) expect(result.data.speechText).toBe('ざこしさん、こんにちは')
+  })
+
+  it('区切りがコロンや空白でも、読み上げ文の先頭の名前を差し替える', async () => {
+    setCommentFilterRules('owner', [renameRule], 1000)
+    tags.set('user1:contestRank', '三流')
+    tags.set('user1:zakoshiName', 'ざこし')
+    const input = comment()
+    input.data.speechText = '元の名前：こんにちは'
+    const result = await runCommentFilters(input, omiken(), 1000)
+    if (result !== false) expect(result.data.speechText).toBe('ざこし：こんにちは')
+  })
+
+  it('名前なし読み上げ設定では、読み上げ文を変更しない', async () => {
+    setCommentFilterRules('owner', [renameRule], 1000)
+    tags.set('user1:contestRank', '三流')
+    tags.set('user1:zakoshiName', 'ざこし')
+    const result = await runCommentFilters(comment(), omiken(), 1000)
+    if (result !== false) expect(result.data.speechText).toBe('こんにちは')
+  })
+
+  it('本文中に偶然含まれる名前は置き換えない', async () => {
+    setCommentFilterRules('owner', [renameRule], 1000)
+    tags.set('user1:contestRank', '三流')
+    tags.set('user1:zakoshiName', 'ざこし')
+    const input = comment()
+    input.data.comment = '元の名前って誰'
+    input.data.speechText = '元の名前って誰'
+    const result = await runCommentFilters(input, omiken(), 1000)
+    if (result !== false) expect(result.data.speechText).toBe('元の名前って誰')
+  })
+
+  it('表示名の候補が複数ある場合、読み上げ文に含まれるものを差し替える', async () => {
+    setCommentFilterRules('owner', [renameRule], 1000)
+    tags.set('user1:contestRank', '三流')
+    tags.set('user1:zakoshiName', 'ざこし')
+    const input = comment()
+    input.data.name = 'アカウント名'
+    input.data.displayName = '表示名'
+    input.data.nickname = 'あだ名'
+    input.data.speechText = 'あだ名、こんにちは'
+    const result = await runCommentFilters(input, omiken(), 1000)
+    if (result !== false) expect(result.data.speechText).toBe('ざこし、こんにちは')
+  })
+
   it('差し替え先タグが無ければ元の名前のまま', async () => {
     setCommentFilterRules('owner', [renameRule], 1000)
     tags.set('user1:contestRank', '三流')
@@ -97,6 +149,7 @@ describe('runCommentFilters: renameFromTag', () => {
     if (result !== false) expect(result.data.name).toBe('元の名前')
   })
 })
+
 
 describe('setCommentFilterRules: 有効期間と所有者', () => {
   it('TTLを過ぎたら失効する', async () => {

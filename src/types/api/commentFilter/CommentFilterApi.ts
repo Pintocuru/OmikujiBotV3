@@ -18,7 +18,8 @@ const probabilitySchema = z.number().min(0).max(1).optional()
  *
  * 動作 (action):
  * - hide: コメントを消す (filterComment が false を返す)
- * - renameFromTag: 表示名を、指定タグの値に差し替える (タグが無ければ元の名前)
+ * - renameFromTag: 表示名を、指定タグの値に差し替える (タグが無ければ元の名前)。
+ *   読み上げ文の先頭に元の名前がある場合 (名前読み上げ設定) は、その部分も差し替える
  * - replaceText: 本文の語彙置換。置換ペアはルールデータで渡す (辞書は商品側が持つ)
  * - appendText: 本文の末尾に文字列を足す (probability で確率指定可)
  * - repeatTail: 本文末尾の数文字を繰り返す (probability で確率指定可)
