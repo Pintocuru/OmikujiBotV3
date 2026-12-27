@@ -1,17 +1,17 @@
 # Editor i18n 使用状況レポート
 
-## 検証強化レポート: 2026-12-26T09:44:16.712Z
+## 検証強化レポート: 2026-12-27T07:30:57.688Z
 
 - Product サブモジュール: 取得済み
-- 本体辞書の葉キー数: 1623
-- Product 辞書の葉キー数: 456
-- 合成後のユニーク葉キー数: 2079
-- main 葉キー数(比較元): 1623
+- 本体辞書の葉キー数: 1635
+- Product 辞書の葉キー数: 462
+- 合成後のユニーク葉キー数: 2097
+- main 葉キー数(比較元): 1635
 - main → 現ブランチ差: +0
-- 参照あり(静的・動的): 2073
+- 参照あり(静的・動的): 2091
 - 参照ゼロ候補: 6
 - Product コードから直接参照されないキー(本体コード経由の参照を含む): 159
-- 参照状況: 本体コードのみ 1757 / Product コードのみ 297 / 両方 19 / どこからも参照されない 6
+- 参照状況: 本体コードのみ 1769 / Product コードのみ 303 / 両方 19 / どこからも参照されない 6
 - 本体/Product キー衝突: 0（同値 0 / 値違い 0 / 型違い 0）
 - 動的参照でのみ到達: 617
 - 解決できない動的参照: 0
@@ -798,15 +798,15 @@
 - uiSettings.flightSeat.presets.wholeGrade [Product]
 - uiSettings.flightSeat.presets.friends100 [Product]
 - uiSettings.flightSeat.presets.fill300 [Product]
+- uiSettings.quizChoice.sample.choice1 [Product]
+- uiSettings.quizChoice.sample.choice2 [Product]
+- uiSettings.quizChoice.sample.choice3 [Product]
+- uiSettings.quizChoice.sample.choice4 [Product]
 - uiSettings.labelMaker.target.options.user [Product]
 - uiSettings.labelMaker.target.options.draw [Product]
 - uiSettings.flightSeat.statKey.userName [Product]
 - uiSettings.flightSeat.statKey.tc [Product]
 - uiSettings.flightSeat.statKey.giftPrice [Product]
-- uiSettings.quizChoice.sample.choice1 [Product]
-- uiSettings.quizChoice.sample.choice2 [Product]
-- uiSettings.quizChoice.sample.choice3 [Product]
-- uiSettings.quizChoice.sample.choice4 [Product]
 - uiSettings.liverBingo.item.source.counter.syoken [Product]
 - uiSettings.liverBingo.item.source.counter.commenter [Product]
 - uiSettings.liverBingo.item.source.counter.totalComments [Product]
