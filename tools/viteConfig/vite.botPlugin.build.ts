@@ -34,6 +34,12 @@ export default defineConfig({
         const zipDir = path.resolve(projectRoot, 'dist/distZipped')
         const zipPath = path.resolve(zipDir, `${folderName}.zip`)
 
+        // Apache License 2.0 のため、配布物のルートに LICENSE を同梱する
+        await fs.promises.copyFile(
+          path.resolve(projectRoot, 'LICENSE'),
+          path.resolve(sourceDir, 'LICENSE')
+        )
+
         // ZIP 出力先を作成
         await fs.promises.mkdir(zipDir, { recursive: true })
 
