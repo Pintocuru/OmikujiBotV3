@@ -36,18 +36,52 @@
         v-for="id in visiblePadIds"
         :key="id"
         type="button"
-        class="rounded border px-2 py-1 text-sm transition-colors"
-        :class="
-          padId === id
-            ? 'border-primary bg-primary text-primary-content'
-            : 'border-base-300 bg-base-100 hover:bg-base-200'
-        "
-        :title="t('padTrigger.padName', { n: padNumber(id) })"
-        :aria-label="t('padTrigger.padName', { n: padNumber(id) })"
+        class="btn relative h-auto min-h-12 min-w-0 flex-col gap-0 overflow-hidden p-1"
+        :class="[
+          displays[id].color ? padButtonClass[displays[id].color] : '',
+          padId === id ? 'ring-2 ring-primary ring-offset-2 ring-offset-base-100' : '',
+        ]"
+        :aria-pressed="padId === id"
+        :title="padTitle(id)"
+        :aria-label="padTitle(id)"
         @click="padId = id"
       >
-        {{ padNumber(id) }}
+        <span class="text-sm">{{ padNumber(id) }}</span>
+        <span v-if="displays[id].name" class="w-full truncate text-xs font-normal">{{ displays[id].name }}</span>
+        <span v-if="displays[id].inUse" class="absolute right-1 top-1 h-2 w-2 rounded-full bg-current" />
       </button>
+    </div>
+  </SettingItem>
+
+  <SettingItem icon="Palette" labelKey="padTrigger.styleLabel" descriptionKey="padTrigger.styleDescription">
+    <input
+      v-model="label"
+      type="text"
+      class="input input-bordered w-full max-w-md"
+      :maxlength="PAD_LABEL_MAX"
+      :aria-label="t('padTrigger.styleLabel')"
+    />
+    <div class="mt-2 flex flex-wrap gap-2" role="group" :aria-label="t('padTrigger.colorLabel')">
+      <button
+        type="button"
+        class="btn btn-sm"
+        :class="!color ? 'ring-2 ring-primary' : ''"
+        :aria-pressed="!color"
+        @click="color = undefined"
+      >
+        {{ t('padTrigger.colorDefault') }}
+      </button>
+      <button
+        v-for="option in daisyUIColor"
+        :key="option"
+        type="button"
+        class="btn btn-sm btn-square"
+        :class="[padButtonClass[option], color === option ? 'ring-2 ring-base-content' : '']"
+        :aria-label="option"
+        :title="option"
+        :aria-pressed="color === option"
+        @click="color = option"
+      />
     </div>
   </SettingItem>
 </template>
@@ -55,7 +89,17 @@
 <script setup lang="ts">
   import { computed, ref } from 'vue'
   import { useI18n } from 'vue-i18n'
-  import { padGridSize, padIds, padLayouts, type PadIdType, type PadTriggerType } from '@/types/OmikujiData'
+  import {
+    PAD_LABEL_MAX,
+    padGridSize,
+    padIds,
+    padLayouts,
+    type PadIdType,
+    type PadStyleType,
+    type PadTriggerType,
+  } from '@/types/OmikujiData'
+  import { daisyUIColor } from '@/types/core/DaisyUiTheme'
+  import { describePads, padButtonClass } from '@/common/pads/padDisplay'
   import { useOmikujiStore } from '@/editor/stores/useOmikujiStore'
   import SettingItem from '@/editor/parts/SettingItem.vue'
   import InformationCard from '@/editor/parts/InformationCard.vue'
@@ -66,7 +110,8 @@
     selectedItemKey: string | null
   }>()
 
-  const { updateEventProperty } = useOmikujiStore()
+  const omikujiStore = useOmikujiStore()
+  const { updateEventProperty, updateSettingsSection } = omikujiStore
 
   /** 選択可能なグリッドサイズ (縦横同一。構成の定義から導出する) */
   const gridSizes = padLayouts.map((layout) => padGridSize[layout])
@@ -88,5 +133,27 @@
       if (!props.selectedItemKey) return
       updateEventProperty('pads', props.selectedItemKey, 'trigger', { ...props.modelValue, padId: value })
     },
+  })
+
+  const displays = computed(() => describePads(omikujiStore.data))
+  const padTitle = (id: PadIdType) =>
+    [
+      t('padTrigger.padName', { n: padNumber(id) }),
+      displays.value[id].name,
+      displays.value[id].inUse ? t('padTrigger.inUse') : '',
+    ]
+      .filter(Boolean)
+      .join(' / ')
+
+  const updateStyle = (updates: PadStyleType) =>
+    updateSettingsSection('pads', { [padId.value]: { ...omikujiStore.data.settings.pads[padId.value], ...updates } })
+
+  const label = computed({
+    get: () => omikujiStore.data.settings.pads[padId.value]?.label ?? '',
+    set: (value: string) => updateStyle({ label: value || undefined }),
+  })
+  const color = computed({
+    get: () => omikujiStore.data.settings.pads[padId.value]?.color,
+    set: (value: PadStyleType['color']) => updateStyle({ color: value }),
   })
 </script>

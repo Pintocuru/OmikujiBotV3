@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 import { notify } from '@/common/Notice/notify'
 import { getConsoleViewMeta, type ConsoleViewKey } from '../maps/ConsoleViewMap'
 import { getConsoleViewKeys } from '../consoleRegistry'
+import { isConsoleWindow, openConsoleWindow } from './consoleWindow'
 
 /** LiveConsole の画面選択と、別ウィンドウ起動を管理する */
 export const useConsoleNavigation = () => {
@@ -12,7 +13,9 @@ export const useConsoleNavigation = () => {
   const embeddedKeys = keys.filter((key) => getConsoleViewMeta(key).launch !== 'window')
 
   const hashKey = keys.find((key) => key === location.hash.slice(1))
-  const windowKey = hashKey && getConsoleViewMeta(hashKey).launch === 'window' ? hashKey : undefined
+  // 別ウィンドウ専用の画面と、埋め込み画面を別ウィンドウで開いた場合は、ヘッダーを出さない
+  const windowKey =
+    hashKey && (getConsoleViewMeta(hashKey).launch === 'window' || isConsoleWindow(hashKey)) ? hashKey : undefined
 
   watchEffect(() => {
     if (!windowKey) {
@@ -26,12 +29,8 @@ export const useConsoleNavigation = () => {
   const current = ref<ConsoleViewKey | undefined>(windowKey ?? hashKey ?? embeddedKeys[0])
 
   const openInWindow = (key: ConsoleViewKey) => {
-    const url = new URL(location.href)
-    url.hash = key
-    const { width, height } = getConsoleViewMeta(key).windowSize ?? { width: 1280, height: 720 }
-    const opened = window.open(url.href, `omikuji-console-${key}`, `popup,width=${width},height=${height}`)
-    if (opened) opened.focus()
-    else notify.warning(t('shell.windowOpenFailed.title'), { text: t('shell.windowOpenFailed.body') })
+    if (!openConsoleWindow(key))
+      notify.warning(t('shell.windowOpenFailed.title'), { text: t('shell.windowOpenFailed.body') })
   }
 
   const select = (key: ConsoleViewKey) => {

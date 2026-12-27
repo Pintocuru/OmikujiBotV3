@@ -1,6 +1,6 @@
 // src/types/OmikujiData/common/SettingsSchema.ts
 import { z } from 'zod'
-import { ThemeSchema } from '@/types/core/DaisyUiTheme'
+import { daisyUIColor, ThemeSchema } from '@/types/core/DaisyUiTheme'
 import { normalizedObject } from '@/types/core/ParsedDefault'
 
 export const commentModeTypes = ['OneComme'] as const
@@ -44,7 +44,23 @@ const DeveloperSettingsSchema = z.object({
   daisyUiTheme: ThemeSchema,
 })
 
+/** ポン出しボタンの表示名の最大文字数 (エディターの入力欄) */
+export const PAD_LABEL_MAX = 20
+
+/** ポン出しボタン1個の見た目。不正な値は未指定 (番号・既定色の表示) に戻す */
+const PadStyleSchema = z
+  .object({
+    label: z.string().optional().catch(undefined),
+    color: z.enum(daisyUIColor).optional().catch(undefined),
+  })
+  .catch({})
+export type PadStyleType = z.infer<typeof PadStyleSchema>
+
+/** padId ごとの見た目。同じボタンを使うイベントで共通 */
+const PadSettingsSchema = z.record(z.string(), PadStyleSchema).default({}).catch({})
+
 export const SettingsSchema = z.object({
+  pads: PadSettingsSchema,
   generator: normalizedObject(GeneratorSettingsSchema, 'settings.generator'),
   editor: normalizedObject(EditorSettingsSchema, 'settings.editor'),
   developer: normalizedObject(DeveloperSettingsSchema, 'settings.developer'),

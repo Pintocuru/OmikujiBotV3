@@ -4,4 +4,6 @@ export const eventPads = {
   layout: 'Button layout',
   layoutOption: '{count} buttons ({size}×{size})',
   help: 'How to use',
+  openWindow: 'Open in new window',
+  unused: 'No enabled event',
 }

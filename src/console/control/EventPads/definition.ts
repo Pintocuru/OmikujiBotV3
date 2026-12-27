@@ -10,5 +10,6 @@ export const eventPadsView = defineConsoleView({
     icon: 'Zap',
     category: 'control',
     launch: 'embedded',
+    windowSize: { width: 480, height: 560 }, // 画面内の「別ウィンドウで開く」で使う
   },
 })
