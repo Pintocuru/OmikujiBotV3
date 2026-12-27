@@ -26,6 +26,21 @@ describe('buildRecordUsers', () => {
     expect(users.map((user) => user.userId)).toEqual(['a', 'gone', 'teamOnly'])
     expect(users[1]).toEqual({ userId: 'gone', userName: '', profileImage: '', score: 7, team: 'info' })
   })
+
+  it('リストにいないユーザーは操作結果に保存した名前とアイコンを記録する', () => {
+    const controls = new Map<string, UserStatsControlType>([
+      ['cleared', control({ score: 4, userName: '配信者名', profileImage: 'https://example.com/avatar.png' })],
+    ])
+    expect(buildRecordUsers([], controls)).toEqual([
+      {
+        userId: 'cleared',
+        userName: '配信者名',
+        profileImage: 'https://example.com/avatar.png',
+        score: 4,
+        team: null,
+      },
+    ])
+  })
 })
 
 describe('buildRecordTeamNames', () => {
