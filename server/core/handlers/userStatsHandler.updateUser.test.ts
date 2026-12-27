@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { HTTP } from '@server/core/constants'
 import { USER_TAG_KEY_MAX_LENGTH, USER_TAG_VALUE_MAX_LENGTH } from '@/types/api'
 
-const state = vi.hoisted(() => ({ userStats: null as any }))
+const state = vi.hoisted(() => ({ userStats: null as any, commentUsers: [] as any[] }))
 
 vi.mock('@server/core/services/fileSystemService', () => ({
   loadFile: async (_root: string | null, name: string) => {
@@ -17,7 +17,7 @@ vi.mock('@server/core/services/fileSystemService', () => ({
   moveFile: async () => undefined,
 }))
 vi.mock('@server/core/services/userListService', () => ({
-  getCommentUsers: () => [],
+  getCommentUsers: () => state.commentUsers,
   resetCommentUsers: () => undefined,
   seedCommentUsers: () => undefined,
 }))
@@ -31,9 +31,23 @@ describe('userStatsHandler: ユーザー情報の更新経路 (addScore / set / 
   beforeEach(async () => {
     vi.resetModules()
     state.userStats = null
+    state.commentUsers = []
     handler = await import('./userStatsHandler')
     vi.spyOn(console, 'info').mockImplementation(() => undefined)
     vi.spyOn(console, 'error').mockImplementation(() => undefined)
+  })
+
+  it('コメント由来ユーザーへの操作時に名前とアイコンを操作結果へ保存する', async () => {
+    state.commentUsers = [{ userId: 'u1', userName: '視聴者A', profileImage: 'https://example.com/a.png' }]
+
+    const result = await handler.updateUserStats({ updates: [{ userId: 'u1', addScore: 5 }] })
+
+    expect(result.code).toBe(HTTP.OK)
+    expect(state.userStats.users.u1).toMatchObject({
+      score: 5,
+      userName: '視聴者A',
+      profileImage: 'https://example.com/a.png',
+    })
   })
 
   it('addScore は正の値で加算し、負の値で減算し、0 では変化しない', async () => {
