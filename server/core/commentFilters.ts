@@ -57,16 +57,60 @@ function activeRules(now: number): CommentFilterRuleType[] {
   return rules
 }
 
+type RuleAction = CommentFilterRuleType['action']
+type TextAction = Extract<RuleAction, { type: 'replaceText' | 'appendText' | 'repeatTail' | 'erodeText' }>
+
+/** 条件判定。タグが無い・空白のときはどの条件にも当たらない */
+function matchesWhen(when: CommentFilterRuleType['when'], tagValue: string | undefined): boolean {
+  if (!tagValue) return false
+  if ('equals' in when) return tagValue === when.equals
+  if ('oneOf' in when) return when.oneOf.includes(tagValue)
+  const numeric = Number(tagValue)
+  return Number.isFinite(numeric) && numeric >= when.atLeast
+}
+
+/** 確率判定。probability 省略時は必ず実行する */
+function roll(probability: number | undefined, random: () => number): boolean {
+  return probability === undefined || random() < probability
+}
+
+/** 本文加工を1つの文字列へ適用する。乱数はテストから注入できる */
+function applyTextAction(text: string, action: TextAction, random: () => number): string {
+  switch (action.type) {
+    case 'replaceText': {
+      let result = text
+      for (const { from, to } of action.replacements) {
+        result = result.split(from).join(to)
+      }
+      return result
+    }
+    case 'appendText':
+      return roll(action.probability, random) ? text + action.text : text
+    case 'repeatTail': {
+      if (!roll(action.probability, random)) return text
+      const tail = Array.from(text).slice(-action.chars).join('')
+      return text + tail.repeat(action.times)
+    }
+    case 'erodeText':
+      return Array.from(text)
+        .map((char) => (/\s/.test(char) || random() >= action.rate ? char : action.replacement))
+        .join('')
+  }
+}
+
 /**
  * 有効なルールを順に適用する。
- * - 条件 (タグ値の一致) に当たったルールの動作を実行する
+ * - 条件に当たったルールの動作を、登録順に実行する (本文加工は重ねがけできる)
  * - hide に当たったら false を返し、後続ルールは実行しない
  * - renameFromTag は、指定タグの値があれば表示名を差し替える (無ければ元の名前)
+ * - 本文加工は表示本文と読み上げ文の両方へ同じ加工を適用する
+ * - muteSpeech は読み上げ文だけ空にする (表示は残す)
  */
 export async function runCommentFilters(
   comment: Comment,
   omiken: OmikenCommentType,
-  now: number = Date.now()
+  now: number = Date.now(),
+  random: () => number = Math.random
 ): Promise<Comment | false> {
   const rules = activeRules(now)
   if (rules.length === 0) return comment
@@ -83,14 +127,32 @@ export async function runCommentFilters(
   }
 
   for (const rule of rules) {
-    if ((await getTag(rule.when.tagKey)) !== rule.when.equals) continue
-    if (rule.action.type === 'hide') return false
-    if (rule.action.type === 'renameFromTag') {
-      const name = await getTag(rule.action.tagKey)
-      if (name) {
-        comment.data.name = name
-        comment.data.displayName = name
-        comment.data.nickname = name
+    if (!matchesWhen(rule.when, await getTag(rule.when.tagKey))) continue
+    const action = rule.action
+    switch (action.type) {
+      case 'hide':
+        return false
+      case 'renameFromTag': {
+        const name = await getTag(action.tagKey)
+        if (name) {
+          comment.data.name = name
+          comment.data.displayName = name
+          comment.data.nickname = name
+        }
+        break
+      }
+      case 'muteSpeech':
+        comment.data.speechText = ''
+        break
+      default: {
+        const original = comment.data.comment
+        const processed = applyTextAction(original, action, random)
+        comment.data.comment = processed
+        if (comment.data.speechText) {
+          // 表示と読み上げの原文が同じなら、加工結果も同じにする (確率判定の食い違い防止)
+          comment.data.speechText =
+            comment.data.speechText === original ? processed : applyTextAction(comment.data.speechText, action, random)
+        }
       }
     }
   }
