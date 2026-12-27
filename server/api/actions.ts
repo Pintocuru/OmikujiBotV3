@@ -58,6 +58,9 @@ export const API_ACTION = {
   updateScoreRecord: { method: 'POST', action: 'update-score-record' }, // タイトル・概要だけを直す
   deleteScoreRecord: { method: 'POST', action: 'delete-score-record' },
 
+  // コメントフィルタールール (商品側の画面が、開いている間だけ有効化する)
+  setCommentFilterRules: { method: 'POST', action: 'set-comment-filter-rules' },
+
   // ポン出し
   triggerPad: { method: 'POST', action: 'trigger-pad' }, // 押す側 (LiveConsole)
   loadPadStatus: { method: 'GET', action: 'load-pad-status' }, // 受け取る側 (Generator) がポーリングする

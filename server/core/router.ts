@@ -7,6 +7,7 @@ import * as gameStateHandler from './handlers/gameStateHandler'
 import * as scoreRecordHandler from './handlers/scoreRecordHandler'
 import * as userStatsHandler from './handlers/userStatsHandler'
 import * as padHandler from './handlers/padHandler'
+import * as commentFilterHandler from './handlers/commentFilterHandler'
 import * as gameConfigHandler from './handlers/gameConfigHandler'
 import * as aiHandler from './handlers/aiHandler'
 import * as teamSettingsHandler from './handlers/teamSettingsHandler'
@@ -189,6 +190,9 @@ async function handlePostRequest(
 
     case API_ACTION.triggerPad.action:
       return padHandler.triggerPad(body)
+
+    case API_ACTION.setCommentFilterRules.action:
+      return commentFilterHandler.setRules(body)
 
     case API_ACTION.saveGameConfig.action:
       return gameConfigHandler.saveGameConfig(body)
