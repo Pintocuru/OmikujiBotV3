@@ -38,4 +38,9 @@ export const coreManifest = defineManifest({
 })
 
 /** 本体のコンソール画面。タブの並び順は、この配列の並び順 */
-export const coreConsoleViews = [eventPadsView, usersConsoleView, gameLogView, scoreRecordsView]
+export const coreConsoleViews = [
+  eventPadsView, // パッド
+  usersConsoleView, // リスナー閲覧
+  gameLogView, // ゲームログ
+  scoreRecordsView, // リスナーログ
+]
