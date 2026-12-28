@@ -97,6 +97,27 @@ Defines the configuration, entry points, and build targets for each product. It 
 
 For developer details, see the [architecture documentation](development/architecture/README.md).
 
+## Setup
+
+Node.js is required.
+
+```bash
+git clone https://github.com/Pintocuru/OmikujiBotV3.git
+cd OmikujiBotV3
+npm install
+npm run dev
+```
+
+`npm run dev` starts the development API server (port 3001) and the Vite dev server. Open the editor at the URL that Vite prints.
+
+| Command         | Description                                                      |
+| --------------- | ---------------------------------------------------------------- |
+| `npm run check` | Type, dependency, test, and lint checks (lint fixes are applied) |
+| `npm run test`  | Run tests                                                        |
+| `npm run build` | Build the packages selected in `packages/index.ts`               |
+
+The `products/` submodule contains add-on products for the author. The main application can be developed and built without it.
+
 ## Distribution and Related Repositories
 
 - [OmikujiBot Plugin V3 (BOOTH)](https://pintocuru.booth.pm/items/9259437)

@@ -24,6 +24,9 @@ const SKIP_DIRS = new Set(['node_modules', 'dist', 'build', 'archives', '.git'])
 /** ビルド対象の選択だけを書くファイル。毎回変わるのでハッシュに含めない (型チェックは他のファイルが変わらなければ結果が同じ) */
 const IGNORED_FILES = new Set(['packages/index.ts'])
 
+/** サーバーが実行中に書き換える JSON (プリセット・配信データ・設定)。型チェックの結果に影響しない */
+const RUNTIME_JSON = /^(products\/)?server\/.*\.json$/
+
 const collectFiles = (dir: string, out: string[]) => {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     if (entry.isDirectory()) {
@@ -53,7 +56,7 @@ const hashSources = (root: string): string => {
   const hash = crypto.createHash('sha256')
   for (const file of files.sort()) {
     const relative = path.relative(root, file).replace(/\\/g, '/')
-    if (IGNORED_FILES.has(relative)) continue
+    if (IGNORED_FILES.has(relative) || RUNTIME_JSON.test(relative)) continue
     hash.update(relative)
     hash.update(fs.readFileSync(file))
   }

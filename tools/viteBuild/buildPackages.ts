@@ -36,11 +36,11 @@ export async function buildPackages(definitions: PackageDefinition[], options: B
   // 登録検査(register.test.ts)は、今回ビルドするパッケージだけ。ソースの変更に関係なく毎回行う
   runPackageRegistrationChecks(PROJECT_ROOT, definitions)
 
-  // 古い出力が ZIP に混ざらないよう、今回ビルドするパッケージのぶんだけ消す
-  cleanStaleOutputs(PROJECT_ROOT, configs)
-
   // 共通ライブラリ (vendor.js / vendor.css) は全パッケージで同一なので、1回だけビルドして各出力へコピーする
   const vendorDir = await buildVendor(configs[0])
+
+  // 古い出力が ZIP に混ざらないよう、今回ビルドするパッケージのぶんだけ消す
+  cleanStaleOutputs(PROJECT_ROOT, configs)
 
   for (const config of configs) {
     await executePackageBuild(config, vendorDir)

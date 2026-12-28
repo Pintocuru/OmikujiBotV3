@@ -97,6 +97,27 @@ OmikujiBot 専用のわんコメプラグインです。コメントしたユー
 
 開発者向けの詳細は [アーキテクチャ資料](development/architecture/README.md) を参照してください。
 
+## セットアップ
+
+Node.js が必要です。
+
+```bash
+git clone https://github.com/Pintocuru/OmikujiBotV3.git
+cd OmikujiBotV3
+npm install
+npm run dev
+```
+
+`npm run dev` は、開発用 API サーバー(ポート 3001)と Vite 開発サーバーを起動します。エディターは Vite が表示する URL で開きます。
+
+| コマンド        | 内容                                               |
+| --------------- | -------------------------------------------------- |
+| `npm run check` | 型・依存関係・テスト・lint の確認(lint は自動修正) |
+| `npm run test`  | テスト                                             |
+| `npm run build` | `packages/index.ts` で選んだパッケージのビルド     |
+
+`products/` サブモジュールは作者専用の追加商品です。取得しなくても本体は開発・ビルドできます。
+
 ## 配布と関連リポジトリ
 
 - [おみくじBOTプラグインV3（BOOTH）](https://pintocuru.booth.pm/items/9259437)

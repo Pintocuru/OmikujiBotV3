@@ -29,6 +29,12 @@ const DEFINE = {
 }
 
 /**
+ * 配布物から取り除く console 出力
+ * console.error / warn は、OBS で不具合が出たときの手がかりになるので残す
+ */
+const DROPPED_CONSOLE = ['console.log', 'console.info', 'console.debug', 'console.dir', 'console.trace']
+
+/**
  * 1 entry ぶんの Vite ビルド設定を作成
  * iife は 1 ビルド = 1 エントリのため、entry の数だけこの設定でビルドする
  * 出力: scripts/<name>.js / scripts/<name>.css
@@ -63,12 +69,13 @@ export function createViteBuildConfig(
       minify: 'oxc',
       sourcemap: false,
       rolldownOptions: {
+        treeshake: { manualPureFunctions: DROPPED_CONSOLE },
         external: [...EXTERNALS, ...Object.keys(VENDOR_GLOBALS)],
         checks: { circularDependency: true },
         onLog: failOnCircularDependency,
         output: {
           globals: { ...GLOBALS, ...VENDOR_GLOBALS },
-          minify: { compress: { dropConsole: true, dropDebugger: true }, mangle: true },
+          minify: { compress: { dropDebugger: true }, mangle: true },
           codeSplitting: false,
         },
       },
@@ -103,10 +110,11 @@ export function createVendorBuildConfig(config: ViteBuildInput, outDir: string):
       minify: 'oxc',
       sourcemap: false,
       rolldownOptions: {
+        treeshake: { manualPureFunctions: DROPPED_CONSOLE },
         external: EXTERNALS,
         output: {
           globals: GLOBALS,
-          minify: { compress: { dropConsole: true, dropDebugger: true }, mangle: true },
+          minify: { compress: { dropDebugger: true }, mangle: true },
           codeSplitting: false,
         },
       },

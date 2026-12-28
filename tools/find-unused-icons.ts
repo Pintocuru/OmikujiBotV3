@@ -5,7 +5,7 @@
 // 使用例:
 //   npx tsx ./tools/find-unused-icons.ts
 //   npx tsx ./tools/find-unused-icons.ts --fix  // 削除実行
-import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 
 const MAP_FILE = 'src/common/LucideIcon/useLucideIcon.ts'
@@ -13,6 +13,16 @@ const ROOTS: readonly string[] = ['src', 'server', 'packages', 'products'] // JS
 const EXTS = /\.(ts|tsx|js|mjs|vue|json)$/
 const KEEP: ReadonlySet<string> = new Set(['Package']) // resolver の既定値
 const fix = process.argv.includes('--fix')
+
+// Product だけで使うアイコンがあるため、未取得のまま削除すると壊れる
+const productAvailable = existsSync('products/src')
+if (!productAvailable) {
+  if (fix) {
+    console.error('Product (products/src) が未取得のため --fix は実行できません')
+    process.exit(1)
+  }
+  console.warn('⚠️ Product が未取得です。Product だけで使うアイコンも未使用候補に含まれます')
+}
 
 // map からアイコン名を抽出
 const src = readFileSync(MAP_FILE, 'utf8')
