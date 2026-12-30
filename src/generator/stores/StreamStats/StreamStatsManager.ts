@@ -32,13 +32,14 @@ export class StreamStatsManager {
     if (tc === 1) this.stats.syoken++
 
     if (!this.seenUsers.has(userId)) {
-      this.stats.totalComments += tc
+      this.stats.totalComments += Math.max(tc, 1)
       this.seenUsers.add(userId)
     } else {
       this.stats.totalComments += 1
     }
 
-    this.stats.liveComments = lc
+    // 回数の meta が付かないコメント (ジュエル等) で 0 に上書きしない
+    this.stats.liveComments = lc > 0 ? lc : this.stats.liveComments + 1
     this.stats.totalPrice += giftPrice
   }
 
