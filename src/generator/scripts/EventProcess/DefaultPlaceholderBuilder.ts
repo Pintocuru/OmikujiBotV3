@@ -39,7 +39,8 @@ export function buildDefaultPlaceholders(store: AppStore, omiken?: OmikenComment
     userId: omiken.userId,
     price: omiken.giftPrice,
     giftCount: omiken.giftCount,
-    lc: omiken.meta.lc,
-    tc: omiken.meta.tc,
+    // ジュエル等、回数の meta が付かないコメントでは 0 になるため、記録済みの自前カウントで補う
+    lc: omiken.meta.lc > 0 ? omiken.meta.lc : store.streamStats.getStats().liveComments,
+    tc: omiken.meta.tc > 0 ? omiken.meta.tc : (store.userStats.get(omiken.userId)?.tc ?? 0),
   })
 }
